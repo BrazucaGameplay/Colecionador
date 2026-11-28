@@ -5,6 +5,7 @@ import Player from '../src/entities/Player.js';
 import HtmlGameUI from '../src/ui/HtmlGameUI.js';
 import { installFakeDom, findByClass, findAllByClass } from './helpers/fake-dom.js';
 import WaifuEquipmentManager from '../src/systems/waifus/WaifuEquipmentManager.js';
+import WaifuAbilitySystem from '../src/systems/waifus/WaifuAbilitySystem.js';
 
 test('retrato do Perfil usa encaixe nativo e uma única geometria responsiva', () => {
   const css = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
@@ -47,6 +48,14 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
       },
       waifuEquipment: equipment
     };
+    game.waifuAbilities = new WaifuAbilitySystem({
+      equipment,
+      onSkinChange: ({ skinId }) => {
+        game.skinManager.selectedSkin = skinId;
+        return { changed: true };
+      },
+      onStateChange: () => game.persistProgress()
+    });
     const scene = {
       scale: { width: 960, height: 540 },
       scene: { get: name => name === 'Game' ? game : null }
@@ -106,10 +115,10 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
     assert.equal(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-skin-ability-description'), null);
     assert.equal(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-skin-ability-bonus'), null);
     assert.equal(skinToggle.children.at(-1).textContent, 'ATIVAR SKIN 2');
-    assert.equal(ui.activePanel.toggleSlimeSkin(), true);
+    assert.equal(ui.activePanel.toggleManualWaifuAbility('slime-skin-transformation'), true);
     assert.equal(game.skinManager.getSelectedSkin(), 'skin_2');
-    assert.equal(saves, 3, 'ativação da skin persiste o progresso');
-    assert.equal(ui.activePanel.toggleSlimeSkin(), true);
+    assert.equal(saves, 2, 'ativação da habilidade persiste seu estado');
+    assert.equal(ui.activePanel.toggleManualWaifuAbility('slime-skin-transformation'), true);
     assert.equal(game.skinManager.getSelectedSkin(), 'skin_01');
     const returnedProfile = ui.activePanel;
     findByClass(returnedProfile.node, 'html-game-ui__panel-back').click();
