@@ -133,8 +133,8 @@ test('troca de skin solicitada durante combate é aplicada ao terminar a ação'
     off() {},
     stop() {},
     setTexture(key) { applied.push(['texture', key]); },
-    setOrigin() {},
-    setScale() {},
+    setOrigin() { return this; },
+    setScale() { return this; },
     play(key) { applied.push(['play', key]); }
   };
   renderer.depthManager = { apply() {} };
