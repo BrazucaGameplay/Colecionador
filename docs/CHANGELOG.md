@@ -1,3 +1,9 @@
+## 2.13.25 — ajuste do teste de integração do modal (28/11/2026)
+
+- Ajustado o teste de overlay existente para validar a fonte de verdade atual (hit-testing do painel ativo), sem depender da flag persistente removida do TouchInputController.
+- A cobertura do fluxo Perfil → Equipamento → EQUIPAR → seleção → retorno permanece e agora usa o mesmo contrato de integração do runtime.
+- Versão PATCH: 2.13.24 → 2.13.25.
+
 ## 2.13.24 — entrada de toque vinculada ao painel ativo (28/11/2026)
 
 - Removido o estado persistente `inputBlocked` do TouchInputController. A presença do painel HTML ativo passa a ser a fonte única de verdade para filtrar toques por hit-testing; abrir o modal cancela somente gestos iniciados antes da transição.

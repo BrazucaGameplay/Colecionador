@@ -176,24 +176,26 @@ test('transição de painel cancela ponteiros antigos e libera o zoom ao fechar'
     const listeners = new Map();
     const input = { addPointer() {}, on(name, callback, context) { listeners.set(name, { callback, context }); }, off(name) { listeners.delete(name); }, emit(name, pointer) { const entry = listeners.get(name); entry?.callback.call(entry.context, pointer); } };
     const camera = { zoom: 0.4, scrollX: 0, scrollY: 0, stopFollow() {}, setZoom(value) { this.zoom = value; }, getWorldPoint(x, y) { return { x: this.scrollX + x / this.zoom, y: this.scrollY + y / this.zoom }; } };
-    const touchInput = new TouchInputController({ input }, { camera, getMinZoom: () => 0.2, maxZoom: 0.6 });
+    let ui;
+    const touchInput = new TouchInputController({ input }, {
+      camera, getMinZoom: () => 0.2, maxZoom: 0.6,
+      isUiPointer: (x, y) => ui?.isUiPointer(x, y) || false
+    });
     const game = { skinManager: { getSelectedDefinition: () => ({ portrait: '' }) } };
     const scene = { scale: { width: 960, height: 540 }, scene: { get: () => game } };
     const visibility = [];
-    const ui = new HtmlGameUI(scene, { onPanelVisibilityChange: visible => { visibility.push(visible); touchInput.setInputBlocked(visible); } });
+    ui = new HtmlGameUI(scene, { onPanelVisibilityChange: visible => { visibility.push(visible); touchInput.setInputBlocked(visible); } });
     input.emit('pointerdown', { id: 1, x: 100, y: 100 });
     assert.equal(touchInput.pointers.size, 1);
     ui.openPanel('menu');
-    assert.equal(touchInput.inputBlocked, true);
     assert.equal(touchInput.pointers.size, 0, 'abrir overlay descarta o gesto iniciado no mundo');
     input.emit('pointerdown', { id: 2, x: 150, y: 100 });
     assert.equal(touchInput.pointers.size, 0, 'toques sobre o overlay não entram no controlador do mundo');
     ui.openPanel('bestiary');
-    assert.equal(touchInput.inputBlocked, true, 'trocar Menu por Bestiário mantém o bloqueio do mundo');
     assert.equal(touchInput.pointers.size, 0, 'troca de painel também limpa ponteiros');
     input.emit('pointerup', { id: 1, x: 100, y: 100 });
     ui.closePanel();
-    assert.equal(touchInput.inputBlocked, false, 'fechar o overlay libera a entrada do mundo');
+    assert.equal(ui.isUiPointer(100, 100), false, 'fechar o overlay devolve a área ao mundo');
     assert.deepEqual(visibility, [true, true, false], 'cada substituição de painel notifica o limite de interação');
     input.emit('pointerdown', { id: 1, x: 100, y: 100 });
     input.emit('pointerdown', { id: 2, x: 200, y: 100 });
