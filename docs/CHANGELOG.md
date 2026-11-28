@@ -2,7 +2,7 @@
 
 - Removida a importação estática do Phaser em `CharacterSpriteRenderer`; o renderer usa o identificador público do evento `animationcomplete` sem carregar o runtime gráfico durante testes Node.
 - Corrigida a falha da suíte de integração da Skin 02 causada por `ReferenceError: window is not defined` ao importar Phaser fora do navegador.
-- Mantido o comportamento de troca pendente de skin durante combate; a suíte agora consegue instanciar o renderer sem ambiente DOM.
+- Mantido o comportamento de troca pendente de skin durante combate; a suíte consegue instanciar o renderer sem ambiente DOM.
 - Versão PATCH: 2.13.53 → 2.13.54.
 
 ## 2.13.53 — ajuste do mock do teste de troca de skin (28/11/2026)
