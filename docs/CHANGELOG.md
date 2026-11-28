@@ -1,3 +1,10 @@
+# 28/11/2026 — Simplificação da habilidade de Skin 02 (2.13.16)
+
+- Removidos da página de cartas equipadas o nome da habilidade, a descrição e o texto de bônus passivo da Donzela Slime.
+- Mantido somente o botão de ativar/desativar a Skin 02, diretamente abaixo da carta.
+- O comportamento de ativação, persistência e retorno à Skin 01 permanece inalterado.
+- Versão PATCH 2.13.16; manifests sincronizados.
+
 # 28/11/2026 — Habilidade da Donzela Slime controla a Skin 02 (2.13.15)
 
 - A página de cartas equipadas exibe, abaixo da carta Donzela Slime, sua habilidade cadastrada, descrição e informação de bônus passivo.

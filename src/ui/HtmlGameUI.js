@@ -390,15 +390,6 @@ class HtmlPanel {
         frame.append(imageButton('REMOVER', UI.button200, () => this.unequipWaifu(index), 'html-game-ui__waifu-equip-equip'));
         slot.append(frame);
         if (card.waifuId === 'slime-maiden' && definition) {
-          const ability = element('div', 'html-game-ui__waifu-skin-ability');
-          ability.append(
-            element('strong', 'html-game-ui__waifu-skin-ability-name', definition.activeAbility.name),
-            element('span', 'html-game-ui__waifu-skin-ability-description', definition.activeAbility.description),
-            element('span', 'html-game-ui__waifu-skin-ability-bonus',
-              Object.keys(definition.passiveStats || {}).length
-                ? 'Bônus passivos cadastrados: ' + Object.entries(definition.passiveStats).map(([key, value]) => key + ' +' + value).join(', ')
-                : 'Bônus passivo: nenhum cadastrado.')
-          );
           const skinManager = this.game?.skinManager;
           const selected = skinManager?.getSelectedSkin?.() === 'skin_2';
           const skinToggle = imageButton(
@@ -409,8 +400,7 @@ class HtmlPanel {
           );
           skinToggle.setAttribute('aria-pressed', String(selected));
           skinToggle.disabled = !skinManager?.isSelectable?.('skin_2');
-          ability.append(skinToggle);
-          slot.append(ability);
+          slot.append(skinToggle);
         }
       } else {
         frame.append(element('span', 'html-game-ui__waifu-equip-slot-label', 'CARTA ' + (index + 1)));
