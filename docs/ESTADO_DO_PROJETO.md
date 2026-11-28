@@ -3,10 +3,60 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.13.58  
-**Atualizado em:** 28/11/2026 (correção da população global de slimes e troca de skin durante ações)
+**Versão do código-base consultado:** 2.13.59  
+**Atualizado em:** 28/11/2026 (transição atômica da transformação Slime)
 
 > Este documento descreve o estado presente. O histórico de mudanças fica em [CHANGELOG.md](CHANGELOG.md); decisões especializadas e contratos ficam nos documentos próprios. O código e os testes da `main` prevalecem sobre descrições antigas.
+
+## Atualização 2.13.59 — transição atômica da transformação Slime
+
+- **Implementado:** a alteração do equipamento agora reconcilia primeiro as habilidades manuais. Quando a Donzela Slime deixa de estar equipada, o sistema encerra a transformação, solicita Skin 1 e persiste o estado final em uma única transição.
+- **Implementado:** a atualização visual da interface deixou de ocorrer dentro do callback de aplicação da skin. O WaifuAbilitySystem notifica a interface somente depois de confirmar a transição visual e atualizar o estado da habilidade.
+- **Testes:** reforçada a ordem observável das transições: aplicação de Skin 2 antes da notificação de habilidade ativa; aplicação de Skin 1 antes da notificação de habilidade inativa.
+- **Preservado:** Skin 1 como aparência padrão; Skin 2 somente como efeito da habilidade manual slime-skin-transformation; botão no espaço da carta equipada; ausência de cooldown; retorno automático à Skin 1 ao desequipar/remover a carta.
+- **Preservado:** Gosma Azul automática, com projétil de 10 de dano e cooldown de 10 segundos; regras originais de spawn (maxAlive: 100), intervalos e distribuição.
+- **Limite de validação:** a integração automatizada e o build devem ser confirmados pelo workflow deste commit. A validação visual final em Android depende de execução no aparelho.
+
+### Recap integral do jogo — versão 2.13.59
+
+1. **Produto e plataforma**
+   - Implementado: RPG de ação 2D com Phaser 4, Vite e publicação web/PWA via GitHub Pages.
+   - Parcial: Capacitor está declarado e preparado no projeto.
+   - Planejado/pendente: APK instalado e publicação na Google Play ainda dependem de geração e validação Android.
+
+2. **Mundo e conteúdo**
+   - Implementado: uma ilha jogável, com terreno, navegação e carregamento do mundo.
+   - Parcial: expansão do mundo preparada por arquitetura, sem segunda ilha jogável.
+   - Planejado: novas ilhas, portais, pontes e transições entre ilhas.
+
+3. **Gameplay**
+   - Implementado: movimento por toque/destino, câmera com arraste e zoom por pinça, combate de ação, progressão, Slimes, drops, coleção e equipamento de até três cartas.
+   - Implementado: Skin 1 padrão e transformação manual para Skin 2 concedida pela Donzela Slime; habilidade automática Gosma Azul separada.
+   - Parcial: bestiário apresenta a carta Slime, mas descoberta e histórico persistente de encontros ainda não estão completos.
+   - Planejado: presentes, evolução das waifus, passivas com valores aprovados, novas espécies e Boss.
+
+4. **Arquitetura**
+   - Implementado: Phaser 4.2.1, JavaScript ES Modules, Vite, cenas Boot/Preload/Game/GameUI e sistemas separados de movimento, combate, progressão, monstros, waifus, persistência e renderização.
+   - Implementado: WaifuAbilitySystem é dono do estado da habilidade manual; SkinManager aplica a skin solicitada; CharacterSpriteRenderer apresenta atlas e animações.
+   - Parcial: algumas estruturas de Boss, bestiário e expansão permanecem apenas preparadas.
+
+5. **Assets**
+   - Implementado: assets de personagem PNG/JSON em public/assets/characters/sprites/skin_01 e skin_2; assets de monstros em public/assets/monsters; mundo e interface em public/assets.
+   - Preservado: nenhum sprite, atlas, retrato ou asset de monstro foi modificado nesta atualização.
+
+6. **Interface e experiência mobile**
+   - Implementado: interface HTML sobre a cena Phaser, painéis de Perfil, cartas equipadas, coleção, HUD e controles touch-only.
+   - Implementado: o botão da transformação fica no espaço da carta que concede a habilidade.
+   - Pendente de validação: conferir no Android a ativação, desativação, reabertura do Perfil e desequipamento durante movimento e combate.
+
+7. **Build e publicação**
+   - Implementado: scripts npm de teste e build Vite; workflow GitHub Actions valida, testa, gera build e publica GitHub Pages.
+   - Pendente de confirmação: execução do workflow referente exatamente ao commit 2.13.59.
+
+8. **Pendências e riscos**
+   - Validar o fluxo visual da transformação em aparelho Android.
+   - Gerar e validar APK antes de qualquer publicação na Play Store.
+   - Prosseguir com novos conteúdos somente após assets e contratos correspondentes estarem disponíveis e validados.
 
 ## Atualização 2.13.58 — regras de spawn preservadas
 
