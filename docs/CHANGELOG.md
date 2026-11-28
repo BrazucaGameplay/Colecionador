@@ -1,3 +1,8 @@
+## 2.13.45 — teste de integração do mapeamento direcional (28/11/2026)
+
+- O teste de runtime agora verifica os quadros concretos usados nos setores SE e SW, garantindo que o atlas não fique espelhado lateralmente.
+- Versão PATCH: 2.13.44 → 2.13.45.
+
 ## 2.13.44 — mapeamento explícito das direções Grab3D (28/11/2026)
 
 - Mapeadas as oito direções nominais do Grab3D para os setores usados pelo movimento no mundo, evitando espelhamento lateral entre SE/SW e NE/NW.
