@@ -3,7 +3,7 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.13.35  
+**Versão do código-base consultado:** 2.13.36  
 **Atualizado em:** 28/11/2026 (princípio asset-first e padrão de retratos documentados)
 
 > Este documento descreve o estado presente. O histórico de mudanças fica em [CHANGELOG.md](CHANGELOG.md); decisões especializadas e contratos ficam nos documentos próprios. O código e os testes da `main` prevalecem sobre descrições antigas.
@@ -46,7 +46,7 @@ A entrada de toque deixou de depender do Input Manager do Phaser. `TouchInputCon
 - O histórico dos painéis passa a guardar o contexto completo (painel, página e slot), permitindo que Voltar restaure o Equipamento de Cartas em vez de reiniciar o Perfil.
 - A substituição de painel continua atômica, mas cada abertura/troca agora informa explicitamente ao TouchInputController que a entrada do mundo está bloqueada; o fechamento libera o mundo e limpa os ponteiros novamente.
 - O controlador ignora pointerdown/move/up enquanto qualquer modal estiver aberto, impedindo gestos iniciados no painel de contaminarem a próxima pinça.
-- O catálogo da Skin 02 aponta para `perfil.webp`; a validação confirma a assinatura WebP e rejeita a permanência do retrato PNG antigo. O CSS do retrato do Perfil usa `object-fit: contain`, sem deformar a proporção natural 899 × 1080 do WebP.
+- O catálogo das duas skins aponta para `perfilSkin1.webp` dentro da pasta correspondente. O validador confirma a assinatura RIFF/WEBP dos dois arquivos; o Perfil mantém um único componente e o mesmo encaixe CSS compartilhado.
 - A validação automatizada de comportamento do histórico cobre restauração da página e do slot. Os testes de pré-carregamento e de contrato do SkinManager também apontam para o retrato WebP.
 
 ## Atualização 2.13.24 — fluxo de seleção e retomada do zoom
@@ -78,7 +78,7 @@ A entrada de toque deixou de depender do Input Manager do Phaser. `TouchInputCon
 
 ## Arquitetura atual
 
-A estrutura 2.13.33 separa configuração (`core/config`), carregamento (`core/lifecycle`), combate, movimento e progressão (`systems/combat`, `systems/movement`, `systems/progression`) e estilos (`ui/styles`). Os estilos HTML da interface e da tela de carregamento estão ambos em `ui/styles/`. Sistemas especializados de monstros, câmera, input, persistência e waifus permanecem em subpastas próprias. Os assets existentes foram preservados.
+A estrutura 2.13.35 separa configuração (`core/config`), carregamento (`core/lifecycle`), combate, movimento e progressão (`systems/combat`, `systems/movement`, `systems/progression`) e estilos (`ui/styles`). Os estilos HTML da interface e da tela de carregamento estão ambos em `ui/styles/`. Sistemas especializados de monstros, câmera, input, persistência e waifus permanecem em subpastas próprias. Os assets existentes foram preservados.
 
 | Área | Implementação atual |
 |---|---|

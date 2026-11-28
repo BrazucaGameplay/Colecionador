@@ -1,3 +1,9 @@
+## 2.13.36 — consolidação do estado dos retratos (28/11/2026)
+
+- Corrigido o resumo atual do projeto para remover referências históricas a `perfil.png`, `perfil.webp` e às dimensões antigas dos retratos.
+- O estado atual registra os dois WebPs `perfilSkin1.webp`, um em cada diretório, com validação compartilhada.
+- Versão PATCH: 2.13.35 → 2.13.36.
+
 ## 2.13.35 — correção da validação dos retratos WebP (28/11/2026)
 
 - Corrigida a concatenação da mensagem de erro no validador dos retratos WebP das duas skins; a falha da 2.13.34 era sintática no script de validação.
