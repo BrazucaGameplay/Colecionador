@@ -22,6 +22,7 @@ export default class CharacterSpriteRenderer {
     this.currentAnimation = null;
     this.actionState = new CharacterActionState();
     this.actionToken = null;
+    this.pendingSkinId = null;
     this.baseScale = scale;
     this.destroyed = false;
     this.skinId = DEFAULT_CHARACTER_SKIN;
@@ -43,8 +44,15 @@ export default class CharacterSpriteRenderer {
 
   setSkin(id) {
     if (this.destroyed || !this.isSkinLoaded(id)) return {changed:false,reason:'skin-assets-unavailable'};
-    if (id === this.skinId) return {changed:false,reason:'already-selected'};
-    if (this.actionState.activeAction) return {changed:false,reason:'action-active'};
+    if (id === this.skinId) {
+      this.pendingSkinId = null;
+      return {changed:false,reason:'already-selected'};
+    }
+    if (this.actionState.activeAction) {
+      this.pendingSkinId = id;
+      return {changed:true,skinId:id,pending:true};
+    }
+    this.pendingSkinId = null;
     const animations=this.scene.characterAnimationsBySkin.get(id), idle=animations[DEFAULT_IDLE_ANIMATION];
     if (!idle || !this.scene.anims.exists(`${idle.key}-d${this.direction}`)) return {changed:false,reason:'skin-animation-unavailable'};
     this.skinId=id; this.animations=animations; this.sprite.stop();
@@ -153,6 +161,12 @@ export default class CharacterSpriteRenderer {
     }
     this.actionToken = null;
     this.currentAnimation = null;
+    if (this.pendingSkinId) {
+      const pendingSkinId = this.pendingSkinId;
+      this.pendingSkinId = null;
+      this.setSkin(pendingSkinId);
+      return;
+    }
     this.playLocomotion(true);
   }
 
@@ -161,7 +175,13 @@ export default class CharacterSpriteRenderer {
     this.sprite.off(Phaser.Animations.Events.ANIMATION_COMPLETE, this.onActionComplete, this);
     this.actionToken = null;
     this.currentAnimation = null;
-    this.playLocomotion(true);
+    if (this.pendingSkinId) {
+      const pendingSkinId = this.pendingSkinId;
+      this.pendingSkinId = null;
+      this.setSkin(pendingSkinId);
+    } else {
+      this.playLocomotion(true);
+    }
     return true;
   }
 
