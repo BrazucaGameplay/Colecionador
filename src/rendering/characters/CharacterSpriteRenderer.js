@@ -49,18 +49,25 @@ export default class CharacterSpriteRenderer {
       this.pendingSkinId = null;
       return {changed:false,reason:'already-selected'};
     }
-    if (this.actionState.activeAction) {
-      this.pendingSkinId = id;
-      return {changed:true,skinId:id,pending:true};
-    }
+    const animations=this.scene.characterAnimationsBySkin.get(id);
+    const animationId=this.actionState.activeAction || (this.moving ? DEFAULT_MOVEMENT_ANIMATION : DEFAULT_IDLE_ANIMATION);
+    const animation=animations[animationId] || animations[DEFAULT_IDLE_ANIMATION];
+    const key=this.animationKey(animation);
+    if (!animation || !key || !this.scene.anims.exists(key)) return {changed:false,reason:'skin-animation-unavailable'};
     this.pendingSkinId = null;
-    const animations=this.scene.characterAnimationsBySkin.get(id), idle=animations[DEFAULT_IDLE_ANIMATION];
-    if (!idle || !this.scene.anims.exists(`${idle.key}-d${this.direction}`)) return {changed:false,reason:'skin-animation-unavailable'};
-    this.skinId=id; this.animations=animations; this.sprite.stop();
-    this.sprite.setTexture(idle.key);
-    const pivot=this.scene.playerAtlasPivots?.get(idle.key) ?? 0.9375;
-    this.sprite.setOrigin(0.5,pivot).setScale(this.baseScale);
-    this.currentAnimation=null; this.playLocomotion(true); this.depthManager.apply(this.sprite,this.y,'actor');
+    this.skinId=id;
+    this.animations=animations;
+    this.sprite.stop();
+    this.sprite.setTexture(animation.key);
+    const pivot=this.scene.playerAtlasPivots?.get(animation.key) ?? 0.9375;
+    const scale=this.baseScale * (animationId === 'combat' ? 0.75 : 0.5);
+    this.sprite.setOrigin(0.5,pivot).setScale(scale);
+    this.currentAnimation=animationId;
+    this.sprite.play(key, true);
+    if (this.actionState.activeAction && !animation.loop) {
+      this.sprite.once(ANIMATION_COMPLETE_EVENT, this.onActionComplete, this);
+    }
+    this.depthManager.apply(this.sprite,this.y,'actor');
     return {changed:true,skinId:id};
   }
 
