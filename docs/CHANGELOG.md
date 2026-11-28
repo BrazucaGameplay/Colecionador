@@ -1,3 +1,11 @@
+## 2.13.52 — correção da troca de skin ao desequipar a Donzela Slime (28/11/2026)
+
+- Causa identificada: ao remover a carta Donzela Slime, a interface solicitava voltar para Skin Original, mas o renderer recusava a troca enquanto uma ação (por exemplo, Combate) estivesse ativa. O retorno era ignorado e a Skin 2 permanecia visualmente equipada.
+- Corrigido o renderer para guardar a troca solicitada e aplicá-la automaticamente quando a ação terminar ou for cancelada; a seleção e a persistência não ficam presas na Skin 2.
+- Adicionado teste de integração para cobrir a solicitação de troca durante combate e a aplicação após a conclusão da ação.
+- A regra de inicialização permanece: Skin 2 exige a carta Donzela Slime equipada; sem ela, o jogo inicia com Skin Original.
+- Versão PATCH: 2.13.51 → 2.13.52.
+
 ## 2.13.51 — documentação da validação final da Skin 02 (28/11/2026)
 
 - Registrada a confirmação do usuário de que Parado, Corrida, Combate e Morte da Skin 02 foram testadas no Android e estão finalizadas.
