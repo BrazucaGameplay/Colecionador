@@ -6,7 +6,7 @@ const entries = await readdir(directory);
 const files = entries.filter(name => name.endsWith('.json')).sort();
 const portraitName = 'perfilSkin1.webp';
 const portrait = await readFile(path.join(directory, portraitName));
-if (portrait.toString('ascii', 0, 4) !== 'RIFF' || portrait.toString('ascii', 8, 12) !== 'WEBP') throw new Error('Retrato da Skin 02 deve ser um WebP válido: ' + portraitName');
+if (portrait.toString('ascii', 0, 4) !== 'RIFF' || portrait.toString('ascii', 8, 12) !== 'WEBP') throw new Error('Retrato da Skin 02 deve ser um WebP válido: ' + portraitName);
 if (entries.some(name => ['perfil.png', 'perfil.webp', 'perfilskin2.webp'].includes(name))) throw new Error('Retrato legado encontrado; use somente ' + portraitName + '.');
 const skin01Directory = path.resolve(directory, '../skin_01');
 const skin01Portrait = await readFile(path.join(skin01Directory, portraitName));

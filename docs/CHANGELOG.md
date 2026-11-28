@@ -1,3 +1,8 @@
+## 2.13.35 — correção da validação dos retratos WebP (28/11/2026)
+
+- Corrigida a concatenação da mensagem de erro no validador dos retratos WebP das duas skins; a falha da 2.13.34 era sintática no script de validação.
+- Versão PATCH: 2.13.34 → 2.13.35.
+
 ## 2.13.34 — correção da expectativa do teste de retrato HUD (28/11/2026)
 
 - Corrigida a expectativa do teste de integração do retrato HUD para o novo caminho `skin_01/perfilSkin1.webp`; a falha era uma referência antiga no próprio teste, não no runtime.
