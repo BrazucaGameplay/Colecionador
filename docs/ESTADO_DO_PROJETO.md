@@ -3,10 +3,17 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.13.56  
-**Atualizado em:** 28/11/2026 (integração estrutural da transformação Skin 2 como habilidade manual da Donzela Slime)
+**Versão do código-base consultado:** 2.13.57  
+**Atualizado em:** 28/11/2026 (correção da população global de slimes e troca de skin durante ações)
 
 > Este documento descreve o estado presente. O histórico de mudanças fica em [CHANGELOG.md](CHANGELOG.md); decisões especializadas e contratos ficam nos documentos próprios. O código e os testes da `main` prevalecem sobre descrições antigas.
+
+## Atualização 2.13.57 — população de slimes e troca de skin corrigidas
+
+- **Implementado:** população global da ilha limitada a sete slimes vivos. O limite anterior de 100 permitia que o spawner preenchesse a tela com monstros repetidos.
+- **Implementado:** troca entre Skin 1 e Skin 2 é imediata mesmo durante ações contínuas; o renderer troca o atlas mantendo a ação atual, em vez de aguardar um evento de conclusão que pode nunca ocorrer em animações em loop.
+- **Testes de regressão:** limite de sete slimes e troca de skin durante ação contínua.
+- **Ainda precisa de validação física:** conferir a densidade visual e alternar Skin 2/1 no Android durante movimento e combate.
 
 ## Atualização 2.13.56 — transformação Skin 2 integrada às habilidades da Donzela Slime
 
