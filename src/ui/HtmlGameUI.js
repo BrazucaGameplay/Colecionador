@@ -155,7 +155,8 @@ export default class HtmlGameUI {
     this.activePanel = panel;
     shade.append(panel.node);
     this.root.append(shade);
-    if (!previousPanel) this.onPanelVisibilityChange(true);
+    // Every replacement is a modal ownership boundary: discard world pointers even when a panel was already open.
+    this.onPanelVisibilityChange(true);
     panel.refresh();
   }
 

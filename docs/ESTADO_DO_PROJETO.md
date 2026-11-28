@@ -3,7 +3,7 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.13.22  
+**Versão do código-base consultado:** 2.13.23  
 **Atualizado em:** 28/11/2026 (navegação contextual dos painéis e retrato WebP da Skin 02)
 
 > Este documento descreve o estado presente. O histórico de mudanças fica em [CHANGELOG.md](CHANGELOG.md); decisões especializadas e contratos ficam nos documentos próprios. O código e os testes da `main` prevalecem sobre descrições antigas.
@@ -25,7 +25,7 @@
 - Skin 01 e Skin 02 com atlas PNG/JSON; Skin 01 mantém retrato PNG e Skin 02 usa retrato WebP `public/assets/characters/sprites/skin_2/perfil.webp`, validado pelo pipeline.
 - Combate de ação, ataque automático do jogador, combate dos monstros, progressão, experiência, níveis, atributos, vida e energia. Habilidades automáticas são fornecidas exclusivamente pelas cartas de waifu equipadas.
 - SaveManager, WorldBootstrap, CameraController e GameSystemsBootstrap separados. Configuração central em `src/core/config/`; carregamento e pré-carregadores em `src/core/lifecycle/`.
-- HUD e painéis HTML. O Perfil tem três páginas: Personagem, Status e Equipamento de Cartas; a navegação entre painéis preserva a chave, página e slot de origem, e a substituição de um painel por outro é atômica para não alternar indevidamente a visibilidade do overlay no controlador de toque; o enquadramento do retrato é adaptativo. A tela de equipamento mostra exclusivamente três espaços verticais de cartas 2:3, sem lista paralela. Cada espaço vazio abre o Bestiário em modo de seleção de instâncias adquiridas ainda não equipadas; escolher uma carta equipa no espaço solicitado, salva e retorna ao Perfil. REMOVER permanece nos espaços ocupados. O Perfil possui X, Voltar e navegação por deslize. O menu principal usa uma moldura vetorial SVG dedicada, com borda inferior contínua e ornamentos completos; o layout responsivo preserva a proporção e mantém o controle FPS compacto fora do eixo central do botão global inferior.
+- HUD e painéis HTML. O Perfil tem três páginas: Personagem, Status e Equipamento de Cartas; a navegação entre painéis preserva a chave, página e slot de origem, e a substituição de um painel por outro é atômica e bloqueia explicitamente a entrada do mundo durante toda a permanência do modal, limpando ponteiros em cada transição; o retrato mantém a proporção intrínseca da imagem com `object-fit: contain`. A tela de equipamento mostra exclusivamente três espaços verticais de cartas 2:3, sem lista paralela. Cada espaço vazio abre o Bestiário em modo de seleção de instâncias adquiridas ainda não equipadas; escolher uma carta equipa no espaço solicitado, salva e retorna ao Perfil. REMOVER permanece nos espaços ocupados. O Perfil possui X, Voltar e navegação por deslize. O menu principal usa uma moldura vetorial SVG dedicada, com borda inferior contínua e ornamentos completos; o layout responsivo preserva a proporção e mantém o controle FPS compacto fora do eixo central do botão global inferior.
 - CI executa auditoria de dependências, testes, build e verificações de assets/versão.
 
 ### Sistema de waifus e drops — primeira aquisição funcional (2.12.0)
@@ -37,11 +37,12 @@
 - A origem principal das ilustrações de waifus continua no repositório separado. A integração de equipamento e habilidade automática está implementada; presentes, evolução de nível e passivas ainda não foram implementados.
 - Documento de referência: [Arquitetura do sistema de waifus](ARQUITETURA_DO_SISTEMA_DE_WAIFUS.md).
 
-## Atualização 2.13.22 — painéis e retrato da Skin 02
+## Atualização 2.13.23 — bloqueio de input dos modais e proporção do retrato
 
 - O histórico dos painéis passa a guardar o contexto completo (painel, página e slot), permitindo que Voltar restaure o Equipamento de Cartas em vez de reiniciar o Perfil.
-- A substituição de um painel aberto por outro deixa de simular fechamento e reabertura do overlay; a integração com o controlador de toque recebe somente mudanças reais entre mundo e modal.
-- O catálogo da Skin 02 aponta para `perfil.webp`; a validação confirma a assinatura WebP e rejeita a permanência do retrato PNG antigo.
+- A substituição de painel continua atômica, mas cada abertura/troca agora informa explicitamente ao TouchInputController que a entrada do mundo está bloqueada; o fechamento libera o mundo e limpa os ponteiros novamente.
+- O controlador ignora pointerdown/move/up enquanto qualquer modal estiver aberto, impedindo gestos iniciados no painel de contaminarem a próxima pinça.
+- O catálogo da Skin 02 aponta para `perfil.webp`; a validação confirma a assinatura WebP e rejeita a permanência do retrato PNG antigo. O CSS do retrato do Perfil usa `object-fit: contain`, sem deformar a proporção natural 899 × 1080 do WebP.
 - A validação automatizada de comportamento do histórico cobre restauração da página e do slot. Os testes de pré-carregamento e de contrato do SkinManager também apontam para o retrato WebP.
 
 ## O que falta ou não está confirmado
@@ -65,7 +66,7 @@
 
 ## Arquitetura atual
 
-A estrutura 2.13.21 separa configuração (`core/config`), carregamento (`core/lifecycle`), combate, movimento e progressão (`systems/combat`, `systems/movement`, `systems/progression`) e estilos (`ui/styles`). Os estilos HTML da interface e da tela de carregamento estão ambos em `ui/styles/`. Sistemas especializados de monstros, câmera, input, persistência e waifus permanecem em subpastas próprias. Os assets existentes foram preservados.
+A estrutura 2.13.23 separa configuração (`core/config`), carregamento (`core/lifecycle`), combate, movimento e progressão (`systems/combat`, `systems/movement`, `systems/progression`) e estilos (`ui/styles`). Os estilos HTML da interface e da tela de carregamento estão ambos em `ui/styles/`. Sistemas especializados de monstros, câmera, input, persistência e waifus permanecem em subpastas próprias. Os assets existentes foram preservados.
 
 | Área | Implementação atual |
 |---|---|

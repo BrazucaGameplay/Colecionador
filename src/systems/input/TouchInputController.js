@@ -27,6 +27,7 @@ export default class TouchInputController {
     this.clampCamera = clampCamera;
     this.pointers = new Map();
     this.gesture = null;
+    this.inputBlocked = false;
 
     scene.input.addPointer(1);
     scene.input.on('pointerdown', this.onPointerDown, this);
@@ -61,7 +62,7 @@ export default class TouchInputController {
   }
 
   onPointerDown(pointer) {
-    if (this.isUiPointer?.(pointer.x, pointer.y)) return;
+    if (this.inputBlocked || this.isUiPointer?.(pointer.x, pointer.y)) return;
     this.pointers.set(pointer.id, {
       x: pointer.x,
       y: pointer.y,
@@ -85,6 +86,7 @@ export default class TouchInputController {
   }
 
   onPointerMove(pointer) {
+    if (this.inputBlocked) return;
     const point = this.pointers.get(pointer.id);
     if (!point) return;
 
@@ -143,6 +145,13 @@ export default class TouchInputController {
    * Called when an overlay changes interaction ownership, so a pointer that
    * began on the world cannot survive the modal transition.
    */
+  setInputBlocked(blocked) {
+    this.inputBlocked = Boolean(blocked);
+    // Clear on opening, closing, and every panel replacement.
+    this.cancelActiveGesture();
+    return this.inputBlocked;
+  }
+
   cancelActiveGesture() {
     const hadActiveGesture = this.pointers.size > 0 || this.gesture !== null;
     this.pointers.clear();
@@ -151,6 +160,7 @@ export default class TouchInputController {
   }
 
   onPointerUp(pointer) {
+    if (this.inputBlocked) return;
     const point = this.pointers.get(pointer.id);
     if (!point) return;
 
@@ -187,6 +197,7 @@ export default class TouchInputController {
     this.scene.input.off('pointerupoutside', this.onPointerUp, this);
     this.pointers.clear();
     this.gesture = null;
+    this.inputBlocked = true;
     this.scene = null;
     this.camera = null;
     this.onTap = null;

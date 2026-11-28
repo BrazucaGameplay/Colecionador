@@ -444,8 +444,9 @@
   display: block;
   max-width: none;
   max-height: none;
-  object-fit: fill;
-  object-position: 0 0;
+  /* Never stretch profile artwork to the frame's aspect ratio. */
+  object-fit: contain;
+  object-position: center;
   pointer-events: none;
 }
 

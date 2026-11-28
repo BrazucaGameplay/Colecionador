@@ -1,3 +1,11 @@
+## 2.13.23 — Bloqueio explícito de input nos modais e proporção do retrato (28/11/2026)
+
+- Corrigida a transição Perfil → Bestiário: toda abertura e substituição de painel bloqueia explicitamente a entrada do mundo e limpa ponteiros/gestos pendentes.
+- Fechar o último painel libera a entrada do mundo e limpa novamente o estado de toque; o controlador ignora pointerdown/move/up enquanto o modal está aberto.
+- Corrigido o CSS do retrato vertical: `object-fit: fill` foi substituído por `contain`, preservando a proporção intrínseca do WebP (899 × 1080).
+- Incluídos testes para abertura, troca e fechamento de modais com nova pinça após retorno ao mundo, além da proporção do retrato.
+- Versão PATCH: 2.13.22 → 2.13.23.
+
 ## 2.13.22 — Auditoria de referências do retrato WebP (28/11/2026)
 
 - Atualizados os testes de pré-carregamento HTML e do contrato do SkinManager para o retrato WebP da Skin 02.

@@ -151,3 +151,28 @@ test('zoom máximo permite ampliar até 0.6x e bloqueia além desse limite', () 
   assert.equal(f.camera.zoom, 0.6);
   f.controller.destroy();
 });
+
+
+test('modal bloqueia entrada de mundo e limpa ponteiros em toda transição', () => {
+  const f = createController();
+  f.input.emit('pointerdown', { id: 1, x: 100, y: 100 });
+  assert.equal(f.controller.pointers.size, 1);
+  f.controller.setInputBlocked(true);
+  assert.equal(f.controller.pointers.size, 0);
+  assert.equal(f.controller.gesture, null);
+
+  f.input.emit('pointerdown', { id: 1, x: 100, y: 100 });
+  f.input.emit('pointerdown', { id: 2, x: 200, y: 100 });
+  f.input.emit('pointermove', { id: 2, x: 260, y: 100 });
+  assert.equal(f.controller.pointers.size, 0);
+  assert.equal(f.camera.zoom, 0.4);
+
+  f.controller.setInputBlocked(true);
+  assert.equal(f.controller.pointers.size, 0);
+  f.controller.setInputBlocked(false);
+  f.input.emit('pointerdown', { id: 1, x: 100, y: 100 });
+  f.input.emit('pointerdown', { id: 2, x: 200, y: 100 });
+  f.input.emit('pointermove', { id: 2, x: 250, y: 100 });
+  assert.equal(f.camera.zoom, 0.6);
+  f.controller.destroy();
+});

@@ -23,6 +23,20 @@ test('encaixe preserva a proporção e mantém o conteúdo alfa dentro do frame'
   assert.ok(layout.top + 1180 * scaleY <= 360);
 });
 
+test('retrato WebP 899x1080 mantém sua proporção natural no frame do Perfil', () => {
+  const layout = calculateContainLayout(
+    899, 1080,
+    { left: 0, top: 0, right: 899, bottom: 1080 },
+    500, 700
+  );
+  assert.ok(layout);
+  assert.ok(Math.abs(layout.width / layout.height - 899 / 1080) < 1e-9);
+  const css = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
+  const portraitRule = css.match(/\.html-game-ui__panel--vertical \.html-game-ui__profile-portrait\s*\{([^}]*)\}/s)?.[1] || '';
+  assert.match(portraitRule, /object-fit:\s*contain/);
+  assert.doesNotMatch(portraitRule, /object-fit:\s*fill/);
+});
+
 test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações reais do Player', () => {
   const dom = installFakeDom();
   try {
