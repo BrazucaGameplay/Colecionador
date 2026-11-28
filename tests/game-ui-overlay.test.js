@@ -4,6 +4,17 @@ import HtmlGameUI from '../src/ui/HtmlGameUI.js';
 import TouchInputController from '../src/systems/input/TouchInputController.js';
 import { installFakeDom, findByClass } from './helpers/fake-dom.js';
 
+class NativePointerTarget {
+  constructor() { this.listeners = new Map(); this.captured = new Set(); this.rect = { left: 0, top: 0, width: 960, height: 540 }; }
+  addEventListener(name, callback, capture) { this.listeners.set(name, { callback, capture }); }
+  removeEventListener(name, callback, capture) { const e = this.listeners.get(name); if (e?.callback === callback && e.capture === capture) this.listeners.delete(name); }
+  getBoundingClientRect() { return this.rect; }
+  setPointerCapture(id) { this.captured.add(id); }
+  hasPointerCapture(id) { return this.captured.has(id); }
+  releasePointerCapture(id) { this.captured.delete(id); }
+  emit(name, p) { this.listeners.get(name)?.callback({ pointerId: p.id, clientX: p.x, clientY: p.y, target: p.target, preventDefault() {} }); }
+}
+
 test('retrato HUD é clicável, atualiza fallback e bloqueia apenas sua região', () => {
   const dom = installFakeDom();
   try {
@@ -173,11 +184,10 @@ test('menu abre painéis informativos e o toque fora ou o X fecha o overlay', ()
 test('transição de painel cancela ponteiros antigos e libera o zoom ao fechar', () => {
   const dom = installFakeDom();
   try {
-    const listeners = new Map();
-    const input = { addPointer() {}, on(name, callback, context) { listeners.set(name, { callback, context }); }, off(name) { listeners.delete(name); }, emit(name, pointer) { const entry = listeners.get(name); entry?.callback.call(entry.context, pointer); } };
+    const input = new NativePointerTarget();
     const camera = { zoom: 0.4, scrollX: 0, scrollY: 0, stopFollow() {}, setZoom(value) { this.zoom = value; }, getWorldPoint(x, y) { return { x: this.scrollX + x / this.zoom, y: this.scrollY + y / this.zoom }; } };
     let ui;
-    const touchInput = new TouchInputController({ input }, {
+    const touchInput = new TouchInputController({ scale: { width: 960, height: 540 }, inputElement: input }, {
       camera, getMinZoom: () => 0.2, maxZoom: 0.6,
       isUiPointer: (x, y) => ui?.isUiPointer(x, y) || false
     });
@@ -209,20 +219,14 @@ test('transição de painel cancela ponteiros antigos e libera o zoom ao fechar'
 test('fluxo real Perfil → Equipamento → EQUIPAR → seleção → retorno libera o zoom', () => {
   const dom = installFakeDom();
   try {
-    const listeners = new Map();
-    const input = {
-      addPointer() {},
-      on(name, callback, context) { listeners.set(name, { callback, context }); },
-      off(name) { listeners.delete(name); },
-      emit(name, pointer) { const entry = listeners.get(name); entry?.callback.call(entry.context, pointer); }
-    };
+    const input = new NativePointerTarget();
     const camera = {
       zoom: 0.4, scrollX: 0, scrollY: 0,
       stopFollow() {}, setZoom(value) { this.zoom = value; },
       getWorldPoint(x, y) { return { x: this.scrollX + x / this.zoom, y: this.scrollY + y / this.zoom }; }
     };
     let ui;
-    const touchInput = new TouchInputController({ input }, {
+    const touchInput = new TouchInputController({ scale: { width: 960, height: 540 }, inputElement: input }, {
       camera, getMinZoom: () => 0.2, maxZoom: 0.6,
       isUiPointer: (x, y) => ui?.isUiPointer(x, y) || false
     });
@@ -258,6 +262,18 @@ test('fluxo real Perfil → Equipamento → EQUIPAR → seleção → retorno li
     input.emit('pointerdown', { id: 2, x: 200, y: 100 });
     input.emit('pointermove', { id: 2, x: 250, y: 100 });
     assert.equal(camera.zoom, 0.6, 'zoom retorna ao funcionamento após fechar todos os painéis');
+    input.emit('pointerup', { id: 2, x: 250, y: 100 });
+    input.emit('pointerup', { id: 1, x: 100, y: 100 });
+    camera.zoom = 0.4;
+    for (let cycle = 0; cycle < 3; cycle += 1) {
+      input.emit('pointerdown', { id: 3, x: 100, y: 100 });
+      input.emit('pointerdown', { id: 4, x: 200, y: 100 });
+      input.emit('pointermove', { id: 4, x: 260, y: 100 });
+      assert.equal(camera.zoom, 0.6, 'a pinça deve continuar funcionando após ciclos sucessivos');
+      input.emit('pointerup', { id: 4, x: 260, y: 100 });
+      input.emit('pointerup', { id: 3, x: 100, y: 100 });
+      camera.zoom = 0.4;
+    }
 
     ui.destroy();
     touchInput.destroy();

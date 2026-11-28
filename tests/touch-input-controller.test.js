@@ -2,20 +2,20 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import TouchInputController from '../src/systems/input/TouchInputController.js';
 
-class InputEvents {
-  constructor() { this.listeners = new Map(); }
-  addPointer() {}
-  on(name, callback, context) { this.listeners.set(name, { callback, context }); }
-  off(name) { this.listeners.delete(name); }
-  emit(name, pointer) {
-    const listener = this.listeners.get(name);
-    listener?.callback.call(listener.context, pointer);
-  }
+class NativePointerTarget {
+  constructor() { this.listeners = new Map(); this.captured = new Set(); this.rect = { left: 0, top: 0, width: 960, height: 540 }; }
+  addEventListener(name, callback, capture) { this.listeners.set(name, { callback, capture }); }
+  removeEventListener(name, callback, capture) { const e = this.listeners.get(name); if (e?.callback === callback && e.capture === capture) this.listeners.delete(name); }
+  getBoundingClientRect() { return this.rect; }
+  setPointerCapture(id) { this.captured.add(id); }
+  hasPointerCapture(id) { return this.captured.has(id); }
+  releasePointerCapture(id) { this.captured.delete(id); }
+  emit(name, p) { this.listeners.get(name)?.callback({ pointerId: p.id, clientX: p.x, clientY: p.y, target: p.target, preventDefault() {} }); }
 }
 
 function createController({ isUiPointer = () => false } = {}) {
-  const input = new InputEvents();
-  const scene = { input };
+  const input = new NativePointerTarget();
+  const scene = { scale: { width: 960, height: 540 }, inputElement: input };
   const camera = {
     zoom: 0.4, scrollX: 0, scrollY: 0, stopped: 0,
     stopFollow() { this.stopped += 1; },
@@ -177,6 +177,56 @@ test('modal cancela gestos na abertura e hit-testing libera o zoom após fechar'
   f.input.emit('pointerdown', { id: 2, x: 200, y: 100 });
   f.input.emit('pointermove', { id: 2, x: 250, y: 100 });
   assert.equal(f.camera.zoom, 0.6, 'pinça funciona imediatamente após a interface deixar de ser modal');
+  f.controller.destroy();
+});
+
+test('captura nativa é registrada em capture phase e suporta vários ciclos de pinça', () => {
+  const f = createController();
+  assert.equal(f.input.listeners.get('pointerdown').capture, true);
+  for (let cycle = 0; cycle < 4; cycle += 1) {
+    f.input.emit('pointerdown', { id: 11, x: 100, y: 100 });
+    f.input.emit('pointerdown', { id: 12, x: 200, y: 100 });
+    f.input.emit('pointermove', { id: 12, x: 250, y: 100 });
+    assert.equal(f.camera.zoom, 0.6);
+    f.input.emit('pointerup', { id: 12, x: 250, y: 100 });
+    f.input.emit('pointerup', { id: 11, x: 100, y: 100 });
+    f.camera.zoom = 0.4;
+  }
+  f.controller.destroy();
+  assert.equal(f.input.listeners.size, 0, 'destroy remove todos os listeners nativos');
+});
+
+test('coordenadas CSS são convertidas para a resolução lógica do jogo', () => {
+  const f = createController();
+  f.input.rect = { left: 10, top: 20, width: 480, height: 270 };
+  f.input.emit('pointerdown', { id: 1, x: 60, y: 70 });
+  f.input.emit('pointerup', { id: 1, x: 60, y: 70 });
+  assert.deepEqual(f.taps, [[100, 100]]);
+  f.controller.destroy();
+});
+
+test('captura nativa em capture phase suporta vários ciclos de pinça', () => {
+  const f = createController();
+  assert.equal(f.input.listeners.get('pointerdown').capture, true);
+  for (let cycle = 0; cycle < 4; cycle += 1) {
+    f.input.emit('pointerdown', { id: 11, x: 100, y: 100 });
+    f.input.emit('pointerdown', { id: 12, x: 200, y: 100 });
+    f.input.emit('pointermove', { id: 12, x: 250, y: 100 });
+    assert.equal(f.camera.zoom, 0.6);
+    f.input.emit('pointerup', { id: 12, x: 250, y: 100 });
+    f.input.emit('pointerup', { id: 11, x: 100, y: 100 });
+    f.camera.zoom = 0.4;
+  }
+  f.controller.destroy();
+  assert.equal(f.input.listeners.size, 0);
+});
+
+test('coordenadas CSS são convertidas para a resolução lógica', () => {
+  const f = createController();
+  f.input.rect = { left: 10, top: 20, width: 480, height: 270 };
+  f.input.emit('pointerdown', { id: 1, x: 60, y: 70 });
+  f.input.emit('pointerup', { id: 1, x: 60, y: 70 });
+  assert.deepEqual(f.taps, [[100, 100]]);
   f.controller.destroy();
 });
 

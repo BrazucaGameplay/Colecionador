@@ -2,6 +2,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import GameSystemsBootstrap from '../src/core/lifecycle/GameSystemsBootstrap.js';
 
+class NativePointerTarget {
+  constructor() { this.listeners = new Map(); this.captured = new Set(); this.rect = { left: 0, top: 0, width: 960, height: 540 }; }
+  addEventListener(name, callback, capture) { this.listeners.set(name, { callback, capture }); }
+  removeEventListener(name, callback, capture) { const e = this.listeners.get(name); if (e?.callback === callback && e.capture === capture) this.listeners.delete(name); }
+  getBoundingClientRect() { return this.rect; }
+  setPointerCapture(id) { this.captured.add(id); }
+  hasPointerCapture(id) { return this.captured.has(id); }
+  releasePointerCapture(id) { this.captured.delete(id); }
+  emit(name, p) { this.listeners.get(name)?.callback({ pointerId: p.id, clientX: p.x, clientY: p.y, target: p.target, preventDefault() {} }); }
+}
+
 function displayObject() {
   return {
     visible: true,
@@ -18,11 +29,12 @@ function displayObject() {
 }
 
 function harness() {
-  const inputHandlers = new Map();
+  const inputElement = new NativePointerTarget();
   const scaleHandlers = new Map();
   const marker = displayObject();
   const monitorLayer = displayObject();
   const scene = {
+    inputElement,
     navigation: {
       width: 1000,
       height: 1000,
@@ -42,11 +54,6 @@ function harness() {
       on: (event, callback, context) => scaleHandlers.set(event, { callback, context }),
       off: event => scaleHandlers.delete(event)
     },
-    input: {
-      addPointer() {},
-      on: (event, callback, context) => inputHandlers.set(event, { callback, context }),
-      off: event => inputHandlers.delete(event)
-    }
   };
   const player = {
     x: 100, y: 100, speed: 200, alive: true, moving: false, level: 1, experience: 0, statPoints: 0,
@@ -77,7 +84,7 @@ function harness() {
     handleManualPan: () => cameraCalls.push(['pan']),
     followPlayer: options => cameraCalls.push(['follow', options])
   };
-  return { scene, player, target, monsterManager, characterRenderer, camera, cameraController, inputHandlers, scaleHandlers, marker, monitorLayer, attacks, actions, cameraCalls };
+  return { scene, player, target, monsterManager, characterRenderer, camera, cameraController, inputHandlers: inputElement.listeners, inputElement, scaleHandlers, marker, monitorLayer, attacks, actions, cameraCalls };
 }
 
 test('bootstrap conecta combate, progressão e tap-to-move e libera listeners ao encerrar', () => {
@@ -95,7 +102,7 @@ test('bootstrap conecta combate, progressão e tap-to-move e libera listeners ao
 
   assert.equal(bootstrap.initialized, true);
   assert.equal(systems.movement, f.scene.movement);
-  assert.equal(f.inputHandlers.size, 5);
+  assert.equal(f.inputHandlers.size, 4, 'quatro eventos nativos são registrados no contêiner em fase de captura');
   assert.equal(f.cameraCalls[0][0], 'hud');
 
   f.scene.combat.update(0);
@@ -107,10 +114,8 @@ test('bootstrap conecta combate, progressão e tap-to-move e libera listeners ao
   assert.deepEqual(levelUps, [2]);
   assert.equal(f.player.statPoints, 3);
 
-  const down = f.inputHandlers.get('pointerdown');
-  const up = f.inputHandlers.get('pointerup');
-  down.callback.call(down.context, { id: 1, x: 40, y: 60 });
-  up.callback.call(up.context, { id: 1, x: 40, y: 60 });
+  f.inputElement.emit('pointerdown', { id: 1, x: 40, y: 60 });
+  f.inputElement.emit('pointerup', { id: 1, x: 40, y: 60 });
   assert.deepEqual(f.scene.movement.destination, { x: 240, y: 360 });
   assert.equal(f.marker.visible, true);
   assert.ok(f.cameraCalls.some(call => call[0] === 'follow' && call[1]?.smoothReturn === true));

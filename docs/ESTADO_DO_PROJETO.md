@@ -3,10 +3,14 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.13.26  
-**Atualizado em:** 28/11/2026 (input de toque derivado do painel ativo e fluxo de seleção de waifu)
+**Versão do código-base consultado:** 2.13.27  
+**Atualizado em:** 28/11/2026 (captura nativa de ponteiros e fluxo de seleção de waifu)
 
 > Este documento descreve o estado presente. O histórico de mudanças fica em [CHANGELOG.md](CHANGELOG.md); decisões especializadas e contratos ficam nos documentos próprios. O código e os testes da `main` prevalecem sobre descrições antigas.
+
+## Atualização 2.13.27 — captura de toque independente do Phaser
+
+A entrada de toque deixou de depender do Input Manager do Phaser. `TouchInputController` recebe Pointer Events nativos no contêiner `#game`, em fase de captura, antes que handlers dos painéis HTML interrompam a propagação. O painel ativo continua bloqueando interações do mundo por hit-testing. A captura é liberada em `pointerup`, `pointercancel` e `destroy`. A recuperação do zoom após a navegação Perfil → Equipamento → EQUIPAR → seleção ainda exige validação física nesta versão; o build automatizado não comprova o comportamento no Android.
 
 ## Resumo executivo
 
@@ -20,7 +24,7 @@
 - Cenas Boot, Preload, Menu, Game e GameUI.
 - Uma ilha circular jogável de 4096 × 4096, terreno em imagem única, oceano, vegetação e objetos independentes.
 - Navegação por máscara alfa pré-calculada, grade caminhável e cache IndexedDB; obstáculos e spawn de monstros.
-- Controles exclusivamente por toque: toque define destino, arraste move a câmera e pinça altera o zoom. Zoom atual: mínimo 0.2×, inicial 0.4×, máximo 0.6×. O controlador de toque limpa gestos na abertura do modal e usa o hit-testing do painel HTML ativo como fonte única para filtrar toques; não mantém bloqueio persistente entre transições.
+- Controles exclusivamente por toque: toque define destino, arraste move a câmera e pinça altera o zoom. Zoom atual: mínimo 0.2×, inicial 0.4×, máximo 0.6×. O controlador captura Pointer Events nativos na fase de captura do contêiner DOM do jogo, converte coordenadas para a escala lógica do Phaser e usa hit-testing do painel HTML ativo para filtrar gestos; captura e ponteiros são liberados em pointerup, pointercancel e destroy.
 - Player lógico, adaptador de corpo, renderização 2D, quatro animações por skin e oito direções.
 - Skin 01 e Skin 02 com atlas PNG/JSON; Skin 01 mantém retrato PNG e Skin 02 usa retrato WebP `public/assets/characters/sprites/skin_2/perfil.webp`, validado pelo pipeline.
 - Combate de ação, ataque automático do jogador, combate dos monstros, progressão, experiência, níveis, atributos, vida e energia. Habilidades automáticas são fornecidas exclusivamente pelas cartas de waifu equipadas.

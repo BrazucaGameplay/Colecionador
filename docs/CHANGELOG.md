@@ -1,3 +1,11 @@
+## 2.13.27 — captura nativa de ponteiros no contêiner do jogo (28/11/2026)
+
+- Substituída a dependência dos eventos de ponteiro do Phaser por captura de Pointer Events nativos no contêiner DOM do jogo, em fase de captura.
+- A captura no contêiner acompanha o ciclo completo dos dedos mesmo quando os eventos começam em elementos HTML sobrepostos ao canvas; a UI modal continua filtrada pelo hit-testing.
+- Coordenadas de tela são convertidas para a resolução lógica do Phaser, e a captura de ponteiro é liberada em pointerup, pointercancel e encerramento do controlador.
+- Testes de input, bootstrap e integração do fluxo de equipamento foram migrados para simular eventos nativos no contêiner, incluindo ciclos sucessivos de pinça.
+- Versão PATCH: 2.13.26 → 2.13.27.
+
 ## 2.13.26 — validação do listener de cancelamento (28/11/2026)
 
 - Atualizado o teste de ciclo de vida do GameSystemsBootstrap para contabilizar o novo listener `pointercancel`, mantendo a verificação de remoção de todos os listeners no destroy.
