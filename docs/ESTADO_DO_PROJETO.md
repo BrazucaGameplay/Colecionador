@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.13.31  
-**Atualizado em:** 28/11/2026 (zoom validado no Android e retrato do Perfil simplificado)
+**Versão do código-base consultado:** 2.13.32  
+**Atualizado em:** 28/11/2026 (princípio asset-first e padrão de retratos documentados)
 
 > Este documento descreve o estado presente. O histórico de mudanças fica em [CHANGELOG.md](CHANGELOG.md); decisões especializadas e contratos ficam nos documentos próprios. O código e os testes da `main` prevalecem sobre descrições antigas.
 
@@ -29,7 +29,7 @@ A entrada de toque deixou de depender do Input Manager do Phaser. `TouchInputCon
 - Skin 01 e Skin 02 com atlas PNG/JSON; Skin 01 mantém retrato PNG e Skin 02 usa retrato WebP `public/assets/characters/sprites/skin_2/perfil.webp`, validado pelo pipeline.
 - Combate de ação, ataque automático do jogador, combate dos monstros, progressão, experiência, níveis, atributos, vida e energia. Habilidades automáticas são fornecidas exclusivamente pelas cartas de waifu equipadas.
 - SaveManager, WorldBootstrap, CameraController e GameSystemsBootstrap separados. Configuração central em `src/core/config/`; carregamento e pré-carregadores em `src/core/lifecycle/`.
-- HUD e painéis HTML. O Perfil tem três páginas: Personagem, Status e Equipamento de Cartas; a navegação entre painéis preserva a chave, página e slot de origem, e a substituição de um painel por outro é atômica; o painel ativo filtra toques do mundo por hit-testing, enquanto o controlador cancela gestos que atravessam a abertura do modal; o retrato usa uma única geometria responsiva e `object-fit: contain`; o dimensionamento é nativo do CSS, sem cálculo de limites alfa em JavaScript. A tela de equipamento mostra exclusivamente três espaços verticais de cartas 2:3, sem lista paralela. Cada espaço vazio abre o Bestiário em modo de seleção de instâncias adquiridas ainda não equipadas; escolher uma carta equipa no espaço solicitado, salva e retorna ao Perfil. REMOVER permanece nos espaços ocupados. O Perfil possui X, Voltar e navegação por deslize. O menu principal usa uma moldura vetorial SVG dedicada, com borda inferior contínua e ornamentos completos; o layout responsivo preserva a proporção e mantém o controle FPS compacto fora do eixo central do botão global inferior.
+- HUD e painéis HTML. O Perfil tem três páginas: Personagem, Status e Equipamento de Cartas; a navegação entre painéis preserva a chave, página e slot de origem, e a substituição de um painel por outro é atômica; o painel ativo filtra toques do mundo por hit-testing, enquanto o controlador cancela gestos que atravessam a abertura do modal; o retrato usa um componente compartilhado; a inspeção confirmou que os arquivos atuais têm canvases diferentes. A correção visual deve padronizar os assets no padrão documentado, sem criar exceções por skin. A tela de equipamento mostra exclusivamente três espaços verticais de cartas 2:3, sem lista paralela. Cada espaço vazio abre o Bestiário em modo de seleção de instâncias adquiridas ainda não equipadas; escolher uma carta equipa no espaço solicitado, salva e retorna ao Perfil. REMOVER permanece nos espaços ocupados. O Perfil possui X, Voltar e navegação por deslize. O menu principal usa uma moldura vetorial SVG dedicada, com borda inferior contínua e ornamentos completos; o layout responsivo preserva a proporção e mantém o controle FPS compacto fora do eixo central do botão global inferior.
 - CI executa auditoria de dependências, testes, build e verificações de assets/versão.
 
 ### Sistema de waifus e drops — primeira aquisição funcional (2.12.0)
@@ -59,11 +59,13 @@ A entrada de toque deixou de depender do Input Manager do Phaser. `TouchInputCon
 - Valores passivos da Donzela Slime ainda não foram definidos; seu campo permanece vazio, sem bônus inventados. Apenas a habilidade ativa Gosma Azul está cadastrada (projétil, dano 10, recarga 10 s).
 - Sistemas de vínculos, presentes, inventário visual completo e casa. O catálogo do bestiário usa Slime como primeira entrada e a galeria HTML compartilhada está integrada; descoberta persistente e conteúdo Boss ainda faltam. As outras dez cartas estão apenas arquivadas, sem registro de criatura.
 - Catálogo/carregador de ilhas, conexões, pontes, portais e transições entre ilhas.
-- Ajuste visual final do enquadramento do retrato no Android, caso a inspeção após esta versão ainda indique necessidade; zoom por pinça já validado pelo usuário.
+- Preparar/substituir os retratos de todas as skins no padrão 1200 × 1575 px (16:21), WebP com transparência, composição centralizada e escala visual consistente; validar visualmente no Android. Zoom por pinça já validado pelo usuário.
 - Build nativo/APK, instalação e publicação na Play Store.
 - 
 
 ## Direção aprovada e vigente
+
+- Princípio de simplicidade: resolver primeiro na origem do conteúdo/asset quando isso for suficiente; não criar código, camadas ou exceções para evitar uma simples troca/padronização de arquivo. Consultar as seções 8 e 9 de `PROCESSO_OBRIGATORIO_DE_ATUALIZACAO.md`.
 
 - RPG de ação 2D com estética anime ilustrada; não usar pixel art.
 - Phaser 4 permanece como motor. A profundidade visual pode usar composição 2.5D/isométrica com assets 2D; não há decisão de migrar para motor 3D.
@@ -76,7 +78,7 @@ A entrada de toque deixou de depender do Input Manager do Phaser. `TouchInputCon
 
 ## Arquitetura atual
 
-A estrutura 2.13.31 separa configuração (`core/config`), carregamento (`core/lifecycle`), combate, movimento e progressão (`systems/combat`, `systems/movement`, `systems/progression`) e estilos (`ui/styles`). Os estilos HTML da interface e da tela de carregamento estão ambos em `ui/styles/`. Sistemas especializados de monstros, câmera, input, persistência e waifus permanecem em subpastas próprias. Os assets existentes foram preservados.
+A estrutura 2.13.32 separa configuração (`core/config`), carregamento (`core/lifecycle`), combate, movimento e progressão (`systems/combat`, `systems/movement`, `systems/progression`) e estilos (`ui/styles`). Os estilos HTML da interface e da tela de carregamento estão ambos em `ui/styles/`. Sistemas especializados de monstros, câmera, input, persistência e waifus permanecem em subpastas próprias. Os assets existentes foram preservados.
 
 | Área | Implementação atual |
 |---|---|
@@ -100,7 +102,7 @@ Não inferir conclusão visual, Android ou publicação a partir da existência 
 
 ## Próximas prioridades
 
-1. Validar visualmente no Android o novo encaixe CSS do retrato do Perfil; a correção de pinça já foi aprovada pelo usuário.
+1. Padronizar os arquivos de retrato das skins em 1200 × 1575 px (16:21), WebP com transparência, sem criar exceções de código; validar o resultado no Android.
 2. Substituir testes frágeis baseados em leitura de código por testes de comportamento nos contratos relevantes.
 3. Gerar e validar o APK nativo antes de qualquer publicação na Play Store.
 4. Planejar a segunda ilha somente após critérios e assets aprovados para a primeira transição.

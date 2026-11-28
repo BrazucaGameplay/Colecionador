@@ -58,6 +58,9 @@ Não criar abstrações vazias nem reescrever sistemas estáveis sem evidência.
 Preservar comportamento existente e justificar alterações por requisitos,
 testes ou medições.
 
+3.8 Simplicidade antes de abstrações
+A solução deve ser proporcional ao problema. Antes de criar código, verificar se uma correção direta de asset, dado ou configuração resolve a causa. Não criar ajustadores, exceções por personagem/skin, flags, camadas ou componentes para compensar assets inconsistentes. Preferir padronizar o conteúdo na origem e manter um único caminho compartilhado de apresentação. Abstrações só são justificadas por requisitos reais e recorrentes que não possam ser atendidos com a estrutura existente. Remover mecanismos obsoletos quando uma solução mais simples os substituir.
+
 4. MUNDO
 
 A direção aprovada é um conjunto de ilhas independentes, com somente uma
@@ -100,7 +103,19 @@ existe e fornece dados válidos.
 A interface pode combinar Phaser e HTML/CSS. Elementos DOM precisam de
 responsividade, acessibilidade, limpeza de eventos e testes de interação.
 O enquadramento de imagens deve respeitar dimensões intrínsecas, transparência
-e área disponível, sem pressupor proporção fixa.
+e área disponível, sem pressupor proporção fixa. Antes de criar lógica de
+ajuste, padronizar o asset quando a diferença estiver na própria composição.
+
+7.1 PADRÃO DE RETRATOS DO PERFIL
+O painel vertical tem proporção 956:1406 e reserva 74% da largura por 66% da
+altura para o retrato. Essa área resulta em proporção aproximada 0,762 (16:21).
+O padrão recomendado para todas as skins é canvas 1200 × 1575 px (16:21),
+WebP com transparência, personagem centralizado, escala visual consistente e
+margens equilibradas. O arquivo deve chegar pronto para a moldura; não criar
+CSS/JavaScript ou offsets específicos por skin para compensar canvases e
+margens diferentes. O catálogo apenas referencia cada arquivo, e o Perfil usa
+um único componente/estilo compartilhado. Conferir a composição antes da
+substituição; a recomendação não autoriza conversão automática sem inspeção.
 
 8. QUALIDADE E TESTES
 

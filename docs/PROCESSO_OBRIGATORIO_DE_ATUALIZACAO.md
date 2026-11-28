@@ -90,3 +90,38 @@ Ao terminar cada solicitação de modificação, apresentar:
 ## 7. Princípio de execução
 
 O objetivo é que cada alteração deixe o repositório coerente, versionado e em condição verificável de atualização. Trabalhar diretamente no GitHub, na branch correta, respeitando o estado real dos arquivos. Não pedir ao usuário para executar tarefas técnicas que possam ser realizadas com as ferramentas disponíveis. Não alegar que executou build, testes, auditoria ou publicação sem evidência concreta.
+
+## 8. Simplicidade e solução orientada à causa
+
+Princípio obrigatório: **resolver o problema da forma mais simples que preserve a arquitetura existente e produza o resultado correto**. Não transformar uma alteração simples de conteúdo ou asset em uma nova camada de código.
+
+Antes de implementar uma correção, seguir esta ordem:
+
+1. Reproduzir e identificar o problema e sua causa provável.
+2. Verificar se o resultado desejado pode ser obtido corrigindo, substituindo ou padronizando um asset/dado já existente.
+3. Preferir a alteração direta de asset, configuração ou conteúdo quando ela resolver integralmente o problema sem prejudicar outros usos.
+4. Alterar código somente quando o comportamento realmente exigir lógica; reutilizar a estrutura existente e manter a mudança no menor escopo possível.
+5. Criar abstrações, componentes, ajustadores, metadados especiais ou exceções por item somente quando houver requisito comprovado que não possa ser atendido pela solução simples. Registrar a justificativa e o custo de manutenção.
+
+Regras de decisão:
+- Não usar CSS ou JavaScript para compensar arquivos de imagem inconsistentes quando os próprios arquivos puderem ser padronizados.
+- Não criar regras por skin, personagem, monstro ou item para corrigir diferenças de composição que devem ser resolvidas na preparação dos assets.
+- Não adicionar novos sistemas, camadas, flags, cálculos ou dependências para evitar uma troca simples de arquivo.
+- Não manter soluções anteriores apenas porque já foram implementadas. Se uma solução mais simples e correta substituir a anterior, remover o código obsoleto e atualizar os testes/documentação.
+- Antes de editar, identificar a causa, a menor solução suficiente e os impactos. Se a proposta exigir mais complexidade do que o problema, reavaliar.
+- A simplicidade não autoriza mascarar falhas, reduzir validações necessárias ou comprometer qualidade visual, acessibilidade, desempenho ou comportamento.
+
+## 9. Padrão de assets de retrato do Perfil
+
+O painel vertical atual usa proporção `956:1406`. A área reservada ao retrato ocupa 74% da largura e 66% da altura do painel; portanto, sua proporção calculada é aproximadamente `0,762`, equivalente a `16:21`.
+
+Padrão recomendado para os retratos de todas as skins:
+
+- Canvas: **1200 × 1575 px**, proporção **16:21**.
+- Formato de entrega: WebP com canal alfa/transparência; preferir WebP lossless para preservar contornos e transparência quando o tamanho final for aceitável. Manter o arquivo-fonte editável fora do runtime, conforme o fluxo de assets do projeto.
+- Personagem centralizado, com escala visual consistente entre skins e margens transparentes equilibradas.
+- A composição deve ser preparada dentro do canvas final; não depender de CSS, offsets inline ou cálculos por personagem para corrigir margens transparentes.
+- Todas as skins devem usar o mesmo contrato de dimensão, proporção, transparência e enquadramento. O catálogo apenas aponta para o arquivo de cada skin.
+- O layout compartilhado usa o mesmo encaixe para todas as imagens. Exceção por skin só pode ser aprovada se existir requisito visual real que não possa ser resolvido no asset.
+
+A recomendação não significa converter automaticamente imagens sem inspeção. Conferir a composição e a qualidade de cada retrato antes de substituir o asset. Para o caso atual, Skin 01 (`perfil.png`, 2288 × 1249) e Skin 02 (`perfil.webp`, 899 × 1080) têm canvases e composições diferentes apesar de usarem o mesmo componente. A correção preferida é preparar ambos no padrão `1200 × 1575`, não adicionar lógica específica ao Perfil.

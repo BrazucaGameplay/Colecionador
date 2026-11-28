@@ -1,3 +1,12 @@
+## 2.13.32 — princípio asset-first e padrão de retratos documentados (28/11/2026)
+
+- Documentado no processo obrigatório que correções devem começar pela causa e priorizar a solução mais simples; corrigir/substituir/padronizar assets antes de criar código, ajustadores ou exceções por item.
+- Registrado o padrão técnico dos retratos do Perfil: canvas 1200 × 1575 px, proporção 16:21, WebP com transparência, personagem centralizado, escala visual e margens consistentes.
+- A proporção foi calculada a partir do painel vertical 956:1406 e da área de retrato de 74% × 66%, resultando em aproximadamente 0,762.
+- Registrada a divergência atual: Skin 01 usa PNG 2288 × 1249 e Skin 02 usa WebP 899 × 1080; ambos usam o mesmo componente, mas não seguem o mesmo padrão de canvas/composição.
+- Nenhum asset ou código visual foi alterado nesta versão. A padronização efetiva das imagens permanece como próxima tarefa, após preparação/inspeção dos arquivos.
+- Versão PATCH: 2.13.31 → 2.13.32.
+
 ## 2.13.31 — preservação do gesto horizontal do Perfil (28/11/2026)
 
 - Revisada a consolidação do CSS do retrato: o gesto horizontal da página Personagem continua com `touch-action: pan-y` no conteúdo e no frame do retrato.
