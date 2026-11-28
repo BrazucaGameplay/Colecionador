@@ -16,7 +16,7 @@ Os metadados mantêm um pivô único por atlas. Não há escala, pivô ou normal
 
 - `src/data/characters/CharacterSkinCatalog.js`: catálogo, retrato e quatro arquivos por skin.
 - `src/data/characters/CharacterAnimationCatalog.js`: comportamento dos quatro estados.
-- `SkinManager.js`: valida assets e controla seleção.
+- `SkinManager.js`: valida os assets e aplica a skin solicitada pelo sistema de habilidades; não concede nem controla a habilidade.
 - `CharacterSpriteAssetLoader.js`: carrega os PNGs/JSONs, registra os quadros e cria oito animações direcionais por estado.
 - `CharacterSpriteRenderer.js`: apresenta a animação atual com escala base única e pivô definido pelo atlas.
 - `Game.js`: conecta seleção, renderer e persistência.
@@ -70,3 +70,13 @@ A skin só pode ser selecionada quando o catálogo a marca como pronta, os quatr
 5. **Calibração visual sem confirmação física:** os fatores de escala foram ajustados em etapas. Os valores intermediários não devem ser tratados como configuração final. O estado final é 50% para Parado/Corrida/Morte e 75% para Combate, confirmado no Android.
 
 **Regra para futuras alterações:** não reintroduzir normalização por quadro, exceções por frame ou compensações de escala sem um defeito reproduzível que exija isso. Primeiro verificar o atlas e seu JSON, corrigir o mapeamento/seleção do frame e fazer o menor ajuste de escala necessário. Qualquer nova calibração deve ser validada no Android antes de ser considerada concluída.
+
+
+## Integração da Skin 2 como habilidade da Donzela Slime
+
+- A fonte da habilidade é `src/data/waifus/catalog.js`, em `manualAbilities`. O identificador é `slime-skin-transformation`, com Skin 2 como estado ativo e Skin 1 como estado padrão.
+- `WaifuAbilitySystem.js` controla ativação manual, estado ativo, restauração do save e validação da carta equipada. Não existe cooldown para essa habilidade.
+- `WaifuEquipmentManager.js` notifica mudanças de equipamento e coleção. O sistema de habilidades reconcilia o estado e encerra a transformação se a Donzela Slime deixar de estar equipada.
+- `HtmlGameUI.js` mantém o botão existente no slot da carta e apenas encaminha o comando para o sistema de habilidades. A interface não seleciona skins diretamente.
+- A habilidade automática Gosma Azul permanece independente, com seu próprio projétil e cooldown de 10 segundos.
+- A Skin 2 não é reativada por um valor cosmético antigo do save. Somente o estado da habilidade manual pode restaurá-la, e apenas quando a carta está equipada.
