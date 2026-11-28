@@ -80,3 +80,7 @@ A skin só pode ser selecionada quando o catálogo a marca como pronta, os quatr
 - `HtmlGameUI.js` mantém o botão existente no slot da carta e apenas encaminha o comando para o sistema de habilidades. A interface não seleciona skins diretamente.
 - A habilidade automática Gosma Azul permanece independente, com seu próprio projétil e cooldown de 10 segundos.
 - A Skin 2 não é reativada por um valor cosmético antigo do save. Somente o estado da habilidade manual pode restaurá-la, e apenas quando a carta está equipada.
+
+## Correção de troca durante ações contínuas — 2.13.57
+
+A troca de skin não fica mais enfileirada enquanto o protagonista executa uma ação. Isso era incorreto para animações em loop, como Combate: sem evento de conclusão, a skin pendente podia permanecer indefinidamente. O renderer agora troca o atlas e reinicia a mesma ação na skin de destino, preservando o estado lógico da ação e seu token. Ao alternar manualmente, o retorno à Skin 1 não depende de interromper ou terminar o combate.
