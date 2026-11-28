@@ -3,21 +3,21 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.13.28  
+**Versão do código-base consultado:** 2.13.29  
 **Atualizado em:** 28/11/2026 (captura nativa de ponteiros e fluxo de seleção de waifu)
 
 > Este documento descreve o estado presente. O histórico de mudanças fica em [CHANGELOG.md](CHANGELOG.md); decisões especializadas e contratos ficam nos documentos próprios. O código e os testes da `main` prevalecem sobre descrições antigas.
 
 ## Atualização 2.13.28 — captura de toque independente do Phaser
 
-A entrada de toque deixou de depender do Input Manager do Phaser. `TouchInputController` recebe Pointer Events nativos no contêiner `#game`, em fase de captura, antes que handlers dos painéis HTML interrompam a propagação. O painel ativo continua bloqueando interações do mundo por hit-testing. Eventos de ponteiros do mundo também são interrompidos na fase de captura para impedir processamento duplicado pelo Input Manager do Phaser. A captura é liberada em `pointerup`, `pointercancel` e `destroy`. A recuperação do zoom após a navegação Perfil → Equipamento → EQUIPAR → seleção ainda exige validação física nesta versão; o build automatizado não comprova o comportamento no Android.
+A entrada de toque deixou de depender do Input Manager do Phaser. `TouchInputController` recebe Pointer Events nativos no contêiner `#game`, em fase de captura, antes que handlers dos painéis HTML interrompam a propagação. O painel ativo continua bloqueando interações do mundo por hit-testing. Eventos de ponteiros do mundo também são interrompidos na fase de captura para impedir processamento duplicado pelo Input Manager do Phaser. A captura é liberada em `pointerup`, `pointercancel` e `destroy`. A recuperação do zoom após a navegação Perfil → Equipamento → EQUIPAR → seleção ainda exige validação física na 2.13.29; o build automatizado não comprova o comportamento no Android.
 
 ## Resumo executivo
 
 ### Stack
 - **Runtime:** JavaScript ES modules, Phaser 4 (`^4.2.1`).
 - **Build/dev:** Vite (`^8.3.8`), Node.js 26.13.1, npm 11.20.0.
-- **Distribuição:** PWA/web em GitHub Pages; Capacitor 8.6.2 declarado para Android. As versões 2.13.9, 2.13.12, 2.13.14 e 2.13.18 foram testadas e confirmadas manualmente pelo usuário em dispositivo Android; APK/Play Store não foram declarados publicados.
+- **Distribuição:** PWA/web em GitHub Pages; Capacitor 8.6.2 declarado para Android. As versões 2.13.9, 2.13.12, 2.13.14, 2.13.18 e 2.13.26 foram testadas manualmente pelo usuário em dispositivo Android; na 2.13.26, o defeito de zoom após abrir o painel de seleção persistiu. A 2.13.29 aguarda nova validação física do fluxo corrigido; APK/Play Store não foram declarados publicados.
 - **Renderização:** jogo 2D com spritesheets PNG/JSON; interface híbrida Phaser + HTML/CSS. Não há runtime GLB/Three.js.
 
 ### O que existe
@@ -59,9 +59,9 @@ A entrada de toque deixou de depender do Input Manager do Phaser. `TouchInputCon
 - Valores passivos da Donzela Slime ainda não foram definidos; seu campo permanece vazio, sem bônus inventados. Apenas a habilidade ativa Gosma Azul está cadastrada (projétil, dano 10, recarga 10 s).
 - Sistemas de vínculos, presentes, inventário visual completo e casa. O catálogo do bestiário usa Slime como primeira entrada e a galeria HTML compartilhada está integrada; descoberta persistente e conteúdo Boss ainda faltam. As outras dez cartas estão apenas arquivadas, sem registro de criatura.
 - Catálogo/carregador de ilhas, conexões, pontes, portais e transições entre ilhas.
-- Validação visual final e de desempenho em dispositivos Android reais. A versão 2.13.18 aguarda validação visual no Android após a publicação.
+- Validação física em Android da 2.13.29, especialmente pinça repetida antes e depois do fluxo Perfil → Equipamento → EQUIPAR → seleção → fechar painéis.
 - Build nativo/APK, instalação e publicação na Play Store.
-- Confirmação de deploy correspondente ao commit mais recente, quando não houver evidência do workflow atual.
+- 
 
 ## Direção aprovada e vigente
 
@@ -76,7 +76,7 @@ A entrada de toque deixou de depender do Input Manager do Phaser. `TouchInputCon
 
 ## Arquitetura atual
 
-A estrutura 2.13.24 separa configuração (`core/config`), carregamento (`core/lifecycle`), combate, movimento e progressão (`systems/combat`, `systems/movement`, `systems/progression`) e estilos (`ui/styles`). Os estilos HTML da interface e da tela de carregamento estão ambos em `ui/styles/`. Sistemas especializados de monstros, câmera, input, persistência e waifus permanecem em subpastas próprias. Os assets existentes foram preservados.
+A estrutura 2.13.29 separa configuração (`core/config`), carregamento (`core/lifecycle`), combate, movimento e progressão (`systems/combat`, `systems/movement`, `systems/progression`) e estilos (`ui/styles`). Os estilos HTML da interface e da tela de carregamento estão ambos em `ui/styles/`. Sistemas especializados de monstros, câmera, input, persistência e waifus permanecem em subpastas próprias. Os assets existentes foram preservados.
 
 | Área | Implementação atual |
 |---|---|
@@ -100,7 +100,7 @@ Não inferir conclusão visual, Android ou publicação a partir da existência 
 
 ## Próximas prioridades
 
-1. Validar interface e desempenho no Android após a reorganização 2.13.5.
+1. Validar no Android a captura nativa de toque 2.13.29 e confirmar que a pinça permanece funcional após abrir/fechar os painéis de seleção.
 2. Substituir testes frágeis baseados em leitura de código por testes de comportamento nos contratos relevantes.
 3. Gerar e validar o APK nativo antes de qualquer publicação na Play Store.
 4. Planejar a segunda ilha somente após critérios e assets aprovados para a primeira transição.

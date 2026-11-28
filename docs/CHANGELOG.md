@@ -1,3 +1,9 @@
+## 2.13.29 — atualização do estado e pendência de validação Android (28/11/2026)
+
+- Atualizado o recap integral para registrar o teste físico 2.13.26 e o defeito que persistiu, bem como a necessidade de validar a nova captura nativa em 2.13.29.
+- Corrigidas referências antigas à versão de arquitetura e às prioridades Android.
+- Versão PATCH: 2.13.28 → 2.13.29.
+
 ## 2.13.28 — isolamento da entrada nativa de toque (28/11/2026)
 
 - Eventos de ponteiro pertencentes ao mundo são interrompidos na fase de captura do contêiner, evitando que o Input Manager do Phaser processe apenas parte do ciclo depois que a captura nativa é estabelecida.
