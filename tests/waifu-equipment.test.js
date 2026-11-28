@@ -82,3 +82,91 @@ test('reconciliação de saves antigos mantém apenas a primeira carta equipada 
   assert.deepEqual(equipment.toSaveData(), ['slime-d', null, 'wolf-a']);
   assert.deepEqual(equipment.getEquipped().map(item => item.instanceId), ['slime-d', 'wolf-a']);
 });
+
+
+test('habilidade manual da Slime alterna Skin 2 e Skin 1 sem cooldown', () => {
+  const equipment = new WaifuEquipmentManager({ collection: [card('slime')] });
+  equipment.equip('slime');
+  const skinChanges = [];
+  const savedStates = [];
+  const abilities = new WaifuAbilitySystem({
+    equipment,
+    onSkinChange: ({ skinId }) => { skinChanges.push(skinId); return { changed: true }; },
+    onStateChange: ids => savedStates.push(ids)
+  });
+  assert.equal(abilities.canActivateManualAbility('slime-skin-transformation'), true);
+  assert.equal(abilities.isManualAbilityActive('slime-skin-transformation'), false);
+  assert.deepEqual(abilities.toggleManualAbility('slime-skin-transformation'), {
+    changed: true, active: true, abilityId: 'slime-skin-transformation', skinId: 'skin_2'
+  });
+  assert.equal(abilities.isManualAbilityActive('slime-skin-transformation'), true);
+  assert.equal(abilities.toggleManualAbility('slime-skin-transformation').active, false);
+  assert.equal(abilities.isManualAbilityActive('slime-skin-transformation'), false);
+  assert.deepEqual(skinChanges, ['skin_2', 'skin_01']);
+  assert.deepEqual(savedStates, [['slime-skin-transformation'], []]);
+});
+
+test('remover a carta Slime encerra a transformação e salva estado desativado', () => {
+  let abilities;
+  const skins = [];
+  const savedStates = [];
+  const equipment = new WaifuEquipmentManager({
+    collection: [card('slime'), card('wolf', 'wolf-maiden')],
+    onChange: () => abilities?.reconcileEquipment()
+  });
+  equipment.equip('slime');
+  abilities = new WaifuAbilitySystem({
+    equipment,
+    onSkinChange: ({ skinId }) => { skins.push(skinId); return { changed: true }; },
+    onStateChange: ids => savedStates.push(ids)
+  });
+  assert.equal(abilities.toggleManualAbility('slime-skin-transformation').active, true);
+  equipment.unequip(0);
+  assert.equal(abilities.isManualAbilityActive('slime-skin-transformation'), false);
+  assert.deepEqual(skins, ['skin_2', 'skin_01']);
+  assert.deepEqual(savedStates, [['slime-skin-transformation'], []]);
+});
+
+test('transformação ativa é restaurada somente se a carta Slime continuar equipada', () => {
+  const equipped = new WaifuEquipmentManager({ collection: [card('slime')], equippedIds: ['slime'] });
+  const skins = [];
+  const restored = new WaifuAbilitySystem({
+    equipment: equipped,
+    activeManualAbilityIds: ['slime-skin-transformation'],
+    onSkinChange: ({ skinId }) => { skins.push(skinId); return { changed: true }; }
+  });
+  assert.deepEqual(restored.restoreManualAbilities(), {
+    restored: ['slime-skin-transformation'], discarded: []
+  });
+  assert.deepEqual(skins, ['skin_2']);
+
+  const notEquipped = new WaifuEquipmentManager({ collection: [card('slime')] });
+  const discarded = new WaifuAbilitySystem({
+    equipment: notEquipped,
+    activeManualAbilityIds: ['slime-skin-transformation'],
+    onSkinChange: ({ skinId }) => { skins.push(skinId); return { changed: true }; }
+  });
+  assert.deepEqual(discarded.restoreManualAbilities(), {
+    restored: [], discarded: ['slime-skin-transformation']
+  });
+  assert.deepEqual(discarded.getActiveManualAbilityIds(), []);
+});
+
+test('mudança de coleção que invalida carta equipada também reconcilia transformação', () => {
+  let abilities;
+  const skins = [];
+  const equipment = new WaifuEquipmentManager({
+    collection: [card('slime')],
+    equippedIds: ['slime'],
+    onChange: () => abilities?.reconcileEquipment()
+  });
+  abilities = new WaifuAbilitySystem({
+    equipment,
+    activeManualAbilityIds: ['slime-skin-transformation'],
+    onSkinChange: ({ skinId }) => { skins.push(skinId); return { changed: true }; }
+  });
+  abilities.restoreManualAbilities();
+  equipment.setCollection([]);
+  assert.equal(abilities.isManualAbilityActive('slime-skin-transformation'), false);
+  assert.deepEqual(skins, ['skin_2', 'skin_01']);
+});
