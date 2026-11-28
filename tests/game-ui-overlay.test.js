@@ -28,7 +28,7 @@ test('retrato HUD é clicável, atualiza fallback e bloqueia apenas sua região'
     const ui = new HtmlGameUI(scene, { openProfile: () => opened++ });
 
     assert.equal(ui.portraitButton.hidden, false);
-    assert.ok(ui.portraitImage.src.endsWith('/assets/characters/sprites/skin_01/perfil.png'));
+    assert.ok(ui.portraitImage.src.endsWith('/assets/characters/sprites/skin_01/perfilSkin1.webp'));
     ui.portraitImage.dispatch('error');
     assert.equal(ui.portraitFallback.hidden, false);
     ui.portraitImage.dispatch('load');
