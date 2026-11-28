@@ -90,6 +90,14 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
     assert.equal(ui.activePanel.key, 'profile');
     assert.equal(ui.activePanel.page, 2, 'a seleção retorna à terceira página do Perfil');
     assert.ok(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-equip-card-image'));
+    const skinToggle = findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-skin-toggle');
+    assert.ok(skinToggle, 'a Donzela Slime equipada expõe a habilidade de Skin 02');
+    assert.equal(skinToggle.textContent, 'ATIVAR SKIN 2');
+    assert.equal(ui.activePanel.toggleSlimeSkin(), true);
+    assert.equal(game.skinManager.getSelectedSkin(), 'skin_2');
+    assert.equal(saves, 2, 'ativação da skin persiste o progresso');
+    assert.equal(ui.activePanel.toggleSlimeSkin(), true);
+    assert.equal(game.skinManager.getSelectedSkin(), 'skin_01');
     const returnedProfile = ui.activePanel;
     findByClass(returnedProfile.node, 'html-game-ui__panel-back').click();
     assert.equal(returnedProfile.page, 1, 'o botão Voltar retorna à página anterior');

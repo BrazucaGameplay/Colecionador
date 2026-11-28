@@ -379,21 +379,60 @@ class HtmlPanel {
       const card = equipped[index];
       const slot = element('div', 'html-game-ui__waifu-equip-slot');
       slot.setAttribute('aria-label', 'Espaço de carta ' + (index + 1));
+      const frame = element('div', 'html-game-ui__waifu-equip-card-frame');
       if (card) {
         const definition = WAIFU_CATALOG.find(item => item.id === card.waifuId);
         const image = element('img', 'html-game-ui__waifu-equip-card-image');
         image.src = asset(WAIFU_CARD_ASSETS[card.waifuId]);
         image.alt = 'Carta equipada: ' + (card.name || definition?.name || 'Waifu');
         image.draggable = false;
-        slot.append(image);
-        slot.append(imageButton('REMOVER', UI.button200, () => this.unequipWaifu(index), 'html-game-ui__waifu-equip-equip'));
+        frame.append(image);
+        frame.append(imageButton('REMOVER', UI.button200, () => this.unequipWaifu(index), 'html-game-ui__waifu-equip-equip'));
+        slot.append(frame);
+        if (card.waifuId === 'slime-maiden' && definition) {
+          const ability = element('div', 'html-game-ui__waifu-skin-ability');
+          ability.append(
+            element('strong', 'html-game-ui__waifu-skin-ability-name', definition.activeAbility.name),
+            element('span', 'html-game-ui__waifu-skin-ability-description', definition.activeAbility.description),
+            element('span', 'html-game-ui__waifu-skin-ability-bonus',
+              Object.keys(definition.passiveStats || {}).length
+                ? 'Bônus passivos cadastrados: ' + Object.entries(definition.passiveStats).map(([key, value]) => key + ' +' + value).join(', ')
+                : 'Bônus passivo: nenhum cadastrado.')
+          );
+          const skinManager = this.game?.skinManager;
+          const selected = skinManager?.getSelectedSkin?.() === 'skin_2';
+          const skinToggle = imageButton(
+            selected ? 'DESATIVAR SKIN 2' : 'ATIVAR SKIN 2',
+            UI.button300,
+            () => this.toggleSlimeSkin(),
+            'html-game-ui__waifu-skin-toggle'
+          );
+          skinToggle.setAttribute('aria-pressed', String(selected));
+          skinToggle.disabled = !skinManager?.isSelectable?.('skin_2');
+          ability.append(skinToggle);
+          slot.append(ability);
+        }
       } else {
-        slot.append(element('span', 'html-game-ui__waifu-equip-slot-label', 'CARTA ' + (index + 1)));
-        slot.append(imageButton('EQUIPAR', UI.button200, () => this.owner.openPanel('bestiary', { waifuSlot: index }), 'html-game-ui__waifu-equip-equip'));
+        frame.append(element('span', 'html-game-ui__waifu-equip-slot-label', 'CARTA ' + (index + 1)));
+        frame.append(imageButton('EQUIPAR', UI.button200, () => this.owner.openPanel('bestiary', { waifuSlot: index }), 'html-game-ui__waifu-equip-equip'));
+        slot.append(frame);
       }
       this.waifuEquipSlots.append(slot);
     }
     this.waifuEquipList.replaceChildren();
+  }
+
+  toggleSlimeSkin() {
+    const skinManager = this.game?.skinManager;
+    const slimeEquipped = (this.game?.waifuEquipment?.getEquipped?.() || []).some(card => card.waifuId === 'slime-maiden');
+    if (!skinManager || !slimeEquipped || !skinManager.isSelectable?.('skin_2')) return false;
+    const targetSkin = skinManager.getSelectedSkin() === 'skin_2' ? 'skin_01' : 'skin_2';
+    const result = skinManager.selectSkin(targetSkin);
+    if (!result?.changed) return false;
+    this.game?.persistProgress?.();
+    this.owner.refresh();
+    this.buildWaifuEquipmentPage();
+    return true;
   }
 
   buildWaifuSelection() {
@@ -440,6 +479,10 @@ class HtmlPanel {
   unequipWaifu(slot) {
     const result = this.game?.waifuEquipment?.unequip?.(slot);
     if (!result?.changed) return false;
+    const slimeStillEquipped = (this.game?.waifuEquipment?.getEquipped?.() || []).some(card => card.waifuId === 'slime-maiden');
+    if (!slimeStillEquipped && this.game?.skinManager?.getSelectedSkin?.() === 'skin_2') {
+      this.game.skinManager.selectSkin('skin_01');
+    }
     this.game?.persistProgress?.();
     this.buildWaifuEquipmentPage();
     return true;

@@ -45,7 +45,7 @@ export default class Game extends Phaser.Scene {
       depthManager: this.depthManager
     });
     this.skinManager = new SkinManager({
-      selectedSkin: this.savedProgress.selectedSkin,
+      selectedSkin: this.waifuEquipment.getEquipped().some(card => card.waifuId === 'slime-maiden') ? this.savedProgress.selectedSkin : 'skin_01',
       assetValidator: id => this.characterRenderer?.isSkinLoaded(id) ?? false,
       onChange: ({ selectedSkin }) => {
         const result = this.characterRenderer?.setSkin(selectedSkin);

@@ -1,3 +1,12 @@
+# 28/11/2026 — Habilidade da Donzela Slime controla a Skin 02 (2.13.15)
+
+- A página de cartas equipadas exibe, abaixo da carta Donzela Slime, sua habilidade cadastrada, descrição e informação de bônus passivo.
+- Adicionado botão de ativação/desativação da Skin 02 como habilidade vinculada à Donzela Slime equipada.
+- Ativar seleciona Skin 02; desativar retorna à Skin Original (Skin 01). A seleção persiste no save existente.
+- Se a Donzela Slime for removida, a Skin 02 é desativada e Skin 01 volta a ser selecionada. Saves com Skin 02 mas sem a waifu equipada são normalizados para Skin 01 ao carregar.
+- O catálogo atual não declara bônus passivo para a Donzela Slime; a interface informa isso explicitamente em vez de inventar atributos.
+- Versão PATCH 2.13.15; manifests sincronizados.
+
 # 28/11/2026 — Carta ocupa integralmente o slot (2.13.14)
 
 - A arte da carta passa a preencher toda a área do slot com posicionamento absoluto e object-fit: contain, mantendo sua proporção original e sem deformação.
