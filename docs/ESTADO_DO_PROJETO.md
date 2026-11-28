@@ -3,10 +3,19 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.13.59  
-**Atualizado em:** 28/11/2026 (transição atômica da transformação Slime)
+**Versão do código-base consultado:** 2.13.60
+**Atualizado em:** 28/11/2026 (integração de monitoramento PostHog)
 
 > Este documento descreve o estado presente. O histórico de mudanças fica em [CHANGELOG.md](CHANGELOG.md); decisões especializadas e contratos ficam nos documentos próprios. O código e os testes da `main` prevalecem sobre descrições antigas.
+
+## Atualização 2.13.60 — monitoramento de erros PostHog
+
+- **Implementado:** SDK posthog-js inicializado em `src/main.js` por meio de `src/monitoring/posthog.js`.
+- **Captura habilitada:** erros JavaScript não tratados e rejeições de Promises não tratadas.
+- **Privacidade:** autocapture de cliques, pageviews, erros de console e gravação de sessões permanecem desativados.
+- **Configuração:** `VITE_POSTHOG_KEY` e `VITE_POSTHOG_HOST`; `.env.local` permanece local e ignorado pelo Git.
+- **Preservado:** todos os sistemas de gameplay, incluindo spawn (`maxAlive: 100`), respawn e distribuição.
+- **Validação:** testes e build executados no Codespace; confirmação final após esta atualização ainda pendente.
 
 ## Atualização 2.13.59 — transição atômica da transformação Slime
 
@@ -17,7 +26,7 @@
 - **Preservado:** Gosma Azul automática, com projétil de 10 de dano e cooldown de 10 segundos; regras originais de spawn (maxAlive: 100), intervalos e distribuição.
 - **Limite de validação:** a integração automatizada e o build devem ser confirmados pelo workflow deste commit. A validação visual final em Android depende de execução no aparelho.
 
-### Recap integral do jogo — versão 2.13.59
+### Recap integral do jogo — versão 2.13.60
 
 1. **Produto e plataforma**
    - Implementado: RPG de ação 2D com Phaser 4, Vite e publicação web/PWA via GitHub Pages.
@@ -37,7 +46,7 @@
 
 4. **Arquitetura**
    - Implementado: Phaser 4.2.1, JavaScript ES Modules, Vite, cenas Boot/Preload/Game/GameUI e sistemas separados de movimento, combate, progressão, monstros, waifus, persistência e renderização.
-   - Implementado: WaifuAbilitySystem é dono do estado da habilidade manual; SkinManager aplica a skin solicitada; CharacterSpriteRenderer apresenta atlas e animações.
+   - Implementado: monitoramento de erros PostHog, sem gravação de sessões ou autocapture de cliques. WaifuAbilitySystem é dono do estado da habilidade manual; SkinManager aplica a skin solicitada; CharacterSpriteRenderer apresenta atlas e animações.
    - Parcial: algumas estruturas de Boss, bestiário e expansão permanecem apenas preparadas.
 
 5. **Assets**
@@ -50,7 +59,7 @@
    - Pendente de validação: conferir no Android a ativação, desativação, reabertura do Perfil e desequipamento durante movimento e combate.
 
 7. **Build e publicação**
-   - Implementado: scripts npm de teste e build Vite; workflow GitHub Actions valida, testa, gera build e publica GitHub Pages.
+   - Implementado: scripts npm de teste e build Vite, integração PostHog configurada por variáveis de ambiente; workflow GitHub Actions valida, testa, gera build e publica GitHub Pages.
    - Pendente de confirmação: execução do workflow referente exatamente ao commit 2.13.59.
 
 8. **Pendências e riscos**

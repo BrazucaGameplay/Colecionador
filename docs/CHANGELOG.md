@@ -1,3 +1,12 @@
+## 2.13.60 — integração de monitoramento de erros PostHog (28/11/2026)
+
+- Integrado o SDK oficial posthog-js à inicialização do jogo.
+- Habilitada a captura de erros JavaScript não tratados e rejeições de Promises.
+- Mantidos desativados autocapture de cliques, pageviews, erros de console e gravação de sessões.
+- Configuração por variáveis VITE_POSTHOG_KEY e VITE_POSTHOG_HOST; chave local excluída do Git.
+- Preservados gameplay, spawn, maxAlive, respawn, distribuição e demais sistemas do jogo.
+- Versão PATCH: 2.13.59 → 2.13.60.
+
 ## 2.13.59 — transição atômica da transformação Slime (28/11/2026)
 
 - Corrigida a ordem de integração entre equipamento, habilidade e persistência: o conjunto de habilidades é reconciliado primeiro; o save ocorre depois da reconciliação, evitando gravar um estado intermediário em que a carta já foi removida, mas a transformação ainda consta ativa.
