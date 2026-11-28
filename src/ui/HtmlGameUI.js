@@ -402,18 +402,18 @@ class HtmlPanel {
         frame.append(image);
         frame.append(imageButton('REMOVER', UI.button200, () => this.unequipWaifu(index), 'html-game-ui__waifu-equip-equip'));
         slot.append(frame);
-        if (card.waifuId === 'slime-maiden' && definition) {
-          const skinManager = this.game?.skinManager;
-          const selected = skinManager?.getSelectedSkin?.() === 'skin_2';
-          const skinToggle = imageButton(
-            selected ? 'DESATIVAR SKIN 2' : 'ATIVAR SKIN 2',
+        for (const ability of definition?.manualAbilities || []) {
+          const abilitySystem = this.game?.waifuAbilities;
+          const active = abilitySystem?.isManualAbilityActive?.(ability.id) || false;
+          const abilityButton = imageButton(
+            active ? 'DESATIVAR SKIN 2' : 'ATIVAR SKIN 2',
             UI.button300,
-            () => this.toggleSlimeSkin(),
+            () => this.toggleManualWaifuAbility(ability.id),
             'html-game-ui__waifu-skin-toggle'
           );
-          skinToggle.setAttribute('aria-pressed', String(selected));
-          skinToggle.disabled = !skinManager?.isSelectable?.('skin_2');
-          slot.append(skinToggle);
+          abilityButton.setAttribute('aria-pressed', String(active));
+          abilityButton.disabled = !abilitySystem?.canActivateManualAbility?.(ability.id);
+          slot.append(abilityButton);
         }
       } else {
         frame.append(element('span', 'html-game-ui__waifu-equip-slot-label', 'CARTA ' + (index + 1)));
@@ -425,14 +425,9 @@ class HtmlPanel {
     this.waifuEquipList.replaceChildren();
   }
 
-  toggleSlimeSkin() {
-    const skinManager = this.game?.skinManager;
-    const slimeEquipped = (this.game?.waifuEquipment?.getEquipped?.() || []).some(card => card.waifuId === 'slime-maiden');
-    if (!skinManager || !slimeEquipped || !skinManager.isSelectable?.('skin_2')) return false;
-    const targetSkin = skinManager.getSelectedSkin() === 'skin_2' ? 'skin_01' : 'skin_2';
-    const result = skinManager.selectSkin(targetSkin);
+  toggleManualWaifuAbility(abilityId) {
+    const result = this.game?.waifuAbilities?.toggleManualAbility?.(abilityId);
     if (!result?.changed) return false;
-    this.game?.persistProgress?.();
     this.owner.refresh();
     this.buildWaifuEquipmentPage();
     return true;
@@ -482,10 +477,6 @@ class HtmlPanel {
   unequipWaifu(slot) {
     const result = this.game?.waifuEquipment?.unequip?.(slot);
     if (!result?.changed) return false;
-    const slimeStillEquipped = (this.game?.waifuEquipment?.getEquipped?.() || []).some(card => card.waifuId === 'slime-maiden');
-    if (!slimeStillEquipped && this.game?.skinManager?.getSelectedSkin?.() === 'skin_2') {
-      this.game.skinManager.selectSkin('skin_01');
-    }
     this.game?.persistProgress?.();
     this.buildWaifuEquipmentPage();
     return true;
