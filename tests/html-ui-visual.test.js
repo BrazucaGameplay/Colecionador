@@ -180,3 +180,10 @@ test('slots de waifu respeitam largura das três colunas e proporção 2:3 no mo
   assert.match(css, /\.html-game-ui__waifu-equip-slot\s*\{[^}]*width:\s*100%;[^}]*min-width:\s*0;[^}]*height:\s*auto;[^}]*aspect-ratio:\s*2\s*\/\s*3/s);
   assert.match(css, /\.html-game-ui__waifu-equip-slots\s*\{[^}]*justify-items:\s*center/s);
 });
+
+
+test('arte equipada preenche o slot sem deformação e botão de remover sobrepõe a imagem', () => {
+  const css = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
+  assert.match(css, /\.html-game-ui__waifu-equip-slot \.html-game-ui__waifu-equip-card-image\s*\{[^}]*position:\s*absolute;[^}]*width:\s*100%;[^}]*height:\s*100%;[^}]*object-fit:\s*contain/s);
+  assert.match(css, /\.html-game-ui__waifu-equip-slot \.html-game-ui__waifu-equip-equip\s*\{[^}]*position:\s*absolute;[^}]*z-index:\s*2/s);
+});

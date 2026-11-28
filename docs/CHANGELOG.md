@@ -1,3 +1,10 @@
+# 28/11/2026 — Carta ocupa integralmente o slot (2.13.14)
+
+- A arte da carta passa a preencher toda a área do slot com posicionamento absoluto e object-fit: contain, mantendo sua proporção original e sem deformação.
+- O botão REMOVER é sobreposto à parte inferior da arte; EQUIPAR permanece no mesmo local nos slots vazios.
+- Os slots mantêm dimensões responsivas independentes da proporção do conteúdo, e a imagem nunca é esticada para preencher o espaço.
+- Versão PATCH 2.13.14; manifests sincronizados.
+
 # 28/11/2026 — Correção responsiva dos três slots de waifu (2.13.13)
 
 - Corrigido o grid do equipamento do Perfil: as três colunas agora têm largura mínima zero e cada slot calcula a altura a partir da largura disponível.

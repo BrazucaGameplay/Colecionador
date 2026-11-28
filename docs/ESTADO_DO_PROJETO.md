@@ -3,7 +3,7 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.13.13  
+**Versão do código-base consultado:** 2.13.14  
 **Atualizado em:** 28/11/2026 (correção do fluxo de equipamento de cartas no Perfil)
 
 > Este documento descreve o estado presente. O histórico de mudanças fica em [CHANGELOG.md](CHANGELOG.md); decisões especializadas e contratos ficam nos documentos próprios. O código e os testes da `main` prevalecem sobre descrições antigas.
@@ -41,7 +41,7 @@
 - Valores passivos da Donzela Slime ainda não foram definidos; seu campo permanece vazio, sem bônus inventados. Apenas a habilidade ativa Gosma Azul está cadastrada (projétil, dano 10, recarga 10 s).
 - Sistemas de vínculos, presentes, inventário visual completo e casa. O catálogo do bestiário usa Slime como primeira entrada e a galeria HTML compartilhada está integrada; descoberta persistente e conteúdo Boss ainda faltam. As outras dez cartas estão apenas arquivadas, sem registro de criatura.
 - Catálogo/carregador de ilhas, conexões, pontes, portais e transições entre ilhas.
-- Validação visual final e de desempenho em dispositivos Android reais. A versão 2.13.13 aguarda validação visual no Android após a publicação.
+- Validação visual final e de desempenho em dispositivos Android reais. A versão 2.13.14 aguarda validação visual no Android após a publicação.
 - Build nativo/APK, instalação e publicação na Play Store.
 - Confirmação de deploy correspondente ao commit mais recente, quando não houver evidência do workflow atual.
 
