@@ -1,4 +1,3 @@
-import * as Phaser from 'phaser';
 import CharacterActionState from './CharacterActionState.js';
 import {
   CHARACTER_ANIMATIONS,
@@ -10,6 +9,8 @@ import { DEFAULT_CHARACTER_SKIN } from '../../data/characters/CharacterSkinCatal
 
 import { queuePlayerSpriteAssets, registerPlayerSpriteAnimations } from './CharacterSpriteAssetLoader.js';
 export { queuePlayerSpriteAssets, registerPlayerSpriteAnimations };
+
+const ANIMATION_COMPLETE_EVENT = 'animationcomplete';
 
 export default class CharacterSpriteRenderer {
   constructor(scene, { x, y, scale = DEFAULT_CHARACTER_SCALE, depthManager = scene.worldDepthManager, skinId = DEFAULT_CHARACTER_SKIN } = {}) {
@@ -137,7 +138,7 @@ export default class CharacterSpriteRenderer {
       } : {})
     });
     if (!started.accepted) return false;
-    this.sprite.off(Phaser.Animations.Events.ANIMATION_COMPLETE, this.onActionComplete, this);
+    this.sprite.off(ANIMATION_COMPLETE_EVENT, this.onActionComplete, this);
     this.actionToken = started.action.token;
     this.currentAnimation = actionId;
     this.sprite.setScale(this.baseScale * (actionId === 'combat' ? 0.75 : 0.5));
@@ -148,7 +149,7 @@ export default class CharacterSpriteRenderer {
       ...(Number.isFinite(durationMs) && durationMs > 0 ? { duration: durationMs } : {})
     };
     this.sprite.play(playConfig);
-    if (!animation.loop) this.sprite.once(Phaser.Animations.Events.ANIMATION_COMPLETE, this.onActionComplete, this);
+    if (!animation.loop) this.sprite.once(ANIMATION_COMPLETE_EVENT, this.onActionComplete, this);
     return true;
   }
 
@@ -172,7 +173,7 @@ export default class CharacterSpriteRenderer {
 
   cancelAction({ force = false } = {}) {
     if (!this.actionState.cancel({ force })) return false;
-    this.sprite.off(Phaser.Animations.Events.ANIMATION_COMPLETE, this.onActionComplete, this);
+    this.sprite.off(ANIMATION_COMPLETE_EVENT, this.onActionComplete, this);
     this.actionToken = null;
     this.currentAnimation = null;
     if (this.pendingSkinId) {
@@ -210,7 +211,7 @@ export default class CharacterSpriteRenderer {
   destroy() {
     if (this.destroyed) return;
     this.destroyed = true;
-    this.sprite?.off(Phaser.Animations.Events.ANIMATION_COMPLETE, this.onActionComplete, this);
+    this.sprite?.off(ANIMATION_COMPLETE_EVENT, this.onActionComplete, this);
     this.sprite?.destroy();
     this.shadow?.destroy();
   }
