@@ -3,12 +3,12 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.13.55  
+**Versão do código-base consultado:** 2.13.56  
 **Atualizado em:** 28/11/2026 (integração estrutural da transformação Skin 2 como habilidade manual da Donzela Slime)
 
 > Este documento descreve o estado presente. O histórico de mudanças fica em [CHANGELOG.md](CHANGELOG.md); decisões especializadas e contratos ficam nos documentos próprios. O código e os testes da `main` prevalecem sobre descrições antigas.
 
-## Atualização 2.13.55 — transformação Skin 2 integrada às habilidades da Donzela Slime
+## Atualização 2.13.56 — transformação Skin 2 integrada às habilidades da Donzela Slime
 
 - **Implementado no código:** Skin 1 é sempre a aparência básica e padrão. Skin 2 é efeito da habilidade manual `slime-skin-transformation` declarada no catálogo da Donzela Slime.
 - **Implementado no código:** o botão existente no espaço da carta alterna a habilidade sem cooldown; ela permanece ativa até desativação manual.
@@ -18,7 +18,7 @@
 - **Removido:** seleção independente de Skin 2 no Perfil e dependência do campo cosmético legado `selectedSkin`.
 - **Testes adicionados:** ativação/desativação sem cooldown, restauração do save, bloqueio quando a carta não está equipada e retorno à Skin 1 após alteração de equipamento/coleção.
 - **Ainda precisa de validação:** fluxo visual no Android, incluindo ativar, desativar, fechar/reabrir Perfil, reiniciar o jogo com transformação ativa e desequipar a Slime durante a transformação.
-- **Build/publicação:** versão 2.13.55; resultado do workflow deve ser confirmado para o commit final desta alteração.
+- **Build/publicação:** versão 2.13.56; resultado do workflow deve ser confirmado para o commit final desta alteração.
 
 ## Atualização 2.13.51 — documentação da conclusão das animações da Skin 02
 
