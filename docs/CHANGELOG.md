@@ -1,3 +1,11 @@
+# 28/11/2026 — Fluxo de seleção e slots de cartas no Perfil (2.13.12)
+
+- Removida a lista de cartas disponíveis da página Equipamento; ela mantém exclusivamente três espaços verticais 2:3.
+- Cada espaço vazio abre o Bestiário em modo de seleção, limitado às cartas adquiridas e ainda não equipadas.
+- A seleção equipa a instância no espaço acionado, salva o progresso e retorna à terceira página do Perfil; espaços ocupados permitem remover a carta.
+- Corrigida divergência entre implementação e changelog anterior, que afirmava incorretamente que a lista antiga já havia sido removida.
+- Versão PATCH 2.13.12, manifests sincronizados.
+
 # 28/11/2026 — Preservação dos slots ao equipar cartas (2.13.11)
 
 - Complementada a correção 2.13.10 com preservação de posições vazias no gerenciador e na restauração do save.
