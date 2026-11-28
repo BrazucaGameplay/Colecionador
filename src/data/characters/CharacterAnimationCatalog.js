@@ -1,4 +1,4 @@
-/** Comportamento compartilhado das quatro animacoes do protagonista. */
+/** Contrato compartilhado dos quatro estados de animação do protagonista. */
 const pack = (id, file, clip, usage, {
   loop = true, returnToLocomotion = true, priority = 0,
   interruptible = true, lockMovement = false, holdOnComplete = !returnToLocomotion
@@ -31,6 +31,7 @@ export function getCharacterAnimationsForSkin(skin) {
     result[id] = Object.freeze({
       ...base,
       key: skin.id === 'skin_01' ? base.key : 'character-animation-' + skin.id + '-' + id,
+      file: basename,
       path: skin.directory + basename
     });
   }

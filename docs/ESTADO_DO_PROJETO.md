@@ -3,7 +3,7 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.13.41  
+**Versão do código-base consultado:** 2.13.42  
 **Atualizado em:** 28/11/2026 (ajuste da escala efetiva das animações de ação da Skin 02)
 
 > Este documento descreve o estado presente. O histórico de mudanças fica em [CHANGELOG.md](CHANGELOG.md); decisões especializadas e contratos ficam nos documentos próprios. O código e os testes da `main` prevalecem sobre descrições antigas.
@@ -78,7 +78,7 @@ A entrada de toque deixou de depender do Input Manager do Phaser. `TouchInputCon
 
 ## Arquitetura atual
 
-A estrutura 2.13.41 separa configuração (`core/config`), carregamento (`core/lifecycle`), combate, movimento e progressão (`systems/combat`, `systems/movement`, `systems/progression`) e estilos (`ui/styles`). Os estilos HTML da interface e da tela de carregamento estão ambos em `ui/styles/`. Sistemas especializados de monstros, câmera, input, persistência e waifus permanecem em subpastas próprias. Os assets existentes foram preservados.
+A estrutura 2.13.42 separa configuração (`core/config`), carregamento (`core/lifecycle`), combate, movimento e progressão (`systems/combat`, `systems/movement`, `systems/progression`) e estilos (`ui/styles`). Os estilos HTML da interface e da tela de carregamento estão ambos em `ui/styles/`. Sistemas especializados de monstros, câmera, input, persistência e waifus permanecem em subpastas próprias. Os assets existentes foram preservados.
 
 | Área | Implementação atual |
 |---|---|

@@ -5,7 +5,6 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { registerPlayerSpriteAnimations, attachPlayerSpriteRegistry } from '../src/rendering/characters/CharacterSpriteAssetLoader.js';
 import SkinManager from '../src/rendering/characters/SkinManager.js';
-import { getFrameDisplayScale } from '../src/rendering/characters/CharacterSpriteScale.js';
 import { CHARACTER_SKINS } from '../src/data/characters/CharacterSkinCatalog.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -21,11 +20,10 @@ test('as duas skins usam o mesmo nome e formato WebP para os retratos do Perfil'
   }
 });
 
-test('Skin 02 registra as quatro animações reais e fica selecionável no runtime', async () => {
+test('Skin 02 registra as quatro animações Grab3D e fica selecionável no runtime', async () => {
   const metadataByKey = new Map();
   const textureByKey = new Map();
-  const createdAnimations = new Set();
-
+  const createdAnimations = new Map();
   for (const [animation, basename] of Object.entries(CHARACTER_SKINS.skin_2.animations)) {
     const key = 'character-animation-skin_2-' + animation;
     const metadata = JSON.parse(await readFile(path.join(skinDirectory, basename + '.json'), 'utf8'));
@@ -36,7 +34,6 @@ test('Skin 02 registra as quatro animações reais e fica selecionável no runti
       add(name) { this.frames.add(name); }
     });
   }
-
   const registryValues = new Map();
   const sharedRegistry = {
     set(key, value) { registryValues.set(key, value); },
@@ -45,77 +42,63 @@ test('Skin 02 registra as quatro animações reais e fica selecionável no runti
   const scene = {
     registry: sharedRegistry,
     characterAnimationsBySkin: new Map(),
-    playerFramePivots: new Map(),
-    playerFrameScales: new Map(),
+    playerAtlasPivots: new Map(),
     cache: { json: { get: key => metadataByKey.get(key) } },
     textures: { get: key => textureByKey.get(key) },
     anims: {
       exists: key => createdAnimations.has(key),
-      create: config => createdAnimations.add(config.key)
+      create: config => createdAnimations.set(config.key, config)
     }
   };
-
   registerPlayerSpriteAnimations(scene);
+  assert.ok(scene.characterAnimationsBySkin.has('skin_2'));
+  assert.equal(createdAnimations.size, 32);
+  for (const config of createdAnimations.values()) assert.equal(config.frames.length, 12);
 
-  assert.ok(scene.characterAnimationsBySkin.has('skin_2'),
-    'Skin 02 precisa ser publicada no mapa de animações carregadas');
-  assert.equal(createdAnimations.size, 32,
-    'quatro animações × oito direções devem produzir 32 animações Phaser');
-
-  // Simula a cena Game, que é outra instância, lendo o registry compartilhado.
   const gameScene = { registry: sharedRegistry };
   attachPlayerSpriteRegistry(gameScene);
-  assert.notEqual(gameScene, scene, 'Preload e Game precisam ser instâncias distintas');
+  assert.notEqual(gameScene, scene);
   assert.equal(gameScene.characterAnimationsBySkin, scene.characterAnimationsBySkin);
-  assert.equal(gameScene.playerFramePivots, scene.playerFramePivots);
-  assert.equal(gameScene.playerFrameScales, scene.playerFrameScales);
-  assert.equal(scene.playerFrameScales.size, 304, 'os 304 quadros mantêm escala individual normalizada');
-  assert.ok([...scene.playerFrameScales.values()].every(value => value >= 0.8 && value <= 2.6));
+  assert.equal(gameScene.playerAtlasPivots, scene.playerAtlasPivots);
+  assert.equal(scene.playerAtlasPivots.size, 4);
 
   const manager = new SkinManager({
     selectedSkin: 'skin_01',
     assetValidator: id => gameScene.characterAnimationsBySkin.has(id)
   });
-  assert.equal(manager.isSelectable('skin_2'), true,
-    'SkinManager precisa reconhecer Skin 02 como disponível após o registro');
+  assert.equal(manager.isSelectable('skin_2'), true);
   assert.equal(manager.selectSkin('skin_2').changed, true);
   assert.equal(manager.getSelectedSkin(), 'skin_2');
 });
 
-test('atlas da Skin 02 têm quadros únicos e completos nas oito direções', async () => {
+test('os quatro atlas Grab3D têm 96 quadros 384x384 e oito sequências direcionais', async () => {
+  const expected = { idle: 'idle', running: 'running', combat: 'right_hand_sword_slash', dying: 'dead' };
+  for (const [animation, basename] of Object.entries(CHARACTER_SKINS.skin_2.animations)) {
+    const metadata = JSON.parse(await readFile(path.join(skinDirectory, basename + '.json'), 'utf8'));
+    assert.equal(metadata.meta.app, 'Grab3D Sprite Sheet Generator');
+    assert.deepEqual(metadata.meta.size, { w: 4608, h: 3072 });
+    assert.equal(metadata.meta.grab3d.frameSize, 384);
+    assert.equal(metadata.meta.grab3d.clips[0].name, expected[animation]);
+    assert.equal(Object.keys(metadata.frames).length, 96);
+    assert.equal(Object.keys(metadata.animations).length, 8);
+    assert.equal(new Set(Object.values(metadata.frames).map(frame => frame.pivot.y)).size, 1);
+    for (const direction of metadata.meta.grab3d.directions) {
+      const names = metadata.animations[expected[animation] + '_' + direction.name];
+      assert.equal(names.length, 12, basename + ' ' + direction.name);
+      for (const name of names) {
+        const frame = metadata.frames[name].frame;
+        assert.deepEqual({ w: frame.w, h: frame.h }, { w: 384, h: 384 });
+        assert.ok(frame.x >= 0 && frame.y >= 0 && frame.x + frame.w <= 4608 && frame.y + frame.h <= 3072);
+      }
+    }
+  }
+});
+
+test('PNG de cada atlas existe e corresponde às dimensões declaradas', async () => {
   for (const basename of Object.values(CHARACTER_SKINS.skin_2.animations)) {
-    const metadata = JSON.parse(await readFile(path.join(skinDirectory, basename + '.json'), 'utf8'));
-    assert.equal(metadata.frameSize.width, 384);
-    assert.equal(metadata.frameSize.height, 384);
-    assert.equal(metadata.directionCount, 8);
-    for (let direction = 0; direction < 8; direction++) {
-      const frames = metadata.frames.filter(frame => frame.direction === direction);
-      assert.equal(frames.length, metadata.frameCount, basename + ' direção ' + direction);
-      assert.equal(new Set(frames.map(frame => frame.frame)).size, metadata.frameCount,
-        basename + ' índices duplicados na direção ' + direction);
-    }
+    const png = await readFile(path.join(skinDirectory, basename + '.png'));
+    assert.equal(png.toString('hex', 0, 8), '89504e470d0a1a0a');
+    assert.equal(png.readUInt32BE(16), 4608);
+    assert.equal(png.readUInt32BE(20), 3072);
   }
-});
-
-
-test('Combate e Morte compensam o multiplicador de escala aplicado pelo renderer', async () => {
-  for (const animation of ['combat', 'dying']) {
-    const basename = CHARACTER_SKINS.skin_2.animations[animation];
-    const metadata = JSON.parse(await readFile(path.join(skinDirectory, basename + '.json'), 'utf8'));
-    assert.equal(metadata.normalization.runtimeActionScaleMultiplier, 1.35);
-    assert.ok(Math.abs(metadata.normalization.runtimeActionScaleCompensation - (1 / 1.35)) < 1e-9);
-    assert.equal(metadata.frames.length, metadata.frameCount * 8);
-    for (const frame of metadata.frames) {
-      const effectiveScale = getFrameDisplayScale(1, frame.scale, metadata.normalization.runtimeActionScaleMultiplier);
-      assert.ok(Number.isFinite(effectiveScale) && effectiveScale >= 0.5 && effectiveScale <= 2.6,
-        animation + ' mantém escala efetiva válida na direção ' + frame.direction + ', quadro ' + frame.frame);
-    }
-  }
-});
-
-test('escala visual por quadro é multiplicada pela escala base e pela ação sem alterar a escala lógica', () => {
-  assert.equal(getFrameDisplayScale(0.62, 1), 0.62);
-  assert.ok(Math.abs(getFrameDisplayScale(0.62, 1.5) - 0.93) < 1e-9);
-  assert.ok(Math.abs(getFrameDisplayScale(0.62, 1.5, 1.35) - 1.2555) < 1e-9);
-  assert.equal(getFrameDisplayScale(0.62, 0), 0);
 });

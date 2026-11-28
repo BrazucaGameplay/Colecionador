@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import WorldDepthManager from '../src/world/WorldDepthManager.js';
 import WorldCollisionManager from '../src/world/WorldCollisionManager.js';
 import { ISLAND_01_LAYOUT, TREE_SPACING } from '../src/world/map-layout/island-01.js';
-import { getActionDisplayScale } from '../src/rendering/characters/CharacterSpriteScale.js';
 
 test('layout da floresta usa dois tipos de árvores, coordenadas fixas e uma ancestral', () => {
   const ids = new Set();

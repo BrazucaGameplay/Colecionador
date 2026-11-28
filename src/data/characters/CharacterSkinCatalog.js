@@ -1,4 +1,4 @@
-/** Catálogo central das skins do protagonista: exatamente quatro animações por skin. */
+/** Catálogo central das quatro animações do protagonista. */
 export const REQUIRED_SKIN_ANIMATIONS = Object.freeze(['idle', 'running', 'combat', 'dying']);
 export const DEFAULT_CHARACTER_SKIN = 'skin_01';
 
@@ -27,10 +27,10 @@ export const CHARACTER_SKINS = Object.freeze({
     portrait: 'assets/characters/sprites/skin_2/perfilSkin1.webp',
     portraitKey: 'skin-portrait-skin_2',
     animations: Object.freeze({
-      idle: 'skin2-idle',
-      running: 'skin2-running',
-      combat: 'skin2-combat',
-      dying: 'skin2-dying'
+      idle: 'parado',
+      running: 'correndo',
+      combat: 'combate',
+      dying: 'morte'
     })
   })
 });

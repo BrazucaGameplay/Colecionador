@@ -1,3 +1,12 @@
+## 2.13.42 — integração dos quatro atlas Grab3D da Skin 02 (28/11/2026)
+
+- Substituídos os quatro atlas antigos da Skin 02 pelos exports novos: `parado`, `correndo`, `combate` e `morte`, cada um com PNG e JSON.
+- Corrigido o carregador para interpretar a estrutura real do Grab3D: nomes de quadros, retângulos, agrupamentos por direção, FPS e pivô por atlas.
+- Removidos escala/pivô por quadro, compensação de multiplicador em ações e os nomes antigos `skin2-idle/running/combat/dying`.
+- Mantida a Skin 01 no formato anterior; o carregador reconhece os dois contratos de atlas sem normalizar imagens.
+- Atualizados os testes, validador, documentação e cache dos assets.
+- Versão PATCH: 2.13.41 → 2.13.42.
+
 ## 2.13.41 — correção da escala efetiva das ações da Skin 02 (28/11/2026)
 
 - Corrigida a ampliação dupla em Combate e Morte: os metadados agora compensam o multiplicador 1,35 aplicado pelo renderer durante ações.

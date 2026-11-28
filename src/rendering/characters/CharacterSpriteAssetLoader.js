@@ -1,13 +1,9 @@
-import {
-  CHARACTER_ANIMATIONS,
-  getCharacterAnimationsForSkin
-} from '../../data/characters/CharacterAnimationCatalog.js';
+import { getCharacterAnimationsForSkin } from '../../data/characters/CharacterAnimationCatalog.js';
 import { CHARACTER_SKINS } from '../../data/characters/CharacterSkinCatalog.js';
 
 const BASE = import.meta.env?.BASE_URL ?? '/';
-// Incrementado quando atlas/metadados mudam para impedir que o navegador reutilize pacotes antigos.
-const CHARACTER_ATLAS_CACHE_VERSION = '20261128-skin02-action-scale-fix-v1';
-const uniqueEntries = animations => [...new Map(Object.values(animations).map(item => [item.key,item])).values()];
+const CHARACTER_ATLAS_CACHE_VERSION = '20261128-grab3d-four-clips-v1';
+const uniqueEntries = animations => [...new Map(Object.values(animations).map(item => [item.key, item])).values()];
 
 export function queuePlayerSpriteAssets(loader) {
   for (const skin of Object.values(CHARACTER_SKINS)) {
@@ -19,10 +15,82 @@ export function queuePlayerSpriteAssets(loader) {
   }
 }
 
+function registerGrab3DAtlas(scene, skin, item, metadata, texture) {
+  const directions = metadata.meta?.grab3d?.directions?.map(direction => direction.name);
+  const clip = metadata.meta?.grab3d?.clips?.[0];
+  if (!Array.isArray(directions) || directions.length !== 8 || !clip?.name || !Number.isFinite(clip.fps)) {
+    throw new Error('Metadados Grab3D incompletos: ' + skin.id + '/' + item.file);
+  }
+  const atlasFrames = metadata.frames;
+  const animationGroups = metadata.animations;
+  if (!atlasFrames || !animationGroups || Object.keys(atlasFrames).length !== 96) {
+    throw new Error('Atlas Grab3D deve conter 96 quadros: ' + skin.id + '/' + item.file);
+  }
+  const pivotValues = new Set();
+  for (const directionName of directions) {
+    const names = animationGroups[clip.name + '_' + directionName];
+    if (!Array.isArray(names) || names.length !== 12) {
+      throw new Error('Sequência/direção inválida: ' + item.file + '/' + directionName);
+    }
+    const frames = [];
+    for (const name of names) {
+      const record = atlasFrames[name];
+      const rect = record?.frame;
+      if (!rect || rect.w !== 384 || rect.h !== 384 ||
+          rect.x < 0 || rect.y < 0 ||
+          rect.x + rect.w > metadata.meta.size.w ||
+          rect.y + rect.h > metadata.meta.size.h) {
+        throw new Error('Quadro fora do atlas: ' + item.file + '/' + name);
+      }
+      pivotValues.add(record.pivot?.y);
+      if (!texture.has(name)) texture.add(name, 0, rect.x, rect.y, rect.w, rect.h);
+      frames.push({ key: item.key, frame: name });
+    }
+    const direction = directions.indexOf(directionName);
+    const key = item.key + '-d' + direction;
+    if (!scene.anims.exists(key)) scene.anims.create({
+      key, frames, frameRate: clip.fps, repeat: item.loop ? -1 : 0
+    });
+  }
+  if (pivotValues.size !== 1 || !Number.isFinite([...pivotValues][0])) {
+    throw new Error('O pivô deve ser único por atlas: ' + item.file);
+  }
+  scene.playerAtlasPivots.set(item.key, [...pivotValues][0]);
+}
+
+function registerLegacyAtlas(scene, skin, item, metadata, texture) {
+  if (!Array.isArray(metadata.frames) || !metadata.frames.length) throw new Error('Metadados legados inválidos: ' + item.file);
+  const dirs = new Map();
+  for (const record of metadata.frames) {
+    const direction = Number(record.direction);
+    const frameIndex = Number(record.frame);
+    if (!Number.isInteger(direction) || direction < 0 || direction > 7 ||
+        !Number.isInteger(frameIndex) || frameIndex < 0 ||
+        !Number.isFinite(record.x) || !Number.isFinite(record.y) ||
+        record.width !== 384 || record.height !== 384 ||
+        record.x < 0 || record.y < 0) throw new Error('Quadro legado inválido: ' + item.file);
+    const frameName = 'd' + direction + '-f' + frameIndex;
+    if (!texture.has(frameName)) texture.add(frameName, 0, record.x, record.y, record.width, record.height);
+    if (!dirs.has(direction)) dirs.set(direction, []);
+    dirs.get(direction).push({ frame: frameName, index: frameIndex });
+  }
+  for (let direction = 0; direction < 8; direction++) {
+    const frames = dirs.get(direction) || [];
+    if (!frames.length || new Set(frames.map(frame => frame.index)).size !== frames.length ||
+        frames.length !== metadata.frameCount) throw new Error('Direção legada incompleta: ' + item.file);
+    frames.sort((a, b) => a.index - b.index);
+    const key = item.key + '-d' + direction;
+    if (!scene.anims.exists(key)) scene.anims.create({
+      key, frames: frames.map(({ frame }) => ({ key: item.key, frame })),
+      frameRate: metadata.fps || 12, repeat: item.loop ? -1 : 0
+    });
+  }
+  scene.playerAtlasPivots.set(item.key, metadata.pivot?.y ?? 0.9375);
+}
+
 export function registerPlayerSpriteAnimations(scene) {
   scene.characterAnimationsBySkin ||= new Map();
-  scene.playerFramePivots ||= new Map();
-  scene.playerFrameScales ||= new Map();
+  scene.playerAtlasPivots ||= new Map();
   for (const skin of Object.values(CHARACTER_SKINS)) {
     if (!skin.selectable || skin.status !== 'ready') continue;
     const animations = getCharacterAnimationsForSkin(skin);
@@ -31,74 +99,33 @@ export function registerPlayerSpriteAnimations(scene) {
     for (const item of uniqueEntries(animations)) {
       const metadata = scene.cache.json.get(item.key + '-meta');
       const texture = scene.textures.get(item.key);
-      if (!metadata || !texture || !Array.isArray(metadata.frames) || !metadata.frames.length) {
-        console.warn('[CharacterAnimations] Pacote indisponível:', skin.id, item.id); complete = false; continue;
+      if (!metadata || !texture) {
+        console.warn('[CharacterAnimations] Pacote indisponível:', skin.id, item.id);
+        complete = false;
+        continue;
       }
       try {
-        const dirs = new Map();
-        for (const record of metadata.frames) {
-          const direction = Number(record.direction);
-          const frameIndex = Number(record.frame);
-          if (!Number.isInteger(direction) || direction < 0 || direction > 7 ||
-              !Number.isInteger(frameIndex) || frameIndex < 0 ||
-              !Number.isFinite(record.x) || !Number.isFinite(record.y) ||
-              record.width <= 0 || record.height <= 0 ||
-              record.x < 0 || record.y < 0) {
-            complete = false;
-            console.error('[CharacterAnimations] Quadro inválido:', skin.id, item.id, record);
-            continue;
-          }
-          const frameName = `d${direction}-f${frameIndex}`;
-          const pivotY = Number(record.pivotY ?? metadata.pivot?.y);
-          if (Number.isFinite(pivotY)) scene.playerFramePivots.set(`${item.key}:${frameName}`,Math.max(0,Math.min(1,pivotY)));
-          const frameScale = Number(record.scale ?? 1);
-          if (Number.isFinite(frameScale) && frameScale > 0 && frameScale <= 3) scene.playerFrameScales.set(`${item.key}:${frameName}`,frameScale);
-          if (!texture.has(frameName)) texture.add(frameName,0,record.x,record.y,record.width,record.height);
-          if (!dirs.has(direction)) dirs.set(direction,[]);
-          dirs.get(direction).push({frame:frameName,index:frameIndex});
-        }
-        const expectedFrames = Number(metadata.frameCount);
-        for (let direction=0;direction<8;direction++) {
-          const frames=dirs.get(direction)||[];
-          const indexes = new Set(frames.map(frame=>frame.index));
-          if (!frames.length || indexes.size !== frames.length ||
-              (Number.isInteger(expectedFrames) && expectedFrames > 0 && frames.length !== expectedFrames)) {
-            complete=false;
-            console.error('[CharacterAnimations] Direção incompleta:', skin.id, item.id, {
-              direction, actual: frames.length, expected: expectedFrames
-            });
-            continue;
-          }
-          frames.sort((a,b)=>a.index-b.index);
-          const key=`${item.key}-d${direction}`;
-          if (!scene.anims.exists(key)) scene.anims.create({
-            key,
-            frames:frames.map(({frame})=>({key:item.key,frame})),
-            frameRate:metadata.fps||12,
-            repeat:item.loop?-1:0
-          });
+        if (metadata.meta?.app === 'Grab3D Sprite Sheet Generator') {
+          registerGrab3DAtlas(scene, skin, item, metadata, texture);
+        } else {
+          registerLegacyAtlas(scene, skin, item, metadata, texture);
         }
       } catch (error) {
         complete = false;
         console.error('[CharacterAnimations] Falha ao registrar atlas:', skin.id, item.id, error);
       }
     }
-    if (complete) scene.characterAnimationsBySkin.set(skin.id,animations);
+    if (complete) scene.characterAnimationsBySkin.set(skin.id, animations);
   }
-  // Phaser mantém o registry entre cenas; os mapas locais da cena Preload não são compartilhados.
   scene.registry?.set('characterAnimationsBySkin', scene.characterAnimationsBySkin);
-  scene.registry?.set('playerFramePivots', scene.playerFramePivots);
-  scene.registry?.set('playerFrameScales', scene.playerFrameScales);
+  scene.registry?.set('playerAtlasPivots', scene.playerAtlasPivots);
 }
-
 
 export function attachPlayerSpriteRegistry(scene) {
   scene.characterAnimationsBySkin = scene.registry?.get('characterAnimationsBySkin') || new Map();
-  scene.playerFramePivots = scene.registry?.get('playerFramePivots') || new Map();
-  scene.playerFrameScales = scene.registry?.get('playerFrameScales') || new Map();
+  scene.playerAtlasPivots = scene.registry?.get('playerAtlasPivots') || new Map();
   return {
     characterAnimationsBySkin: scene.characterAnimationsBySkin,
-    playerFramePivots: scene.playerFramePivots,
-    playerFrameScales: scene.playerFrameScales
+    playerAtlasPivots: scene.playerAtlasPivots
   };
 }
