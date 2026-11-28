@@ -85,6 +85,7 @@ export function registerPlayerSpriteAnimations(scene) {
   // Phaser mantém o registry entre cenas; os mapas locais da cena Preload não são compartilhados.
   scene.registry?.set('characterAnimationsBySkin', scene.characterAnimationsBySkin);
   scene.registry?.set('playerFramePivots', scene.playerFramePivots);
+  scene.registry?.set('playerFrameScales', scene.playerFrameScales);
 }
 
 export function attachPlayerSpriteRegistry(scene) {

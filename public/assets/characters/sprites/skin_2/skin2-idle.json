@@ -16,15 +16,17 @@
   },
   "pivot": {
     "x": 0.5,
-    "y": 0.6067708333333334,
-    "mode": "fixed-ground-anchor-from-source"
+    "y": 0.6432,
+    "mode": "per-frame-visible-bounds-grounded"
   },
   "normalization": {
-    "renderSize": 768,
+    "renderSize": 384,
     "viewHeight": 6,
     "padding": 8,
-    "targetContentHeight": 336,
-    "commonScale": 1
+    "targetContentMaxDimension": 108,
+    "reference": "Skin 02 idle median visible bounds",
+    "method": "per-frame-alpha-bounds-max-dimension",
+    "groundAnchor": "per-frame-alpha-bottom"
   },
   "rootMotion": "normalized-to-ground; gameplay controls world movement",
   "frames": [
@@ -38,7 +40,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6562,
+      "scale": 1.0693
     },
     {
       "filename": "Idle",
@@ -50,7 +53,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6562,
+      "scale": 1.0693
     },
     {
       "filename": "Idle",
@@ -62,7 +66,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6615,
+      "scale": 1.0385
     },
     {
       "filename": "Idle",
@@ -74,7 +79,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6771,
+      "scale": 0.9908
     },
     {
       "filename": "Idle",
@@ -86,7 +92,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6562,
+      "scale": 0.9908
     },
     {
       "filename": "Idle",
@@ -98,7 +105,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6562,
+      "scale": 1.0093
     },
     {
       "filename": "Idle",
@@ -110,7 +118,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6562,
+      "scale": 1.0286
     },
     {
       "filename": "Idle",
@@ -122,7 +131,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6562,
+      "scale": 1.0385
     },
     {
       "filename": "Idle",
@@ -134,7 +144,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6797,
+      "scale": 1.0485
     },
     {
       "filename": "Idle",
@@ -146,7 +157,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6797,
+      "scale": 1.0485
     },
     {
       "filename": "Idle",
@@ -158,7 +170,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6771,
+      "scale": 1.08
     },
     {
       "filename": "Idle",
@@ -170,7 +183,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6771,
+      "scale": 1.08
     },
     {
       "filename": "Idle",
@@ -182,7 +196,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6797,
+      "scale": 1.0189
     },
     {
       "filename": "Idle",
@@ -194,7 +209,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6771,
+      "scale": 1
     },
     {
       "filename": "Idle",
@@ -206,7 +222,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6797,
+      "scale": 1
     },
     {
       "filename": "Idle",
@@ -218,7 +235,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6797,
+      "scale": 1.0485
     },
     {
       "filename": "Idle",
@@ -230,7 +248,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6641,
+      "scale": 1.08
     },
     {
       "filename": "Idle",
@@ -242,7 +261,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6641,
+      "scale": 1.08
     },
     {
       "filename": "Idle",
@@ -254,7 +274,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6641,
+      "scale": 1.125
     },
     {
       "filename": "Idle",
@@ -266,7 +287,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6641,
+      "scale": 1.125
     },
     {
       "filename": "Idle",
@@ -278,7 +300,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6641,
+      "scale": 1.0693
     },
     {
       "filename": "Idle",
@@ -290,7 +313,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6615,
+      "scale": 0.8438
     },
     {
       "filename": "Idle",
@@ -302,7 +326,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6641,
+      "scale": 1.0485
     },
     {
       "filename": "Idle",
@@ -314,7 +339,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6641,
+      "scale": 1.08
     },
     {
       "filename": "Idle",
@@ -326,7 +352,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6432,
+      "scale": 1.0093
     },
     {
       "filename": "Idle",
@@ -338,7 +365,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6432,
+      "scale": 1.0189
     },
     {
       "filename": "Idle",
@@ -350,7 +378,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6432,
+      "scale": 1.0485
     },
     {
       "filename": "Idle",
@@ -362,7 +391,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6406,
+      "scale": 1.0588
     },
     {
       "filename": "Idle",
@@ -374,7 +404,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6432,
+      "scale": 0.931
     },
     {
       "filename": "Idle",
@@ -386,7 +417,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.651,
+      "scale": 1.0385
     },
     {
       "filename": "Idle",
@@ -398,7 +430,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6432,
+      "scale": 0.9
     },
     {
       "filename": "Idle",
@@ -410,7 +443,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6432,
+      "scale": 1.0093
     },
     {
       "filename": "Idle",
@@ -422,7 +456,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.625,
+      "scale": 1
     },
     {
       "filename": "Idle",
@@ -434,7 +469,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.625,
+      "scale": 1
     },
     {
       "filename": "Idle",
@@ -446,7 +482,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6224,
+      "scale": 1.0189
     },
     {
       "filename": "Idle",
@@ -458,7 +495,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6224,
+      "scale": 1.0286
     },
     {
       "filename": "Idle",
@@ -470,7 +508,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6276,
+      "scale": 0.9908
     },
     {
       "filename": "Idle",
@@ -482,7 +521,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6406,
+      "scale": 0.9908
     },
     {
       "filename": "Idle",
@@ -494,7 +534,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6458,
+      "scale": 0.9558
     },
     {
       "filename": "Idle",
@@ -506,7 +547,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.625,
+      "scale": 1
     },
     {
       "filename": "Idle",
@@ -518,7 +560,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6198,
+      "scale": 0.9558
     },
     {
       "filename": "Idle",
@@ -530,7 +573,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6302,
+      "scale": 0.9231
     },
     {
       "filename": "Idle",
@@ -542,7 +586,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6042,
+      "scale": 1
     },
     {
       "filename": "Idle",
@@ -554,7 +599,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6068,
+      "scale": 1
     },
     {
       "filename": "Idle",
@@ -566,7 +612,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6198,
+      "scale": 0.973
     },
     {
       "filename": "Idle",
@@ -578,7 +625,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6042,
+      "scale": 1.0693
     },
     {
       "filename": "Idle",
@@ -590,7 +638,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.638,
+      "scale": 0.9231
     },
     {
       "filename": "Idle",
@@ -602,7 +651,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.625,
+      "scale": 0.9474
     },
     {
       "filename": "Idle",
@@ -614,7 +664,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6328,
+      "scale": 0.931
     },
     {
       "filename": "Idle",
@@ -626,7 +677,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6354,
+      "scale": 0.9231
     },
     {
       "filename": "Idle",
@@ -638,7 +690,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.638,
+      "scale": 0.9076
     },
     {
       "filename": "Idle",
@@ -650,7 +703,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6068,
+      "scale": 1
     },
     {
       "filename": "Idle",
@@ -662,7 +716,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6224,
+      "scale": 0.9908
     },
     {
       "filename": "Idle",
@@ -674,7 +729,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.5885,
+      "scale": 0.8438
     },
     {
       "filename": "Idle",
@@ -686,7 +742,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6016,
+      "scale": 1.0588
     },
     {
       "filename": "Idle",
@@ -698,7 +755,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6406,
+      "scale": 0.9153
     },
     {
       "filename": "Idle",
@@ -710,7 +768,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6354,
+      "scale": 1
     },
     {
       "filename": "Idle",
@@ -722,7 +781,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6302,
+      "scale": 1
     },
     {
       "filename": "Idle",
@@ -734,7 +794,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6615,
+      "scale": 0.9231
     },
     {
       "filename": "Idle",
@@ -746,7 +807,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6615,
+      "scale": 0.9153
     },
     {
       "filename": "Idle",
@@ -758,7 +820,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.612,
+      "scale": 0.931
     },
     {
       "filename": "Idle",
@@ -770,7 +833,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.612,
+      "scale": 1.0588
     },
     {
       "filename": "Idle",
@@ -782,7 +846,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.612,
+      "scale": 0.9
     },
     {
       "filename": "Idle",
@@ -794,7 +859,8 @@
       "height": 384,
       "duration": 0.5,
       "pivotX": 0.5,
-      "pivotY": 0.6068
+      "pivotY": 0.6328,
+      "scale": 1.0189
     }
   ]
 }

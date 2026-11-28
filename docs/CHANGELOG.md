@@ -1,3 +1,14 @@
+## 2.13.39 — normalização visual por quadro da Skin 02 (28/11/2026)
+
+- Preservadas as sequências e contagens originais da Skin 02: Parado 8, Corrida 10, Combate 10 e Morte 10 quadros por direção; oito direções em todos os estados.
+- Confirmado pelos hashes dos PNGs que os três quadros deitados já pertencem ao atlas Morte; nenhuma pose foi removida, transferida ou reordenada.
+- Adicionada normalização de escala visual por quadro nos metadados, baseada no maior lado do limite alfa visível e em referência de 108 px derivada da mediana do atlas Parado.
+- Pivôs verticais recalculados pelo limite inferior visível de cada quadro para manter a ancoragem ao chão entre poses.
+- O carregador compartilha os metadados de escala por quadro com o renderer; a escala visual é aplicada sobre a escala base e o multiplicador de ação, sem alterar corpo lógico ou colisões.
+- Cache dos atlas versionado para forçar o carregamento dos metadados atualizados.
+- Validador e testes cobrem escala por quadro, registro das 304 transformações e preservação das quantidades originais.
+- Versão PATCH: 2.13.38 → 2.13.39.
+
 ## 2.13.38 — atualização do estado e confirmação Android (28/11/2026)
 
 - Corrigido o resumo do painel Waifus para refletir o layout implementado na 2.13.37: duas colunas, cartas com largura máxima fixa de 116 px e rolagem vertical após quatro pilhas.

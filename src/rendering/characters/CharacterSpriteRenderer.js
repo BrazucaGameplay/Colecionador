@@ -1,6 +1,6 @@
 import * as Phaser from 'phaser';
 import CharacterActionState from './CharacterActionState.js';
-import { getActionDisplayScale } from './CharacterSpriteScale.js';
+import { getActionDisplayScale, getFrameDisplayScale } from './CharacterSpriteScale.js';
 import {
   CHARACTER_ANIMATIONS,
   DEFAULT_CHARACTER_SCALE,
@@ -25,6 +25,7 @@ export default class CharacterSpriteRenderer {
     this.actionToken = null;
     this.baseScale = scale;
     this.actionScaleMultiplier = 1.35;
+    this.displayScaleMultiplier = 1;
     this.destroyed = false;
     this.skinId = DEFAULT_CHARACTER_SKIN;
     this.animations = scene.characterAnimationsBySkin?.get(DEFAULT_CHARACTER_SKIN) || CHARACTER_ANIMATIONS;
@@ -32,10 +33,12 @@ export default class CharacterSpriteRenderer {
     this.shadow = scene.add.ellipse(x, y - 2, 22 * scaleRatio, 9 * scaleRatio, 0x101522, 0.3);
     this.depthManager.apply(this.shadow, y, 'shadow');
     const idle = this.animations[DEFAULT_IDLE_ANIMATION];
-    const initialPivot = scene.playerFramePivots?.get(`${idle.key}:d0-f0`) ?? 0.9375;
+    const initialFrameKey = `${idle.key}:d0-f0`;
+    const initialPivot = scene.playerFramePivots?.get(initialFrameKey) ?? 0.9375;
+    const initialFrameScale = scene.playerFrameScales?.get(initialFrameKey) ?? 1;
     this.sprite = scene.add.sprite(x, y, idle.key, 'd0-f0')
       .setOrigin(0.5, initialPivot)
-      .setScale(scale);
+      .setScale(getFrameDisplayScale(scale, initialFrameScale));
     this.depthManager.apply(this.sprite, y, 'actor');
     this.playLocomotion(true);
     if (skinId !== DEFAULT_CHARACTER_SKIN) this.setSkin(skinId);
@@ -51,8 +54,11 @@ export default class CharacterSpriteRenderer {
     if (!idle || !this.scene.anims.exists(`${idle.key}-d${this.direction}`)) return {changed:false,reason:'skin-animation-unavailable'};
     this.skinId=id; this.animations=animations; this.sprite.stop();
     this.sprite.setTexture(idle.key,`d${this.direction}-f0`);
-    const pivot=this.scene.playerFramePivots?.get(`${idle.key}:d${this.direction}-f0`) ?? 0.9375;
-    this.sprite.setOrigin(0.5,pivot).setScale(this.baseScale);
+    const frameKey=`${idle.key}:d${this.direction}-f0`;
+    const pivot=this.scene.playerFramePivots?.get(frameKey) ?? 0.9375;
+    const frameScale=this.scene.playerFrameScales?.get(frameKey) ?? 1;
+    this.displayScaleMultiplier=1;
+    this.sprite.setOrigin(0.5,pivot).setScale(getFrameDisplayScale(this.baseScale,frameScale));
     this.currentAnimation=null; this.playLocomotion(true); this.depthManager.apply(this.sprite,this.y,'actor');
     return {changed:true,skinId:id};
   }
@@ -89,7 +95,8 @@ export default class CharacterSpriteRenderer {
     }
     if (!force && this.currentAnimation === id) return;
     this.currentAnimation = id;
-    this.sprite.setScale(this.baseScale);
+    this.displayScaleMultiplier = 1;
+    this.sprite.setScale(getFrameDisplayScale(this.baseScale,this.getCurrentFrameScale()));
     this.sprite.play(key, true);
   }
 
@@ -134,7 +141,8 @@ export default class CharacterSpriteRenderer {
     this.sprite.off(Phaser.Animations.Events.ANIMATION_COMPLETE, this.onActionComplete, this);
     this.actionToken = started.action.token;
     this.currentAnimation = actionId;
-    this.sprite.setScale(getActionDisplayScale(this.baseScale, this.actionScaleMultiplier));
+    this.displayScaleMultiplier = this.actionScaleMultiplier;
+    this.sprite.setScale(getFrameDisplayScale(getActionDisplayScale(this.baseScale, this.actionScaleMultiplier),this.getCurrentFrameScale()));
     const playConfig = {
       key,
       frameRate: Number.isFinite(durationMs) && durationMs > 0 ? null : undefined,
@@ -176,14 +184,25 @@ export default class CharacterSpriteRenderer {
     this.depthManager.apply(this.sprite, y, 'actor');
   }
 
+  getCurrentFrameScale() {
+    const textureKey = this.sprite?.texture?.key;
+    const frameName = this.sprite?.frame?.name;
+    const frameScale = this.scene.playerFrameScales?.get(`${textureKey}:${frameName}`);
+    return Number.isFinite(frameScale) && frameScale > 0 ? frameScale : 1;
+  }
+
   update() {
     if (this.destroyed || !this.sprite) return;
     const textureKey = this.sprite.texture?.key;
     const frameName = this.sprite.frame?.name;
-    const pivotY = this.scene.playerFramePivots?.get(`${textureKey}:${frameName}`);
+    const frameKey = `${textureKey}:${frameName}`;
+    const pivotY = this.scene.playerFramePivots?.get(frameKey);
     if (Number.isFinite(pivotY) && Math.abs(this.sprite.originY - pivotY) > 0.0001) {
-      // Alinha o último pixel visível da pose à coordenada real do chão.
       this.sprite.setOrigin(0.5, pivotY);
+    }
+    const nextScale = getFrameDisplayScale(this.baseScale,this.getCurrentFrameScale(),this.displayScaleMultiplier);
+    if (Math.abs(this.sprite.scaleX - nextScale) > 0.0001 || Math.abs(this.sprite.scaleY - nextScale) > 0.0001) {
+      this.sprite.setScale(nextScale);
     }
   }
 

@@ -16,15 +16,17 @@
   },
   "pivot": {
     "x": 0.5,
-    "y": 0.6119791666666666,
-    "mode": "fixed-ground-anchor-from-source"
+    "y": 0.625,
+    "mode": "per-frame-visible-bounds-grounded"
   },
   "normalization": {
-    "renderSize": 768,
+    "renderSize": 384,
     "viewHeight": 6,
     "padding": 8,
-    "targetContentHeight": 336,
-    "commonScale": 1
+    "targetContentMaxDimension": 108,
+    "reference": "Skin 02 idle median visible bounds",
+    "method": "per-frame-alpha-bounds-max-dimension",
+    "groundAnchor": "per-frame-alpha-bottom"
   },
   "rootMotion": "normalized-to-ground; gameplay controls world movement",
   "frames": [
@@ -38,7 +40,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.6068,
+      "scale": 1.0909
     },
     {
       "filename": "Running",
@@ -50,7 +53,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.625,
+      "scale": 1.102
     },
     {
       "filename": "Running",
@@ -62,7 +66,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.6484,
+      "scale": 1.08
     },
     {
       "filename": "Running",
@@ -74,7 +79,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.6484,
+      "scale": 1.08
     },
     {
       "filename": "Running",
@@ -86,7 +92,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.6276,
+      "scale": 1.0693
     },
     {
       "filename": "Running",
@@ -98,7 +105,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.5964,
+      "scale": 1.0385
     },
     {
       "filename": "Running",
@@ -110,7 +118,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.6276,
+      "scale": 1.0693
     },
     {
       "filename": "Running",
@@ -122,7 +131,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.6562,
+      "scale": 0.9908
     },
     {
       "filename": "Running",
@@ -134,7 +144,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.6615,
+      "scale": 1.0093
     },
     {
       "filename": "Running",
@@ -146,7 +157,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.6354,
+      "scale": 1.0588
     },
     {
       "filename": "Running",
@@ -158,7 +170,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.6302,
+      "scale": 1.102
     },
     {
       "filename": "Running",
@@ -170,7 +183,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.6562,
+      "scale": 1.1489
     },
     {
       "filename": "Running",
@@ -182,7 +196,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.6719,
+      "scale": 1.0693
     },
     {
       "filename": "Running",
@@ -194,7 +209,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.6745,
+      "scale": 1.08
     },
     {
       "filename": "Running",
@@ -206,7 +222,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.6589,
+      "scale": 1.1489
     },
     {
       "filename": "Running",
@@ -218,7 +235,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.6354,
+      "scale": 1.0588
     },
     {
       "filename": "Running",
@@ -230,7 +248,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.6354,
+      "scale": 1.0588
     },
     {
       "filename": "Running",
@@ -242,7 +261,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.6589,
+      "scale": 1.1134
     },
     {
       "filename": "Running",
@@ -254,7 +274,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.6667,
+      "scale": 0.973
     },
     {
       "filename": "Running",
@@ -266,7 +287,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.651,
+      "scale": 1
     },
     {
       "filename": "Running",
@@ -278,7 +300,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.6432,
+      "scale": 0.9231
     },
     {
       "filename": "Running",
@@ -290,7 +313,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.651,
+      "scale": 0.9
     },
     {
       "filename": "Running",
@@ -302,7 +326,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.6562,
+      "scale": 0.8852
     },
     {
       "filename": "Running",
@@ -314,7 +339,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.6615,
+      "scale": 1.102
     },
     {
       "filename": "Running",
@@ -326,7 +352,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.6667,
+      "scale": 1.102
     },
     {
       "filename": "Running",
@@ -338,7 +365,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.6615,
+      "scale": 1.125
     },
     {
       "filename": "Running",
@@ -350,7 +378,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.6354,
+      "scale": 1.2135
     },
     {
       "filename": "Running",
@@ -362,7 +391,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.6406,
+      "scale": 1.1739
     },
     {
       "filename": "Running",
@@ -374,7 +404,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.6484,
+      "scale": 1.1489
     },
     {
       "filename": "Running",
@@ -386,7 +417,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.6458,
+      "scale": 1.125
     },
     {
       "filename": "Running",
@@ -398,7 +430,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.6406,
+      "scale": 0.9908
     },
     {
       "filename": "Running",
@@ -410,7 +443,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.6406,
+      "scale": 0.973
     },
     {
       "filename": "Running",
@@ -422,7 +456,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.6146,
+      "scale": 1.0385
     },
     {
       "filename": "Running",
@@ -434,7 +469,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.6276,
+      "scale": 1.1489
     },
     {
       "filename": "Running",
@@ -446,7 +482,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.6458,
+      "scale": 1.0909
     },
     {
       "filename": "Running",
@@ -458,7 +495,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.6562,
+      "scale": 1.0385
     },
     {
       "filename": "Running",
@@ -470,7 +508,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.6432,
+      "scale": 1.0693
     },
     {
       "filename": "Running",
@@ -482,7 +521,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.6224,
+      "scale": 1.1368
     },
     {
       "filename": "Running",
@@ -494,7 +534,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.625,
+      "scale": 1.1489
     },
     {
       "filename": "Running",
@@ -506,7 +547,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.6276,
+      "scale": 1.1489
     },
     {
       "filename": "Running",
@@ -518,7 +560,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.6198,
+      "scale": 0.9
     },
     {
       "filename": "Running",
@@ -530,7 +573,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.6302,
+      "scale": 0.8244
     },
     {
       "filename": "Running",
@@ -542,7 +586,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.599,
+      "scale": 1.0485
     },
     {
       "filename": "Running",
@@ -554,7 +599,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.5859,
+      "scale": 1.0909
     },
     {
       "filename": "Running",
@@ -566,7 +612,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.6068,
+      "scale": 1.0693
     },
     {
       "filename": "Running",
@@ -578,7 +625,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.625,
+      "scale": 1.0485
     },
     {
       "filename": "Running",
@@ -590,7 +638,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.6198,
+      "scale": 1.0286
     },
     {
       "filename": "Running",
@@ -602,7 +651,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.5807,
+      "scale": 1
     },
     {
       "filename": "Running",
@@ -614,7 +664,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.5911,
+      "scale": 1.0093
     },
     {
       "filename": "Running",
@@ -626,7 +677,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.6016,
+      "scale": 1.0485
     },
     {
       "filename": "Running",
@@ -638,7 +690,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.599,
+      "scale": 1.0588
     },
     {
       "filename": "Running",
@@ -650,7 +703,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.6016,
+      "scale": 0.9153
     },
     {
       "filename": "Running",
@@ -662,7 +716,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.5703,
+      "scale": 1.1613
     },
     {
       "filename": "Running",
@@ -674,7 +729,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.5625,
+      "scale": 1.1739
     },
     {
       "filename": "Running",
@@ -686,7 +742,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.6016,
+      "scale": 1.08
     },
     {
       "filename": "Running",
@@ -698,7 +755,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.6068,
+      "scale": 1.0385
     },
     {
       "filename": "Running",
@@ -710,7 +768,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.5911,
+      "scale": 1.0588
     },
     {
       "filename": "Running",
@@ -722,7 +781,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.5885,
+      "scale": 1.0693
     },
     {
       "filename": "Running",
@@ -734,7 +794,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.5781,
+      "scale": 0.973
     },
     {
       "filename": "Running",
@@ -746,7 +807,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.5833,
+      "scale": 1
     },
     {
       "filename": "Running",
@@ -758,7 +820,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.5885,
+      "scale": 0.9231
     },
     {
       "filename": "Running",
@@ -770,7 +833,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.5703,
+      "scale": 0.9
     },
     {
       "filename": "Running",
@@ -782,7 +846,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.5677,
+      "scale": 0.8852
     },
     {
       "filename": "Running",
@@ -794,7 +859,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.5677,
+      "scale": 1.125
     },
     {
       "filename": "Running",
@@ -806,7 +872,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.6276,
+      "scale": 0.9818
     },
     {
       "filename": "Running",
@@ -818,7 +885,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.6068,
+      "scale": 1.0485
     },
     {
       "filename": "Running",
@@ -830,7 +898,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.5885,
+      "scale": 1.0909
     },
     {
       "filename": "Running",
@@ -842,7 +911,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.5964,
+      "scale": 1.0485
     },
     {
       "filename": "Running",
@@ -854,7 +924,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.5859,
+      "scale": 1.1134
     },
     {
       "filename": "Running",
@@ -866,7 +937,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.5885,
+      "scale": 1.125
     },
     {
       "filename": "Running",
@@ -878,7 +950,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.5885,
+      "scale": 1.102
     },
     {
       "filename": "Running",
@@ -890,7 +963,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.5755,
+      "scale": 1
     },
     {
       "filename": "Running",
@@ -902,7 +976,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.5964,
+      "scale": 1.0385
     },
     {
       "filename": "Running",
@@ -914,7 +989,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.6016,
+      "scale": 1.1613
     },
     {
       "filename": "Running",
@@ -926,7 +1002,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.6354,
+      "scale": 1.0385
     },
     {
       "filename": "Running",
@@ -938,7 +1015,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.5911,
+      "scale": 1.2414
     },
     {
       "filename": "Running",
@@ -950,7 +1028,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.6042,
+      "scale": 1.1489
     },
     {
       "filename": "Running",
@@ -962,7 +1041,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.6224,
+      "scale": 1.0485
     },
     {
       "filename": "Running",
@@ -974,7 +1054,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.6276,
+      "scale": 1.0485
     },
     {
       "filename": "Running",
@@ -986,7 +1067,8 @@
       "height": 384,
       "duration": 0.06333122229259025,
       "pivotX": 0.5,
-      "pivotY": 0.612
+      "pivotY": 0.612,
+      "scale": 1.1368
     }
   ]
 }

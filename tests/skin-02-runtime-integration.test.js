@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { registerPlayerSpriteAnimations, attachPlayerSpriteRegistry } from '../src/rendering/characters/CharacterSpriteAssetLoader.js';
 import SkinManager from '../src/rendering/characters/SkinManager.js';
+import { getFrameDisplayScale } from '../src/rendering/characters/CharacterSpriteScale.js';
 import { CHARACTER_SKINS } from '../src/data/characters/CharacterSkinCatalog.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -45,6 +46,7 @@ test('Skin 02 registra as quatro animações reais e fica selecionável no runti
     registry: sharedRegistry,
     characterAnimationsBySkin: new Map(),
     playerFramePivots: new Map(),
+    playerFrameScales: new Map(),
     cache: { json: { get: key => metadataByKey.get(key) } },
     textures: { get: key => textureByKey.get(key) },
     anims: {
@@ -66,6 +68,9 @@ test('Skin 02 registra as quatro animações reais e fica selecionável no runti
   assert.notEqual(gameScene, scene, 'Preload e Game precisam ser instâncias distintas');
   assert.equal(gameScene.characterAnimationsBySkin, scene.characterAnimationsBySkin);
   assert.equal(gameScene.playerFramePivots, scene.playerFramePivots);
+  assert.equal(gameScene.playerFrameScales, scene.playerFrameScales);
+  assert.equal(scene.playerFrameScales.size, 304, 'os 304 quadros mantêm escala individual normalizada');
+  assert.ok([...scene.playerFrameScales.values()].every(value => value >= 0.8 && value <= 2.6));
 
   const manager = new SkinManager({
     selectedSkin: 'skin_01',
@@ -90,4 +95,12 @@ test('atlas da Skin 02 têm quadros únicos e completos nas oito direções', as
         basename + ' índices duplicados na direção ' + direction);
     }
   }
+});
+
+
+test('escala visual por quadro é multiplicada pela escala base e pela ação sem alterar a escala lógica', () => {
+  assert.equal(getFrameDisplayScale(0.62, 1), 0.62);
+  assert.equal(getFrameDisplayScale(0.62, 1.5), 0.93);
+  assert.equal(getFrameDisplayScale(0.62, 1.5, 1.35), 1.2555);
+  assert.equal(getFrameDisplayScale(0.62, 0), 0);
 });

@@ -12,8 +12,7 @@ metadados JSON:
 | Combate | `combat` | Ação; retorna à locomoção |
 | Morte | `dying` | Ação; mantém a pose final |
 
-Cada atlas contém oito direções (0–7), dimensões dos quadros, FPS e pivôs por
-quadro. O runtime usa spritesheets 2D; GLB/Three.js não são necessários.
+Cada atlas contém oito direções (0–7), dimensões dos quadros, FPS, pivôs e escala visual por quadro. A quantidade de quadros é independente por estado; não deve ser forçada a um total comum. O runtime usa spritesheets 2D; GLB/Three.js não são necessários.
 
 ## Arquitetura
 
@@ -47,6 +46,14 @@ Os nomes dos atlas são obtidos do catálogo; manter catálogo e arquivos
 sincronizados. A validação automatizada verifica os metadados e o registro
 das animações da Skin 02.
 
+## Normalização visual dos atlas
+
+- Os quatro atlas da Skin 02 mantêm suas sequências e contagens originais: Parado 8, Corrida 10, Combate 10 e Morte 10 quadros por direção, sempre em oito direções.
+- Os três quadros deitados estão no atlas `dying` e fazem parte da sequência de morte; não são removidos nem transferidos para Corrida.
+- A escala é calculada por quadro a partir do maior lado do limite alfa visível, usando 108 px como dimensão visual de referência baseada na mediana do atlas Parado.
+- O pivô vertical é calculado pelo limite inferior visível de cada quadro, mantendo o personagem ancorado ao chão durante a troca de poses.
+- `CharacterSpriteAssetLoader` carrega escala e pivô por quadro; `CharacterSpriteRenderer` aplica esses valores à apresentação visual sem alterar corpo lógico, movimento ou colisões.
+
 ## Seleção e persistência
 
 A skin só pode ser selecionada quando o catálogo a marca como pronta, as
@@ -57,5 +64,5 @@ salvo no registro existente; saves antigos sem `selectedSkin` usam Skin 01.
 ## Estado atual
 
 - **Skin 01:** pronta e selecionável.
-- **Skin 02:** pronta e selecionável após registro/validação dos quatro atlas.
+- **Skin 02:** pronta e selecionável; atlas com escala e ancoragem visual normalizadas por quadro, aguardando validação física da nova apresentação no Android.
 - Retratos das duas skins: WebP (`perfilSkin1.webp` em cada pasta), validados por assinatura RIFF/WEBP. O nome do arquivo é idêntico; o diretório identifica a skin.

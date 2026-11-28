@@ -31,8 +31,9 @@ for (const file of files) {
     if (!Number.isInteger(frame.direction) || frame.direction < 0 || frame.direction > 7) throw new Error('Direção inválida: '+file);
     if (frame.width !== 384 || frame.height !== 384 || frame.x < 0 || frame.y < 0 || frame.x+384 > imageWidth || frame.y+384 > imageHeight) throw new Error('Retângulo de quadro fora do atlas: '+file);
     if (!Number.isFinite(frame.pivotY) || frame.pivotY <= 0 || frame.pivotY > 0.96) throw new Error('Pivô inválido: '+file);
+    if (!Number.isFinite(frame.scale) || frame.scale < 0.5 || frame.scale > 3) throw new Error('Escala visual por quadro inválida: '+file);
     counts[frame.direction]++;
   }
   if (counts.some(count=>count!==meta.frameCount)) throw new Error('Distribuição das oito direções inválida: '+file);
 }
-console.log('Skin 02 validada: quatro atlas 384x384 com oito direções.');
+console.log('Skin 02 validada: quatro atlas 384x384, oito direções, contagem original e escala/ancoragem por quadro.');
