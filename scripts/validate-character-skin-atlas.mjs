@@ -2,7 +2,11 @@ import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const directory = process.argv[2] || 'public/assets/characters/sprites/skin_2';
-const files = (await readdir(directory)).filter(name => name.endsWith('.json')).sort();
+const entries = await readdir(directory);
+const files = entries.filter(name => name.endsWith('.json')).sort();
+const portrait = await readFile(path.join(directory, 'perfil.webp'));
+if (portrait.toString('ascii', 0, 4) !== 'RIFF' || portrait.toString('ascii', 8, 12) !== 'WEBP') throw new Error('Retrato da Skin 02 deve ser um WebP válido: perfil.webp');
+if (entries.includes('perfil.png')) throw new Error('Retrato PNG legado ainda presente; use somente perfil.webp.');
 const expected = ['skin2-combat.json','skin2-dying.json','skin2-idle.json','skin2-running.json'];
 if (JSON.stringify(files) !== JSON.stringify(expected)) throw new Error('Skin 02 deve conter exatamente quatro metadados: ' + files.join(', '));
 

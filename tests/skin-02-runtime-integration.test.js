@@ -10,6 +10,13 @@ import { CHARACTER_SKINS } from '../src/data/characters/CharacterSkinCatalog.js'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const skinDirectory = path.join(root, 'public/assets/characters/sprites/skin_2');
 
+test('retrato da Skin 02 usa o WebP oficial', async () => {
+  assert.equal(CHARACTER_SKINS.skin_2.portrait, 'assets/characters/sprites/skin_2/perfil.webp');
+  const portrait = await readFile(path.join(skinDirectory, 'perfil.webp'));
+  assert.equal(portrait.toString('ascii', 0, 4), 'RIFF');
+  assert.equal(portrait.toString('ascii', 8, 12), 'WEBP');
+});
+
 test('Skin 02 registra as quatro animações reais e fica selecionável no runtime', async () => {
   const metadataByKey = new Map();
   const textureByKey = new Map();

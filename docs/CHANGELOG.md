@@ -1,3 +1,12 @@
+## 2.13.21 — Navegação contextual dos painéis e retrato WebP da Skin 02 (28/11/2026)
+
+- Corrigida a navegação do fluxo Perfil → Equipamento de Cartas → Bestiário: o histórico preserva painel, página e slot, e Voltar restaura o contexto exato.
+- A troca entre painéis tornou-se uma substituição atômica do modal, sem emitir fechamento/abertura intermediários para o controlador de toque.
+- O controlador de toque cancela gestos quando o modal passa de fechado para aberto, sem reinicializar o estado durante substituições de painel.
+- Skin 02 passa a usar perfil.webp; validação de assinatura RIFF/WEBP e remoção do PNG legado do contrato.
+- Incluídos testes unitários do histórico contextual e teste de integração do retrato WebP.
+- Versão PATCH: 2.13.20 → 2.13.21.
+
 # 28/11/2026 — Ciclo de vida dos gestos ao abrir/fechar painéis (2.13.20)
 
 - O controlador de toque expõe `cancelActiveGesture()` para limpar ponteiros e gestos pendentes sem assumir responsabilidades da câmera ou da interface.

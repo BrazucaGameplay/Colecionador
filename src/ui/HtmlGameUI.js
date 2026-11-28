@@ -1,6 +1,7 @@
 import { CHARACTER_SKINS } from '../data/characters/CharacterSkinCatalog.js';
 import ProfileImageFitter from './ProfileImageFitter.js';
 import CardGallery from './cards/CardGallery.js';
+import PanelNavigationHistory from './PanelNavigationHistory.js';
 import { STAT_UPGRADES } from '../entities/Player.js';
 
 const BASE = import.meta.env?.BASE_URL ?? '/';
@@ -66,7 +67,7 @@ export default class HtmlGameUI {
     this.openProfile = openProfile;
     this.onPanelVisibilityChange = onPanelVisibilityChange;
     this.activePanel = null;
-    this.panelHistory = [];
+    this.panelHistory = new PanelNavigationHistory();
     this.page = 0;
     this.lastPortrait = '';
     this.root = element('div', 'html-game-ui');
@@ -136,40 +137,44 @@ export default class HtmlGameUI {
     return Math.abs(x - width / 2) <= 40 && Math.abs(y - centerY) <= 52;
   }
 
-  openPanel(key, { pushHistory = true, waifuSlot = null } = {}) {
-    const previousKey = this.activePanel?.key;
-    if (pushHistory && previousKey && previousKey !== key) this.panelHistory.push(previousKey);
-    this.closePanel({ clearHistory: false });
+  openPanel(key, { pushHistory = true, waifuSlot = null, page = 0 } = {}) {
+    const previousPanel = this.activePanel;
+    const previousKey = previousPanel?.key;
+    if (pushHistory && previousPanel && previousKey !== key) {
+      this.panelHistory.push({ key: previousKey, page: previousPanel.page, waifuSlot: previousPanel.waifuSlot });
+    }
+    // Troca atômica: substituir o conteúdo não fecha nem reabre o modal.
+    this.closePanel({ clearHistory: false, notifyVisibility: false });
     const shade = element('div', 'html-game-ui__shade');
     shade.addEventListener('pointerdown', event => {
       if (event.target === shade) this.closePanel();
       event.stopPropagation();
     });
     const skin = this.getSelectedSkin();
-    const panel = new HtmlPanel(this, key, skin, { waifuSlot });
+    const panel = new HtmlPanel(this, key, skin, { waifuSlot, page });
     this.activePanel = panel;
     shade.append(panel.node);
     this.root.append(shade);
-    this.onPanelVisibilityChange(true);
+    if (!previousPanel) this.onPanelVisibilityChange(true);
     panel.refresh();
   }
 
   goBackPanel() {
-    const previousKey = this.panelHistory.pop();
-    if (previousKey) {
-      this.openPanel(previousKey, { pushHistory: false });
+    const previousPanel = this.panelHistory.pop();
+    if (previousPanel) {
+      this.openPanel(previousPanel.key, { pushHistory: false, waifuSlot: previousPanel.waifuSlot, page: previousPanel.page });
       return;
     }
     this.closePanel();
   }
 
-  closePanel({ clearHistory = true } = {}) {
+  closePanel({ clearHistory = true, notifyVisibility = true } = {}) {
     const hadActivePanel = Boolean(this.activePanel);
     this.activePanel?.destroy();
     this.activePanel = null;
-    if (clearHistory) this.panelHistory.length = 0;
+    if (clearHistory) this.panelHistory.clear();
     this.root?.querySelector('.html-game-ui__shade')?.remove();
-    if (hadActivePanel) this.onPanelVisibilityChange(false);
+    if (hadActivePanel && notifyVisibility) this.onPanelVisibilityChange(false);
   }
 
   destroy() {
@@ -186,12 +191,12 @@ export default class HtmlGameUI {
 }
 
 class HtmlPanel {
-  constructor(owner, key, skin, { waifuSlot = null } = {}) {
+  constructor(owner, key, skin, { waifuSlot = null, page = 0 } = {}) {
     this.owner = owner;
     this.game = owner.gameScene;
     this.key = key;
     this.waifuSlot = waifuSlot;
-    this.page = 0;
+    this.page = page;
     this.node = element('section', 'html-game-ui__panel ' + (key === 'profile' ? 'html-game-ui__panel--vertical' : key === 'bestiary' ? 'html-game-ui__panel--bestiary' : key === 'waifus' ? 'html-game-ui__panel--bestiary html-game-ui__panel--waifus' : key === 'menu' ? 'html-game-ui__panel--wide html-game-ui__panel--menu' : 'html-game-ui__panel--wide'));
     this.node.setAttribute('role', 'dialog');
     this.node.setAttribute('aria-modal', 'true');
@@ -459,9 +464,8 @@ class HtmlPanel {
         if (!result?.changed) return;
         this.game?.persistProgress?.();
         const owner = this.owner;
-        owner.panelHistory.length = 0;
-        owner.openPanel('profile', { pushHistory: false });
-        owner.activePanel.setPage(2);
+        owner.panelHistory.clear();
+        owner.openPanel('profile', { pushHistory: false, page: 2 });
       });
       grid.append(tile);
     }

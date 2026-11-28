@@ -37,7 +37,7 @@ public/assets/characters/sprites/
     skin-batalha-combate_dd.png / .json
     skin-basicas-dead.png / .json
   skin_2/
-    perfil.png
+    perfil.webp
     skin2-idle.png / .json
     skin2-running.png / .json
     skin2-combat.png / .json
@@ -59,4 +59,5 @@ salvo no registro existente; saves antigos sem `selectedSkin` usam Skin 01.
 
 - **Skin 01:** pronta e selecionável.
 - **Skin 02:** pronta e selecionável após registro/validação dos quatro atlas.
-- Retratos das duas skins: PNG.
+- Retrato da Skin 01: PNG (`perfil.png`).
+- Retrato da Skin 02: WebP (`perfil.webp`), validado por assinatura RIFF/WEBP; o PNG anterior foi retirado do contrato.

@@ -24,7 +24,7 @@ export const CHARACTER_SKINS = Object.freeze({
     status: 'ready',
     selectable: true,
     directory: 'assets/characters/sprites/skin_2/',
-    portrait: 'assets/characters/sprites/skin_2/perfil.png',
+    portrait: 'assets/characters/sprites/skin_2/perfil.webp',
     portraitKey: 'skin-portrait-skin_2',
     animations: Object.freeze({
       idle: 'skin2-idle',
