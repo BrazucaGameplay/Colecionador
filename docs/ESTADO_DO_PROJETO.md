@@ -3,23 +3,24 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.13.46  
-**Atualizado em:** 28/11/2026 (ajuste experimental de escala das animações da Skin 02)
+**Versão do código-base consultado:** 2.13.51  
+**Atualizado em:** 28/11/2026 (validação final no Android das animações da Skin 02)
 
 > Este documento descreve o estado presente. O histórico de mudanças fica em [CHANGELOG.md](CHANGELOG.md); decisões especializadas e contratos ficam nos documentos próprios. O código e os testes da `main` prevalecem sobre descrições antigas.
 
+## Atualização 2.13.51 — documentação da conclusão das animações da Skin 02
 
-## Atualização 2.13.46 — escala experimental das animações da Skin 02
-
-- **Implementado:** Parado, Corrida e Morte são exibidas a 50% da escala-base do personagem. Combate permanece a 100% e é a referência visual.
-- **Implementado:** o renderer reaplica a escala correspondente ao estado ao iniciar a animação, trocar de estado e atualizar o sprite; isso evita que o ciclo de atualização restaure a escala antiga.
-- **Preservado:** atlas PNG/JSON, quadros, pivôs, FPS, oito direções, escala do corpo lógico, colisões, Skin 01 e controles por toque.
-- **Validação pendente:** confirmar no Android se a redução de 50% iguala o tamanho aparente das três animações ao Combate. O ajuste é experimental e pode ser recalibrado após a captura do usuário.
+- **Implementado e validado pelo usuário no Android:** as quatro animações da Skin 02 — Parado, Corrida, Combate e Morte — estão finalizadas; a validação física foi concluída e o usuário confirmou que as correções estão encerradas.
+- **Escala final no renderer:** Parado, Corrida e Morte usam 50% da escala-base; Combate usa 75%. A escala é aplicada tanto ao iniciar a ação quanto no ciclo de atualização, evitando divergência entre o início e a manutenção do estado.
+- **Preservado:** PNG/JSON originais dos quatro atlas, quadros, FPS, pivôs por atlas, oito direções, corpo lógico, colisões e Skin 01. Nenhuma alteração nos sprites foi necessária nesta etapa de calibração.
+- **Decisões consolidadas:** manter os atlas originais sem normalização por quadro; corrigir o mapeamento direcional e usar nomes reais dos frames do JSON; aplicar somente fatores de escala simples por estado no renderer; ajustar por tentativa e erro com validação visual no Android.
+- **Erros e abordagens descartadas registrados em [SISTEMA_DE_SKINS.md](SISTEMA_DE_SKINS.md):** mapeamento incorreto de direções, pressuposição de nome fixo de frame, multiplicação/compensação dupla de escala e tentativa excessivamente complexa de normalização por quadro/pivô. Essas abordagens não fazem parte da solução final.
+- **Estado da validação:** teste físico Android confirmado pelo usuário. Não há pendência de calibração das animações da Skin 02.
 - **Produto/plataforma:** RPG de ação 2D em Phaser 4/Vite, publicado como web/PWA no GitHub Pages; Capacitor está declarado, mas APK/Play Store não estão publicados.
 - **Mundo/gameplay:** uma ilha jogável com movimento por toque, câmera arrastável, zoom por pinça, combate de ação, Slimes, progressão e HUD; expansão para outras ilhas permanece planejada.
 - **Personagem/assets:** duas skins, quatro estados e oito direções; Skin 02 usa quatro atlas Grab3D com 12 quadros por direção. Waifus equipáveis e habilidade ativa estão integradas; presentes, evolução e passivas ainda não.
 - **Arquitetura/UI:** cenas Boot, Preload, Menu, Game e GameUI; sistemas separados de mundo, câmera, input, combate, progressão, persistência e waifus; interface híbrida Phaser + HTML/CSS.
-- **Build/publicação:** workflow da versão 2.13.46 deve confirmar testes, build e deploy; validação física de escala depende do Android do usuário.
+- **Build/publicação:** versão do código-base atualizada para 2.13.51; esta alteração é documental. O estado de publicação deve ser confirmado pelo workflow correspondente ao commit desta versão.
 
 ## Atualização 2.13.28 — captura de toque independente do Phaser
 
