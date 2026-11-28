@@ -1,3 +1,10 @@
+# 28/11/2026 — Corrigido recorte do botão Skin 2 no slot (2.13.17)
+
+- Corrigido o contêiner do slot da Donzela Slime: o frame da carta mantém proporção 2:3, mas o contêiner externo agora cresce para incluir o botão de Skin 2 abaixo da imagem.
+- Removido o recorte por overflow hidden no contêiner externo, que ocultava o botão fora da altura reservada à carta.
+- O botão permanece diretamente abaixo da carta, sem descrição ou texto auxiliar.
+- Versão PATCH 2.13.17; manifests sincronizados.
+
 # 28/11/2026 — Simplificação da habilidade de Skin 02 (2.13.16)
 
 - Removidos da página de cartas equipadas o nome da habilidade, a descrição e o texto de bônus passivo da Donzela Slime.

@@ -201,3 +201,10 @@ test('arte equipada preenche o slot sem deformação e botão de remover sobrep�
   assert.match(css, /\.html-game-ui__waifu-equip-slot \.html-game-ui__waifu-equip-card-image\s*\{[^}]*position:\s*absolute;[^}]*width:\s*100%;[^}]*height:\s*100%;[^}]*object-fit:\s*contain/s);
   assert.match(css, /\.html-game-ui__waifu-equip-slot \.html-game-ui__waifu-equip-equip\s*\{[^}]*position:\s*absolute;[^}]*z-index:\s*2/s);
 });
+
+
+test('slot da waifu não recorta botão Skin 2 abaixo do frame 2:3', () => {
+  const css = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
+  assert.match(css, /\.html-game-ui__waifu-equip-slot\s*\{[^}]*aspect-ratio:\s*auto;[^}]*overflow:\s*visible/s);
+  assert.match(css, /\.html-game-ui__waifu-equip-slot \.html-game-ui__waifu-skin-toggle\s*\{[^}]*display:\s*block;[^}]*flex:\s*0 0 auto/s);
+});

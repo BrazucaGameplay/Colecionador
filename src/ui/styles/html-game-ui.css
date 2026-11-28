@@ -1322,3 +1322,26 @@
   margin: 0;
   font-size: clamp(7px,1.8vw,9px);
 }
+
+
+/* A área externa do slot precisa crescer para incluir o botão abaixo da carta.
+   O frame da imagem mantém 2:3; o slot não pode recortar o botão. */
+.html-game-ui__waifu-equip-slot {
+  height: auto;
+  min-height: 0;
+  aspect-ratio: auto;
+  overflow: visible;
+  justify-content: flex-start;
+  gap: 6px;
+}
+.html-game-ui__waifu-equip-slot .html-game-ui__waifu-skin-toggle {
+  position: relative;
+  z-index: 2;
+  display: block;
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 100%;
+  min-height: 27px;
+  height: 29px;
+  margin: 0;
+}
