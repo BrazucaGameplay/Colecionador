@@ -34,10 +34,13 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
       player,
       progression: { getRequiredExperience: level => 100 * level },
       persistProgress() { saves++; },
-      skinManager: { getSelectedDefinition: () => ({
-        id: 'skin_01',
-        portrait: 'assets/characters/sprites/skin_01/perfil.png'
-      }) },
+      skinManager: {
+        selectedSkin: 'skin_01',
+        getSelectedSkin() { return this.selectedSkin; },
+        getSelectedDefinition() { return { id: this.selectedSkin, portrait: 'assets/characters/sprites/' + this.selectedSkin + '/perfil.png' }; },
+        isSelectable(id) { return id === 'skin_2'; },
+        selectSkin(id) { if (id !== 'skin_01' && id !== 'skin_2') return { changed: false }; this.selectedSkin = id; return { changed: true }; }
+      },
       waifuEquipment: equipment
     };
     const scene = {
@@ -95,7 +98,7 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
     assert.equal(skinToggle.textContent, 'ATIVAR SKIN 2');
     assert.equal(ui.activePanel.toggleSlimeSkin(), true);
     assert.equal(game.skinManager.getSelectedSkin(), 'skin_2');
-    assert.equal(saves, 2, 'ativação da skin persiste o progresso');
+    assert.equal(saves, 3, 'ativação da skin persiste o progresso');
     assert.equal(ui.activePanel.toggleSlimeSkin(), true);
     assert.equal(game.skinManager.getSelectedSkin(), 'skin_01');
     const returnedProfile = ui.activePanel;
