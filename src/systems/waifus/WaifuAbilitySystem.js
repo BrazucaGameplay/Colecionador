@@ -1,4 +1,4 @@
-import { getWaifuDefinition } from '../../data/waifus/catalog.js';
+import { getWaifuDefinition, WAIFU_CATALOG } from '../../data/waifus/catalog.js';
 
 /**
  * Executa habilidades declaradas nas cartas equipadas.
@@ -74,8 +74,8 @@ export default class WaifuAbilitySystem {
     for (const abilityId of [...this.activeManualAbilityIds]) {
       const entry = this.getEquippedDefinitionForAbility(abilityId);
       if (entry) continue;
-      const definition = getWaifuDefinition('slime-maiden');
-      const ability = definition?.manualAbilities?.find(item => item.id === abilityId);
+      const owner = WAIFU_CATALOG.find(item => item.manualAbilities?.some(ability => ability.id === abilityId));
+      const ability = owner?.manualAbilities?.find(item => item.id === abilityId);
       this.activeManualAbilityIds.delete(abilityId);
       if (ability?.defaultSkinId) {
         this.onSkinChange({ card: null, ability, active: false, skinId: ability.defaultSkinId });
