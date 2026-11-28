@@ -57,6 +57,7 @@ export default class CharacterSpriteRenderer {
     this.pendingSkinId = null;
     this.skinId=id;
     this.animations=animations;
+    this.sprite.off(ANIMATION_COMPLETE_EVENT, this.onActionComplete, this);
     this.sprite.stop();
     this.sprite.setTexture(animation.key);
     const pivot=this.scene.playerAtlasPivots?.get(animation.key) ?? 0.9375;
