@@ -1,3 +1,10 @@
+## 2.13.57 — população de slimes e troca de skin (28/11/2026)
+
+- Corrigido o limite global da população de slimes na ilha: 100 → 7, evitando a saturação visual do mapa por dezenas de monstros simultâneos.
+- A troca manual de skin agora substitui o atlas imediatamente mesmo durante ações contínuas, preservando a animação e evitando que uma transformação fique presa aguardando o fim de um loop.
+- Adicionados testes de regressão para o limite de sete slimes e troca de skin durante ação contínua.
+- Versão PATCH: 2.13.56 → 2.13.57.
+
 ## 2.13.56 — validação da integração da transformação manual (28/11/2026)
 
 - Corrigida a expectativa do teste de interface para considerar a persistência do atributo, equipamento e estado da habilidade manual.
