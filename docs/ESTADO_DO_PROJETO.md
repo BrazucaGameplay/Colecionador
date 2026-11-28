@@ -3,21 +3,21 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.13.29  
-**Atualizado em:** 28/11/2026 (captura nativa de ponteiros e fluxo de seleção de waifu)
+**Versão do código-base consultado:** 2.13.30  
+**Atualizado em:** 28/11/2026 (zoom validado no Android e retrato do Perfil simplificado)
 
 > Este documento descreve o estado presente. O histórico de mudanças fica em [CHANGELOG.md](CHANGELOG.md); decisões especializadas e contratos ficam nos documentos próprios. O código e os testes da `main` prevalecem sobre descrições antigas.
 
 ## Atualização 2.13.28 — captura de toque independente do Phaser
 
-A entrada de toque deixou de depender do Input Manager do Phaser. `TouchInputController` recebe Pointer Events nativos no contêiner `#game`, em fase de captura, antes que handlers dos painéis HTML interrompam a propagação. O painel ativo continua bloqueando interações do mundo por hit-testing. Eventos de ponteiros do mundo também são interrompidos na fase de captura para impedir processamento duplicado pelo Input Manager do Phaser. A captura é liberada em `pointerup`, `pointercancel` e `destroy`. A recuperação do zoom após a navegação Perfil → Equipamento → EQUIPAR → seleção ainda exige validação física na 2.13.29; o build automatizado não comprova o comportamento no Android.
+A entrada de toque deixou de depender do Input Manager do Phaser. `TouchInputController` recebe Pointer Events nativos no contêiner `#game`, em fase de captura, antes que handlers dos painéis HTML interrompam a propagação. O painel ativo continua bloqueando interações do mundo por hit-testing. Eventos de ponteiros do mundo também são interrompidos na fase de captura para impedir processamento duplicado pelo Input Manager do Phaser. A captura é liberada em `pointerup`, `pointercancel` e `destroy`. O usuário confirmou em teste físico no Android que a pinça continua funcional após o fluxo Perfil → Equipamento → EQUIPAR → seleção; a pendência de zoom foi encerrada.
 
 ## Resumo executivo
 
 ### Stack
 - **Runtime:** JavaScript ES modules, Phaser 4 (`^4.2.1`).
 - **Build/dev:** Vite (`^8.3.8`), Node.js 26.13.1, npm 11.20.0.
-- **Distribuição:** PWA/web em GitHub Pages; Capacitor 8.6.2 declarado para Android. As versões 2.13.9, 2.13.12, 2.13.14, 2.13.18 e 2.13.26 foram testadas manualmente pelo usuário em dispositivo Android; na 2.13.26, o defeito de zoom após abrir o painel de seleção persistiu. A 2.13.29 aguarda nova validação física do fluxo corrigido; APK/Play Store não foram declarados publicados.
+- **Distribuição:** PWA/web em GitHub Pages; Capacitor 8.6.2 declarado para Android. O usuário confirmou fisicamente na 2.13.29 que o zoom por pinça permanece funcional após abrir e fechar o painel de seleção; APK/Play Store não foram declarados publicados.
 - **Renderização:** jogo 2D com spritesheets PNG/JSON; interface híbrida Phaser + HTML/CSS. Não há runtime GLB/Three.js.
 
 ### O que existe
@@ -29,7 +29,7 @@ A entrada de toque deixou de depender do Input Manager do Phaser. `TouchInputCon
 - Skin 01 e Skin 02 com atlas PNG/JSON; Skin 01 mantém retrato PNG e Skin 02 usa retrato WebP `public/assets/characters/sprites/skin_2/perfil.webp`, validado pelo pipeline.
 - Combate de ação, ataque automático do jogador, combate dos monstros, progressão, experiência, níveis, atributos, vida e energia. Habilidades automáticas são fornecidas exclusivamente pelas cartas de waifu equipadas.
 - SaveManager, WorldBootstrap, CameraController e GameSystemsBootstrap separados. Configuração central em `src/core/config/`; carregamento e pré-carregadores em `src/core/lifecycle/`.
-- HUD e painéis HTML. O Perfil tem três páginas: Personagem, Status e Equipamento de Cartas; a navegação entre painéis preserva a chave, página e slot de origem, e a substituição de um painel por outro é atômica; o painel ativo filtra toques do mundo por hit-testing, enquanto o controlador cancela gestos que atravessam a abertura do modal; o retrato mantém a proporção intrínseca da imagem com `object-fit: contain`. A tela de equipamento mostra exclusivamente três espaços verticais de cartas 2:3, sem lista paralela. Cada espaço vazio abre o Bestiário em modo de seleção de instâncias adquiridas ainda não equipadas; escolher uma carta equipa no espaço solicitado, salva e retorna ao Perfil. REMOVER permanece nos espaços ocupados. O Perfil possui X, Voltar e navegação por deslize. O menu principal usa uma moldura vetorial SVG dedicada, com borda inferior contínua e ornamentos completos; o layout responsivo preserva a proporção e mantém o controle FPS compacto fora do eixo central do botão global inferior.
+- HUD e painéis HTML. O Perfil tem três páginas: Personagem, Status e Equipamento de Cartas; a navegação entre painéis preserva a chave, página e slot de origem, e a substituição de um painel por outro é atômica; o painel ativo filtra toques do mundo por hit-testing, enquanto o controlador cancela gestos que atravessam a abertura do modal; o retrato usa uma única geometria responsiva e `object-fit: contain`; o dimensionamento é nativo do CSS, sem cálculo de limites alfa em JavaScript. A tela de equipamento mostra exclusivamente três espaços verticais de cartas 2:3, sem lista paralela. Cada espaço vazio abre o Bestiário em modo de seleção de instâncias adquiridas ainda não equipadas; escolher uma carta equipa no espaço solicitado, salva e retorna ao Perfil. REMOVER permanece nos espaços ocupados. O Perfil possui X, Voltar e navegação por deslize. O menu principal usa uma moldura vetorial SVG dedicada, com borda inferior contínua e ornamentos completos; o layout responsivo preserva a proporção e mantém o controle FPS compacto fora do eixo central do botão global inferior.
 - CI executa auditoria de dependências, testes, build e verificações de assets/versão.
 
 ### Sistema de waifus e drops — primeira aquisição funcional (2.12.0)
@@ -59,7 +59,7 @@ A entrada de toque deixou de depender do Input Manager do Phaser. `TouchInputCon
 - Valores passivos da Donzela Slime ainda não foram definidos; seu campo permanece vazio, sem bônus inventados. Apenas a habilidade ativa Gosma Azul está cadastrada (projétil, dano 10, recarga 10 s).
 - Sistemas de vínculos, presentes, inventário visual completo e casa. O catálogo do bestiário usa Slime como primeira entrada e a galeria HTML compartilhada está integrada; descoberta persistente e conteúdo Boss ainda faltam. As outras dez cartas estão apenas arquivadas, sem registro de criatura.
 - Catálogo/carregador de ilhas, conexões, pontes, portais e transições entre ilhas.
-- Validação física em Android da 2.13.29, especialmente pinça repetida antes e depois do fluxo Perfil → Equipamento → EQUIPAR → seleção → fechar painéis.
+- Ajuste visual final do enquadramento do retrato no Android, caso a inspeção após esta versão ainda indique necessidade; zoom por pinça já validado pelo usuário.
 - Build nativo/APK, instalação e publicação na Play Store.
 - 
 
@@ -76,7 +76,7 @@ A entrada de toque deixou de depender do Input Manager do Phaser. `TouchInputCon
 
 ## Arquitetura atual
 
-A estrutura 2.13.29 separa configuração (`core/config`), carregamento (`core/lifecycle`), combate, movimento e progressão (`systems/combat`, `systems/movement`, `systems/progression`) e estilos (`ui/styles`). Os estilos HTML da interface e da tela de carregamento estão ambos em `ui/styles/`. Sistemas especializados de monstros, câmera, input, persistência e waifus permanecem em subpastas próprias. Os assets existentes foram preservados.
+A estrutura 2.13.30 separa configuração (`core/config`), carregamento (`core/lifecycle`), combate, movimento e progressão (`systems/combat`, `systems/movement`, `systems/progression`) e estilos (`ui/styles`). Os estilos HTML da interface e da tela de carregamento estão ambos em `ui/styles/`. Sistemas especializados de monstros, câmera, input, persistência e waifus permanecem em subpastas próprias. Os assets existentes foram preservados.
 
 | Área | Implementação atual |
 |---|---|
@@ -86,7 +86,7 @@ A estrutura 2.13.29 separa configuração (`core/config`), carregamento (`core/l
 | Personagem | `Player.js`, `PlayerBodyAdapter.js`, `CharacterSpriteRenderer.js`, `SkinManager.js` |
 | Gameplay | `systems/movement`, `systems/combat`, `systems/progression`, `systems/monsters`; catálogo de Boss/bestiário preparado |
 | Persistência | `src/systems/persistence/SaveManager.js`; chave legada `colecionador-save-v1` preservada |
-| UI | `GameUI.js`, `HtmlGameUI.js`, CSS da interface, HUD Phaser e `ProfileImageFitter.js` |
+| UI | `GameUI.js`, `HtmlGameUI.js`, CSS da interface, HUD Phaser e CSS nativo do retrato do Perfil |
 | Assets | `public/assets/`; catálogos em `src/data/` e implementação de renderização em `src/rendering/`, validadores em `scripts/` |
 
 ## Critérios para declarar algo concluído
@@ -100,7 +100,7 @@ Não inferir conclusão visual, Android ou publicação a partir da existência 
 
 ## Próximas prioridades
 
-1. Validar no Android a captura nativa de toque 2.13.29 e confirmar que a pinça permanece funcional após abrir/fechar os painéis de seleção.
+1. Validar visualmente no Android o novo encaixe CSS do retrato do Perfil; a correção de pinça já foi aprovada pelo usuário.
 2. Substituir testes frágeis baseados em leitura de código por testes de comportamento nos contratos relevantes.
 3. Gerar e validar o APK nativo antes de qualquer publicação na Play Store.
 4. Planejar a segunda ilha somente após critérios e assets aprovados para a primeira transição.

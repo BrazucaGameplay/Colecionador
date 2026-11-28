@@ -3,38 +3,25 @@ import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import Player from '../src/entities/Player.js';
 import HtmlGameUI from '../src/ui/HtmlGameUI.js';
-import { calculateContainLayout } from '../src/ui/ProfileImageFitter.js';
 import { installFakeDom, findByClass, findAllByClass } from './helpers/fake-dom.js';
 import WaifuEquipmentManager from '../src/systems/waifus/WaifuEquipmentManager.js';
 
-test('encaixe preserva a proporção e mantém o conteúdo alfa dentro do frame', () => {
-  const layout = calculateContainLayout(
-    2288, 1249,
-    { left: 180, top: 80, right: 2200, bottom: 1180 },
-    280, 360
-  );
-  assert.ok(layout.width > 0 && layout.height > 0);
-  const scaleX = layout.width / 2288;
-  const scaleY = layout.height / 1249;
-  assert.ok(Math.abs(scaleX - scaleY) < 1e-9);
-  assert.ok(layout.left + 180 * scaleX >= 0);
-  assert.ok(layout.top + 80 * scaleY >= 0);
-  assert.ok(layout.left + 2200 * scaleX <= 280);
-  assert.ok(layout.top + 1180 * scaleY <= 360);
-});
-
-test('retrato WebP 899x1080 mantém sua proporção natural no frame do Perfil', () => {
-  const layout = calculateContainLayout(
-    899, 1080,
-    { left: 0, top: 0, right: 899, bottom: 1080 },
-    500, 700
-  );
-  assert.ok(layout);
-  assert.ok(Math.abs(layout.width / layout.height - 899 / 1080) < 1e-9);
+test('retrato do Perfil usa encaixe nativo e uma única geometria responsiva', () => {
   const css = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
-  const portraitRule = css.match(/\.html-game-ui__panel--vertical \.html-game-ui__profile-portrait\s*\{([^}]*)\}/s)?.[1] || '';
-  assert.match(portraitRule, /object-fit:\s*contain/);
-  assert.doesNotMatch(portraitRule, /object-fit:\s*fill/);
+  const ui = readFileSync(new URL('../src/ui/HtmlGameUI.js', import.meta.url), 'utf8');
+  const frameRules = css.match(/\.html-game-ui__profile-portrait-frame\s*\{[^}]*\}/g) || [];
+  const portraitRules = css.match(/\.html-game-ui__profile-portrait\s*\{[^}]*\}/g) || [];
+  assert.equal(frameRules.length, 1, 'o frame deve ter uma única regra de geometria');
+  assert.equal(portraitRules.length, 1, 'o retrato deve ter uma única regra de dimensionamento');
+  assert.match(frameRules[0], /position:\s*absolute/);
+  assert.match(frameRules[0], /width:\s*74%/);
+  assert.match(frameRules[0], /height:\s*66%/);
+  assert.match(portraitRules[0], /inset:\s*0/);
+  assert.match(portraitRules[0], /width:\s*100%/);
+  assert.match(portraitRules[0], /height:\s*100%/);
+  assert.match(portraitRules[0], /object-fit:\s*contain/);
+  assert.doesNotMatch(ui, /ProfileImageFitter/);
+  assert.match(ui, /this\.portrait = element\('img', 'html-game-ui__profile-portrait'\)/);
 });
 
 test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações reais do Player', () => {

@@ -1,3 +1,12 @@
+## 2.13.30 — validação Android e simplificação do retrato do Perfil (28/11/2026)
+
+- Usuário confirmou em dispositivo Android que o zoom por pinça foi corrigido, inclusive após o fluxo Perfil → Equipamento → EQUIPAR → seleção; pendência encerrada.
+- Removido o ProfileImageFitter, que analisava pixels alfa e calculava dimensões/offsets por JavaScript.
+- Consolidada a geometria do retrato em uma única regra CSS; o navegador dimensiona a imagem com object-fit: contain, preservando a proporção e sem corte ou deformação.
+- Mantida a arte WebP atual da Skin 02: ela já é um retrato vertical transparente, portanto trocar o arquivo não era necessário para corrigir o mecanismo de encaixe.
+- Adicionado teste de contrato para impedir a reintrodução de regras concorrentes ou do ajustador JavaScript.
+- Versão PATCH: 2.13.29 → 2.13.30.
+
 ## 2.13.29 — atualização do estado e pendência de validação Android (28/11/2026)
 
 - Atualizado o recap integral para registrar o teste físico 2.13.26 e o defeito que persistiu, bem como a necessidade de validar a nova captura nativa em 2.13.29.

@@ -1,5 +1,4 @@
 import { CHARACTER_SKINS } from '../data/characters/CharacterSkinCatalog.js';
-import ProfileImageFitter from './ProfileImageFitter.js';
 import CardGallery from './cards/CardGallery.js';
 import PanelNavigationHistory from './PanelNavigationHistory.js';
 import { STAT_UPGRADES } from '../entities/Player.js';
@@ -357,7 +356,6 @@ class HtmlPanel {
       element('span', 'html-game-ui__swipe-arrow html-game-ui__swipe-arrow--right', '›')
     );
     this.content.append(this.swipeHints);
-    this.profileImageFitter = new ProfileImageFitter(this.profilePortraitFrame, this.portrait);
 
     this.statsPage = element('div', 'html-game-ui__stats-page');
     this.summary = this.addText(this.statsPage, 'html-game-ui__profile-summary', '');
@@ -616,8 +614,6 @@ class HtmlPanel {
   }
 
   destroy() {
-    this.profileImageFitter?.destroy();
-    this.profileImageFitter = null;
     this.cardGallery?.destroy();
     this.cardGallery = null;
     if (this.statRows) this.statRows.length = 0;
