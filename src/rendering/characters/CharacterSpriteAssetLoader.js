@@ -6,7 +6,7 @@ import { CHARACTER_SKINS } from '../../data/characters/CharacterSkinCatalog.js';
 
 const BASE = import.meta.env?.BASE_URL ?? '/';
 // Incrementado quando atlas/metadados mudam para impedir que o navegador reutilize pacotes antigos.
-const CHARACTER_ATLAS_CACHE_VERSION = '20261127-skin-atlas-v2';
+const CHARACTER_ATLAS_CACHE_VERSION = '20261128-skin02-action-scale-fix-v1';
 const uniqueEntries = animations => [...new Map(Object.values(animations).map(item => [item.key,item])).values()];
 
 export function queuePlayerSpriteAssets(loader) {

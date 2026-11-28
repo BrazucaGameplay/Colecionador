@@ -98,6 +98,21 @@ test('atlas da Skin 02 têm quadros únicos e completos nas oito direções', as
 });
 
 
+test('Combate e Morte compensam o multiplicador de escala aplicado pelo renderer', async () => {
+  for (const animation of ['combat', 'dying']) {
+    const basename = CHARACTER_SKINS.skin_2.animations[animation];
+    const metadata = JSON.parse(await readFile(path.join(skinDirectory, basename + '.json'), 'utf8'));
+    assert.equal(metadata.normalization.runtimeActionScaleMultiplier, 1.35);
+    assert.ok(Math.abs(metadata.normalization.runtimeActionScaleCompensation - (1 / 1.35)) < 1e-9);
+    assert.equal(metadata.frames.length, metadata.frameCount * 8);
+    for (const frame of metadata.frames) {
+      const effectiveScale = getFrameDisplayScale(1, frame.scale, metadata.normalization.runtimeActionScaleMultiplier);
+      assert.ok(Number.isFinite(effectiveScale) && effectiveScale >= 0.5 && effectiveScale <= 2.6,
+        animation + ' mantém escala efetiva válida na direção ' + frame.direction + ', quadro ' + frame.frame);
+    }
+  }
+});
+
 test('escala visual por quadro é multiplicada pela escala base e pela ação sem alterar a escala lógica', () => {
   assert.equal(getFrameDisplayScale(0.62, 1), 0.62);
   assert.ok(Math.abs(getFrameDisplayScale(0.62, 1.5) - 0.93) < 1e-9);

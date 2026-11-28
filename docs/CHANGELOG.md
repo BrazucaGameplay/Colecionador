@@ -1,3 +1,11 @@
+## 2.13.41 — correção da escala efetiva das ações da Skin 02 (28/11/2026)
+
+- Corrigida a ampliação dupla em Combate e Morte: os metadados agora compensam o multiplicador 1,35 aplicado pelo renderer durante ações.
+- Preservadas as dimensões dos atlas, a ordem das oito direções, os 10 quadros de Combate e Morte, os pivôs individuais e as poses deitadas.
+- O validador e o teste de integração verificam a compensação aplicada aos 160 quadros de ação.
+- Atualizado o cache dos atlas para impedir reutilização dos metadados antigos.
+- Versão PATCH: 2.13.40 → 2.13.41.
+
 ## 2.13.40 — integração do registry de normalização da Skin 02 (28/11/2026)
 
 - Completa o compartilhamento do mapa de escala por quadro entre Preload e Game, para que o renderer receba os 304 fatores de escala carregados dos metadados.

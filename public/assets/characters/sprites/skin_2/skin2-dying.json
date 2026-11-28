@@ -25,8 +25,10 @@
     "padding": 8,
     "targetContentMaxDimension": 108,
     "reference": "Skin 02 idle median visible bounds",
-    "method": "per-frame-alpha-bounds-max-dimension",
-    "groundAnchor": "per-frame-alpha-bottom"
+    "method": "per-frame-alpha-bounds-max-dimension-with-runtime-action-scale-compensation",
+    "groundAnchor": "per-frame-alpha-bottom",
+    "runtimeActionScaleMultiplier": 1.35,
+    "runtimeActionScaleCompensation": 0.7407407407
   },
   "rootMotion": "normalized-to-ground; gameplay controls world movement",
   "frames": [
@@ -41,7 +43,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5755,
-      "scale": 1.8947
+      "scale": 1.4035
     },
     {
       "filename": "Dead",
@@ -54,7 +56,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.526,
-      "scale": 1.8305
+      "scale": 1.3559
     },
     {
       "filename": "Dead",
@@ -67,7 +69,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5234,
-      "scale": 1.6615
+      "scale": 1.2307
     },
     {
       "filename": "Dead",
@@ -80,7 +82,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5182,
-      "scale": 1.5652
+      "scale": 1.1594
     },
     {
       "filename": "Dead",
@@ -93,7 +95,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5156,
-      "scale": 1.6875
+      "scale": 1.25
     },
     {
       "filename": "Dead",
@@ -106,7 +108,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5286,
-      "scale": 1.5429
+      "scale": 1.1429
     },
     {
       "filename": "Dead",
@@ -119,7 +121,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5547,
-      "scale": 1.7143
+      "scale": 1.2699
     },
     {
       "filename": "Dead",
@@ -132,7 +134,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5859,
-      "scale": 2.2979
+      "scale": 1.7021
     },
     {
       "filename": "Dead",
@@ -145,7 +147,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.612,
-      "scale": 1.8
+      "scale": 1.3333
     },
     {
       "filename": "Dead",
@@ -158,7 +160,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.6042,
-      "scale": 1.9286
+      "scale": 1.4286
     },
     {
       "filename": "Dead",
@@ -171,7 +173,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5885,
-      "scale": 1.8305
+      "scale": 1.3559
     },
     {
       "filename": "Dead",
@@ -184,7 +186,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5417,
-      "scale": 2.2979
+      "scale": 1.7021
     },
     {
       "filename": "Dead",
@@ -197,7 +199,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5391,
-      "scale": 1.8947
+      "scale": 1.4035
     },
     {
       "filename": "Dead",
@@ -210,7 +212,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5365,
-      "scale": 1.6615
+      "scale": 1.2307
     },
     {
       "filename": "Dead",
@@ -223,7 +225,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5339,
-      "scale": 1.6615
+      "scale": 1.2307
     },
     {
       "filename": "Dead",
@@ -236,7 +238,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5469,
-      "scale": 2.2979
+      "scale": 1.7021
     },
     {
       "filename": "Dead",
@@ -249,7 +251,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5443,
-      "scale": 1.9636
+      "scale": 1.4545
     },
     {
       "filename": "Dead",
@@ -262,7 +264,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5703,
-      "scale": 1.2135
+      "scale": 0.8989
     },
     {
       "filename": "Dead",
@@ -275,7 +277,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.6042,
-      "scale": 1.4795
+      "scale": 1.0959
     },
     {
       "filename": "Dead",
@@ -288,7 +290,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.599,
-      "scale": 1.6119
+      "scale": 1.194
     },
     {
       "filename": "Dead",
@@ -301,7 +303,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5651,
-      "scale": 1.9286
+      "scale": 1.4286
     },
     {
       "filename": "Dead",
@@ -314,7 +316,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5599,
-      "scale": 2.4
+      "scale": 1.7778
     },
     {
       "filename": "Dead",
@@ -327,7 +329,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5599,
-      "scale": 2.1176
+      "scale": 1.5686
     },
     {
       "filename": "Dead",
@@ -340,7 +342,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5599,
-      "scale": 2.0377
+      "scale": 1.5094
     },
     {
       "filename": "Dead",
@@ -353,7 +355,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5573,
-      "scale": 2.0769
+      "scale": 1.5384
     },
     {
       "filename": "Dead",
@@ -366,7 +368,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5625,
-      "scale": 2.5116
+      "scale": 1.8604
     },
     {
       "filename": "Dead",
@@ -379,7 +381,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5651,
-      "scale": 2.4
+      "scale": 1.7778
     },
     {
       "filename": "Dead",
@@ -392,7 +394,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5703,
-      "scale": 1.1613
+      "scale": 0.8602
     },
     {
       "filename": "Dead",
@@ -405,7 +407,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5755,
-      "scale": 1.1368
+      "scale": 0.8421
     },
     {
       "filename": "Dead",
@@ -418,7 +420,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5755,
-      "scale": 1.1613
+      "scale": 0.8602
     },
     {
       "filename": "Dead",
@@ -431,7 +433,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5547,
-      "scale": 2.0377
+      "scale": 1.5094
     },
     {
       "filename": "Dead",
@@ -444,7 +446,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5599,
-      "scale": 1.9286
+      "scale": 1.4286
     },
     {
       "filename": "Dead",
@@ -457,7 +459,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5625,
-      "scale": 2.1176
+      "scale": 1.5686
     },
     {
       "filename": "Dead",
@@ -470,7 +472,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5625,
-      "scale": 1.9636
+      "scale": 1.4545
     },
     {
       "filename": "Dead",
@@ -483,7 +485,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5651,
-      "scale": 1.9636
+      "scale": 1.4545
     },
     {
       "filename": "Dead",
@@ -496,7 +498,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5599,
-      "scale": 2.0769
+      "scale": 1.5384
     },
     {
       "filename": "Dead",
@@ -509,7 +511,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5599,
-      "scale": 2.4
+      "scale": 1.7778
     },
     {
       "filename": "Dead",
@@ -522,7 +524,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5625,
-      "scale": 1.8305
+      "scale": 1.3559
     },
     {
       "filename": "Dead",
@@ -535,7 +537,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5573,
-      "scale": 1.4595
+      "scale": 1.0811
     },
     {
       "filename": "Dead",
@@ -548,7 +550,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5677,
-      "scale": 1.4595
+      "scale": 1.0811
     },
     {
       "filename": "Dead",
@@ -561,7 +563,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5312,
-      "scale": 2.0769
+      "scale": 1.5384
     },
     {
       "filename": "Dead",
@@ -574,7 +576,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5677,
-      "scale": 1.8305
+      "scale": 1.3559
     },
     {
       "filename": "Dead",
@@ -587,7 +589,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5417,
-      "scale": 1.6615
+      "scale": 1.2307
     },
     {
       "filename": "Dead",
@@ -600,7 +602,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5443,
-      "scale": 1.5652
+      "scale": 1.1594
     },
     {
       "filename": "Dead",
@@ -613,7 +615,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5443,
-      "scale": 1.6875
+      "scale": 1.25
     },
     {
       "filename": "Dead",
@@ -626,7 +628,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5495,
-      "scale": 1.5652
+      "scale": 1.1594
     },
     {
       "filename": "Dead",
@@ -639,7 +641,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5443,
-      "scale": 1.7143
+      "scale": 1.2699
     },
     {
       "filename": "Dead",
@@ -652,7 +654,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5469,
-      "scale": 1.9286
+      "scale": 1.4286
     },
     {
       "filename": "Dead",
@@ -665,7 +667,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5469,
-      "scale": 2.3478
+      "scale": 1.7391
     },
     {
       "filename": "Dead",
@@ -678,7 +680,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5547,
-      "scale": 2.25
+      "scale": 1.6667
     },
     {
       "filename": "Dead",
@@ -691,7 +693,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.513,
-      "scale": 1.8947
+      "scale": 1.4035
     },
     {
       "filename": "Dead",
@@ -704,7 +706,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5677,
-      "scale": 1.9286
+      "scale": 1.4286
     },
     {
       "filename": "Dead",
@@ -717,7 +719,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5312,
-      "scale": 1.8621
+      "scale": 1.3793
     },
     {
       "filename": "Dead",
@@ -730,7 +732,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.526,
-      "scale": 1.6615
+      "scale": 1.2307
     },
     {
       "filename": "Dead",
@@ -743,7 +745,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5286,
-      "scale": 1.6615
+      "scale": 1.2307
     },
     {
       "filename": "Dead",
@@ -756,7 +758,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5651,
-      "scale": 1.9636
+      "scale": 1.4545
     },
     {
       "filename": "Dead",
@@ -769,7 +771,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5625,
-      "scale": 1.8305
+      "scale": 1.3559
     },
     {
       "filename": "Dead",
@@ -782,7 +784,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5339,
-      "scale": 1.2135
+      "scale": 0.8989
     },
     {
       "filename": "Dead",
@@ -795,7 +797,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5312,
-      "scale": 1.4795
+      "scale": 1.0959
     },
     {
       "filename": "Dead",
@@ -808,7 +810,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5365,
-      "scale": 1.6119
+      "scale": 1.194
     },
     {
       "filename": "Dead",
@@ -821,7 +823,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5312,
-      "scale": 1.9286
+      "scale": 1.4286
     },
     {
       "filename": "Dead",
@@ -834,7 +836,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5443,
-      "scale": 1.8947
+      "scale": 1.4035
     },
     {
       "filename": "Dead",
@@ -847,7 +849,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5339,
-      "scale": 1.7705
+      "scale": 1.3115
     },
     {
       "filename": "Dead",
@@ -860,7 +862,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.526,
-      "scale": 1.7705
+      "scale": 1.3115
     },
     {
       "filename": "Dead",
@@ -873,7 +875,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.526,
-      "scale": 1.7705
+      "scale": 1.3115
     },
     {
       "filename": "Dead",
@@ -886,7 +888,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5625,
-      "scale": 1.8305
+      "scale": 1.3559
     },
     {
       "filename": "Dead",
@@ -899,7 +901,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5729,
-      "scale": 1.6364
+      "scale": 1.2121
     },
     {
       "filename": "Dead",
@@ -912,7 +914,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.526,
-      "scale": 1.1613
+      "scale": 0.8602
     },
     {
       "filename": "Dead",
@@ -925,7 +927,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.526,
-      "scale": 1.1368
+      "scale": 0.8421
     },
     {
       "filename": "Dead",
@@ -938,7 +940,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5286,
-      "scale": 1.1613
+      "scale": 0.8602
     },
     {
       "filename": "Dead",
@@ -951,7 +953,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5495,
-      "scale": 2
+      "scale": 1.4815
     },
     {
       "filename": "Dead",
@@ -964,7 +966,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5208,
-      "scale": 1.9286
+      "scale": 1.4286
     },
     {
       "filename": "Dead",
@@ -977,7 +979,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5234,
-      "scale": 1.8
+      "scale": 1.3333
     },
     {
       "filename": "Dead",
@@ -990,7 +992,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5208,
-      "scale": 1.8305
+      "scale": 1.3559
     },
     {
       "filename": "Dead",
@@ -1003,7 +1005,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.526,
-      "scale": 1.8
+      "scale": 1.3333
     },
     {
       "filename": "Dead",
@@ -1016,7 +1018,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5469,
-      "scale": 2
+      "scale": 1.4815
     },
     {
       "filename": "Dead",
@@ -1029,7 +1031,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5677,
-      "scale": 1.7705
+      "scale": 1.3115
     },
     {
       "filename": "Dead",
@@ -1042,7 +1044,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5651,
-      "scale": 1.8305
+      "scale": 1.3559
     },
     {
       "filename": "Dead",
@@ -1055,7 +1057,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5703,
-      "scale": 1.4595
+      "scale": 1.0811
     },
     {
       "filename": "Dead",
@@ -1068,7 +1070,7 @@
       "duration": 0.29673590504451036,
       "pivotX": 0.5,
       "pivotY": 0.5677,
-      "scale": 1.4595
+      "scale": 1.0811
     }
   ]
 }

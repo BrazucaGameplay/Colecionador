@@ -35,5 +35,13 @@ for (const file of files) {
     counts[frame.direction]++;
   }
   if (counts.some(count=>count!==meta.frameCount)) throw new Error('Distribuição das oito direções inválida: '+file);
+  if (['skin2-combat.json','skin2-dying.json'].includes(file)) {
+    const multiplier = meta.normalization?.runtimeActionScaleMultiplier;
+    const compensation = meta.normalization?.runtimeActionScaleCompensation;
+    if (multiplier !== 1.35 || !Number.isFinite(compensation) ||
+        Math.abs(compensation * multiplier - 1) > 0.00001) {
+      throw new Error('Compensação do multiplicador de escala de ação inválida: '+file);
+    }
+  }
 }
 console.log('Skin 02 validada: quatro atlas 384x384, oito direções, contagem original e escala/ancoragem por quadro.');
