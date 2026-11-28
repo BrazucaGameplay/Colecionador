@@ -34,8 +34,10 @@ export default class Game extends Phaser.Scene {
       collection: this.waifuCollection,
       equippedIds: this.savedProgress.equippedWaifuIds,
       onChange: () => {
-        this.persistProgress();
-        this.waifuAbilities?.reconcileEquipment();
+        // Reconcile the skill against the new equipment before persisting either state.
+        // If reconciliation changes the skill, onStateChange performs the single save.
+        const abilityStateChanged = this.waifuAbilities?.reconcileEquipment() ?? false;
+        if (!abilityStateChanged) this.persistProgress();
       }
     });
 
@@ -57,7 +59,8 @@ export default class Game extends Phaser.Scene {
       onChange: ({ selectedSkin }) => {
         const result = this.characterRenderer?.setSkin(selectedSkin);
         if (!result?.changed) return result || { changed: false, reason: 'renderer-unavailable' };
-        this.uiScene?.refreshHud();
+        // UI refresh belongs to WaifuAbilitySystem.onStateChange, after the
+        // ability state has committed; do not expose an intermediate state.
         return result;
       }
     });
