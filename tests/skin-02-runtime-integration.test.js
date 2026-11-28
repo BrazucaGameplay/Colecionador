@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { registerPlayerSpriteAnimations, attachPlayerSpriteRegistry } from '../src/rendering/characters/CharacterSpriteAssetLoader.js';
 import SkinManager from '../src/rendering/characters/SkinManager.js';
+import CharacterSpriteRenderer from '../src/rendering/characters/CharacterSpriteRenderer.js';
 import { CHARACTER_SKINS } from '../src/data/characters/CharacterSkinCatalog.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -104,4 +105,53 @@ test('PNG de cada atlas existe e corresponde às dimensões declaradas', async (
     assert.equal(png.readUInt32BE(16), 4608);
     assert.equal(png.readUInt32BE(20), 3072);
   }
+});
+
+
+test('troca de skin solicitada durante combate é aplicada ao terminar a ação', () => {
+  const animation = { key: 'skin01-idle', loop: true };
+  const applied = [];
+  const renderer = Object.create(CharacterSpriteRenderer.prototype);
+  renderer.destroyed = false;
+  renderer.skinId = 'skin_2';
+  renderer.pendingSkinId = null;
+  renderer.actionToken = 7;
+  renderer.actionState = {
+    activeAction: 'combat',
+    complete: token => {
+      assert.equal(token, 7);
+      renderer.actionState.activeAction = null;
+      return { matched: true, held: false };
+    }
+  };
+  renderer.scene = {
+    characterAnimationsBySkin: new Map([['skin_01', { idle: animation }]]),
+    playerAtlasPivots: new Map(),
+    anims: { exists: key => key === 'skin01-idle-d0' }
+  };
+  renderer.sprite = {
+    off() {},
+    stop() {},
+    setTexture(key) { applied.push(['texture', key]); },
+    setOrigin() {},
+    setScale() {},
+    play(key) { applied.push(['play', key]); }
+  };
+  renderer.depthManager = { apply() {} };
+  renderer.baseScale = 1;
+  renderer.direction = 0;
+  renderer.moving = false;
+  renderer.x = 0;
+  renderer.y = 0;
+  renderer.currentAnimation = 'combat';
+
+  const queued = renderer.setSkin('skin_01');
+  assert.equal(queued.changed, true);
+  assert.equal(queued.pending, true);
+  assert.equal(renderer.skinId, 'skin_2');
+
+  renderer.onActionComplete();
+  assert.equal(renderer.skinId, 'skin_01');
+  assert.equal(renderer.pendingSkinId, null);
+  assert.deepEqual(applied, [['texture', 'skin01-idle'], ['play', 'skin01-idle-d0']]);
 });
