@@ -932,18 +932,24 @@
   min-height: 0;
   box-sizing: border-box;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 116px));
+  grid-template-rows: none;
   grid-auto-rows: max-content;
   align-content: start;
+  justify-content: center;
   justify-items: center;
   gap: 10px;
   overflow-x: hidden;
   overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
   padding: 4px;
   scrollbar-width: thin;
 }
-.html-game-ui__panel--waifus .html-game-ui__waifu-tile {
-  width: min(100%, 116px);
+ .html-game-ui__panel--waifus .html-game-ui__waifu-tile {
+  width: 116px;
+  max-width: 100%;
   min-width: 0;
   min-height: 0;
   display: flex;

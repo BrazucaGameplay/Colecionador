@@ -169,7 +169,10 @@ test('coleção de waifus agrupa apenas cartas idênticas por personagem e quali
       waifuCollection: [
         { waifuId: 'slime-maiden', name: 'Donzela Slime', quality: 'D', level: 1 },
         { waifuId: 'slime-maiden', name: 'Donzela Slime', quality: 'D', level: 1 },
-        { waifuId: 'slime-maiden', name: 'Donzela Slime', quality: 'A', level: 1 }
+        { waifuId: 'slime-maiden', name: 'Donzela Slime', quality: 'A', level: 1 },
+        { waifuId: 'slime-maiden', name: 'Donzela Slime', quality: 'C', level: 1 },
+        { waifuId: 'slime-maiden', name: 'Donzela Slime', quality: 'B', level: 1 },
+        { waifuId: 'slime-maiden', name: 'Donzela Slime', quality: 'S', level: 1 }
       ]
     };
     const scene = {
@@ -180,7 +183,7 @@ test('coleção de waifus agrupa apenas cartas idênticas por personagem e quali
     ui.openPanel('waifus');
     const panel = ui.activePanel;
     const tiles = panel.waifuGrid.children.filter(node => node.className.includes('html-game-ui__waifu-tile'));
-    assert.equal(tiles.length, 2, 'qualidades diferentes continuam em pilhas separadas');
+    assert.equal(tiles.length, 5, 'qualidades diferentes continuam em pilhas separadas e ocupam novas linhas sem reduzir as cartas');
     const stacked = findByClass(tiles[0], 'html-game-ui__waifu-stack-count');
     assert.ok(stacked);
     assert.equal(stacked.textContent, '2');
@@ -194,6 +197,20 @@ test('coleção de waifus agrupa apenas cartas idênticas por personagem e quali
   }
 });
 
+
+
+test('grade de waifus mantém duas colunas de tamanho estável e rolagem vertical por toque', () => {
+  const source = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
+  const grid = source.match(/\.html-game-ui__panel--waifus \.html-game-ui__waifu-grid\s*\{([^}]*)\}/s)?.[1] || '';
+  const tile = source.match(/\.html-game-ui__panel--waifus \.html-game-ui__waifu-tile\s*\{([^}]*)\}/s)?.[1] || '';
+  assert.match(grid, /grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*116px\)\)/);
+  assert.match(grid, /grid-template-rows:\s*none/);
+  assert.match(grid, /grid-auto-rows:\s*max-content/);
+  assert.match(grid, /overflow-y:\s*auto/);
+  assert.match(grid, /touch-action:\s*pan-y/);
+  assert.match(grid, /overscroll-behavior-y:\s*contain/);
+  assert.match(tile, /width:\s*116px/);
+});
 
 test('layout do equipamento usa frame 2:3 independente dos botões e das ações', () => {
   const source = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');

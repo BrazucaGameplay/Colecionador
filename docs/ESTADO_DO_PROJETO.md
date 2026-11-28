@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.13.36  
-**Atualizado em:** 28/11/2026 (princípio asset-first e padrão de retratos documentados)
+**Versão do código-base consultado:** 2.13.37  
+**Atualizado em:** 28/11/2026 (rolagem vertical da coleção de waifus e validação Android do zoom)
 
 > Este documento descreve o estado presente. O histórico de mudanças fica em [CHANGELOG.md](CHANGELOG.md); decisões especializadas e contratos ficam nos documentos próprios. O código e os testes da `main` prevalecem sobre descrições antigas.
 
@@ -78,7 +78,7 @@ A entrada de toque deixou de depender do Input Manager do Phaser. `TouchInputCon
 
 ## Arquitetura atual
 
-A estrutura 2.13.35 separa configuração (`core/config`), carregamento (`core/lifecycle`), combate, movimento e progressão (`systems/combat`, `systems/movement`, `systems/progression`) e estilos (`ui/styles`). Os estilos HTML da interface e da tela de carregamento estão ambos em `ui/styles/`. Sistemas especializados de monstros, câmera, input, persistência e waifus permanecem em subpastas próprias. Os assets existentes foram preservados.
+A estrutura 2.13.37 separa configuração (`core/config`), carregamento (`core/lifecycle`), combate, movimento e progressão (`systems/combat`, `systems/movement`, `systems/progression`) e estilos (`ui/styles`). Os estilos HTML da interface e da tela de carregamento estão ambos em `ui/styles/`. Sistemas especializados de monstros, câmera, input, persistência e waifus permanecem em subpastas próprias. Os assets existentes foram preservados.
 
 | Área | Implementação atual |
 |---|---|
@@ -102,7 +102,7 @@ Não inferir conclusão visual, Android ou publicação a partir da existência 
 
 ## Próximas prioridades
 
-1. Novos retratos `perfilSkin1.webp` aplicados no catálogo; validar o enquadramento visual no Android.
+1. Validar no Android a rolagem vertical da coleção de waifus com mais de quatro pilhas; o zoom por pinça já foi confirmado.
 2. Substituir testes frágeis baseados em leitura de código por testes de comportamento nos contratos relevantes.
 3. Gerar e validar o APK nativo antes de qualquer publicação na Play Store.
 4. Planejar a segunda ilha somente após critérios e assets aprovados para a primeira transição.

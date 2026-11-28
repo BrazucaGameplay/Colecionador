@@ -15,6 +15,7 @@ Raridade é fixa por personagem: Comum, Rara, Épica, Lendária ou Mítica. Qual
 - Waifus são obtidas exclusivamente por drops de monstros.
 - Cada aquisição é uma instância persistida com `instanceId`, `waifuId`, qualidade, nível, data e espécie de origem.
 - Cópias idênticas podem ser empilhadas visualmente na coleção, mas continuam sendo instâncias distintas no save.
+- A grade mantém duas colunas e cartas com dimensões estáveis; quando há mais de quatro pilhas, novas linhas são adicionadas e o conteúdo rola verticalmente dentro do painel.
 - Somente cartas realmente pertencentes à coleção podem ser equipadas.
 - Saves antigos recebem identificadores determinísticos de compatibilidade na carga; a próxima gravação persiste os identificadores.
 

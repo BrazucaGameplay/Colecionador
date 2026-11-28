@@ -1,3 +1,12 @@
+## 2.13.37 — rolagem vertical da coleção de waifus (28/11/2026)
+
+- A grade da coleção passa a manter duas colunas com largura máxima fixa de 116 px por carta; a quantidade de pilhas não reduz as ilustrações.
+- Removida a herança de duas linhas fracionárias que fazia as primeiras cartas comprimirem quando a coleção crescia; novas linhas usam altura de conteúdo.
+- Rolagem vertical nativa habilitada na própria grade com `touch-action: pan-y`, `overscroll-behavior-y: contain` e suporte de rolagem mobile.
+- Testes ampliados para cinco qualidades/pilhas e contrato CSS de duas colunas, tamanho estável e rolagem vertical.
+- Registrada a confirmação do usuário no Android de que o zoom por pinça continua funcionando.
+- Versão PATCH: 2.13.36 → 2.13.37.
+
 ## 2.13.36 — consolidação do estado dos retratos (28/11/2026)
 
 - Corrigido o resumo atual do projeto para remover referências históricas a `perfil.png`, `perfil.webp` e às dimensões antigas dos retratos.
