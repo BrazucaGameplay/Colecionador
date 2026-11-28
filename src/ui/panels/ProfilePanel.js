@@ -19,12 +19,7 @@ export default class ProfilePanel {
     this.portraitCaption = this.frame.addText(x + width * 0.5, y + height * 0.765, 'PERSONAGEM', {
       fontSize: '12px', fontStyle: 'bold', color: '#ffe8bd', align: 'center'
     }).setOrigin(0.5);
-    this.skinShortcutButton = this.frame.addButton({
-      x: x + width * 0.5, y: y + height * 0.815,
-      width: width * 0.42, height: Math.max(22, width * 0.075),
-      label: 'ESCOLHER SKIN', texture: 'ui-button-300',
-      onClick: () => this.setPage(2)
-    });
+    this.skinShortcutButton = null;
 
     this.summary = this.frame.addText(x + width * 0.15, y + height * 0.235, '', {
       fontSize: '13px', fontStyle: 'bold', color: '#ffe8bd', align: 'center',
@@ -59,21 +54,12 @@ export default class ProfilePanel {
         wordWrap: { width: width * 0.70 }, lineSpacing: 1
       }).setOrigin(0.5, 0.5);
 
-    this.skinHeading = this.frame.addText(x + width * 0.5, y + height * 0.245, 'APARÊNCIA DO PERSONAGEM', {
-      fontSize: '12px', fontStyle: 'bold', color: '#ffe8bd', align: 'center'
-    }).setOrigin(0.5);
+    this.skinHeading = this.frame.addText(x + width * 0.5, y + height * 0.36,
+      'A SKIN 2 É UMA HABILIDADE DA DONZELA SLIME', {
+        fontSize: '11px', fontStyle: 'bold', color: '#ffe8bd', align: 'center',
+        wordWrap: { width: width * 0.72 }
+      }).setOrigin(0.5);
     this.skinItems = [];
-    (this.gameScene?.skinManager?.getCatalog?.() || []).forEach((skin,index) => {
-      const rowY=y+height*(0.43+index*0.205);
-      const portraitKey = skin.portraitKey || 'player-portrait';
-      const image=scene.add.image(x+width*0.27,rowY,portraitKey).setScrollFactor(0).setDepth(4022);
-      setPortraitTexture(image, portraitKey, width*0.27, height*0.18);
-      this.frame.objects.push(image);
-      const name=this.frame.addText(x+width*0.43,rowY-height*0.035,skin.name,{fontSize:'11px',fontStyle:'bold',color:'#fff0dc',align:'left'}).setOrigin(0,0.5);
-      const status=this.frame.addText(x+width*0.43,rowY+height*0.025,'',{fontSize:'9px',color:'#f0d5ad',align:'left'}).setOrigin(0,0.5);
-      const button=this.frame.addButton({x:x+width*0.72,y:rowY+height*0.075,width:width*0.34,height:Math.max(20,width*0.075),label:'EQUIPAR',texture:'ui-button-200',onClick:()=>this.equipSkin(skin.id)});
-      this.skinItems.push({id:skin.id,image,name,status,button});
-    });
 
     this.previousButton = this.frame.addButton({
       x: x + width * 0.28, y: y + height * 0.865,
@@ -93,11 +79,6 @@ export default class ProfilePanel {
     this.setPage(0);
   }
 
-  equipSkin(id) {
-    const result=this.gameScene?.skinManager?.selectSkin(id);
-    this.refresh(); return Boolean(result?.changed);
-  }
-
   setPage(page) {
     this.page = Math.max(0, Math.min(2, page));
     const showPortrait = this.page === 0;
@@ -105,8 +86,6 @@ export default class ProfilePanel {
     const showSkins = this.page === 2;
     this.portrait.setVisible(showPortrait);
     this.portraitCaption.setVisible(showPortrait);
-    this.skinShortcutButton.background.setVisible(showPortrait);
-    this.skinShortcutButton.label.setVisible(showPortrait);
     this.summary.setVisible(showStats);
     this.footer.setVisible(showStats);
     this.skinHeading.setVisible(showSkins);
@@ -143,13 +122,6 @@ export default class ProfilePanel {
     for (const row of this.rows) {
       row.value.setText(STAT_UPGRADES[row.key].format(player.stats[row.key]));
       row.plus.setAlpha(player.statPoints > 0 ? 1 : 0.45);
-    }
-    const catalog=this.gameScene?.skinManager?.getCatalog?.()||[];
-    for(const item of this.skinItems){
-      const skin=catalog.find(entry=>entry.id===item.id); if(!skin)continue;
-      item.status.setText(skin.selected?'EQUIPADA':skin.selectable?'DISPONÍVEL':'EM PREPARAÇÃO');
-      item.button.setText(skin.selected?'EQUIPADA':skin.selectable?'EQUIPAR':'INDISPONÍVEL');
-      item.button.setAlpha(skin.selectable&&!skin.selected?1:0.5);
     }
     this.setPage(this.page);
   }
