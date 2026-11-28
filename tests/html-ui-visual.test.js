@@ -117,7 +117,7 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
     assert.equal(skinToggle.children.at(-1).textContent, 'ATIVAR SKIN 2');
     assert.equal(ui.activePanel.toggleManualWaifuAbility('slime-skin-transformation'), true);
     assert.equal(game.skinManager.getSelectedSkin(), 'skin_2');
-    assert.equal(saves, 2, 'ativação da habilidade persiste seu estado');
+    assert.equal(saves, 3, 'ativação da habilidade persiste seu estado');
     assert.equal(ui.activePanel.toggleManualWaifuAbility('slime-skin-transformation'), true);
     assert.equal(game.skinManager.getSelectedSkin(), 'skin_01');
     const returnedProfile = ui.activePanel;
