@@ -89,10 +89,18 @@ test('habilidade manual da Slime alterna Skin 2 e Skin 1 sem cooldown', () => {
   equipment.equip('slime');
   const skinChanges = [];
   const savedStates = [];
+  const transitionOrder = [];
   const abilities = new WaifuAbilitySystem({
     equipment,
-    onSkinChange: ({ skinId }) => { skinChanges.push(skinId); return { changed: true }; },
-    onStateChange: ids => savedStates.push(ids)
+    onSkinChange: ({ skinId }) => {
+      skinChanges.push(skinId);
+      transitionOrder.push('skin:' + skinId);
+      return { changed: true };
+    },
+    onStateChange: ids => {
+      savedStates.push(ids);
+      transitionOrder.push('state:' + (ids.length ? 'active' : 'inactive'));
+    }
   });
   assert.equal(abilities.canActivateManualAbility('slime-skin-transformation'), true);
   assert.equal(abilities.isManualAbilityActive('slime-skin-transformation'), false);
@@ -104,6 +112,10 @@ test('habilidade manual da Slime alterna Skin 2 e Skin 1 sem cooldown', () => {
   assert.equal(abilities.isManualAbilityActive('slime-skin-transformation'), false);
   assert.deepEqual(skinChanges, ['skin_2', 'skin_01']);
   assert.deepEqual(savedStates, [['slime-skin-transformation'], []]);
+  assert.deepEqual(transitionOrder, [
+    'skin:skin_2', 'state:active',
+    'skin:skin_01', 'state:inactive'
+  ], 'a UI/save notification must observe the committed visual transition');
 });
 
 test('remover a carta Slime encerra a transformação e salva estado desativado', () => {
