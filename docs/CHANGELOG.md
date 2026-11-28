@@ -1,3 +1,12 @@
+# 28/11/2026 — Uma carta equipada por espécie (2.13.19)
+
+- O equipamento agora permite no máximo uma carta por espécie, independentemente da qualidade ou da instância adquirida.
+- A regra é aplicada no gerenciador de equipamento, protegendo chamadas da UI, sistemas e saves.
+- A seleção no Bestiário oculta espécies já equipadas em outros slots, mas permite substituir a qualidade da espécie no próprio slot.
+- Saves antigos com espécies duplicadas são reconciliados mantendo a primeira ocorrência e preservando os demais índices vazios.
+- Adicionados testes para duplicidade entre qualidades, troca de qualidade no mesmo slot e reconciliação de saves antigos.
+- Versão PATCH 2.13.19; package.json e package-lock.json sincronizados.
+
 # 28/11/2026 — Estrutura definitiva do slot de waifu (2.13.18)
 
 - Reestruturado o layout dos slots de equipamento: o frame interno é agora o único responsável pela geometria da carta e mantém proporção 2:3.

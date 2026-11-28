@@ -431,7 +431,8 @@ class HtmlPanel {
     const grid = element('div', 'html-game-ui__waifu-selection-grid');
     const equipment = this.game?.waifuEquipment;
     const equipped = equipment?.getEquippedSlots?.() || [];
-    const available = (equipment?.getCollection?.() || []).filter(card => !equipped.some(item => item?.instanceId === card.instanceId));
+    const slotSpecies = equipped[this.waifuSlot]?.waifuId || null;
+    const available = (equipment?.getCollection?.() || []).filter(card => !equipped.some(item => item?.instanceId === card.instanceId) && (!equipped.some((item, index) => index !== this.waifuSlot && item?.waifuId === card.waifuId) || card.waifuId === slotSpecies));
     if (!available.length) grid.append(element('p', 'html-game-ui__card-empty', 'Nenhuma carta disponível para este espaço.'));
     for (const card of available) {
       const definition = WAIFU_CATALOG.find(item => item.id === card.waifuId);

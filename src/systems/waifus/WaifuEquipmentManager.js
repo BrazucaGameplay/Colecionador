@@ -1,4 +1,4 @@
-/** Gerencia até três instâncias de cartas pertencentes à coleção salva. */
+/** Gerencia até três cartas equipadas, com no máximo uma instância por espécie. */
 export default class WaifuEquipmentManager {
   constructor({ collection = [], equippedIds = [], onChange = () => {} } = {}) {
     this.collection = collection;
@@ -8,11 +8,14 @@ export default class WaifuEquipmentManager {
   }
   setCollection(collection) { this.collection = Array.isArray(collection) ? collection : []; this.reconcile(); }
   reconcile() {
-    const owned = new Set(this.collection.map(card => card.instanceId).filter(Boolean));
-    const seen = new Set();
+    const owned = new Map(this.collection.map(card => [card.instanceId, card]).filter(([id]) => Boolean(id)));
+    const seenIds = new Set();
+    const seenSpecies = new Set();
     this.equippedIds = this.equippedIds.slice(0, 3).map(id => {
-      if (!id || !owned.has(id) || seen.has(id)) return null;
-      seen.add(id);
+      const card = id ? owned.get(id) : null;
+      if (!card || seenIds.has(id) || !card.waifuId || seenSpecies.has(card.waifuId)) return null;
+      seenIds.add(id);
+      seenSpecies.add(card.waifuId);
       return id;
     });
     while (this.equippedIds.length && !this.equippedIds[this.equippedIds.length - 1]) this.equippedIds.pop();
@@ -21,7 +24,9 @@ export default class WaifuEquipmentManager {
   getEquipped() { return this.getEquippedSlots().filter(Boolean); }
   getEquippedSlots() { return this.equippedIds.map(id => id ? this.collection.find(card => card.instanceId === id) || null : null); }
   equip(instanceId, slot = null) {
-    if (!this.collection.some(card => card.instanceId === instanceId)) return { changed: false, reason: 'not-owned' };
+    const card = this.collection.find(item => item.instanceId === instanceId);
+    if (!card) return { changed: false, reason: 'not-owned' };
+    if (!card.waifuId) return { changed: false, reason: 'invalid-species' };
     if (this.equippedIds.includes(instanceId)) return { changed: false, reason: 'already-equipped' };
     if (slot !== null && (!Number.isInteger(slot) || slot < 0 || slot > 2)) return { changed: false, reason: 'invalid-slot' };
     if (slot === null) {
@@ -29,6 +34,8 @@ export default class WaifuEquipmentManager {
       if (slot < 0) slot = this.equippedIds.length < 3 ? this.equippedIds.length : -1;
     }
     if (slot < 0) return { changed: false, reason: 'slots-full' };
+    const duplicateSpecies = this.getEquippedSlots().some((equipped, index) => index !== slot && equipped?.waifuId === card.waifuId);
+    if (duplicateSpecies) return { changed: false, reason: 'species-already-equipped' };
     while (this.equippedIds.length <= slot) this.equippedIds.push(null);
     this.equippedIds[slot] = instanceId;
     this.onChange(this.toSaveData());

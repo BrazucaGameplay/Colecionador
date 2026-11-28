@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.13.18  
-**Atualizado em:** 28/11/2026 (correção do fluxo de equipamento de cartas no Perfil)
+**Versão do código-base consultado:** 2.13.19  
+**Atualizado em:** 28/11/2026 (limite de uma carta equipada por espécie)
 
 > Este documento descreve o estado presente. O histórico de mudanças fica em [CHANGELOG.md](CHANGELOG.md); decisões especializadas e contratos ficam nos documentos próprios. O código e os testes da `main` prevalecem sobre descrições antigas.
 
@@ -13,7 +13,7 @@
 ### Stack
 - **Runtime:** JavaScript ES modules, Phaser 4 (`^4.2.1`).
 - **Build/dev:** Vite (`^8.3.8`), Node.js 26.13.1, npm 11.20.0.
-- **Distribuição:** PWA/web em GitHub Pages; Capacitor 8.6.2 declarado para Android. As versões 2.13.9, 2.13.12 e 2.13.14 foram testadas e confirmadas manualmente pelo usuário em dispositivo Android; APK/Play Store não foram declarados publicados.
+- **Distribuição:** PWA/web em GitHub Pages; Capacitor 8.6.2 declarado para Android. As versões 2.13.9, 2.13.12, 2.13.14 e 2.13.18 foram testadas e confirmadas manualmente pelo usuário em dispositivo Android; APK/Play Store não foram declarados publicados.
 - **Renderização:** jogo 2D com spritesheets PNG/JSON; interface híbrida Phaser + HTML/CSS. Não há runtime GLB/Three.js.
 
 ### O que existe
