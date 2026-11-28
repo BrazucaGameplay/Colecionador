@@ -6,7 +6,11 @@ export default class WaifuEquipmentManager {
     this.onChange = onChange;
     this.reconcile();
   }
-  setCollection(collection) { this.collection = Array.isArray(collection) ? collection : []; this.reconcile(); }
+  setCollection(collection) {
+    this.collection = Array.isArray(collection) ? collection : [];
+    this.reconcile();
+    this.notifyChange();
+  }
   reconcile() {
     const owned = new Map(this.collection.map(card => [card.instanceId, card]).filter(([id]) => Boolean(id)));
     const seenIds = new Set();
@@ -19,6 +23,9 @@ export default class WaifuEquipmentManager {
       return id;
     });
     while (this.equippedIds.length && !this.equippedIds[this.equippedIds.length - 1]) this.equippedIds.pop();
+  }
+  notifyChange() {
+    this.onChange?.(this.toSaveData(), this.getEquipped());
   }
   getCollection() { return this.collection.slice(); }
   getEquipped() { return this.getEquippedSlots().filter(Boolean); }
@@ -38,14 +45,14 @@ export default class WaifuEquipmentManager {
     if (duplicateSpecies) return { changed: false, reason: 'species-already-equipped' };
     while (this.equippedIds.length <= slot) this.equippedIds.push(null);
     this.equippedIds[slot] = instanceId;
-    this.onChange(this.toSaveData());
+    this.notifyChange();
     return { changed: true, equipped: this.getEquipped() };
   }
   unequip(slot) {
     if (!Number.isInteger(slot) || slot < 0 || slot > 2 || !this.equippedIds[slot]) return { changed: false };
     this.equippedIds[slot] = null;
     while (this.equippedIds.length && !this.equippedIds[this.equippedIds.length - 1]) this.equippedIds.pop();
-    this.onChange(this.toSaveData());
+    this.notifyChange();
     return { changed: true, equipped: this.getEquipped() };
   }
   toSaveData() { return this.equippedIds.slice(); }
