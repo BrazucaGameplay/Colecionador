@@ -1,3 +1,9 @@
+## 2.13.56 — validação da integração da transformação manual (28/11/2026)
+
+- Corrigida a expectativa do teste de interface para considerar a persistência do atributo, equipamento e estado da habilidade manual.
+- A suíte anterior encontrou 152/153 testes aprovados; a falha era somente a contagem esperada de gravações no teste, não a execução da habilidade.
+- Versão PATCH: 2.13.55 → 2.13.56.
+
 ## 2.13.55 — transformação Skin 2 integrada às habilidades da Donzela Slime (28/11/2026)
 
 - A Skin 1 permanece como aparência básica e padrão de inicialização; o antigo campo salvo `selectedSkin` deixa de controlar a aparência.
