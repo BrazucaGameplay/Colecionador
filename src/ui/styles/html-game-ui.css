@@ -1210,3 +1210,56 @@
 .html-game-ui__waifu-selection-card { min-width:0; padding:4px; display:flex; flex-direction:column; align-items:center; gap:4px; border:1px solid rgba(255,211,140,.48); border-radius:7px; background:rgba(35,8,10,.78); color:#fff0d5; font:inherit; cursor:pointer; touch-action:manipulation; }
 .html-game-ui__waifu-selection-card .html-game-ui__card-image { width:100%; height:auto; max-height:20dvh; aspect-ratio:2/3; object-fit:contain; }
 @media(max-height:700px){.html-game-ui__waifu-equip-slots{top:29%;bottom:23%;}}
+
+
+/*
+ * Correção mobile: as três tracks limitam a largura mínima intrínseca;
+ * cada slot deriva a altura da largura disponível para preservar 2:3.
+ */
+.html-game-ui__waifu-equip-slots {
+  left: 13%;
+  right: 13%;
+  box-sizing: border-box;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: max-content;
+  align-items: center;
+  justify-items: center;
+  align-content: center;
+  gap: clamp(4px, 1vw, 8px);
+  min-width: 0;
+}
+.html-game-ui__waifu-equip-slot {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: auto;
+  max-height: 100%;
+  aspect-ratio: 2 / 3;
+  justify-self: center;
+  align-self: center;
+  box-sizing: border-box;
+}
+.html-game-ui__waifu-equip-slot > * {
+  max-width: 100%;
+  min-width: 0;
+}
+.html-game-ui__waifu-equip-card-image {
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  max-height: calc(100% - 38px);
+  flex: 1 1 auto;
+  object-fit: contain;
+}
+.html-game-ui__waifu-equip-slot .html-game-ui__waifu-equip-equip {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+@media (max-height: 700px) {
+  .html-game-ui__waifu-equip-slots {
+    top: 29%;
+    bottom: 23%;
+  }
+}

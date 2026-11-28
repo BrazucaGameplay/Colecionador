@@ -1,3 +1,10 @@
+# 28/11/2026 — Correção responsiva dos três slots de waifu (2.13.13)
+
+- Corrigido o grid do equipamento do Perfil: as três colunas agora têm largura mínima zero e cada slot calcula a altura a partir da largura disponível.
+- Mantida a proporção 2:3 das cartas; a altura não força mais o alargamento das colunas nem causa overflow horizontal no Android.
+- A versão 2.13.12 teve teste visual confirmado pelo usuário no Android; esta atualização corrige o defeito visual observado nessa validação.
+- Versão PATCH 2.13.13, com package.json e package-lock.json sincronizados.
+
 # 28/11/2026 — Fluxo de seleção e slots de cartas no Perfil (2.13.12)
 
 - Removida a lista de cartas disponíveis da página Equipamento; ela mantém exclusivamente três espaços verticais 2:3.

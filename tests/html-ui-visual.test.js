@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import Player from '../src/entities/Player.js';
 import HtmlGameUI from '../src/ui/HtmlGameUI.js';
@@ -170,4 +171,12 @@ test('coleção de waifus agrupa apenas cartas idênticas por personagem e quali
   } finally {
     dom.restore();
   }
+});
+
+
+test('slots de waifu respeitam largura das três colunas e proporção 2:3 no mobile', () => {
+  const css = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
+  assert.match(css, /grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/);
+  assert.match(css, /\.html-game-ui__waifu-equip-slot\s*\{[^}]*width:\s*100%;[^}]*min-width:\s*0;[^}]*height:\s*auto;[^}]*aspect-ratio:\s*2\s*\/\s*3/s);
+  assert.match(css, /\.html-game-ui__waifu-equip-slots\s*\{[^}]*justify-items:\s*center/s);
 });
