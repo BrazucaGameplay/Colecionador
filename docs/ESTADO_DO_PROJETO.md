@@ -3,10 +3,17 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.13.57  
+**Versão do código-base consultado:** 2.13.58  
 **Atualizado em:** 28/11/2026 (correção da população global de slimes e troca de skin durante ações)
 
 > Este documento descreve o estado presente. O histórico de mudanças fica em [CHANGELOG.md](CHANGELOG.md); decisões especializadas e contratos ficam nos documentos próprios. O código e os testes da `main` prevalecem sobre descrições antigas.
+
+## Atualização 2.13.58 — regras de spawn preservadas
+
+- **Código confirmado:** `src/world/spawn-layout/island-01.js` mantém `maxAlive: 100`; raio 2010; spawnIntervalMs, respawnMs e retryMs de 1000 ms. A configuração de spawn não foi modificada.
+- **Correção desta revisão:** os testes automatizados voltaram a validar a população máxima original de 100 slimes, removendo a expectativa incorreta de sete introduzida na versão anterior.
+- **Regra de trabalho:** densidade visual/renderização deve ser investigada no pipeline de renderização/instanciação de sprites, sem alterar spawn, quantidade máxima, respawn ou distribuição sem solicitação explícita.
+- **Validação pendente:** executar o workflow correspondente à versão 2.13.58.
 
 ## Atualização 2.13.57 — população de slimes e troca de skin corrigidas
 
