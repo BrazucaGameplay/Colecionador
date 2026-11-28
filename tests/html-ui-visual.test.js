@@ -95,7 +95,7 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
     assert.ok(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-equip-card-image'));
     const skinToggle = findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-skin-toggle');
     assert.ok(skinToggle, 'a Donzela Slime equipada expõe a habilidade de Skin 02');
-    assert.equal(skinToggle.textContent, 'ATIVAR SKIN 2');
+    assert.equal(skinToggle.children.at(-1).textContent, 'ATIVAR SKIN 2');
     assert.equal(ui.activePanel.toggleSlimeSkin(), true);
     assert.equal(game.skinManager.getSelectedSkin(), 'skin_2');
     assert.equal(saves, 3, 'ativação da skin persiste o progresso');
