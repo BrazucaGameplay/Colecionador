@@ -27,6 +27,7 @@ function registerGrab3DAtlas(scene, skin, item, metadata, texture) {
     throw new Error('Atlas Grab3D deve conter 96 quadros: ' + skin.id + '/' + item.file);
   }
   const pivotValues = new Set();
+  const runtimeDirection = { S: 0, SE: 1, E: 2, NE: 3, N: 4, NW: 5, W: 6, SW: 7 };
   for (const directionName of directions) {
     const names = animationGroups[clip.name + '_' + directionName];
     if (!Array.isArray(names) || names.length !== 12) {
@@ -46,7 +47,8 @@ function registerGrab3DAtlas(scene, skin, item, metadata, texture) {
       if (!texture.has(name)) texture.add(name, 0, rect.x, rect.y, rect.w, rect.h);
       frames.push({ key: item.key, frame: name });
     }
-    const direction = directions.indexOf(directionName);
+    const direction = runtimeDirection[directionName];
+    if (!Number.isInteger(direction)) throw new Error('Direção Grab3D desconhecida: ' + directionName);
     const key = item.key + '-d' + direction;
     if (!scene.anims.exists(key)) scene.anims.create({
       key, frames, frameRate: clip.fps, repeat: item.loop ? -1 : 0

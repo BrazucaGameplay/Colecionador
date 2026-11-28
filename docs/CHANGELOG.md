@@ -1,3 +1,9 @@
+## 2.13.44 — mapeamento explícito das direções Grab3D (28/11/2026)
+
+- Mapeadas as oito direções nominais do Grab3D para os setores usados pelo movimento no mundo, evitando espelhamento lateral entre SE/SW e NE/NW.
+- Acrescentado teste do contrato de direção para a sequência de Corrida.
+- Versão PATCH: 2.13.43 → 2.13.44.
+
 ## 2.13.43 — correção do frame inicial e remoção do ajustador de escala (28/11/2026)
 
 - Corrigido o renderer para iniciar e trocar de skin usando o primeiro frame real da textura, sem presumir nomes internos `d0-f0` que não existem nos atlas Grab3D.

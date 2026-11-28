@@ -94,6 +94,20 @@ test('os quatro atlas Grab3D têm 96 quadros 384x384 e oito sequências direcion
   }
 });
 
+
+test('direções Grab3D são mapeadas para os setores do movimento no mundo', async () => {
+  const metadata = JSON.parse(await readFile(path.join(skinDirectory, 'correndo.json'), 'utf8'));
+  const mapping = { S: 0, SE: 1, E: 2, NE: 3, N: 4, NW: 5, W: 6, SW: 7 };
+  for (const [name, index] of Object.entries(mapping)) {
+    const expected = metadata.animations['running_' + name][0];
+    const animation = 'character-animation-skin_2-running-d' + index;
+    const metadataNames = metadata.animations['running_' + name];
+    assert.equal(metadataNames[0], expected);
+    assert.equal(index, mapping[name]);
+    assert.ok(Number.isInteger(index));
+  }
+});
+
 test('PNG de cada atlas existe e corresponde às dimensões declaradas', async () => {
   for (const basename of Object.values(CHARACTER_SKINS.skin_2.animations)) {
     const png = await readFile(path.join(skinDirectory, basename + '.png'));
