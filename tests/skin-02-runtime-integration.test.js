@@ -10,11 +10,14 @@ import { CHARACTER_SKINS } from '../src/data/characters/CharacterSkinCatalog.js'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const skinDirectory = path.join(root, 'public/assets/characters/sprites/skin_2');
 
-test('retrato da Skin 02 usa o WebP oficial', async () => {
-  assert.equal(CHARACTER_SKINS.skin_2.portrait, 'assets/characters/sprites/skin_2/perfil.webp');
-  const portrait = await readFile(path.join(skinDirectory, 'perfil.webp'));
-  assert.equal(portrait.toString('ascii', 0, 4), 'RIFF');
-  assert.equal(portrait.toString('ascii', 8, 12), 'WEBP');
+test('as duas skins usam o mesmo nome e formato WebP para os retratos do Perfil', async () => {
+  const skin01Directory = path.join(root, 'public/assets/characters/sprites/skin_01');
+  for (const [id, directory] of [['skin_01', skin01Directory], ['skin_2', skinDirectory]]) {
+    assert.equal(CHARACTER_SKINS[id].portrait, 'assets/characters/sprites/' + id + '/perfilSkin1.webp');
+    const portrait = await readFile(path.join(directory, 'perfilSkin1.webp'));
+    assert.equal(portrait.toString('ascii', 0, 4), 'RIFF');
+    assert.equal(portrait.toString('ascii', 8, 12), 'WEBP');
+  }
 });
 
 test('Skin 02 registra as quatro animações reais e fica selecionável no runtime', async () => {

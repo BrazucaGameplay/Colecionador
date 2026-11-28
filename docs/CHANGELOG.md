@@ -1,3 +1,12 @@
+## 2.13.33 — aplicação dos novos retratos das skins (28/11/2026)
+
+- Aplicados os dois novos arquivos WebP enviados pelo usuário: `skin_01/perfilSkin1.webp` e `skin_2/perfilSkin1.webp`.
+- Padronizado o basename para `perfilSkin1.webp` nas duas pastas; o catálogo de skins aponta diretamente para cada arquivo.
+- Removidos os retratos antigos e os nomes alternativos enviados (`perfil.png`, `perfil.webp`, `perfilskin1.webp`, `perfilskin2.webp`).
+- Atualizadas as validações e os testes de catálogo, preload, retrato e integração para exigir o mesmo nome/formato nas duas skins.
+- Mantido o componente e o CSS compartilhados; nenhuma exceção ou lógica nova de enquadramento foi criada.
+- Versão PATCH: 2.13.32 → 2.13.33.
+
 ## 2.13.32 — princípio asset-first e padrão de retratos documentados (28/11/2026)
 
 - Documentado no processo obrigatório que correções devem começar pela causa e priorizar a solução mais simples; corrigir/substituir/padronizar assets antes de criar código, ajustadores ou exceções por item.

@@ -41,7 +41,7 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
       skinManager: {
         selectedSkin: 'skin_01',
         getSelectedSkin() { return this.selectedSkin; },
-        getSelectedDefinition() { return { id: this.selectedSkin, portrait: 'assets/characters/sprites/' + this.selectedSkin + '/perfil.png' }; },
+        getSelectedDefinition() { return { id: this.selectedSkin, portrait: 'assets/characters/sprites/' + this.selectedSkin + '/perfilSkin1.webp' }; },
         isSelectable(id) { return id === 'skin_2'; },
         selectSkin(id) { if (id !== 'skin_01' && id !== 'skin_2') return { changed: false }; this.selectedSkin = id; return { changed: true }; }
       },
@@ -59,10 +59,10 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
     assert.equal(panel.profilePortraitFrame.hidden, false);
     assert.equal(panel.statsPage.hidden, true);
     assert.equal(panel.waifuEquipPage.hidden, true);
-    assert.ok(panel.portrait.src.endsWith('/assets/characters/sprites/skin_01/perfil.png'));
+    assert.ok(panel.portrait.src.endsWith('/assets/characters/sprites/skin_01/perfilSkin1.webp'));
 
-    panel.portrait.naturalWidth = 2288;
-    panel.portrait.naturalHeight = 1249;
+    panel.portrait.naturalWidth = 1200;
+    panel.portrait.naturalHeight = 1575;
     panel.portrait.complete = true;
     panel.portrait.dispatch('load');
     assert.equal(panel.profilePortraitFallback.hidden, true);

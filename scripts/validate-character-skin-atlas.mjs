@@ -4,9 +4,13 @@ import path from 'node:path';
 const directory = process.argv[2] || 'public/assets/characters/sprites/skin_2';
 const entries = await readdir(directory);
 const files = entries.filter(name => name.endsWith('.json')).sort();
-const portrait = await readFile(path.join(directory, 'perfil.webp'));
-if (portrait.toString('ascii', 0, 4) !== 'RIFF' || portrait.toString('ascii', 8, 12) !== 'WEBP') throw new Error('Retrato da Skin 02 deve ser um WebP válido: perfil.webp');
-if (entries.includes('perfil.png')) throw new Error('Retrato PNG legado ainda presente; use somente perfil.webp.');
+const portraitName = 'perfilSkin1.webp';
+const portrait = await readFile(path.join(directory, portraitName));
+if (portrait.toString('ascii', 0, 4) !== 'RIFF' || portrait.toString('ascii', 8, 12) !== 'WEBP') throw new Error('Retrato da Skin 02 deve ser um WebP válido: ' + portraitName');
+if (entries.some(name => ['perfil.png', 'perfil.webp', 'perfilskin2.webp'].includes(name))) throw new Error('Retrato legado encontrado; use somente ' + portraitName + '.');
+const skin01Directory = path.resolve(directory, '../skin_01');
+const skin01Portrait = await readFile(path.join(skin01Directory, portraitName));
+if (skin01Portrait.toString('ascii', 0, 4) !== 'RIFF' || skin01Portrait.toString('ascii', 8, 12) !== 'WEBP') throw new Error('Retrato da Skin 01 deve ser um WebP válido: ' + portraitName);
 const expected = ['skin2-combat.json','skin2-dying.json','skin2-idle.json','skin2-running.json'];
 if (JSON.stringify(files) !== JSON.stringify(expected)) throw new Error('Skin 02 deve conter exatamente quatro metadados: ' + files.join(', '));
 

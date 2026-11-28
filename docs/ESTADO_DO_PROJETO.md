@@ -3,7 +3,7 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.13.32  
+**Versão do código-base consultado:** 2.13.33  
 **Atualizado em:** 28/11/2026 (princípio asset-first e padrão de retratos documentados)
 
 > Este documento descreve o estado presente. O histórico de mudanças fica em [CHANGELOG.md](CHANGELOG.md); decisões especializadas e contratos ficam nos documentos próprios. O código e os testes da `main` prevalecem sobre descrições antigas.
@@ -26,7 +26,7 @@ A entrada de toque deixou de depender do Input Manager do Phaser. `TouchInputCon
 - Navegação por máscara alfa pré-calculada, grade caminhável e cache IndexedDB; obstáculos e spawn de monstros.
 - Controles exclusivamente por toque: toque define destino, arraste move a câmera e pinça altera o zoom. Zoom atual: mínimo 0.2×, inicial 0.4×, máximo 0.6×. O controlador captura Pointer Events nativos na fase de captura do contêiner DOM do jogo, converte coordenadas para a escala lógica do Phaser e usa hit-testing do painel HTML ativo para filtrar gestos; captura e ponteiros são liberados em pointerup, pointercancel e destroy.
 - Player lógico, adaptador de corpo, renderização 2D, quatro animações por skin e oito direções.
-- Skin 01 e Skin 02 com atlas PNG/JSON; Skin 01 mantém retrato PNG e Skin 02 usa retrato WebP `public/assets/characters/sprites/skin_2/perfil.webp`, validado pelo pipeline.
+- Skin 01 e Skin 02 com atlas PNG/JSON; As duas skins usam retrato WebP com o mesmo nome `perfilSkin1.webp` em suas respectivas pastas; o catálogo e o preloader usam o caminho específico de cada diretório.
 - Combate de ação, ataque automático do jogador, combate dos monstros, progressão, experiência, níveis, atributos, vida e energia. Habilidades automáticas são fornecidas exclusivamente pelas cartas de waifu equipadas.
 - SaveManager, WorldBootstrap, CameraController e GameSystemsBootstrap separados. Configuração central em `src/core/config/`; carregamento e pré-carregadores em `src/core/lifecycle/`.
 - HUD e painéis HTML. O Perfil tem três páginas: Personagem, Status e Equipamento de Cartas; a navegação entre painéis preserva a chave, página e slot de origem, e a substituição de um painel por outro é atômica; o painel ativo filtra toques do mundo por hit-testing, enquanto o controlador cancela gestos que atravessam a abertura do modal; o retrato usa um componente compartilhado; a inspeção confirmou que os arquivos atuais têm canvases diferentes. A correção visual deve padronizar os assets no padrão documentado, sem criar exceções por skin. A tela de equipamento mostra exclusivamente três espaços verticais de cartas 2:3, sem lista paralela. Cada espaço vazio abre o Bestiário em modo de seleção de instâncias adquiridas ainda não equipadas; escolher uma carta equipa no espaço solicitado, salva e retorna ao Perfil. REMOVER permanece nos espaços ocupados. O Perfil possui X, Voltar e navegação por deslize. O menu principal usa uma moldura vetorial SVG dedicada, com borda inferior contínua e ornamentos completos; o layout responsivo preserva a proporção e mantém o controle FPS compacto fora do eixo central do botão global inferior.
@@ -78,7 +78,7 @@ A entrada de toque deixou de depender do Input Manager do Phaser. `TouchInputCon
 
 ## Arquitetura atual
 
-A estrutura 2.13.32 separa configuração (`core/config`), carregamento (`core/lifecycle`), combate, movimento e progressão (`systems/combat`, `systems/movement`, `systems/progression`) e estilos (`ui/styles`). Os estilos HTML da interface e da tela de carregamento estão ambos em `ui/styles/`. Sistemas especializados de monstros, câmera, input, persistência e waifus permanecem em subpastas próprias. Os assets existentes foram preservados.
+A estrutura 2.13.33 separa configuração (`core/config`), carregamento (`core/lifecycle`), combate, movimento e progressão (`systems/combat`, `systems/movement`, `systems/progression`) e estilos (`ui/styles`). Os estilos HTML da interface e da tela de carregamento estão ambos em `ui/styles/`. Sistemas especializados de monstros, câmera, input, persistência e waifus permanecem em subpastas próprias. Os assets existentes foram preservados.
 
 | Área | Implementação atual |
 |---|---|
@@ -102,7 +102,7 @@ Não inferir conclusão visual, Android ou publicação a partir da existência 
 
 ## Próximas prioridades
 
-1. Padronizar os arquivos de retrato das skins em 1200 × 1575 px (16:21), WebP com transparência, sem criar exceções de código; validar o resultado no Android.
+1. Novos retratos `perfilSkin1.webp` aplicados no catálogo; validar o enquadramento visual no Android.
 2. Substituir testes frágeis baseados em leitura de código por testes de comportamento nos contratos relevantes.
 3. Gerar e validar o APK nativo antes de qualquer publicação na Play Store.
 4. Planejar a segunda ilha somente após critérios e assets aprovados para a primeira transição.

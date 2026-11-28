@@ -21,7 +21,7 @@ test('retrato HUD é clicável, atualiza fallback e bloqueia apenas sua região'
     let opened = 0;
     const game = {
       skinManager: { getSelectedDefinition: () => ({
-        portrait: 'assets/characters/sprites/skin_01/perfil.png'
+        portrait: 'assets/characters/sprites/skin_01/perfilSkin1.webp'
       }) }
     };
     const scene = { scale: { width: 960, height: 540 }, scene: { get: () => game } };

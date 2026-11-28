@@ -24,20 +24,19 @@ quadro. O runtime usa spritesheets 2D; GLB/Three.js não são necessários.
   registro das animações e apresentação.
 - `Game.js`: conecta seleção, renderer e persistência.
 - `HtmlGameUI.js`: exibe retratos e páginas do perfil.
-- `ProfileImageFitter.js`: ajusta o conteúdo visível da arte ao frame.
 
 ## Estrutura de assets
 
 ```text
 public/assets/characters/sprites/
   skin_01/
-    perfil.png
+    perfilSkin1.webp
     skin-basicas-idle.png / .json
     skin-basicas-running.png / .json
     skin-batalha-combate_dd.png / .json
     skin-basicas-dead.png / .json
   skin_2/
-    perfil.webp
+    perfilSkin1.webp
     skin2-idle.png / .json
     skin2-running.png / .json
     skin2-combat.png / .json
@@ -59,5 +58,4 @@ salvo no registro existente; saves antigos sem `selectedSkin` usam Skin 01.
 
 - **Skin 01:** pronta e selecionável.
 - **Skin 02:** pronta e selecionável após registro/validação dos quatro atlas.
-- Retrato da Skin 01: PNG (`perfil.png`).
-- Retrato da Skin 02: WebP (`perfil.webp`), validado por assinatura RIFF/WEBP; o PNG anterior foi retirado do contrato.
+- Retratos das duas skins: WebP (`perfilSkin1.webp` em cada pasta), validados por assinatura RIFF/WEBP. O nome do arquivo é idêntico; o diretório identifica a skin.

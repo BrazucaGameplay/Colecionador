@@ -13,7 +13,7 @@ Cartas ilustradas de monstros comuns, Boss e waifus usam o mesmo grupo de aprese
 - 2:3 é a proporção visual padrão das cartas ilustradas; não converter arquivo original para forçar essa proporção.
 - Visualização ampliada respeita a proporção e a tela, sem cortar.
 - Falha de carregamento deve ser reportada, nunca substituída silenciosamente por arte fictícia.
-- O padrão responsivo de `ProfileImageFitter` é referência de engenharia, não autorização para aplicar detecção alfa a todas as cartas. Para imagens opacas, dimensionamento proporcional é suficiente.
+- Não criar ajustadores de imagem para compensar arquivos de origem inconsistentes. Padronizar o asset na origem quando a composição for a causa; manter o componente e o encaixe compartilhados.
 
 ## Caminhos finais
 ```text
