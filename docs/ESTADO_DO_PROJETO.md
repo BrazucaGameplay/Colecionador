@@ -3,7 +3,7 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.13.21  
+**Versão do código-base consultado:** 2.13.22  
 **Atualizado em:** 28/11/2026 (navegação contextual dos painéis e retrato WebP da Skin 02)
 
 > Este documento descreve o estado presente. O histórico de mudanças fica em [CHANGELOG.md](CHANGELOG.md); decisões especializadas e contratos ficam nos documentos próprios. O código e os testes da `main` prevalecem sobre descrições antigas.
@@ -37,12 +37,12 @@
 - A origem principal das ilustrações de waifus continua no repositório separado. A integração de equipamento e habilidade automática está implementada; presentes, evolução de nível e passivas ainda não foram implementados.
 - Documento de referência: [Arquitetura do sistema de waifus](ARQUITETURA_DO_SISTEMA_DE_WAIFUS.md).
 
-## Atualização 2.13.21 — painéis e retrato da Skin 02
+## Atualização 2.13.22 — painéis e retrato da Skin 02
 
 - O histórico dos painéis passa a guardar o contexto completo (painel, página e slot), permitindo que Voltar restaure o Equipamento de Cartas em vez de reiniciar o Perfil.
 - A substituição de um painel aberto por outro deixa de simular fechamento e reabertura do overlay; a integração com o controlador de toque recebe somente mudanças reais entre mundo e modal.
 - O catálogo da Skin 02 aponta para `perfil.webp`; a validação confirma a assinatura WebP e rejeita a permanência do retrato PNG antigo.
-- A validação automatizada de comportamento do histórico cobre restauração da página e do slot.
+- A validação automatizada de comportamento do histórico cobre restauração da página e do slot. Os testes de pré-carregamento e de contrato do SkinManager também apontam para o retrato WebP.
 
 ## O que falta ou não está confirmado
 - Valores passivos da Donzela Slime ainda não foram definidos; seu campo permanece vazio, sem bônus inventados. Apenas a habilidade ativa Gosma Azul está cadastrada (projétil, dano 10, recarga 10 s).

@@ -48,7 +48,7 @@ test('pré-carregador baixa e decodifica cada imagem HTML e informa progresso', 
 
 test('falha de uma imagem obrigatória rejeita o preload em vez de liberar a UI incompleta', async () => {
   const previousImage = globalThis.Image;
-  const FakeImage = makeImageClass({ fail: url => url.includes('/skin_2/perfil.png') });
+  const FakeImage = makeImageClass({ fail: url => url.includes('/skin_2/perfil.webp') });
   globalThis.Image = FakeImage;
   try {
     const { preloadHtmlUiAssets } = await import('../src/core/lifecycle/HtmlUiAssetPreloader.js?failure');

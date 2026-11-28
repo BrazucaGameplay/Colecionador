@@ -1,3 +1,9 @@
+## 2.13.22 — Auditoria de referências do retrato WebP (28/11/2026)
+
+- Atualizados os testes de pré-carregamento HTML e do contrato do SkinManager para o retrato WebP da Skin 02.
+- Auditoria de referências obsoletas após a substituição do retrato.
+- Versão PATCH: 2.13.21 → 2.13.22.
+
 ## 2.13.21 — Navegação contextual dos painéis e retrato WebP da Skin 02 (28/11/2026)
 
 - Corrigida a navegação do fluxo Perfil → Equipamento de Cartas → Bestiário: o histórico preserva painel, página e slot, e Voltar restaura o contexto exato.
