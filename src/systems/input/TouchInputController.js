@@ -38,17 +38,28 @@ export default class TouchInputController {
     if (!p || this.isUiPointer?.(p.x, p.y)) return;
     this.onPointerDown(p);
     if (this.pointers.has(p.id)) {
+      event.stopPropagation?.();
       try { this.inputElement.setPointerCapture?.(p.id); } catch { /* pointer already cancelled */ }
     }
   };
-  handlePointerMove = event => { const p = this.getScreenPoint(event); if (p) this.onPointerMove(p); };
+  handlePointerMove = event => {
+    const p = this.getScreenPoint(event);
+    if (!p || !this.pointers.has(p.id)) return;
+    event.stopPropagation?.();
+    this.onPointerMove(p);
+  };
   handlePointerUp = event => {
     const p = this.getScreenPoint(event);
-    if (!p) return;
+    if (!p || !this.pointers.has(p.id)) return;
+    event.stopPropagation?.();
     this.onPointerUp(p);
     try { if (this.inputElement.hasPointerCapture?.(p.id)) this.inputElement.releasePointerCapture(p.id); } catch { /* capture already released */ }
   };
-  handlePointerCancel = event => { if (this.pointers.has(event.pointerId)) this.cancelActiveGesture(); };
+  handlePointerCancel = event => {
+    if (!this.pointers.has(event.pointerId)) return;
+    event.stopPropagation?.();
+    this.cancelActiveGesture();
+  };
 
   getPinchMetrics() {
     const points = [...this.pointers.values()];
