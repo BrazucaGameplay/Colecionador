@@ -419,9 +419,10 @@ class HtmlPanel {
         const result = equipment.equip(card.instanceId, this.waifuSlot);
         if (!result?.changed) return;
         this.game?.persistProgress?.();
-        this.owner.panelHistory.length = 0;
-        this.owner.openPanel('profile', { pushHistory: false });
-        this.owner.activePanel.setPage(2);
+        const owner = this.owner;
+        owner.panelHistory.length = 0;
+        owner.openPanel('profile', { pushHistory: false });
+        owner.activePanel.setPage(2);
       });
       grid.append(tile);
     }
