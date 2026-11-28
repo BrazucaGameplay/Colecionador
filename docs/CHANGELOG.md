@@ -1,3 +1,9 @@
+## 2.13.53 — ajuste do mock do teste de troca de skin (28/11/2026)
+
+- Corrigido o mock do sprite no teste de troca pendente para preservar o encadeamento usado pela API do Phaser em `setOrigin().setScale()`.
+- A implementação funcional da troca pendente permanece inalterada.
+- Versão PATCH: 2.13.52 → 2.13.53.
+
 ## 2.13.52 — correção da troca de skin ao desequipar a Donzela Slime (28/11/2026)
 
 - Causa identificada: ao remover a carta Donzela Slime, a interface solicitava voltar para Skin Original, mas o renderer recusava a troca enquanto uma ação (por exemplo, Combate) estivesse ativa. O retorno era ignorado e a Skin 2 permanecia visualmente equipada.
