@@ -1,3 +1,33 @@
+## 2.13.51 — documentação da validação final da Skin 02 (28/11/2026)
+
+- Registrada a confirmação do usuário de que Parado, Corrida, Combate e Morte da Skin 02 foram testadas no Android e estão finalizadas.
+- Documentadas as escalas finais: Parado, Corrida e Morte a 50%; Combate a 75% da escala-base.
+- Registradas as decisões técnicas e as abordagens descartadas: mapeamento direcional corrigido, uso dos nomes reais dos frames do JSON, remoção de compensação dupla e descarte da normalização por quadro/pivô recalculado.
+- Atualizados o estado atual do projeto e o contrato do sistema de skins; nenhuma alteração nos sprites foi feita.
+- Versão PATCH: 2.13.50 → 2.13.51.
+
+## 2.13.50 — escala de Combate ajustada para 75% (28/11/2026)
+
+- Ajustada a escala de apresentação da animação Combate da Skin 02 de 70% para 75% da escala-base.
+- Parado, Corrida e Morte permaneceram em 50%.
+- O mesmo fator é aplicado no início da ação e durante a atualização do renderer.
+- Versão PATCH: 2.13.49 → 2.13.50.
+
+## 2.13.49 — escala de Combate ajustada para 70% (28/11/2026)
+
+- Ajustada a escala de Combate de 80% para 70%; as outras três animações permaneceram em 50%.
+- Versão PATCH: 2.13.48 → 2.13.49.
+
+## 2.13.48 — escala de Combate ajustada para 80% (28/11/2026)
+
+- Ajustada a escala de Combate de 85% para 80%; as outras três animações permaneceram em 50%.
+- Versão PATCH: 2.13.47 → 2.13.48.
+
+## 2.13.47 — primeira redução da escala de Combate (28/11/2026)
+
+- Ajustada a escala de Combate de 100% para 85%; as outras três animações permaneceram em 50%.
+- Versão PATCH: 2.13.46 → 2.13.47.
+
 ## 2.13.46 — escala inicial reduzida para Parado, Corrida e Morte (28/11/2026)
 
 - Reduzida para 50% da escala-base a exibição das animações Parado, Corrida e Morte da Skin 02, mantendo Combate em 100% como referência.
