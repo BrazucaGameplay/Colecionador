@@ -3,10 +3,22 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.13.51  
-**Atualizado em:** 28/11/2026 (validação final no Android das animações da Skin 02)
+**Versão do código-base consultado:** 2.13.55  
+**Atualizado em:** 28/11/2026 (integração estrutural da transformação Skin 2 como habilidade manual da Donzela Slime)
 
 > Este documento descreve o estado presente. O histórico de mudanças fica em [CHANGELOG.md](CHANGELOG.md); decisões especializadas e contratos ficam nos documentos próprios. O código e os testes da `main` prevalecem sobre descrições antigas.
+
+## Atualização 2.13.55 — transformação Skin 2 integrada às habilidades da Donzela Slime
+
+- **Implementado no código:** Skin 1 é sempre a aparência básica e padrão. Skin 2 é efeito da habilidade manual `slime-skin-transformation` declarada no catálogo da Donzela Slime.
+- **Implementado no código:** o botão existente no espaço da carta alterna a habilidade sem cooldown; ela permanece ativa até desativação manual.
+- **Implementado no código:** o estado da habilidade é persistido em `activeWaifuAbilityIds` e restaurado somente se a Donzela Slime continuar equipada.
+- **Implementado no código:** desequipar ou remover da coleção a carta que concede a transformação encerra o efeito e solicita a Skin 1. A interface apenas encaminha o comando; o sistema de habilidades é dono da regra.
+- **Preservado:** Gosma Azul continua sendo uma habilidade automática separada, com projétil de 10 de dano e cooldown de 10 segundos.
+- **Removido:** seleção independente de Skin 2 no Perfil e dependência do campo cosmético legado `selectedSkin`.
+- **Testes adicionados:** ativação/desativação sem cooldown, restauração do save, bloqueio quando a carta não está equipada e retorno à Skin 1 após alteração de equipamento/coleção.
+- **Ainda precisa de validação:** fluxo visual no Android, incluindo ativar, desativar, fechar/reabrir Perfil, reiniciar o jogo com transformação ativa e desequipar a Slime durante a transformação.
+- **Build/publicação:** versão 2.13.55; resultado do workflow deve ser confirmado para o commit final desta alteração.
 
 ## Atualização 2.13.51 — documentação da conclusão das animações da Skin 02
 
@@ -18,7 +30,7 @@
 - **Estado da validação:** teste físico Android confirmado pelo usuário. Não há pendência de calibração das animações da Skin 02.
 - **Produto/plataforma:** RPG de ação 2D em Phaser 4/Vite, publicado como web/PWA no GitHub Pages; Capacitor está declarado, mas APK/Play Store não estão publicados.
 - **Mundo/gameplay:** uma ilha jogável com movimento por toque, câmera arrastável, zoom por pinça, combate de ação, Slimes, progressão e HUD; expansão para outras ilhas permanece planejada.
-- **Personagem/assets:** duas skins, quatro estados e oito direções; Skin 02 usa quatro atlas Grab3D com 12 quadros por direção. Waifus equipáveis e habilidade ativa estão integradas; presentes, evolução e passivas ainda não.
+- **Personagem/assets:** duas skins, quatro estados e oito direções; Skin 02 usa quatro atlas Grab3D com 12 quadros por direção. Waifus equipáveis, habilidade automática e transformação manual da Donzela Slime estão integradas; presentes, evolução e passivas ainda não.
 - **Arquitetura/UI:** cenas Boot, Preload, Menu, Game e GameUI; sistemas separados de mundo, câmera, input, combate, progressão, persistência e waifus; interface híbrida Phaser + HTML/CSS.
 - **Build/publicação:** versão do código-base atualizada para 2.13.51; esta alteração é documental. O estado de publicação deve ser confirmado pelo workflow correspondente ao commit desta versão.
 
@@ -41,7 +53,7 @@ A entrada de toque deixou de depender do Input Manager do Phaser. `TouchInputCon
 - Controles exclusivamente por toque: toque define destino, arraste move a câmera e pinça altera o zoom. Zoom atual: mínimo 0.2×, inicial 0.4×, máximo 0.6×. O controlador captura Pointer Events nativos na fase de captura do contêiner DOM do jogo, converte coordenadas para a escala lógica do Phaser e usa hit-testing do painel HTML ativo para filtrar gestos; captura e ponteiros são liberados em pointerup, pointercancel e destroy.
 - Player lógico, adaptador de corpo, renderização 2D, quatro animações por skin e oito direções.
 - Skin 01 e Skin 02 com quatro estados de animação em atlas PNG/JSON e oito direções. A Skin 02 usa os quatro exports Grab3D (`parado`, `correndo`, `combate`, `morte`), cada um com 12 quadros por direção, células 384 × 384 e pivô único por atlas; o runtime não aplica normalização nem escala por quadro. As duas skins usam retrato WebP com o mesmo nome `perfilSkin1.webp` em suas respectivas pastas; o catálogo e o preloader usam o caminho específico de cada diretório.
-- Combate de ação, ataque automático do jogador, combate dos monstros, progressão, experiência, níveis, atributos, vida e energia. Habilidades automáticas são fornecidas exclusivamente pelas cartas de waifu equipadas.
+- Combate de ação, ataque automático do jogador, combate dos monstros, progressão, experiência, níveis, atributos, vida e energia. Habilidades automáticas e manuais são fornecidas exclusivamente pelas cartas de waifu equipadas.
 - SaveManager, WorldBootstrap, CameraController e GameSystemsBootstrap separados. Configuração central em `src/core/config/`; carregamento e pré-carregadores em `src/core/lifecycle/`.
 - HUD e painéis HTML. O Perfil tem três páginas: Personagem, Status e Equipamento de Cartas; a navegação entre painéis preserva a chave, página e slot de origem, e a substituição de um painel por outro é atômica; o painel ativo filtra toques do mundo por hit-testing, enquanto o controlador cancela gestos que atravessam a abertura do modal; o retrato usa um componente compartilhado; a inspeção confirmou que os arquivos atuais têm canvases diferentes. A correção visual deve padronizar os assets no padrão documentado, sem criar exceções por skin. A tela de equipamento mostra exclusivamente três espaços verticais de cartas 2:3, sem lista paralela. Cada espaço vazio abre o Bestiário em modo de seleção de instâncias adquiridas ainda não equipadas; escolher uma carta equipa no espaço solicitado, salva e retorna ao Perfil. REMOVER permanece nos espaços ocupados. O Perfil possui X, Voltar e navegação por deslize. O menu principal usa uma moldura vetorial SVG dedicada, com borda inferior contínua e ornamentos completos; o layout responsivo preserva a proporção e mantém o controle FPS compacto fora do eixo central do botão global inferior.
 - CI executa auditoria de dependências, testes, build e verificações de assets/versão.
@@ -52,7 +64,7 @@ A entrada de toque deixou de depender do Input Manager do Phaser. `TouchInputCon
 - Criados pontos de entrada separados para catálogo e tabelas de drop. A tabela do Slime concede a carta Donzela Slime com 20% de chance; as demais espécies ainda não estão cadastradas.
 - Reservados diretórios para cinco molduras de raridade e cinco selos de qualidade, sem assets provisórios.
 - A coleção usa `public/assets/cards/waifus/carta.slime.webp` como arte original da Donzela Slime. O catálogo `src/data/waifus/catalog.js` é a fonte única das habilidades e passivas. `WaifuEquipmentManager` equipa até três instâncias possuídas e persiste seus IDs; `WaifuAbilitySystem` dispara as habilidades no ciclo do ataque automático, com cooldown individual por instância. O painel Waifus exibe as cartas efetivamente adquiridas em grade de duas colunas, com largura máxima fixa de 116 px por carta e novas linhas roláveis verticalmente após quatro pilhas, sem moldura individual, borda ou texto sobre a ilustração; a moldura do painel segue o padrão largo já usado pela interface. A galeria agrupa cópias da mesma waifu e qualidade em pilhas com contador; qualidades diferentes permanecem separadas. A galeria só reconstrói o DOM quando a composição ou quantidade das pilhas muda. O painel de Waifus usa a mesma arte vertical `painel_vertical_900x1350_transparente.webp` e a mesma proporção/área de conteúdo do Bestiário; as cartas usam dimensões constantes (largura máxima 116 px, altura máxima 150 px, proporção 2:3) e a grade se adapta com rolagem.
-- A origem principal das ilustrações de waifus continua no repositório separado. A integração de equipamento e habilidade automática está implementada; presentes, evolução de nível e passivas ainda não foram implementados.
+- A origem principal das ilustrações de waifus continua no repositório separado. A integração de equipamento, habilidade automática e transformação manual está implementada; presentes, evolução de nível e passivas ainda não foram implementados.
 - Documento de referência: [Arquitetura do sistema de waifus](ARQUITETURA_DO_SISTEMA_DE_WAIFUS.md).
 
 ## Atualização 2.13.23 — bloqueio de input dos modais e proporção do retrato
