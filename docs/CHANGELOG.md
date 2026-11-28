@@ -1,3 +1,10 @@
+## 2.13.40 — integração do registry de normalização da Skin 02 (28/11/2026)
+
+- Completa o compartilhamento do mapa de escala por quadro entre Preload e Game, para que o renderer receba os 304 fatores de escala carregados dos metadados.
+- Ajustados testes numéricos para comparar resultados de ponto flutuante com tolerância, sem enfraquecer as verificações funcionais.
+- A versão 2.13.39 revelou duas falhas nos testes de integração; nenhuma publicação ocorreu naquela execução. Esta versão corrige a causa do mapa não compartilhado e os asserts numéricos.
+- Versão PATCH: 2.13.39 → 2.13.40.
+
 ## 2.13.39 — normalização visual por quadro da Skin 02 (28/11/2026)
 
 - Preservadas as sequências e contagens originais da Skin 02: Parado 8, Corrida 10, Combate 10 e Morte 10 quadros por direção; oito direções em todos os estados.

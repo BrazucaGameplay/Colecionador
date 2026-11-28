@@ -22,6 +22,7 @@ export function queuePlayerSpriteAssets(loader) {
 export function registerPlayerSpriteAnimations(scene) {
   scene.characterAnimationsBySkin ||= new Map();
   scene.playerFramePivots ||= new Map();
+  scene.playerFrameScales ||= new Map();
   for (const skin of Object.values(CHARACTER_SKINS)) {
     if (!skin.selectable || skin.status !== 'ready') continue;
     const animations = getCharacterAnimationsForSkin(skin);
@@ -50,6 +51,8 @@ export function registerPlayerSpriteAnimations(scene) {
           const frameName = `d${direction}-f${frameIndex}`;
           const pivotY = Number(record.pivotY ?? metadata.pivot?.y);
           if (Number.isFinite(pivotY)) scene.playerFramePivots.set(`${item.key}:${frameName}`,Math.max(0,Math.min(1,pivotY)));
+          const frameScale = Number(record.scale ?? 1);
+          if (Number.isFinite(frameScale) && frameScale > 0 && frameScale <= 3) scene.playerFrameScales.set(`${item.key}:${frameName}`,frameScale);
           if (!texture.has(frameName)) texture.add(frameName,0,record.x,record.y,record.width,record.height);
           if (!dirs.has(direction)) dirs.set(direction,[]);
           dirs.get(direction).push({frame:frameName,index:frameIndex});
@@ -88,11 +91,14 @@ export function registerPlayerSpriteAnimations(scene) {
   scene.registry?.set('playerFrameScales', scene.playerFrameScales);
 }
 
+
 export function attachPlayerSpriteRegistry(scene) {
   scene.characterAnimationsBySkin = scene.registry?.get('characterAnimationsBySkin') || new Map();
   scene.playerFramePivots = scene.registry?.get('playerFramePivots') || new Map();
+  scene.playerFrameScales = scene.registry?.get('playerFrameScales') || new Map();
   return {
     characterAnimationsBySkin: scene.characterAnimationsBySkin,
-    playerFramePivots: scene.playerFramePivots
+    playerFramePivots: scene.playerFramePivots,
+    playerFrameScales: scene.playerFrameScales
   };
 }

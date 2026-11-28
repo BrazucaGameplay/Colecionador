@@ -100,7 +100,7 @@ test('atlas da Skin 02 têm quadros únicos e completos nas oito direções', as
 
 test('escala visual por quadro é multiplicada pela escala base e pela ação sem alterar a escala lógica', () => {
   assert.equal(getFrameDisplayScale(0.62, 1), 0.62);
-  assert.equal(getFrameDisplayScale(0.62, 1.5), 0.93);
-  assert.equal(getFrameDisplayScale(0.62, 1.5, 1.35), 1.2555);
+  assert.ok(Math.abs(getFrameDisplayScale(0.62, 1.5) - 0.93) < 1e-9);
+  assert.ok(Math.abs(getFrameDisplayScale(0.62, 1.5, 1.35) - 1.2555) < 1e-9);
   assert.equal(getFrameDisplayScale(0.62, 0), 0);
 });
