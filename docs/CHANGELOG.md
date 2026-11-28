@@ -1,3 +1,9 @@
+## 2.13.28 — isolamento da entrada nativa de toque (28/11/2026)
+
+- Eventos de ponteiro pertencentes ao mundo são interrompidos na fase de captura do contêiner, evitando que o Input Manager do Phaser processe apenas parte do ciclo depois que a captura nativa é estabelecida.
+- Eventos iniciados sobre painéis HTML continuam propagando normalmente para os controles da interface e são excluídos da entrada do mundo pelo hit-testing.
+- Versão PATCH: 2.13.27 → 2.13.28.
+
 ## 2.13.27 — captura nativa de ponteiros no contêiner do jogo (28/11/2026)
 
 - Substituída a dependência dos eventos de ponteiro do Phaser por captura de Pointer Events nativos no contêiner DOM do jogo, em fase de captura.

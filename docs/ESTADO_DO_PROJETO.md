@@ -3,14 +3,14 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.13.27  
+**Versão do código-base consultado:** 2.13.28  
 **Atualizado em:** 28/11/2026 (captura nativa de ponteiros e fluxo de seleção de waifu)
 
 > Este documento descreve o estado presente. O histórico de mudanças fica em [CHANGELOG.md](CHANGELOG.md); decisões especializadas e contratos ficam nos documentos próprios. O código e os testes da `main` prevalecem sobre descrições antigas.
 
-## Atualização 2.13.27 — captura de toque independente do Phaser
+## Atualização 2.13.28 — captura de toque independente do Phaser
 
-A entrada de toque deixou de depender do Input Manager do Phaser. `TouchInputController` recebe Pointer Events nativos no contêiner `#game`, em fase de captura, antes que handlers dos painéis HTML interrompam a propagação. O painel ativo continua bloqueando interações do mundo por hit-testing. A captura é liberada em `pointerup`, `pointercancel` e `destroy`. A recuperação do zoom após a navegação Perfil → Equipamento → EQUIPAR → seleção ainda exige validação física nesta versão; o build automatizado não comprova o comportamento no Android.
+A entrada de toque deixou de depender do Input Manager do Phaser. `TouchInputController` recebe Pointer Events nativos no contêiner `#game`, em fase de captura, antes que handlers dos painéis HTML interrompam a propagação. O painel ativo continua bloqueando interações do mundo por hit-testing. Eventos de ponteiros do mundo também são interrompidos na fase de captura para impedir processamento duplicado pelo Input Manager do Phaser. A captura é liberada em `pointerup`, `pointercancel` e `destroy`. A recuperação do zoom após a navegação Perfil → Equipamento → EQUIPAR → seleção ainda exige validação física nesta versão; o build automatizado não comprova o comportamento no Android.
 
 ## Resumo executivo
 
