@@ -16,6 +16,9 @@ test('retrato do Perfil usa encaixe nativo e uma única geometria responsiva', (
   assert.match(frameRules[0], /position:\s*absolute/);
   assert.match(frameRules[0], /width:\s*74%/);
   assert.match(frameRules[0], /height:\s*66%/);
+  assert.match(frameRules[0], /touch-action:\s*pan-y/);
+  assert.match(css, /\.html-game-ui__panel--vertical \.html-game-ui__panel-content\s*\{\s*touch-action:\s*pan-y;/);
+  assert.doesNotMatch(css, /\.html-game-ui__panel--vertical \.html-game-ui__panel-content\s*,\s*\.html-game-ui__swipe-hints/);
   assert.match(portraitRules[0], /inset:\s*0/);
   assert.match(portraitRules[0], /width:\s*100%/);
   assert.match(portraitRules[0], /height:\s*100%/);

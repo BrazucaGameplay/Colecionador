@@ -337,11 +337,10 @@
 .html-game-ui__page-indicator { font-weight: 500; }
 
 
-/* Perfil minimalista: somente o retrato, sem rótulos ou controles internos. */
-/* Frame geométrico real: limita o retrato ao espaço interno da moldura.
-   O tamanho e o deslocamento da imagem são calculados pelo ProfileImageFitter. */
-/* Perfil: gesto horizontal explícito, sem competir com o scroll vertical do navegador. */
-.html-game-ui__panel--vertical .html-game-ui__panel-content,
+/* Perfil: a área de conteúdo aceita gesto horizontal sem capturar o scroll vertical. */
+.html-game-ui__panel--vertical .html-game-ui__panel-content {
+  touch-action: pan-y;
+}
 .html-game-ui__swipe-hints {
   position: absolute;
   z-index: 4;
@@ -1306,6 +1305,7 @@
   width: 74%;
   height: 66%;
   overflow: hidden;
+  touch-action: pan-y;
 }
 .html-game-ui__profile-portrait-frame .html-game-ui__portrait-fallback {
   inset: 12% 20% 0;

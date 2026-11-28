@@ -1,3 +1,10 @@
+## 2.13.31 — preservação do gesto horizontal do Perfil (28/11/2026)
+
+- Revisada a consolidação do CSS do retrato: o gesto horizontal da página Personagem continua com `touch-action: pan-y` no conteúdo e no frame do retrato.
+- Corrigido o seletor do indicador de deslize para manter seu posicionamento e estilo independentes do conteúdo do Perfil.
+- Acrescentado teste de contrato para proteger os seletores de gesto e impedir regressão no swipe do Perfil.
+- Versão PATCH: 2.13.30 → 2.13.31.
+
 ## 2.13.30 — validação Android e simplificação do retrato do Perfil (28/11/2026)
 
 - Usuário confirmou em dispositivo Android que o zoom por pinça foi corrigido, inclusive após o fluxo Perfil → Equipamento → EQUIPAR → seleção; pendência encerrada.
