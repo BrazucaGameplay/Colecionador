@@ -1,3 +1,10 @@
+## 2.13.24 — entrada de toque vinculada ao painel ativo (28/11/2026)
+
+- Removido o estado persistente `inputBlocked` do TouchInputController. A presença do painel HTML ativo passa a ser a fonte única de verdade para filtrar toques por hit-testing; abrir o modal cancela somente gestos iniciados antes da transição.
+- Fechar a seleção e retornar ao Perfil, e depois fechar o Perfil, não depende mais de um desbloqueio latched para reativar a pinça. O controlador também descarta explicitamente `pointercancel` para impedir gestos incompletos.
+- Acrescentado teste de integração do fluxo real Perfil → Equipamento → EQUIPAR → seleção → retorno/fechamento e teste de cancelamento de ponteiro.
+- Versão PATCH: 2.13.23 → 2.13.24.
+
 ## 2.13.23 — Bloqueio explícito de input nos modais e proporção do retrato (28/11/2026)
 
 - Corrigida a transição Perfil → Bestiário: toda abertura e substituição de painel bloqueia explicitamente a entrada do mundo e limpa ponteiros/gestos pendentes.

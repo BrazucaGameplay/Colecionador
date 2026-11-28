@@ -27,13 +27,13 @@ export default class TouchInputController {
     this.clampCamera = clampCamera;
     this.pointers = new Map();
     this.gesture = null;
-    this.inputBlocked = false;
 
     scene.input.addPointer(1);
     scene.input.on('pointerdown', this.onPointerDown, this);
     scene.input.on('pointermove', this.onPointerMove, this);
     scene.input.on('pointerup', this.onPointerUp, this);
     scene.input.on('pointerupoutside', this.onPointerUp, this);
+    scene.input.on('pointercancel', this.onPointerCancel, this);
   }
 
   getPinchMetrics() {
@@ -62,7 +62,7 @@ export default class TouchInputController {
   }
 
   onPointerDown(pointer) {
-    if (this.inputBlocked || this.isUiPointer?.(pointer.x, pointer.y)) return;
+    if (this.isUiPointer?.(pointer.x, pointer.y)) return;
     this.pointers.set(pointer.id, {
       x: pointer.x,
       y: pointer.y,
@@ -86,7 +86,6 @@ export default class TouchInputController {
   }
 
   onPointerMove(pointer) {
-    if (this.inputBlocked) return;
     const point = this.pointers.get(pointer.id);
     if (!point) return;
 
@@ -146,10 +145,17 @@ export default class TouchInputController {
    * began on the world cannot survive the modal transition.
    */
   setInputBlocked(blocked) {
-    this.inputBlocked = Boolean(blocked);
-    // Clear on opening, closing, and every panel replacement.
+    // The active HTML panel is the source of truth for hit-testing. This hook
+    // only cancels gestures crossing the world <-> modal boundary; it never
+    // leaves a latched input lock behind after a panel transition.
+    if (blocked) this.cancelActiveGesture();
+    return Boolean(blocked);
+  }
+
+  onPointerCancel() {
+    // A browser can cancel a touch when an overlay takes ownership. Discard
+    // the whole gesture so a remaining finger cannot strand the pinch state.
     this.cancelActiveGesture();
-    return this.inputBlocked;
   }
 
   cancelActiveGesture() {
@@ -160,7 +166,6 @@ export default class TouchInputController {
   }
 
   onPointerUp(pointer) {
-    if (this.inputBlocked) return;
     const point = this.pointers.get(pointer.id);
     if (!point) return;
 
@@ -195,9 +200,9 @@ export default class TouchInputController {
     this.scene.input.off('pointermove', this.onPointerMove, this);
     this.scene.input.off('pointerup', this.onPointerUp, this);
     this.scene.input.off('pointerupoutside', this.onPointerUp, this);
+    this.scene.input.off('pointercancel', this.onPointerCancel, this);
     this.pointers.clear();
     this.gesture = null;
-    this.inputBlocked = true;
     this.scene = null;
     this.camera = null;
     this.onTap = null;

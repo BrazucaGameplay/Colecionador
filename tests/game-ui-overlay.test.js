@@ -202,3 +202,64 @@ test('transição de painel cancela ponteiros antigos e libera o zoom ao fechar'
     ui.destroy(); touchInput.destroy();
   } finally { dom.restore(); }
 });
+
+
+test('fluxo real Perfil → Equipamento → EQUIPAR → seleção → retorno libera o zoom', () => {
+  const dom = installFakeDom();
+  try {
+    const listeners = new Map();
+    const input = {
+      addPointer() {},
+      on(name, callback, context) { listeners.set(name, { callback, context }); },
+      off(name) { listeners.delete(name); },
+      emit(name, pointer) { const entry = listeners.get(name); entry?.callback.call(entry.context, pointer); }
+    };
+    const camera = {
+      zoom: 0.4, scrollX: 0, scrollY: 0,
+      stopFollow() {}, setZoom(value) { this.zoom = value; },
+      getWorldPoint(x, y) { return { x: this.scrollX + x / this.zoom, y: this.scrollY + y / this.zoom }; }
+    };
+    let ui;
+    const touchInput = new TouchInputController({ input }, {
+      camera, getMinZoom: () => 0.2, maxZoom: 0.6,
+      isUiPointer: (x, y) => ui?.isUiPointer(x, y) || false
+    });
+    const game = {
+      skinManager: { getSelectedDefinition: () => ({ portrait: '' }), getSelectedSkin: () => 'skin_01' },
+      waifuEquipment: {
+        getEquippedSlots: () => [null, null, null],
+        getEquipped: () => [],
+        getCollection: () => []
+      },
+      persistProgress() {}
+    };
+    const scene = { scale: { width: 960, height: 540 }, scene: { get: () => game } };
+    ui = new HtmlGameUI(scene, { onPanelVisibilityChange: visible => touchInput.setInputBlocked(visible) });
+
+    ui.openPanel('profile', { page: 2 });
+    findByClass(ui.activePanel.node, 'html-game-ui__waifu-equip-equip').click();
+    assert.equal(ui.activePanel.key, 'bestiary');
+    assert.equal(ui.activePanel.waifuSlot, 0);
+    assert.equal(ui.isUiPointer(480, 270), true);
+
+    findByClass(ui.activePanel.node, 'html-game-ui__panel-back').click();
+    assert.equal(ui.activePanel.key, 'profile');
+    assert.equal(ui.activePanel.page, 2);
+
+    findByClass(ui.activePanel.node, 'html-game-ui__panel-back').click();
+    findByClass(ui.activePanel.node, 'html-game-ui__panel-back').click();
+    findByClass(ui.activePanel.node, 'html-game-ui__panel-back').click();
+    assert.equal(ui.activePanel, null);
+    assert.equal(ui.isUiPointer(480, 270), false);
+
+    input.emit('pointerdown', { id: 1, x: 100, y: 100 });
+    input.emit('pointerdown', { id: 2, x: 200, y: 100 });
+    input.emit('pointermove', { id: 2, x: 250, y: 100 });
+    assert.equal(camera.zoom, 0.6, 'zoom retorna ao funcionamento após fechar todos os painéis');
+
+    ui.destroy();
+    touchInput.destroy();
+  } finally {
+    dom.restore();
+  }
+});

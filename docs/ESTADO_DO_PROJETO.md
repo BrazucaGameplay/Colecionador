@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.13.23  
-**Atualizado em:** 28/11/2026 (navegação contextual dos painéis e retrato WebP da Skin 02)
+**Versão do código-base consultado:** 2.13.24  
+**Atualizado em:** 28/11/2026 (input de toque derivado do painel ativo e fluxo de seleção de waifu)
 
 > Este documento descreve o estado presente. O histórico de mudanças fica em [CHANGELOG.md](CHANGELOG.md); decisões especializadas e contratos ficam nos documentos próprios. O código e os testes da `main` prevalecem sobre descrições antigas.
 
@@ -20,12 +20,12 @@
 - Cenas Boot, Preload, Menu, Game e GameUI.
 - Uma ilha circular jogável de 4096 × 4096, terreno em imagem única, oceano, vegetação e objetos independentes.
 - Navegação por máscara alfa pré-calculada, grade caminhável e cache IndexedDB; obstáculos e spawn de monstros.
-- Controles exclusivamente por toque: toque define destino, arraste move a câmera e pinça altera o zoom. Zoom atual: mínimo 0.2×, inicial 0.4×, máximo 0.6×. O controlador de toque limpa ponteiros/gestos pendentes nas transições de visibilidade dos painéis; `GameUI` faz a integração com a camada HTML.
+- Controles exclusivamente por toque: toque define destino, arraste move a câmera e pinça altera o zoom. Zoom atual: mínimo 0.2×, inicial 0.4×, máximo 0.6×. O controlador de toque limpa gestos na abertura do modal e usa o hit-testing do painel HTML ativo como fonte única para filtrar toques; não mantém bloqueio persistente entre transições.
 - Player lógico, adaptador de corpo, renderização 2D, quatro animações por skin e oito direções.
 - Skin 01 e Skin 02 com atlas PNG/JSON; Skin 01 mantém retrato PNG e Skin 02 usa retrato WebP `public/assets/characters/sprites/skin_2/perfil.webp`, validado pelo pipeline.
 - Combate de ação, ataque automático do jogador, combate dos monstros, progressão, experiência, níveis, atributos, vida e energia. Habilidades automáticas são fornecidas exclusivamente pelas cartas de waifu equipadas.
 - SaveManager, WorldBootstrap, CameraController e GameSystemsBootstrap separados. Configuração central em `src/core/config/`; carregamento e pré-carregadores em `src/core/lifecycle/`.
-- HUD e painéis HTML. O Perfil tem três páginas: Personagem, Status e Equipamento de Cartas; a navegação entre painéis preserva a chave, página e slot de origem, e a substituição de um painel por outro é atômica e bloqueia explicitamente a entrada do mundo durante toda a permanência do modal, limpando ponteiros em cada transição; o retrato mantém a proporção intrínseca da imagem com `object-fit: contain`. A tela de equipamento mostra exclusivamente três espaços verticais de cartas 2:3, sem lista paralela. Cada espaço vazio abre o Bestiário em modo de seleção de instâncias adquiridas ainda não equipadas; escolher uma carta equipa no espaço solicitado, salva e retorna ao Perfil. REMOVER permanece nos espaços ocupados. O Perfil possui X, Voltar e navegação por deslize. O menu principal usa uma moldura vetorial SVG dedicada, com borda inferior contínua e ornamentos completos; o layout responsivo preserva a proporção e mantém o controle FPS compacto fora do eixo central do botão global inferior.
+- HUD e painéis HTML. O Perfil tem três páginas: Personagem, Status e Equipamento de Cartas; a navegação entre painéis preserva a chave, página e slot de origem, e a substituição de um painel por outro é atômica; o painel ativo filtra toques do mundo por hit-testing, enquanto o controlador cancela gestos que atravessam a abertura do modal; o retrato mantém a proporção intrínseca da imagem com `object-fit: contain`. A tela de equipamento mostra exclusivamente três espaços verticais de cartas 2:3, sem lista paralela. Cada espaço vazio abre o Bestiário em modo de seleção de instâncias adquiridas ainda não equipadas; escolher uma carta equipa no espaço solicitado, salva e retorna ao Perfil. REMOVER permanece nos espaços ocupados. O Perfil possui X, Voltar e navegação por deslize. O menu principal usa uma moldura vetorial SVG dedicada, com borda inferior contínua e ornamentos completos; o layout responsivo preserva a proporção e mantém o controle FPS compacto fora do eixo central do botão global inferior.
 - CI executa auditoria de dependências, testes, build e verificações de assets/versão.
 
 ### Sistema de waifus e drops — primeira aquisição funcional (2.12.0)
@@ -44,6 +44,12 @@
 - O controlador ignora pointerdown/move/up enquanto qualquer modal estiver aberto, impedindo gestos iniciados no painel de contaminarem a próxima pinça.
 - O catálogo da Skin 02 aponta para `perfil.webp`; a validação confirma a assinatura WebP e rejeita a permanência do retrato PNG antigo. O CSS do retrato do Perfil usa `object-fit: contain`, sem deformar a proporção natural 899 × 1080 do WebP.
 - A validação automatizada de comportamento do histórico cobre restauração da página e do slot. Os testes de pré-carregamento e de contrato do SkinManager também apontam para o retrato WebP.
+
+## Atualização 2.13.24 — fluxo de seleção e retomada do zoom
+
+- O bloqueio do mundo deixou de depender de uma flag persistente no TouchInputController. A camada HTML informa se existe painel ativo e o hit-testing filtra os toques sobre a interface; a abertura cancela apenas gestos já iniciados.
+- O fluxo Perfil → Equipamento de Cartas → botão EQUIPAR → seleção → retorno ao Perfil foi coberto por teste de integração, incluindo o fechamento completo e uma nova pinça.
+- `pointercancel` agora descarta todos os ponteiros/gestos para que cancelamentos do navegador não deixem uma pinça incompleta.
 
 ## O que falta ou não está confirmado
 - Valores passivos da Donzela Slime ainda não foram definidos; seu campo permanece vazio, sem bônus inventados. Apenas a habilidade ativa Gosma Azul está cadastrada (projétil, dano 10, recarga 10 s).
@@ -66,7 +72,7 @@
 
 ## Arquitetura atual
 
-A estrutura 2.13.23 separa configuração (`core/config`), carregamento (`core/lifecycle`), combate, movimento e progressão (`systems/combat`, `systems/movement`, `systems/progression`) e estilos (`ui/styles`). Os estilos HTML da interface e da tela de carregamento estão ambos em `ui/styles/`. Sistemas especializados de monstros, câmera, input, persistência e waifus permanecem em subpastas próprias. Os assets existentes foram preservados.
+A estrutura 2.13.24 separa configuração (`core/config`), carregamento (`core/lifecycle`), combate, movimento e progressão (`systems/combat`, `systems/movement`, `systems/progression`) e estilos (`ui/styles`). Os estilos HTML da interface e da tela de carregamento estão ambos em `ui/styles/`. Sistemas especializados de monstros, câmera, input, persistência e waifus permanecem em subpastas próprias. Os assets existentes foram preservados.
 
 | Área | Implementação atual |
 |---|---|

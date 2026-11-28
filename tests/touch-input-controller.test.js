@@ -13,7 +13,7 @@ class InputEvents {
   }
 }
 
-function createController() {
+function createController({ isUiPointer = () => false } = {}) {
   const input = new InputEvents();
   const scene = { input };
   const camera = {
@@ -28,6 +28,7 @@ function createController() {
   let pans = 0;
   const controller = new TouchInputController(scene, {
     camera,
+    isUiPointer,
     getMinZoom: () => 0.2,
     maxZoom: 0.6,
     onTap: (...args) => taps.push(args),
@@ -153,10 +154,13 @@ test('zoom máximo permite ampliar até 0.6x e bloqueia além desse limite', () 
 });
 
 
-test('modal bloqueia entrada de mundo e limpa ponteiros em toda transição', () => {
-  const f = createController();
+test('modal cancela gestos na abertura e hit-testing libera o zoom após fechar', () => {
+  let modalOpen = false;
+  const f = createController({ isUiPointer: () => modalOpen });
   f.input.emit('pointerdown', { id: 1, x: 100, y: 100 });
   assert.equal(f.controller.pointers.size, 1);
+
+  modalOpen = true;
   f.controller.setInputBlocked(true);
   assert.equal(f.controller.pointers.size, 0);
   assert.equal(f.controller.gesture, null);
@@ -164,12 +168,25 @@ test('modal bloqueia entrada de mundo e limpa ponteiros em toda transição', ()
   f.input.emit('pointerdown', { id: 1, x: 100, y: 100 });
   f.input.emit('pointerdown', { id: 2, x: 200, y: 100 });
   f.input.emit('pointermove', { id: 2, x: 260, y: 100 });
-  assert.equal(f.controller.pointers.size, 0);
+  assert.equal(f.controller.pointers.size, 0, 'hit-testing do modal bloqueia os dedos sobre a interface');
   assert.equal(f.camera.zoom, 0.4);
 
-  f.controller.setInputBlocked(true);
-  assert.equal(f.controller.pointers.size, 0);
+  modalOpen = false;
   f.controller.setInputBlocked(false);
+  f.input.emit('pointerdown', { id: 1, x: 100, y: 100 });
+  f.input.emit('pointerdown', { id: 2, x: 200, y: 100 });
+  f.input.emit('pointermove', { id: 2, x: 250, y: 100 });
+  assert.equal(f.camera.zoom, 0.6, 'pinça funciona imediatamente após a interface deixar de ser modal');
+  f.controller.destroy();
+});
+
+test('pointercancel descarta todos os dedos e permite iniciar uma nova pinça', () => {
+  const f = createController();
+  f.input.emit('pointerdown', { id: 1, x: 100, y: 100 });
+  f.input.emit('pointerdown', { id: 2, x: 200, y: 100 });
+  f.input.emit('pointercancel', { id: 2, x: 200, y: 100 });
+  assert.equal(f.controller.pointers.size, 0);
+  assert.equal(f.controller.gesture, null);
   f.input.emit('pointerdown', { id: 1, x: 100, y: 100 });
   f.input.emit('pointerdown', { id: 2, x: 200, y: 100 });
   f.input.emit('pointermove', { id: 2, x: 250, y: 100 });
