@@ -1,3 +1,10 @@
+## 2.13.58 — restauração integral das regras originais de spawn (28/11/2026)
+
+- Revertida a alteração indevida nos testes que reduzia a população esperada para sete slimes.
+- Confirmado no código-fonte que `src/world/spawn-layout/island-01.js` permanece com `maxAlive: 100`, `spawnIntervalMs: 1000`, `respawnMs: 1000`, `retryMs: 1000`, raio 2010 e população global original. Nenhuma regra ou quantidade de spawn foi alterada.
+- Os testes voltam a validar o limite original de 100 slimes.
+- Versão PATCH: 2.13.57 → 2.13.58.
+
 ## 2.13.57 — população de slimes e troca de skin (28/11/2026)
 
 - Corrigido o limite global da população de slimes na ilha: 100 → 7, evitando a saturação visual do mapa por dezenas de monstros simultâneos.
