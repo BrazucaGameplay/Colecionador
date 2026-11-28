@@ -191,49 +191,27 @@ test('coleção de waifus agrupa apenas cartas idênticas por personagem e quali
 test('layout do equipamento usa frame 2:3 independente dos botões e das ações', () => {
   const css = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
   const rule = selector => {
-    const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\test('slots de waifu respeitam largura das três colunas e proporção 2:3 no mobile', () => {
+    const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\test('layout do equipamento usa frame 2:3 independente dos botões e das ações', () => {
   const css = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
-  assert.match(css, /grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/);
-  assert.match(css, /\.html-game-ui__waifu-equip-slot\s*\{[^}]*width:\s*100%;[^}]*min-width:\s*0;[^}]*height:\s*auto;[^}]*aspect-ratio:\s*2\s*\/\s*3/s);
-  assert.match(css, /\.html-game-ui__waifu-equip-slots\s*\{[^}]*justify-items:\s*center/s);
-});
-
-
-test('arte equipada preenche o slot sem deformação e botão de remover sobrepõe a imagem', () => {
-  const css = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
-  assert.match(css, /\.html-game-ui__waifu-equip-slot \.html-game-ui__waifu-equip-card-image\s*\{[^}]*position:\s*absolute;[^}]*width:\s*100%;[^}]*height:\s*100%;[^}]*object-fit:\s*contain/s);
-  assert.match(css, /\.html-game-ui__waifu-equip-slot \.html-game-ui__waifu-equip-equip\s*\{[^}]*position:\s*absolute;[^}]*z-index:\s*2/s);
-});
-
-
-test('slot da waifu não recorta botão Skin 2 abaixo do frame 2:3', () => {
-  const css = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
-  assert.match(css, /\.html-game-ui__waifu-equip-slot\s*\{[^}]*aspect-ratio:\s*auto;[^}]*overflow:\s*visible/s);
-  assert.match(css, /\.html-game-ui__waifu-equip-slot \.html-game-ui__waifu-skin-toggle\s*\{[^}]*display:\s*block;[^}]*flex:\s*0 0 auto/s);
-});');
-    const match = css.match(new RegExp(escaped + '\\s*\\{([^}]*)\\}', 's'));
-    assert.ok(match, 'regra CSS encontrada: ' + selector);
-    return match[1];
-  };
-  const grid = rule('.html-game-ui__waifu-equip-slots');
-  const slot = rule('.html-game-ui__waifu-equip-slot');
-  const frame = rule('.html-game-ui__waifu-equip-card-frame');
-  const image = rule('.html-game-ui__waifu-equip-card-frame .html-game-ui__waifu-equip-card-image');
-  const action = rule('.html-game-ui__waifu-equip-card-frame .html-game-ui__waifu-equip-equip');
-  const skin = rule('.html-game-ui__waifu-skin-toggle');
-  assert.match(grid, /grid-template-columns:\\s*repeat\\(3,\\s*minmax\\(0,\\s*1fr\\)\\)/);
-  assert.match(slot, /display:\\s*flex/);
-  assert.match(slot, /overflow:\\s*visible/);
-  assert.match(slot, /aspect-ratio:\\s*auto/);
-  assert.match(frame, /position:\\s*relative/);
-  assert.match(frame, /width:\\s*100%/);
-  assert.match(frame, /aspect-ratio:\\s*2\\s*\\/\\s*3/);
-  assert.match(frame, /overflow:\\s*hidden/);
-  assert.match(image, /position:\\s*absolute/);
-  assert.match(image, /object-fit:\\s*contain/);
-  assert.match(action, /position:\\s*absolute/);
-  assert.match(skin, /position:\\s*relative/);
-  assert.match(skin, /flex:\\s*0 0 auto/);
+  const grid = css.match(/\.html-game-ui__waifu-equip-slots\s*\{([^}]*)\}/s)?.[1] || '';
+  const slot = css.match(/\.html-game-ui__waifu-equip-slot\s*\{([^}]*)\}/s)?.[1] || '';
+  const frame = css.match(/\.html-game-ui__waifu-equip-card-frame\s*\{([^}]*)\}/s)?.[1] || '';
+  const image = css.match(/\.html-game-ui__waifu-equip-card-frame \.html-game-ui__waifu-equip-card-image\s*\{([^}]*)\}/s)?.[1] || '';
+  const action = css.match(/\.html-game-ui__waifu-equip-card-frame \.html-game-ui__waifu-equip-equip\s*\{([^}]*)\}/s)?.[1] || '';
+  const skin = css.match(/\.html-game-ui__waifu-skin-toggle\s*\{([^}]*)\}/s)?.[1] || '';
+  assert.match(grid, /grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/);
+  assert.match(slot, /display:\s*flex/);
+  assert.match(slot, /overflow:\s*visible/);
+  assert.match(slot, /aspect-ratio:\s*auto/);
+  assert.match(frame, /position:\s*relative/);
+  assert.match(frame, /width:\s*100%/);
+  assert.match(frame, /aspect-ratio:\s*2\s*\/\s*3/);
+  assert.match(frame, /overflow:\s*hidden/);
+  assert.match(image, /position:\s*absolute/);
+  assert.match(image, /object-fit:\s*contain/);
+  assert.match(action, /position:\s*absolute/);
+  assert.match(skin, /position:\s*relative/);
+  assert.match(skin, /flex:\s*0 0 auto/);
 });
 
 test('carta equipada mantém a hierarquia frame > imagem/remover e Skin 2 abaixo do frame', () => {
