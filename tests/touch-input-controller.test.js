@@ -99,6 +99,22 @@ test('dedo restante após pinch não dispara destino nem inicia pan sem novo arr
 });
 
 
+test('cancelar a interação limpa ponteiros pendentes sem afetar o próximo gesto', () => {
+  const f = createController();
+  f.input.emit('pointerdown', { id: 1, x: 100, y: 100 });
+  assert.equal(f.controller.pointers.size, 1);
+  assert.equal(f.controller.cancelActiveGesture(), true);
+  assert.equal(f.controller.pointers.size, 0);
+  assert.equal(f.controller.gesture, null);
+  f.input.emit('pointerup', { id: 1, x: 100, y: 100 });
+  assert.deepEqual(f.taps, [], 'um toque cancelado não pode emitir destino');
+  f.input.emit('pointerdown', { id: 1, x: 100, y: 100 });
+  f.input.emit('pointerdown', { id: 2, x: 200, y: 100 });
+  f.input.emit('pointermove', { id: 2, x: 250, y: 100 });
+  assert.equal(f.camera.zoom, 0.6, 'uma nova pinça deve funcionar normalmente');
+  f.controller.destroy();
+});
+
 test('arraste continua funcionando no zoom mínimo e no zoom máximo', () => {
   for (const zoom of [0.2, 0.6]) {
     const f = createController();

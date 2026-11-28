@@ -1,3 +1,10 @@
+# 28/11/2026 — Ciclo de vida dos gestos ao abrir/fechar painéis (2.13.20)
+
+- O controlador de toque expõe `cancelActiveGesture()` para limpar ponteiros e gestos pendentes sem assumir responsabilidades da câmera ou da interface.
+- A interface HTML notifica mudanças de visibilidade dos painéis; `GameUI`, como camada de integração, conecta essa transição ao controlador de toque.
+- Abrir ou fechar um painel cancela qualquer gesto iniciado antes da transição, evitando ponteiros órfãos e restaurando a pinça após retornar ao mapa.
+- Adicionados testes unitários e de integração para cancelamento de gestos e recuperação do zoom após fechar um painel.
+
 # 28/11/2026 — Uma carta equipada por espécie (2.13.19)
 
 - O equipamento agora permite no máximo uma carta por espécie, independentemente da qualidade ou da instância adquirida.

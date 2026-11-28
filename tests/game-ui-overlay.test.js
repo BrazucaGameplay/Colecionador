@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import HtmlGameUI from '../src/ui/HtmlGameUI.js';
+import TouchInputController from '../src/systems/input/TouchInputController.js';
 import { installFakeDom, findByClass } from './helpers/fake-dom.js';
 
 test('retrato HUD é clicável, atualiza fallback e bloqueia apenas sua região', () => {
@@ -166,4 +167,29 @@ test('menu abre painéis informativos e o toque fora ou o X fecha o overlay', ()
   } finally {
     dom.restore();
   }
+});
+
+
+test('transição de painel cancela ponteiros antigos e libera o zoom ao fechar', () => {
+  const dom = installFakeDom();
+  try {
+    const listeners = new Map();
+    const input = { addPointer() {}, on(name, callback, context) { listeners.set(name, { callback, context }); }, off(name) { listeners.delete(name); }, emit(name, pointer) { const entry = listeners.get(name); entry?.callback.call(entry.context, pointer); } };
+    const camera = { zoom: 0.4, scrollX: 0, scrollY: 0, stopFollow() {}, setZoom(value) { this.zoom = value; }, getWorldPoint(x, y) { return { x: this.scrollX + x / this.zoom, y: this.scrollY + y / this.zoom }; } };
+    const touchInput = new TouchInputController({ input }, { camera, getMinZoom: () => 0.2, maxZoom: 0.6 });
+    const game = { skinManager: { getSelectedDefinition: () => ({ portrait: '' }) } };
+    const scene = { scale: { width: 960, height: 540 }, scene: { get: () => game } };
+    const ui = new HtmlGameUI(scene, { onPanelVisibilityChange: () => touchInput.cancelActiveGesture() });
+    input.emit('pointerdown', { id: 1, x: 100, y: 100 });
+    assert.equal(touchInput.pointers.size, 1);
+    ui.openPanel('menu');
+    assert.equal(touchInput.pointers.size, 0, 'abrir overlay descarta o gesto iniciado no mundo');
+    input.emit('pointerup', { id: 1, x: 100, y: 100 });
+    ui.closePanel();
+    input.emit('pointerdown', { id: 1, x: 100, y: 100 });
+    input.emit('pointerdown', { id: 2, x: 200, y: 100 });
+    input.emit('pointermove', { id: 2, x: 250, y: 100 });
+    assert.equal(camera.zoom, 0.6, 'pinça volta a funcionar após fechar o overlay');
+    ui.destroy(); touchInput.destroy();
+  } finally { dom.restore(); }
 });

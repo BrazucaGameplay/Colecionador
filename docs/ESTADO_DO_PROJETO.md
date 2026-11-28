@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.13.19  
-**Atualizado em:** 28/11/2026 (limite de uma carta equipada por espécie)
+**Versão do código-base consultado:** 2.13.20  
+**Atualizado em:** 28/11/2026 (ciclo de vida dos gestos da interface)
 
 > Este documento descreve o estado presente. O histórico de mudanças fica em [CHANGELOG.md](CHANGELOG.md); decisões especializadas e contratos ficam nos documentos próprios. O código e os testes da `main` prevalecem sobre descrições antigas.
 
@@ -20,7 +20,7 @@
 - Cenas Boot, Preload, Menu, Game e GameUI.
 - Uma ilha circular jogável de 4096 × 4096, terreno em imagem única, oceano, vegetação e objetos independentes.
 - Navegação por máscara alfa pré-calculada, grade caminhável e cache IndexedDB; obstáculos e spawn de monstros.
-- Controles exclusivamente por toque: toque define destino, arraste move a câmera e pinça altera o zoom. Zoom atual: mínimo 0.2×, inicial 0.4×, máximo 0.6×.
+- Controles exclusivamente por toque: toque define destino, arraste move a câmera e pinça altera o zoom. Zoom atual: mínimo 0.2×, inicial 0.4×, máximo 0.6×. O controlador de toque limpa ponteiros/gestos pendentes nas transições de visibilidade dos painéis; `GameUI` faz a integração com a camada HTML.
 - Player lógico, adaptador de corpo, renderização 2D, quatro animações por skin e oito direções.
 - Skin 01 e Skin 02 com atlas PNG/JSON e retratos PNG; seleção validada pelo SkinManager.
 - Combate de ação, ataque automático do jogador, combate dos monstros, progressão, experiência, níveis, atributos, vida e energia. Habilidades automáticas são fornecidas exclusivamente pelas cartas de waifu equipadas.

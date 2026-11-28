@@ -55,11 +55,16 @@ function imageButton(label, background, onClick, className = '') {
  * Gameplay rendering, the menu trigger and status bars remain in Phaser.
  */
 export default class HtmlGameUI {
-  constructor(scene, { openMenu = () => {}, openProfile = () => {} } = {}) {
+  constructor(scene, {
+    openMenu = () => {},
+    openProfile = () => {},
+    onPanelVisibilityChange = () => {}
+  } = {}) {
     this.scene = scene;
     this.gameScene = scene.scene.get('Game');
     this.openMenu = openMenu;
     this.openProfile = openProfile;
+    this.onPanelVisibilityChange = onPanelVisibilityChange;
     this.activePanel = null;
     this.panelHistory = [];
     this.page = 0;
@@ -145,6 +150,7 @@ export default class HtmlGameUI {
     this.activePanel = panel;
     shade.append(panel.node);
     this.root.append(shade);
+    this.onPanelVisibilityChange(true);
     panel.refresh();
   }
 
@@ -158,10 +164,12 @@ export default class HtmlGameUI {
   }
 
   closePanel({ clearHistory = true } = {}) {
+    const hadActivePanel = Boolean(this.activePanel);
     this.activePanel?.destroy();
     this.activePanel = null;
     if (clearHistory) this.panelHistory.length = 0;
     this.root?.querySelector('.html-game-ui__shade')?.remove();
+    if (hadActivePanel) this.onPanelVisibilityChange(false);
   }
 
   destroy() {
@@ -172,6 +180,7 @@ export default class HtmlGameUI {
     this.portraitButton = null;
     this.portraitImage = null;
     this.gameScene = null;
+    this.onPanelVisibilityChange = null;
     this.scene = null;
   }
 }

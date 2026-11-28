@@ -138,6 +138,18 @@ export default class TouchInputController {
     this.clampCamera();
   }
 
+  /**
+   * Discards every pointer/gesture owned by this controller.
+   * Called when an overlay changes interaction ownership, so a pointer that
+   * began on the world cannot survive the modal transition.
+   */
+  cancelActiveGesture() {
+    const hadActiveGesture = this.pointers.size > 0 || this.gesture !== null;
+    this.pointers.clear();
+    this.gesture = null;
+    return hadActiveGesture;
+  }
+
   onPointerUp(pointer) {
     const point = this.pointers.get(pointer.id);
     if (!point) return;

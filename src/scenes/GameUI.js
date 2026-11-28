@@ -29,7 +29,10 @@ export default class GameUI extends Phaser.Scene {
     this.input.setGlobalTopOnly(false);
     this.htmlUI = new HtmlGameUI(this, {
       openMenu: () => this.htmlUI?.activePanel?.key === 'menu' ? this.htmlUI.closePanel() : this.htmlUI.openPanel('menu'),
-      openProfile: () => this.htmlUI?.openPanel('profile')
+      openProfile: () => this.htmlUI?.openPanel('profile'),
+      // GameUI integra a camada HTML ao subsistema de toque sem transferir
+      // para a UI a responsabilidade de gerenciar ponteiros ou gestos.
+      onPanelVisibilityChange: () => this.gameScene?.touchInput?.cancelActiveGesture()
     });
     this.hud = new PlayerHUD(this, {
       onMenu: () => this.htmlUI?.activePanel?.key === 'menu' ? this.htmlUI.closePanel() : this.htmlUI.openPanel('menu')
