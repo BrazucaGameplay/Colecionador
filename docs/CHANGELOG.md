@@ -1,3 +1,12 @@
+## 2.13.59 — transição atômica da transformação Slime (28/11/2026)
+
+- Corrigida a ordem de integração entre equipamento, habilidade e persistência: o conjunto de habilidades é reconciliado primeiro; o save ocorre depois da reconciliação, evitando gravar um estado intermediário em que a carta já foi removida, mas a transformação ainda consta ativa.
+- Removida a atualização duplicada da interface no callback visual do SkinManager. A interface agora é atualizada pelo WaifuAbilitySystem.onStateChange, depois que a skin foi aplicada e o estado da habilidade foi confirmado.
+- Reforçado o teste comportamental para garantir a ordem Skin 2 → habilidade ativa e Skin 1 → habilidade inativa, sem cooldown.
+- Mantidos Skin 1 como padrão, Skin 2 como efeito exclusivo da habilidade manual, o botão no espaço da carta equipada e a restauração ao desequipar/remover a Donzela Slime.
+- Nenhuma alteração em spawn, população de monstros, combate, movimentação, assets ou regras de cooldown da habilidade automática Gosma Azul.
+- Versão PATCH: 2.13.58 → 2.13.59.
+
 ## 2.13.58 — restauração integral das regras originais de spawn (28/11/2026)
 
 - Revertida a alteração indevida nos testes que reduzia a população esperada para sete slimes.
