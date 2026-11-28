@@ -397,7 +397,7 @@ class HtmlPanel {
   }
 
   buildWaifuSelection() {
-    this.cardGalleryHost.classList.add('html-game-ui__waifu-selection');
+    this.cardGalleryHost.className += ' html-game-ui__waifu-selection';
     this.addText(this.cardGalleryHost, 'html-game-ui__waifu-selection-title', 'ESCOLHA UMA CARTA PARA EQUIPAR');
     const grid = element('div', 'html-game-ui__waifu-selection-grid');
     const equipment = this.game?.waifuEquipment;
