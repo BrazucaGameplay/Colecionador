@@ -1,3 +1,9 @@
+## 2.13.38 — atualização do estado e confirmação Android (28/11/2026)
+
+- Corrigido o resumo do painel Waifus para refletir o layout implementado na 2.13.37: duas colunas, cartas com largura máxima fixa de 116 px e rolagem vertical após quatro pilhas.
+- Registrada a confirmação física do usuário no Android para o zoom por pinça, repetida na versão 2.13.36.
+- Versão PATCH: 2.13.37 → 2.13.38.
+
 ## 2.13.37 — rolagem vertical da coleção de waifus (28/11/2026)
 
 - A grade da coleção passa a manter duas colunas com largura máxima fixa de 116 px por carta; a quantidade de pilhas não reduz as ilustrações.

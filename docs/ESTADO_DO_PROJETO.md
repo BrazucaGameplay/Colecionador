@@ -3,21 +3,21 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.13.37  
+**Versão do código-base consultado:** 2.13.38  
 **Atualizado em:** 28/11/2026 (rolagem vertical da coleção de waifus e validação Android do zoom)
 
 > Este documento descreve o estado presente. O histórico de mudanças fica em [CHANGELOG.md](CHANGELOG.md); decisões especializadas e contratos ficam nos documentos próprios. O código e os testes da `main` prevalecem sobre descrições antigas.
 
 ## Atualização 2.13.28 — captura de toque independente do Phaser
 
-A entrada de toque deixou de depender do Input Manager do Phaser. `TouchInputController` recebe Pointer Events nativos no contêiner `#game`, em fase de captura, antes que handlers dos painéis HTML interrompam a propagação. O painel ativo continua bloqueando interações do mundo por hit-testing. Eventos de ponteiros do mundo também são interrompidos na fase de captura para impedir processamento duplicado pelo Input Manager do Phaser. A captura é liberada em `pointerup`, `pointercancel` e `destroy`. O usuário confirmou em teste físico no Android que a pinça continua funcional após o fluxo Perfil → Equipamento → EQUIPAR → seleção; a pendência de zoom foi encerrada.
+A entrada de toque deixou de depender do Input Manager do Phaser. `TouchInputController` recebe Pointer Events nativos no contêiner `#game`, em fase de captura, antes que handlers dos painéis HTML interrompam a propagação. O painel ativo continua bloqueando interações do mundo por hit-testing. Eventos de ponteiros do mundo também são interrompidos na fase de captura para impedir processamento duplicado pelo Input Manager do Phaser. A captura é liberada em `pointerup`, `pointercancel` e `destroy`. O usuário confirmou em teste físico no Android que a pinça continua funcional após o fluxo Perfil → Equipamento → EQUIPAR → seleção; a confirmação foi repetida na versão 2.13.36 em 28/11/2026 e a pendência de zoom foi encerrada.
 
 ## Resumo executivo
 
 ### Stack
 - **Runtime:** JavaScript ES modules, Phaser 4 (`^4.2.1`).
 - **Build/dev:** Vite (`^8.3.8`), Node.js 26.13.1, npm 11.20.0.
-- **Distribuição:** PWA/web em GitHub Pages; Capacitor 8.6.2 declarado para Android. O usuário confirmou fisicamente na 2.13.29 que o zoom por pinça permanece funcional após abrir e fechar o painel de seleção; APK/Play Store não foram declarados publicados.
+- **Distribuição:** PWA/web em GitHub Pages; Capacitor 8.6.2 declarado para Android. O usuário confirmou fisicamente na 2.13.29 e repetiu a validação na 2.13.36 que o zoom por pinça permanece funcional após abrir e fechar o painel de seleção; APK/Play Store não foram declarados publicados.
 - **Renderização:** jogo 2D com spritesheets PNG/JSON; interface híbrida Phaser + HTML/CSS. Não há runtime GLB/Three.js.
 
 ### O que existe
@@ -37,7 +37,7 @@ A entrada de toque deixou de depender do Input Manager do Phaser. `TouchInputCon
 - Criadas classificações centrais de raridade fixa (Comum, Rara, Épica, Lendária, Mítica) e qualidade fixa na aquisição (Plebeia, Nobre, Dama, Princesa, Rainha).
 - Criados pontos de entrada separados para catálogo e tabelas de drop. A tabela do Slime concede a carta Donzela Slime com 20% de chance; as demais espécies ainda não estão cadastradas.
 - Reservados diretórios para cinco molduras de raridade e cinco selos de qualidade, sem assets provisórios.
-- A coleção usa `public/assets/cards/waifus/carta.slime.webp` como arte original da Donzela Slime. O catálogo `src/data/waifus/catalog.js` é a fonte única das habilidades e passivas. `WaifuEquipmentManager` equipa até três instâncias possuídas e persiste seus IDs; `WaifuAbilitySystem` dispara as habilidades no ciclo do ataque automático, com cooldown individual por instância. O painel Waifus exibe as cartas efetivamente adquiridas em grade de três colunas por duas linhas, sem moldura individual, borda ou texto sobre a ilustração; a moldura do painel segue o padrão largo já usado pela interface. A galeria agrupa cópias da mesma waifu e qualidade em pilhas com contador; qualidades diferentes permanecem separadas. A galeria só reconstrói o DOM quando a composição ou quantidade das pilhas muda. O painel de Waifus usa a mesma arte vertical `painel_vertical_900x1350_transparente.webp` e a mesma proporção/área de conteúdo do Bestiário; as cartas usam dimensões constantes (largura máxima 116 px, altura máxima 150 px, proporção 2:3) e a grade se adapta com rolagem.
+- A coleção usa `public/assets/cards/waifus/carta.slime.webp` como arte original da Donzela Slime. O catálogo `src/data/waifus/catalog.js` é a fonte única das habilidades e passivas. `WaifuEquipmentManager` equipa até três instâncias possuídas e persiste seus IDs; `WaifuAbilitySystem` dispara as habilidades no ciclo do ataque automático, com cooldown individual por instância. O painel Waifus exibe as cartas efetivamente adquiridas em grade de duas colunas, com largura máxima fixa de 116 px por carta e novas linhas roláveis verticalmente após quatro pilhas, sem moldura individual, borda ou texto sobre a ilustração; a moldura do painel segue o padrão largo já usado pela interface. A galeria agrupa cópias da mesma waifu e qualidade em pilhas com contador; qualidades diferentes permanecem separadas. A galeria só reconstrói o DOM quando a composição ou quantidade das pilhas muda. O painel de Waifus usa a mesma arte vertical `painel_vertical_900x1350_transparente.webp` e a mesma proporção/área de conteúdo do Bestiário; as cartas usam dimensões constantes (largura máxima 116 px, altura máxima 150 px, proporção 2:3) e a grade se adapta com rolagem.
 - A origem principal das ilustrações de waifus continua no repositório separado. A integração de equipamento e habilidade automática está implementada; presentes, evolução de nível e passivas ainda não foram implementados.
 - Documento de referência: [Arquitetura do sistema de waifus](ARQUITETURA_DO_SISTEMA_DE_WAIFUS.md).
 
@@ -78,7 +78,7 @@ A entrada de toque deixou de depender do Input Manager do Phaser. `TouchInputCon
 
 ## Arquitetura atual
 
-A estrutura 2.13.37 separa configuração (`core/config`), carregamento (`core/lifecycle`), combate, movimento e progressão (`systems/combat`, `systems/movement`, `systems/progression`) e estilos (`ui/styles`). Os estilos HTML da interface e da tela de carregamento estão ambos em `ui/styles/`. Sistemas especializados de monstros, câmera, input, persistência e waifus permanecem em subpastas próprias. Os assets existentes foram preservados.
+A estrutura 2.13.38 separa configuração (`core/config`), carregamento (`core/lifecycle`), combate, movimento e progressão (`systems/combat`, `systems/movement`, `systems/progression`) e estilos (`ui/styles`). Os estilos HTML da interface e da tela de carregamento estão ambos em `ui/styles/`. Sistemas especializados de monstros, câmera, input, persistência e waifus permanecem em subpastas próprias. Os assets existentes foram preservados.
 
 | Área | Implementação atual |
 |---|---|
