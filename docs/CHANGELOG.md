@@ -1,3 +1,10 @@
+# 28/11/2026 — Preservação dos slots ao equipar cartas (2.13.11)
+
+- Complementada a correção 2.13.10 com preservação de posições vazias no gerenciador e na restauração do save.
+- Adicionados testes para equipar diretamente no terceiro espaço e remover uma carta sem deslocar a outra.
+- Corrigido o retorno da seleção para abrir a página 3 do Perfil e limpar o histórico de navegação transitório.
+- Versão PATCH 2.13.11, com manifests sincronizados.
+
 # 28/11/2026 — Fluxo de equipamento de cartas no Bestiário (2.13.10)
 
 - A página Equipamento do Perfil agora mostra somente três espaços visuais para cartas 2:3; a lista de cartas disponíveis foi removida desse painel.

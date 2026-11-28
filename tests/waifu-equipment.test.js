@@ -18,9 +18,10 @@ test('equipamento aceita somente cartas possuídas e limita três espaços', () 
 
 test('equipamento remove carta e reconcilia IDs ausentes do save', () => {
   const equipment = new WaifuEquipmentManager({ collection: [card('a'), card('b')], equippedIds: ['a', 'missing', 'b'] });
-  assert.deepEqual(equipment.toSaveData(), ['a', 'b']);
+  assert.deepEqual(equipment.toSaveData(), ['a', null, 'b']);
   assert.equal(equipment.unequip(0).changed, true);
-  assert.deepEqual(equipment.toSaveData(), ['b']);
+  assert.deepEqual(equipment.toSaveData(), [null, null, 'b']);
+  assert.equal(equipment.getEquippedSlots()[2].instanceId, 'b');
 });
 
 test('habilidade da carta dispara automaticamente e respeita cooldown individual de dez segundos', () => {
@@ -47,4 +48,15 @@ test('habilidade não dispara sem alvo vivo ou sem carta equipada', () => {
   equipment.equip('a');
   assert.equal(abilities.tryActivate({ id: 'live', alive: true }, 0).length, 1);
   assert.equal(shots, 1);
+});
+
+
+test('equipamento preserva o slot escolhido mesmo quando os anteriores estão vazios', () => {
+  const equipment = new WaifuEquipmentManager({ collection: [card('a'), card('b')] });
+  assert.equal(equipment.equip('a', 2).changed, true);
+  assert.deepEqual(equipment.toSaveData(), [null, null, 'a']);
+  assert.equal(equipment.equip('b', 0).changed, true);
+  assert.deepEqual(equipment.toSaveData(), ['b', null, 'a']);
+  assert.equal(equipment.unequip(0).changed, true);
+  assert.equal(equipment.getEquippedSlots()[2].instanceId, 'a');
 });
