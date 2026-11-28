@@ -1,3 +1,10 @@
+## 2.13.46 — escala inicial reduzida para Parado, Corrida e Morte (28/11/2026)
+
+- Reduzida para 50% da escala-base a exibição das animações Parado, Corrida e Morte da Skin 02, mantendo Combate em 100% como referência.
+- A escala é reaplicada nas transições e durante a atualização do sprite; atlas, quadros, pivôs e direções não foram alterados.
+- Ajuste experimental solicitado pelo usuário; validar visualmente no Android e recalibrar se necessário.
+- Versão PATCH: 2.13.45 → 2.13.46.
+
 ## 2.13.45 — teste de integração do mapeamento direcional (28/11/2026)
 
 - O teste de runtime agora verifica os quadros concretos usados nos setores SE e SW, garantindo que o atlas não fique espelhado lateralmente.

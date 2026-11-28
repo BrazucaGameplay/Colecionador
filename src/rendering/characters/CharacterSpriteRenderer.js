@@ -87,6 +87,7 @@ export default class CharacterSpriteRenderer {
     }
     if (!force && this.currentAnimation === id) return;
     this.currentAnimation = id;
+    this.sprite.setScale(this.baseScale * 0.5);
     this.sprite.play(key, true);
   }
 
@@ -131,7 +132,7 @@ export default class CharacterSpriteRenderer {
     this.sprite.off(Phaser.Animations.Events.ANIMATION_COMPLETE, this.onActionComplete, this);
     this.actionToken = started.action.token;
     this.currentAnimation = actionId;
-    this.sprite.setScale(this.baseScale);
+    this.sprite.setScale(this.baseScale * (actionId === 'combat' ? 1 : 0.5));
     const playConfig = {
       key,
       frameRate: Number.isFinite(durationMs) && durationMs > 0 ? null : undefined,
@@ -180,8 +181,9 @@ export default class CharacterSpriteRenderer {
     if (Number.isFinite(pivotY) && Math.abs(this.sprite.originY - pivotY) > 0.0001) {
       this.sprite.setOrigin(0.5, pivotY);
     }
-    if (Math.abs(this.sprite.scaleX - this.baseScale) > 0.0001 || Math.abs(this.sprite.scaleY - this.baseScale) > 0.0001) {
-      this.sprite.setScale(this.baseScale);
+    const targetScale = this.baseScale * (this.currentAnimation === 'combat' ? 1 : 0.5);
+    if (Math.abs(this.sprite.scaleX - targetScale) > 0.0001 || Math.abs(this.sprite.scaleY - targetScale) > 0.0001) {
+      this.sprite.setScale(targetScale);
     }
   }
 
