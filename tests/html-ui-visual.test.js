@@ -66,7 +66,10 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
     panel.portrait.complete = true;
     panel.portrait.dispatch('load');
     assert.equal(panel.profilePortraitFallback.hidden, true);
-    assert.ok(panel.portrait.style.width.endsWith('px'));
+    assert.equal(panel.portrait.style.width, undefined, 'o layout responsivo é controlado pelo CSS, não por offsets inline');
+    assert.equal(panel.portrait.style.height, undefined);
+    assert.equal(panel.portrait.style.left, undefined);
+    assert.equal(panel.portrait.style.top, undefined);
 
     panel.content.dispatch('pointerdown', { pointerType: 'touch', clientX: 320, clientY: 220 });
     panel.content.dispatch('pointerup', { pointerType: 'touch', clientX: 220, clientY: 220 });
