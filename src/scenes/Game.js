@@ -30,8 +30,14 @@ export default class Game extends Phaser.Scene {
     this.savedProgress = this.saveManager.load();
     this.score = Math.max(0, Number(this.savedProgress.score) || 0);
     this.waifuCollection = Array.isArray(this.savedProgress.waifus) ? this.savedProgress.waifus.map((card, index) => ({ ...card, instanceId: card.instanceId || `legacy-${card.waifuId}-${card.obtainedAt || index}` })) : [];
-    this.waifuEquipment = new WaifuEquipmentManager({ collection: this.waifuCollection, equippedIds: this.savedProgress.equippedWaifuIds, onChange: () => this.persistProgress() });
-    this.waifuAbilities = new WaifuAbilitySystem({ equipment: this.waifuEquipment, onProjectile: payload => this.launchWaifuProjectile(payload) });
+    this.waifuEquipment = new WaifuEquipmentManager({
+      collection: this.waifuCollection,
+      equippedIds: this.savedProgress.equippedWaifuIds,
+      onChange: () => {
+        this.persistProgress();
+        this.waifuAbilities?.reconcileEquipment();
+      }
+    });
 
     this.worldBootstrap = new WorldBootstrap(this);
     const playerSpawn = await this.worldBootstrap.initialize();
@@ -44,16 +50,28 @@ export default class Game extends Phaser.Scene {
       y: playerSpawn.y,
       depthManager: this.depthManager
     });
+    // Skin 1 é sempre o estado básico. A Skin 2 só é aplicada pela habilidade manual da Slime.
     this.skinManager = new SkinManager({
-      selectedSkin: this.waifuEquipment.getEquipped().some(card => card.waifuId === 'slime-maiden') ? this.savedProgress.selectedSkin : 'skin_01',
+      selectedSkin: 'skin_01',
       assetValidator: id => this.characterRenderer?.isSkinLoaded(id) ?? false,
       onChange: ({ selectedSkin }) => {
         const result = this.characterRenderer?.setSkin(selectedSkin);
         if (!result?.changed) return result || { changed: false, reason: 'renderer-unavailable' };
-        this.persistProgress(); this.uiScene?.refreshHud(); return result;
+        this.uiScene?.refreshHud();
+        return result;
       }
     });
-    if (this.skinManager.getSelectedSkin() !== this.characterRenderer.skinId) this.characterRenderer.setSkin(this.skinManager.getSelectedSkin());
+    this.waifuAbilities = new WaifuAbilitySystem({
+      equipment: this.waifuEquipment,
+      activeManualAbilityIds: this.savedProgress.activeWaifuAbilityIds,
+      onProjectile: payload => this.launchWaifuProjectile(payload),
+      onSkinChange: ({ skinId }) => this.skinManager.selectSkin(skinId),
+      onStateChange: () => {
+        this.persistProgress();
+        this.uiScene?.refreshHud();
+      }
+    });
+    this.waifuAbilities.restoreManualAbilities();
 
     this.monsterManager = new MonsterManager(this, {
       navigation: this.navigation,
@@ -120,7 +138,7 @@ export default class Game extends Phaser.Scene {
 
   persistProgress() {
     if (!this.player || !this.saveManager) return false;
-    return this.saveManager.save({score:this.score,player:this.player.toSaveData(),selectedSkin:this.skinManager?.getSelectedSkin(),waifus:this.waifuCollection || [],equippedWaifuIds:this.waifuEquipment?.toSaveData() || []});
+    return this.saveManager.save({score:this.score,player:this.player.toSaveData(),waifus:this.waifuCollection || [],equippedWaifuIds:this.waifuEquipment?.toSaveData() || [],activeWaifuAbilityIds:this.waifuAbilities?.getActiveManualAbilityIds() || []});
   }
 
   update(time, delta = 16.67) {
