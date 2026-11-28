@@ -1,3 +1,13 @@
+# 28/11/2026 — Estrutura definitiva do slot de waifu (2.13.18)
+
+- Reestruturado o layout dos slots de equipamento: o frame interno é agora o único responsável pela geometria da carta e mantém proporção 2:3.
+- O frame recebe position: relative, dimensões próprias e overflow hidden; a imagem ocupa o frame com object-fit: contain, sem distorção.
+- REMOVER/EQUIPAR fica sobreposto dentro do frame, ancorado ao frame correto.
+- O slot externo usa fluxo flex natural e overflow visible; o botão Skin 2 é irmão do frame e fica abaixo dele, sem influenciar o tamanho da arte ou ser cortado.
+- Removidos os blocos CSS conflitantes acumulados nas correções anteriores e consolidadas as regras numa única seção.
+- Adicionados testes estruturais para hierarquia DOM, frame 2:3, ancoragem dos botões e fluxo independente do controle Skin 2.
+- Versão PATCH 2.13.18; package.json e package-lock.json sincronizados.
+
 # 28/11/2026 — Corrigido recorte do botão Skin 2 no slot (2.13.17)
 
 - Corrigido o contêiner do slot da Donzela Slime: o frame da carta mantém proporção 2:3, mas o contêiner externo agora cresce para incluir o botão de Skin 2 abaixo da imagem.
