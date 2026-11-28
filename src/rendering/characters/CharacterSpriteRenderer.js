@@ -30,9 +30,8 @@ export default class CharacterSpriteRenderer {
     this.shadow = scene.add.ellipse(x, y - 2, 22 * scaleRatio, 9 * scaleRatio, 0x101522, 0.3);
     this.depthManager.apply(this.shadow, y, 'shadow');
     const idle = this.animations[DEFAULT_IDLE_ANIMATION];
-    const initialFrameKey = `${idle.key}:d0-f0`;
     const initialPivot = scene.playerAtlasPivots?.get(idle.key) ?? 0.9375;
-    this.sprite = scene.add.sprite(x, y, idle.key, 'd0-f0')
+    this.sprite = scene.add.sprite(x, y, idle.key)
       .setOrigin(0.5, initialPivot)
       .setScale(scale);
     this.depthManager.apply(this.sprite, y, 'actor');
@@ -49,8 +48,7 @@ export default class CharacterSpriteRenderer {
     const animations=this.scene.characterAnimationsBySkin.get(id), idle=animations[DEFAULT_IDLE_ANIMATION];
     if (!idle || !this.scene.anims.exists(`${idle.key}-d${this.direction}`)) return {changed:false,reason:'skin-animation-unavailable'};
     this.skinId=id; this.animations=animations; this.sprite.stop();
-    this.sprite.setTexture(idle.key,`d${this.direction}-f0`);
-    const frameKey=`${idle.key}:d${this.direction}-f0`;
+    this.sprite.setTexture(idle.key);
     const pivot=this.scene.playerAtlasPivots?.get(idle.key) ?? 0.9375;
     this.sprite.setOrigin(0.5,pivot).setScale(this.baseScale);
     this.currentAnimation=null; this.playLocomotion(true); this.depthManager.apply(this.sprite,this.y,'actor');

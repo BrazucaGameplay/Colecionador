@@ -1,3 +1,10 @@
+## 2.13.43 — correção do frame inicial e remoção do ajustador de escala (28/11/2026)
+
+- Corrigido o renderer para iniciar e trocar de skin usando o primeiro frame real da textura, sem presumir nomes internos `d0-f0` que não existem nos atlas Grab3D.
+- Removido o módulo de escala de ação que ficou sem uso após padronizar a escala de apresentação.
+- Atualizados testes e recap para refletir os quatro atlas novos e a ausência de normalização por quadro.
+- Versão PATCH: 2.13.42 → 2.13.43.
+
 ## 2.13.42 — integração dos quatro atlas Grab3D da Skin 02 (28/11/2026)
 
 - Substituídos os quatro atlas antigos da Skin 02 pelos exports novos: `parado`, `correndo`, `combate` e `morte`, cada um com PNG e JSON.
