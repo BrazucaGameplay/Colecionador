@@ -1,3 +1,15 @@
+## 2.13.55 — transformação Skin 2 integrada às habilidades da Donzela Slime (28/11/2026)
+
+- A Skin 1 permanece como aparência básica e padrão de inicialização; o antigo campo salvo `selectedSkin` deixa de controlar a aparência.
+- A Skin 2 passa a ser declarada no catálogo da Donzela Slime como habilidade manual `slime-skin-transformation`, separada da habilidade automática de projétil `blue-slime-projectile`.
+- O botão existente no espaço da carta equipada agora alterna a habilidade manual, sem cooldown. A transformação permanece ativa até o usuário desativá-la.
+- `WaifuAbilitySystem` passa a controlar estado, restauração e validação de habilidades manuais; `SkinManager` e `CharacterSpriteRenderer` ficam responsáveis somente por aplicar a aparência solicitada.
+- Alterações de equipamento notificam o sistema de habilidades. Se a Donzela Slime deixar de estar equipada, a transformação é encerrada e a Skin 1 é restaurada automaticamente.
+- O estado da habilidade manual é persistido em `activeWaifuAbilityIds`; ao carregar, só é restaurado se a carta que concede a habilidade continuar equipada.
+- Removidos os caminhos de seleção independente de Skin 2 do Perfil e o tratamento especial de skin dentro da rotina de desequipar da interface.
+- Adicionados testes de ativação/desativação sem cooldown, persistência/restauração, remoção da carta e invalidação por alteração da coleção.
+- Versão PATCH: 2.13.54 → 2.13.55. A validação física no Android ainda é necessária para confirmar o fluxo visual e o botão na tela real.
+
 ## 2.13.54 — isolamento do renderer para testes Node (28/11/2026)
 
 - Removida a importação estática do Phaser em `CharacterSpriteRenderer`; o renderer usa o identificador público do evento `animationcomplete` sem carregar o runtime gráfico durante testes Node.
