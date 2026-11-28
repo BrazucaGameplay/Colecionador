@@ -95,7 +95,7 @@ test('bootstrap conecta combate, progressão e tap-to-move e libera listeners ao
 
   assert.equal(bootstrap.initialized, true);
   assert.equal(systems.movement, f.scene.movement);
-  assert.equal(f.inputHandlers.size, 4);
+  assert.equal(f.inputHandlers.size, 5);
   assert.equal(f.cameraCalls[0][0], 'hud');
 
   f.scene.combat.update(0);

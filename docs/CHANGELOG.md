@@ -1,3 +1,9 @@
+## 2.13.26 — validação do listener de cancelamento (28/11/2026)
+
+- Atualizado o teste de ciclo de vida do GameSystemsBootstrap para contabilizar o novo listener `pointercancel`, mantendo a verificação de remoção de todos os listeners no destroy.
+- A falha encontrada na CI era uma expectativa antiga de quatro listeners; o controlador agora registra cinco eventos de ponteiro.
+- Versão PATCH: 2.13.25 → 2.13.26.
+
 ## 2.13.25 — ajuste do teste de integração do modal (28/11/2026)
 
 - Ajustado o teste de overlay existente para validar a fonte de verdade atual (hit-testing do painel ativo), sem depender da flag persistente removida do TouchInputController.
