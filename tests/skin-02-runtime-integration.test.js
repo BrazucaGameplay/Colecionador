@@ -108,33 +108,26 @@ test('PNG de cada atlas existe e corresponde às dimensões declaradas', async (
 });
 
 
-test('troca de skin solicitada durante combate é aplicada ao terminar a ação', () => {
-  const animation = { key: 'skin01-idle', loop: true };
+test('troca de skin durante uma ação contínua é imediata e preserva a ação', () => {
+  const animation = { key: 'skin01-combat', loop: true };
   const applied = [];
   const renderer = Object.create(CharacterSpriteRenderer.prototype);
   renderer.destroyed = false;
   renderer.skinId = 'skin_2';
   renderer.pendingSkinId = null;
   renderer.actionToken = 7;
-  renderer.actionState = {
-    activeAction: 'combat',
-    complete: token => {
-      assert.equal(token, 7);
-      renderer.actionState.activeAction = null;
-      return { matched: true, held: false };
-    }
-  };
+  renderer.actionState = { activeAction: 'combat' };
   renderer.scene = {
-    characterAnimationsBySkin: new Map([['skin_01', { idle: animation }]]),
+    characterAnimationsBySkin: new Map([['skin_01', { combat: animation, idle: { key: 'skin01-idle', loop: true } }]]),
     playerAtlasPivots: new Map(),
-    anims: { exists: key => key === 'skin01-idle-d0' }
+    anims: { exists: key => key === 'skin01-combat-d0' }
   };
   renderer.sprite = {
-    off() {},
+    off() { applied.push(['off']); },
     stop() {},
     setTexture(key) { applied.push(['texture', key]); },
     setOrigin() { return this; },
-    setScale() { return this; },
+    setScale(scale) { applied.push(['scale', scale]); return this; },
     play(key) { applied.push(['play', key]); }
   };
   renderer.depthManager = { apply() {} };
@@ -145,13 +138,12 @@ test('troca de skin solicitada durante combate é aplicada ao terminar a ação'
   renderer.y = 0;
   renderer.currentAnimation = 'combat';
 
-  const queued = renderer.setSkin('skin_01');
-  assert.equal(queued.changed, true);
-  assert.equal(queued.pending, true);
-  assert.equal(renderer.skinId, 'skin_2');
-
-  renderer.onActionComplete();
+  const changed = renderer.setSkin('skin_01');
+  assert.deepEqual(changed, { changed: true, skinId: 'skin_01' });
   assert.equal(renderer.skinId, 'skin_01');
   assert.equal(renderer.pendingSkinId, null);
-  assert.deepEqual(applied, [['texture', 'skin01-idle'], ['play', 'skin01-idle-d0']]);
+  assert.equal(renderer.currentAnimation, 'combat');
+  assert.deepEqual(applied, [
+    ['off'], ['texture', 'skin01-combat'], ['scale', 0.75], ['play', 'skin01-combat-d0']
+  ]);
 });
