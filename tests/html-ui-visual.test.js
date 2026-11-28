@@ -190,9 +190,6 @@ test('coleção de waifus agrupa apenas cartas idênticas por personagem e quali
 
 test('layout do equipamento usa frame 2:3 independente dos botões e das ações', () => {
   const css = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
-  const rule = selector => {
-    const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\test('layout do equipamento usa frame 2:3 independente dos botões e das ações', () => {
-  const css = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
   const grid = css.match(/\.html-game-ui__waifu-equip-slots\s*\{([^}]*)\}/s)?.[1] || '';
   const slot = css.match(/\.html-game-ui__waifu-equip-slot\s*\{([^}]*)\}/s)?.[1] || '';
   const frame = css.match(/\.html-game-ui__waifu-equip-card-frame\s*\{([^}]*)\}/s)?.[1] || '';
