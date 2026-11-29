@@ -264,7 +264,8 @@ test('galeria de waifus compartilha a grade responsiva de três colunas do Besti
   const source = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
   const grid = source.match(/\.html-game-ui__panel--waifus \.html-game-ui__card-grid\s*\{([^}]*)\}/s)?.[1] || '';
   assert.match(grid,/grid-template-columns:\s*repeat\(var\(--card-grid-max-columns,\s*3\),\s*minmax\(0,\s*1fr\)\)/);
-  assert.match(grid,/grid-template-rows:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/);
+  assert.match(grid,/grid-template-rows:\s*repeat\(2,\s*max-content\)/);
+  assert.match(grid,/grid-auto-rows:\s*max-content/);
   assert.match(grid,/overflow-y:\s*auto/);
 });
 
