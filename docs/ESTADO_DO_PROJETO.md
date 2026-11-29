@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.19.1  
-**Atualizado em:** 29/11/2026 — refinamento responsivo mobile da Casa.
+**Versão do código-base consultado:** 2.19.2  
+**Atualizado em:** 29/11/2026 — refinamento visual da Casa.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -71,7 +71,7 @@
 ### Arquitetura atual dos painéis
 
 - **Implementado:** `HtmlGameUI` continua como ponto de entrada e gerenciador da camada HTML, preservando a integração com Phaser e o histórico de navegação.
-- **Implementado:** painel Casa apresenta dez posições responsivas, seleção de instâncias individuais, adição, retirada, substituição e movimentação/troca entre posições; reutiliza artes e molduras de qualidade existentes.
+- **Implementado:** painel Casa apresenta dez posições responsivas, seleção de instâncias individuais, adição, retirada, substituição e movimentação/troca entre posições; reutiliza a moldura horizontal `painel_1200x600.webp` e as artes/molduras de qualidade existentes. Os cards ficam diretamente sobre a área interna, sem retângulos individuais de fundo/borda.
 - **Implementado:** `src/ui/core/PanelRegistry.js` é a fonte única de configuração para os seis painéis atualmente registrados: Perfil, Menu, Bestiário, Coleção de waifus, Inventário e Casa.
 - **Implementado:** `src/ui/frames/PanelFrame.js` gera a estrutura visual compartilhada (arte da moldura, fechar, voltar e área de conteúdo). O conteúdo e as regras de domínio permanecem nos painéis existentes.
 - **Implementado:** `src/ui/layout/GridLayout.js` normaliza largura mínima, quantidade máxima de colunas e espaçamento; `CardGallery` aplica as regras à galeria compartilhada.

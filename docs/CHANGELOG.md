@@ -1,3 +1,11 @@
+## 2.19.2 — refinamento visual do painel Casa (29/11/2026)
+
+- Mantida a moldura horizontal exclusiva da Casa (`painel_1200x600.webp`), já existente na pasta de assets.
+- Removidos os retângulos, bordas e fundos individuais dos dez espaços; as cartas passam a flutuar diretamente sobre a área interna do painel, preservando arte, moldura e selo de qualidade.
+- Aumentada a presença visual das cartas no Android e substituído o botão textual truncado por um controle circular dourado de adição, sem moldura retangular.
+- Mantidos os dez espaços, seleção individual, movimentação, substituição, retirada e persistência.
+- Versão PATCH: 2.19.1 → 2.19.2.
+
 ## 2.19.1 — refinamento mobile do painel Casa (29/11/2026)
 
 - Preservada a proporção original 2:1 da moldura da Casa em telas estreitas, evitando distorção do asset.
