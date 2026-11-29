@@ -1,3 +1,13 @@
+## 2.16.3 — atualizar painéis e molduras das cartas (29/11/2026)
+
+- Integrados os novos painéis de Perfil/Coleção (2:3), Menu (3:2), Bestiário/Inventário (1:1) e Casa (2:1).
+- Substituídas as cinco molduras antigas D/C/B/A/S pelas novas artes rank1/rank2/rank3/rank4/rank5; símbolos de qualidade continuam separados da raridade.
+- Unificada a geometria da carta waifu em 2:3 dimensionada pela largura, com moldura em contain e selo responsivo.
+- Ações Equipar/Remover e rótulo do slot ficam fora da moldura.
+- Testes, build e validações de assets passaram; deploy no GitHub Pages concluído.
+- Nenhuma regra de spawn, população de monstros ou gameplay foi alterada.
+- Versão PATCH: 2.16.2 → 2.16.3.
+
 ## 2.16.2 — alinhar teste visual ao layout de linhas automáticas (29/11/2026)
 
 - A suíte revelou uma asserção antiga que esperava linhas fracionadas, embora a coleção já use linhas `max-content` para manter a altura automática da carta e reservar a linha do contador.
