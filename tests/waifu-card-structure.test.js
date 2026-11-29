@@ -57,11 +57,11 @@ test('Player aplica passivas temporárias sem gravá-las nos atributos-base', ()
 
 test('as cinco qualidades possuem moldura e selo D/C/B/A/S próprios', () => {
   const expected = {
-    D: ['moldura_pebleia.webp', 'simbolo_raridade_D.webp'],
-    C: ['moldura_nobre.webp', 'simbolo_qualidade_C.webp'],
-    B: ['moldura_dama.webp', 'simbolo_qualidade_B.webp'],
-    A: ['moldura_princesa.webp', 'simbolo_qualidade_A.webp'],
-    S: ['moldura_rainha.webp', 'simbolo_qualidade_S.webp']
+    D: ['rank1_moldura.webp', 'simbolo_raridade_D.webp'],
+    C: ['rank2_moldura.webp', 'simbolo_qualidade_C.webp'],
+    B: ['moldura_rank3.webp', 'simbolo_qualidade_B.webp'],
+    A: ['moldura_rank4.webp', 'simbolo_qualidade_A.webp'],
+    S: ['moldura_rank5.webp', 'simbolo_qualidade_S.webp']
   };
   for (const [id, [frame, symbol]] of Object.entries(expected)) {
     assert.ok(WAIFU_QUALITIES[id].frameAsset.endsWith(frame));
@@ -71,11 +71,11 @@ test('as cinco qualidades possuem moldura e selo D/C/B/A/S próprios', () => {
 
 test('as cinco molduras WebP têm canal alfa real e transparência declarada', () => {
   const files = [
-    'moldura_pebleia.webp',
-    'moldura_nobre.webp',
-    'moldura_dama.webp',
-    'moldura_princesa.webp',
-    'moldura_rainha.webp'
+    'rank1_moldura.webp',
+    'rank2_moldura.webp',
+    'moldura_rank3.webp',
+    'moldura_rank4.webp',
+    'moldura_rank5.webp'
   ];
   for (const file of files) {
     const bytes = readFileSync(new URL('../public/assets/cards/waifus/frames/' + file, import.meta.url));
