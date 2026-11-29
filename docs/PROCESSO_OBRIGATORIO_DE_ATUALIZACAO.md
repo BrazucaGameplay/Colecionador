@@ -132,3 +132,20 @@ Padrão recomendado para os retratos de todas as skins:
 - O layout compartilhado usa o mesmo encaixe para todas as imagens. Exceção por skin só pode ser aprovada se existir requisito visual real que não possa ser resolvido no asset.
 
 A recomendação não significa converter automaticamente imagens sem inspeção. Conferir a composição e a qualidade de cada retrato antes de substituir o asset. Para o caso atual, Skin 01 (`perfil.png`, 2288 × 1249) e Skin 02 (`perfil.webp`, 899 × 1080) têm canvases e composições diferentes apesar de usarem o mesmo componente. A correção preferida é preparar ambos no padrão `1200 × 1575`, não adicionar lógica específica ao Perfil.
+
+
+## 11. Ciclo de implementação e validação antes de publicar
+
+**O objetivo principal de cada tarefa é implementar a modificação solicitada e deixá-la pronta para publicação. Testes são uma etapa de validação do trabalho, não o objetivo da tarefa nem um substituto para desenvolver a funcionalidade.**
+
+Fluxo obrigatório:
+
+1. **Implementar primeiro:** entender o pedido, localizar os arquivos e sistemas envolvidos e realizar as modificações necessárias. Não transformar a tarefa em uma atividade exclusivamente de testes, auditoria ou elaboração de relatórios.
+2. **Validar o que foi alterado:** executar os testes existentes relevantes para a mudança, verificações estáticas aplicáveis e o build de produção. Considerar também os fluxos adjacentes que possam ser afetados.
+3. **Corrigir e repetir:** se algum teste ou build revelar um problema, investigar a causa, corrigir o código/asset/configuração e executar novamente as verificações pertinentes. Repetir esse ciclo até a implementação funcionar e não haver bloqueios conhecidos para publicar.
+4. **Escopo proporcional:** não é necessário testar indiscriminadamente todo o jogo a cada ajuste. A validação deve cobrir a funcionalidade modificada e suas dependências/integrações afetadas. Ampliar para testes gerais quando a alteração for transversal ou houver risco concreto de regressão.
+5. **Pronto para publicar:** somente depois de concluir a implementação e as validações pertinentes, considerar a alteração pronta para envio/publicação. O workflow remoto continua sendo a confirmação final do build e do deploy quando houver publicação automática.
+
+Não criar mudanças apenas para satisfazer testes, não enfraquecer testes válidos para obter aprovação e não gastar o ciclo inteiro repetindo verificações sem avançar na correção. Quando uma validação falhar, o próximo passo é corrigir a implementação; quando passar, prosseguir para a publicação. Testes manuais em Android devem ser solicitados/registrados apenas quando o comportamento depender efetivamente do aparelho ou de interação física que não possa ser reproduzida no ambiente disponível.
+
+Esta seção esclarece e delimita as seções de auditoria e encerramento deste documento: recap e verificações devem ser proporcionais à alteração, e não podem substituir a implementação solicitada nem exigir uma bateria completa de testes sem relação com o escopo.
