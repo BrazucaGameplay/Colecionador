@@ -2247,6 +2247,7 @@
   line-height: 1;
   text-shadow: 0 1px 3px #3a130b;
 }
+.html-game-ui__house-add > span { font-size: 0; }
 .html-game-ui__house-add::before { content: "+"; }
 .html-game-ui__house-slot-details { display: none; }
 @media (min-width: 521px) {
