@@ -372,8 +372,8 @@ class HtmlPanel {
           alt: 'Carta equipada: ' + (card.name || definition?.name || 'Waifu')
         });
         frame.append(art.node);
-        frame.append(imageButton('REMOVER', UI.button200, () => this.unequipWaifu(index), 'html-game-ui__waifu-equip-equip'));
         slot.append(frame);
+        slot.append(imageButton('REMOVER', UI.button200, () => this.unequipWaifu(index), 'html-game-ui__waifu-equip-equip'));
         const abilityDescriptions = element('div', 'html-game-ui__waifu-equip-ability-descriptions');
         const displayedAbilities = [definition?.activeAbility, ...(definition?.passiveAbilities || [])].filter(Boolean);
         for (const ability of displayedAbilities) {
@@ -400,9 +400,8 @@ class HtmlPanel {
           slot.append(abilityButton);
         }
       } else {
-        frame.append(element('span', 'html-game-ui__waifu-equip-slot-label', 'CARTA ' + (index + 1)));
-        frame.append(imageButton('EQUIPAR', UI.button200, () => this.owner.openPanel('bestiary', { waifuSlot: index }), 'html-game-ui__waifu-equip-equip'));
-        slot.append(frame);
+        slot.append(element('span', 'html-game-ui__waifu-equip-slot-label', 'CARTA ' + (index + 1)));
+        slot.append(imageButton('EQUIPAR', UI.button200, () => this.owner.openPanel('bestiary', { waifuSlot: index }), 'html-game-ui__waifu-equip-equip'));
       }
       this.waifuEquipSlots.append(slot);
     }
