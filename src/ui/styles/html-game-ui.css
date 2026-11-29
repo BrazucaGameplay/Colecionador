@@ -2647,3 +2647,51 @@
     gap: 7px;
   }
 }
+
+
+/* Casa 2.19.7: comandos do espaço com quatro botões de dimensões uniformes. */
+.html-game-ui__panel--waifus .html-game-ui__house-action-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(44px, auto);
+  align-items: stretch;
+  justify-items: stretch;
+  gap: 8px;
+  width: 100%;
+}
+.html-game-ui__panel--waifus .html-game-ui__house-action-buttons > .html-game-ui__house-action {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  height: 100%;
+  padding: 7px 5px;
+  border: 1px solid rgba(231,190,113,.82);
+  border-radius: 7px;
+  background: linear-gradient(180deg, rgba(117,47,25,.96), rgba(57,17,15,.98));
+  box-shadow: inset 0 1px 3px rgba(255,229,174,.25), 0 2px 5px rgba(0,0,0,.42);
+  color: #FFE7B4;
+  font-family: "Almendra", Georgia, serif;
+  font-size: clamp(11px, 2.8vw, 15px);
+  font-weight: 700;
+  letter-spacing: .045em;
+  line-height: 1.12;
+  text-align: center;
+  text-shadow: 0 1px 2px rgba(35,12,7,.85), 0 0 4px rgba(35,12,7,.55);
+}
+.html-game-ui__panel--waifus .html-game-ui__house-action-buttons > .html-game-ui__house-action > span {
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 520px) {
+  .html-game-ui__panel--waifus .html-game-ui__house-action-buttons {
+    grid-auto-rows: minmax(46px, auto);
+    gap: 7px;
+  }
+  .html-game-ui__panel--waifus .html-game-ui__house-action-buttons > .html-game-ui__house-action {
+    min-height: 46px;
+    font-size: clamp(10px, 2.7vw, 14px);
+  }
+}

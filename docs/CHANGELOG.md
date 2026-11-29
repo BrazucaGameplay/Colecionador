@@ -1,3 +1,10 @@
+## 2.19.7 — persistência do scroll e padronização dos botões da Casa (29/11/2026)
+
+- Posição vertical da grade da Casa preservada ao abrir/fechar ações, seleção, movimentação e ao atualizar o painel.
+- Scroll restaurado na grade quando o painel retorna ao modo de espaços.
+- Os quatro botões de ação (trocar, mover, retirar e cancelar) usam grade 2×2, dimensões uniformes, altura mínima comum, fonte Almendra e acabamento visual único.
+- Versão PATCH: 2.19.6 → 2.19.7.
+
 ## 2.19.6 — correção do painel de ações da Casa (29/11/2026)
 
 - Corrigidos os seletores CSS para a classe real do painel vertical compartilhado com a Jaula.

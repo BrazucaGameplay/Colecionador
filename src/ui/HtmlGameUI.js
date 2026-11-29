@@ -308,12 +308,15 @@ class HtmlPanel {
     this.houseHost = element('div', 'html-game-ui__house');
     this.content.append(this.houseHost);
     this.houseMode = 'slots';
+    this.houseScrollTop = 0;
     this.houseSelectionSlot = null;
     this.houseMoveSource = null;
     this.renderHouse();
   }
   renderHouse() {
     if (!this.houseHost || !this.game?.waifuHouse) return;
+    const previousGrid = this.houseHost.querySelector('.html-game-ui__house-grid');
+    if (previousGrid) this.houseScrollTop = previousGrid.scrollTop;
     this.houseHost.replaceChildren();
     if (this.houseMode === 'select') return this.renderHouseChooser();
     if (this.houseMode === 'move') return this.renderHouseMoveTargets();
@@ -346,7 +349,12 @@ class HtmlPanel {
         tile.append(add);
       }
       grid.append(tile);
-    }    this.houseHost.append(grid);
+    }
+    grid.addEventListener('scroll', () => {
+      this.houseScrollTop = grid.scrollTop;
+    }, { passive: true });
+    this.houseHost.append(grid);
+    grid.scrollTop = this.houseScrollTop;
   }
   renderHouseActions() {
     const slot = this.game.waifuHouse.getSlots()[this.houseActionSlot];
@@ -374,7 +382,7 @@ class HtmlPanel {
       imageButton('TROCAR CARTA', null, () => { this.houseMode = 'select'; this.houseSelectionSlot = slot.slotId; this.renderHouse(); }, 'html-game-ui__house-action'),
       imageButton('MOVER ESPAÇO', null, () => { this.houseMode = 'move'; this.houseMoveSource = slot.slotId; this.renderHouse(); }, 'html-game-ui__house-action'),
       imageButton('RETIRAR CARTA', null, () => { this.game.waifuHouse.remove(slot.slotId); this.houseMode = 'slots'; this.owner.refresh(); }, 'html-game-ui__house-action'),
-      imageButton('CANCELAR', null, () => { this.houseMode = 'slots'; this.houseActionSlot = null; this.renderHouse(); }, 'html-game-ui__house-cancel')
+      imageButton('CANCELAR', null, () => { this.houseMode = 'slots'; this.houseActionSlot = null; this.renderHouse(); }, 'html-game-ui__house-action')
     );
     this.houseHost.append(buttons);
   }
