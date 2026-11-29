@@ -156,7 +156,7 @@ export default class Game extends Phaser.Scene {
 
   persistProgress() {
     if (!this.player || !this.saveManager) return false;
-    return this.saveManager.save({score:this.score,player:this.player.toSaveData(),waifus:this.waifuCollection || [],equippedWaifuIds:this.waifuEquipment?.toSaveData() || [],waifuHouseSlots:this.waifuHouse?.toSaveData() || Array(10).fill(null),activeWaifuSkinIds:this.waifuAbilities?.getActiveSkinIds() || []});
+    return this.saveManager.save({score:this.score,player:this.player.toSaveData(),waifus:this.waifuCollection || [],equippedWaifuIds:this.waifuEquipment?.toSaveData() || [],waifuHouseSlots:this.waifuHouse?.toSaveData() || Array(12).fill(null),activeWaifuSkinIds:this.waifuAbilities?.getActiveSkinIds() || []});
   }
 
   update(time, delta = 16.67) {

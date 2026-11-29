@@ -1,5 +1,5 @@
-/** Gerencia dez posições da Casa como referências a instâncias da coleção principal. */
-export const WAIFU_HOUSE_CAPACITY = 10;
+/** Gerencia doze posições da Casa como referências a instâncias da coleção principal. */
+export const WAIFU_HOUSE_CAPACITY = 12;
 export default class WaifuHouseManager {
   constructor({ collection = [], slots = [], onChange = () => {} } = {}) {
     this.collection = Array.isArray(collection) ? collection : [];

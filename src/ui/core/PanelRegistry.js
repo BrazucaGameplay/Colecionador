@@ -37,9 +37,10 @@ const definitions = {
   },
   house: {
     label: 'Casa',
-    className: 'html-game-ui__panel--wide-2x1',
-    frameAsset: asset('assets/ui/panels/painel_1200x600.webp'),
-    closeable: true
+    className: 'html-game-ui__panel--vertical html-game-ui__panel--house',
+    frameAsset: asset('assets/ui/panels/Painel_1440x2160.webp'),
+    closeable: true,
+    contentInsets: '15% 10% 16%'
   }
 };
 

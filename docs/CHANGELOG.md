@@ -1,3 +1,11 @@
+## 2.19.3 — Casa no painel vertical de cartas (29/11/2026)
+
+- Casa passa a usar o mesmo asset de painel vertical da coleção de waifus (Painel_1440x2160.webp), sem compartilhar lógica ou responsabilidades com a galeria de cartas.
+- Capacidade ampliada de 10 para 12 espaços, com três cartas por linha.
+- Grade com rolagem vertical por toque, incluindo a lista de espaços, seleção de cartas e destinos de movimentação.
+- Salvamentos antigos são ampliados automaticamente para 12 posições, preservando as referências existentes.
+- Versão PATCH: 2.19.2 → 2.19.3.
+
 ## 2.19.2 — refinamento visual do painel Casa (29/11/2026)
 
 - Mantida a moldura horizontal exclusiva da Casa (`painel_1200x600.webp`), já existente na pasta de assets.

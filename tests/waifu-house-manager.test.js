@@ -6,11 +6,11 @@ const collection = [
   { instanceId: 'slime-A-2', waifuId: 'slime-maiden', quality: 'A', level: 3 },
   { instanceId: 'wolf-B-1', waifuId: 'wolf-maiden', quality: 'B', level: 2 }
 ];
-test('cria dez espaços vazios disponíveis desde o início', () => {
+test('cria doze espaços vazios disponíveis desde o início', () => {
   const house = new WaifuHouseManager({ collection });
-  assert.equal(WAIFU_HOUSE_CAPACITY, 10);
-  assert.deepEqual(house.toSaveData(), Array(10).fill(null));
-  assert.equal(house.getSlots().length, 10);
+  assert.equal(WAIFU_HOUSE_CAPACITY, 12);
+  assert.deepEqual(house.toSaveData(), Array(12).fill(null));
+  assert.equal(house.getSlots().length, 12);
 });
 test('armazena instâncias individuais e permite cópias da mesma espécie', () => {
   const house = new WaifuHouseManager({ collection });
@@ -22,7 +22,7 @@ test('armazena instâncias individuais e permite cópias da mesma espécie', () 
 test('não aceita carta não pertencente à coleção nem posição inválida', () => {
   const house = new WaifuHouseManager({ collection });
   assert.equal(house.place('missing', 0).reason, 'not-owned');
-  assert.equal(house.place('slime-D-1', 10).reason, 'invalid-slot');
+  assert.equal(house.place('slime-D-1', 12).reason, 'invalid-slot');
 });
 test('impede a mesma instância em dois espaços', () => {
   const house = new WaifuHouseManager({ collection });
@@ -59,11 +59,23 @@ test('reconcilia referências inexistentes e duplicadas ao carregar', () => {
   const house = new WaifuHouseManager({ collection, slots: ['slime-D-1', 'slime-D-1', 'deleted', 'wolf-B-1'] });
   assert.deepEqual(house.toSaveData().slice(0, 4), ['slime-D-1', null, null, 'wolf-B-1']);
 });
-test('persiste dez referências e notifica alterações', () => {
+test('persiste doze referências e notifica alterações', () => {
   let notifications = 0;
   const house = new WaifuHouseManager({ collection, onChange: () => notifications++ });
   house.place('slime-D-1', 9);
   assert.equal(notifications, 1);
   assert.equal(house.toSaveData().length, 10);
   assert.equal(house.toSaveData()[9], 'slime-D-1');
+});
+
+test('expande salvamento antigo para doze posições sem perder cartas', () => {
+  const house = new WaifuHouseManager({ collection, slots: ['slime-D-1', null, 'wolf-B-1'] });
+  assert.equal(house.getSlots().length, 12);
+  assert.deepEqual(house.toSaveData().slice(0, 3), ['slime-D-1', null, 'wolf-B-1']);
+  assert.deepEqual(house.toSaveData().slice(3), Array(9).fill(null));
+});
+test('permite usar a décima segunda posição', () => {
+  const house = new WaifuHouseManager({ collection });
+  assert.equal(house.place('wolf-B-1', 11).changed, true);
+  assert.equal(house.getCardAt(11).instanceId, 'wolf-B-1');
 });
