@@ -289,7 +289,8 @@ test('layout do equipamento usa frame 2:3 independente dos botões e das ações
   assert.match(frame, /aspect-ratio:\s*2\s*\/\s*3/);
   assert.match(frame, /overflow:\s*hidden/);
   assert.match(image, /position:\s*absolute/);
-  assert.match(image, /object-fit:\s*contain/);
+  assert.match(image, /object-fit:\s*cover/);
+  assert.match(frame, /overflow:\s*hidden/);
   assert.match(action, /position:\s*relative/);
   assert.match(skin, /position:\s*relative/);
   assert.match(skin, /flex:\s*0 0 auto/);
