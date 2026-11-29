@@ -1653,7 +1653,7 @@
   flex: 1 1 auto; width: 100%; height: calc(100% - 24px); min-height: 0;
   max-width: 100%; max-height: calc(100% - 24px); aspect-ratio: 2 / 3;
 }
-.html-game-ui__panel--waifus .html-game-ui__waifu-card-frame { mix-blend-mode: screen; }
+/* As molduras WebP possuem alfa real; a composição usa transparência nativa. */
 .html-game-ui__panel--waifus .html-game-ui__card-quantity {
   position: static; inset: auto; z-index: 3; display: block;
   flex: 0 0 22px; width: 100%; min-width: 0; height: 22px;

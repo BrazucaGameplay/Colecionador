@@ -1,3 +1,11 @@
+## 2.15.10 — integração de molduras WebP com transparência real (29/11/2026)
+
+- Inspecionados os cinco arquivos atualizados em `public/assets/cards/waifus/frames/`: todos são WebP VP8X com flag alfa, chunk ALPH e dimensões 1220 × 1830.
+- Removido `mix-blend-mode: screen` da moldura da coleção; a composição agora depende do canal alfa nativo, sem clarear os ornamentos escuros.
+- Adicionado teste binário para impedir regressão de transparência/formato/dimensões nas cinco molduras.
+- Atualizados os testes do painel exclusivo e o estado do projeto.
+- Versão PATCH: 2.15.9 → 2.15.10.
+
 ## 2.15.9 — painel exclusivo da coleção e layout de cartas (29/11/2026)
 
 - Novo painel SVG exclusivo para a coleção de waifus, com área interna maior para a grade.

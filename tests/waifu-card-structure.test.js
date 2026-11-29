@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { WAIFU_CATALOG, validateWaifuDefinition } from '../src/data/waifus/catalog.js';
 import { WAIFU_QUALITIES } from '../src/data/waifus/classification.js';
 import { aggregatePassiveAbilities } from '../src/systems/waifus/WaifuAbilitySystem.js';
@@ -65,5 +66,44 @@ test('as cinco qualidades possuem moldura e selo D/C/B/A/S próprios', () => {
   for (const [id, [frame, symbol]] of Object.entries(expected)) {
     assert.ok(WAIFU_QUALITIES[id].frameAsset.endsWith(frame));
     assert.ok(WAIFU_QUALITIES[id].symbolAsset.endsWith(symbol));
+  }
+});
+
+test('as cinco molduras WebP têm canal alfa real e transparência declarada', () => {
+  const files = [
+    'moldura_pebleia.webp',
+    'moldura_nobre.webp',
+    'moldura_dama.webp',
+    'moldura_princesa.webp',
+    'moldura_rainha.webp'
+  ];
+  for (const file of files) {
+    const bytes = readFileSync(new URL('../public/assets/cards/waifus/frames/' + file, import.meta.url));
+    assert.equal(bytes.toString('ascii', 0, 4), 'RIFF', file + ': contêiner RIFF');
+    assert.equal(bytes.toString('ascii', 8, 12), 'WEBP', file + ': formato WebP');
+    let offset = 12;
+    let extended = false;
+    let alphaChunk = false;
+    let alphaFlag = false;
+    let width = 0;
+    let height = 0;
+    while (offset + 8 <= bytes.length) {
+      const type = bytes.toString('ascii', offset, offset + 4);
+      const size = bytes.readUInt32LE(offset + 4);
+      const data = offset + 8;
+      if (type === 'VP8X') {
+        extended = true;
+        alphaFlag = (bytes[data] & 0x10) !== 0;
+        width = 1 + bytes.readUIntLE(data + 4, 3);
+        height = 1 + bytes.readUIntLE(data + 7, 3);
+      }
+      if (type === 'ALPH') alphaChunk = true;
+      offset = data + size + (size % 2);
+    }
+    assert.ok(extended, file + ': WebP extended');
+    assert.ok(alphaFlag, file + ': flag alfa VP8X');
+    assert.ok(alphaChunk, file + ': chunk ALPH');
+    assert.equal(width, 1220, file + ': largura 2:3');
+    assert.equal(height, 1830, file + ': altura 2:3');
   }
 });
