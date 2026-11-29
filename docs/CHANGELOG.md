@@ -1,3 +1,9 @@
+## 2.16.7 — remover moldura retangular externa das cartas (29/11/2026)
+
+- Removida a borda, o fundo, o arredondamento e a sombra da face frontal da carta ampliada.
+- A alteração vale para waifus, monstros e Boss, preservando somente a moldura própria do asset quando existir.
+- Verso da carta, painéis, molduras de waifu e regras de jogo permanecem inalterados.
+
 ## 2.16.6 — escala conjunta da arte e moldura das waifus (29/11/2026)
 
 - A moldura continua definindo o tamanho externo da carta.

@@ -688,12 +688,15 @@
   justify-content: center;
   gap: 8px;
   overflow: hidden;
-  border: 1px solid rgba(255,211,140,.58);
-  border-radius: 9px;
-  background: linear-gradient(155deg, rgba(88,13,14,.98), rgba(34,5,9,.98));
-  box-shadow: inset 0 0 16px rgba(255,190,72,.12), 0 5px 16px rgba(0,0,0,.28);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+}
+
+:is(.html-game-ui__panel--bestiary, .html-game-ui__panel--waifus) .html-game-ui__card-face--front {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
 :is(.html-game-ui__panel--bestiary, .html-game-ui__panel--waifus) .html-game-ui__card-face--front {
   padding: 5px;

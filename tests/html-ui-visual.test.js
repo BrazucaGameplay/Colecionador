@@ -389,3 +389,13 @@ test('coleção waifu usa o painel 1440x2160 e preserva a proporção 2:3 das ca
   assert.ok(layout.includes('flex: 0 0 22px'));
   assert.ok(css.includes('.html-game-ui__waifu-card-quality-symbol'));
 });
+
+
+test('frente da carta não desenha moldura retangular externa à arte', () => {
+  const css = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
+  const face = css.match(/\.html-game-ui__card-face--front\\s*\\{([^}]*)\\}/)?.[1] || '';
+  assert.match(face, /border:\\s*0/);
+  assert.match(face, /border-radius:\\s*0/);
+  assert.match(face, /background:\\s*transparent/);
+  assert.match(face, /box-shadow:\\s*none/);
+});
