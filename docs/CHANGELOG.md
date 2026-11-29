@@ -1,3 +1,9 @@
+## 2.15.7 — corrigir teste da grade de coleção waifu (29/11/2026)
+
+- Atualizado o teste visual para refletir o requisito aprovado: nomes não aparecem na grade, enquanto o nome acessível permanece no botão.
+- Mantidos o redesign da moldura, os selos D/C/B/A/S e as cartas sem retângulos externos.
+- Versão PATCH: 2.15.6 → 2.15.7.
+
 ## 2.15.6 — redesign da coleção waifu e selos de qualidade (29/11/2026)
 
 - Grade da coleção passa a exibir somente as cartas: nomes visíveis removidos e nome acessível preservado no botão.

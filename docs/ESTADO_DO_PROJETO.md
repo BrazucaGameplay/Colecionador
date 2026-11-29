@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.15.6  
-**Atualizado em:** 29/11/2026 — redesign da grade de coleção waifu e selos de qualidade D/C/B/A/S.
+**Versão do código-base consultado:** 2.15.7  
+**Atualizado em:** 29/11/2026 — redesign da coleção waifu e correção de teste da nova apresentação.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 

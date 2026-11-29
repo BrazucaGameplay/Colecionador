@@ -169,7 +169,7 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
 });
 
 
-test('painel Waifus exibe apenas cartas adquiridas sem moldura individual', () => {
+test('painel Waifus exibe apenas cartas adquiridas sem nomes ou retângulos externos', () => {
   const dom = installFakeDom();
   try {
     const game = {
@@ -192,7 +192,8 @@ test('painel Waifus exibe apenas cartas adquiridas sem moldura individual', () =
     assert.ok(image);
     assert.ok(image.src.endsWith('/assets/cards/waifus/carta.slime.webp'));
     assert.ok(findByClass(panel.cardGallery.gallery, 'html-game-ui__waifu-card-frame'));
-    assert.equal(findByClass(panel.cardGallery.gallery, 'html-game-ui__card-name').textContent, 'Donzela Slime');
+    assert.equal(findByClass(panel.cardGallery.gallery, 'html-game-ui__card-name'), null, 'nome não é exibido na coleção');
+    assert.ok(findByClass(panel.cardGallery.gallery, 'html-game-ui__waifu-card-quality-symbol'), 'selo da qualidade D é aplicado');
     assert.equal(findByClass(panel.cardGallery.gallery, 'html-game-ui__card-empty'), null);
     assert.match(panel.node.className, /html-game-ui__panel--bestiary/);
     assert.match(panel.node.className, /html-game-ui__panel--waifus/);
