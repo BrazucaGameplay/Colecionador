@@ -61,8 +61,7 @@ export default class CharacterSpriteRenderer {
     this.sprite.stop();
     this.sprite.setTexture(animation.key);
     const pivot=this.scene.playerAtlasPivots?.get(animation.key) ?? 0.9375;
-    const scale=this.baseScale * (animationId === 'combat' ? 0.75 : 0.5);
-    this.sprite.setOrigin(0.5,pivot).setScale(scale);
+    this.sprite.setOrigin(0.5,pivot).setScale(this.getAnimationScale(animationId));
     this.currentAnimation=animationId;
     this.sprite.play(key, true);
     if (this.actionState.activeAction && !animation.loop) {
@@ -70,6 +69,11 @@ export default class CharacterSpriteRenderer {
     }
     this.depthManager.apply(this.sprite,this.y,'actor');
     return {changed:true,skinId:id};
+  }
+
+  getAnimationScale(animationId = this.currentAnimation) {
+    if (this.skinId !== 'skin_2') return this.baseScale;
+    return this.baseScale * (animationId === 'combat' ? 0.75 : 0.5);
   }
 
   animationKey(animation, direction = this.direction) {
@@ -104,7 +108,7 @@ export default class CharacterSpriteRenderer {
     }
     if (!force && this.currentAnimation === id) return;
     this.currentAnimation = id;
-    this.sprite.setScale(this.baseScale * 0.5);
+    this.sprite.setScale(this.getAnimationScale(id));
     this.sprite.play(key, true);
   }
 
@@ -149,7 +153,7 @@ export default class CharacterSpriteRenderer {
     this.sprite.off(ANIMATION_COMPLETE_EVENT, this.onActionComplete, this);
     this.actionToken = started.action.token;
     this.currentAnimation = actionId;
-    this.sprite.setScale(this.baseScale * (actionId === 'combat' ? 0.75 : 0.5));
+    this.sprite.setScale(this.getAnimationScale(actionId));
     const playConfig = {
       key,
       frameRate: Number.isFinite(durationMs) && durationMs > 0 ? null : undefined,
@@ -210,7 +214,7 @@ export default class CharacterSpriteRenderer {
     if (Number.isFinite(pivotY) && Math.abs(this.sprite.originY - pivotY) > 0.0001) {
       this.sprite.setOrigin(0.5, pivotY);
     }
-    const targetScale = this.baseScale * (this.currentAnimation === 'combat' ? 0.75 : 0.5);
+    const targetScale = this.getAnimationScale();
     if (Math.abs(this.sprite.scaleX - targetScale) > 0.0001 || Math.abs(this.sprite.scaleY - targetScale) > 0.0001) {
       this.sprite.setScale(targetScale);
     }

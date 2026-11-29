@@ -198,7 +198,7 @@ test('troca de skin durante uma ação contínua é imediata e preserva a ação
   assert.equal(renderer.pendingSkinId, null);
   assert.equal(renderer.currentAnimation, 'combat');
   assert.deepEqual(applied, [
-    ['off'], ['texture', 'skin01-combat'], ['scale', 0.75], ['play', 'skin01-combat-d0']
+    ['off'], ['texture', 'skin01-combat'], ['scale', 1.35], ['play', 'skin01-combat-d0']
   ]);
 });
 
@@ -240,4 +240,52 @@ test('renderer troca atlas durante dying sem interromper nem substituir a ação
   assert.equal(renderer.currentAnimation, 'dying');
   assert.ok(applied.some(item => item[0] === 'play' && item[1] === 'skin01-dying-d0'));
   assert.ok(applied.some(item => item[0] === 'once' && item[1] === 'animationcomplete'));
+});
+
+
+test('fatores de escala calibrados são exclusivos da Skin 2', () => {
+  const renderer = Object.create(CharacterSpriteRenderer.prototype);
+  renderer.baseScale = 1.35;
+
+  renderer.skinId = 'skin_01';
+  for (const animation of ['idle', 'running', 'combat', 'dying']) {
+    assert.equal(renderer.getAnimationScale(animation), 1.35, 'Skin 1 / ' + animation);
+  }
+
+  renderer.skinId = 'skin_2';
+  assert.equal(renderer.getAnimationScale('idle'), 0.675);
+  assert.equal(renderer.getAnimationScale('running'), 0.675);
+  assert.equal(renderer.getAnimationScale('combat'), 1.0125);
+  assert.equal(renderer.getAnimationScale('dying'), 0.675);
+});
+
+test('update preserva escala-base da Skin 1 e reaplica calibração da Skin 2', () => {
+  const createRenderer = skinId => {
+    const applied = [];
+    const renderer = Object.create(CharacterSpriteRenderer.prototype);
+    renderer.destroyed = false;
+    renderer.skinId = skinId;
+    renderer.baseScale = 1.35;
+    renderer.currentAnimation = 'combat';
+    renderer.scene = { playerAtlasPivots: new Map() };
+    renderer.sprite = {
+      scaleX: 0,
+      scaleY: 0,
+      texture: { key: 'atlas' },
+      setScale(value) {
+        this.scaleX = value;
+        this.scaleY = value;
+        applied.push(value);
+      }
+    };
+    return { renderer, applied };
+  };
+
+  const skin1 = createRenderer('skin_01');
+  skin1.renderer.update();
+  assert.deepEqual(skin1.applied, [1.35]);
+
+  const skin2 = createRenderer('skin_2');
+  skin2.renderer.update();
+  assert.deepEqual(skin2.applied, [1.0125]);
 });

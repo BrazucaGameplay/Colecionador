@@ -10,7 +10,7 @@ A Skin 02 usa os quatro atlas exportados pelo Grab3D Sprite Sheet Generator. Cad
 - Combate: 8 FPS.
 - Morte: 8 FPS.
 
-Os metadados mantêm um pivô único por atlas. Não há escala, pivô ou normalização calculados por quadro, compensação de escala de ação ou exceções visuais no runtime. A escala de apresentação é definida por estado no renderer: Parado, Corrida e Morte usam 50% da escala-base; Combate usa 75%. O pivô do atlas é aplicado ao trocar de estado. Os mesmos fatores são aplicados ao iniciar a ação e durante a atualização do sprite.
+Os metadados mantêm um pivô único por atlas. Não há escala, pivô ou normalização calculados por quadro, compensação de escala de ação ou exceções visuais no runtime. **A calibração de escala por estado pertence exclusivamente à Skin 02**: Parado, Corrida e Morte usam 50% da escala-base; Combate usa 75%. A Skin 01 preserva 100% da escala-base em todos os estados. O renderer seleciona a regra pelo ID da skin e a reaplica nas transições e durante a atualização do sprite.
 
 ## Arquitetura
 

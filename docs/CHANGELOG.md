@@ -1,3 +1,12 @@
+## 2.13.68 — isolamento da escala calibrada da Skin 2 (29/11/2026)
+
+- Corrigido o renderer para aplicar os fatores de escala 50% (Parado, Corrida e Morte) e 75% (Combate) exclusivamente quando a skin ativa é `skin_2`.
+- Skin 1 passa a preservar 100% da escala-base nos quatro estados; a regra é aplicada na troca de skin, locomoção, ações e atualização contínua do sprite.
+- Mantidos integralmente os valores aprovados e os atlas/JSONs originais da Skin 2.
+- Adicionados testes de regressão para os quatro estados das duas skins e para a reaplicação de escala no ciclo de atualização.
+- Nenhuma alteração em assets binários, spawn, população máxima, distribuição, combate, habilidades ou regras de gameplay.
+- Versão PATCH: 2.13.67 → 2.13.68.
+
 ## 2.13.67 — atualização do estado de publicação e auditoria (28/11/2026)
 
 - Atualizado o estado do projeto para refletir a validação real do pipeline: testes, auditoria de dependências, build, verificações de assets, deploy no GitHub Pages e conferência da versão publicada e da integridade dos arquivos.
