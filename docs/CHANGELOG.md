@@ -1,3 +1,10 @@
+## 2.13.67 — atualização do estado de publicação e auditoria (28/11/2026)
+
+- Atualizado o estado do projeto para refletir a validação real do pipeline: testes, auditoria de dependências, build, verificações de assets, deploy no GitHub Pages e conferência da versão publicada e da integridade dos arquivos.
+- Registrado que o resultado de cada atualização deve ser consultado pelo SHA exato do commit no workflow correspondente, sem presumir publicação apenas pela existência do commit.
+- Nenhuma alteração de runtime, assets binários, spawn, população, combate ou habilidades.
+- Versão PATCH: 2.13.66 → 2.13.67.
+
 ## 2.13.66 — ajuste do cenário de teste de seleção da Skin 1 (28/11/2026)
 
 - Corrigido o cenário do teste de regressão para iniciar com Skin 2 válida no `SkinManager` e validar a seleção da Skin 1 sem que o fallback do construtor deixe a Skin 1 já selecionada.

@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.13.66  
-**Atualizado em:** 28/11/2026 — correção do registro dos atlas legados da Skin 1 e ajuste do teste de seleção.
+**Versão do código-base consultado:** 2.13.67  
+**Atualizado em:** 28/11/2026 — correção dos atlas legados da Skin 1 e atualização do registro de auditoria/publicação.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -62,7 +62,8 @@
 ## 7. Build e publicação
 
 - **Implementado:** scripts npm de teste e build Vite; workflow GitHub Actions para validação, testes, build e publicação no GitHub Pages.
-- **Pendente de confirmação:** execução do workflow disparado pela versão 2.13.65, resultado dos testes/build e confirmação da publicação correspondente ao commit que contém esta versão. A existência dos commits anteriores não comprova deploy.
+- **Implementado:** workflow `Deploy` no GitHub Actions valida a consistência entre `package.json` e lockfile, instala dependências, executa auditoria, suíte de testes, build Vite e verificações de assets no código-fonte e no `dist`; publica no GitHub Pages e confere a versão exibida e a integridade SHA-256 dos arquivos publicados.
+- **Regra de confirmação:** o estado de cada atualização deve ser confirmado pelo workflow associado ao SHA exato do commit. Um commit sem execução concluída com sucesso não deve ser tratado como publicado.
 - **Pendente:** build Android/APK e validação de instalação.
 
 ## 8. Privacidade e dados
