@@ -1412,3 +1412,64 @@
 @media (prefers-reduced-motion: reduce) {
   .html-game-ui__panel--waifus .html-game-ui__card-flip-inner { transition-duration: 1ms; }
 }
+
+
+/* Perfil > equipamento: fileira elevada e descrição individual das habilidades sob cada carta. */
+.html-game-ui__waifu-equip-slots {
+  top: 22%;
+  bottom: 15%;
+  align-content: start;
+  align-items: start;
+  gap: clamp(5px, 1.2vw, 9px);
+}
+.html-game-ui__waifu-equip-slot {
+  align-items: stretch;
+  gap: 5px;
+}
+.html-game-ui__waifu-equip-ability-descriptions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 5px;
+  width: 100%;
+  min-width: 0;
+  min-height: 72px;
+  box-sizing: border-box;
+  padding: 5px 4px;
+  border: 1px solid rgba(255, 205, 112, .28);
+  border-radius: 5px;
+  background: rgba(47, 7, 9, .58);
+  color: #f8e6cf;
+  text-align: center;
+}
+.html-game-ui__waifu-equip-ability-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.html-game-ui__waifu-equip-ability-name {
+  color: #ffe0a0;
+  font-size: clamp(7px, 1.7vw, 9px);
+  font-weight: 700;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.html-game-ui__waifu-equip-ability-description {
+  margin: 0;
+  color: #f8e6cf;
+  font-size: clamp(7px, 1.65vw, 9px);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+@media (max-height: 700px) {
+  .html-game-ui__waifu-equip-slots {
+    top: 20%;
+    bottom: 13%;
+  }
+  .html-game-ui__waifu-equip-ability-descriptions {
+    min-height: 64px;
+    padding: 4px 3px;
+  }
+}

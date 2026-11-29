@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.15.1  
-**Atualizado em:** 29/11/2026 — passivas aprovadas da Donzela Slime e galeria compartilhada de cartas waifu.
+**Versão do código-base consultado:** 2.15.2  
+**Atualizado em:** 29/11/2026 — ajuste do equipamento de cartas no Perfil.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -59,7 +59,7 @@
 
 - **Implementado:** HUD Phaser e interface HTML/CSS para Perfil, menu, coleção, bestiário e equipamento. Coleção de waifus e Bestiário usam o mesmo componente de galeria e detalhe.
 - **Implementado:** Perfil com páginas Personagem, Status e Equipamento de Cartas; seleção de carta adquirida pelo Bestiário. No painel Waifus, as cartas adquiridas abrem ampliadas e revelam o verso por arraste horizontal, com setas indicativas e descrição/passivas/habilidade/skin.
-- **Implementado:** único botão da Transformação Slime abaixo da carta Donzela Slime no painel Perfil → Cartas Equipadas, exibindo somente `LIGADO` ou `DESLIGADO`; o nome da habilidade permanece no rótulo acessível do botão. Não existe atalho de transformação na HUD.
+- **Implementado:** no Perfil → Equipamento de Cartas, os três espaços ficam posicionados acima e sem título redundante; cada carta equipada exibe, em uma área própria abaixo da arte, somente os nomes e descrições da habilidade automática e das passivas cadastradas. O botão da Transformação Slime permanece abaixo desse bloco, exibindo somente `LIGADO` ou `DESLIGADO`; não existe atalho de transformação na HUD.
 - **Implementado:** o botão mantém o mesmo elemento e listener durante as atualizações periódicas da HUD; texto curto (`LIGADO`/`DESLIGADO`), estado acessível e bloqueio por morte são atualizados sem desmontá-lo.
 - **Validado pelo usuário no Android:** aplicação e remoção das passivas da carta ao equipar/desequipar (aprovação comunicada em 29/11/2026).
 
@@ -78,7 +78,7 @@
 
 ## 9. Próximas prioridades
 
-1. Validar no Android a nova apresentação frente/verso das cartas waifu, incluindo gesto de arraste e setas.
+1. Validar no Android o novo posicionamento dos espaços e as descrições de habilidades no Perfil, além da apresentação frente/verso das cartas waifu.
 2. Confirmar o workflow e a publicação do commit atual.
 3. Revisar a configuração de descarte de IP no projeto PostHog realmente usado pela produção e concluir a avaliação LGPD.
 4. Gerar e validar APK antes da publicação na Google Play.

@@ -363,7 +363,6 @@ class HtmlPanel {
     this.content.append(this.statsPage);
 
     this.waifuEquipPage = element('div', 'html-game-ui__waifu-equipment-page');
-    this.waifuEquipTitle = this.addText(this.waifuEquipPage, 'html-game-ui__waifu-equipment-title', 'CARTAS EQUIPADAS');
     this.waifuEquipSlots = element('div', 'html-game-ui__waifu-equip-slots');
     this.waifuEquipList = element('div', 'html-game-ui__waifu-equip-list');
     this.waifuEquipPage.append(this.waifuEquipSlots, this.waifuEquipList);
@@ -399,6 +398,15 @@ class HtmlPanel {
         frame.append(image);
         frame.append(imageButton('REMOVER', UI.button200, () => this.unequipWaifu(index), 'html-game-ui__waifu-equip-equip'));
         slot.append(frame);
+        const abilityDescriptions = element('div', 'html-game-ui__waifu-equip-ability-descriptions');
+        const displayedAbilities = [definition?.activeAbility, ...(definition?.passiveAbilities || [])].filter(Boolean);
+        for (const ability of displayedAbilities) {
+          const abilityItem = element('div', 'html-game-ui__waifu-equip-ability-item');
+          this.addText(abilityItem, 'html-game-ui__waifu-equip-ability-name', ability.name);
+          this.addText(abilityItem, 'html-game-ui__waifu-equip-ability-description', ability.description);
+          abilityDescriptions.append(abilityItem);
+        }
+        slot.append(abilityDescriptions);
         for (const ability of (definition?.skin ? [definition.skin] : [])) {
           const abilitySystem = this.game?.waifuAbilities;
           const active = abilitySystem?.isSkinActive?.(ability.id) || false;

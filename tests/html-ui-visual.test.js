@@ -113,6 +113,15 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
     assert.equal(ui.activePanel.key, 'profile');
     assert.equal(ui.activePanel.page, 2, 'a seleção retorna à terceira página do Perfil');
     assert.ok(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-equip-card-image'));
+    const abilityDescriptions = findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-equip-ability-descriptions');
+    assert.ok(abilityDescriptions, 'cada carta equipada possui sua própria área de habilidades');
+    const abilityItems = findAllByClass(abilityDescriptions, 'html-game-ui__waifu-equip-ability-item');
+    assert.equal(abilityItems.length, 3, 'exibe somente a habilidade automática e as duas passivas');
+    assert.equal(findByClass(abilityItems[0], 'html-game-ui__waifu-equip-ability-name').textContent, 'Gosma Azul');
+    assert.equal(findByClass(abilityItems[0], 'html-game-ui__waifu-equip-ability-description').textContent,
+      'Dispara automaticamente um projétil contra o alvo do combate.');
+    assert.equal(findByClass(abilityItems[1], 'html-game-ui__waifu-equip-ability-name').textContent, 'Vitalidade Gelatinosa');
+    assert.equal(findByClass(abilityItems[2], 'html-game-ui__waifu-equip-ability-name').textContent, 'Defesa Natural');
     const skinToggle = findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-skin-toggle');
     assert.ok(skinToggle, 'a Donzela Slime equipada expõe a habilidade de Skin 02');
     assert.equal(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-skin-ability-name'), null);
@@ -303,4 +312,16 @@ test('carta equipada mantém a hierarquia frame > imagem/remover e Skin 2 abaixo
   } finally {
     dom.restore();
   }
+});
+
+test('equipamento do Perfil remove o título e reserva espaço individual para descrições de habilidades', () => {
+  const source = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
+  const ui = readFileSync(new URL('../src/ui/HtmlGameUI.js', import.meta.url), 'utf8');
+  const layout = source.slice(source.lastIndexOf('/* Perfil > equipamento:'));
+  assert.ok(layout.includes('top: 22%'));
+  assert.ok(layout.includes('align-content: start'));
+  assert.ok(layout.includes('.html-game-ui__waifu-equip-ability-descriptions {'));
+  assert.ok(layout.includes('min-height: 72px'));
+  assert.equal(ui.includes("'CARTAS EQUIPADAS'"), false);
+  assert.ok(ui.includes('const displayedAbilities = [definition?.activeAbility, ...(definition?.passiveAbilities || [])].filter(Boolean);'));
 });

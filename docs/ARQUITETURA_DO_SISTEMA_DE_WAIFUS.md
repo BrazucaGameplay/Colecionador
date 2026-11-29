@@ -59,3 +59,8 @@ Raridade é fixa por personagem: Comum, Rara, Épica, Lendária ou Mítica. Qual
 - Outras cartas serão preenchidas no catálogo quando seus efeitos forem definidos.
 - Presentes, evolução de nível e balanceamento das passivas permanecem pendentes.
 - Somente o Slime possui tabela de drop implementada.
+
+
+## Apresentação das habilidades no equipamento do Perfil
+
+Na página Perfil → Cartas Equipadas, os três espaços são posicionados na parte superior da área útil, sem o título redundante “CARTAS EQUIPADAS”. Cada carta equipada possui uma área própria logo abaixo da arte, preenchida somente com o nome e a descrição da habilidade automática e das passivas declaradas no catálogo. A descrição geral da personagem e a descrição da skin não são repetidas nesse espaço. O botão de transformação permanece abaixo da área de habilidades; as ações de equipar/remover e os efeitos de gameplay não são alterados.

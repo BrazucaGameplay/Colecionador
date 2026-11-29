@@ -1,3 +1,11 @@
+## 2.15.2 — ajuste visual do equipamento de cartas no Perfil (29/11/2026)
+
+- Removido o título redundante “CARTAS EQUIPADAS”.
+- Elevada a fileira dos três espaços de cartas no painel do Perfil.
+- Cada carta equipada ganhou sua própria área abaixo da arte, exibindo apenas o nome e a descrição da habilidade automática e das passivas do catálogo.
+- Mantidos os botões de equipar/remover, o controle da Skin 2, as artes originais e todas as regras de gameplay.
+- Versão PATCH: 2.15.1 → 2.15.2.
+
 ## 2.15.1 — correção da asserção de gesto da galeria (29/11/2026)
 
 - Corrigido o teste de regressão do arraste horizontal: as expressões literais de JavaScript/CSS são verificadas por inclusão de texto, sem interpretação de metacaracteres de regex.
