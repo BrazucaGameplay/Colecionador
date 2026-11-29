@@ -99,6 +99,8 @@
 
 ## Documentos relacionados
 
+- [Arquitetura do sistema de interface](ARQUITETURA_DO_SISTEMA_DE_INTERFACE.md) — registro de painéis, molduras reutilizáveis, grades automáticas e contrato de cartas.
+
 - [Sistema de skins](SISTEMA_DE_SKINS.md) — contratos de atlas, forma e sincronização da aparência.
 - [Arquitetura do sistema de waifus](ARQUITETURA_DO_SISTEMA_DE_WAIFUS.md) — coleção, equipamento e habilidades.
 - [Arquitetura de monstros e Boss](ARQUITETURA_MONSTROS_E_BOSSES.md) — contratos de conteúdo e combate.
