@@ -1,3 +1,11 @@
+## 2.15.9 — painel exclusivo da coleção e layout de cartas (29/11/2026)
+
+- Novo painel SVG exclusivo para a coleção de waifus, com área interna maior para a grade.
+- Composição das molduras ajustada com `mix-blend-mode: screen` para que o preto da camada decorativa não oculte a ilustração original.
+- Contadores removidos da superfície da carta e exibidos como texto simples centralizado abaixo de cada imagem, com tipografia herdada da interface.
+- Grade mantém três colunas, duas linhas e rolagem para coleções maiores.
+- Versão PATCH: 2.15.8 → 2.15.9.
+
 ## 2.15.8 — remover texto residual dos tiles de waifu (29/11/2026)
 
 - Corrigido o texto visível dos nomes na grade: o nome era o conteúdo textual do próprio botão, não o elemento `.html-game-ui__card-name` que o CSS já ocultava.

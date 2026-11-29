@@ -347,6 +347,7 @@ test('camada de moldura usa a qualidade da instância sem alterar a arte origina
     const game = {
       waifuCollection: [
         { waifuId: 'slime-maiden', name: 'Donzela Slime', quality: 'D', instanceId: 'slime-d' },
+        { waifuId: 'slime-maiden', name: 'Donzela Slime', quality: 'D', instanceId: 'slime-d-copy' },
         { waifuId: 'slime-maiden', name: 'Donzela Slime', quality: 'S', instanceId: 'slime-s' }
       ]
     };

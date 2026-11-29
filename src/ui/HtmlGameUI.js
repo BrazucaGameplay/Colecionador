@@ -10,6 +10,7 @@ import { createWaifuCardArt } from '../rendering/cards/WaifuCardLayers.js';
 const WAIFU_CARD_ASSETS = Object.freeze(Object.fromEntries(WAIFU_CATALOG.map(card => [card.id, card.cardAsset])));
 const UI = Object.freeze({
   vertical: asset('assets/ui/panels/painel_vertical_900x1350_transparente.webp'),
+  waifuCollection: asset('assets/ui/panels/painel_colecao_waifus.svg'),
   wide: asset('assets/ui/panels/perfil_moldura_fundo_vermelho.webp'),
   menuWide: asset('assets/ui/panels/menu_principal_moldura_completa.svg'),
   close: asset('assets/ui/buttons/fechar_circular.svg'),
@@ -212,7 +213,7 @@ class HtmlPanel {
     this.node.setAttribute('aria-label', key === 'profile' ? 'Perfil do personagem' : key === 'menu' ? 'Menu principal' : (INFO[key]?.[0] || 'Painel'));
     this.node.addEventListener('pointerdown', event => event.stopPropagation());
     this.art = element('img', 'html-game-ui__panel-art');
-    this.art.src = key === 'profile' || key === 'bestiary' || key === 'waifus' ? UI.vertical : key === 'menu' ? UI.menuWide : UI.wide;
+    this.art.src = key === 'waifus' ? UI.waifuCollection : key === 'profile' || key === 'bestiary' ? UI.vertical : key === 'menu' ? UI.menuWide : UI.wide;
     this.art.alt = '';
     this.art.draggable = false;
     this.node.append(this.art);
