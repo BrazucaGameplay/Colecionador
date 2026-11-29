@@ -24,14 +24,14 @@ passiveAbilities: Object.freeze([
 - Atributos-base e pontos distribuídos permanecem separados dos modificadores; bônus não são gravados como atributos permanentes e desaparecem ao desequipar.
 - A validação rejeita mais de cinco passivas, IDs duplicados e efeitos com atributos/modos/valores inválidos.
 
-Não cadastrar passivas fictícias: a lista permanece vazia até que os efeitos de cada personagem sejam aprovados.
+Não cadastrar passivas fictícias: cada carta recebe somente os efeitos aprovados. A Donzela Slime possui Vitalidade Gelatinosa (+100 vida máxima) e Defesa Natural (+5 defesa).
 
 ## Habilidade automática
 `activeAbility` é executada por `WaifuAbilitySystem.tryActivate()` no ciclo de combate. Gosma Azul mantém projétil, 10 de dano e cooldown de 10 segundos por instância equipada. Uma carta sem habilidade deixa o campo ausente.
 
 ## Skin
 `skin` é um vínculo de aparência separado da habilidade de combate. O sistema valida que a carta que concede a skin continua equipada, aplica via `SkinManager` e só confirma/persiste a alternância depois do sucesso do renderer. Ao desequipar a carta, a aparência padrão é restaurada. O estado é salvo em `activeWaifuSkinIds`; saves antigos em `activeWaifuAbilityIds` são lidos como migração compatível.
-A Donzela Slime mantém Skin 2 no campo `skin`, com ID `slime-skin-transformation`. Gosma Azul permanece independente.
+A Donzela Slime mantém Skin 2 no campo `skin`, com ID `slime-skin-transformation`. Gosma Azul permanece independente. Suas passivas são +100 de vida máxima e +5 de defesa.
 
 ## Aplicação das passivas
 `aggregatePassiveAbilities()` agrega os efeitos das cartas equipadas e `Player.setWaifuPassiveModifiers()` aplica-os sobre atributos efetivos. `Player.baseStats` mantém os atributos permanentes do save; `Player.stats` contém valores efetivos usados por combate, movimento e regeneração. Equipar/desequipar recalcula os modificadores sem contaminar a progressão permanente.
@@ -50,7 +50,7 @@ Raridade é fixa por personagem: Comum, Rara, Épica, Lendária ou Mítica. Qual
 - `src/systems/waifus/WaifuEquipmentManager.js`: equipamento e persistência.
 - `src/systems/waifus/WaifuAbilitySystem.js`: habilidade automática, agregação passiva e controle da skin.
 - `src/entities/Player.js`: atributos-base e efetivos.
-- `src/ui/HtmlGameUI.js`: comando de skin no slot da carta.
+- `src/ui/HtmlGameUI.js` e `src/ui/cards/CardGallery.js`: coleção de cartas adquiridas e detalhe frente/verso compartilhado com o Bestiário.
 - `src/scenes/Game.js`: integração, persistência e aplicação de modificadores.
 
 ## Estado atual e limites

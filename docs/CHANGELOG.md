@@ -1,3 +1,12 @@
+## 2.15.0 — passivas da Donzela Slime e galeria compartilhada de cartas waifu (29/11/2026)
+
+- Cadastradas as passivas aprovadas da Donzela Slime: +100 de vida máxima e +5 de defesa. Ambas são aplicadas somente enquanto a carta estiver equipada.
+- Coleção Waifus passou a reutilizar o componente CardGallery do Bestiário, mantendo agrupamento por personagem/qualidade e exibindo somente cartas adquiridas.
+- Seleção abre a carta ampliada; arraste horizontal para a esquerda revela o verso e para a direita retorna à frente. Setas indicam a direção; toque/teclado também alternam.
+- Verso das waifus mostra descrição, passivas, habilidade ativa e skin, todos derivados do catálogo. Imagens oficiais permanecem intactas.
+- Atualizados os contratos de arquitetura de cartas/waifus e o estado atual do projeto.
+- Versão MINOR: 2.14.1 → 2.15.0.
+
 ## 2.14.1 — compatibilidade da restauração de skins e precisão dos testes (29/11/2026)
 
 - Corrigida a migração de saves: a lista antiga `activeWaifuAbilityIds` agora é lida quando o novo campo `activeWaifuSkinIds` não existe.

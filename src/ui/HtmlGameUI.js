@@ -276,9 +276,8 @@ class HtmlPanel {
 
   buildInfo() {
     if (this.key === 'waifus') {
-      this.waifuGalleryHost = element('div', 'html-game-ui__waifu-gallery-host');
-      this.waifuGrid = element('div', 'html-game-ui__waifu-grid');
-      this.waifuGalleryHost.append(this.waifuGrid);
+      this.waifuGalleryHost = element('div', 'html-game-ui__card-gallery-host');
+      this.cardGallery = new CardGallery(this.waifuGalleryHost, { entries: [], category: 'waifus' });
       this.content.append(this.waifuGalleryHost);
       this.renderWaifuCollection();
       return;
@@ -298,7 +297,7 @@ class HtmlPanel {
   }
 
   renderWaifuCollection() {
-    if (!this.waifuGrid) return;
+    if (!this.cardGallery) return;
     const collection = Array.isArray(this.game?.waifuCollection) ? this.game.waifuCollection : [];
     const stacks = new Map();
     for (const acquisition of collection) {
@@ -314,35 +313,18 @@ class HtmlPanel {
       stack.quantity += 1;
       stacks.set(key, stack);
     }
-    const cards = [...stacks.values()];
-    const signature = cards.map(item => `${item.waifuId}:${item.quality}:${item.quantity}:${item.name}`).join('|');
-    if (signature === this.waifuCollectionSignature) return;
-    this.waifuCollectionSignature = signature;
-    this.waifuGrid.replaceChildren();
-    if (!cards.length) {
-      this.waifuGrid.append(element('p', 'html-game-ui__waifu-empty', 'Nenhuma carta obtida ainda.'));
-      return;
-    }
-    for (const stack of cards) {
-      const card = element('div', 'html-game-ui__waifu-tile');
-      card.setAttribute('aria-label', `${stack.name}, qualidade ${stack.quality}, quantidade ${stack.quantity}`);
-      const image = element('img', 'html-game-ui__waifu-image');
-      image.src = asset(WAIFU_CARD_ASSETS[stack.waifuId]);
-      image.alt = 'Carta original de ' + stack.name;
-      image.draggable = false;
-      image.addEventListener('error', () => {
-        card.replaceChildren(element('span', 'html-game-ui__waifu-error', 'Falha ao carregar a carta.'));
-      }, { once: true });
-      card.append(image);
-      if (stack.quantity > 1) {
-        const count = element('span', 'html-game-ui__waifu-stack-count', String(stack.quantity));
-        count.setAttribute('aria-label', `${stack.quantity} cartas nesta pilha`);
-        card.append(count);
-      }
-      const caption = element('span', 'html-game-ui__waifu-name', stack.name);
-      card.append(caption);
-      this.waifuGrid.append(card);
-    }
+    const cards = [...stacks.values()].map(stack => {
+      const definition = WAIFU_CATALOG.find(item => item.id === stack.waifuId);
+      return definition ? {
+        ...definition,
+        id: `${stack.waifuId}:${stack.quality}`,
+        category: 'waifu',
+        quantity: stack.quantity,
+        quality: stack.quality,
+        name: stack.name || definition.name
+      } : null;
+    }).filter(Boolean);
+    this.cardGallery.setEntries(cards);
   }
 
   buildProfile() {
@@ -518,6 +500,14 @@ class HtmlPanel {
 
   handleBack() {
     if (this.key === 'bestiary' && this.waifuSlot !== null) { this.owner.goBackPanel(); return; }
+    if (this.key === 'waifus') {
+      if (this.cardGallery?.backToGallery()) {
+        this.updateBackButton();
+        return;
+      }
+      this.owner.goBackPanel();
+      return;
+    }
     if (this.key === 'bestiary') {
       if (this.cardGallery?.backToGallery()) {
         this.updateBackButton();
@@ -541,6 +531,8 @@ class HtmlPanel {
     let direction = '‹';
     if (this.key === 'bestiary' && this.waifuSlot !== null) {
       label = 'Voltar ao equipamento';
+    } else if (this.key === 'waifus') {
+      label = this.cardGallery?.page === 'detail' ? 'Voltar à coleção de waifus' : 'Voltar ao menu';
     } else if (this.key === 'bestiary') {
       if (this.cardGallery?.page === 'detail' || this.cardGallery?.category === 'bosses') {
         label = this.cardGallery.page === 'detail' ? 'Voltar à galeria' : 'Voltar aos monstros';

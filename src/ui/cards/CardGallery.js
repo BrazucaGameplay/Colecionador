@@ -19,22 +19,54 @@ function button(label, className, onClick) {
   const value = node('button', className, label);
   value.type = 'button';
   value.setAttribute('aria-label', label);
-  value.addEventListener('click', onClick);
+  if (onClick) value.addEventListener('click', onClick);
   return value;
 }
+function passiveValue(passive) {
+  const effect = passive?.effect;
+  if (!effect) return '';
+  const label = STAT_LABELS[effect.stat] || effect.stat;
+  const amount = Number(effect.value);
+  const suffix = effect.mode === 'percent' ? '%' : '';
+  return `${label} +${amount}${suffix}`;
+}
 
-/** Galeria reutilizável: só definições registradas podem aparecer. */
+/** Galeria visual compartilhada; catálogo e regras de domínio permanecem externos. */
 export default class CardGallery {
-  constructor(container, { catalog = getBestiaryCatalog() } = {}) {
+  constructor(container, { catalog = getBestiaryCatalog(), entries = null, category = 'monsters' } = {}) {
     this.container = container;
     this.gallery = node('div', 'html-game-ui__card-gallery');
     this.container.replaceChildren(this.gallery);
     this.catalog = catalog;
-    this.category = 'monsters';
+    this.entries = Array.isArray(entries) ? entries : null;
+    this.category = category;
     this.selected = null;
     this.flipped = false;
     this.page = 'gallery';
     this.render();
+  }
+
+  getEntries() {
+    return this.entries || this.catalog?.[this.category] || [];
+  }
+
+  setEntries(entries) {
+    const next = Array.isArray(entries) ? entries : [];
+    const signature = next.map(entry => [
+      entry.id, entry.cardAsset, entry.quantity || 1, entry.description || '',
+      (entry.passiveAbilities || []).map(passive => passive.id + ':' + passive.effect?.stat + ':' + passive.effect?.value).join(',')
+    ].join(':')).join('|');
+    if (signature === this.entriesSignature) return false;
+    this.entriesSignature = signature;
+    const selectedId = this.selected?.id;
+    this.entries = next;
+    this.selected = selectedId ? next.find(entry => entry.id === selectedId) || null : null;
+    if (!this.selected) {
+      this.page = 'gallery';
+      this.flipped = false;
+    }
+    this.render();
+    return true;
   }
 
   render(transition = '') {
@@ -56,11 +88,14 @@ export default class CardGallery {
   }
 
   renderGrid() {
-    const entries = this.catalog[this.category] || [];
+    const entries = this.getEntries();
     const grid = node('div', 'html-game-ui__card-grid');
     const visible = entries.filter(entry => entry.cardAsset);
-    if (!visible.length) grid.append(node('p', 'html-game-ui__card-empty',
-      this.category === 'bosses' ? 'Nenhum Boss cadastrado.' : 'Nenhum monstro cadastrado.'));
+    if (!visible.length) {
+      const message = this.category === 'waifus' ? 'Nenhuma carta obtida ainda.' :
+        this.category === 'bosses' ? 'Nenhum Boss cadastrado.' : 'Nenhum monstro cadastrado.';
+      grid.append(node('p', 'html-game-ui__card-empty', message));
+    }
     for (const entry of visible) {
       const card = button(entry.name, 'html-game-ui__card-tile', () => {
         this.selected = entry;
@@ -77,10 +112,27 @@ export default class CardGallery {
         image.remove();
         card.append(node('span', 'html-game-ui__card-error', 'Falha ao carregar a carta'));
       }, { once: true });
-      card.append(image, node('span', 'html-game-ui__card-name', entry.name));
+      card.append(image);
+      if (entry.quantity > 1) {
+        const count = node('span', 'html-game-ui__card-quantity', String(entry.quantity));
+        count.setAttribute('aria-label', `${entry.quantity} cartas nesta pilha`);
+        card.append(count);
+      }
+      card.append(node('span', 'html-game-ui__card-name', entry.name));
       grid.append(card);
     }
     this.gallery.append(grid);
+  }
+
+  setFlipped(value) {
+    this.flipped = Boolean(value);
+    const flip = this.gallery?.querySelector('.html-game-ui__card-flip');
+    if (!flip) return;
+    flip.className = 'html-game-ui__card-flip' + (this.flipped ? ' is-flipped' : '');
+    flip.setAttribute('aria-pressed', String(this.flipped));
+    flip.setAttribute('aria-label', this.flipped
+      ? 'Mostrar frente da carta de ' + this.selected?.name
+      : 'Mostrar verso da carta de ' + this.selected?.name);
   }
 
   renderDetail() {
@@ -90,19 +142,34 @@ export default class CardGallery {
       this.render();
       return;
     }
-
     const detail = node('div', 'html-game-ui__card-detail');
-    const flip = button('Virar carta de ' + entry.name,
-      'html-game-ui__card-flip' + (this.flipped ? ' is-flipped' : ''), () => {
-        this.flipped = !this.flipped;
-        flip.className = 'html-game-ui__card-flip' + (this.flipped ? ' is-flipped' : '');
-        flip.setAttribute('aria-pressed', String(this.flipped));
-        flip.setAttribute('aria-label', this.flipped
-          ? 'Mostrar frente da carta de ' + entry.name
-          : 'Mostrar status no verso da carta de ' + entry.name);
-      });
+    const flip = button('Virar carta de ' + entry.name, 'html-game-ui__card-flip');
     flip.setAttribute('aria-pressed', 'false');
-    flip.textContent = '';
+    flip.setAttribute('aria-label', 'Mostrar verso da carta de ' + entry.name);
+    flip.addEventListener('pointerdown', event => {
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      flip._cardSwipeStart = { x: event.clientX, y: event.clientY, pointerId: event.pointerId };
+      if (flip.setPointerCapture && event.pointerId !== undefined) {
+        try { flip.setPointerCapture(event.pointerId); } catch { /* captura opcional */ }
+      }
+    });
+    flip.addEventListener('pointerup', event => {
+      const start = flip._cardSwipeStart;
+      flip._cardSwipeStart = null;
+      if (!start || (start.pointerId !== undefined && event.pointerId !== start.pointerId)) return;
+      const dx = event.clientX - start.x;
+      const dy = event.clientY - start.y;
+      if (Math.abs(dx) >= 28 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+        this.setFlipped(dx < 0);
+      } else if (Math.abs(dx) < 12 && Math.abs(dy) < 12) {
+        this.setFlipped(!this.flipped);
+      }
+    });
+    flip.addEventListener('pointercancel', () => { flip._cardSwipeStart = null; });
+    // A ativação por teclado mantém a mesma ação sem duplicar o gesto de ponteiro.
+    flip.addEventListener('click', event => {
+      if (event.detail === 0 || event.detail === undefined) this.setFlipped(!this.flipped);
+    });
 
     const inner = node('div', 'html-game-ui__card-flip-inner');
     const front = node('div', 'html-game-ui__card-face html-game-ui__card-face--front');
@@ -118,19 +185,54 @@ export default class CardGallery {
 
     const back = node('div', 'html-game-ui__card-face html-game-ui__card-face--back');
     back.append(node('span', 'html-game-ui__card-detail-title', entry.name));
-    back.append(node('span', 'html-game-ui__card-back-subtitle', 'STATUS'));
-    const stats = entry.definition?.stats;
-    const list = node('dl', 'html-game-ui__card-stats');
-    for (const [key, label] of Object.entries(STAT_LABELS)) {
-      if (!stats || !Number.isFinite(stats[key])) continue;
-      list.append(node('dt', '', label), node('dd', '', String(stats[key])));
+    back.append(node('span', 'html-game-ui__card-back-subtitle', entry.category === 'waifu' ? 'DESCRIÇÃO' : 'STATUS'));
+
+    if (entry.category === 'waifu') {
+      back.append(node('p', 'html-game-ui__card-description', entry.description || 'Descrição ainda não cadastrada.'));
+      if (entry.passiveAbilities?.length) {
+        back.append(node('span', 'html-game-ui__card-back-section-title', 'PASSIVAS'));
+        const passives = node('div', 'html-game-ui__card-back-list');
+        for (const passive of entry.passiveAbilities) {
+          const item = node('div', 'html-game-ui__card-back-item');
+          item.append(node('strong', '', passiveValue(passive)));
+          item.append(node('span', '', passive.description || passive.name));
+          passives.append(item);
+        }
+        back.append(passives);
+      }
+      if (entry.activeAbility) {
+        const active = node('div', 'html-game-ui__card-back-item');
+        active.append(node('strong', '', 'HABILIDADE ATIVA: ' + entry.activeAbility.name));
+        active.append(node('span', '', entry.activeAbility.description || 'Descrição não cadastrada.'));
+        back.append(active);
+      }
+      if (entry.skin) {
+        const skin = node('div', 'html-game-ui__card-back-item');
+        skin.append(node('strong', '', 'SKIN: ' + entry.skin.name));
+        skin.append(node('span', '', entry.skin.description || 'Skin vinculada à carta.'));
+        back.append(skin);
+      }
+      if (entry.quantity > 1) back.append(node('span', 'html-game-ui__card-back-quantity', 'Quantidade na coleção: ' + entry.quantity));
+    } else {
+      const stats = entry.definition?.stats;
+      const list = node('dl', 'html-game-ui__card-stats');
+      for (const [key, label] of Object.entries(STAT_LABELS)) {
+        if (!stats || !Number.isFinite(stats[key])) continue;
+        list.append(node('dt', '', label), node('dd', '', String(stats[key])));
+      }
+      if (!list.children.length) list.append(node('dt', 'html-game-ui__card-no-stats', 'Status ainda não cadastrado'));
+      back.append(list);
     }
-    if (!list.children.length) list.append(node('dt', 'html-game-ui__card-no-stats', 'Status ainda não cadastrado'));
-    back.append(list);
+
     inner.append(front, back);
     flip.append(inner);
-
     detail.append(flip);
+
+    const hints = node('div', 'html-game-ui__card-detail-hints');
+    hints.setAttribute('aria-hidden', 'true');
+    hints.append(node('span', 'html-game-ui__card-detail-arrow', '‹'));
+    hints.append(node('span', 'html-game-ui__card-detail-arrow', '›'));
+    detail.append(hints, node('span', 'html-game-ui__card-detail-hint-text', 'ARRASTE PARA VIRAR'));
     this.gallery.append(detail);
   }
 
@@ -148,6 +250,7 @@ export default class CardGallery {
     this.container = null;
     this.gallery = null;
     this.catalog = null;
+    this.entries = null;
     this.selected = null;
   }
 }

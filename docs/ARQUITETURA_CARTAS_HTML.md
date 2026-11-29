@@ -1,6 +1,6 @@
 # Arquitetura de cartas HTML
 
-**Status:** Slime integrado como piloto; galeria HTML compartilhada com grade responsiva e carta com frente/verso em rotação no mesmo painel. Boss, waifus e demais monstros permanecem fora do runtime.
+**Status:** Slime integrado ao Bestiário; galeria HTML compartilhada com monstros, Boss e waifus adquiridas. Carta ampliada com frente/verso em rotação 3D e gesto horizontal.
 
 ## Escopo
 Cartas ilustradas de monstros comuns, Boss e waifus usam o mesmo grupo de apresentação HTML. Componente visual, enquadramento, acessibilidade e responsividade são compartilhados; catálogos, status, progressão, descoberta e regras de domínio permanecem separados. O painel HTML se adapta às dimensões intrínsecas da carta.
@@ -27,8 +27,8 @@ IDs estáveis, minúsculos, sem espaços/acentos. Spritesheets de gameplay não 
 ## Navegação aprovada
 1. Galeria em grade responsiva com três colunas e pelo menos duas linhas visíveis em telas mobile; uma carta por definição cadastrada. Não há abas superiores: o botão global circular do rodapé alterna entre Monstros e Boss, com direção contextual. O host de posicionamento é um elemento separado do componente interno da galeria e nunca deve perder sua classe estrutural.
 2. O painel do bestiário usa a moldura vertical já existente para disponibilizar área útil maior. A grade e o painel se adaptam ao viewport, nunca o arquivo da carta.
-3. Toque/clique abre a carta selecionada dentro do mesmo painel; tocar na carta executa rotação 3D horizontal para alternar frente e verso. Não existe uma etapa separada por botão “Ver status”.
-4. O verso apresenta somente os dados reais. Monstros e Boss usam as nove chaves documentadas em `ARQUITETURA_MONSTROS_E_BOSSES.md`. Não inventar valores.
+3. Toque/clique abre a carta selecionada dentro do mesmo painel. Na carta ampliada, arrastar para a esquerda revela o verso e arrastar para a direita retorna à frente; setas laterais indicam o gesto. Toque simples e teclado também alternam os lados. Não existe uma etapa separada por botão “Ver status”.
+4. O verso apresenta somente dados reais. Monstros e Boss usam os status registrados em suas definições. Waifus mostram descrição, até cinco passivas, habilidade ativa e skin do catálogo. Não inventar valores.
 5. O botão global do rodapé restaura a grade quando uma carta está aberta; na grade, alterna categorias. O X global fecha o painel. Não renderizar controles locais duplicados.
 
 ## Implementação
@@ -44,4 +44,4 @@ IDs estáveis, minúsculos, sem espaços/acentos. Spritesheets de gameplay não 
 O procedimento oficial, em cinco etapas, está centralizado em [PROCESSO_ADICIONAR_MONSTRO.md](PROCESSO_ADICIONAR_MONSTRO.md). Slime é a implementação-piloto. A galeria consome as definições cadastradas e não deve receber código específico por espécie.
 
 ## Estado e entrega
-As 11 cartas JPG continuam organizadas em pastas individuais e preservadas sem conversão. Apenas Slime está ligado ao catálogo e à galeria. As outras dez imagens permanecem arquivadas e não são carregadas nem registradas no jogo. O componente compartilhado usa a definição cadastrada como fonte de dados e não faz varredura automática de arquivos.
+As cartas oficiais continuam organizadas em pastas individuais e preservadas sem conversão. O componente compartilhado consome os catálogos de monstros/Boss e o catálogo de waifus, filtrando a coleção do jogador para mostrar somente cartas adquiridas. O verso das waifus deriva diretamente dos dados do catálogo. O componente compartilhado usa a definição cadastrada como fonte de dados e não faz varredura automática de arquivos.

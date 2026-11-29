@@ -544,7 +544,7 @@
 .html-game-ui__panel--bestiary .html-game-ui__panel-content {
   overflow: hidden;
 }
-.html-game-ui__panel--bestiary .html-game-ui__card-gallery-host {
+:is(.html-game-ui__panel--bestiary, .html-game-ui__panel--waifus) .html-game-ui__card-gallery-host {
   position: absolute;
   inset: 14% 11% 18%;
   min-width: 0;
@@ -552,7 +552,7 @@
   overflow: hidden;
   pointer-events: auto;
 }
-.html-game-ui__panel--bestiary .html-game-ui__card-gallery {
+:is(.html-game-ui__panel--bestiary, .html-game-ui__panel--waifus) .html-game-ui__card-gallery {
   position: relative;
   width: 100%;
   height: 100%;
@@ -561,7 +561,7 @@
   display: block;
   overflow: hidden;
 }
-.html-game-ui__panel--bestiary .html-game-ui__card-grid {
+:is(.html-game-ui__panel--bestiary, .html-game-ui__panel--waifus) .html-game-ui__card-grid {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -580,7 +580,7 @@
   padding: 4px;
   scrollbar-width: thin;
 }
-.html-game-ui__panel--bestiary .html-game-ui__card-tile {
+:is(.html-game-ui__panel--bestiary, .html-game-ui__panel--waifus) .html-game-ui__card-tile {
   position: relative;
   width: 100%;
   min-width: 0;
@@ -601,7 +601,7 @@
   font: inherit;
   touch-action: manipulation;
 }
-.html-game-ui__panel--bestiary .html-game-ui__card-image {
+:is(.html-game-ui__panel--bestiary, .html-game-ui__panel--waifus) .html-game-ui__card-image {
   display: block;
   flex: 1 1 auto;
   width: auto;
@@ -645,7 +645,7 @@
   justify-content: center;
   gap: clamp(7px, 1.5dvh, 12px);
 }
-.html-game-ui__panel--bestiary .html-game-ui__card-flip {
+:is(.html-game-ui__panel--bestiary, .html-game-ui__panel--waifus) .html-game-ui__card-flip {
   position: relative;
   display: block;
   width: min(72%, 250px);
@@ -660,17 +660,17 @@
   cursor: pointer;
   touch-action: manipulation;
 }
-.html-game-ui__panel--bestiary .html-game-ui__card-flip-inner {
+:is(.html-game-ui__panel--bestiary, .html-game-ui__panel--waifus) .html-game-ui__card-flip-inner {
   position: absolute;
   inset: 0;
   display: block;
   transform-style: preserve-3d;
   transition: transform 560ms cubic-bezier(.2,.72,.2,1);
 }
-.html-game-ui__panel--bestiary .html-game-ui__card-flip.is-flipped .html-game-ui__card-flip-inner {
+:is(.html-game-ui__panel--bestiary, .html-game-ui__panel--waifus) .html-game-ui__card-flip.is-flipped .html-game-ui__card-flip-inner {
   transform: rotateY(180deg);
 }
-.html-game-ui__panel--bestiary .html-game-ui__card-face {
+:is(.html-game-ui__panel--bestiary, .html-game-ui__panel--waifus) .html-game-ui__card-face {
   position: absolute;
   inset: 0;
   display: flex;
@@ -686,28 +686,28 @@
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
-.html-game-ui__panel--bestiary .html-game-ui__card-face--front {
+:is(.html-game-ui__panel--bestiary, .html-game-ui__panel--waifus) .html-game-ui__card-face--front {
   padding: 5px;
   box-sizing: border-box;
 }
-.html-game-ui__panel--bestiary .html-game-ui__card-face--back {
+:is(.html-game-ui__panel--bestiary, .html-game-ui__panel--waifus) .html-game-ui__card-face--back {
   transform: rotateY(180deg);
   padding: 10px 8px;
   box-sizing: border-box;
 }
-.html-game-ui__panel--bestiary .html-game-ui__card-expanded {
+:is(.html-game-ui__panel--bestiary, .html-game-ui__panel--waifus) .html-game-ui__card-expanded {
   width: auto;
   height: auto;
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
 }
-.html-game-ui__panel--bestiary .html-game-ui__card-back-subtitle {
+:is(.html-game-ui__panel--bestiary, .html-game-ui__panel--waifus) .html-game-ui__card-back-subtitle {
   color: #e8c68d;
   font-size: clamp(10px, 2.6vw, 13px);
   letter-spacing: .18em;
 }
-.html-game-ui__panel--bestiary .html-game-ui__card-stats {
+:is(.html-game-ui__panel--bestiary, .html-game-ui__panel--waifus) .html-game-ui__card-stats {
   width: 100%;
   max-height: 74%;
   box-sizing: border-box;
@@ -728,25 +728,25 @@
   to { opacity: 1; transform: translateX(0); }
 }
 @media (max-height: 620px) {
-  .html-game-ui__panel--bestiary .html-game-ui__card-gallery-host {
+  :is(.html-game-ui__panel--bestiary, .html-game-ui__panel--waifus) .html-game-ui__card-gallery-host {
     inset: 13% 10% 19%;
   }
-  .html-game-ui__panel--bestiary .html-game-ui__card-image {
+  :is(.html-game-ui__panel--bestiary, .html-game-ui__panel--waifus) .html-game-ui__card-image {
     max-height: 18dvh;
   }
   
 }
 @media (prefers-reduced-motion: reduce) {
-  .html-game-ui__panel--bestiary .html-game-ui__card-gallery {
+  :is(.html-game-ui__panel--bestiary, .html-game-ui__panel--waifus) .html-game-ui__card-gallery {
     animation: none !important;
   }
-  .html-game-ui__panel--bestiary .html-game-ui__card-flip-inner {
+  :is(.html-game-ui__panel--bestiary, .html-game-ui__panel--waifus) .html-game-ui__card-flip-inner {
     transition-duration: 1ms;
   }
 }
 
 /* Os controles de navegação pertencem ao painel-base, não a cada tela interna. */
-.html-game-ui__panel--bestiary .html-game-ui__card-gallery-host {
+:is(.html-game-ui__panel--bestiary, .html-game-ui__panel--waifus) .html-game-ui__card-gallery-host {
   position: absolute;
   inset: 14% 11% 18%;
   width: auto;
@@ -756,7 +756,7 @@
   overflow: hidden;
   pointer-events: auto;
 }
-.html-game-ui__panel--bestiary .html-game-ui__card-gallery-host > .html-game-ui__card-gallery {
+:is(.html-game-ui__panel--bestiary, .html-game-ui__panel--waifus) .html-game-ui__card-gallery-host > .html-game-ui__card-gallery {
   position: relative;
   width: 100%;
   height: 100%;
@@ -765,7 +765,7 @@
   display: block;
   overflow: hidden;
 }
-.html-game-ui__panel--bestiary .html-game-ui__card-grid {
+:is(.html-game-ui__panel--bestiary, .html-game-ui__panel--waifus) .html-game-ui__card-grid {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -1328,4 +1328,87 @@
   object-position: center;
   background: transparent;
   pointer-events: none;
+}
+
+/* A coleção de waifus usa a mesma galeria e o mesmo detalhe do Bestiário. */
+.html-game-ui__panel--waifus .html-game-ui__card-gallery-host {
+  position: absolute; inset: 14% 11% 18%; min-width: 0; min-height: 0;
+  overflow: hidden; pointer-events: auto;
+}
+.html-game-ui__panel--waifus .html-game-ui__card-gallery {
+  position: relative; width: 100%; height: 100%; min-width: 0; min-height: 0;
+  display: block; overflow: hidden;
+}
+.html-game-ui__panel--waifus .html-game-ui__card-grid {
+  position: absolute; inset: 0; width: 100%; height: 100%; box-sizing: border-box;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr);
+  align-content: stretch; align-items: stretch; justify-items: stretch;
+  gap: clamp(7px, 1.2dvh, 12px); overflow-x: hidden; overflow-y: auto; padding: 4px;
+  scrollbar-width: thin;
+}
+.html-game-ui__panel--waifus .html-game-ui__card-tile {
+  position: relative; width: 100%; min-width: 0; min-height: 0; height: 100%;
+  box-sizing: border-box; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: clamp(3px, .6dvh, 7px); padding: clamp(3px, .7vw, 7px);
+  overflow: hidden; border: 1px solid rgba(255,211,140,.48); border-radius: 8px;
+  background: rgba(35,8,10,.72); color: #fff0d5; font: inherit; touch-action: manipulation;
+}
+.html-game-ui__panel--waifus .html-game-ui__card-image {
+  display: block; flex: 1 1 auto; width: auto; height: auto; min-width: 0; min-height: 0;
+  max-width: 100%; max-height: min(22dvh, 220px); object-fit: contain; object-position: center;
+}
+.html-game-ui__panel--waifus .html-game-ui__card-flip {
+  touch-action: pan-y;
+}
+.html-game-ui__card-detail { position: relative; width: 100%; }
+.html-game-ui__card-detail-hints {
+  position: absolute; inset: 50% 0 auto; z-index: 3;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0 2%; transform: translateY(-50%); pointer-events: none;
+  color: #ffe6a3; text-shadow: 0 2px 4px #260605, 0 0 10px #f4a52e;
+}
+.html-game-ui__card-detail-arrow {
+  font-family: Georgia, serif; font-size: clamp(36px, 10vw, 52px);
+  line-height: 1; font-weight: 800; opacity: .96;
+}
+.html-game-ui__card-detail-hint-text {
+  color: #ffe6a3; font-size: clamp(8px, 2vw, 10px); letter-spacing: .14em;
+  text-shadow: 0 1px 3px #260605; text-align: center;
+}
+.html-game-ui__card-quantity {
+  position: absolute; top: 5px; right: 5px; z-index: 2;
+  display: grid; place-items: center; min-width: 22px; height: 22px;
+  padding: 0 5px; box-sizing: border-box; border-radius: 999px;
+  border: 1px solid rgba(255,224,165,.9); background: rgba(91,13,17,.96);
+  color: #fff3d8; font-size: 11px; font-weight: 800; pointer-events: none;
+}
+.html-game-ui__card-description {
+  width: 100%; margin: 0; color: #f8e6cf; text-align: center;
+  font-size: clamp(8px, 2.1vw, 11px); line-height: 1.35;
+}
+.html-game-ui__card-back-section-title {
+  color: #e8c68d; font-size: clamp(9px, 2.2vw, 11px);
+  letter-spacing: .14em; font-weight: 800;
+}
+.html-game-ui__card-back-list {
+  width: 100%; display: flex; flex-direction: column; gap: 5px;
+}
+.html-game-ui__card-back-item {
+  width: 100%; display: flex; flex-direction: column; gap: 2px;
+  color: #f8e6cf; font-size: clamp(8px, 2vw, 10px); line-height: 1.25;
+}
+.html-game-ui__card-back-item strong { color: #ffe0a0; font-size: clamp(8px, 2.05vw, 11px); }
+.html-game-ui__card-back-quantity {
+  color: #e8c68d; font-size: clamp(8px, 1.9vw, 10px);
+}
+.html-game-ui__panel--waifus .html-game-ui__card-face--back {
+  justify-content: flex-start; gap: 6px; overflow-y: auto;
+}
+@media (max-height: 620px) {
+  .html-game-ui__panel--waifus .html-game-ui__card-gallery-host { inset: 13% 10% 19%; }
+  .html-game-ui__panel--waifus .html-game-ui__card-image { max-height: 18dvh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .html-game-ui__panel--waifus .html-game-ui__card-flip-inner { transition-duration: 1ms; }
 }

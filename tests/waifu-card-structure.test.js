@@ -7,7 +7,8 @@ import Player from '../src/entities/Player.js';
 test('Donzela Slime segue o contrato de uma habilidade, até cinco passivas e uma skin', () => {
   const slime = WAIFU_CATALOG.find(item => item.id === 'slime-maiden');
   assert.equal(validateWaifuDefinition(slime), true);
-  assert.equal(slime.passiveAbilities.length, 0);
+  assert.equal(slime.passiveAbilities.length, 2);
+  assert.deepEqual(slime.passiveAbilities.map(item => [item.effect.stat,item.effect.mode,item.effect.value]), [['maxHealth','flat',100],['defense','flat',5]]);
   assert.equal(slime.activeAbility.id, 'blue-slime-projectile');
   assert.equal(slime.skin.id, 'slime-skin-transformation');
   const six = Array.from({length:6},(_,i)=>({id:String(i),name:'P',effect:{stat:'attack',mode:'flat',value:1}}));
@@ -22,6 +23,19 @@ test('agregador soma passivas planas, percentuais e escala por nível', () => {
     b:{passiveAbilities:[{effect:{stat:'attack',mode:'flat',value:1}}]}
   };
   assert.deepEqual(aggregatePassiveAbilities(cards,id=>definitions[id]),{attack:{flat:5,percent:5}});
+});
+
+test('passivas da Donzela Slime aplicam +100 de vida máxima e +5 de defesa ao jogador', () => {
+  const modifiers = aggregatePassiveAbilities([{waifuId:'slime-maiden',level:1}]);
+  assert.deepEqual(modifiers,{maxHealth:{flat:100,percent:0},defense:{flat:5,percent:0}});
+  const player = new Player();
+  player.setWaifuPassiveModifiers(modifiers);
+  assert.equal(player.maxHealth,200);
+  assert.equal(player.stats.maxHealth,200);
+  assert.equal(player.stats.defense,5);
+  player.setWaifuPassiveModifiers({});
+  assert.equal(player.maxHealth,100);
+  assert.equal(player.stats.defense,0);
 });
 
 test('Player aplica passivas temporárias sem gravá-las nos atributos-base', () => {

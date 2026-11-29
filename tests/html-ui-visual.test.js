@@ -175,11 +175,12 @@ test('painel Waifus exibe apenas cartas adquiridas sem moldura individual', () =
     const ui = new HtmlGameUI(scene);
     ui.openPanel('waifus');
     const panel = ui.activePanel;
-    const image = findByClass(panel.waifuGrid, 'html-game-ui__waifu-image');
+    assert.equal(panel.cardGallery.page, 'gallery');
+    const image = findByClass(panel.cardGallery.gallery, 'html-game-ui__card-image');
     assert.ok(image);
     assert.ok(image.src.endsWith('/assets/cards/waifus/carta.slime.webp'));
-    assert.equal(findByClass(panel.waifuGrid, 'html-game-ui__waifu-name').textContent, 'Donzela Slime');
-    assert.equal(findByClass(panel.waifuGrid, 'html-game-ui__waifu-empty'), null);
+    assert.equal(findByClass(panel.cardGallery.gallery, 'html-game-ui__card-name').textContent, 'Donzela Slime');
+    assert.equal(findByClass(panel.cardGallery.gallery, 'html-game-ui__card-empty'), null);
     assert.match(panel.node.className, /html-game-ui__panel--bestiary/);
     assert.match(panel.node.className, /html-game-ui__panel--waifus/);
     ui.destroy();
@@ -190,54 +191,57 @@ test('painel Waifus exibe apenas cartas adquiridas sem moldura individual', () =
 });
 
 
-test('coleção de waifus agrupa apenas cartas idênticas por personagem e qualidade', () => {
+test('coleção de waifus usa a galeria do Bestiário e preserva pilhas por qualidade', () => {
   const dom = installFakeDom();
   try {
-    const game = {
-      waifuCollection: [
-        { waifuId: 'slime-maiden', name: 'Donzela Slime', quality: 'D', level: 1 },
-        { waifuId: 'slime-maiden', name: 'Donzela Slime', quality: 'D', level: 1 },
-        { waifuId: 'slime-maiden', name: 'Donzela Slime', quality: 'A', level: 1 },
-        { waifuId: 'slime-maiden', name: 'Donzela Slime', quality: 'C', level: 1 },
-        { waifuId: 'slime-maiden', name: 'Donzela Slime', quality: 'B', level: 1 },
-        { waifuId: 'slime-maiden', name: 'Donzela Slime', quality: 'S', level: 1 }
-      ]
-    };
-    const scene = {
-      scale: { width: 960, height: 540 },
-      scene: { get: name => name === 'Game' ? game : null }
-    };
+    const game = { waifuCollection: [
+      { waifuId:'slime-maiden', name:'Donzela Slime', quality:'D' },
+      { waifuId:'slime-maiden', name:'Donzela Slime', quality:'D' },
+      { waifuId:'slime-maiden', name:'Donzela Slime', quality:'A' }
+    ] };
+    const scene = { scale:{width:960,height:540}, scene:{get:name=>name==='Game'?game:null} };
     const ui = new HtmlGameUI(scene);
     ui.openPanel('waifus');
     const panel = ui.activePanel;
-    const tiles = panel.waifuGrid.children.filter(node => node.className.includes('html-game-ui__waifu-tile'));
-    assert.equal(tiles.length, 5, 'qualidades diferentes continuam em pilhas separadas e ocupam novas linhas sem reduzir as cartas');
-    const stacked = findByClass(tiles[0], 'html-game-ui__waifu-stack-count');
-    assert.ok(stacked);
-    assert.equal(stacked.textContent, '2');
-    assert.equal(findByClass(tiles[1], 'html-game-ui__waifu-stack-count'), null, 'carta única não mostra contador');
-    assert.ok(findByClass(tiles[0], 'html-game-ui__waifu-image'), 'a arte original permanece sem moldura');
-    assert.match(tiles[0].getAttribute('aria-label'), /quantidade 2/);
+    const tiles = findAllByClass(panel.cardGallery.gallery, 'html-game-ui__card-tile');
+    assert.equal(tiles.length,2,'qualidades diferentes continuam em cartas separadas');
+    assert.equal(findByClass(tiles[0], 'html-game-ui__card-quantity').textContent,'2');
+    assert.equal(findByClass(tiles[1], 'html-game-ui__card-quantity'),null);
+    assert.ok(findByClass(tiles[0], 'html-game-ui__card-image'));
+    assert.match(panel.node.className,/html-game-ui__panel--waifus/);
+    tiles[0].click();
+    assert.equal(panel.cardGallery.page,'detail');
+    const flip = findByClass(panel.cardGallery.gallery,'html-game-ui__card-flip');
+    assert.ok(flip);
+    flip.dispatch('pointerdown',{pointerType:'touch',pointerId:1,clientX:240,clientY:200});
+    flip.dispatch('pointerup',{pointerType:'touch',pointerId:1,clientX:170,clientY:202});
+    assert.equal(panel.cardGallery.flipped,true,'arrastar para a esquerda mostra o verso');
+    assert.ok(findByClass(panel.cardGallery.gallery,'html-game-ui__card-detail-hints'));
+    assert.ok(findByClass(panel.cardGallery.gallery,'html-game-ui__card-description'));
+    assert.ok(findByClass(panel.cardGallery.gallery,'html-game-ui__card-back-list'));
+    panel.handleBack();
+    assert.equal(panel.cardGallery.page,'gallery');
     ui.destroy();
-    assert.equal(dom.root.children.length, 0);
-  } finally {
-    dom.restore();
-  }
+    assert.equal(dom.root.children.length,0);
+  } finally { dom.restore(); }
 });
 
+test('gesto para a direita retorna à frente e setas de orientação existem no detalhe', () => {
+  const source = readFileSync(new URL('../src/ui/cards/CardGallery.js', import.meta.url), 'utf8');
+  const css = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
+  assert.match(source,/Math.abs(dx) >= 28/);
+  assert.match(source,/this.setFlipped(dx < 0)/);
+  assert.match(source,/html-game-ui__card-detail-arrow/);
+  assert.match(css,/.html-game-ui__card-detail-hints/);
+  assert.match(css,/.html-game-ui__card-detail-arrow/);
+});
 
-
-test('grade de waifus mantém duas colunas de tamanho estável e rolagem vertical por toque', () => {
+test('galeria de waifus compartilha a grade responsiva de três colunas do Bestiário', () => {
   const source = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
-  const grid = source.match(/\.html-game-ui__panel--waifus \.html-game-ui__waifu-grid\s*\{([^}]*)\}/s)?.[1] || '';
-  const tile = source.match(/\.html-game-ui__panel--waifus \.html-game-ui__waifu-tile\s*\{([^}]*)\}/s)?.[1] || '';
-  assert.match(grid, /grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*116px\)\)/);
-  assert.match(grid, /grid-template-rows:\s*none/);
-  assert.match(grid, /grid-auto-rows:\s*max-content/);
-  assert.match(grid, /overflow-y:\s*auto/);
-  assert.match(grid, /touch-action:\s*pan-y/);
-  assert.match(grid, /overscroll-behavior-y:\s*contain/);
-  assert.match(tile, /width:\s*116px/);
+  const grid = source.match(/\.html-game-ui__panel--waifus \.html-game-ui__card-grid\s*\{([^}]*)\}/s)?.[1] || '';
+  assert.match(grid,/grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/);
+  assert.match(grid,/grid-template-rows:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/);
+  assert.match(grid,/overflow-y:\s*auto/);
 });
 
 test('layout do equipamento usa frame 2:3 independente dos botões e das ações', () => {

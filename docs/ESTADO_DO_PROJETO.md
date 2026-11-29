@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.14.1  
-**Atualizado em:** 29/11/2026 — contrato único de habilidades, passivas e skins das cartas.
+**Versão do código-base consultado:** 2.15.0  
+**Atualizado em:** 29/11/2026 — passivas aprovadas da Donzela Slime e galeria compartilhada de cartas waifu.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -27,10 +27,10 @@
 - **Implementado:** combate de ação, ataque automático, combate de monstros, vida/energia, experiência, níveis e atributos.
 - **Implementado:** Slime como espécie registrada e primeira entrada do bestiário; drops de cartas e coleção persistente.
 - **Implementado:** equipamento de até três cartas, sem duplicar espécie nos espaços.
-- **Implementado:** cada carta suporta uma habilidade automática, até cinco passivas e uma skin. Donzela Slime concede Gosma Azul automática (10 de dano, cooldown de 10 segundos), nenhuma passiva cadastrada e Skin 2 alternável.
+- **Implementado:** cada carta suporta uma habilidade automática, até cinco passivas e uma skin. Donzela Slime concede Gosma Azul automática (10 de dano, cooldown de 10 segundos), passivas Vitalidade Gelatinosa (+100 vida máxima) e Defesa Natural (+5 defesa), e Skin 2 alternável.
 - **Implementado:** Skin 1 como aparência padrão; Skin 2 como forma derivada do estado ativo da habilidade. Desequipar a carta encerra a forma após a Skin 1 ser aplicada.
 - **Parcial:** bestiário apresenta conteúdo Slime, mas descoberta e histórico persistente de encontros ainda não estão completos.
-- **Implementado:** agregação e aplicação de passivas flat/percentuais, com escalonamento opcional por nível; nenhum bônus foi inventado para a Donzela Slime.
+- **Implementado:** agregação e aplicação de passivas flat/percentuais, com escalonamento opcional por nível; Donzela Slime concede +100 de vida máxima e +5 de defesa enquanto equipada.
 - **Planejado:** presentes, evolução das waifus, definição/balanceamento dos efeitos passivos de cada carta, outras espécies e Boss.
 
 ## 4. Arquitetura
@@ -57,11 +57,11 @@
 
 ## 6. Interface e experiência mobile
 
-- **Implementado:** HUD Phaser e interface HTML/CSS para Perfil, menu, coleção, bestiário e equipamento.
-- **Implementado:** Perfil com páginas Personagem, Status e Equipamento de Cartas; seleção de carta adquirida pelo Bestiário.
+- **Implementado:** HUD Phaser e interface HTML/CSS para Perfil, menu, coleção, bestiário e equipamento. Coleção de waifus e Bestiário usam o mesmo componente de galeria e detalhe.
+- **Implementado:** Perfil com páginas Personagem, Status e Equipamento de Cartas; seleção de carta adquirida pelo Bestiário. No painel Waifus, as cartas adquiridas abrem ampliadas e revelam o verso por arraste horizontal, com setas indicativas e descrição/passivas/habilidade/skin.
 - **Implementado:** único botão da Transformação Slime abaixo da carta Donzela Slime no painel Perfil → Cartas Equipadas, exibindo somente `LIGADO` ou `DESLIGADO`; o nome da habilidade permanece no rótulo acessível do botão. Não existe atalho de transformação na HUD.
 - **Implementado:** o botão mantém o mesmo elemento e listener durante as atualizações periódicas da HUD; texto curto (`LIGADO`/`DESLIGADO`), estado acessível e bloqueio por morte são atualizados sem desmontá-lo.
-- **Pendente de validação física:** conferir no Android a posição final, toque, ativação/desativação, persistência, restauração e desequipamento durante movimento e combate; confirmar visualmente que a Skin 1 mantém o tamanho original e que a Skin 2 conserva sua calibração aprovada.
+- **Validado pelo usuário no Android:** aplicação e remoção das passivas da carta ao equipar/desequipar (aprovação comunicada em 29/11/2026).
 
 ## 7. Build e publicação
 
@@ -78,11 +78,11 @@
 
 ## 9. Próximas prioridades
 
-1. Validar no Android a aplicação e remoção de passivas ao equipar/desequipar; a Donzela Slime não possui bônus passivos cadastrados.
+1. Validar no Android a nova apresentação frente/verso das cartas waifu, incluindo gesto de arraste e setas.
 2. Confirmar o workflow e a publicação do commit atual.
 3. Revisar a configuração de descarte de IP no projeto PostHog realmente usado pela produção e concluir a avaliação LGPD.
 4. Gerar e validar APK antes da publicação na Google Play.
-5. Completar bestiário persistente, conteúdo de monstros/Boss, presentes, evolução e definir valores de passivas para cada carta.
+5. Completar bestiário persistente, conteúdo de monstros/Boss, presentes, evolução e definir valores de passivas para as demais cartas.
 6. Planejar novas ilhas somente com assets e critérios de transição aprovados.
 
 ## Documentos relacionados
