@@ -325,26 +325,44 @@ class HtmlPanel {
 
     this.statsPage = element('div', 'html-game-ui__stats-page');
     this.summary = this.addText(this.statsPage, 'html-game-ui__profile-summary', '');
+    this.attributesSection = element('section', 'html-game-ui__profile-section html-game-ui__attributes-section');
+    this.addText(this.attributesSection, 'html-game-ui__profile-section-title', 'ATRIBUTOS');
+    this.attributesGrid = element('div', 'html-game-ui__attributes-grid');
     this.statRows = [];
     for (const [key, definition] of Object.entries(STAT_UPGRADES)) {
       const row = element('div', 'html-game-ui__stat-row');
       this.addText(row, 'html-game-ui__stat-label', definition.label);
       const value = this.addText(row, 'html-game-ui__stat-value', '');
       const plus = imageButton('+', UI.button200, () => this.allocateStat(key), 'html-game-ui__plus');
-      row.append(plus);
-      this.statsPage.append(row);
+      row.append(value, plus);
+      this.attributesGrid.append(row);
       this.statRows.push({ key, value, plus });
     }
-    this.derivedStats = element('div', 'html-game-ui__derived-stats');
+    this.attributesSection.append(this.attributesGrid);
+    this.statsPage.append(this.attributesSection);
+
+    this.derivedStats = element('div', 'html-game-ui__derived-groups');
     this.derivedStatValues = {};
-    for (const [key, label] of Object.entries(DERIVED_STAT_LABELS)) {
-      const item = element('div', 'html-game-ui__derived-stat');
-      this.addText(item, 'html-game-ui__derived-stat-label', label);
-      this.derivedStatValues[key] = this.addText(item, 'html-game-ui__derived-stat-value', '');
-      this.derivedStats.append(item);
+    const statGroups = [
+      { title: 'OFENSIVO', keys: ['attack', 'penetration', 'attackSpeed', 'skillPower'] },
+      { title: 'DEFENSIVO', keys: ['defense', 'maxHealth', 'healthRegen'] },
+      { title: 'RECURSOS E MOBILIDADE', keys: ['maxEnergy', 'energyRegen', 'movementSpeed'] }
+    ];
+    for (const group of statGroups) {
+      const section = element('section', 'html-game-ui__profile-section html-game-ui__derived-group');
+      this.addText(section, 'html-game-ui__profile-section-title', group.title);
+      const grid = element('div', 'html-game-ui__derived-stats');
+      for (const key of group.keys) {
+        const item = element('div', 'html-game-ui__derived-stat');
+        this.addText(item, 'html-game-ui__derived-stat-label', DERIVED_STAT_LABELS[key]);
+        this.derivedStatValues[key] = this.addText(item, 'html-game-ui__derived-stat-value', '');
+        grid.append(item);
+      }
+      section.append(grid);
+      this.derivedStats.append(section);
     }
     this.statsPage.append(this.derivedStats);
-    this.statsFooter = this.addText(this.statsPage, 'html-game-ui__profile-footer', 'Distribua os pontos nos quatro atributos principais.');
+    this.statsFooter = this.addText(this.statsPage, 'html-game-ui__profile-footer', 'Os atributos definem seus status de combate.');
     this.content.append(this.statsPage);
 
     this.waifuEquipPage = element('div', 'html-game-ui__waifu-equipment-page');

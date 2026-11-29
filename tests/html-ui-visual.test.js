@@ -95,6 +95,12 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
     assert.equal(player.stats.attack, 7);
     assert.equal(player.statPoints, 0);
     assert.equal(saves, 1);
+    assert.equal(findAllByClass(panel.statsPage, 'html-game-ui__profile-section-title').map(node => node.textContent).join('|'),
+      'ATRIBUTOS|OFENSIVO|DEFENSIVO|RECURSOS E MOBILIDADE');
+    assert.equal(findAllByClass(panel.statsPage, 'html-game-ui__derived-stat').length, 10,
+      'os dez status derivados aparecem uma única vez, distribuídos por categoria');
+    assert.equal(findAllByClass(panel.statsPage, 'html-game-ui__stat-row').length, 4,
+      'somente os quatro atributos evolutivos recebem controles de distribuição');
 
     panel.content.dispatch('pointerdown', { pointerType: 'touch', clientX: 320, clientY: 220 });
     panel.content.dispatch('pointerup', { pointerType: 'touch', clientX: 220, clientY: 220 });

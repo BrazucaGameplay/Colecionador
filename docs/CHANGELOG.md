@@ -1,3 +1,11 @@
+## 2.18.6 — reorganizar status do Perfil (29/11/2026)
+
+- Separados os quatro atributos distribuíveis dos dez status derivados.
+- Agrupados os status derivados em Ofensivo, Defensivo e Recursos e Mobilidade.
+- Reorganizado o painel para leitura vertical em Android, com valores alinhados, seções distintas e rolagem interna quando necessária.
+- Mantidos os valores, coeficientes, regras de progressão e passivas existentes.
+- Versão PATCH: 2.18.5 → 2.18.6.
+
 ## 2.18.5 — remover registro provisório obsoleto (29/11/2026)
 
 - Removida a entrada provisória anterior que descrevia coeficientes neutros e compatibilidade com saves antigos, substituída pela implementação final 2.18.0.

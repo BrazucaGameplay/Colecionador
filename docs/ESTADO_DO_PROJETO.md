@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.18.5  
-**Atualizado em:** 29/11/2026 — implementação da estrutura de atributos e status do jogador.
+**Versão do código-base consultado:** 2.18.6  
+**Atualizado em:** 29/11/2026 — reorganização da interface de status no Perfil.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -110,3 +110,9 @@
 - [Arquitetura do mundo por ilhas](ARQUITETURA_DO_MUNDO_POR_ILHAS.md) — direção de expansão.
 - [Processo obrigatório de atualização](PROCESSO_OBRIGATORIO_DE_ATUALIZACAO.md) — versionamento, auditoria e publicação.
 - [Changelog](CHANGELOG.md) — histórico de alterações.
+
+## 9. Interface e experiência mobile — Perfil
+
+- **Implementado:** a página de status separa os quatro atributos distribuíveis dos dez status derivados. Os status derivados são agrupados em Ofensivo, Defensivo e Recursos e Mobilidade.
+- **Implementado:** a página usa fluxo vertical, valores alinhados e rolagem interna para acomodar telas Android menores sem sobreposição com a moldura.
+- **Mantido:** coeficientes, progressão, valores derivados e passivas não foram alterados.
