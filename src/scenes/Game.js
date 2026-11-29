@@ -141,7 +141,7 @@ export default class Game extends Phaser.Scene {
     const travelMs = Math.max(120, Math.hypot(target.x - this.player.x, target.y - this.player.y) / Math.max(1, ability.projectileSpeed) * 1000);
     this.tweens.add({ targets: projectile, x: target.x, y: target.y, duration: travelMs, ease: 'Linear', onComplete: () => {
       projectile.destroy();
-      if (target.alive) this.monsterManager?.damage(target.id, ability.damage, this.time.now, 0);
+      if (target.alive) this.monsterManager?.damage(target.id, ability.damage * this.player.stats.skillPower, this.time.now, 0);
     } });
     return true;
   }
