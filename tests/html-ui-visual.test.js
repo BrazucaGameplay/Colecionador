@@ -198,7 +198,7 @@ test('painel Waifus exibe apenas cartas adquiridas sem nomes ou retângulos exte
     assert.equal(tile.textContent, '', 'tile de waifu não contém nome visível nem texto residual');
     assert.equal(tile.getAttribute('aria-label'), 'Carta de Donzela Slime', 'nome continua acessível por leitor de tela');
     assert.equal(findByClass(panel.cardGallery.gallery, 'html-game-ui__card-empty'), null);
-    assert.match(panel.node.className, /html-game-ui__panel--bestiary/);
+    assert.match(panel.node.className, /html-game-ui__panel--vertical/);
     assert.match(panel.node.className, /html-game-ui__panel--waifus/);
     ui.destroy();
     assert.equal(dom.root.children.length, 0);
@@ -276,7 +276,7 @@ test('layout do equipamento usa frame 2:3 independente dos botões e das ações
   const slot = css.match(/\.html-game-ui__waifu-equip-slot\s*\{([^}]*)\}/s)?.[1] || '';
   const frame = css.match(/\.html-game-ui__waifu-equip-card-frame\s*\{([^}]*)\}/s)?.[1] || '';
   const image = css.match(/\.html-game-ui__waifu-equip-card-frame \.html-game-ui__waifu-equip-card-image\s*\{([^}]*)\}/s)?.[1] || '';
-  const action = css.match(/\.html-game-ui__waifu-equip-card-frame \.html-game-ui__waifu-equip-equip\s*\{([^}]*)\}/s)?.[1] || '';
+  const action = css.match(/\.html-game-ui__waifu-equip-slot > \.html-game-ui__waifu-equip-equip\s*\{([^}]*)\}/s)?.[1] || '';
   const skin = css.match(/\.html-game-ui__waifu-skin-toggle\s*\{([^}]*)\}/s)?.[1] || '';
   assert.match(grid, /grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/);
   assert.match(slot, /display:\s*flex/);
@@ -290,7 +290,7 @@ test('layout do equipamento usa frame 2:3 independente dos botões e das ações
   assert.match(frame, /overflow:\s*hidden/);
   assert.match(image, /position:\s*absolute/);
   assert.match(image, /object-fit:\s*contain/);
-  assert.match(action, /position:\s*absolute/);
+  assert.match(action, /position:\s*relative/);
   assert.match(skin, /position:\s*relative/);
   assert.match(skin, /flex:\s*0 0 auto/);
 });
@@ -317,7 +317,9 @@ test('carta equipada mantém a hierarquia frame > imagem/remover e Skin 2 abaixo
     const frame = findByClass(slot, 'html-game-ui__waifu-equip-card-frame');
     assert.ok(frame);
     assert.ok(findByClass(frame, 'html-game-ui__waifu-equip-card-image'));
-    assert.ok(findByClass(frame, 'html-game-ui__waifu-equip-equip'), 'REMOVER está dentro do frame');
+    const remove = findByClass(slot, 'html-game-ui__waifu-equip-equip');
+    assert.ok(remove, 'REMOVER continua disponível');
+    assert.equal(remove.parentNode, slot, 'REMOVER fica fora da moldura');
     const skin = findByClass(slot, 'html-game-ui__waifu-skin-toggle');
     assert.ok(skin);
     assert.equal(frame.parentNode, slot);
