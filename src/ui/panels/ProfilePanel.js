@@ -120,7 +120,7 @@ export default class ProfilePanel {
     this.summary.setText('Nível ' + player.level + '  •  EXP ' + player.experience +
       '/' + required + '  •  Pontos: ' + player.statPoints);
     for (const row of this.rows) {
-      row.value.setText(STAT_UPGRADES[row.key].format(player.stats[row.key]));
+      row.value.setText(STAT_UPGRADES[row.key].format(player.attributes[row.key]));
       row.plus.setAlpha(player.statPoints > 0 ? 1 : 0.45);
     }
     this.setPage(this.page);
