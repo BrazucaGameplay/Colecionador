@@ -4,6 +4,7 @@ import PanelNavigationHistory from './PanelNavigationHistory.js';
 import { getPanelDefinition } from './core/PanelRegistry.js';
 import { createPanelFrame } from './frames/PanelFrame.js';
 import { STAT_UPGRADES } from '../entities/Player.js';
+import { DERIVED_STAT_LABELS } from '../data/player/PlayerAttributeConfig.js';
 
 const BASE = import.meta.env?.BASE_URL ?? '/';
 const asset = path => BASE + path;
@@ -334,7 +335,16 @@ class HtmlPanel {
       this.statsPage.append(row);
       this.statRows.push({ key, value, plus });
     }
-    this.statsFooter = this.addText(this.statsPage, 'html-game-ui__profile-footer', 'Use os pontos disponíveis para evoluir os atributos.');
+    this.derivedStats = element('div', 'html-game-ui__derived-stats');
+    this.derivedStatValues = {};
+    for (const [key, label] of Object.entries(DERIVED_STAT_LABELS)) {
+      const item = element('div', 'html-game-ui__derived-stat');
+      this.addText(item, 'html-game-ui__derived-stat-label', label);
+      this.derivedStatValues[key] = this.addText(item, 'html-game-ui__derived-stat-value', '');
+      this.derivedStats.append(item);
+    }
+    this.statsPage.append(this.derivedStats);
+    this.statsFooter = this.addText(this.statsPage, 'html-game-ui__profile-footer', 'Distribua os pontos nos quatro atributos principais.');
     this.content.append(this.statsPage);
 
     this.waifuEquipPage = element('div', 'html-game-ui__waifu-equipment-page');
@@ -582,6 +592,14 @@ class HtmlPanel {
     for (const row of this.statRows) {
       row.value.textContent = STAT_UPGRADES[row.key].format(player.attributes[row.key]);
       row.plus.disabled = player.statPoints <= 0;
+    }
+    for (const [key, node] of Object.entries(this.derivedStatValues || {})) {
+      const value = player.stats[key];
+      node.textContent = key === 'skillPower'
+        ? Math.round(value * 100) + '%'
+        : ['attackSpeed', 'movementSpeed'].includes(key)
+          ? value.toFixed(2) + 'x'
+          : Number.isInteger(value) ? String(value) : value.toFixed(1);
     }
   }
 

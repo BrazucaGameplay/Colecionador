@@ -15,7 +15,14 @@ Este arquivo complementa `docs/ESTADO_DO_PROJETO.md` e `docs/CHANGELOG.md`. O es
 - Antes de editar, conferir a versão real na branch de destino. Nunca deduzir a versão pelo histórico da conversa.
 - Ao final, informar a versão anterior, a nova versão e o commit que contém a atualização.
 
-## 2. Recap obrigatório do jogo após cada modificação
+## 2. Prioridade de dados e saves
+
+- **Saves e persistência são a última prioridade de desenvolvimento.** Não criar migrações, compatibilidade retroativa, aliases ou estruturas extras para preservar formatos antigos enquanto o usuário não solicitar explicitamente um sistema de saves em produção.
+- Não presumir que exista progresso de jogador que precise ser preservado. A prioridade é implementar corretamente o modelo atual de gameplay e seus dados em memória.
+- Quando persistência for solicitada, salvar o modelo atual de forma simples e explícita. Compatibilidade com versões anteriores só entra no escopo se houver dados reais em produção e autorização para tratá-los.
+- Não deixar decisões de arquitetura, atributos ou status subordinadas a saves legados.
+
+## 3. Recap obrigatório do jogo após cada modificação
 
 Ao concluir cada conjunto de alterações, produzir um **recap do estado integral do jogo**, não apenas uma lista do que foi modificado. O recap deve ser atualizado com base no estado real do repositório e cobrir:
 
@@ -35,7 +42,7 @@ Em cada tópico, distinguir claramente:
 
 Não apresentar intenção antiga, memória de conversa ou plano futuro como funcionalidade existente. Se o estado de alguma área não puder ser inspecionado, registrar como não verificado em vez de presumir.
 
-## 3. Auditoria obrigatória de prontidão para atualização
+## 4. Auditoria obrigatória de prontidão para atualização
 
 Depois de cada modificação, fazer uma revisão de ponta a ponta para determinar se o jogo está apto a receber a atualização. Não basta confirmar que o commit foi criado.
 
@@ -56,7 +63,7 @@ Verificar, conforme aplicável:
 
 Sempre comparar as expectativas do código e dos workflows com os arquivos que realmente existem na branch. Não manter validações que exijam assets antigos, nem remover verificações válidas apenas para fazer o pipeline passar.
 
-## 4. Corrigir divergências que bloqueiem a atualização
+## 5. Corrigir divergências que bloqueiem a atualização
 
 - Se a auditoria encontrar uma divergência que impeça ou comprometa o build, a publicação, o carregamento dos assets ou a atualização do jogo, investigar a causa raiz e corrigir no mesmo ciclo de trabalho, desde que a correção seja segura e esteja dentro do escopo.
 - Após cada correção adicional, incrementar a versão novamente, pois houve uma nova modificação efetiva.
@@ -65,7 +72,7 @@ Sempre comparar as expectativas do código e dos workflows com os arquivos que r
 - Não apagar dados, assets, histórico ou publicações sem comprovar a necessidade e avaliar os impactos.
 - Se uma correção depender de ação externa, permissão, segredo, serviço indisponível ou teste físico que não possa ser realizado, não declarar prontidão total. Informar precisamente o bloqueio e o que ainda precisa ser validado.
 
-## 5. Critérios para declarar a atualização pronta
+## 6. Critérios para declarar a atualização pronta
 
 Usar estes estados no relatório final:
 
@@ -75,7 +82,7 @@ Usar estes estados no relatório final:
 
 Um workflow antigo, iniciado antes do commit mais recente, não valida a alteração atual. Confirmar sempre que a execução verificada corresponde ao commit que contém a versão e as modificações finais.
 
-## 6. Formato obrigatório do encerramento de cada tarefa
+## 7. Formato obrigatório do encerramento de cada tarefa
 
 Ao terminar cada solicitação de modificação, apresentar:
 
@@ -87,11 +94,11 @@ Ao terminar cada solicitação de modificação, apresentar:
 6. **Publicação:** estado do commit e do workflow correspondente, distinguindo pronto, publicado e confirmado ou bloqueado/não confirmado.
 7. **Pendências:** somente o que realmente falta, incluindo testes que dependem do aparelho ou de serviço externo.
 
-## 7. Princípio de execução
+## 8. Princípio de execução
 
 O objetivo é que cada alteração deixe o repositório coerente, versionado e em condição verificável de atualização. Trabalhar diretamente no GitHub, na branch correta, respeitando o estado real dos arquivos. Não pedir ao usuário para executar tarefas técnicas que possam ser realizadas com as ferramentas disponíveis. Não alegar que executou build, testes, auditoria ou publicação sem evidência concreta.
 
-## 8. Simplicidade e solução orientada à causa
+## 9. Simplicidade e solução orientada à causa
 
 Princípio obrigatório: **resolver o problema da forma mais simples que preserve a arquitetura existente e produza o resultado correto**. Não transformar uma alteração simples de conteúdo ou asset em uma nova camada de código.
 
@@ -111,7 +118,7 @@ Regras de decisão:
 - Antes de editar, identificar a causa, a menor solução suficiente e os impactos. Se a proposta exigir mais complexidade do que o problema, reavaliar.
 - A simplicidade não autoriza mascarar falhas, reduzir validações necessárias ou comprometer qualidade visual, acessibilidade, desempenho ou comportamento.
 
-## 9. Padrão de assets de retrato do Perfil
+## 10. Padrão de assets de retrato do Perfil
 
 O painel vertical atual usa proporção `956:1406`. A área reservada ao retrato ocupa 74% da largura e 66% da altura do painel; portanto, sua proporção calculada é aproximadamente `0,762`, equivalente a `16:21`.
 

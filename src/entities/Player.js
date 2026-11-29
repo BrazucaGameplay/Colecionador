@@ -1,5 +1,5 @@
 import {
-  ATTRIBUTE_KEYS, ATTRIBUTE_SCALING, DEFAULT_PLAYER_ATTRIBUTES, DEFAULT_SKILL_POWER, PLAYER_ATTRIBUTES
+  ATTRIBUTE_KEYS, DEFAULT_PLAYER_ATTRIBUTES, DEFAULT_SKILL_POWER, DERIVED_STAT_LABELS, PLAYER_ATTRIBUTES
 } from '../data/player/PlayerAttributeConfig.js';
 
 export const DEFAULT_PLAYER_STATS = Object.freeze({
@@ -8,46 +8,32 @@ export const DEFAULT_PLAYER_STATS = Object.freeze({
 });
 
 export const STAT_UPGRADES = Object.freeze(Object.fromEntries(ATTRIBUTE_KEYS.map(key => [
-  key, { label: PLAYER_ATTRIBUTES[key].label, format: value => String(value) }
+  key, { label: PLAYER_ATTRIBUTES[key].label, description: PLAYER_ATTRIBUTES[key].description, format: value => String(value) }
 ])));
 
-const LEGACY_ATTRIBUTE_ALIASES = Object.freeze({
-  attack: 'strength', penetration: 'strength', defense: 'vitality',
-  maxHealth: 'vitality', healthRegen: 'vitality', maxEnergy: 'vitality',
-  attackSpeed: 'agility', movementSpeed: 'agility', energyRegen: 'innerPower',
-  skillPower: 'innerPower'
-});
-const safe = (value, fallback) => Number.isFinite(Number(value)) ? Math.max(0, Number(value)) : fallback;
+const safe = (value, fallback = 0) => Number.isFinite(Number(value)) ? Math.max(0, Number(value)) : fallback;
 const normalizeAttributes = source => Object.fromEntries(ATTRIBUTE_KEYS.map(key => [
   key, Math.floor(safe(source?.[key], DEFAULT_PLAYER_ATTRIBUTES[key]))
 ]));
 
 export default class Player {
   constructor({ x = 0, y = 0, speed = 220, saveData = null } = {}) {
-    const saved = saveData && typeof saveData === 'object' ? saveData : {};
-    const savedStats = saved.stats && typeof saved.stats === 'object' ? saved.stats : {};
+    const initial = saveData && typeof saveData === 'object' ? saveData : {};
     this.x = Number(x) || 0;
     this.y = Number(y) || 0;
     this.baseSpeed = safe(speed, 220);
-
-    // stats de saves antigos são preservados como base permanente legada.
-    this.legacyBaseStats = Object.fromEntries(Object.entries(DEFAULT_PLAYER_STATS).map(([key, value]) => [
-      key, key === 'skillPower' && savedStats[key] == null
-        ? DEFAULT_SKILL_POWER
-        : safe(savedStats[key], value)
-    ]));
-    this.attributes = normalizeAttributes(saved.attributes);
+    this.attributes = normalizeAttributes(initial.attributes);
     this.baseStats = this.calculateBaseStats();
     this.waifuPassiveModifiers = {};
     this.stats = { ...this.baseStats };
 
-    this.level = Math.max(1, Math.floor(safe(saved.level, 1)));
-    this.experience = safe(saved.experience, 0);
-    this.statPoints = Math.floor(safe(saved.statPoints, 0));
+    this.level = Math.max(1, Math.floor(safe(initial.level, 1)));
+    this.experience = safe(initial.experience, 0);
+    this.statPoints = Math.floor(safe(initial.statPoints, 0));
     this.maxHealth = this.stats.maxHealth;
     this.maxEnergy = this.stats.maxEnergy;
-    this.health = Math.min(this.maxHealth, safe(saved.health, this.maxHealth));
-    this.energy = Math.min(this.maxEnergy, safe(saved.energy, this.maxEnergy));
+    this.health = Math.min(this.maxHealth, safe(initial.health, this.maxHealth));
+    this.energy = Math.min(this.maxEnergy, safe(initial.energy, this.maxEnergy));
     this.alive = this.health > 0;
     this.moving = false;
     this.inCombatUntil = 0;
@@ -55,11 +41,11 @@ export default class Player {
   }
 
   calculateBaseStats() {
-    const result = { ...this.legacyBaseStats };
-    for (const [attribute, definition] of Object.entries(ATTRIBUTE_SCALING)) {
+    const result = { ...DEFAULT_PLAYER_STATS };
+    for (const [attribute, definition] of Object.entries(PLAYER_ATTRIBUTES)) {
       const points = this.attributes[attribute] || 0;
       for (const [stat, perPoint] of Object.entries(definition.effects)) {
-        result[stat] = (result[stat] ?? 0) + points * perPoint;
+        result[stat] += points * perPoint;
       }
     }
     return result;
@@ -90,8 +76,8 @@ export default class Player {
 
   takeDamage(amount = 1, now = 0, penetration = 0) {
     if (!this.alive) return { applied: 0, health: this.health, dead: true };
-    const effectiveDefense = Math.max(0, this.stats.defense - Math.max(0, safe(penetration, 0)));
-    const applied = Math.max(0, safe(amount, 0) - effectiveDefense);
+    const effectiveDefense = Math.max(0, this.stats.defense - Math.max(0, safe(penetration)));
+    const applied = Math.max(0, safe(amount) - effectiveDefense);
     if (!applied) return { applied: 0, health: this.health, dead: false };
     this.markCombat(now);
     this.health = Math.max(0, this.health - applied);
@@ -100,38 +86,32 @@ export default class Player {
   }
 
   restoreHealth(amount = this.maxHealth) {
-    this.health = Math.min(this.maxHealth, this.health + safe(amount, 0));
+    this.health = Math.min(this.maxHealth, this.health + safe(amount));
     this.alive = this.health > 0;
     return this.health;
   }
   restoreEnergy(amount = this.maxEnergy) {
-    this.energy = Math.min(this.maxEnergy, this.energy + safe(amount, 0));
+    this.energy = Math.min(this.maxEnergy, this.energy + safe(amount));
     return this.energy;
   }
   spendEnergy(amount = 0) {
-    amount = safe(amount, 0);
+    amount = safe(amount);
     if (this.energy < amount) return false;
     this.energy -= amount;
     return true;
   }
   getAttackDamage(defense = 0) {
-    return Math.max(1, Math.floor(this.stats.attack - Math.max(0, safe(defense, 0) - this.stats.penetration)));
+    return Math.max(1, Math.floor(this.stats.attack - Math.max(0, safe(defense) - this.stats.penetration)));
   }
 
   allocateStat(attribute) {
-    const key = ATTRIBUTE_KEYS.includes(attribute) ? attribute : LEGACY_ATTRIBUTE_ALIASES[attribute];
-    if (!key || this.statPoints < 1) return false;
-    const previous = this.calculateBaseStats();
-    this.attributes[key] += 1;
-    this.baseStats = this.calculateBaseStats();
-    this.setWaifuPassiveModifiers(this.waifuPassiveModifiers);
-    if (this.baseStats.maxHealth > previous.maxHealth) {
-      this.health = Math.min(this.maxHealth, this.health + this.baseStats.maxHealth - previous.maxHealth);
-    }
-    if (this.baseStats.maxEnergy > previous.maxEnergy) {
-      this.energy = Math.min(this.maxEnergy, this.energy + this.baseStats.maxEnergy - previous.maxEnergy);
-    }
+    if (!ATTRIBUTE_KEYS.includes(attribute) || this.statPoints < 1) return false;
+    const previousStats = { ...this.stats };
+    this.attributes[attribute] += 1;
     this.statPoints -= 1;
+    this.setWaifuPassiveModifiers(this.waifuPassiveModifiers);
+    this.health = Math.min(this.maxHealth, this.health + Math.max(0, this.stats.maxHealth - previousStats.maxHealth));
+    this.energy = Math.min(this.maxEnergy, this.energy + Math.max(0, this.stats.maxEnergy - previousStats.maxEnergy));
     return true;
   }
 
@@ -146,8 +126,9 @@ export default class Player {
   toSaveData() {
     return {
       level: this.level, experience: this.experience, statPoints: this.statPoints,
-      stats: { ...this.legacyBaseStats }, attributes: { ...this.attributes },
-      health: this.health, energy: this.energy
+      attributes: { ...this.attributes }, health: this.health, energy: this.energy
     };
   }
 }
+
+export { DERIVED_STAT_LABELS };

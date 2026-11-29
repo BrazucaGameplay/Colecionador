@@ -1,3 +1,14 @@
+## 2.18.0 — estrutura de atributos e status do jogador (29/11/2026)
+
+- Implementados os quatro atributos evolutivos: Força, Vitalidade, Agilidade e Poder Interno.
+- Definidos coeficientes iniciais para os dez status derivados, centralizados em `PlayerAttributeConfig.js`.
+- Perfil exibe os quatro atributos distribuíveis e os dez status calculados.
+- Poder da Habilidade começa em 1.0 (100%) e multiplica o dano das habilidades automáticas.
+- Removidos aliases de alocação de status antigos e compatibilidade especial com o formato legado de saves; o modelo usa somente os quatro atributos.
+- Mantidos três pontos por nível e passivas das waifus como modificadores dos status efetivos.
+- Adicionados testes para conversões, multiplicador de habilidade, passivas e alocação.
+- Versão MINOR: 2.17.0 → 2.18.0.
+
 ## Em desenvolvimento — estrutura de atributos do jogador (29/11/2026)
 
 - Introduzidos os quatro atributos evolutivos: Força, Vitalidade, Agilidade e Poder Interno.

@@ -16,7 +16,7 @@ function memoryStorage() {
 test('progresso real do Player e skin selecionada sobrevivem ao ciclo save/load', () => {
   const storage = memoryStorage();
   const player = new Player({ x: 120, y: 240, saveData: { level: 4, experience: 35, statPoints: 2 } });
-  assert.equal(player.allocateStat('attack'), true);
+  assert.equal(player.allocateStat('strength'), true);
   const manager = new SaveManager({ key: SAVE_KEY, storage, now: () => 123456, logger: { warn() {} } });
 
   assert.equal(manager.save({
@@ -32,7 +32,7 @@ test('progresso real do Player e skin selecionada sobrevivem ao ciclo save/load'
   assert.equal(loaded.at, 123456);
   assert.equal(restoredPlayer.level, 4);
   assert.equal(restoredPlayer.experience, 35);
-  assert.equal(restoredPlayer.stats.attack, player.stats.attack);
+  assert.equal(restoredPlayer.attributes.strength, player.attributes.strength);
   assert.equal(restoredPlayer.statPoints, 1);
 });
 

@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.16.5  
-**Atualizado em:** 29/11/2026 — integração das novas molduras e do retrato atualizado da Donzela Slime.
+**Versão do código-base consultado:** 2.18.0  
+**Atualizado em:** 29/11/2026 — implementação da estrutura de atributos e status do jogador.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -40,7 +40,7 @@
 - **Implementado:** sistemas separados para mundo, navegação, câmera, input, movimento, combate, progressão, monstros, waifus, persistência e renderização. A interface HTML possui registro central de painéis, estrutura reutilizável de moldura e configuração compartilhada de grades.
 - **Implementado:** `WaifuAbilitySystem` coordena habilidade automática, agrega passivas e calcula/aplica a skin somente após `syncAppearance()`; `SkinManager` valida/aplica a seleção; `CharacterSpriteRenderer` troca atlas preservando a ação corrente.
 - **Implementado:** `Player.baseStats` mantém atributos permanentes; `Player.stats` contém valores efetivos após passivas. Desequipar remove bônus sem alterar pontos distribuídos.
-- **Implementado:** progressão por quatro atributos evolutivos (Força, Vitalidade, Agilidade e Poder Interno), separados dos dez status derivados. A configuração central mantém os coeficientes neutros até a etapa de balanceamento; Poder da Habilidade inicia em 1.0 e multiplica o dano das habilidades automáticas. Saves anteriores preservam os status existentes e iniciam os novos atributos em zero. Três pontos por nível foram mantidos.
+- **Implementado:** progressão por quatro atributos evolutivos (Força, Vitalidade, Agilidade e Poder Interno), separados dos dez status derivados. Os coeficientes iniciais estão configurados na fonte central de atributos. Poder da Habilidade inicia em 1.0 (100%) e multiplica o dano das habilidades automáticas. Três pontos são concedidos por nível.
 - **Implementado:** `CharacterSpriteAssetLoader` registra os atlas legados da Skin 1 conforme dimensões declaradas nos JSONs (128 × 128) e os atlas Grab3D da Skin 2 conforme seu contrato (384 × 384), sem misturar os formatos.
 - **Implementado:** `CharacterSpriteRenderer` mantém a Skin 1 em 100% da escala-base nos quatro estados e aplica os fatores calibrados (50%/75%) exclusivamente à Skin 2, tanto nas transições quanto no ciclo de atualização.
 - **Implementado:** uma constante `DEFAULT_CHARACTER_SKIN` define a aparência básica. O catálogo da Donzela Slime declara `kind: 'form'` e apenas `skinId`.

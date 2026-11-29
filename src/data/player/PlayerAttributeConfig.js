@@ -1,13 +1,40 @@
 export const PLAYER_ATTRIBUTES = Object.freeze({
-  strength: Object.freeze({ label: 'Força', description: 'Ataque e penetração', effects: Object.freeze({ attack: 0, penetration: 0 }) }),
-  vitality: Object.freeze({ label: 'Vitalidade', description: 'Defesa, vida, recuperação de vida e energia máxima', effects: Object.freeze({ defense: 0, maxHealth: 0, healthRegen: 0, maxEnergy: 0 }) }),
-  agility: Object.freeze({ label: 'Agilidade', description: 'Ataque, velocidade de ataque e movimento', effects: Object.freeze({ attack: 0, attackSpeed: 0, movementSpeed: 0 }) }),
-  innerPower: Object.freeze({ label: 'Poder Interno', description: 'Poder da habilidade e recuperação de energia', effects: Object.freeze({ skillPower: 0, energyRegen: 0 }) })
+  strength: Object.freeze({
+    label: 'Força',
+    description: 'Aumenta Ataque e Penetração.',
+    effects: Object.freeze({ attack: 2, penetration: 1 })
+  }),
+  vitality: Object.freeze({
+    label: 'Vitalidade',
+    description: 'Aumenta Defesa, Vida máxima, Recuperação de vida e Energia máxima.',
+    effects: Object.freeze({ defense: 1, maxHealth: 10, healthRegen: 0.5, maxEnergy: 5 })
+  }),
+  agility: Object.freeze({
+    label: 'Agilidade',
+    description: 'Aumenta Ataque, Velocidade de ataque e Velocidade de movimento.',
+    effects: Object.freeze({ attack: 1, attackSpeed: 0.05, movementSpeed: 0.03 })
+  }),
+  innerPower: Object.freeze({
+    label: 'Poder Interno',
+    description: 'Aumenta Poder da Habilidade e Recuperação de energia.',
+    effects: Object.freeze({ skillPower: 0.1, energyRegen: 0.5 })
+  })
 });
 
 export const ATTRIBUTE_KEYS = Object.freeze(Object.keys(PLAYER_ATTRIBUTES));
 export const DEFAULT_PLAYER_ATTRIBUTES = Object.freeze(Object.fromEntries(ATTRIBUTE_KEYS.map(key => [key, 0])));
 
-// Valores de conversão intencionalmente neutros até a etapa de balanceamento.
-export const ATTRIBUTE_SCALING = PLAYER_ATTRIBUTES;
+export const DERIVED_STAT_LABELS = Object.freeze({
+  attack: 'Ataque',
+  defense: 'Defesa',
+  penetration: 'Penetração',
+  attackSpeed: 'Velocidade de ataque',
+  movementSpeed: 'Velocidade de movimento',
+  maxHealth: 'Vida máxima',
+  maxEnergy: 'Energia máxima',
+  healthRegen: 'Recuperação de vida',
+  energyRegen: 'Recuperação de energia',
+  skillPower: 'Poder da Habilidade'
+});
+
 export const DEFAULT_SKILL_POWER = 1;
