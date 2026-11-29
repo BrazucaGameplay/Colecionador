@@ -26,13 +26,14 @@ export function createWaifuCardArt({ card, imageClass = 'html-game-ui__card-imag
   frame.setAttribute('aria-hidden', 'true');
 
   wrapper.append(image, frame);
-  if (rarity?.symbolAsset) {
+  if (quality.symbolAsset) {
     const symbol = document.createElement('img');
-    symbol.className = 'html-game-ui__waifu-card-rarity';
-    symbol.src = asset(rarity.symbolAsset);
-    symbol.alt = rarity.name;
+    symbol.className = 'html-game-ui__waifu-card-quality-symbol';
+    symbol.src = asset(quality.symbolAsset);
+    symbol.alt = 'Qualidade ' + quality.name;
     symbol.draggable = false;
+    symbol.setAttribute('aria-hidden', 'true');
     wrapper.append(symbol);
   }
-  return { node: wrapper, image, frame, rarity: rarity?.id || null };
+  return { node: wrapper, image, frame, quality: quality.id, rarity: rarity?.id || null };
 }

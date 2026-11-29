@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { WAIFU_CATALOG, validateWaifuDefinition } from '../src/data/waifus/catalog.js';
+import { WAIFU_QUALITIES } from '../src/data/waifus/classification.js';
 import { aggregatePassiveAbilities } from '../src/systems/waifus/WaifuAbilitySystem.js';
 import Player from '../src/entities/Player.js';
 
@@ -51,4 +52,18 @@ test('Player aplica passivas temporárias sem gravá-las nos atributos-base', ()
   player.setWaifuPassiveModifiers({});
   assert.equal(player.stats.attack,5);
   assert.equal(player.stats.maxHealth,100);
+});
+
+test('as cinco qualidades possuem moldura e selo D/C/B/A/S próprios', () => {
+  const expected = {
+    D: ['moldura_pebleia.webp', 'simbolo_raridade_D.webp'],
+    C: ['moldura_nobre.webp', 'simbolo_qualidade_C.webp'],
+    B: ['moldura_dama.webp', 'simbolo_qualidade_B.webp'],
+    A: ['moldura_princesa.webp', 'simbolo_qualidade_A.webp'],
+    S: ['moldura_rainha.webp', 'simbolo_qualidade_S.webp']
+  };
+  for (const [id, [frame, symbol]] of Object.entries(expected)) {
+    assert.ok(WAIFU_QUALITIES[id].frameAsset.endsWith(frame));
+    assert.ok(WAIFU_QUALITIES[id].symbolAsset.endsWith(symbol));
+  }
 });

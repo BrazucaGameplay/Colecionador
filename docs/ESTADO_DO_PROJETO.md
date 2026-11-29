@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.15.5  
-**Atualizado em:** 29/11/2026 — classificação independente de raridade/qualidade e molduras por qualidade.
+**Versão do código-base consultado:** 2.15.6  
+**Atualizado em:** 29/11/2026 — redesign da grade de coleção waifu e selos de qualidade D/C/B/A/S.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -52,13 +52,13 @@
 - **Implementado e validado anteriormente em Android:** quatro animações da Skin 2, oito direções e 12 quadros por direção; essa validação de arte/animação não substitui a validação da nova integração da habilidade.
 - **Implementado:** escala da Skin 2 isolada por ID da skin; Skin 1 preserva sua escala-base sem os multiplicadores da Skin 2. Testes de regressão adicionados; validação visual final no Android ainda depende de aparelho.
 - **Implementado:** retratos WebP `perfilSkin1.webp` nas duas pastas de skin.
-- **Implementado:** assets do Slime em `public/assets/monsters`, carta da Donzela Slime em `public/assets/cards/waifus`, cinco molduras de qualidade em `public/assets/cards/waifus/frames` e assets do mundo/UI em `public/assets`.
-- **Parcial:** as molduras D/C/B/A/S são aplicadas como camada transparente sem alterar a arte original. Os símbolos de raridade N/R/É/L/M ainda não foram fornecidos; os arquivos D/C/B/A/S existentes são selos de qualidade e não são usados como raridade.
+- **Implementado:** assets do Slime em `public/assets/monsters`, carta da Donzela Slime em `public/assets/cards/waifus`, cinco molduras de qualidade e cinco selos D/C/B/A/S em `public/assets/cards/waifus/frames`, além dos assets do mundo/UI em `public/assets`.
+- **Implementado:** as molduras D/C/B/A/S e seus selos correspondentes são aplicados em camadas separadas, sem alterar a arte original. Os selos representam exclusivamente qualidade; raridade permanece como atributo independente.
 - **Preservado nesta atualização:** nenhum asset binário foi alterado.
 
 ## 6. Interface e experiência mobile
 
-- **Implementado:** HUD Phaser e interface HTML/CSS para Perfil, menu, coleção, bestiário e equipamento. As cartas de waifu recebem moldura de qualidade na coleção, detalhe, seleção de equipamento e Perfil; monstros/Boss permanecem sem essas camadas. Coleção de waifus e Bestiário usam o mesmo componente de galeria e detalhe.
+- **Implementado:** HUD Phaser e interface HTML/CSS para Perfil, menu, coleção, bestiário e equipamento. As cartas de waifu recebem moldura e selo de qualidade na coleção, detalhe, seleção de equipamento e Perfil; monstros/Boss permanecem sem essas camadas. A grade da coleção mostra apenas as cartas, sem nomes ou retângulos externos, em uma área ampliada da moldura. Coleção de waifus e Bestiário usam o mesmo componente de galeria e detalhe.
 - **Implementado:** Perfil com páginas Personagem, Status e Equipamento de Cartas; seleção de carta adquirida pelo Bestiário. No painel Waifus, as cartas adquiridas abrem ampliadas e revelam o verso por arraste horizontal, com setas indicativas e descrição/passivas/habilidade/skin; cada passiva apresenta seu nome e efeito uma única vez.
 - **Implementado:** no Perfil → Equipamento de Cartas, os três espaços ficam posicionados acima e sem título redundante; cada carta equipada exibe, em uma área própria abaixo da arte, somente os nomes e valores da habilidade automática e das passivas cadastradas; Gosma Azul mostra dano, recarga e custo de energia, sem texto explicativo. O botão da Transformação Slime permanece abaixo desse bloco, exibindo somente `LIGADO` ou `DESLIGADO`; não existe atalho de transformação na HUD.
 - **Implementado:** o botão mantém o mesmo elemento e listener durante as atualizações periódicas da HUD; texto curto (`LIGADO`/`DESLIGADO`), estado acessível e bloqueio por morte são atualizados sem desmontá-lo.
@@ -79,7 +79,7 @@
 
 ## 9. Próximas prioridades
 
-1. Fornecer os cinco símbolos finais de raridade N/R/É/L/M em `public/assets/cards/waifus/frames/` e validar no Android o encaixe das molduras e símbolos.
+1. Validar no Android o novo tamanho da moldura da coleção e o encaixe dos selos de qualidade D/C/B/A/S.
 2. Confirmar o workflow e a publicação do commit atual.
 3. Revisar a configuração de descarte de IP no projeto PostHog realmente usado pela produção e concluir a avaliação LGPD.
 4. Gerar e validar APK antes da publicação na Google Play.

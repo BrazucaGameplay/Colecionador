@@ -356,8 +356,22 @@ test('camada de moldura usa a qualidade da instância sem alterar a arte origina
     assert.ok(frames[1].src.endsWith('/moldura_rainha.webp'));
     const originals = tiles.map(tile => findByClass(tile, 'html-game-ui__card-image'));
     assert.ok(originals.every(image => image.src.endsWith('/carta.slime.webp')));
-    assert.equal(findByClass(tiles[0], 'html-game-ui__waifu-card-rarity'), null,
-      'não usa os selos D/C/B/A/S como se fossem os símbolos N/R/É/L/M');
+    const seals = tiles.map(tile => findByClass(tile, 'html-game-ui__waifu-card-quality-symbol'));
+    assert.ok(seals.every(Boolean), 'cada carta recebe o selo correspondente à sua qualidade');
+    assert.ok(seals[0].src.endsWith('/simbolo_raridade_D.webp'));
+    assert.ok(seals[1].src.endsWith('/simbolo_qualidade_S.webp'));
     ui.destroy();
   } finally { dom.restore(); }
+});
+
+test('coleção waifu amplia a moldura e remove o retângulo externo das cartas', () => {
+  const css = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
+  const layout = css.slice(css.lastIndexOf('/* Coleção de waifus: somente as cartas'));
+  assert.ok(layout.includes('width: min(620px'));
+  assert.ok(layout.includes('inset: 12% 7% 13%'));
+  assert.ok(layout.includes('border: 0'));
+  assert.ok(layout.includes('background: transparent'));
+  assert.ok(layout.includes('padding: 0'));
+  assert.ok(layout.includes('grid-template-columns: repeat(3, minmax(0, 1fr))'));
+  assert.ok(layout.includes('.html-game-ui__waifu-card-quality-symbol'));
 });

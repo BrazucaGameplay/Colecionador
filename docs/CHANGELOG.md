@@ -1,3 +1,12 @@
+## 2.15.6 — redesign da coleção waifu e selos de qualidade (29/11/2026)
+
+- Grade da coleção passa a exibir somente as cartas: nomes visíveis removidos e nome acessível preservado no botão.
+- Removido o retângulo/botão visual atrás de cada carta; contador de cópias continua sobreposto à carta.
+- Área útil e largura da moldura vertical ampliadas para acomodar a grade 3 × 2 com cartas 2:3 maiores.
+- Integrados os selos de qualidade D/C/B/A/S já existentes, sobrepostos no canto superior esquerdo da moldura correspondente. Raridade continua independente e não usa esses selos.
+- Reaproveitados os assets existentes, sem alterar pixels ou recomprimir arquivos binários.
+- Versão PATCH: 2.15.5 → 2.15.6.
+
 ## 2.15.5 — separar raridade e qualidade e integrar molduras (29/11/2026)
 
 - Raridade passa a ser atributo fixo da definição da waifu; qualidade continua sendo sorteada por aquisição.

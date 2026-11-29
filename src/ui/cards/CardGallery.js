@@ -126,7 +126,7 @@ export default class CardGallery {
         count.setAttribute('aria-label', `${entry.quantity} cartas nesta pilha`);
         card.append(count);
       }
-      card.append(node('span', 'html-game-ui__card-name', entry.name));
+      if (entry.category !== 'waifu') card.append(node('span', 'html-game-ui__card-name', entry.name));
       grid.append(card);
     }
     this.gallery.append(grid);
