@@ -1,3 +1,9 @@
+## 2.15.1 — correção da asserção de gesto da galeria (29/11/2026)
+
+- Corrigido o teste de regressão do arraste horizontal: as expressões literais de JavaScript/CSS são verificadas por inclusão de texto, sem interpretação de metacaracteres de regex.
+- Nenhuma alteração no comportamento da galeria ou no runtime.
+- Versão PATCH: 2.15.0 → 2.15.1.
+
 ## 2.15.0 — passivas da Donzela Slime e galeria compartilhada de cartas waifu (29/11/2026)
 
 - Cadastradas as passivas aprovadas da Donzela Slime: +100 de vida máxima e +5 de defesa. Ambas são aplicadas somente enquanto a carta estiver equipada.

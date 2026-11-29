@@ -229,11 +229,11 @@ test('coleção de waifus usa a galeria do Bestiário e preserva pilhas por qual
 test('gesto para a direita retorna à frente e setas de orientação existem no detalhe', () => {
   const source = readFileSync(new URL('../src/ui/cards/CardGallery.js', import.meta.url), 'utf8');
   const css = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
-  assert.match(source,/Math.abs(dx) >= 28/);
-  assert.match(source,/this.setFlipped(dx < 0)/);
+  assert.ok(source.includes('Math.abs(dx) >= 28'));
+  assert.ok(source.includes('this.setFlipped(dx < 0)'));
   assert.match(source,/html-game-ui__card-detail-arrow/);
-  assert.match(css,/.html-game-ui__card-detail-hints/);
-  assert.match(css,/.html-game-ui__card-detail-arrow/);
+  assert.ok(css.includes('.html-game-ui__card-detail-hints'));
+  assert.ok(css.includes('.html-game-ui__card-detail-arrow'));
 });
 
 test('galeria de waifus compartilha a grade responsiva de três colunas do Bestiário', () => {
