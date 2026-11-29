@@ -1,0 +1,31 @@
+{
+  "name": "colecionador",
+  "version": "2.13.67",
+  "private": true,
+  "type": "module",
+  "packageManager": "npm@11.20.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "android:init": "npx cap add android",
+    "android:open": "npx cap open android",
+    "android:sync": "npm run build && npx cap sync android",
+    "test": "node --test",
+    "prebuild": "node scripts/validate-tree-layout.mjs",
+    "predev": "node scripts/validate-tree-layout.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.6.2",
+    "@capacitor/core": "^8.6.2",
+    "phaser": "^4.2.1",
+    "posthog-js": "^1.455.4"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.6.2",
+    "vite": "^8.3.8"
+  }
+}

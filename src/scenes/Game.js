@@ -1,0 +1,213 @@
+import * as Phaser from 'phaser';
+import Player from '../entities/Player.js';
+import PlayerBodyAdapter from '../entities/PlayerBodyAdapter.js';
+import CharacterSpriteRenderer from '../rendering/characters/CharacterSpriteRenderer.js';
+import { attachPlayerSpriteRegistry } from '../rendering/characters/CharacterSpriteAssetLoader.js';
+import SkinManager from '../rendering/characters/SkinManager.js';
+import MonsterManager from '../systems/monsters/MonsterManager.js';
+import { rollMonsterDrops } from '../systems/monsters/MonsterDropResolver.js';
+import { ISLAND_01_MONSTER_SPAWNS } from '../world/spawn-layout/island-01.js';
+import { SAVE_KEY } from '../core/config/index.js';
+import WorldBootstrap from '../world/WorldBootstrap.js';
+import CameraController from '../systems/camera/CameraController.js';
+import SaveManager from '../systems/persistence/SaveManager.js';
+import GameSystemsBootstrap from '../core/lifecycle/GameSystemsBootstrap.js';
+import WaifuEquipmentManager from '../systems/waifus/WaifuEquipmentManager.js';
+import WaifuAbilitySystem from '../systems/waifus/WaifuAbilitySystem.js';
+
+// Teste de escala: ilha circular com 4096 px de diâmetro.
+
+export default class Game extends Phaser.Scene {
+  constructor() {
+    super('Game');
+  }
+
+  async create() {
+    this.initialized = false;
+    this._shutdownRequested = false;
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, this.shutdown, this);
+    // Preload e Game são cenas distintas. Reanexar os dados registrados ao contexto desta cena.
+    attachPlayerSpriteRegistry(this);
+    this.saveManager = new SaveManager({ key: SAVE_KEY });
+    this.savedProgress = this.saveManager.load();
+    this.score = Math.max(0, Number(this.savedProgress.score) || 0);
+    this.waifuCollection = Array.isArray(this.savedProgress.waifus) ? this.savedProgress.waifus.map((card, index) => ({ ...card, instanceId: card.instanceId || `legacy-${card.waifuId}-${card.obtainedAt || index}` })) : [];
+    this.waifuEquipment = new WaifuEquipmentManager({
+      collection: this.waifuCollection,
+      equippedIds: this.savedProgress.equippedWaifuIds,
+      onChange: () => {
+        // Reconcile the skill against the new equipment before persisting either state.
+        // If reconciliation changes the skill, onStateChange performs the single save.
+        const reconciliation = this.waifuAbilities?.reconcileEquipment();
+        if (reconciliation?.synchronized === false) return;
+        if (!reconciliation?.changed) this.persistProgress();
+      }
+    });
+
+    this.worldBootstrap = new WorldBootstrap(this);
+    const playerSpawn = await this.worldBootstrap.initialize();
+    if (this._shutdownRequested) return;
+
+    // Logical player state remains independent of its visual renderer.
+    this.player = new Player({ x: playerSpawn.x, y: playerSpawn.y, speed: 220, saveData: this.savedProgress.player });
+    this.playerBody = new PlayerBodyAdapter(this, this.player);
+    this.characterRenderer = new CharacterSpriteRenderer(this, {
+      x: playerSpawn.x,
+      y: playerSpawn.y,
+      depthManager: this.depthManager
+    });
+    // SkinManager usa DEFAULT_CHARACTER_SKIN como única fonte da aparência básica.
+    this.skinManager = new SkinManager({
+      assetValidator: id => this.characterRenderer?.isSkinLoaded(id) ?? false,
+      onChange: ({ selectedSkin }) => {
+        const result = this.characterRenderer?.setSkin(selectedSkin);
+        if (!result?.changed) return result || { changed: false, reason: 'renderer-unavailable' };
+        // UI refresh belongs to WaifuAbilitySystem.onStateChange, after the
+        // ability state has committed; do not expose an intermediate state.
+        return result;
+      }
+    });
+    this.waifuAbilities = new WaifuAbilitySystem({
+      equipment: this.waifuEquipment,
+      activeManualAbilityIds: this.savedProgress.activeWaifuAbilityIds,
+      onProjectile: payload => this.launchWaifuProjectile(payload),
+      onSkinChange: ({ skinId }) => this.skinManager.selectSkin(skinId),
+      canToggle: () => this.player?.alive === true,
+      onStateChange: () => {
+        this.persistProgress();
+      }
+    });
+    this.waifuAbilities.restoreManualAbilities();
+
+    this.monsterManager = new MonsterManager(this, {
+      navigation: this.navigation,
+      playerBody: this.playerBody,
+      depthManager: this.depthManager,
+      spawnZones: ISLAND_01_MONSTER_SPAWNS,
+      onKill: ({ monster, experience = 0 } = {}) => {
+        this.score += 1;
+        this.progression.award(this.player, experience);
+        const drops = rollMonsterDrops(monster?.definition?.id);
+        for (const drop of drops) {
+          if (drop.kind !== 'waifu-card') continue;
+          const acquisition = Object.freeze({
+            waifuId: drop.waifuId,
+            name: drop.name,
+            quality: drop.quality,
+            level: 1,
+            obtainedAt: Date.now(),
+            sourceSpeciesId: monster.definition.id,
+            instanceId: `waifu-${crypto.randomUUID()}`
+          });
+          this.waifuCollection.push(acquisition);
+          this.waifuEquipment?.setCollection(this.waifuCollection);
+          this.events.emit('waifu:acquired', acquisition);
+        }
+        this.persistProgress();
+      }
+    });
+
+    this.cameraController = new CameraController(this);
+    this.camera = this.cameraController.initialize(this.characterRenderer.sprite);
+
+    this.gameSystemsBootstrap = new GameSystemsBootstrap(this);
+    this.gameSystemsBootstrap.initialize({
+      player: this.player,
+      characterRenderer: this.characterRenderer,
+      camera: this.camera,
+      cameraController: this.cameraController,
+      monsterManager: this.monsterManager,
+      showLevelUpNotice: level => this.showLevelUpNotice(level),
+      waifuAbilities: this.waifuAbilities
+    });
+
+    // Game permanece ativo enquanto a interface é exibida em cena própria.
+    this.scene.launch('GameUI');
+
+    this._cooldown = 0;
+    this.initialized = true;
+    window.dispatchEvent(new CustomEvent('colecionador:game-ready'));
+  }
+
+  launchWaifuProjectile({ ability, target }) {
+    if (!target?.alive || !this.add || !this.tweens) return false;
+    const projectile = this.add.circle(this.player.x, this.player.y - 18, 7, 0x63d9ed, 1)
+      .setStrokeStyle(2, 0xe7fbff, 1).setDepth(1200);
+    const travelMs = Math.max(120, Math.hypot(target.x - this.player.x, target.y - this.player.y) / Math.max(1, ability.projectileSpeed) * 1000);
+    this.tweens.add({ targets: projectile, x: target.x, y: target.y, duration: travelMs, ease: 'Linear', onComplete: () => {
+      projectile.destroy();
+      if (target.alive) this.monsterManager?.damage(target.id, ability.damage, this.time.now, 0);
+    } });
+    return true;
+  }
+
+  persistProgress() {
+    if (!this.player || !this.saveManager) return false;
+    return this.saveManager.save({score:this.score,player:this.player.toSaveData(),waifus:this.waifuCollection || [],equippedWaifuIds:this.waifuEquipment?.toSaveData() || [],activeWaifuAbilityIds:this.waifuAbilities?.getActiveManualAbilityIds() || []});
+  }
+
+  update(time, delta = 16.67) {
+    if (!this.initialized) return;
+    this.waifuAbilities?.retryPendingAppearanceSync(time);
+    const updateStartedAt = performance.now();
+    if (!this.player?.alive) {
+      this.movement?.clearDestination();
+      if (this.characterRenderer?.activeAction !== 'dying') this.characterRenderer?.playAction('dying');
+    }
+    this.movement?.setPaused(!this.player?.alive);
+    this.combat?.update(this.time.now);
+    this.movement?.update(delta);
+    this.player?.update(delta, this.time.now);
+    this.playerBody?.sync();
+
+    this.characterRenderer?.setTransform(this.player.x, this.player.y);
+    this.characterRenderer?.setMoving(this.player.moving);
+    if (this.player.moving) {
+      this.characterRenderer?.setDirection(this.player.facing.x, this.player.facing.y);
+    }
+    this.characterRenderer?.update(delta, this.camera);
+    this.cameraController?.update(delta);
+
+    if (!this.movement?.destination) this.destinationMarker?.setVisible(false);
+
+    this.monsterManager?.update(this.time.now, delta);
+    this.monsterCombat?.update(this.time.now);
+    this.performanceMonitor?.update(delta, performance.now() - updateStartedAt, this.monsterManager?.metrics);
+    // O renderer do personagem e os objetos do cenário usam a mesma escala de profundidade.
+  }
+
+  showLevelUpNotice(level) {
+    const n = this.add.text(this.scale.width/2,this.scale.height*.22,'NÍVEL '+level+'!',{fontSize:'28px',color:'#fde68a',fontStyle:'bold',stroke:'#422006',strokeThickness:5}).setOrigin(.5).setScrollFactor(0).setDepth(1250);
+    this.tweens.add({targets:n,y:n.y-34,alpha:0,duration:1800,onComplete:()=>n.destroy()});
+  }
+
+  shutdown() {
+    this._shutdownRequested = true;
+    this.initialized = false;
+    this.persistProgress();
+
+    if (this.scene.isActive('GameUI')) this.scene.stop('GameUI');
+    this.cameraController?.destroy();
+    this.cameraController = null;
+    this.camera = null;
+    this.gameSystemsBootstrap?.destroy();
+    this.waifuAbilities?.destroy(); this.waifuAbilities = null;
+    this.waifuEquipment?.destroy(); this.waifuEquipment = null;
+    this.gameSystemsBootstrap = null;
+    this.saveManager = null;
+    this.skinManager?.destroy();
+    this.skinManager = null;
+    this.savedProgress = null;
+    this.uiCamera = null;
+    this.monsterManager?.destroy();
+    this.playerBody?.destroy();
+    this.characterRenderer?.destroy();
+    this.worldBootstrap?.destroy();
+    this.worldBootstrap = null;
+    this.playerBody = null;
+    this.characterRenderer = null;
+    this.player = null;
+    this.uiScene = null;
+    this.monsterManager = null;
+  }
+}

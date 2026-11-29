@@ -1,0 +1,176 @@
+CONQUISTADOR DE WAIFU'S
+PLANO DE ARQUITETURA E DESENVOLVIMENTO
+Documento de princípios técnicos e arquitetura-alvo
+Repositório: BrazucaGameplay/Colecionador
+Branch: main
+
+1. FONTE DE VERDADE
+
+O estado implementado, a stack e as pendências ficam em
+docs/ESTADO_DO_PROJETO.md. O histórico fica em docs/CHANGELOG.md.
+Este documento registra princípios e arquitetura-alvo; não deve repetir
+recaps de versões nem declarar módulos planejados como implementados.
+
+2. STACK APROVADA
+
+- Phaser 4 como runtime do jogo.
+- JavaScript ES modules.
+- Vite para desenvolvimento e build.
+- GitHub Actions e GitHub Pages para CI/publicação web.
+- Capacitor como caminho de empacotamento Android.
+- Assets de personagem e monstros em formatos 2D adequados ao runtime.
+
+Não introduzir Three.js, GLB ou outro motor de renderização no runtime sem
+protótipo comparativo e nova aprovação. O histórico de uso de GLB como fonte
+de animação não é uma dependência do jogo atual.
+
+3. PRINCÍPIOS DE ARQUITETURA
+
+3.1 Responsabilidade única
+Cada módulo deve ter uma responsabilidade verificável. Evitar que Game,
+entidades ou componentes de UI acumulem regras de sistemas independentes.
+
+3.2 Composição explícita
+Cenas coordenam sistemas por APIs públicas. Inicialização, dependências e
+encerramento devem ser explícitos; cada módulo libera listeners, objetos,
+observadores e recursos que criou.
+
+3.3 Entidades e apresentação separadas
+Player e Monster mantêm estado/regras de domínio. Adaptadores conectam
+física e renderização. Renderizadores não decidem regras de combate,
+persistência ou navegação.
+
+3.4 Dados separados das regras
+Catálogos de monstros, skins, animações, itens, habilidades e conteúdo de
+mundo devem ser dados validados, não condicionais espalhadas pelo runtime.
+
+3.5 Persistência centralizada
+SaveManager é o ponto de leitura/gravação. Preservar compatibilidade dos
+saves existentes e introduzir migrações explícitas quando o formato mudar.
+
+3.6 Núcleo do mundo protegido
+Navegação, colisão, geometria e estado do mundo devem ser acessados por
+métodos públicos. Sistemas externos não devem alterar estruturas internas
+da grade ou dos índices espaciais.
+
+3.7 Mudanças incrementais
+Não criar abstrações vazias nem reescrever sistemas estáveis sem evidência.
+Preservar comportamento existente e justificar alterações por requisitos,
+testes ou medições.
+
+3.8 Simplicidade antes de abstrações
+A solução deve ser proporcional ao problema. Antes de criar código, verificar se uma correção direta de asset, dado ou configuração resolve a causa. Não criar ajustadores, exceções por personagem/skin, flags, camadas ou componentes para compensar assets inconsistentes. Preferir padronizar o conteúdo na origem e manter um único caminho compartilhado de apresentação. Abstrações só são justificadas por requisitos reais e recorrentes que não possam ser atendidos com a estrutura existente. Remover mecanismos obsoletos quando uma solução mais simples os substituir.
+
+4. MUNDO
+
+A direção aprovada é um conjunto de ilhas independentes, com somente uma
+ilha ativa como mundo jogável por vez. Pontes e portais são conexões entre
+IDs de ilhas; a troca deve registrar o estado de origem, liberar entidades,
+navegação e listeners da ilha atual, carregar o destino e posicionar o
+jogador no ponto de entrada.
+
+A arquitetura detalhada e seus critérios de aceitação estão em
+docs/ARQUITETURA_DO_MUNDO_POR_ILHAS.md. O catálogo, carregador e transições
+só devem ser implementados quando existir uma segunda ilha real aprovada
+para validar o fluxo completo.
+
+5. CONTROLES E CÂMERA
+
+A experiência-alvo é touch-only:
+- toque curto define destino (tap-to-move);
+- arraste com um dedo movimenta a câmera;
+- pinch com dois dedos altera o zoom;
+- não adicionar joystick virtual nem teclado.
+
+TouchInputController interpreta gestos; MovementSystem navega; CameraController
+controla follow, limites, zoom e viewport. Não misturar essas responsabilidades.
+
+6. PERSONAGENS E ANIMAÇÕES
+
+O estado lógico do Player é independente do renderer. Cada skin utilizável
+deve cumprir o contrato documentado em docs/SISTEMA_DE_SKINS.md: quatro
+estados (idle, running, combat, dying), oito direções, metadados e assets
+validados antes de seleção. A ausência de arte não pode corromper o estado
+lógico do jogador.
+
+7. GAMEPLAY E UI
+
+Combate, progressão, input, monstros e persistência devem permanecer em
+sistemas separados. A UI não deve inventar conteúdo: botões de equipar,
+itens ou vínculos só ficam ativos quando o sistema de domínio correspondente
+existe e fornece dados válidos.
+
+A interface pode combinar Phaser e HTML/CSS. Elementos DOM precisam de
+responsividade, acessibilidade, limpeza de eventos e testes de interação.
+O enquadramento de imagens deve respeitar dimensões intrínsecas, transparência
+e área disponível, sem pressupor proporção fixa. Antes de criar lógica de
+ajuste, padronizar o asset quando a diferença estiver na própria composição.
+
+7.1 PADRÃO DE RETRATOS DO PERFIL
+O painel vertical tem proporção 956:1406 e reserva 74% da largura por 66% da
+altura para o retrato. Essa área resulta em proporção aproximada 0,762 (16:21).
+O padrão recomendado para todas as skins é canvas 1200 × 1575 px (16:21),
+WebP com transparência, personagem centralizado, escala visual consistente e
+margens equilibradas. O arquivo deve chegar pronto para a moldura; não criar
+CSS/JavaScript ou offsets específicos por skin para compensar canvases e
+margens diferentes. O catálogo apenas referencia cada arquivo, e o Perfil usa
+um único componente/estilo compartilhado. Conferir a composição antes da
+substituição; a recomendação não autoriza conversão automática sem inspeção.
+
+8. QUALIDADE E TESTES
+
+Priorizar testes de comportamento:
+- entradas e saídas observáveis de sistemas;
+- movimento, colisões, pathfinding e limites;
+- persistência e compatibilidade de saves;
+- inicialização, interação e limpeza de recursos;
+- seleção de skin e integridade dos atlas;
+- adaptação de imagens e navegação de painéis.
+
+Evitar testes que leem arquivos de produção e procuram nomes de métodos,
+expressões regulares, comentários ou trechos de implementação. Esses testes
+quebram com refatorações que preservam o comportamento. Quando uma fronteira
+de integração não puder ser exercitada em Node, extrair uma função/componente
+puro ou usar um harness de integração real; não substituir teste por regex.
+
+9. CI E PUBLICAÇÃO
+
+O pipeline deve instalar dependências reproduzíveis, executar auditoria,
+testes e build, validar versão e assets efetivamente usados e publicar
+somente após sucesso. Uma execução antiga não valida commit posterior.
+Build web não comprova execução visual ou instalação Android.
+
+10. REFERÊNCIAS
+
+- Phaser 4: https://docs.phaser.io/
+- Phaser Labs: https://labs.phaser.io/
+- Vite: https://vite.dev/
+- Capacitor: https://capacitorjs.com/docs
+
+Consultar documentação da versão efetivamente instalada antes de adotar
+APIs ou padrões de versões anteriores.
+
+
+11. CONTEÚDO HOSTIL: MONSTROS, BOSS E BESTIÁRIO
+
+A especificação detalhada e o estado de implementação ficam em
+docs/ARQUITETURA_MONSTROS_E_BOSSES.md. Não duplicar aqui listas de espécies,
+balanceamento ou caminhos de assets.
+
+Princípios obrigatórios:
+- Monstros comuns são espécies reutilizáveis; instâncias compartilham dados.
+- Boss são entidades únicas com catálogo, IA, habilidades e atividade próprios.
+- Player, Monster e Boss compartilham o mesmo contrato de nove atributos,
+  com estado independente por entidade.
+- Monstros comuns usam quatro direções e ataque básico; Boss usam oito direções
+  e IA/habilidades avançadas.
+- O bestiário apresenta duas categorias derivadas de catálogos estáticos;
+  descoberta e derrotas são estado persistente do jogador.
+- Culling visual não deve ativar simulação. Preservar raios atuais: 2 m combate,
+  10 m perseguição, 30 m ocioso e 50 m ativação visual.
+- Não adicionar conteúdo ou cartas provisórias para preencher catálogos vazios.
+
+A estrutura de dados deve crescer por novas definições, sem condicionais por
+espécie nos managers. Sistemas de Boss, bestiário, renderização e UI só devem
+ser conectados ao runtime quando tiverem comportamento testado, limpeza de
+recursos e assets reais validados.

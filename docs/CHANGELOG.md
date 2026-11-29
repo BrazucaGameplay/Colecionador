@@ -1,0 +1,174 @@
+## 2.13.67 — atualização do estado de publicação e auditoria (28/11/2026)
+
+- Atualizado o estado do projeto para refletir a validação real do pipeline: testes, auditoria de dependências, build, verificações de assets, deploy no GitHub Pages e conferência da versão publicada e da integridade dos arquivos.
+- Registrado que o resultado de cada atualização deve ser consultado pelo SHA exato do commit no workflow correspondente, sem presumir publicação apenas pela existência do commit.
+- Nenhuma alteração de runtime, assets binários, spawn, população, combate ou habilidades.
+- Versão PATCH: 2.13.66 → 2.13.67.
+
+## 2.13.66 — ajuste do cenário de teste de seleção da Skin 1 (28/11/2026)
+
+- Corrigido o cenário do teste de regressão para iniciar com Skin 2 válida no `SkinManager` e validar a seleção da Skin 1 sem que o fallback do construtor deixe a Skin 1 já selecionada.
+- Mantida a verificação explícita de cada JSON, direção e sequência de quadros dos quatro atlas legados.
+- Nenhuma alteração no runtime, assets binários, spawn, população, combate ou habilidades.
+- Versão PATCH: 2.13.65 → 2.13.66.
+
+## 2.13.65 — correção do registro dos atlas legados da Skin 1 (28/11/2026)
+
+- Corrigido o carregador da Skin 1 para interpretar as dimensões declaradas em cada JSON legado (quadros 128 × 128), validar os limites do atlas e registrar as oito direções sem exigir dimensões fixas da Skin 2.
+- Mantido o registro da Skin 2 pelo formato Grab3D (quadros 384 × 384, oito direções e 12 quadros por direção).
+- Reforçado o teste de integração para associar cada animação ao JSON exato do seu atlas e conferir os oito conjuntos direcionais, evitando associação ambígua por quantidade de quadros.
+- Documentado o suporte aos dois formatos de atlas e corrigida a descrição do único controle de transformação, que permanece em Perfil → Cartas Equipadas (não na HUD).
+- Nenhuma alteração em assets binários, spawn, população máxima, distribuição, combate ou regras de habilidades.
+- Versão PATCH: 2.13.64 → 2.13.65.
+
+## 2.13.64 — atualização segura do equipamento sem recriar o botão (28/11/2026)
+
+- Refinada a correção do painel: a atualização periódica verifica a assinatura das cartas equipadas e só reconstrói os slots quando o equipamento realmente muda.
+- O estado visual da transformação é atualizado diretamente nos botões existentes, sem depender de APIs DOM não suportadas pelo ambiente de teste.
+- A atualização periódica também detecta equipar/desequipar cartas e reconstrói os slots somente nesses casos.
+- Versão PATCH: 2.13.63 → 2.13.64.
+
+## 2.13.63 — transformação no painel e botão persistente durante atualizações (28/11/2026)
+
+- Removido o atalho da Transformação Slime da HUD; o único controle fica abaixo da carta que concede a habilidade em Perfil → Cartas Equipadas.
+- Corrigido o layout do espaço equipado para empilhar a carta e seu botão de transformação verticalmente, sem sobreposição com os outros espaços.
+- Corrigida a causa do toque não responder: a atualização periódica da HUD não recria mais o botão de habilidade a cada 100 ms. O elemento e seu listener permanecem montados; apenas texto, estado ativo e disponibilidade são atualizados.
+- Testes de regressão agora acionam o botão real do painel, executam atualizações repetidas e verificam ativação Skin 2, desativação Skin 1 e ausência do botão na HUD.
+- Nenhuma alteração em spawn, população de monstros, combate automático, cooldown da Gosma Azul ou assets.
+- Versão PATCH: 2.13.62 → 2.13.63.
+
+## 2.13.62 — alinhamento da HUD e correção da expectativa visual (28/11/2026)
+
+- Alinhado verticalmente o atalho de transformação ao centro do retrato, usando a mesma geometria responsiva do HUD; evita sobrepor as barras inferiores.
+- O fallback do retrato consulta `DEFAULT_CHARACTER_SKIN`, sem repetir o ID literal da skin padrão.
+- Corrigida a expectativa do teste de UI para respeitar a capitalização original de `ability.name`.
+- Versão PATCH: 2.13.61 → 2.13.62.
+
+## 2.13.61 — aparência derivada do estado da habilidade de forma (28/11/2026)
+
+- Centralizada a transição visual em `WaifuAbilitySystem.syncAppearance()`: ativação, desativação, reconciliação de equipamento e restauração calculam a aparência desejada pelo conjunto de habilidades de forma.
+- O catálogo da Donzela Slime declara `kind: 'form'` e `skinId: 'skin_2'`; `DEFAULT_CHARACTER_SKIN` é a única fonte da aparência básica.
+- Recusa do renderer ou exceção não confirma a mudança de estado. Falhas temporárias de asset na restauração preservam os IDs salvos e permitem nova sincronização; reconciliação não persiste a remoção da habilidade antes de aplicar Skin 1.
+- Toggle bloqueado com protagonista morto. Teste comportamental confirma que o renderer preserva a ação lógica `dying` durante a troca de atlas.
+- Adicionado atalho da Transformação Slime na HUD, próximo ao retrato, visível somente com a carta equipada. O botão do Perfil usa o nome do catálogo.
+- Removidas atualizações redundantes da página de equipamento e gravações duplicadas no fluxo de equipar/desequipar pela interface.
+- Reforçados testes comportamentais com SkinManager real e renderer falso, incluindo rejeição, exceção, asset indisponível, retry e reconciliação.
+- Melhorado o ID de instância de cartas com `crypto.randomUUID()`; listener de SHUTDOWN registrado antes da inicialização assíncrona.
+- Nenhuma alteração em spawn, população de monstros, distribuição, cooldown da Gosma Azul ou assets.
+- Versão PATCH: 2.13.60 → 2.13.61.
+
+## 2.13.60 — integração de monitoramento de erros PostHog (28/11/2026)
+
+- Integrado o SDK oficial posthog-js à inicialização do jogo.
+- Habilitada a captura de erros JavaScript não tratados e rejeições de Promises.
+- Mantidos desativados autocapture de cliques, pageviews, erros de console e gravação de sessões.
+- Configuração por variáveis VITE_POSTHOG_KEY e VITE_POSTHOG_HOST; chave local excluída do Git.
+- Preservados gameplay, spawn, maxAlive, respawn, distribuição e demais sistemas do jogo.
+- Versão PATCH: 2.13.59 → 2.13.60.
+
+## 2.13.59 — transição atômica da transformação Slime (28/11/2026)
+
+- Corrigida a ordem de integração entre equipamento, habilidade e persistência: o conjunto de habilidades é reconciliado primeiro; o save ocorre depois da reconciliação, evitando gravar um estado intermediário em que a carta já foi removida, mas a transformação ainda consta ativa.
+- Removida a atualização duplicada da interface no callback visual do SkinManager. A interface agora é atualizada pelo WaifuAbilitySystem.onStateChange, depois que a skin foi aplicada e o estado da habilidade foi confirmado.
+- Reforçado o teste comportamental para garantir a ordem Skin 2 → habilidade ativa e Skin 1 → habilidade inativa, sem cooldown.
+- Mantidos Skin 1 como padrão, Skin 2 como efeito exclusivo da habilidade manual, o botão no espaço da carta equipada e a restauração ao desequipar/remover a Donzela Slime.
+- Nenhuma alteração em spawn, população de monstros, combate, movimentação, assets ou regras de cooldown da habilidade automática Gosma Azul.
+- Versão PATCH: 2.13.58 → 2.13.59.
+
+## 2.13.58 — restauração integral das regras originais de spawn (28/11/2026)
+
+- Revertida a alteração indevida nos testes que reduzia a população esperada para sete slimes.
+- Confirmado no código-fonte que `src/world/spawn-layout/island-01.js` permanece com `maxAlive: 100`, `spawnIntervalMs: 1000`, `respawnMs: 1000`, `retryMs: 1000`, raio 2010 e população global original. Nenhuma regra ou quantidade de spawn foi alterada.
+- Os testes voltam a validar o limite original de 100 slimes.
+- Versão PATCH: 2.13.57 → 2.13.58.
+
+## 2.13.57 — população de slimes e troca de skin (28/11/2026)
+
+- Corrigido o limite global da população de slimes na ilha: 100 → 7, evitando a saturação visual do mapa por dezenas de monstros simultâneos.
+- A troca manual de skin agora substitui o atlas imediatamente mesmo durante ações contínuas, preservando a animação e evitando que uma transformação fique presa aguardando o fim de um loop.
+- Adicionados testes de regressão para o limite de sete slimes e troca de skin durante ação contínua.
+- Versão PATCH: 2.13.56 → 2.13.57.
+
+## 2.13.56 — validação da integração da transformação manual (28/11/2026)
+
+- Corrigida a expectativa do teste de interface para considerar a persistência do atributo, equipamento e estado da habilidade manual.
+- A suíte anterior encontrou 152/153 testes aprovados; a falha era somente a contagem esperada de gravações no teste, não a execução da habilidade.
+- Versão PATCH: 2.13.55 → 2.13.56.
+
+## 2.13.55 — transformação Skin 2 integrada às habilidades da Donzela Slime (28/11/2026)
+
+- A Skin 1 permanece como aparência básica e padrão de inicialização; o antigo campo salvo `selectedSkin` deixa de controlar a aparência.
+- A Skin 2 passa a ser declarada no catálogo da Donzela Slime como habilidade manual `slime-skin-transformation`, separada da habilidade automática de projétil `blue-slime-projectile`.
+- O botão existente no espaço da carta equipada agora alterna a habilidade manual, sem cooldown. A transformação permanece ativa até o usuário desativá-la.
+- `WaifuAbilitySystem` passa a controlar estado, restauração e validação de habilidades manuais; `SkinManager` e `CharacterSpriteRenderer` ficam responsáveis somente por aplicar a aparência solicitada.
+- Alterações de equipamento notificam o sistema de habilidades. Se a Donzela Slime deixar de estar equipada, a transformação é encerrada e a Skin 1 é restaurada automaticamente.
+- O estado da habilidade manual é persistido em `activeWaifuAbilityIds`; ao carregar, só é restaurado se a carta que concede a habilidade continuar equipada.
+- Removidos os caminhos de seleção independente de Skin 2 do Perfil e o tratamento especial de skin dentro da rotina de desequipar da interface.
+- Adicionados testes de ativação/desativação sem cooldown, persistência/restauração, remoção da carta e invalidação por alteração da coleção.
+- Versão PATCH: 2.13.54 → 2.13.55. A validação física no Android ainda é necessária para confirmar o fluxo visual e o botão na tela real.
+
+## 2.13.54 — isolamento do renderer para testes Node (28/11/2026)
+
+- Removida a importação estática do Phaser em `CharacterSpriteRenderer`; o renderer usa o identificador público do evento `animationcomplete` sem carregar o runtime gráfico durante testes Node.
+- Corrigida a falha da suíte de integração da Skin 02 causada por `ReferenceError: window is not defined` ao importar Phaser fora do navegador.
+- Mantido o comportamento de troca pendente de skin durante combate; a suíte consegue instanciar o renderer sem ambiente DOM.
+- Versão PATCH: 2.13.53 → 2.13.54.
+
+## 2.13.53 — ajuste do mock do teste de troca de skin (28/11/2026)
+
+- Corrigido o mock do sprite no teste de troca pendente para preservar o encadeamento usado pela API do Phaser em `setOrigin().setScale()`.
+- A implementação funcional da troca pendente permanece inalterada.
+- Versão PATCH: 2.13.52 → 2.13.53.
+
+## 2.13.52 — correção da troca de skin ao desequipar a Donzela Slime (28/11/2026)
+
+- Causa identificada: ao remover a carta Donzela Slime, a interface solicitava voltar para Skin Original, mas o renderer recusava a troca enquanto uma ação (por exemplo, Combate) estivesse ativa. O retorno era ignorado e a Skin 2 permanecia visualmente equipada.
+- Corrigido o renderer para guardar a troca solicitada e aplicá-la automaticamente quando a ação terminar ou for cancelada; a seleção e a persistência não ficam presas na Skin 2.
+- Adicionado teste de integração para cobrir a solicitação de troca durante combate e a aplicação após a conclusão da ação.
+- A regra de inicialização permanece: Skin 2 exige a carta Donzela Slime equipada; sem ela, o jogo inicia com Skin Original.
+- Versão PATCH: 2.13.51 → 2.13.52.
+
+## 2.13.51 — documentação da validação final da Skin 02 (28/11/2026)
+
+- Registrada a confirmação do usuário de que Parado, Corrida, Combate e Morte da Skin 02 foram testadas no Android e estão finalizadas.
+- Documentadas as escalas finais: Parado, Corrida e Morte a 50%; Combate a 75% da escala-base.
+- Registradas as decisões técnicas e as abordagens descartadas: mapeamento direcional corrigido, uso dos nomes reais dos frames do JSON, remoção de compensação dupla e descarte da normalização por quadro/pivô recalculado.
+- Atualizados o estado atual do projeto e o contrato do sistema de skins; nenhuma alteração nos sprites foi feita.
+- Versão PATCH: 2.13.50 → 2.13.51.
+
+## 2.13.50 — escala de Combate ajustada para 75% (28/11/2026)
+
+- Ajustada a escala de apresentação da animação Combate da Skin 02 de 70% para 75% da escala-base.
+- Parado, Corrida e Morte permaneceram em 50%.
+- O mesmo fator é aplicado no início da ação e durante a atualização do renderer.
+- Versão PATCH: 2.13.49 → 2.13.50.
+
+## 2.13.49 — escala de Combate ajustada para 70% (28/11/2026)
+
+- Ajustada a escala de Combate de 80% para 70%; as outras três animações permaneceram em 50%.
+- Versão PATCH: 2.13.48 → 2.13.49.
+
+## 2.13.48 — escala de Combate ajustada para 80% (28/11/2026)
+
+- Ajustada a escala de Combate de 85% para 80%; as outras três animações permaneceram em 50%.
+- Versão PATCH: 2.13.47 → 2.13.48.
+
+## 2.13.47 — primeira redução da escala de Combate (28/11/2026)
+
+- Ajustada a escala de Combate de 100% para 85%; as outras três animações permaneceram em 50%.
+- Versão PATCH: 2.13.46 → 2.13.47.
+
+## 2.13.46 — escala inicial reduzida para Parado, Corrida e Morte (28/11/2026)
+
+- Reduzida para 50% da escala-base a exibição das animações Parado, Corrida e Morte da Skin 02, mantendo Combate em 100% como referência.
+- A escala é reaplicada nas transições e durante a atualização do sprite; atlas, quadros, pivôs e direções não foram alterados.
+- Ajuste experimental solicitado pelo usuário; validar visualmente no Android e recalibrar se necessário.
+- Versão PATCH: 2.13.45 → 2.13.46.
+
+## 2.13.45 — teste de integração do mapeamento direcional (28/11/2026)
+
+- O teste de runtime agora verifica os quadros concretos usados nos setores SE e SW, garantindo que o atlas não fique espelhado lateralmente.
+- Versão PATCH: 2.13.44 → 2.13.45.
+
+## 2.13.44 — mapeamento explícito das direções Grab3D (28/11/2026)
+

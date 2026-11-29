@@ -1,0 +1,91 @@
+# Estado atual do projeto
+
+**Projeto:** Conquistador de Waifu's  
+**Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
+**Branch de referência:** `main`  
+**Versão do código-base consultado:** 2.13.67  
+**Atualizado em:** 28/11/2026 — correção dos atlas legados da Skin 1 e atualização do registro de auditoria/publicação.
+
+> Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
+
+## 1. Produto e plataforma
+
+- **Implementado:** RPG de ação 2D com Phaser 4, JavaScript ES Modules e Vite.
+- **Implementado:** aplicação web/PWA configurada para GitHub Pages.
+- **Parcial:** Capacitor 8 está declarado e preparado para empacotamento Android.
+- **Pendente:** APK instalado, testes em aparelho para esta versão e publicação na Google Play.
+
+## 2. Mundo e conteúdo
+
+- **Implementado:** uma ilha jogável de 4096 × 4096, com terreno, oceano, vegetação, objetos independentes, navegação e carregamento.
+- **Implementado:** carregamento do mundo, colisões, profundidade, zonas de spawn e gerenciamento de monstros.
+- **Planejado:** ilhas adicionais, portais, pontes e transições. A arquitetura de expansão não significa que uma segunda ilha esteja jogável.
+
+## 3. Gameplay
+
+- **Implementado:** movimento por toque/destino, arraste de câmera e zoom por pinça; não há joystick virtual.
+- **Implementado:** combate de ação, ataque automático, combate de monstros, vida/energia, experiência, níveis e atributos.
+- **Implementado:** Slime como espécie registrada e primeira entrada do bestiário; drops de cartas e coleção persistente.
+- **Implementado:** equipamento de até três cartas, sem duplicar espécie nos espaços.
+- **Implementado:** Donzela Slime concede Gosma Azul automática (10 de dano, cooldown de 10 segundos) e Transformação Slime manual, sem cooldown.
+- **Implementado:** Skin 1 como aparência padrão; Skin 2 como forma derivada do estado ativo da habilidade. Desequipar a carta encerra a forma após a Skin 1 ser aplicada.
+- **Parcial:** bestiário apresenta conteúdo Slime, mas descoberta e histórico persistente de encontros ainda não estão completos.
+- **Planejado:** presentes, evolução das waifus, passivas com valores aprovados, outras espécies e Boss.
+
+## 4. Arquitetura
+
+- **Implementado:** Phaser 4.2.1, Vite 8.3.8, Node/npm conforme engines e lockfile, Capacitor 8.6.2.
+- **Implementado:** cenas Boot, Preload, Menu, Game e GameUI.
+- **Implementado:** sistemas separados para mundo, navegação, câmera, input, movimento, combate, progressão, monstros, waifus, persistência e renderização.
+- **Implementado:** `WaifuAbilitySystem` calcula a aparência pretendida e confirma o estado somente após `syncAppearance()`; `SkinManager` valida/aplica a seleção; `CharacterSpriteRenderer` troca atlas preservando a ação corrente.
+- **Implementado:** `CharacterSpriteAssetLoader` registra os atlas legados da Skin 1 conforme dimensões declaradas nos JSONs (128 × 128) e os atlas Grab3D da Skin 2 conforme seu contrato (384 × 384), sem misturar os formatos.
+- **Implementado:** uma constante `DEFAULT_CHARACTER_SKIN` define a aparência básica. O catálogo da Donzela Slime declara `kind: 'form'` e apenas `skinId`.
+- **Implementado:** monitoramento de exceções PostHog; autocapture, pageviews automáticos e gravação de sessões permanecem desativados.
+
+## 5. Assets
+
+- **Implementado:** duas skins de protagonista em `public/assets/characters/sprites/skin_01` e `skin_2`, cada uma com atlas PNG/JSON para parado, corrida, combate e morte.
+- **Implementado:** Skin 1 preserva atlas legados com quadros de 128 × 128; Skin 2 usa atlas Grab3D de 4608 × 3072, com quadros de 384 × 384, oito direções e 12 quadros por direção. O carregador trata os formatos separadamente.
+- **Implementado e validado anteriormente em Android:** quatro animações da Skin 2, oito direções e 12 quadros por direção; essa validação de arte/animação não substitui a validação da nova integração da habilidade.
+- **Implementado:** retratos WebP `perfilSkin1.webp` nas duas pastas de skin.
+- **Implementado:** assets do Slime em `public/assets/monsters`, carta da Donzela Slime em `public/assets/cards/waifus` e assets do mundo/UI em `public/assets`.
+- **Preservado nesta atualização:** nenhum asset binário foi alterado.
+
+## 6. Interface e experiência mobile
+
+- **Implementado:** HUD Phaser e interface HTML/CSS para Perfil, menu, coleção, bestiário e equipamento.
+- **Implementado:** Perfil com páginas Personagem, Status e Equipamento de Cartas; seleção de carta adquirida pelo Bestiário.
+- **Implementado:** único botão da Transformação Slime abaixo da carta Donzela Slime no painel Perfil → Cartas Equipadas, com nome vindo de `ability.name`; não existe atalho de transformação na HUD.
+- **Implementado:** o botão mantém o mesmo elemento e listener durante as atualizações periódicas da HUD; texto, estado ativo e bloqueio por morte são atualizados sem desmontá-lo.
+- **Pendente de validação física:** conferir no Android a posição final, toque, ativação/desativação, persistência, restauração e desequipamento durante movimento e combate.
+
+## 7. Build e publicação
+
+- **Implementado:** scripts npm de teste e build Vite; workflow GitHub Actions para validação, testes, build e publicação no GitHub Pages.
+- **Implementado:** workflow `Deploy` no GitHub Actions valida a consistência entre `package.json` e lockfile, instala dependências, executa auditoria, suíte de testes, build Vite e verificações de assets no código-fonte e no `dist`; publica no GitHub Pages e confere a versão exibida e a integridade SHA-256 dos arquivos publicados.
+- **Regra de confirmação:** o estado de cada atualização deve ser confirmado pelo workflow associado ao SHA exato do commit. Um commit sem execução concluída com sucesso não deve ser tratado como publicado.
+- **Pendente:** build Android/APK e validação de instalação.
+
+## 8. Privacidade e dados
+
+- **Implementado no código:** PostHog recebe chave/host por variáveis de ambiente; autocapture, pageviews automáticos e gravação de sessões estão desativados; exceções não tratadas e rejeições de Promise são capturadas.
+- **Auditoria externa:** o projeto PostHog conectado à sessão foi consultado e retornou `anonymize_ips: false`. Isso indica que o projeto não está configurado para descartar IPs dos eventos. Não foi possível confirmar que o projeto conectado é exatamente o destino configurado em `VITE_POSTHOG_KEY`, pois o segredo local não é versionado.
+- **Risco pendente:** conferir o projeto associado à chave de produção e decidir/configurar o descarte de IP. Também é necessário avaliar base legal, transparência/aviso de privacidade, retenção, transferência internacional e atendimento aos direitos dos titulares. A configuração técnica isolada não comprova conformidade com a LGPD.
+
+## 9. Próximas prioridades
+
+1. Validar no Android a habilidade de forma no painel Cartas Equipadas, incluindo toque, morte, combate, reinício e remoção da carta.
+2. Confirmar o workflow e a publicação do commit atual.
+3. Revisar a configuração de descarte de IP no projeto PostHog realmente usado pela produção e concluir a avaliação LGPD.
+4. Gerar e validar APK antes da publicação na Google Play.
+5. Completar bestiário persistente, conteúdo de monstros/Boss, presentes, evolução e passivas conforme os contratos aprovados.
+6. Planejar novas ilhas somente com assets e critérios de transição aprovados.
+
+## Documentos relacionados
+
+- [Sistema de skins](SISTEMA_DE_SKINS.md) — contratos de atlas, forma e sincronização da aparência.
+- [Arquitetura do sistema de waifus](ARQUITETURA_DO_SISTEMA_DE_WAIFUS.md) — coleção, equipamento e habilidades.
+- [Arquitetura de monstros e Boss](ARQUITETURA_MONSTROS_E_BOSSES.md) — contratos de conteúdo e combate.
+- [Arquitetura do mundo por ilhas](ARQUITETURA_DO_MUNDO_POR_ILHAS.md) — direção de expansão.
+- [Processo obrigatório de atualização](PROCESSO_OBRIGATORIO_DE_ATUALIZACAO.md) — versionamento, auditoria e publicação.
+- [Changelog](CHANGELOG.md) — histórico de alterações.

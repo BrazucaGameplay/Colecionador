@@ -1,0 +1,1331 @@
+/* Camada HTML de interface: tipografia legível e coerente com a moldura dourada. */
+.html-game-ui {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  overflow: hidden;
+  font-family: system-ui, "Roboto", "Segoe UI", sans-serif;
+  color: #fff3df;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+.html-game-ui button { font: inherit; color: inherit; }
+.html-game-ui__hud-portrait {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  width: 72px;
+  height: 96px;
+  transform: translateX(-50%);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+.html-game-ui__hud-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: auto;
+  pointer-events: none;
+}
+.html-game-ui__portrait-image { background: transparent; }
+.html-game-ui__shade {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  background: rgba(5, 9, 20, .72);
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+.html-game-ui__panel {
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  pointer-events: auto;
+  overflow: visible;
+  max-width: 100%;
+  max-height: 100%;
+  filter: drop-shadow(0 8px 18px rgba(0,0,0,.42));
+}
+.html-game-ui__panel--vertical {
+  width: min(360px, calc(100vw - 24px), calc((100dvh - 24px) * 956 / 1406));
+  aspect-ratio: 956 / 1406;
+}
+.html-game-ui__panel--wide {
+  width: min(600px, calc(100vw - 24px), calc((100dvh - 24px) * 1383 / 947));
+  aspect-ratio: 1383 / 947;
+}
+.html-game-ui__panel--menu {
+  width: min(560px, calc(100vw - 40px), calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 64px) * 1383 / 947));
+  aspect-ratio: 1383 / 947;
+  max-height: calc(100% - 16px);
+  overflow: visible;
+}
+.html-game-ui__panel--menu .html-game-ui__panel-art {
+  object-fit: contain;
+  object-position: center;
+}
+.html-game-ui__panel-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+}
+.html-game-ui__close {
+  position: absolute;
+  z-index: 5;
+  top: 10.5%;
+  right: 5.5%;
+  width: clamp(42px, 11%, 62px);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+.html-game-ui__close img { width: 100%; height: 100%; display: block; }
+.html-game-ui__panel-back {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  bottom: 9.5%;
+  transform: translateX(-50%);
+  width: clamp(42px, 10%, 56px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  padding: 0 0 4px;
+  border: 1px solid rgba(255,224,160,.88);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #a82b16, #4c0808 72%);
+  box-shadow: 0 0 0 3px rgba(112,46,9,.7), inset 0 0 8px rgba(255,214,117,.55), 0 2px 9px rgba(0,0,0,.55);
+  color: #ffe5a8;
+  font-family: Georgia, serif;
+  font-size: clamp(27px, 7vw, 38px);
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+.html-game-ui__panel-back:focus-visible,
+.html-game-ui__close:focus-visible {
+  outline: 2px solid #fff0bd;
+  outline-offset: 4px;
+}
+.html-game-ui__panel-content { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.html-game-ui__panel-content > * { pointer-events: auto; }
+.html-game-ui__button {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 0 5%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  text-align: center;
+  font-weight: 800;
+  letter-spacing: .035em;
+  line-height: 1.05;
+  text-shadow: 0 1px 2px #35100b, 0 0 5px #35100b;
+}
+.html-game-ui__button > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; z-index: 0; pointer-events: none; }
+.html-game-ui__button > span { position: relative; z-index: 1; }
+.html-game-ui__button:disabled { opacity: .48; cursor: default; }
+.html-game-ui__panel--menu .html-game-ui__menu-grid {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  top: 31%;
+  height: 33%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 6% 7%;
+}
+.html-game-ui__panel--menu .html-game-ui__menu-grid .html-game-ui__button {
+  font-size: clamp(11px, 3.4vw, 17px);
+}
+.html-game-ui__panel--menu .html-game-ui__fps-button {
+  position: absolute;
+  left: 14%;
+  bottom: 17%;
+  width: 20%;
+  height: 6%;
+  padding: 0 4px;
+  border: 1px solid rgba(255,224,160,.82);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(105,24,16,.94), rgba(48,7,9,.96));
+  box-shadow: inset 0 0 7px rgba(255,214,117,.24), 0 2px 5px rgba(0,0,0,.38);
+  color: #ffe5a8;
+  font-size: clamp(9px, 2.3vw, 12px);
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-shadow: 0 1px 2px #35100b;
+}
+.html-game-ui__panel--menu .html-game-ui__fps-button[aria-pressed="true"] {
+  border-color: #fff0bd;
+  box-shadow: inset 0 0 9px rgba(255,214,117,.4), 0 0 6px rgba(255,196,91,.3);
+}
+.html-game-ui__info-title {
+  position: absolute; top: 23%; left: 15%; right: 15%;
+  text-align: center; font-weight: 900; letter-spacing: .09em;
+  font-size: clamp(15px, 4.1vw, 21px); color: #ffe0a0;
+  text-shadow: 0 2px 3px #35100b, 0 0 7px #35100b;
+}
+.html-game-ui__info-status {
+  position: absolute; top: 36%; left: 15%; right: 15%;
+  text-align: center; font-size: clamp(12px, 3.25vw, 16px);
+  font-weight: 800; line-height: 1.3; color: #fff0d5;
+}
+.html-game-ui__info-description {
+  position: absolute; top: 49%; left: 17%; right: 17%;
+  text-align: center; font-size: clamp(11px, 2.9vw, 14px);
+  line-height: 1.5; color: #f8e6cf;
+}
+.html-game-ui__profile-caption {
+  position: absolute; left: 15%; right: 15%; top: 76.5%;
+  text-align: center; font-size: clamp(12px, 3.3vw, 16px);
+  font-weight: 900; letter-spacing: .12em;
+  text-shadow: 0 2px 3px #35100b, 0 0 6px #35100b;
+}
+.html-game-ui__skin-shortcut {
+  position: absolute; left: 29%; width: 42%; top: 79%; height: 5.1%;
+  font-size: clamp(9px, 2.6vw, 13px);
+}
+.html-game-ui__stats-page, .html-game-ui__skins-page { position: absolute; inset: 0; }
+.html-game-ui__profile-summary {
+  position: absolute; left: 14%; right: 14%; top: 26%;
+  display: flex; align-items: center; justify-content: center;
+  min-height: 4.5%; padding: 0 2%;
+  text-align: center; font-size: clamp(11px, 3vw, 14px);
+  font-weight: 800; line-height: 1.35; letter-spacing: .015em;
+  color: #fff0d4; text-shadow: 0 1px 3px #3b0808;
+  font-variant-numeric: tabular-nums;
+}
+.html-game-ui__stat-row {
+  position: absolute; left: 14%; width: 72%; height: 7.2%;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(44px, .38fr) minmax(48px, .3fr);
+  align-items: center; column-gap: 2.5%;
+  padding: 0 1%;
+  font-size: clamp(11px, 3vw, 14px);
+  line-height: 1.2; font-weight: 600;
+  text-shadow: 0 1px 2px rgba(42, 7, 7, .9);
+}
+.html-game-ui__stat-row:nth-child(2) { top: 35%; }
+.html-game-ui__stat-row:nth-child(3) { top: 43.2%; }
+.html-game-ui__stat-row:nth-child(4) { top: 51.4%; }
+.html-game-ui__stat-row:nth-child(5) { top: 59.6%; }
+.html-game-ui__stat-row:nth-child(6) { top: 67.8%; }
+.html-game-ui__stat-label {
+  min-width: 0; overflow-wrap: normal; word-break: normal;
+  color: #fff1df;
+}
+.html-game-ui__stat-value {
+  text-align: right; white-space: nowrap;
+  color: #ffe6b5; font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.html-game-ui__plus { width: 100%; height: 72%; font-size: 16px; }
+.html-game-ui__profile-footer {
+  position: absolute; left: 16%; right: 16%; bottom: 19%;
+  text-align: center; font-size: clamp(9px, 2.45vw, 11px);
+  line-height: 1.4; font-weight: 600; color: #f8e5cb;
+}
+.html-game-ui__skins-heading {
+  position: absolute; top: 24.5%; left: 12%; right: 12%;
+  text-align: center; font-size: clamp(11px, 3vw, 15px);
+  font-weight: 900; letter-spacing: .08em; color: #ffe0a0;
+}
+.html-game-ui__skin-rows {
+  position: absolute; left: 13%; right: 13%; top: 35%; bottom: 20%;
+  display: flex; flex-direction: column; justify-content: space-around; gap: 4%;
+}
+.html-game-ui__skin-row {
+  min-height: 0; display: grid; grid-template-columns: 22% 1fr 1fr 29%;
+  align-items: center; gap: 2%; font-size: clamp(9px, 2.4vw, 12px);
+}
+.html-game-ui__skin-thumb { width: 100%; height: 100%; max-height: 90px; object-fit: contain; }
+.html-game-ui__skin-name { font-weight: 800; line-height: 1.25; }
+.html-game-ui__skin-status { font-size: .82em; color: #f0d5ad; line-height: 1.2; }
+.html-game-ui__equip { width: 100%; height: 38px; font-size: clamp(8px, 2vw, 10px); }
+.html-game-ui__pager {
+  position: absolute; left: 18%; right: 18%; bottom: 11.5%; height: 5%;
+  display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: center; gap: 12%;
+}
+.html-game-ui__pager .html-game-ui__button { height: 100%; font-size: 18px; }
+.html-game-ui__page-indicator {
+  text-align: center; font-size: clamp(10px, 2.7vw, 13px);
+  font-weight: 900; letter-spacing: .04em;
+  font-variant-numeric: tabular-nums;
+}
+[hidden] { display: none !important; }
+
+
+/* Retratos: silhueta real de fallback, separada da arte transparente. */
+.html-game-ui__hud-portrait { overflow: hidden; }
+.html-game-ui__portrait-fallback {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 32%, rgba(236,205,157,.42) 0 19%, transparent 20%),
+    radial-gradient(ellipse at 50% 100%, rgba(236,205,157,.34) 0 43%, transparent 44%);
+  clip-path: inset(4% 8% 0 round 40% 40% 8% 8%);
+}
+.html-game-ui__portrait-fallback[hidden] { display: none !important; }
+.html-game-ui__hud-portrait .html-game-ui__portrait-image {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: transparent;
+}
+.html-game-ui__skin-thumb-frame {
+  position: relative;
+  width: 100%; height: 90px;
+  display: grid; place-items: center;
+  overflow: hidden;
+}
+.html-game-ui__skin-thumb-frame .html-game-ui__portrait-fallback { inset: 8% 18%; }
+.html-game-ui__skin-thumb {
+  position: relative; z-index: 1;
+  width: 100%; height: 100%; max-height: 90px;
+  object-fit: contain; background: transparent;
+}
+.html-game-ui__profile-caption {
+  top: 75.5%;
+  font-weight: 500;
+  letter-spacing: .16em;
+  font-size: clamp(11px, 3vw, 14px);
+}
+.html-game-ui__skin-shortcut {
+  left: 32%; width: 36%; top: 79.2%; height: 4.2%;
+  font-size: clamp(8px, 2.2vw, 10px);
+  font-weight: 400;
+  letter-spacing: .09em;
+  white-space: nowrap;
+}
+.html-game-ui__skin-shortcut > span { white-space: nowrap; }
+.html-game-ui__profile-summary {
+  font-weight: 500;
+  letter-spacing: .025em;
+}
+.html-game-ui__stat-row {
+  font-weight: 400;
+  letter-spacing: .01em;
+}
+.html-game-ui__stat-label { font-weight: 300; }
+.html-game-ui__stat-value { font-weight: 500; }
+.html-game-ui__profile-footer { font-weight: 300; }
+.html-game-ui__pager { bottom: 10.5%; }
+.html-game-ui__page-indicator { font-weight: 500; }
+
+
+/* Perfil: a área de conteúdo aceita gesto horizontal sem capturar o scroll vertical. */
+.html-game-ui__panel--vertical .html-game-ui__panel-content {
+  touch-action: pan-y;
+}
+.html-game-ui__swipe-hints {
+  position: absolute;
+  z-index: 4;
+  left: 1.5%;
+  right: 1.5%;
+  top: 45%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  user-select: none;
+  color: #ffe6a3;
+  text-shadow: 0 2px 4px #260605, 0 0 12px #f4a52e, 0 0 20px rgba(244,165,46,.72);
+}
+.html-game-ui__swipe-arrow {
+  display: block;
+  width: clamp(38px, 11%, 48px);
+  min-height: 58px;
+  text-align: center;
+  font-family: Georgia, serif;
+  font-size: clamp(48px, 15vw, 64px);
+  font-weight: 800;
+  line-height: .95;
+  opacity: .94;
+  -webkit-text-stroke: .5px rgba(75,20,8,.72);
+  animation: profile-swipe-nudge 1.35s ease-in-out infinite;
+}
+.html-game-ui__swipe-arrow--left { animation-direction: alternate; }
+.html-game-ui__swipe-arrow--right { animation-direction: alternate-reverse; }
+@keyframes profile-swipe-nudge {
+  from { transform: translateX(-5px); opacity: .76; }
+  to { transform: translateX(5px); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .html-game-ui__swipe-arrow { animation: none; }
+}
+/* Controles do painel de perfil: mesma moldura ornamental dos demais botões. */
+
+
+
+
+/* Navegação entre personagem, status e habilidades no mesmo painel. */
+.html-game-ui__stats-page,
+.html-game-ui__waifu-equipment-page {
+  position: absolute;
+  inset: 0;
+}
+.html-game-ui__stats-page[hidden],
+.html-game-ui__waifu-equipment-page[hidden],
+.html-game-ui__profile-portrait-frame[hidden] { display: none !important; }
+.html-game-ui__profile-summary {
+  top: 22%;
+  left: 12%;
+  right: 12%;
+  min-height: 6%;
+  font-size: clamp(10px, 2.8vw, 13px);
+  font-weight: 400;
+}
+.html-game-ui__stat-row {
+  left: 13%;
+  width: 74%;
+  height: 5.8%;
+  grid-template-columns: minmax(0, 1fr) minmax(38px, .32fr) minmax(38px, .28fr);
+  column-gap: 2%;
+  font-size: clamp(9px, 2.45vw, 12px);
+}
+.html-game-ui__stat-row:nth-child(2) { top: 30%; }
+.html-game-ui__stat-row:nth-child(3) { top: 36.2%; }
+.html-game-ui__stat-row:nth-child(4) { top: 42.4%; }
+.html-game-ui__stat-row:nth-child(5) { top: 48.6%; }
+.html-game-ui__stat-row:nth-child(6) { top: 54.8%; }
+.html-game-ui__stat-row:nth-child(7) { top: 61%; }
+.html-game-ui__stat-row:nth-child(8) { top: 67.2%; }
+.html-game-ui__stat-row:nth-child(9) { top: 73.4%; }
+.html-game-ui__stat-row:nth-child(10) { top: 79.6%; }
+.html-game-ui__stat-row .html-game-ui__plus { height: 75%; }
+.html-game-ui__profile-footer {
+  left: 15%;
+  right: 15%;
+  bottom: 14%;
+  font-size: clamp(8px, 2.1vw, 10px);
+}
+.html-game-ui__waifu-equipment-title {
+  position: absolute;
+  top: 22%;
+  left: 12%;
+  right: 12%;
+  text-align: center;
+  color: #ffe0a0;
+  font-size: clamp(13px, 3.5vw, 17px);
+  letter-spacing: .12em;
+  font-weight: 400;
+  text-shadow: 0 2px 4px #35100b;
+}
+.html-game-ui__waifu-equip-slots {
+  position: absolute;
+  top: 30%;
+  left: 13%;
+  right: 13%;
+  display: grid;
+  gap: 5px;
+}
+.html-game-ui__waifu-equip-slot {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 5px;
+  min-height: 28px;
+  padding: 3px 9px;
+  border: 1px solid rgba(255,205,112,.5);
+  border-radius: 7px;
+  background: linear-gradient(90deg, rgba(48,7,8,.8), rgba(105,8,8,.65));
+  box-shadow: inset 0 0 8px rgba(255,190,72,.12);
+  font-size: clamp(9px, 2.4vw, 12px);
+}
+.html-game-ui__waifu-equip-slot-label { color: #e8c68d; letter-spacing: .08em; }
+.html-game-ui__waifu-equip-slot-value { color: #fff2dc; }
+.html-game-ui__waifu-equip-list {
+  position: absolute;
+  top: 47%;
+  left: 13%;
+  right: 13%;
+  bottom: 19%;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.html-game-ui__waifu-equip-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 30%;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 7px;
+  border-bottom: 1px solid rgba(255,211,140,.25);
+  background: rgba(45,5,7,.35);
+}
+.html-game-ui__waifu-equip-name { color: #ffe2ad; font-size: clamp(10px, 2.6vw, 13px); }
+.html-game-ui__waifu-equip-description { margin-top: 3px; color: #f2ddc4; font-size: clamp(8px, 2vw, 10px); line-height: 1.25; }
+.html-game-ui__waifu-equip-equip { width: 100%; height: 30px; font-size: clamp(8px, 2vw, 10px); }
+.html-game-ui__waifu-equipment-empty {
+  padding: 12px 8px;
+  color: #f4dfc5;
+  text-align: center;
+  font-size: clamp(10px, 2.5vw, 12px);
+  line-height: 1.5;
+}
+
+
+/* Galeria de cartas: imagem integral, sem recorte ou deformação. */
+.html-game-ui__info-title { z-index: 2; }
+.html-game-ui__card-gallery-host { position: absolute; inset: 29% 11% 15%; overflow: hidden; pointer-events: auto; }
+.html-game-ui__card-gallery { width: 100%; height: 100%; display: flex; flex-direction: column; gap: 8px; }
+.html-game-ui__card-tabs { display: flex; justify-content: center; gap: 8px; flex: 0 0 auto; }
+.html-game-ui__card-tab {
+  min-width: 34%; min-height: 30px; padding: 4px 10px;
+  border: 1px solid rgba(255,211,140,.55); border-radius: 7px;
+  color: #f8e4c6; background: rgba(45,5,7,.72);
+  font: inherit; font-size: clamp(9px, 2.4vw, 12px); letter-spacing: .08em;
+}
+.html-game-ui__card-tab.is-active { color: #ffe0a0; border-color: #e7b85f; background: rgba(105,35,13,.82); }
+.html-game-ui__card-grid {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  align-content: start; justify-items: center; gap: 10px; padding: 4px;
+}
+.html-game-ui__card-tile {
+  width: min(100%, 116px); min-width: 0; padding: 5px;
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  border: 1px solid rgba(255,211,140,.42); border-radius: 7px;
+  background: rgba(35,8,10,.72); color: #fff0d5; font: inherit;
+}
+.html-game-ui__card-image { display: block; width: 100%; height: auto; max-height: 150px; aspect-ratio: 2 / 3; object-fit: contain; object-position: center; }
+.html-game-ui__card-name { font-size: clamp(9px, 2.3vw, 11px); text-align: center; }
+.html-game-ui__card-empty { grid-column: 1 / -1; margin: 18px 4px; text-align: center; color: #f2ddc4; font-size: 12px; }
+.html-game-ui__card-detail { height: 100%; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; }
+.html-game-ui__card-detail-title { margin: 0; color: #ffe0a0; text-align: center; font-size: clamp(12px, 3vw, 15px); letter-spacing: .08em; }
+.html-game-ui__card-expanded { display: block; width: auto; height: auto; max-width: 100%; max-height: min(62%, 390px); object-fit: contain; object-position: center; }
+
+.html-game-ui__card-stats {
+  width: min(86%, 340px); max-height: 62%; overflow-y: auto;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  gap: 5px 12px; margin: 0; padding: 10px;
+  border: 1px solid rgba(255,211,140,.35); border-radius: 7px;
+  background: rgba(35,8,10,.66); font-size: clamp(9px, 2.4vw, 12px);
+}
+.html-game-ui__card-stats dt { color: #e8c68d; }
+.html-game-ui__card-stats dd { margin: 0; color: #fff2dc; text-align: right; font-variant-numeric: tabular-nums; }
+.html-game-ui__card-no-stats { grid-column: 1 / -1; text-align: center; }
+.html-game-ui__card-error { color: #ffd0c5; font-size: 11px; text-align: center; }
+
+
+/* Bestiário: layout definido pela área interna da moldura, não pelo tamanho da carta. */
+.html-game-ui__panel--bestiary {
+  width: min(560px, calc(100vw - 28px), calc((100dvh - 32px) * 2 / 3));
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+}
+.html-game-ui__panel--bestiary .html-game-ui__panel-content {
+  overflow: hidden;
+}
+.html-game-ui__panel--bestiary .html-game-ui__card-gallery-host {
+  position: absolute;
+  inset: 14% 11% 18%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  pointer-events: auto;
+}
+.html-game-ui__panel--bestiary .html-game-ui__card-gallery {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: block;
+  overflow: hidden;
+}
+.html-game-ui__panel--bestiary .html-game-ui__card-grid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(180px, auto);
+  align-content: stretch;
+  align-items: stretch;
+  justify-items: stretch;
+  gap: clamp(7px, 1.2dvh, 12px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 4px;
+  scrollbar-width: thin;
+}
+.html-game-ui__panel--bestiary .html-game-ui__card-tile {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(3px, .6dvh, 7px);
+  padding: clamp(3px, .7vw, 7px);
+  overflow: hidden;
+  border: 1px solid rgba(255,211,140,.48);
+  border-radius: 8px;
+  background: rgba(35,8,10,.72);
+  color: #fff0d5;
+  font: inherit;
+  touch-action: manipulation;
+}
+.html-game-ui__panel--bestiary .html-game-ui__card-image {
+  display: block;
+  flex: 1 1 auto;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+  max-height: min(22dvh, 220px);
+  object-fit: contain;
+  object-position: center;
+}
+.html-game-ui__panel--bestiary .html-game-ui__card-name {
+  flex: 0 0 auto;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: clamp(9px, 2.1vw, 12px);
+  line-height: 1.15;
+  text-align: center;
+}
+.html-game-ui__panel--bestiary .html-game-ui__card-empty {
+  grid-column: 1 / -1;
+  align-self: center;
+  justify-self: center;
+  margin: 0;
+  padding: 12px;
+  color: #f2ddc4;
+  font-size: clamp(11px, 2.6vw, 14px);
+  text-align: center;
+}
+.html-game-ui__panel--bestiary .html-game-ui__card-detail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(7px, 1.5dvh, 12px);
+}
+.html-game-ui__panel--bestiary .html-game-ui__card-flip {
+  position: relative;
+  display: block;
+  width: min(72%, 250px);
+  height: min(100%, 420px);
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: inherit;
+  perspective: 1100px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.html-game-ui__panel--bestiary .html-game-ui__card-flip-inner {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-style: preserve-3d;
+  transition: transform 560ms cubic-bezier(.2,.72,.2,1);
+}
+.html-game-ui__panel--bestiary .html-game-ui__card-flip.is-flipped .html-game-ui__card-flip-inner {
+  transform: rotateY(180deg);
+}
+.html-game-ui__panel--bestiary .html-game-ui__card-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255,211,140,.58);
+  border-radius: 9px;
+  background: linear-gradient(155deg, rgba(88,13,14,.98), rgba(34,5,9,.98));
+  box-shadow: inset 0 0 16px rgba(255,190,72,.12), 0 5px 16px rgba(0,0,0,.28);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.html-game-ui__panel--bestiary .html-game-ui__card-face--front {
+  padding: 5px;
+  box-sizing: border-box;
+}
+.html-game-ui__panel--bestiary .html-game-ui__card-face--back {
+  transform: rotateY(180deg);
+  padding: 10px 8px;
+  box-sizing: border-box;
+}
+.html-game-ui__panel--bestiary .html-game-ui__card-expanded {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.html-game-ui__panel--bestiary .html-game-ui__card-back-subtitle {
+  color: #e8c68d;
+  font-size: clamp(10px, 2.6vw, 13px);
+  letter-spacing: .18em;
+}
+.html-game-ui__panel--bestiary .html-game-ui__card-stats {
+  width: 100%;
+  max-height: 74%;
+  box-sizing: border-box;
+  overflow-y: auto;
+  gap: 5px 8px;
+  margin: 0;
+  padding: 8px;
+  font-size: clamp(9px, 2.3vw, 12px);
+  scrollbar-width: thin;
+}
+/* Navegação de categoria no rodapé da moldura: monstros ⇄ Boss. */
+@keyframes bestiary-enter-from-right {
+  from { opacity: .35; transform: translateX(7%); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes bestiary-enter-from-left {
+  from { opacity: .35; transform: translateX(-7%); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@media (max-height: 620px) {
+  .html-game-ui__panel--bestiary .html-game-ui__card-gallery-host {
+    inset: 13% 10% 19%;
+  }
+  .html-game-ui__panel--bestiary .html-game-ui__card-image {
+    max-height: 18dvh;
+  }
+  
+}
+@media (prefers-reduced-motion: reduce) {
+  .html-game-ui__panel--bestiary .html-game-ui__card-gallery {
+    animation: none !important;
+  }
+  .html-game-ui__panel--bestiary .html-game-ui__card-flip-inner {
+    transition-duration: 1ms;
+  }
+}
+
+/* Os controles de navegação pertencem ao painel-base, não a cada tela interna. */
+.html-game-ui__panel--bestiary .html-game-ui__card-gallery-host {
+  position: absolute;
+  inset: 14% 11% 18%;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  pointer-events: auto;
+}
+.html-game-ui__panel--bestiary .html-game-ui__card-gallery-host > .html-game-ui__card-gallery {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: block;
+  overflow: hidden;
+}
+.html-game-ui__panel--bestiary .html-game-ui__card-grid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+.html-game-ui__profile-portrait-frame.is-entering-from-right,
+.html-game-ui__stats-page.is-entering-from-right,
+.html-game-ui__waifu-equipment-page.is-entering-from-right {
+  animation: profile-page-from-right 240ms ease-out both;
+}
+.html-game-ui__profile-portrait-frame.is-entering-from-left,
+.html-game-ui__stats-page.is-entering-from-left,
+.html-game-ui__waifu-equipment-page.is-entering-from-left {
+  animation: profile-page-from-left 240ms ease-out both;
+}
+@keyframes profile-page-from-right {
+  from { opacity: .35; transform: translateX(6%); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes profile-page-from-left {
+  from { opacity: .35; transform: translateX(-6%); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@media (max-height: 620px) {
+  .html-game-ui__panel-back { bottom: 8%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .html-game-ui__profile-portrait-frame,
+  .html-game-ui__stats-page,
+  .html-game-ui__waifu-equipment-page { animation: none !important; }
+}
+
+/* Menu principal: margem de segurança para moldura e controles no Android. */
+.html-game-ui__panel--menu .html-game-ui__panel-content {
+  overflow: visible;
+}
+@media (max-height: 620px) {
+  .html-game-ui__panel--menu {
+    width: min(520px, calc(100vw - 36px), calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 72px) * 1383 / 947));
+  }
+  .html-game-ui__panel--menu .html-game-ui__menu-grid {
+    top: 30%;
+    height: 34%;
+  }
+  .html-game-ui__panel--menu .html-game-ui__fps-button {
+    bottom: 16%;
+  }
+}
+
+
+/* Coleção de waifus: usa a mesma moldura larga dos demais painéis.
+   As ilustrações são exibidas sem moldura, borda, fundo ou sobreposição. */
+.html-game-ui__panel--waifus {
+  overflow: hidden;
+}
+.html-game-ui__panel--waifus .html-game-ui__panel-content {
+  overflow: hidden;
+}
+.html-game-ui__panel--waifus .html-game-ui__waifu-gallery-host {
+  position: absolute;
+  inset: 19% 10% 19%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  pointer-events: auto;
+}
+.html-game-ui__waifu-grid {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  align-items: stretch;
+  justify-items: stretch;
+  gap: clamp(5px, 1vw, 10px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 2px;
+  scrollbar-width: thin;
+}
+.html-game-ui__waifu-tile {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: hidden;
+}
+.html-game-ui__waifu-image {
+  display: block;
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.html-game-ui__waifu-name {
+  flex: 0 0 auto;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #f8e6cf;
+  font-size: clamp(8px, 1.8vw, 11px);
+  line-height: 1.1;
+  text-align: center;
+  text-shadow: 0 1px 2px #35100b;
+}
+.html-game-ui__waifu-empty,
+.html-game-ui__waifu-error {
+  grid-column: 1 / -1;
+  align-self: center;
+  justify-self: center;
+  margin: 0;
+  color: #f2ddc4;
+  font-size: clamp(10px, 2.4vw, 13px);
+  text-align: center;
+}
+@media (max-height: 620px) {
+  .html-game-ui__panel--waifus .html-game-ui__waifu-gallery-host {
+    inset: 17% 9% 18%;
+  }
+}
+
+
+/* Waifus: mesmo painel vertical e mesma área útil do Bestiário.
+   A arte da carta mantém dimensões constantes; a grade se adapta e rola. */
+.html-game-ui__panel--waifus {
+  width: min(560px, calc(100vw - 28px), calc((100dvh - 32px) * 2 / 3));
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+}
+.html-game-ui__panel--waifus .html-game-ui__panel-content {
+  overflow: hidden;
+}
+.html-game-ui__panel--waifus .html-game-ui__waifu-gallery-host {
+  position: absolute;
+  inset: 14% 11% 18%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  pointer-events: auto;
+}
+.html-game-ui__panel--waifus .html-game-ui__waifu-grid {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 116px));
+  grid-template-rows: none;
+  grid-auto-rows: max-content;
+  align-content: start;
+  justify-content: center;
+  justify-items: center;
+  gap: 10px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  padding: 4px;
+  scrollbar-width: thin;
+}
+ .html-game-ui__panel--waifus .html-game-ui__waifu-tile {
+  width: 116px;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: hidden;
+}
+.html-game-ui__panel--waifus .html-game-ui__waifu-image {
+  display: block;
+  flex: 0 0 auto;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  max-height: 150px;
+  aspect-ratio: 2 / 3;
+  object-fit: contain;
+  object-position: center;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.html-game-ui__panel--waifus .html-game-ui__waifu-name {
+  flex: 0 0 auto;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #f8e6cf;
+  font-size: clamp(9px, 2.3vw, 11px);
+  line-height: 1.15;
+  text-align: center;
+  text-shadow: 0 1px 2px #35100b;
+}
+.html-game-ui__panel--waifus .html-game-ui__waifu-empty,
+.html-game-ui__panel--waifus .html-game-ui__waifu-error {
+  grid-column: 1 / -1;
+  align-self: center;
+  justify-self: center;
+  margin: 0;
+  color: #f2ddc4;
+  font-size: clamp(10px, 2.4vw, 13px);
+  text-align: center;
+}
+
+
+/* Pilhas da coleção: o contador fica sobre a miniatura sem criar moldura
+   nem alterar a dimensão ou a proporção da arte original. */
+.html-game-ui__panel--waifus .html-game-ui__waifu-tile {
+  position: relative;
+}
+.html-game-ui__panel--waifus .html-game-ui__waifu-stack-count {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  box-sizing: border-box;
+  padding: 0 5px;
+  border: 1px solid rgba(255, 224, 165, .9);
+  border-radius: 999px;
+  background: rgba(91, 13, 17, .96);
+  color: #fff3d8;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 2px #260609;
+  pointer-events: none;
+}
+
+
+/* Perfil > equipamento de cartas: layout compacto, sem sobreposição entre slots e coleção. */
+.html-game-ui__waifu-equipment-page {
+  overflow: hidden;
+}
+.html-game-ui__waifu-equipment-title {
+  top: 21%;
+  font-size: clamp(12px, 3.1vw, 16px);
+}
+.html-game-ui__waifu-equip-slots {
+  top: 29%;
+  left: 12%;
+  right: 12%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+}
+.html-game-ui__waifu-equip-slot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(76px, 29%);
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 42px;
+  box-sizing: border-box;
+  padding: 5px 7px;
+}
+.html-game-ui__waifu-equip-slot-details {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 7px;
+  row-gap: 2px;
+  min-width: 0;
+}
+.html-game-ui__waifu-equip-slot-label {
+  grid-column: 1;
+  font-size: clamp(8px, 2vw, 10px);
+  white-space: nowrap;
+}
+.html-game-ui__waifu-equip-slot-value {
+  grid-column: 2;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: clamp(9px, 2.2vw, 11px);
+}
+.html-game-ui__waifu-equip-slot-details .html-game-ui__waifu-equip-description {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: clamp(8px, 1.9vw, 10px);
+  line-height: 1.15;
+}
+.html-game-ui__waifu-equip-list {
+  top: 49%;
+  left: 12%;
+  right: 12%;
+  bottom: 18%;
+  gap: 4px;
+  padding: 2px 3px 8px;
+  box-sizing: border-box;
+  overscroll-behavior: contain;
+}
+.html-game-ui__waifu-equip-row {
+  grid-template-columns: minmax(0, 1fr) minmax(76px, 29%);
+  gap: 5px;
+  min-height: 48px;
+  box-sizing: border-box;
+  padding: 5px 6px;
+}
+.html-game-ui__waifu-equip-details {
+  min-width: 0;
+  overflow: hidden;
+}
+.html-game-ui__waifu-equip-name {
+  overflow-wrap: anywhere;
+  font-size: clamp(10px, 2.4vw, 12px);
+  line-height: 1.2;
+}
+.html-game-ui__waifu-equip-description {
+  font-size: clamp(8px, 1.9vw, 10px);
+  line-height: 1.2;
+}
+.html-game-ui__waifu-equip-equip {
+  width: 100%;
+  height: 27px;
+  min-height: 27px;
+  max-width: 100%;
+  font-size: clamp(8px, 1.9vw, 10px);
+}
+.html-game-ui__waifu-equip-equip span {
+  white-space: nowrap;
+}
+@media (max-height: 700px) {
+  .html-game-ui__waifu-equip-slots { top: 28%; gap: 3px; }
+  .html-game-ui__waifu-equip-slot { min-height: 37px; padding-block: 3px; }
+  .html-game-ui__waifu-equip-list { top: 47%; bottom: 17%; }
+}
+
+
+/* Equipamento do Perfil: três slots alinhados com frame 2:3 e ações independentes. */
+.html-game-ui__waifu-equipment-page {
+  overflow: hidden;
+}
+.html-game-ui__waifu-equipment-title {
+  position: absolute;
+  top: 21%;
+  left: 12%;
+  right: 12%;
+  text-align: center;
+  color: #f4dfc5;
+  letter-spacing: .12em;
+}
+.html-game-ui__waifu-equip-slots {
+  position: absolute;
+  top: 30%;
+  left: 11%;
+  right: 11%;
+  bottom: 22%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: max-content;
+  align-content: center;
+  align-items: center;
+  justify-items: stretch;
+  gap: clamp(5px, 1.5vw, 10px);
+  min-width: 0;
+  box-sizing: border-box;
+}
+.html-game-ui__waifu-equip-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: clamp(5px, 1.2vw, 8px);
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  aspect-ratio: auto;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  box-sizing: border-box;
+}
+/* Este frame, e não o slot externo, determina a geometria 2:3 da carta. */
+.html-game-ui__waifu-equip-card-frame {
+  position: relative;
+  display: block;
+  flex: 0 0 auto;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border: 1px solid rgba(255, 205, 112, .72);
+  border-radius: 7px;
+  background: linear-gradient(160deg, rgba(48, 7, 8, .86), rgba(105, 8, 8, .72));
+  box-sizing: border-box;
+}
+.html-game-ui__waifu-equip-card-frame .html-game-ui__waifu-equip-card-image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  object-fit: contain;
+  object-position: center;
+}
+.html-game-ui__waifu-equip-card-frame .html-game-ui__waifu-equip-equip {
+  position: absolute;
+  z-index: 2;
+  left: 3%;
+  bottom: 3%;
+  width: 94%;
+  max-width: 94%;
+  min-width: 0;
+  height: clamp(25px, 5.5vw, 34px);
+  min-height: 25px;
+  margin: 0;
+  font-size: clamp(7px, 1.8vw, 10px);
+}
+.html-game-ui__waifu-equip-slot-label {
+  position: absolute;
+  z-index: 1;
+  top: 8%;
+  left: 3%;
+  right: 3%;
+  margin: 0;
+  color: #e8c68d;
+  font-size: clamp(8px, 2vw, 10px);
+  text-align: center;
+}
+.html-game-ui__waifu-skin-toggle {
+  position: relative;
+  z-index: 2;
+  display: block;
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 27px;
+  height: clamp(27px, 5.5vw, 32px);
+  margin: 0;
+  font-size: clamp(7px, 1.8vw, 9px);
+}
+.html-game-ui__waifu-equip-list {
+  display: none !important;
+}
+.html-game-ui__panel--bestiary .html-game-ui__waifu-selection {
+  position: absolute;
+  inset: 14% 11% 18%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.html-game-ui__waifu-selection-title {
+  flex: 0 0 auto;
+  text-align: center;
+  color: #ffe0a0;
+  font-size: clamp(10px, 2.5vw, 14px);
+  letter-spacing: .08em;
+}
+.html-game-ui__waifu-selection-grid {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: max-content;
+  align-content: start;
+  gap: 9px;
+  padding: 3px;
+}
+.html-game-ui__waifu-selection-card {
+  min-width: 0;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid rgba(255, 211, 140, .48);
+  border-radius: 7px;
+  background: rgba(35, 8, 10, .78);
+  color: #fff0d5;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.html-game-ui__waifu-selection-card .html-game-ui__card-image {
+  width: 100%;
+  height: auto;
+  max-height: 20dvh;
+  aspect-ratio: 2 / 3;
+  object-fit: contain;
+}
+@media (max-height: 700px) {
+  .html-game-ui__waifu-equip-slots {
+    top: 29%;
+    bottom: 23%;
+  }
+}
+
+
+/* Retrato do Perfil: geometria única, responsiva e sem cálculo por pixels alfa. */
+.html-game-ui__panel--vertical .html-game-ui__panel-content {
+  overflow: hidden;
+}
+.html-game-ui__profile-portrait-frame {
+  position: absolute;
+  left: 13%;
+  top: 18%;
+  width: 74%;
+  height: 66%;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.html-game-ui__profile-portrait-frame .html-game-ui__portrait-fallback {
+  inset: 12% 20% 0;
+}
+.html-game-ui__profile-portrait {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  background: transparent;
+  pointer-events: none;
+}

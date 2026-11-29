@@ -1,0 +1,283 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import HtmlGameUI from '../src/ui/HtmlGameUI.js';
+import TouchInputController from '../src/systems/input/TouchInputController.js';
+import { installFakeDom, findByClass } from './helpers/fake-dom.js';
+
+class NativePointerTarget {
+  constructor() { this.listeners = new Map(); this.captured = new Set(); this.rect = { left: 0, top: 0, width: 960, height: 540 }; }
+  addEventListener(name, callback, capture) { this.listeners.set(name, { callback, capture }); }
+  removeEventListener(name, callback, capture) { const e = this.listeners.get(name); if (e?.callback === callback && e.capture === capture) this.listeners.delete(name); }
+  getBoundingClientRect() { return this.rect; }
+  setPointerCapture(id) { this.captured.add(id); }
+  hasPointerCapture(id) { return this.captured.has(id); }
+  releasePointerCapture(id) { this.captured.delete(id); }
+  emit(name, p) { this.listeners.get(name)?.callback({ pointerId: p.id, clientX: p.x, clientY: p.y, target: p.target, preventDefault() {} }); }
+}
+
+test('retrato HUD é clicável, atualiza fallback e bloqueia apenas sua região', () => {
+  const dom = installFakeDom();
+  try {
+    let opened = 0;
+    const game = {
+      skinManager: { getSelectedDefinition: () => ({
+        portrait: 'assets/characters/sprites/skin_01/perfilSkin1.webp'
+      }) }
+    };
+    const scene = { scale: { width: 960, height: 540 }, scene: { get: () => game } };
+    const ui = new HtmlGameUI(scene, { openProfile: () => opened++ });
+
+    assert.equal(ui.portraitButton.hidden, false);
+    assert.ok(ui.portraitImage.src.endsWith('/assets/characters/sprites/skin_01/perfilSkin1.webp'));
+    ui.portraitImage.dispatch('error');
+    assert.equal(ui.portraitFallback.hidden, false);
+    ui.portraitImage.dispatch('load');
+    assert.equal(ui.portraitFallback.hidden, true);
+
+    assert.equal(ui.isUiPointer(480, 406), true);
+    assert.equal(ui.isUiPointer(100, 100), false);
+    ui.portraitButton.click();
+    assert.equal(opened, 1);
+    ui.destroy();
+    assert.equal(dom.root.children.length, 0);
+  } finally {
+    dom.restore();
+  }
+});
+
+test('perfil usa os controles globais e navega lateralmente por personagem, status e skills', () => {
+  const dom = installFakeDom();
+  try {
+    const game = { skinManager: { getSelectedDefinition: () => ({ portrait: '' }) } };
+    const scene = { scale: { width: 960, height: 540 }, scene: { get: () => game } };
+    const ui = new HtmlGameUI(scene);
+    ui.openPanel('profile');
+    const panel = ui.activePanel;
+    assert.ok(findByClass(panel.node, 'html-game-ui__panel-back'), 'a primeira tela mantém o botão voltar');
+    assert.equal(findByClass(panel.node, 'html-game-ui__close'), null, 'o perfil não deve exibir botão X/sair');
+    assert.equal(findByClass(panel.node, 'html-game-ui__profile-controls'), null);
+    const swipeHints = findByClass(panel.node, 'html-game-ui__swipe-hints');
+    assert.ok(swipeHints, 'o perfil deve indicar o gesto apenas com setas');
+    assert.equal(swipeHints.children.length, 2, 'as duas setas indicam avançar e voltar');
+    assert.equal(panel.page, 0);
+
+    panel.content.dispatch('pointerdown', { pointerType: 'touch', clientX: 300, clientY: 220 });
+    panel.content.dispatch('pointerup', { pointerType: 'touch', clientX: 220, clientY: 220 });
+    assert.equal(panel.page, 1, 'arrastar para a esquerda deve abrir Status');
+    assert.ok(panel.statsPage.className.includes('is-entering-from-right'));
+
+    panel.content.dispatch('pointerdown', { pointerType: 'touch', clientX: 300, clientY: 220 });
+    panel.content.dispatch('pointerup', { pointerType: 'touch', clientX: 210, clientY: 220 });
+    assert.equal(panel.page, 2, 'arrastar novamente para a esquerda deve abrir Skills');
+
+    panel.content.dispatch('pointerdown', { pointerType: 'touch', clientX: 200, clientY: 220 });
+    panel.content.dispatch('pointerup', { pointerType: 'touch', clientX: 300, clientY: 220 });
+    assert.equal(panel.page, 1, 'arrastar para a direita deve voltar de Skills para Status');
+    panel.content.dispatch('pointerdown', { pointerType: 'touch', clientX: 200, clientY: 220 });
+    panel.content.dispatch('pointerup', { pointerType: 'touch', clientX: 300, clientY: 220 });
+    assert.equal(panel.page, 0, 'arrastar novamente para a direita deve retornar à página Personagem');
+    findByClass(panel.node, 'html-game-ui__panel-back').click();
+    assert.equal(ui.activePanel, null, 'o botão voltar na primeira tela deve sair do perfil e retornar ao jogo');
+    ui.destroy();
+  } finally {
+    dom.restore();
+  }
+});
+
+test('menu abre painéis informativos e o toque fora ou o X fecha o overlay', () => {
+  const dom = installFakeDom();
+  try {
+    const performanceMonitor = { enabled: false, setEnabled(value) { this.enabled = value; } };
+    const game = {
+      skinManager: { getSelectedDefinition: () => ({ portrait: '' }) },
+      performanceMonitor
+    };
+    const scene = { scale: { width: 960, height: 540 }, scene: { get: () => game } };
+    const ui = new HtmlGameUI(scene);
+
+    ui.openPanel('menu');
+    assert.equal(ui.isUiPointer(20, 20), true);
+    assert.ok(ui.activePanel.node.className.includes('html-game-ui__panel--menu'), 'o menu deve ter layout responsivo próprio');
+    assert.ok(
+      findByClass(ui.activePanel.node, 'html-game-ui__panel-art').src.endsWith('/assets/ui/panels/menu_principal_moldura_completa.svg'),
+      'o menu deve usar a moldura vetorial completa, não a arte larga antiga com base incompleta'
+    );
+    const menu = findByClass(ui.activePanel.node, 'html-game-ui__menu-grid');
+    assert.ok(menu);
+    const fps = findByClass(ui.activePanel.node, 'html-game-ui__fps-button');
+    assert.ok(fps, 'o controle FPS continua disponível');
+    assert.equal(fps.children.length, 1, 'o FPS deve usar uma cápsula compacta, sem a placa larga que colidia com voltar');
+    fps.click();
+    assert.equal(performanceMonitor.enabled, true);
+    assert.equal(fps.getAttribute('aria-pressed'), 'true');
+    assert.equal(fps.children[0].textContent, 'FPS ON');
+    fps.click();
+    assert.equal(performanceMonitor.enabled, false);
+    assert.equal(fps.getAttribute('aria-pressed'), 'false');
+    menu.children[0].click();
+    assert.equal(ui.activePanel.key, 'bestiary');
+    assert.equal(findByClass(ui.activePanel.node, 'html-game-ui__info-title'), null, 'o título BESTIÁRIO não deve aparecer');
+    assert.equal(findByClass(ui.activePanel.node, 'html-game-ui__card-tabs'), null, 'as caixas de categoria superiores devem ser removidas');
+    assert.ok(ui.activePanel.node.className.includes('html-game-ui__panel--bestiary'));
+    assert.ok(findByClass(ui.activePanel.node, 'html-game-ui__panel-art').src.endsWith('/assets/ui/panels/painel_vertical_900x1350_transparente.webp'));
+
+    const globalBack = findByClass(ui.activePanel.node, 'html-game-ui__panel-back');
+    const globalClose = findByClass(ui.activePanel.node, 'html-game-ui__close');
+    assert.ok(globalBack, 'o botão global deve ficar no rodapé do painel');
+    assert.ok(globalClose, 'o X global deve ficar no canto superior direito');
+    assert.equal(findByClass(ui.activePanel.node, 'html-game-ui__card-category-arrow'), null);
+    assert.equal(findByClass(ui.activePanel.node, 'html-game-ui__profile-controls'), null);
+    assert.equal(ui.activePanel.cardGallery.container.className, 'html-game-ui__card-gallery-host', 'o host de posicionamento não pode perder sua classe');
+    assert.ok(findByClass(ui.activePanel.cardGallery.container, 'html-game-ui__card-gallery'), 'a galeria deve ser filha do host posicionado');
+    assert.equal(globalBack.textContent, '›');
+    globalBack.click();
+    assert.equal(ui.activePanel.cardGallery.category, 'bosses');
+    assert.equal(globalBack.textContent, '‹');
+    assert.equal(globalBack.getAttribute('aria-label'), 'Voltar aos monstros');
+    assert.ok(findByClass(ui.activePanel.node, 'html-game-ui__card-empty'), 'Boss sem cadastro deve exibir estado vazio no painel');
+    globalBack.click();
+    assert.equal(ui.activePanel.cardGallery.category, 'monsters');
+    assert.equal(globalBack.textContent, '›');
+
+    const cardTile = findByClass(ui.activePanel.node, 'html-game-ui__card-tile');
+    assert.ok(cardTile, 'a carta registrada deve aparecer na grade');
+    cardTile.click();
+    const flipCard = findByClass(ui.activePanel.node, 'html-game-ui__card-flip');
+    assert.ok(flipCard, 'clicar na carta deve abrir a mesma carta com frente e verso');
+    assert.equal(flipCard.getAttribute('aria-pressed'), 'false');
+    flipCard.click();
+    assert.ok(flipCard.className.includes('is-flipped'), 'a carta deve girar para mostrar o verso');
+    assert.equal(flipCard.getAttribute('aria-pressed'), 'true');
+    assert.ok(findByClass(flipCard, 'html-game-ui__card-stats'), 'o verso deve exibir os status reais');
+    assert.equal(findByClass(ui.activePanel.node, 'html-game-ui__card-navigation'), null, 'o botão interno antigo deve ser removido');
+    globalBack.click();
+    assert.equal(ui.activePanel.cardGallery.page, 'gallery');
+    assert.ok(findByClass(ui.activePanel.node, 'html-game-ui__card-grid'), 'o botão global deve restaurar a grade no mesmo painel');
+
+    const shade = dom.root.querySelector('.html-game-ui__shade');
+    shade.dispatch('pointerdown', { target: shade });
+    assert.equal(ui.activePanel, null);
+    assert.equal(ui.isUiPointer(20, 20), false);
+
+    ui.openPanel('menu');
+    const inventoryMenuButton = findByClass(ui.activePanel.node, 'html-game-ui__menu-grid').children[2];
+    inventoryMenuButton.click();
+    assert.equal(ui.activePanel.key, 'inventory');
+    findByClass(ui.activePanel.node, 'html-game-ui__panel-back').click();
+    assert.equal(ui.activePanel.key, 'menu', 'o botão global deve retornar ao painel anterior');
+
+    findByClass(ui.activePanel.node, 'html-game-ui__panel-back').click();
+    assert.equal(ui.activePanel, null, 'o botão global deve voltar do menu ao jogo');
+
+    ui.openPanel('inventory');
+    assert.ok(findByClass(ui.activePanel.node, 'html-game-ui__panel-back'));
+    assert.ok(findByClass(ui.activePanel.node, 'html-game-ui__close'));
+    findByClass(ui.activePanel.node, 'html-game-ui__close').click();
+    assert.equal(ui.activePanel, null);
+    ui.destroy();
+  } finally {
+    dom.restore();
+  }
+});
+
+
+test('transição de painel cancela ponteiros antigos e libera o zoom ao fechar', () => {
+  const dom = installFakeDom();
+  try {
+    const input = new NativePointerTarget();
+    const camera = { zoom: 0.4, scrollX: 0, scrollY: 0, stopFollow() {}, setZoom(value) { this.zoom = value; }, getWorldPoint(x, y) { return { x: this.scrollX + x / this.zoom, y: this.scrollY + y / this.zoom }; } };
+    let ui;
+    const touchInput = new TouchInputController({ scale: { width: 960, height: 540 }, inputElement: input }, {
+      camera, getMinZoom: () => 0.2, maxZoom: 0.6,
+      isUiPointer: (x, y) => ui?.isUiPointer(x, y) || false
+    });
+    const game = { skinManager: { getSelectedDefinition: () => ({ portrait: '' }) } };
+    const scene = { scale: { width: 960, height: 540 }, scene: { get: () => game } };
+    const visibility = [];
+    ui = new HtmlGameUI(scene, { onPanelVisibilityChange: visible => { visibility.push(visible); touchInput.setInputBlocked(visible); } });
+    input.emit('pointerdown', { id: 1, x: 100, y: 100 });
+    assert.equal(touchInput.pointers.size, 1);
+    ui.openPanel('menu');
+    assert.equal(touchInput.pointers.size, 0, 'abrir overlay descarta o gesto iniciado no mundo');
+    input.emit('pointerdown', { id: 2, x: 150, y: 100 });
+    assert.equal(touchInput.pointers.size, 0, 'toques sobre o overlay não entram no controlador do mundo');
+    ui.openPanel('bestiary');
+    assert.equal(touchInput.pointers.size, 0, 'troca de painel também limpa ponteiros');
+    input.emit('pointerup', { id: 1, x: 100, y: 100 });
+    ui.closePanel();
+    assert.equal(ui.isUiPointer(100, 100), false, 'fechar o overlay devolve a área ao mundo');
+    assert.deepEqual(visibility, [true, true, false], 'cada substituição de painel notifica o limite de interação');
+    input.emit('pointerdown', { id: 1, x: 100, y: 100 });
+    input.emit('pointerdown', { id: 2, x: 200, y: 100 });
+    input.emit('pointermove', { id: 2, x: 250, y: 100 });
+    assert.equal(camera.zoom, 0.6, 'pinça volta a funcionar após fechar o overlay');
+    ui.destroy(); touchInput.destroy();
+  } finally { dom.restore(); }
+});
+
+
+test('fluxo real Perfil → Equipamento → EQUIPAR → seleção → retorno libera o zoom', () => {
+  const dom = installFakeDom();
+  try {
+    const input = new NativePointerTarget();
+    const camera = {
+      zoom: 0.4, scrollX: 0, scrollY: 0,
+      stopFollow() {}, setZoom(value) { this.zoom = value; },
+      getWorldPoint(x, y) { return { x: this.scrollX + x / this.zoom, y: this.scrollY + y / this.zoom }; }
+    };
+    let ui;
+    const touchInput = new TouchInputController({ scale: { width: 960, height: 540 }, inputElement: input }, {
+      camera, getMinZoom: () => 0.2, maxZoom: 0.6,
+      isUiPointer: (x, y) => ui?.isUiPointer(x, y) || false
+    });
+    const game = {
+      skinManager: { getSelectedDefinition: () => ({ portrait: '' }), getSelectedSkin: () => 'skin_01' },
+      waifuEquipment: {
+        getEquippedSlots: () => [null, null, null],
+        getEquipped: () => [],
+        getCollection: () => []
+      },
+      persistProgress() {}
+    };
+    const scene = { scale: { width: 960, height: 540 }, scene: { get: () => game } };
+    ui = new HtmlGameUI(scene, { onPanelVisibilityChange: visible => touchInput.setInputBlocked(visible) });
+
+    ui.openPanel('profile', { page: 2 });
+    findByClass(ui.activePanel.node, 'html-game-ui__waifu-equip-equip').click();
+    assert.equal(ui.activePanel.key, 'bestiary');
+    assert.equal(ui.activePanel.waifuSlot, 0);
+    assert.equal(ui.isUiPointer(480, 270), true);
+
+    findByClass(ui.activePanel.node, 'html-game-ui__panel-back').click();
+    assert.equal(ui.activePanel.key, 'profile');
+    assert.equal(ui.activePanel.page, 2);
+
+    findByClass(ui.activePanel.node, 'html-game-ui__panel-back').click();
+    findByClass(ui.activePanel.node, 'html-game-ui__panel-back').click();
+    findByClass(ui.activePanel.node, 'html-game-ui__panel-back').click();
+    assert.equal(ui.activePanel, null);
+    assert.equal(ui.isUiPointer(480, 270), false);
+
+    input.emit('pointerdown', { id: 1, x: 100, y: 100 });
+    input.emit('pointerdown', { id: 2, x: 200, y: 100 });
+    input.emit('pointermove', { id: 2, x: 250, y: 100 });
+    assert.equal(camera.zoom, 0.6, 'zoom retorna ao funcionamento após fechar todos os painéis');
+    input.emit('pointerup', { id: 2, x: 250, y: 100 });
+    input.emit('pointerup', { id: 1, x: 100, y: 100 });
+    camera.zoom = 0.4;
+    for (let cycle = 0; cycle < 3; cycle += 1) {
+      input.emit('pointerdown', { id: 3, x: 100, y: 100 });
+      input.emit('pointerdown', { id: 4, x: 200, y: 100 });
+      input.emit('pointermove', { id: 4, x: 260, y: 100 });
+      assert.equal(camera.zoom, 0.6, 'a pinça deve continuar funcionando após ciclos sucessivos');
+      input.emit('pointerup', { id: 4, x: 260, y: 100 });
+      input.emit('pointerup', { id: 3, x: 100, y: 100 });
+      camera.zoom = 0.4;
+    }
+
+    ui.destroy();
+    touchInput.destroy();
+  } finally {
+    dom.restore();
+  }
+});
