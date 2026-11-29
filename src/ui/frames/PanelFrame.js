@@ -1,0 +1,60 @@
+const BASE = import.meta.env?.BASE_URL ?? '/';
+const CLOSE_ASSET = BASE + 'assets/ui/buttons/fechar_circular.svg';
+
+function createElement(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+/** Estrutura visual comum de todos os painéis HTML. O conteúdo é fornecido pelo painel. */
+export function createPanelFrame({ key, definition, onClose, onBack }) {
+  const node = createElement('section', 'html-game-ui__panel ' + definition.className);
+  node.dataset.panelKey = key;
+  node.setAttribute('role', 'dialog');
+  node.setAttribute('aria-modal', 'true');
+  node.setAttribute('aria-label', definition.label);
+  node.addEventListener('pointerdown', event => event.stopPropagation());
+
+  const art = createElement('img', 'html-game-ui__panel-art');
+  art.src = definition.frameAsset;
+  art.alt = '';
+  art.draggable = false;
+  node.append(art);
+
+  let closeButton = null;
+  if (definition.closeable) {
+    closeButton = createElement('button', 'html-game-ui__close');
+    closeButton.type = 'button';
+    closeButton.setAttribute('aria-label', 'Fechar painel');
+    const closeImage = createElement('img');
+    closeImage.src = CLOSE_ASSET;
+    closeImage.alt = '';
+    closeButton.append(closeImage);
+    closeButton.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopPropagation();
+      onClose?.();
+    });
+    node.append(closeButton);
+  }
+
+  const backButton = createElement('button', 'html-game-ui__panel-back', '‹');
+  backButton.type = 'button';
+  backButton.setAttribute('aria-label', 'Voltar');
+  backButton.addEventListener('click', event => {
+    event.preventDefault();
+    event.stopPropagation();
+    onBack?.();
+  });
+  node.append(backButton);
+
+  const content = createElement('div', 'html-game-ui__panel-content');
+  if (definition.contentInsets) {
+    content.style.setProperty('--panel-content-inset', definition.contentInsets);
+  }
+  node.append(content);
+
+  return { node, art, closeButton, backButton, content };
+}
