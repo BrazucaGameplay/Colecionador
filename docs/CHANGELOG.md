@@ -1,3 +1,8 @@
+## 2.18.1 — corrigir expectativa de teste da Força (29/11/2026)
+
+- Atualizada a expectativa de dano derivado no teste de interface para refletir o coeficiente de Ataque da Força (+2 por ponto).
+- Versão PATCH: 2.18.0 → 2.18.1.
+
 ## 2.18.0 — estrutura de atributos e status do jogador (29/11/2026)
 
 - Implementados os quatro atributos evolutivos: Força, Vitalidade, Agilidade e Poder Interno.

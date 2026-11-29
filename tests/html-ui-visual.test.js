@@ -92,7 +92,7 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
     const attackPlus = findAllByClass(panel.statsPage, 'html-game-ui__plus')[0];
     assert.ok(attackPlus);
     attackPlus.click();
-    assert.equal(player.stats.attack, 6);
+    assert.equal(player.stats.attack, 7);
     assert.equal(player.statPoints, 0);
     assert.equal(saves, 1);
 
