@@ -1473,7 +1473,6 @@
   z-index: 0;
   top: 50%;
   left: 50%;
-  inset: auto;
   display: block;
   width: 72.704918%;
   height: 76.775956%;
@@ -1529,7 +1528,7 @@
   height: 100%;
 }
 .html-game-ui__waifu-equip-card-frame > .html-game-ui__waifu-card-art .html-game-ui__waifu-equip-card-image {
-  top: 50%; left: 50%; inset: auto;
+  top: 50%; left: 50%;
   width: 72.704918%; height: 76.775956%;
   transform: translate(-50%, -50%);
   object-fit: fill; object-position: center;

@@ -114,6 +114,7 @@ test('composição da carta centraliza a arte em escala relativa à moldura', ()
   const art = layer.match(/\.html-game-ui__waifu-card-art > \.html-game-ui__card-image,[\s\S]*?\{([^}]*)\}/)?.[1] || '';
   const frame = layer.match(/\.html-game-ui__waifu-card-frame\s*\{([^}]*)\}/)?.[1] || '';
   assert.match(art, /top:\s*50%/);
+  assert.doesNotMatch(art, /inset:\s*auto/);
   assert.match(art, /left:\s*50%/);
   assert.match(art, /width:\s*72\.704918%/);
   assert.match(art, /height:\s*76\.775956%/);
