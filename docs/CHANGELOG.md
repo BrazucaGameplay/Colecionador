@@ -1,3 +1,10 @@
+## 2.15.8 — remover texto residual dos tiles de waifu (29/11/2026)
+
+- Corrigido o texto visível dos nomes na grade: o nome era o conteúdo textual do próprio botão, não o elemento `.html-game-ui__card-name` que o CSS já ocultava.
+- Tiles de waifu agora não têm conteúdo textual visível; nome permanece no `aria-label` para acessibilidade.
+- Teste visual verifica ausência de texto no botão e preservação do nome acessível.
+- Versão PATCH: 2.15.7 → 2.15.8.
+
 ## 2.15.7 — corrigir teste da grade de coleção waifu (29/11/2026)
 
 - Atualizado o teste visual para refletir o requisito aprovado: nomes não aparecem na grade, enquanto o nome acessível permanece no botão.

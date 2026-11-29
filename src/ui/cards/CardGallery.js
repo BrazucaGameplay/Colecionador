@@ -98,12 +98,13 @@ export default class CardGallery {
       grid.append(node('p', 'html-game-ui__card-empty', message));
     }
     for (const entry of visible) {
-      const card = button(entry.name, 'html-game-ui__card-tile', () => {
+      const card = button('', 'html-game-ui__card-tile', () => {
         this.selected = entry;
         this.flipped = false;
         this.page = 'detail';
         this.render();
       });
+      card.setAttribute('aria-label', 'Carta de ' + entry.name);
       let image;
       if (entry.category === 'waifu') {
         const art = createWaifuCardArt({ card: entry, alt: 'Carta de ' + entry.name });
