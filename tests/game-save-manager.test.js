@@ -41,8 +41,8 @@ test('falha de persistência não altera o estado lógico do jogador', () => {
   const storage = { getItem() { return null; }, setItem() { throw new Error('quota'); } };
   const manager = new SaveManager({ key: SAVE_KEY, storage, logger: { warn() {} } });
 
-  assert.equal(player.allocateStat('defense'), true);
+  assert.equal(player.allocateStat('vitality'), true);
   assert.equal(manager.save({ player: player.toSaveData() }), false);
-  assert.equal(player.stats.defense, 1);
+  assert.equal(player.attributes.vitality, 1);
   assert.equal(player.statPoints, 0);
 });
