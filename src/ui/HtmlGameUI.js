@@ -252,7 +252,7 @@ class HtmlPanel {
   buildInfo() {
     if (this.key === 'waifus') {
       this.waifuGalleryHost = element('div', 'html-game-ui__card-gallery-host');
-      this.cardGallery = new CardGallery(this.waifuGalleryHost, { entries: [], category: 'waifus' });
+      this.cardGallery = new CardGallery(this.waifuGalleryHost, { entries: [], category: 'waifus', layout: this.definition.grid });
       this.content.append(this.waifuGalleryHost);
       this.renderWaifuCollection();
       return;
