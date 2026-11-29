@@ -494,7 +494,7 @@
 
 /* Galeria de cartas: imagem integral, sem recorte ou deformação. */
 .html-game-ui__info-title { z-index: 2; }
-.html-game-ui__card-gallery-host { position: absolute; inset: 29% 11% 15%; overflow: hidden; pointer-events: auto; }
+.html-game-ui__card-gallery-host { position: absolute; inset: 29% 11% 15%; overflow: hidden; pointer-events: auto; container-type: inline-size; }
 .html-game-ui__card-gallery { width: 100%; height: 100%; display: flex; flex-direction: column; gap: 8px; }
 .html-game-ui__card-tabs { display: flex; justify-content: center; gap: 8px; flex: 0 0 auto; }
 .html-game-ui__card-tab {
@@ -506,8 +506,8 @@
 .html-game-ui__card-tab.is-active { color: #ffe0a0; border-color: #e7b85f; background: rgba(105,35,13,.82); }
 .html-game-ui__card-grid {
   flex: 1 1 auto; min-height: 0; overflow-y: auto;
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
-  align-content: start; justify-items: center; gap: 10px; padding: 4px;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--card-grid-min-column, 92px), 1fr));
+  align-content: start; justify-items: center; gap: var(--card-grid-gap, 10px); padding: 4px;
 }
 .html-game-ui__card-tile {
   width: min(100%, 116px); min-width: 0; padding: 5px;
@@ -546,7 +546,7 @@
 }
 :is(.html-game-ui__panel--bestiary, .html-game-ui__panel--waifus) .html-game-ui__card-gallery-host {
   position: absolute;
-  inset: 14% 11% 18%;
+  inset: var(--panel-content-inset, 14% 11% 18%);
   min-width: 0;
   min-height: 0;
   overflow: hidden;
@@ -1643,19 +1643,19 @@
 
 /* Área útil calculada dentro do campo vermelho: 80% da largura e 69% da altura. */
 .html-game-ui__panel--waifus .html-game-ui__card-gallery-host {
-  inset: 15% 10% 16%;
+  inset: var(--panel-content-inset, 15% 10% 16%);
 }
 .html-game-ui__panel--waifus .html-game-ui__card-grid {
   display: grid;
   width: 100%; height: 100%;
   box-sizing: border-box;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--card-grid-max-columns, 3), minmax(0, 1fr));
   grid-template-rows: repeat(2, max-content);
   grid-auto-rows: max-content;
   align-content: center;
   align-items: start;
   justify-items: stretch;
-  column-gap: clamp(5px, 1.2vw, 10px);
+  column-gap: var(--card-grid-gap, clamp(5px, 1.2vw, 10px));
   row-gap: clamp(12px, 2.2vh, 22px);
   padding: 0;
   overflow-x: hidden;
@@ -1686,4 +1686,12 @@
 }
 @media (max-height: 760px) {
   .html-game-ui__panel--waifus .html-game-ui__card-gallery-host { inset: 14% 10% 15%; }
+}
+
+/* A grade reduz colunas somente quando a área interna realmente não comporta três cartas. */
+@container (max-width: 240px) {
+  .html-game-ui__panel--waifus .html-game-ui__card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (max-width: 160px) {
+  .html-game-ui__panel--waifus .html-game-ui__card-grid { grid-template-columns: minmax(0, 1fr); }
 }
