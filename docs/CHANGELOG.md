@@ -1,3 +1,14 @@
+## 2.14.0 — contrato unificado de habilidades, passivas e skins das cartas (29/11/2026)
+
+- Padronizado o contrato: uma habilidade automática, até cinco passivas e uma skin por carta.
+- Transformação da Donzela Slime movida de `manualAbilities` para `skin`, mantendo ID, botão, Skin 2, bloqueio por morte e restauração ao desequipar.
+- Implementadas validação estrutural de passivas e agregação flat/percentual com escalonamento opcional por nível.
+- Player separa atributos-base persistidos de atributos efetivos; passivas aplicam ao equipar e removem ao desequipar sem contaminar progressão permanente.
+- Saves antigos com `activeWaifuAbilityIds` continuam compatíveis; novas gravações usam `activeWaifuSkinIds`.
+- Gosma Azul preservada: 10 de dano, cooldown de 10 segundos por instância. Nenhuma passiva fictícia ou alteração de balanceamento.
+- Nenhuma alteração em spawn, população máxima, distribuição de monstros ou assets.
+- Versão MINOR: 2.13.70 → 2.14.0.
+
 ## 2.13.70 — simplificação do botão de transformação (29/11/2026)
 
 - O botão abaixo da carta Donzela Slime em Perfil → Cartas Equipadas exibe somente `LIGADO` ou `DESLIGADO`, conforme o estado da transformação.

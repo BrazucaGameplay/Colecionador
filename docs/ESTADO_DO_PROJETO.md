@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.13.70  
-**Atualizado em:** 29/11/2026 — simplificação do controle de transformação da Skin 2 e atualização do registro de auditoria/publicação.
+**Versão do código-base consultado:** 2.14.0  
+**Atualizado em:** 29/11/2026 — contrato único de habilidades, passivas e skins das cartas.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -27,17 +27,19 @@
 - **Implementado:** combate de ação, ataque automático, combate de monstros, vida/energia, experiência, níveis e atributos.
 - **Implementado:** Slime como espécie registrada e primeira entrada do bestiário; drops de cartas e coleção persistente.
 - **Implementado:** equipamento de até três cartas, sem duplicar espécie nos espaços.
-- **Implementado:** Donzela Slime concede Gosma Azul automática (10 de dano, cooldown de 10 segundos) e Transformação Slime manual, sem cooldown.
+- **Implementado:** cada carta suporta uma habilidade automática, até cinco passivas e uma skin. Donzela Slime concede Gosma Azul automática (10 de dano, cooldown de 10 segundos), nenhuma passiva cadastrada e Skin 2 alternável.
 - **Implementado:** Skin 1 como aparência padrão; Skin 2 como forma derivada do estado ativo da habilidade. Desequipar a carta encerra a forma após a Skin 1 ser aplicada.
 - **Parcial:** bestiário apresenta conteúdo Slime, mas descoberta e histórico persistente de encontros ainda não estão completos.
-- **Planejado:** presentes, evolução das waifus, passivas com valores aprovados, outras espécies e Boss.
+- **Implementado:** agregação e aplicação de passivas flat/percentuais, com escalonamento opcional por nível; nenhum bônus foi inventado para a Donzela Slime.
+- **Planejado:** presentes, evolução das waifus, definição/balanceamento dos efeitos passivos de cada carta, outras espécies e Boss.
 
 ## 4. Arquitetura
 
 - **Implementado:** Phaser 4.2.1, Vite 8.3.8, Node/npm conforme engines e lockfile, Capacitor 8.6.2.
 - **Implementado:** cenas Boot, Preload, Menu, Game e GameUI.
 - **Implementado:** sistemas separados para mundo, navegação, câmera, input, movimento, combate, progressão, monstros, waifus, persistência e renderização.
-- **Implementado:** `WaifuAbilitySystem` calcula a aparência pretendida e confirma o estado somente após `syncAppearance()`; `SkinManager` valida/aplica a seleção; `CharacterSpriteRenderer` troca atlas preservando a ação corrente.
+- **Implementado:** `WaifuAbilitySystem` coordena habilidade automática, agrega passivas e calcula/aplica a skin somente após `syncAppearance()`; `SkinManager` valida/aplica a seleção; `CharacterSpriteRenderer` troca atlas preservando a ação corrente.
+- **Implementado:** `Player.baseStats` mantém atributos permanentes; `Player.stats` contém valores efetivos após passivas. Desequipar remove bônus sem alterar pontos distribuídos.
 - **Implementado:** `CharacterSpriteAssetLoader` registra os atlas legados da Skin 1 conforme dimensões declaradas nos JSONs (128 × 128) e os atlas Grab3D da Skin 2 conforme seu contrato (384 × 384), sem misturar os formatos.
 - **Implementado:** `CharacterSpriteRenderer` mantém a Skin 1 em 100% da escala-base nos quatro estados e aplica os fatores calibrados (50%/75%) exclusivamente à Skin 2, tanto nas transições quanto no ciclo de atualização.
 - **Implementado:** uma constante `DEFAULT_CHARACTER_SKIN` define a aparência básica. O catálogo da Donzela Slime declara `kind: 'form'` e apenas `skinId`.
@@ -76,11 +78,11 @@
 
 ## 9. Próximas prioridades
 
-1. Validar no Android a habilidade de forma no painel Cartas Equipadas, incluindo toque, morte, combate, reinício e remoção da carta.
+1. Validar no Android a aplicação e remoção de passivas ao equipar/desequipar; a Donzela Slime não possui bônus passivos cadastrados.
 2. Confirmar o workflow e a publicação do commit atual.
 3. Revisar a configuração de descarte de IP no projeto PostHog realmente usado pela produção e concluir a avaliação LGPD.
 4. Gerar e validar APK antes da publicação na Google Play.
-5. Completar bestiário persistente, conteúdo de monstros/Boss, presentes, evolução e passivas conforme os contratos aprovados.
+5. Completar bestiário persistente, conteúdo de monstros/Boss, presentes, evolução e definir valores de passivas para cada carta.
 6. Planejar novas ilhas somente com assets e critérios de transição aprovados.
 
 ## Documentos relacionados

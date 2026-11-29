@@ -74,7 +74,7 @@ A skin só pode ser selecionada quando o catálogo a marca como pronta, os quatr
 
 ## Integração da Skin 2 como habilidade de forma da Donzela Slime
 
-- O catálogo `src/data/waifus/catalog.js` declara a transformação `slime-skin-transformation` com `kind: 'form'` e `skinId: 'skin_2'`. A habilidade declara somente a aparência que concede; não mantém uma segunda cópia da skin padrão.
+- O catálogo `src/data/waifus/catalog.js` declara a Skin 2 no campo exclusivo `skin` da Donzela Slime, com ID `slime-skin-transformation` e `skinId: 'skin_2'`. Skin não ocupa o slot da habilidade ativa nem das passivas.
 - `DEFAULT_CHARACTER_SKIN`, em `src/data/characters/CharacterSkinCatalog.js`, é a única fonte da aparência básica. `CharacterSpriteRenderer`, `SkinManager` e `WaifuAbilitySystem` usam essa constante.
 - `WaifuAbilitySystem.getDesiredSkin()` deriva a aparência do conjunto de habilidades de forma ativas e das cartas que continuam equipadas. `toggleManualAbility`, `reconcileEquipment` e `restoreManualAbilities` passam pelo mesmo ponto de aplicação: `syncAppearance()`.
 - A transição é confirmada em duas fases: o sistema calcula a aparência pretendida, solicita a aplicação ao `SkinManager`/renderer e só então confirma o conjunto de habilidades e notifica a persistência. Recusa ou exceção não altera o estado confirmado.

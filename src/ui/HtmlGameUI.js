@@ -118,7 +118,7 @@ export default class HtmlGameUI {
   }
 
   toggleManualAbility(abilityId) {
-    const result = this.gameScene?.waifuAbilities?.toggleManualAbility?.(abilityId);
+    const result = this.gameScene?.waifuAbilities?.toggleSkin?.(abilityId);
     if (!result?.changed) return false;
     this.refresh();
     return true;
@@ -417,9 +417,9 @@ class HtmlPanel {
         frame.append(image);
         frame.append(imageButton('REMOVER', UI.button200, () => this.unequipWaifu(index), 'html-game-ui__waifu-equip-equip'));
         slot.append(frame);
-        for (const ability of definition?.manualAbilities || []) {
+        for (const ability of (definition?.skin ? [definition.skin] : [])) {
           const abilitySystem = this.game?.waifuAbilities;
-          const active = abilitySystem?.isManualAbilityActive?.(ability.id) || false;
+          const active = abilitySystem?.isSkinActive?.(ability.id) || false;
           const abilityButton = imageButton(
             active ? 'LIGADO' : 'DESLIGADO',
             UI.button300,
@@ -429,8 +429,8 @@ class HtmlPanel {
           abilityButton.abilityId = ability.id;
           this.waifuAbilityButtons.push(abilityButton);
           abilityButton.setAttribute('aria-pressed', String(active));
-          abilityButton.disabled = !(abilitySystem?.canToggleManualAbility?.(ability.id) ??
-            (abilitySystem?.canActivateManualAbility?.(ability.id) === true && this.game?.player?.alive !== false));
+          abilityButton.disabled = !(abilitySystem?.canToggleSkin?.(ability.id) ??
+            (abilitySystem?.canActivateSkin?.(ability.id) === true && this.game?.player?.alive !== false));
           slot.append(abilityButton);
         }
       } else {
@@ -448,15 +448,15 @@ class HtmlPanel {
     const abilitySystem = this.game?.waifuAbilities;
     for (const button of this.waifuAbilityButtons || []) {
       const abilityId = button.abilityId;
-      const active = abilitySystem?.isManualAbilityActive?.(abilityId) === true;
-      const definition = WAIFU_CATALOG.find(item => item.manualAbilities?.some(ability => ability.id === abilityId));
-      const ability = definition?.manualAbilities?.find(item => item.id === abilityId);
+      const active = abilitySystem?.isSkinActive?.(abilityId) === true;
+      const definition = WAIFU_CATALOG.find(item => item.skin?.id === abilityId);
+      const ability = definition?.skin;
       if (!ability) continue;
       button.querySelector('span').textContent = active ? 'LIGADO' : 'DESLIGADO';
       button.setAttribute('aria-label', ability.name + ': ' + (active ? 'Ligado' : 'Desligado'));
       button.setAttribute('aria-pressed', String(active));
-      button.disabled = !(abilitySystem?.canToggleManualAbility?.(abilityId) ??
-        (abilitySystem?.canActivateManualAbility?.(abilityId) === true && this.game?.player?.alive !== false));
+      button.disabled = !(abilitySystem?.canToggleSkin?.(abilityId) ??
+        (abilitySystem?.canActivateSkin?.(abilityId) === true && this.game?.player?.alive !== false));
     }
   }
 

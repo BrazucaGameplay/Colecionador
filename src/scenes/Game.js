@@ -69,15 +69,16 @@ export default class Game extends Phaser.Scene {
     });
     this.waifuAbilities = new WaifuAbilitySystem({
       equipment: this.waifuEquipment,
-      activeManualAbilityIds: this.savedProgress.activeWaifuAbilityIds,
+      activeSkinIds: this.savedProgress.activeWaifuSkinIds || this.savedProgress.activeWaifuAbilityIds,
       onProjectile: payload => this.launchWaifuProjectile(payload),
       onSkinChange: ({ skinId }) => this.skinManager.selectSkin(skinId),
       canToggle: () => this.player?.alive === true,
+      onPassiveChange: modifiers => this.player?.setWaifuPassiveModifiers(modifiers),
       onStateChange: () => {
         this.persistProgress();
       }
     });
-    this.waifuAbilities.restoreManualAbilities();
+    this.waifuAbilities.restoreSkins();
 
     this.monsterManager = new MonsterManager(this, {
       navigation: this.navigation,
@@ -143,7 +144,7 @@ export default class Game extends Phaser.Scene {
 
   persistProgress() {
     if (!this.player || !this.saveManager) return false;
-    return this.saveManager.save({score:this.score,player:this.player.toSaveData(),waifus:this.waifuCollection || [],equippedWaifuIds:this.waifuEquipment?.toSaveData() || [],activeWaifuAbilityIds:this.waifuAbilities?.getActiveManualAbilityIds() || []});
+    return this.saveManager.save({score:this.score,player:this.player.toSaveData(),waifus:this.waifuCollection || [],equippedWaifuIds:this.waifuEquipment?.toSaveData() || [],activeWaifuSkinIds:this.waifuAbilities?.getActiveSkinIds() || []});
   }
 
   update(time, delta = 16.67) {
