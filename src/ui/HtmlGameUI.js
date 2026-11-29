@@ -580,7 +580,7 @@ class HtmlPanel {
     const required = this.game.progression?.getRequiredExperience(player.level) ?? 0;
     this.summary.textContent = 'Nível ' + player.level + ' • EXP ' + player.experience + '/' + required + ' • Pontos: ' + player.statPoints;
     for (const row of this.statRows) {
-      row.value.textContent = STAT_UPGRADES[row.key].format(player.stats[row.key]);
+      row.value.textContent = STAT_UPGRADES[row.key].format(player.attributes[row.key]);
       row.plus.disabled = player.statPoints <= 0;
     }
   }
