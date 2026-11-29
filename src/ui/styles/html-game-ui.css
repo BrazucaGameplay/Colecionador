@@ -2695,3 +2695,88 @@
     font-size: clamp(10px, 2.7vw, 14px);
   }
 }
+
+
+/* Casa 2.19.8: grade própria, sem as regras absolutas da galeria genérica. */
+.html-game-ui__panel--waifus .html-game-ui__house-grid {
+  position: relative;
+  inset: auto;
+  flex: 1 1 0;
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: none;
+  grid-auto-rows: max-content;
+  align-content: start;
+  align-items: start;
+  justify-items: stretch;
+  gap: clamp(12px, 2.2vh, 22px) clamp(7px, 1.2vw, 10px);
+  padding: 2px 4px 12px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  overflow-anchor: none;
+  scroll-behavior: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,211,140,.65) transparent;
+}
+.html-game-ui__panel--waifus .html-game-ui__house-slot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: 2 / 3;
+  box-sizing: border-box;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.html-game-ui__panel--waifus .html-game-ui__house-slot > .html-game-ui__waifu-card-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+  max-height: none;
+  aspect-ratio: 2 / 3;
+  object-fit: contain;
+}
+.html-game-ui__panel--waifus .html-game-ui__house-slot:focus-visible {
+  outline: 2px solid rgba(255,225,160,.9);
+  outline-offset: 2px;
+}
+.html-game-ui__panel--waifus .html-game-ui__house-chooser-grid {
+  position: relative;
+  inset: auto;
+  flex: 1 1 0;
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  grid-template-rows: none;
+  grid-auto-rows: max-content;
+  align-content: start;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  overflow-anchor: none;
+  scroll-behavior: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+}

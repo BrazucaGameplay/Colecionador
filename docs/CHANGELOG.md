@@ -1,3 +1,11 @@
+## 2.19.8 — correção estrutural da rolagem da Casa (29/11/2026)
+
+- Grade principal e seleção da Casa deixam de herdar a classe genérica `card-grid`, que aplicava posicionamento absoluto e dimensões incompatíveis com o contêiner flexível.
+- Slots da Casa passam a usar células 2:3 estáveis em grade própria de três colunas.
+- Atualizações externas do painel não recriam a grade durante a rolagem, evitando interrupções e saltos de scroll.
+- Retorno de ações continua preservando a posição da grade; ao abrir a Casa novamente, a rolagem começa no topo.
+- Versão PATCH: 2.19.7 → 2.19.8.
+
 ## 2.19.7 — persistência do scroll e padronização dos botões da Casa (29/11/2026)
 
 - Posição vertical da grade da Casa preservada ao abrir/fechar ações, seleção, movimentação e ao atualizar o painel.
