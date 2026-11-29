@@ -99,8 +99,8 @@ test('menu abre painéis informativos e o toque fora ou o X fecha o overlay', ()
     assert.equal(ui.isUiPointer(20, 20), true);
     assert.ok(ui.activePanel.node.className.includes('html-game-ui__panel--menu'), 'o menu deve ter layout responsivo próprio');
     assert.ok(
-      findByClass(ui.activePanel.node, 'html-game-ui__panel-art').src.endsWith('/assets/ui/panels/menu_principal_moldura_completa.svg'),
-      'o menu deve usar a moldura vetorial completa, não a arte larga antiga com base incompleta'
+      findByClass(ui.activePanel.node, 'html-game-ui__panel-art').src.endsWith('/assets/ui/panels/painel_3x2_600x400.webp'),
+      'o menu deve usar a nova moldura raster 3:2'
     );
     const menu = findByClass(ui.activePanel.node, 'html-game-ui__menu-grid');
     assert.ok(menu);
