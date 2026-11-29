@@ -11,11 +11,11 @@ export const WAIFU_RARITIES = Object.freeze({
 });
 
 export const WAIFU_QUALITIES = Object.freeze({
-  D: Object.freeze({ id: 'D', name: 'Plebeia', frameAsset: 'assets/cards/waifus/frames/moldura_pebleia.webp', symbolAsset: 'assets/cards/waifus/frames/simbolo_raridade_D.webp' }),
-  C: Object.freeze({ id: 'C', name: 'Nobre', frameAsset: 'assets/cards/waifus/frames/moldura_nobre.webp', symbolAsset: 'assets/cards/waifus/frames/simbolo_qualidade_C.webp' }),
-  B: Object.freeze({ id: 'B', name: 'Dama', frameAsset: 'assets/cards/waifus/frames/moldura_dama.webp', symbolAsset: 'assets/cards/waifus/frames/simbolo_qualidade_B.webp' }),
-  A: Object.freeze({ id: 'A', name: 'Princesa', frameAsset: 'assets/cards/waifus/frames/moldura_princesa.webp', symbolAsset: 'assets/cards/waifus/frames/simbolo_qualidade_A.webp' }),
-  S: Object.freeze({ id: 'S', name: 'Rainha', frameAsset: 'assets/cards/waifus/frames/moldura_rainha.webp', symbolAsset: 'assets/cards/waifus/frames/simbolo_qualidade_S.webp' })
+  D: Object.freeze({ id: 'D', name: 'Plebeia', frameAsset: 'assets/cards/waifus/frames/rank1_moldura.webp', symbolAsset: 'assets/cards/waifus/frames/simbolo_raridade_D.webp' }),
+  C: Object.freeze({ id: 'C', name: 'Nobre', frameAsset: 'assets/cards/waifus/frames/rank2_moldura.webp', symbolAsset: 'assets/cards/waifus/frames/simbolo_qualidade_C.webp' }),
+  B: Object.freeze({ id: 'B', name: 'Dama', frameAsset: 'assets/cards/waifus/frames/moldura_rank3.webp', symbolAsset: 'assets/cards/waifus/frames/simbolo_qualidade_B.webp' }),
+  A: Object.freeze({ id: 'A', name: 'Princesa', frameAsset: 'assets/cards/waifus/frames/moldura_rank4.webp', symbolAsset: 'assets/cards/waifus/frames/simbolo_qualidade_A.webp' }),
+  S: Object.freeze({ id: 'S', name: 'Rainha', frameAsset: 'assets/cards/waifus/frames/moldura_rank5.webp', symbolAsset: 'assets/cards/waifus/frames/simbolo_qualidade_S.webp' })
 });
 
 export const WAIFU_RARITY_IDS = Object.freeze(Object.values(WAIFU_RARITIES).map(({ id }) => id));
