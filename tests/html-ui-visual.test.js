@@ -103,6 +103,8 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
       'somente os quatro atributos evolutivos recebem controles de distribuição');
     assert.equal(findAllByClass(panel.statsPage, 'html-game-ui__vital-row').length, 2,
       'o Perfil apresenta barras de Vida e Energia');
+    assert.ok(findByClass(panel.statsPage, 'html-game-ui__derived-stat--skillPower'),
+      'Poder da Habilidade recebe uma classe própria para destaque visual');
     assert.equal(findByClass(panel.statsPage, 'html-game-ui__vital-value').textContent, '100 / 100');
     assert.equal(findAllByClass(panel.statsPage, 'html-game-ui__vital-fill')[0].style.width, '100%');
 

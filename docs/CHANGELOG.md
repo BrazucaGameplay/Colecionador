@@ -1,3 +1,12 @@
+## 2.18.8 — paleta Ouro Real e tipografia Almendra + Cormorant Garamond (29/11/2026)
+
+- Aplicada a paleta Ouro Real à interface HTML: títulos em ouro, textos em marfim, valores em branco quente e Poder da Habilidade em lilás.
+- Mantidas as cores funcionais das barras de Vida (vermelho) e Energia (azul).
+- Integradas as famílias Almendra (títulos e cabeçalhos) e Cormorant Garamond (textos, descrições, atributos e valores).
+- Incluídos fallbacks serifados para indisponibilidade de carregamento externo das fontes.
+- Preservados layout, cálculos, progressão e comportamento dos painéis.
+- Versão PATCH: 2.18.7 → 2.18.8.
+
 ## 2.18.7 — identidade visual RPG e barras vitais no Perfil (29/11/2026)
 
 - Adicionadas barras dinâmicas de Vida e Energia ao topo da página de Status, com valores atuais/máximos e preenchimento proporcional.

@@ -2037,3 +2037,50 @@
   .html-game-ui__vital-track { height: 8px; }
   .html-game-ui__vital-icon { width: 22px; height: 22px; }
 }
+
+
+/* Identidade visual global: Ouro Real + Almendra e Cormorant Garamond. */
+.html-game-ui {
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  color: #E8DCC8;
+}
+.html-game-ui button,
+.html-game-ui input,
+.html-game-ui select,
+.html-game-ui textarea {
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+}
+.html-game-ui :is(h1, h2, h3, h4, .html-game-ui__profile-section-title, .html-game-ui__vital-label, .html-game-ui__button-label, .html-game-ui__panel-title) {
+  font-family: "Almendra", Georgia, serif;
+  color: #F5D58A;
+}
+.html-game-ui__profile-summary,
+.html-game-ui__vital-value,
+.html-game-ui__derived-stat-value,
+.html-game-ui__stat-value {
+  color: #FFF0C9;
+}
+.html-game-ui__stat-label,
+.html-game-ui__derived-stat-label,
+.html-game-ui__profile-footer {
+  color: #E8DCC8;
+}
+.html-game-ui__profile-section-title {
+  color: #F5D58A;
+  text-shadow: 0 1px 3px #250504, 0 0 7px rgba(245, 213, 138, .2);
+}
+.html-game-ui__derived-stat--skillPower .html-game-ui__derived-stat-value {
+  color: #C9A7F5;
+}
+.html-game-ui__profile-vitals,
+.html-game-ui__derived-group {
+  border-color: rgba(167, 122, 61, .55);
+}
+.html-game-ui__derived-stat {
+  border-bottom-color: rgba(167, 122, 61, .34);
+}
+.html-game-ui__stat-row {
+  border-color: rgba(167, 122, 61, .48);
+}
+.html-game-ui__vital-label { color: #F5D58A; }
+.html-game-ui__vital-value { color: #FFF0C9; }

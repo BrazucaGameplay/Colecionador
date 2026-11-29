@@ -375,7 +375,7 @@ class HtmlPanel {
       this.addText(section, 'html-game-ui__profile-section-title', group.title);
       const grid = element('div', 'html-game-ui__derived-stats');
       for (const key of group.keys) {
-        const item = element('div', 'html-game-ui__derived-stat');
+        const item = element('div', 'html-game-ui__derived-stat html-game-ui__derived-stat--' + key);
         this.addText(item, 'html-game-ui__derived-stat-label', DERIVED_STAT_LABELS[key]);
         this.derivedStatValues[key] = this.addText(item, 'html-game-ui__derived-stat-value', '');
         grid.append(item);
