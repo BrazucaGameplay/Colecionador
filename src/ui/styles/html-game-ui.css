@@ -2129,3 +2129,16 @@
     font-size: 14px;
   }
 }
+
+
+/* Ajuste do verso das cartas: título fixo e conteúdo com rolagem independente. */
+.html-game-ui__card-detail-title {
+  flex: 0 0 auto;
+  line-height: 1.35;
+}
+.html-game-ui__card-back-subtitle {
+  margin: 0 0 3px;
+}
+.html-game-ui__card-face--back {
+  overflow-y: auto;
+}
