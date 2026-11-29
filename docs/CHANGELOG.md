@@ -1,3 +1,12 @@
+## Em desenvolvimento — estrutura de atributos do jogador (29/11/2026)
+
+- Introduzidos os quatro atributos evolutivos: Força, Vitalidade, Agilidade e Poder Interno.
+- Separados pontos distribuídos, status-base legados e status efetivos com passivas das waifus.
+- Adicionado Poder da Habilidade com multiplicador inicial 1.0 (100%), aplicado ao dano das habilidades automáticas.
+- Coeficientes por ponto permanecem neutros nesta etapa; nenhum balanceamento foi presumido.
+- Saves antigos preservam os status existentes e iniciam os novos atributos em zero.
+- Mantidos três pontos por nível e aliases temporários para chamadas antigas de alocação.
+
 ## 2.17.0 — legibilidade e hierarquia das descrições (29/11/2026)
 
 - Aumentado o tamanho mínimo e máximo das descrições de cartas, habilidades, skins, equipamentos e painéis informativos.
