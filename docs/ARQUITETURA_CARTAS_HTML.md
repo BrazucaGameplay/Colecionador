@@ -7,9 +7,9 @@ Cartas ilustradas de monstros comuns, Boss e waifus usam o mesmo grupo de aprese
 
 ## Integridade visual obrigatória
 - Exibir o arquivo oficial sem alterar pixels.
-- Preservar resolução intrínseca e proporção. Não cortar, esticar, deformar, filtrar, recomprimir ou sobrepor texto.
-- Monstros e Boss exibem a imagem inteira (`contain`). Para waifus, a arte é centralizada (`cover`) na caixa 2:3 e a moldura é sobreposta em camada superior na mesma caixa; o selo fica acima das duas camadas.
-- Não usar crop de capa, máscara que esconda a arte ou texto sobreposto.
+- Preservar os arquivos originais e não editar seus pixels. O CSS pode dimensionar a composição visual sem alterar os assets.
+- Monstros e Boss exibem a imagem inteira (`contain`). Para waifus, a moldura define a caixa externa 2:3; a arte é centralizada nos dois eixos e dimensionada pelas proporções relativas dos arquivos originais (sem `cover`), e a moldura fica em camada superior; o selo fica acima das duas camadas.
+- Não usar crop de capa, máscara que esconda a arte ou texto sobreposto. A face frontal ampliada não pode desenhar borda, fundo, arredondamento ou sombra retangular externos à arte/moldura.
 - Exceção exclusiva para waifus: compor a arte original intacta sob uma moldura transparente escolhida pela qualidade e um selo D/C/B/A/S de qualidade no canto superior esquerdo. Monstros e Boss continuam sem moldura sobreposta.
 - 2:3 é a proporção visual padrão das cartas ilustradas; não converter arquivo original para forçar essa proporção.
 - Visualização ampliada respeita a proporção e a tela, sem cortar.
@@ -53,4 +53,4 @@ As cartas oficiais continuam organizadas em pastas individuais e preservadas sem
 A qualidade seleciona uma das cinco molduras transparentes e o selo D/C/B/A/S correspondente em `public/assets/cards/waifus/frames/`. A raridade permanece um atributo independente e não é representada por esses selos. A moldura nunca substitui nem altera a arte original. O componente compartilhado aplica as camadas apenas quando `category === 'waifu'`; bestiário de monstros/Boss permanece inalterado. Na grade da coleção waifu, cada célula exibe somente a carta composta, sem nome ou retângulo externo; a área útil da moldura vertical é ampliada para a grade 3 × 2.
 
 ## Painel da coleção de waifus
-A coleção usa painel exclusivo `public/assets/ui/panels/painel_colecao_waifus.svg`, com grade de três colunas e duas linhas, área útil horizontal limitada a 78% da largura do painel para manter as cartas dentro da moldura decorativa. Cada carta é composta por arte original, moldura e selo de qualidade. A composição CSS atual centraliza a arte na caixa 2:3 e sobrepõe a moldura em camada superior; o selo de qualidade ocupa a camada mais alta. A composição não depende de uma janela interna perfeita na moldura. O contador é texto simples abaixo da carta, com fonte herdada da interface; nunca fica sobre a imagem.
+A coleção usa painel exclusivo `public/assets/ui/panels/painel_colecao_waifus.svg`, com grade de três colunas e duas linhas, área útil horizontal limitada a 78% da largura do painel para manter as cartas dentro da moldura decorativa. Cada carta é composta por arte original, moldura e selo de qualidade. A composição CSS atual centraliza a arte nos dois eixos e aplica à arte a mesma escala física relativa usada na moldura, com base nas dimensões originais dos arquivos; a moldura fica na camada superior e o selo de qualidade ocupa a camada mais alta. A face frontal ampliada é transparente e não adiciona um retângulo externo. O contador é texto simples abaixo da carta, com fonte herdada da interface; nunca fica sobre a imagem.
