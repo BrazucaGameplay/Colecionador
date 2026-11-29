@@ -1,3 +1,11 @@
+## 2.13.70 — simplificação do botão de transformação (29/11/2026)
+
+- O botão abaixo da carta Donzela Slime em Perfil → Cartas Equipadas exibe somente `LIGADO` ou `DESLIGADO`, conforme o estado da transformação.
+- O rótulo acessível mantém o contexto da ação: “Transformação Slime: Ligado/Desligado”.
+- Preservados o mesmo botão/listener, alternância da Skin 2, persistência, bloqueio quando o protagonista está morto e retorno à Skin 1 ao desativar ou remover a carta.
+- Nenhuma alteração em assets, spawn, população máxima, combate, habilidades automáticas ou regras de gameplay.
+- Versão PATCH: 2.13.69 → 2.13.70.
+
 ## 2.13.69 — ajuste de precisão dos testes de escala (29/11/2026)
 
 - Ajustados os testes de regressão para refletir a escala-base efetiva do renderer de teste e comparar o resultado decimal com tolerância numérica.

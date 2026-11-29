@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.13.69  
-**Atualizado em:** 29/11/2026 — isolamento da calibração de escala da Skin 2 e atualização do registro de auditoria/publicação.
+**Versão do código-base consultado:** 2.13.70  
+**Atualizado em:** 29/11/2026 — simplificação do controle de transformação da Skin 2 e atualização do registro de auditoria/publicação.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -57,8 +57,8 @@
 
 - **Implementado:** HUD Phaser e interface HTML/CSS para Perfil, menu, coleção, bestiário e equipamento.
 - **Implementado:** Perfil com páginas Personagem, Status e Equipamento de Cartas; seleção de carta adquirida pelo Bestiário.
-- **Implementado:** único botão da Transformação Slime abaixo da carta Donzela Slime no painel Perfil → Cartas Equipadas, com nome vindo de `ability.name`; não existe atalho de transformação na HUD.
-- **Implementado:** o botão mantém o mesmo elemento e listener durante as atualizações periódicas da HUD; texto, estado ativo e bloqueio por morte são atualizados sem desmontá-lo.
+- **Implementado:** único botão da Transformação Slime abaixo da carta Donzela Slime no painel Perfil → Cartas Equipadas, exibindo somente `LIGADO` ou `DESLIGADO`; o nome da habilidade permanece no rótulo acessível do botão. Não existe atalho de transformação na HUD.
+- **Implementado:** o botão mantém o mesmo elemento e listener durante as atualizações periódicas da HUD; texto curto (`LIGADO`/`DESLIGADO`), estado acessível e bloqueio por morte são atualizados sem desmontá-lo.
 - **Pendente de validação física:** conferir no Android a posição final, toque, ativação/desativação, persistência, restauração e desequipamento durante movimento e combate; confirmar visualmente que a Skin 1 mantém o tamanho original e que a Skin 2 conserva sua calibração aprovada.
 
 ## 7. Build e publicação

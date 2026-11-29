@@ -421,7 +421,7 @@ class HtmlPanel {
           const abilitySystem = this.game?.waifuAbilities;
           const active = abilitySystem?.isManualAbilityActive?.(ability.id) || false;
           const abilityButton = imageButton(
-            (active ? 'DESATIVAR ' : 'ATIVAR ') + ability.name,
+            active ? 'LIGADO' : 'DESLIGADO',
             UI.button300,
             () => this.toggleManualWaifuAbility(ability.id),
             'html-game-ui__waifu-skin-toggle'
@@ -452,8 +452,8 @@ class HtmlPanel {
       const definition = WAIFU_CATALOG.find(item => item.manualAbilities?.some(ability => ability.id === abilityId));
       const ability = definition?.manualAbilities?.find(item => item.id === abilityId);
       if (!ability) continue;
-      button.querySelector('span').textContent = (active ? 'DESATIVAR ' : 'ATIVAR ') + ability.name;
-      button.setAttribute('aria-label', (active ? 'Desativar ' : 'Ativar ') + ability.name);
+      button.querySelector('span').textContent = active ? 'LIGADO' : 'DESLIGADO';
+      button.setAttribute('aria-label', ability.name + ': ' + (active ? 'Ligado' : 'Desligado'));
       button.setAttribute('aria-pressed', String(active));
       button.disabled = !(abilitySystem?.canToggleManualAbility?.(abilityId) ??
         (abilitySystem?.canActivateManualAbility?.(abilityId) === true && this.game?.player?.alive !== false));
