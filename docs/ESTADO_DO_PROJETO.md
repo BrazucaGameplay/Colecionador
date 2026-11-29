@@ -73,7 +73,8 @@
 - **Implementado:** CSS Grid e container queries ajustam a coleção de três para duas/uma coluna quando a área interna é estreita. O arranjo de cartas não exige coordenadas individuais.
 - **Preservado:** cartas continuam compostas por arte original, moldura de qualidade e selo em camadas independentes. Molduras ornamentadas permanecem imagens integrais; Nine Slice não foi aplicado.
 - **Não adotado:** nenhuma dependência externa de UI foi adicionada. O layout usa recursos nativos do navegador, já compatíveis com a camada HTML atual.
-- **Pendente de validação:** execução da suíte completa, build e teste visual em Android para confirmar o comportamento real em diferentes dimensões e orientações.
+- **Validado na versão 2.16.2:** `npm ci`, `npm audit --audit-level=low`, `npm test`, `npm run build`, verificações de atlas/sprites e conferência de integridade dos arquivos publicados no GitHub Pages concluídos com sucesso.
+- **Pendente:** inspeção visual no aparelho Android em diferentes dimensões e orientações.
 
 ## 7. Build e publicação
 
