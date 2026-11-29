@@ -28,5 +28,5 @@ test('FPS ocupa uma cápsula inferior lateral e deixa livre o centro da navegaç
 });
 
 test('menu utiliza a nova moldura raster 3:2 registrada na main', () => {
-  assert.match(registry, /painel_3x2_600x400\\.webp/);
+  assert.match(registry, /painel_3x2_600x400\.webp/);
 });
