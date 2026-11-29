@@ -119,16 +119,21 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
     assert.equal(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-skin-ability-description'), null);
     assert.equal(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-skin-ability-bonus'), null);
     assert.equal(skinToggle.children.at(-1).textContent, 'ATIVAR Transformação Slime');
-    ui.refresh();
-    assert.equal(ui.abilityShortcutButton.hidden, false, 'atalho aparece na HUD enquanto a carta está equipada');
-    assert.equal(ui.abilityShortcutButton.textContent, 'Transformação Slime');
-    assert.equal(ui.activePanel.toggleManualWaifuAbility('slime-skin-transformation'), true);
-    assert.equal(game.skinManager.getSelectedSkin(), 'skin_2');
+    const originalButton = skinToggle;
+    for (let i = 0; i < 5; i++) ui.refresh();
+    assert.equal(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-skin-toggle'), originalButton,
+      'atualizações periódicas preservam o mesmo botão e seu listener');
+    originalButton.click();
+    assert.equal(game.skinManager.getSelectedSkin(), 'skin_2', 'toque no botão do painel ativa a Skin 2');
     assert.equal(saves, 3, 'equipamento e ativação persistem uma vez cada');
-    assert.equal(ui.abilityShortcutButton.getAttribute('aria-pressed'), 'true');
-    ui.abilityShortcutButton.click();
-    assert.equal(game.skinManager.getSelectedSkin(), 'skin_01', 'atalho da HUD desativa a forma');
-    assert.equal(ui.abilityShortcutButton.getAttribute('aria-pressed'), 'false');
+    assert.equal(originalButton.getAttribute('aria-pressed'), 'true');
+    for (let i = 0; i < 5; i++) ui.refresh();
+    assert.equal(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-skin-toggle'), originalButton,
+      'o botão permanece montado após a ativação');
+    originalButton.click();
+    assert.equal(game.skinManager.getSelectedSkin(), 'skin_01', 'o mesmo botão do painel desativa e restaura a Skin 1');
+    assert.equal(originalButton.getAttribute('aria-pressed'), 'false');
+    assert.equal(findByClass(ui.root, 'html-game-ui__hud-ability'), null, 'não existe botão de transformação na HUD');
     const returnedProfile = ui.activePanel;
     findByClass(returnedProfile.node, 'html-game-ui__panel-back').click();
     assert.equal(returnedProfile.page, 1, 'o botão Voltar retorna à página anterior');
@@ -241,6 +246,8 @@ test('layout do equipamento usa frame 2:3 independente dos botões e das ações
   const skin = css.match(/\.html-game-ui__waifu-skin-toggle\s*\{([^}]*)\}/s)?.[1] || '';
   assert.match(grid, /grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/);
   assert.match(slot, /display:\s*flex/);
+  assert.match(slot, /flex-direction:\s*column/);
+  assert.match(slot, /align-items:\s*stretch/);
   assert.match(slot, /overflow:\s*visible/);
   assert.match(slot, /aspect-ratio:\s*auto/);
   assert.match(frame, /position:\s*relative/);
@@ -281,7 +288,8 @@ test('carta equipada mantém a hierarquia frame > imagem/remover e Skin 2 abaixo
     assert.ok(skin);
     assert.equal(frame.parentNode, slot);
     assert.equal(skin.parentNode, slot);
-    assert.ok(slot.children.indexOf(frame) < slot.children.indexOf(skin), 'Skin 2 aparece depois do frame da carta');
+    assert.ok(slot.children.indexOf(frame) < slot.children.indexOf(skin), 'a transformação aparece abaixo da carta equipada');
+    assert.equal(findByClass(ui.root, 'html-game-ui__hud-ability'), null, 'a HUD não contém atalho de transformação');
     ui.destroy();
   } finally {
     dom.restore();

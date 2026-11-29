@@ -1,3 +1,12 @@
+## 2.13.63 — transformação no painel e botão persistente durante atualizações (28/11/2026)
+
+- Removido o atalho da Transformação Slime da HUD; o único controle fica abaixo da carta que concede a habilidade em Perfil → Cartas Equipadas.
+- Corrigido o layout do espaço equipado para empilhar a carta e seu botão de transformação verticalmente, sem sobreposição com os outros espaços.
+- Corrigida a causa do toque não responder: a atualização periódica da HUD não recria mais o botão de habilidade a cada 100 ms. O elemento e seu listener permanecem montados; apenas texto, estado ativo e disponibilidade são atualizados.
+- Testes de regressão agora acionam o botão real do painel, executam atualizações repetidas e verificam ativação Skin 2, desativação Skin 1 e ausência do botão na HUD.
+- Nenhuma alteração em spawn, população de monstros, combate automático, cooldown da Gosma Azul ou assets.
+- Versão PATCH: 2.13.62 → 2.13.63.
+
 ## 2.13.62 — alinhamento da HUD e correção da expectativa visual (28/11/2026)
 
 - Alinhado verticalmente o atalho de transformação ao centro do retrato, usando a mesma geometria responsiva do HUD; evita sobrepor as barras inferiores.

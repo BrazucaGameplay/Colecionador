@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.13.62  
-**Atualizado em:** 28/11/2026 — refinamento do atalho da transformação na HUD.
+**Versão do código-base consultado:** 2.13.63  
+**Atualizado em:** 28/11/2026 — correção da transformação no painel de cartas.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -53,9 +53,9 @@
 
 - **Implementado:** HUD Phaser e interface HTML/CSS para Perfil, menu, coleção, bestiário e equipamento.
 - **Implementado:** Perfil com páginas Personagem, Status e Equipamento de Cartas; seleção de carta adquirida pelo Bestiário.
-- **Implementado:** botão da habilidade no espaço da carta, com nome vindo de `ability.name`.
-- **Implementado:** atalho da Transformação Slime na HUD, alinhado ao retrato, visível apenas enquanto a carta que concede a habilidade está equipada e bloqueado quando o protagonista está morto.
-- **Pendente de validação física:** conferir o novo atalho, ativação/desativação, persistência, restauração e desequipamento durante movimento e combate no Android.
+- **Implementado:** botão da Transformação Slime abaixo da carta Donzela Slime no painel Perfil → Cartas Equipadas, com nome vindo de `ability.name`; não existe atalho duplicado na HUD.
+- **Implementado:** o botão mantém o mesmo elemento e listener durante as atualizações periódicas da HUD; texto, estado ativo e bloqueio por morte são atualizados sem desmontá-lo.
+- **Pendente de validação física:** conferir no Android a posição final, toque, ativação/desativação, persistência, restauração e desequipamento durante movimento e combate.
 
 ## 7. Build e publicação
 
@@ -71,7 +71,7 @@
 
 ## 9. Próximas prioridades
 
-1. Validar no Android a nova habilidade de forma e o atalho da HUD, incluindo morte, combate, reinício e remoção da carta.
+1. Validar no Android a habilidade de forma no painel Cartas Equipadas, incluindo toque, morte, combate, reinício e remoção da carta.
 2. Confirmar o workflow e a publicação do commit atual.
 3. Revisar a configuração de descarte de IP no projeto PostHog realmente usado pela produção e concluir a avaliação LGPD.
 4. Gerar e validar APK antes da publicação na Google Play.
