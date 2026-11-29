@@ -1,3 +1,13 @@
+## 2.16.4 — sobreposição direta das molduras de waifu (29/11/2026)
+
+- A arte da waifu é centralizada e dimensionada proporcionalmente para preencher a caixa 2:3 (`object-fit: cover`).
+- A moldura é aplicada diretamente por cima, ocupando exatamente a mesma caixa (`object-fit: fill`, camada superior).
+- O selo de qualidade permanece acima da moldura em camada independente.
+- A composição não depende de medir a janela interna nem de recorte alfa perfeito na moldura.
+- Ajustada a regra específica das cartas equipadas para manter a mesma composição.
+- Nenhuma regra de spawn, população de monstros ou gameplay foi alterada.
+- Versão PATCH: 2.16.3 → 2.16.4.
+
 ## 2.16.3 — atualizar painéis e molduras das cartas (29/11/2026)
 
 - Integrados os novos painéis de Perfil/Coleção (2:3), Menu (3:2), Bestiário/Inventário (1:1) e Casa (2:1).
