@@ -357,13 +357,17 @@ class HtmlPanel {
     const definition = WAIFU_CATALOG.find(item => item.id === slot.card.waifuId);
     this.houseHost.append(element('div', 'html-game-ui__house-heading', 'ESPAÇO ' + (slot.slotId + 1)));
     const summary = element('div', 'html-game-ui__house-action-summary');
+    const cardCell = element('div', 'html-game-ui__house-action-card-cell');
     if (definition?.cardAsset) {
       const art = createWaifuCardArt({ card: { ...definition, ...slot.card, rarity: slot.card.rarity || definition.rarity },
         alt: 'Carta de ' + (slot.card.name || definition.name) });
-      summary.append(art.node);
+      art.node.classList.add('html-game-ui__house-action-card');
+      cardCell.append(art.node);
     }
-    summary.append(element('div', 'html-game-ui__house-action-name', slot.card.name || definition?.name || 'Waifu'),
+    const details = element('div', 'html-game-ui__house-action-details');
+    details.append(element('div', 'html-game-ui__house-action-name', slot.card.name || definition?.name || 'Waifu'),
       element('div', 'html-game-ui__house-action-quality', 'Qualidade ' + (slot.card.quality || 'D') + ' · Nível ' + (slot.card.level || 1)));
+    summary.append(cardCell, details);
     this.houseHost.append(summary);
     const buttons = element('div', 'html-game-ui__house-action-buttons');
     buttons.append(

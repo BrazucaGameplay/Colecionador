@@ -1,3 +1,12 @@
+## 2.19.5 — refinamento do painel de ações da Casa (29/11/2026)
+
+- A carta selecionada no painel de ações fica no topo, alinhada à primeira coluna da grade da Casa.
+- Nome, qualidade e nível usam tipografia e cores do projeto.
+- Ações de trocar, mover e retirar recebem acabamento tipográfico e visual coerente com os painéis.
+- Removido o botão CANCELAR da seleção de cartas; o botão Voltar do painel já realiza essa navegação.
+- Mantida a seleção por grade de três colunas com rolagem vertical.
+- Versão PATCH: 2.19.4 → 2.19.5.
+
 ## 2.19.4 — Jaula e Casa com estrutura visual compartilhada (29/11/2026)
 
 - Menu e rótulo acessível da antiga coleção de waifus passam a se chamar Jaula; chave interna e dados permanecem compatíveis.
