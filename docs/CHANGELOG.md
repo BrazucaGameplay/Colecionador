@@ -1,3 +1,8 @@
+## 2.18.2 — alinhar testes ao modelo atual do jogador (29/11/2026)
+
+- Atualizados os testes de combate e passivas para configurar Vitalidade e verificar atributos atuais, sem depender do formato antigo de saves.
+- Versão PATCH: 2.18.1 → 2.18.2.
+
 ## 2.18.1 — corrigir expectativa de teste da Força (29/11/2026)
 
 - Atualizada a expectativa de dano derivado no teste de interface para refletir o coeficiente de Ataque da Força (+2 por ponto).

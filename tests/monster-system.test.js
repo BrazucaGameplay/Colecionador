@@ -247,7 +247,7 @@ test('MonsterCombatSystem ataca a 2 m, respeita cooldown de 1 ataque/s e usa pen
 });
 
 test('dano recebido pelo jogador considera penetração sem alterar os status do atacante', () => {
-  const player = new Player({ x: 0, y: 0, saveData: { stats: { defense: 2 } } });
+  const player = new Player({ x: 0, y: 0, saveData: { attributes: { vitality: 2 } } });
   const blocked = player.takeDamage(1, 0, 1);
   assert.equal(blocked.applied, 0);
   const penetrated = player.takeDamage(2, 10, 1);

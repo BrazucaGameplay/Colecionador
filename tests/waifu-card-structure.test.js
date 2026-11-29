@@ -49,7 +49,8 @@ test('Player aplica passivas temporárias sem gravá-las nos atributos-base', ()
   player.setWaifuPassiveModifiers({attack:{flat:2,percent:10},maxHealth:{flat:20,percent:0}});
   assert.ok(Math.abs(player.stats.attack-7.7)<1e-10);
   assert.equal(player.stats.maxHealth,120);
-  assert.equal(player.toSaveData().stats.attack,5);
+  assert.equal(player.baseStats.attack,5);
+  assert.deepEqual(player.toSaveData().attributes,{strength:0,vitality:0,agility:0,innerPower:0});
   player.setWaifuPassiveModifiers({});
   assert.equal(player.stats.attack,5);
   assert.equal(player.stats.maxHealth,100);
