@@ -119,7 +119,7 @@ test('menu abre painéis informativos e o toque fora ou o X fecha o overlay', ()
     assert.equal(findByClass(ui.activePanel.node, 'html-game-ui__info-title'), null, 'o título BESTIÁRIO não deve aparecer');
     assert.equal(findByClass(ui.activePanel.node, 'html-game-ui__card-tabs'), null, 'as caixas de categoria superiores devem ser removidas');
     assert.ok(ui.activePanel.node.className.includes('html-game-ui__panel--bestiary'));
-    assert.ok(findByClass(ui.activePanel.node, 'html-game-ui__panel-art').src.endsWith('/assets/ui/panels/painel_vertical_900x1350_transparente.webp'));
+    assert.ok(findByClass(ui.activePanel.node, 'html-game-ui__panel-art').src.endsWith('/assets/ui/panels/Meta_3x3_1200x1200.webp'));
 
     const globalBack = findByClass(ui.activePanel.node, 'html-game-ui__panel-back');
     const globalClose = findByClass(ui.activePanel.node, 'html-game-ui__close');
