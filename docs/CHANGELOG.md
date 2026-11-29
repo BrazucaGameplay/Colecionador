@@ -1,3 +1,26 @@
+## 2.13.67 — atualização do estado de publicação e auditoria (28/11/2026)
+
+- Atualizado o estado do projeto para refletir a validação real do pipeline: testes, auditoria de dependências, build, verificações de assets, deploy no GitHub Pages e conferência da versão publicada e da integridade dos arquivos.
+- Registrado que o resultado de cada atualização deve ser consultado pelo SHA exato do commit no workflow correspondente, sem presumir publicação apenas pela existência do commit.
+- Nenhuma alteração de runtime, assets binários, spawn, população, combate ou habilidades.
+- Versão PATCH: 2.13.66 → 2.13.67.
+
+## 2.13.66 — ajuste do cenário de teste de seleção da Skin 1 (28/11/2026)
+
+- Corrigido o cenário do teste de regressão para iniciar com Skin 2 válida no `SkinManager` e validar a seleção da Skin 1 sem que o fallback do construtor deixe a Skin 1 já selecionada.
+- Mantida a verificação explícita de cada JSON, direção e sequência de quadros dos quatro atlas legados.
+- Nenhuma alteração no runtime, assets binários, spawn, população, combate ou habilidades.
+- Versão PATCH: 2.13.65 → 2.13.66.
+
+## 2.13.65 — correção do registro dos atlas legados da Skin 1 (28/11/2026)
+
+- Corrigido o carregador da Skin 1 para interpretar as dimensões declaradas em cada JSON legado (quadros 128 × 128), validar os limites do atlas e registrar as oito direções sem exigir dimensões fixas da Skin 2.
+- Mantido o registro da Skin 2 pelo formato Grab3D (quadros 384 × 384, oito direções e 12 quadros por direção).
+- Reforçado o teste de integração para associar cada animação ao JSON exato do seu atlas e conferir os oito conjuntos direcionais, evitando associação ambígua por quantidade de quadros.
+- Documentado o suporte aos dois formatos de atlas e corrigida a descrição do único controle de transformação, que permanece em Perfil → Cartas Equipadas (não na HUD).
+- Nenhuma alteração em assets binários, spawn, população máxima, distribuição, combate ou regras de habilidades.
+- Versão PATCH: 2.13.64 → 2.13.65.
+
 ## 2.13.64 — atualização segura do equipamento sem recriar o botão (28/11/2026)
 
 - Refinada a correção do painel: a atualização periódica verifica a assinatura das cartas equipadas e só reconstrói os slots quando o equipamento realmente muda.

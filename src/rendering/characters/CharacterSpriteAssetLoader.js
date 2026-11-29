@@ -62,21 +62,32 @@ function registerGrab3DAtlas(scene, skin, item, metadata, texture) {
 
 function registerLegacyAtlas(scene, skin, item, metadata, texture) {
   if (!Array.isArray(metadata.frames) || !metadata.frames.length) throw new Error('Metadados legados inválidos: ' + item.file);
+  const frameWidth = metadata.frameSize?.width;
+  const frameHeight = metadata.frameSize?.height;
+  const atlasWidth = metadata.atlas?.width;
+  const atlasHeight = metadata.atlas?.height;
+  if (![frameWidth, frameHeight, atlasWidth, atlasHeight, metadata.frameCount]
+      .every(value => Number.isFinite(value) && value > 0)) {
+    throw new Error('Dimensões legadas inválidas: ' + item.file);
+  }
   const dirs = new Map();
   for (const record of metadata.frames) {
     const direction = Number(record.direction);
     const frameIndex = Number(record.frame);
-    if (!Number.isInteger(direction) || direction < 0 || direction > 7 ||
+    if (!Number.isInteger(direction) || direction < 0 || direction >= (metadata.directionCount || 8) ||
         !Number.isInteger(frameIndex) || frameIndex < 0 ||
         !Number.isFinite(record.x) || !Number.isFinite(record.y) ||
-        record.width !== 384 || record.height !== 384 ||
-        record.x < 0 || record.y < 0) throw new Error('Quadro legado inválido: ' + item.file);
+        record.width !== frameWidth || record.height !== frameHeight ||
+        record.x < 0 || record.y < 0 ||
+        record.x + record.width > atlasWidth || record.y + record.height > atlasHeight) {
+      throw new Error('Quadro legado inválido: ' + item.file);
+    }
     const frameName = 'd' + direction + '-f' + frameIndex;
     if (!texture.has(frameName)) texture.add(frameName, 0, record.x, record.y, record.width, record.height);
     if (!dirs.has(direction)) dirs.set(direction, []);
     dirs.get(direction).push({ frame: frameName, index: frameIndex });
   }
-  for (let direction = 0; direction < 8; direction++) {
+  for (let direction = 0; direction < (metadata.directionCount || 8); direction++) {
     const frames = dirs.get(direction) || [];
     if (!frames.length || new Set(frames.map(frame => frame.index)).size !== frames.length ||
         frames.length !== metadata.frameCount) throw new Error('Direção legada incompleta: ' + item.file);
