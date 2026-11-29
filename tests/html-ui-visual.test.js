@@ -378,5 +378,5 @@ test('coleção waifu usa painel dedicado e molduras WebP com alfa nativo', () =
   assert.ok(layout.includes('background: transparent'));
   assert.ok(layout.includes('position: static'));
   assert.ok(!layout.includes('mix-blend-mode: screen'), 'não depende de mistura para remover fundo preto');
-  assert.ok(layout.includes('.html-game-ui__waifu-card-quality-symbol'));
+  assert.ok(css.includes('.html-game-ui__waifu-card-quality-symbol'), 'selo de qualidade continua definido no CSS compartilhado');
 });

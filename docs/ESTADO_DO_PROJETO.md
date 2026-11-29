@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.15.10  
-**Atualizado em:** 29/11/2026 — confirmação do canal alfa nas cinco molduras WebP e composição com transparência nativa.
+**Versão do código-base consultado:** 2.15.11  
+**Atualizado em:** 29/11/2026 — confirmação do canal alfa nas cinco molduras WebP, composição nativa e ajuste do teste visual.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 

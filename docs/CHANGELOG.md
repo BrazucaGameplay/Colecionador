@@ -1,3 +1,9 @@
+## 2.15.11 — corrigir escopo da asserção visual das molduras (29/11/2026)
+
+- Ajustado o teste para procurar a classe do selo no CSS compartilhado, fora do bloco específico de layout da coleção.
+- Nenhuma alteração adicional no comportamento visual; mantém transparência alfa nativa das cinco molduras.
+- Versão PATCH: 2.15.10 → 2.15.11.
+
 ## 2.15.10 — integração de molduras WebP com transparência real (29/11/2026)
 
 - Inspecionados os cinco arquivos atualizados em `public/assets/cards/waifus/frames/`: todos são WebP VP8X com flag alfa, chunk ALPH e dimensões 1220 × 1830.
