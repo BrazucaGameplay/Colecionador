@@ -18,8 +18,12 @@ export function resolveGridLayout(options = {}) {
 export function applyGridLayout(element, options = {}) {
   const layout = resolveGridLayout(options);
   element.dataset.layout = 'responsive-grid';
-  element.style.setProperty('--card-grid-min-column', layout.minColumnWidth + 'px');
-  element.style.setProperty('--card-grid-max-columns', String(layout.maxColumns));
-  element.style.setProperty('--card-grid-gap', layout.gap + 'px');
+  const setStyle = (name, value) => {
+    if (typeof element.style.setProperty === 'function') element.style.setProperty(name, value);
+    else element.style[name] = value;
+  };
+  setStyle('--card-grid-min-column', layout.minColumnWidth + 'px');
+  setStyle('--card-grid-max-columns', String(layout.maxColumns));
+  setStyle('--card-grid-gap', layout.gap + 'px');
   return layout;
 }
