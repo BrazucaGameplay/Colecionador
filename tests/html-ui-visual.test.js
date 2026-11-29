@@ -101,6 +101,11 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
       'os dez status derivados aparecem uma única vez, distribuídos por categoria');
     assert.equal(findAllByClass(panel.statsPage, 'html-game-ui__stat-row').length, 4,
       'somente os quatro atributos evolutivos recebem controles de distribuição');
+    assert.equal(findAllByClass(panel.statsPage, 'html-game-ui__vital-row').length, 2,
+      'o Perfil apresenta barras de Vida e Energia');
+    assert.equal(findByClass(panel.statsPage, 'html-game-ui__vital-value').textContent, '100 / 100');
+    assert.equal(findAllByClass(panel.statsPage, 'html-game-ui__vital-fill')[0].style.width, '100%');
+
 
     panel.content.dispatch('pointerdown', { pointerType: 'touch', clientX: 320, clientY: 220 });
     panel.content.dispatch('pointerup', { pointerType: 'touch', clientX: 220, clientY: 220 });

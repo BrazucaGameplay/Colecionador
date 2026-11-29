@@ -325,6 +325,28 @@ class HtmlPanel {
 
     this.statsPage = element('div', 'html-game-ui__stats-page');
     this.summary = this.addText(this.statsPage, 'html-game-ui__profile-summary', '');
+    this.vitals = element('section', 'html-game-ui__profile-vitals');
+    this.vitalsBars = {};
+    for (const vital of [
+      { key: 'health', label: 'VIDA', icon: '♥', color: 'health' },
+      { key: 'energy', label: 'ENERGIA', icon: '✦', color: 'energy' }
+    ]) {
+      const row = element('div', 'html-game-ui__vital-row html-game-ui__vital-row--' + vital.color);
+      const icon = this.addText(row, 'html-game-ui__vital-icon', vital.icon);
+      icon.setAttribute('aria-hidden', 'true');
+      const details = element('div', 'html-game-ui__vital-details');
+      const heading = element('div', 'html-game-ui__vital-heading');
+      this.addText(heading, 'html-game-ui__vital-label', vital.label);
+      const value = this.addText(heading, 'html-game-ui__vital-value', '');
+      const track = element('div', 'html-game-ui__vital-track');
+      const fill = element('div', 'html-game-ui__vital-fill');
+      track.append(fill);
+      details.append(heading, track);
+      row.append(icon, details);
+      this.vitals.append(row);
+      this.vitalsBars[vital.key] = { value, fill };
+    }
+    this.statsPage.append(this.vitals);
     this.attributesSection = element('section', 'html-game-ui__profile-section html-game-ui__attributes-section');
     this.addText(this.attributesSection, 'html-game-ui__profile-section-title', 'ATRIBUTOS');
     this.attributesGrid = element('div', 'html-game-ui__attributes-grid');
@@ -606,7 +628,17 @@ class HtmlPanel {
     const player = this.game?.player;
     if (!player || !this.summary) return;
     const required = this.game.progression?.getRequiredExperience(player.level) ?? 0;
-    this.summary.textContent = 'Nível ' + player.level + ' • EXP ' + player.experience + '/' + required + ' • Pontos: ' + player.statPoints;
+    this.summary.textContent = 'NÍVEL ' + player.level + '  •  EXP ' + player.experience + '/' + required + '  •  PONTOS ' + player.statPoints;
+    for (const key of ['health', 'energy']) {
+      const current = Math.max(0, Number(player[key]) || 0);
+      const maximum = Math.max(0, Number(player.stats[key === 'health' ? 'maxHealth' : 'maxEnergy']) || 0);
+      const ratio = maximum > 0 ? Math.max(0, Math.min(1, current / maximum)) : 0;
+      const bar = this.vitalsBars[key];
+      bar.value.textContent = Math.round(current) + ' / ' + Math.round(maximum);
+      bar.fill.style.width = (ratio * 100) + '%';
+      bar.fill.setAttribute('aria-valuenow', String(Math.round(current)));
+      bar.fill.setAttribute('aria-valuemax', String(Math.round(maximum)));
+    }
     for (const row of this.statRows) {
       row.value.textContent = STAT_UPGRADES[row.key].format(player.attributes[row.key]);
       row.plus.disabled = player.statPoints <= 0;

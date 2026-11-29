@@ -1,3 +1,11 @@
+## 2.18.7 — identidade visual RPG e barras vitais no Perfil (29/11/2026)
+
+- Adicionadas barras dinâmicas de Vida e Energia ao topo da página de Status, com valores atuais/máximos e preenchimento proporcional.
+- Refinada a tipografia do Perfil com títulos serifados de fantasia, hierarquia e contraste sem sacrificar a legibilidade mobile.
+- Enriquecidos os atributos e status com acabamento dourado discreto, divisórias e fundos sutis.
+- Mantidos os quatro atributos, dez status derivados, coeficientes, progressão e modificadores das waifus.
+- Versão PATCH: 2.18.6 → 2.18.7.
+
 ## 2.18.6 — reorganizar status do Perfil (29/11/2026)
 
 - Separados os quatro atributos distribuíveis dos dez status derivados.
