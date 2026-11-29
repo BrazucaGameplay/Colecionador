@@ -10,6 +10,10 @@ test('Donzela Slime segue o contrato de uma habilidade, até cinco passivas e um
   assert.equal(slime.passiveAbilities.length, 2);
   assert.deepEqual(slime.passiveAbilities.map(item => [item.effect.stat,item.effect.mode,item.effect.value]), [['maxHealth','flat',100],['defense','flat',5]]);
   assert.equal(slime.activeAbility.id, 'blue-slime-projectile');
+  assert.deepEqual({damage:slime.activeAbility.damage,cooldownMs:slime.activeAbility.cooldownMs,energyCost:slime.activeAbility.energyCost}, {damage:10,cooldownMs:10000,energyCost:10});
+  assert.equal(slime.activeAbility.description, 'Dano: 10 | Recarga: 10 s | Energia: 10');
+  assert.equal(slime.passiveAbilities[0].description, 'Vida máxima: +100');
+  assert.equal(slime.passiveAbilities[1].description, 'Defesa: +5');
   assert.equal(slime.skin.id, 'slime-skin-transformation');
   const six = Array.from({length:6},(_,i)=>({id:String(i),name:'P',effect:{stat:'attack',mode:'flat',value:1}}));
   assert.equal(validateWaifuDefinition({id:'invalid',passiveAbilities:six}), false);

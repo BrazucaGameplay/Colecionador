@@ -5,10 +5,10 @@ export const WAIFU_CATALOG = Object.freeze([
     name: 'Donzela Slime',
     cardAsset: 'assets/cards/waifus/carta.slime.webp',
     description: 'Uma criatura gelatinosa que aprendeu a assumir uma forma humanoide. Sua resistência incomum protege quem a equipa, enquanto sua gosma azul atinge os inimigos à distância.',
-    activeAbility: Object.freeze({ id: 'blue-slime-projectile', name: 'Gosma Azul', description: 'Dispara automaticamente um projétil contra o alvo do combate.', kind: 'projectile', damage: 10, cooldownMs: 10000, projectileSpeed: 520 }),
+    activeAbility: Object.freeze({ id: 'blue-slime-projectile', name: 'Gosma Azul', description: 'Dano: 10 | Recarga: 10 s | Energia: 10', kind: 'projectile', damage: 10, cooldownMs: 10000, energyCost: 10, projectileSpeed: 520 }),
     passiveAbilities: Object.freeze([
-      Object.freeze({ id: 'slime-vitality', name: 'Vitalidade Gelatinosa', description: 'Aumenta a vida máxima do jogador em 100 pontos.', effect: Object.freeze({ stat: 'maxHealth', mode: 'flat', value: 100 }) }),
-      Object.freeze({ id: 'slime-natural-defense', name: 'Defesa Natural', description: 'Aumenta a defesa do jogador em 5 pontos.', effect: Object.freeze({ stat: 'defense', mode: 'flat', value: 5 }) })
+      Object.freeze({ id: 'slime-vitality', name: 'Vitalidade Gelatinosa', description: 'Vida máxima: +100', effect: Object.freeze({ stat: 'maxHealth', mode: 'flat', value: 100 }) }),
+      Object.freeze({ id: 'slime-natural-defense', name: 'Defesa Natural', description: 'Defesa: +5', effect: Object.freeze({ stat: 'defense', mode: 'flat', value: 5 }) })
     ]),
     skin: Object.freeze({ id: 'slime-skin-transformation', name: 'Transformação Slime', description: 'Alterna manualmente entre a aparência básica e a Skin 2.', skinId: 'skin_2' })
   })

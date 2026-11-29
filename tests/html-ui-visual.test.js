@@ -119,9 +119,11 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
     assert.equal(abilityItems.length, 3, 'exibe somente a habilidade automática e as duas passivas');
     assert.equal(findByClass(abilityItems[0], 'html-game-ui__waifu-equip-ability-name').textContent, 'Gosma Azul');
     assert.equal(findByClass(abilityItems[0], 'html-game-ui__waifu-equip-ability-description').textContent,
-      'Dispara automaticamente um projétil contra o alvo do combate.');
+      'Dano: 10 | Recarga: 10 s | Energia: 10');
     assert.equal(findByClass(abilityItems[1], 'html-game-ui__waifu-equip-ability-name').textContent, 'Vitalidade Gelatinosa');
+    assert.equal(findByClass(abilityItems[1], 'html-game-ui__waifu-equip-ability-description').textContent, 'Vida máxima: +100');
     assert.equal(findByClass(abilityItems[2], 'html-game-ui__waifu-equip-ability-name').textContent, 'Defesa Natural');
+    assert.equal(findByClass(abilityItems[2], 'html-game-ui__waifu-equip-ability-description').textContent, 'Defesa: +5');
     const skinToggle = findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-skin-toggle');
     assert.ok(skinToggle, 'a Donzela Slime equipada expõe a habilidade de Skin 02');
     assert.equal(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-skin-ability-name'), null);

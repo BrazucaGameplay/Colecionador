@@ -1,3 +1,10 @@
+## 2.15.3 — valores objetivos e custo de energia da Gosma Azul (29/11/2026)
+
+- Gosma Azul mantém 10 de dano e 10 segundos de recarga, agora com custo efetivo de 10 de energia por disparo.
+- Sem energia suficiente, o projétil não é lançado e a recarga não é iniciada.
+- Descrição da habilidade passa a exibir somente dano, recarga e energia; passivas mostram somente atributo e valor.
+- Versão PATCH: 2.15.2 → 2.15.3.
+
 ## 2.15.2 — ajuste visual do equipamento de cartas no Perfil (29/11/2026)
 
 - Removido o título redundante “CARTAS EQUIPADAS”.

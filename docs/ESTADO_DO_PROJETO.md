@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.15.2  
-**Atualizado em:** 29/11/2026 — ajuste do equipamento de cartas no Perfil.
+**Versão do código-base consultado:** 2.15.3  
+**Atualizado em:** 29/11/2026 — valores e custo de energia da habilidade automática.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -27,7 +27,7 @@
 - **Implementado:** combate de ação, ataque automático, combate de monstros, vida/energia, experiência, níveis e atributos.
 - **Implementado:** Slime como espécie registrada e primeira entrada do bestiário; drops de cartas e coleção persistente.
 - **Implementado:** equipamento de até três cartas, sem duplicar espécie nos espaços.
-- **Implementado:** cada carta suporta uma habilidade automática, até cinco passivas e uma skin. Donzela Slime concede Gosma Azul automática (10 de dano, cooldown de 10 segundos), passivas Vitalidade Gelatinosa (+100 vida máxima) e Defesa Natural (+5 defesa), e Skin 2 alternável.
+- **Implementado:** cada carta suporta uma habilidade automática, até cinco passivas e uma skin. Donzela Slime concede Gosma Azul automática (10 de dano, custo de 10 de energia e recarga de 10 segundos), passivas Vitalidade Gelatinosa (+100 vida máxima) e Defesa Natural (+5 defesa), e Skin 2 alternável. A habilidade não dispara nem inicia recarga sem energia suficiente.
 - **Implementado:** Skin 1 como aparência padrão; Skin 2 como forma derivada do estado ativo da habilidade. Desequipar a carta encerra a forma após a Skin 1 ser aplicada.
 - **Parcial:** bestiário apresenta conteúdo Slime, mas descoberta e histórico persistente de encontros ainda não estão completos.
 - **Implementado:** agregação e aplicação de passivas flat/percentuais, com escalonamento opcional por nível; Donzela Slime concede +100 de vida máxima e +5 de defesa enquanto equipada.
@@ -59,7 +59,7 @@
 
 - **Implementado:** HUD Phaser e interface HTML/CSS para Perfil, menu, coleção, bestiário e equipamento. Coleção de waifus e Bestiário usam o mesmo componente de galeria e detalhe.
 - **Implementado:** Perfil com páginas Personagem, Status e Equipamento de Cartas; seleção de carta adquirida pelo Bestiário. No painel Waifus, as cartas adquiridas abrem ampliadas e revelam o verso por arraste horizontal, com setas indicativas e descrição/passivas/habilidade/skin.
-- **Implementado:** no Perfil → Equipamento de Cartas, os três espaços ficam posicionados acima e sem título redundante; cada carta equipada exibe, em uma área própria abaixo da arte, somente os nomes e descrições da habilidade automática e das passivas cadastradas. O botão da Transformação Slime permanece abaixo desse bloco, exibindo somente `LIGADO` ou `DESLIGADO`; não existe atalho de transformação na HUD.
+- **Implementado:** no Perfil → Equipamento de Cartas, os três espaços ficam posicionados acima e sem título redundante; cada carta equipada exibe, em uma área própria abaixo da arte, somente os nomes e valores da habilidade automática e das passivas cadastradas; Gosma Azul mostra dano, recarga e custo de energia, sem texto explicativo. O botão da Transformação Slime permanece abaixo desse bloco, exibindo somente `LIGADO` ou `DESLIGADO`; não existe atalho de transformação na HUD.
 - **Implementado:** o botão mantém o mesmo elemento e listener durante as atualizações periódicas da HUD; texto curto (`LIGADO`/`DESLIGADO`), estado acessível e bloqueio por morte são atualizados sem desmontá-lo.
 - **Validado pelo usuário no Android:** aplicação e remoção das passivas da carta ao equipar/desequipar (aprovação comunicada em 29/11/2026).
 
@@ -78,7 +78,7 @@
 
 ## 9. Próximas prioridades
 
-1. Validar no Android o novo posicionamento dos espaços e as descrições de habilidades no Perfil, além da apresentação frente/verso das cartas waifu.
+1. Validar no Android a exibição dos valores da Gosma Azul e o consumo de energia de 10 por disparo, além da apresentação frente/verso das cartas waifu.
 2. Confirmar o workflow e a publicação do commit atual.
 3. Revisar a configuração de descarte de IP no projeto PostHog realmente usado pela produção e concluir a avaliação LGPD.
 4. Gerar e validar APK antes da publicação na Google Play.

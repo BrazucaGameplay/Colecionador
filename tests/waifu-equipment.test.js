@@ -36,9 +36,40 @@ test('habilidade da carta dispara automaticamente e respeita cooldown individual
   assert.equal(events[0].ability.id, 'blue-slime-projectile');
   assert.equal(events[0].ability.damage, 10);
   assert.equal(events[0].ability.cooldownMs, 10000);
+  assert.equal(events[0].ability.energyCost, 10);
   assert.equal(abilities.tryActivate(target, 9999).length, 0);
   assert.equal(abilities.tryActivate(target, 10000).length, 1);
   assert.equal(events.length, 2);
+});
+
+
+test('habilidade automática só inicia recarga depois de lançar e cobrar energia', () => {
+  const equipment = new WaifuEquipmentManager({ collection: [card('a')] });
+  equipment.equip('a');
+  let energy = 5;
+  let shots = 0;
+  const abilities = new WaifuAbilitySystem({
+    equipment,
+    onProjectile: ({ ability }) => {
+      if (energy < ability.energyCost) return false;
+      energy -= ability.energyCost;
+      shots++;
+      return true;
+    }
+  });
+  const target = { id: 'slime-1', alive: true };
+  assert.deepEqual(abilities.tryActivate(target, 0), []);
+  assert.equal(energy, 5);
+  assert.equal(shots, 0);
+  energy = 20;
+  assert.equal(abilities.tryActivate(target, 100).length, 1);
+  assert.equal(energy, 10);
+  assert.equal(shots, 1);
+  assert.equal(abilities.tryActivate(target, 9999).length, 0);
+  assert.equal(energy, 10);
+  assert.equal(abilities.tryActivate(target, 10100).length, 1);
+  assert.equal(energy, 0);
+  assert.equal(shots, 2);
 });
 
 test('habilidade não dispara sem alvo vivo ou sem carta equipada', () => {

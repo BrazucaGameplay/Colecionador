@@ -131,7 +131,9 @@ export default class Game extends Phaser.Scene {
   }
 
   launchWaifuProjectile({ ability, target }) {
-    if (!target?.alive || !this.add || !this.tweens) return false;
+    if (!target?.alive || !this.add || !this.tweens || !this.player) return false;
+    const energyCost = Math.max(0, Number(ability.energyCost) || 0);
+    if (energyCost > 0 && !this.player.spendEnergy(energyCost)) return false;
     const projectile = this.add.circle(this.player.x, this.player.y - 18, 7, 0x63d9ed, 1)
       .setStrokeStyle(2, 0xe7fbff, 1).setDepth(1200);
     const travelMs = Math.max(120, Math.hypot(target.x - this.player.x, target.y - this.player.y) / Math.max(1, ability.projectileSpeed) * 1000);

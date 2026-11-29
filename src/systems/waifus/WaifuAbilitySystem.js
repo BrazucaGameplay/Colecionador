@@ -103,7 +103,9 @@ export default class WaifuAbilitySystem {
     for (const card of this.equipment.getEquipped()) {
       const ability = getWaifuDefinition(card.waifuId)?.activeAbility; if (!ability) continue;
       const key = card.instanceId; if (now < (this.nextActivationAt.get(key) || 0)) continue;
-      this.nextActivationAt.set(key, now + ability.cooldownMs); this.onProjectile({ card, ability, target, now });
+      const launched = this.onProjectile({ card, ability, target, now });
+      if (launched === false) continue;
+      this.nextActivationAt.set(key, now + ability.cooldownMs);
       activated.push({ cardInstanceId: key, abilityId: ability.id, targetId: target.id });
     }
     return activated;

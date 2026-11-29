@@ -27,7 +27,7 @@ passiveAbilities: Object.freeze([
 Não cadastrar passivas fictícias: cada carta recebe somente os efeitos aprovados. A Donzela Slime possui Vitalidade Gelatinosa (+100 vida máxima) e Defesa Natural (+5 defesa).
 
 ## Habilidade automática
-`activeAbility` é executada por `WaifuAbilitySystem.tryActivate()` no ciclo de combate. Gosma Azul mantém projétil, 10 de dano e cooldown de 10 segundos por instância equipada. Uma carta sem habilidade deixa o campo ausente.
+`activeAbility` é executada por `WaifuAbilitySystem.tryActivate()` no ciclo de combate. Gosma Azul causa 10 de dano, consome 10 de energia por disparo e possui recarga de 10 segundos por instância equipada. Se o jogador não tiver energia suficiente, o projétil não é lançado e a recarga não começa. A descrição da habilidade exibe somente `Dano: 10 | Recarga: 10 s | Energia: 10`. As descrições das passivas mostram somente os atributos e valores (`Vida máxima: +100` e `Defesa: +5`). Uma carta sem habilidade deixa o campo ausente.
 
 ## Skin
 `skin` é um vínculo de aparência separado da habilidade de combate. O sistema valida que a carta que concede a skin continua equipada, aplica via `SkinManager` e só confirma/persiste a alternância depois do sucesso do renderer. Ao desequipar a carta, a aparência padrão é restaurada. O estado é salvo em `activeWaifuSkinIds`; saves antigos em `activeWaifuAbilityIds` são lidos como migração compatível.
@@ -54,7 +54,7 @@ Raridade é fixa por personagem: Comum, Rara, Épica, Lendária ou Mítica. Qual
 - `src/scenes/Game.js`: integração, persistência e aplicação de modificadores.
 
 ## Estado atual e limites
-- Donzela Slime: uma habilidade automática (Gosma Azul), zero passivas cadastradas e uma skin (Skin 2).
+- Donzela Slime: uma habilidade automática (Gosma Azul: 10 dano, 10 energia, 10 s de recarga), duas passivas (+100 vida máxima e +5 defesa) e uma skin (Skin 2).
 - Nenhum bônus passivo fictício ou alteração de balanceamento foi adicionado.
 - Outras cartas serão preenchidas no catálogo quando seus efeitos forem definidos.
 - Presentes, evolução de nível e balanceamento das passivas permanecem pendentes.
