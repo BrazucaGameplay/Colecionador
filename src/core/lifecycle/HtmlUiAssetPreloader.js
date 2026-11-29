@@ -1,8 +1,10 @@
 import { CHARACTER_SKINS } from '../../data/characters/CharacterSkinCatalog.js';
 
 const HTML_UI_ASSETS = Object.freeze([
-  'assets/ui/panels/painel_vertical_900x1350_transparente.webp',
-  'assets/ui/panels/perfil_moldura_fundo_vermelho.webp',
+  'assets/ui/panels/Painel_1440x2160.webp',
+  'assets/ui/panels/Meta_3x3_1200x1200.webp',
+  'assets/ui/panels/painel_1200x1200.webp',
+  'assets/ui/panels/painel_1200x600.webp',
   'assets/ui/buttons/fechar_circular.svg',
   'assets/ui/buttons/botao_sem_ornamento_central_200x100.webp',
   'assets/ui/buttons/botao_sem_ornamento_central_300x100.webp',
