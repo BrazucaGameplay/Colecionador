@@ -108,12 +108,17 @@ test('as cinco molduras WebP têm canal alfa real e transparência declarada', (
 });
 
 
-test('composição da carta sobrepõe moldura à arte centralizada sem exigir janela alfa', () => {
+test('composição da carta centraliza a arte em escala relativa à moldura', () => {
   const css = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
-  const art = css.match(/\.html-game-ui__waifu-card-art > \.html-game-ui__card-image,[\s\S]*?\{([^}]*)\}/)?.[1] || '';
-  const frame = css.match(/\.html-game-ui__waifu-card-frame\s*\{([^}]*)\}/)?.[1] || '';
-  assert.match(art, /object-fit:\s*cover/);
-  assert.match(art, /object-position:\s*center/);
+  const layer = css.slice(css.lastIndexOf('/* Cartas waifu:'));
+  const art = layer.match(/\.html-game-ui__waifu-card-art > \.html-game-ui__card-image,[\s\S]*?\{([^}]*)\}/)?.[1] || '';
+  const frame = layer.match(/\.html-game-ui__waifu-card-frame\s*\{([^}]*)\}/)?.[1] || '';
+  assert.match(art, /top:\s*50%/);
+  assert.match(art, /left:\s*50%/);
+  assert.match(art, /width:\s*72\.704918%/);
+  assert.match(art, /height:\s*76\.775956%/);
+  assert.match(art, /transform:\s*translate\(-50%,\s*-50%\)/);
+  assert.match(art, /object-fit:\s*fill/);
   assert.match(art, /z-index:\s*0/);
   assert.match(frame, /position:\s*absolute/);
   assert.match(frame, /inset:\s*0/);
@@ -129,14 +134,4 @@ test('Donzela Slime usa o retrato atualizado presente no bundle', () => {
 });
 
 
-test('arte da waifu e moldura mantêm a mesma escala de origem e a arte fica centralizada', () => {
-  const css = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
-  const layer = css.slice(css.lastIndexOf('/* Cartas waifu:'));
-  const image = layer.match(/\.html-game-ui__waifu-card-art > \.html-game-ui__card-image,[\\s\\S]*?\\{([^}]*)\\}/)?.[1] || '';
-  assert.match(image, /top:\\s*50%/);
-  assert.match(image, /left:\\s*50%/);
-  assert.match(image, /width:\\s*72\\.704918%/);
-  assert.match(image, /height:\\s*76\\.775956%/);
-  assert.match(image, /translate\\(-50%,\\s*-50%\\)/);
-  assert.match(image, /object-fit:\\s*fill/);
-});
+
