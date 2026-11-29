@@ -1,5 +1,6 @@
 import { getBestiaryCatalog } from '../../data/bestiary/index.js';
 import { createWaifuCardArt } from '../../rendering/cards/WaifuCardLayers.js';
+import { applyGridLayout } from '../layout/GridLayout.js';
 
 const BASE = import.meta.env?.BASE_URL ?? '/';
 const asset = path => BASE + path;
@@ -34,13 +35,14 @@ function passiveValue(passive) {
 
 /** Galeria visual compartilhada; catálogo e regras de domínio permanecem externos. */
 export default class CardGallery {
-  constructor(container, { catalog = getBestiaryCatalog(), entries = null, category = 'monsters' } = {}) {
+  constructor(container, { catalog = getBestiaryCatalog(), entries = null, category = 'monsters', layout = null } = {}) {
     this.container = container;
     this.gallery = node('div', 'html-game-ui__card-gallery');
     this.container.replaceChildren(this.gallery);
     this.catalog = catalog;
     this.entries = Array.isArray(entries) ? entries : null;
     this.category = category;
+    this.gridLayout = layout;
     this.selected = null;
     this.flipped = false;
     this.page = 'gallery';
@@ -91,6 +93,7 @@ export default class CardGallery {
   renderGrid() {
     const entries = this.getEntries();
     const grid = node('div', 'html-game-ui__card-grid');
+    applyGridLayout(grid, this.gridLayout || { minColumnWidth: 76, maxColumns: 3, gap: 10 });
     const visible = entries.filter(entry => entry.cardAsset);
     if (!visible.length) {
       const message = this.category === 'waifus' ? 'Nenhuma carta obtida ainda.' :
