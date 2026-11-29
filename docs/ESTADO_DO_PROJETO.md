@@ -64,6 +64,17 @@
 - **Implementado:** o botão mantém o mesmo elemento e listener durante as atualizações periódicas da HUD; texto curto (`LIGADO`/`DESLIGADO`), estado acessível e bloqueio por morte são atualizados sem desmontá-lo.
 - **Validado pelo usuário no Android:** aplicação e remoção das passivas da carta ao equipar/desequipar (aprovação comunicada em 29/11/2026).
 
+### Arquitetura atual dos painéis
+
+- **Implementado:** `HtmlGameUI` continua como ponto de entrada e gerenciador da camada HTML, preservando a integração com Phaser e o histórico de navegação.
+- **Implementado:** `src/ui/core/PanelRegistry.js` é a fonte única de configuração para os seis painéis atualmente registrados: Perfil, Menu, Bestiário, Coleção de waifus, Inventário e Casa.
+- **Implementado:** `src/ui/frames/PanelFrame.js` gera a estrutura visual compartilhada (arte da moldura, fechar, voltar e área de conteúdo). O conteúdo e as regras de domínio permanecem nos painéis existentes.
+- **Implementado:** `src/ui/layout/GridLayout.js` normaliza largura mínima, quantidade máxima de colunas e espaçamento; `CardGallery` aplica as regras à galeria compartilhada.
+- **Implementado:** CSS Grid e container queries ajustam a coleção de três para duas/uma coluna quando a área interna é estreita. O arranjo de cartas não exige coordenadas individuais.
+- **Preservado:** cartas continuam compostas por arte original, moldura de qualidade e selo em camadas independentes. Molduras ornamentadas permanecem imagens integrais; Nine Slice não foi aplicado.
+- **Não adotado:** nenhuma dependência externa de UI foi adicionada. O layout usa recursos nativos do navegador, já compatíveis com a camada HTML atual.
+- **Pendente de validação:** execução da suíte completa, build e teste visual em Android para confirmar o comportamento real em diferentes dimensões e orientações.
+
 ## 7. Build e publicação
 
 - **Implementado:** scripts npm de teste e build Vite; workflow GitHub Actions para validação, testes, build e publicação no GitHub Pages.
