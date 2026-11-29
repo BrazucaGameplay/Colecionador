@@ -1,3 +1,28 @@
+## 2.16.2 — alinhar teste visual ao layout de linhas automáticas (29/11/2026)
+
+- A suíte revelou uma asserção antiga que esperava linhas fracionadas, embora a coleção já use linhas `max-content` para manter a altura automática da carta e reservar a linha do contador.
+- Atualizada a asserção para validar o contrato efetivo, sem alterar a geometria aprovada.
+- Versão PATCH: 2.16.1 → 2.16.2.
+
+## 2.16.1 — consolidar validação e compatibilidade do framework de interface (29/11/2026)
+
+- Ajustado o adaptador de layout para trabalhar com o DOM de teste e com CSSStyleDeclaration do navegador.
+- Removidos overrides antigos e redundantes da grade de waifus, mantendo o layout aprovado no registro e nas regras responsivas.
+- Ampliada a cobertura automatizada para configuração da grade.
+- Versão PATCH: 2.16.0 → 2.16.1.
+
+## 2.16.0 — centralizar estrutura de painéis e arranjo de cartas (29/11/2026)
+
+- Criado registro único de painéis para definir rótulo acessível, classe visual, moldura, controles e área útil.
+- Extraída a estrutura comum de moldura HTML para `PanelFrame`; conteúdo e regras de domínio continuam nos painéis existentes.
+- `HtmlGameUI` valida o registro antes de substituir um painel, evitando abrir chaves desconhecidas com uma moldura genérica.
+- Criado módulo de layout de grade para normalizar largura mínima, limite de colunas e espaçamento; a galeria compartilhada passa a aplicar essas regras.
+- Área interna das molduras é configurada pelo registro e consumida por CSS responsivo. A coleção mantém três colunas e duas linhas, reduzindo colunas somente em áreas estreitas.
+- Mantidas as cartas originais e suas camadas de arte, moldura de qualidade e selo. Nenhum asset binário, regra de spawn, combate ou progressão foi alterado.
+- Sem dependência nova: CSS Grid/Flexbox atende ao layout HTML atual; Phaser Nine Slice não foi aplicado às molduras ornamentadas.
+- Testes adicionados para o registro de painéis e limites do layout; testes visuais atualizados para os contratos centralizados.
+- Versão MINOR: 2.15.13 → 2.16.0.
+
 ## 2.15.13 — integrar novo painel da coleção de waifus (29/11/2026)
 
 - Substituído o painel SVG anterior pelo novo asset fornecido: `Meta_AI_painel_vermelho_dourado_1440x2160_20261129_115246.webp` (1440 × 2160, 2:3).

@@ -263,8 +263,9 @@ test('gesto para a direita retorna à frente e setas de orientação existem no 
 test('galeria de waifus compartilha a grade responsiva de três colunas do Bestiário', () => {
   const source = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
   const grid = source.match(/\.html-game-ui__panel--waifus \.html-game-ui__card-grid\s*\{([^}]*)\}/s)?.[1] || '';
-  assert.match(grid,/grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/);
-  assert.match(grid,/grid-template-rows:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/);
+  assert.match(grid,/grid-template-columns:\s*repeat\(var\(--card-grid-max-columns,\s*3\),\s*minmax\(0,\s*1fr\)\)/);
+  assert.match(grid,/grid-template-rows:\s*repeat\(2,\s*max-content\)/);
+  assert.match(grid,/grid-auto-rows:\s*max-content/);
   assert.match(grid,/overflow-y:\s*auto/);
 });
 
@@ -373,11 +374,11 @@ test('coleção waifu usa o painel 1440x2160 e preserva a proporção 2:3 das ca
   const css = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
   const ui = readFileSync(new URL('../src/ui/HtmlGameUI.js', import.meta.url), 'utf8');
   const layout = css.slice(css.lastIndexOf('/* Coleção de waifus — painel 1440×2160'));
-  assert.ok(ui.includes('Meta_AI_painel_vermelho_dourado_1440x2160_20261129_115246.webp'));
+  assert.ok(readFileSync(new URL('../src/ui/core/PanelRegistry.js', import.meta.url), 'utf8').includes('Meta_AI_painel_vermelho_dourado_1440x2160_20261129_115246.webp'));
   assert.ok(layout.includes('aspect-ratio: 2 / 3'));
   assert.ok(layout.includes('mix-blend-mode: screen'), 'fundo preto opaco do painel é neutralizado');
-  assert.ok(layout.includes('inset: 15% 10% 16%'));
-  assert.ok(layout.includes('grid-template-columns: repeat(3, minmax(0, 1fr))'));
+  assert.ok(layout.includes('inset: var(--panel-content-inset, 15% 10% 16%)'));
+  assert.ok(layout.includes('grid-template-columns: repeat(var(--card-grid-max-columns, 3), minmax(0, 1fr))'));
   assert.ok(layout.includes('grid-template-rows: repeat(2, max-content)'));
   assert.ok(layout.includes('flex: 0 0 auto'));
   assert.ok(layout.includes('height: auto'));

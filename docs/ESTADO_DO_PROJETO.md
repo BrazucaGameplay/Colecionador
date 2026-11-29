@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.15.13  
-**Atualizado em:** 29/11/2026 — integração do novo painel 1440 × 2160 e dimensionamento da grade sem deformar as cartas.
+**Versão do código-base consultado:** 2.16.2  
+**Atualizado em:** 29/11/2026 — centralização do registro de painéis, molduras HTML e regras de grade.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -37,7 +37,7 @@
 
 - **Implementado:** Phaser 4.2.1, Vite 8.3.8, Node/npm conforme engines e lockfile, Capacitor 8.6.2.
 - **Implementado:** cenas Boot, Preload, Menu, Game e GameUI.
-- **Implementado:** sistemas separados para mundo, navegação, câmera, input, movimento, combate, progressão, monstros, waifus, persistência e renderização.
+- **Implementado:** sistemas separados para mundo, navegação, câmera, input, movimento, combate, progressão, monstros, waifus, persistência e renderização. A interface HTML possui registro central de painéis, estrutura reutilizável de moldura e configuração compartilhada de grades.
 - **Implementado:** `WaifuAbilitySystem` coordena habilidade automática, agrega passivas e calcula/aplica a skin somente após `syncAppearance()`; `SkinManager` valida/aplica a seleção; `CharacterSpriteRenderer` troca atlas preservando a ação corrente.
 - **Implementado:** `Player.baseStats` mantém atributos permanentes; `Player.stats` contém valores efetivos após passivas. Desequipar remove bônus sem alterar pontos distribuídos.
 - **Implementado:** `CharacterSpriteAssetLoader` registra os atlas legados da Skin 1 conforme dimensões declaradas nos JSONs (128 × 128) e os atlas Grab3D da Skin 2 conforme seu contrato (384 × 384), sem misturar os formatos.
@@ -58,11 +58,22 @@
 
 ## 6. Interface e experiência mobile
 
-- **Implementado:** HUD Phaser e interface HTML/CSS para Perfil, menu, coleção, bestiário e equipamento. As cartas de waifu recebem moldura e selo de qualidade na coleção, detalhe, seleção de equipamento e Perfil; monstros/Boss permanecem sem essas camadas. A grade da coleção mostra apenas as cartas, sem nomes ou retângulos externos, no painel fornecido `Meta_AI_painel_vermelho_dourado_1440x2160_20261129_115246.webp` (1440 × 2160, VP8 opaco com fundo preto), usando composição `screen` para neutralizar o preto externo. A área da grade usa inset 15% 10% 16%, três colunas e duas linhas; cada carta mantém proporção fixa 2:3 com altura automática e sem estiramento. Contadores de 22 px ficam abaixo de cada carta em texto simples com tipografia herdada. Os botões mantêm o nome apenas no atributo acessível `aria-label`. Coleção de waifus e Bestiário usam o mesmo componente de galeria e detalhe.
+- **Implementado:** HUD Phaser e interface HTML/CSS para Perfil, menu, coleção, bestiário e equipamento. `PanelRegistry.js` centraliza moldura, rótulo acessível, classes e área útil; `PanelFrame.js` cria a estrutura comum; `GridLayout.js` normaliza as regras da grade compartilhada. As cartas de waifu recebem moldura e selo de qualidade na coleção, detalhe, seleção de equipamento e Perfil; monstros/Boss permanecem sem essas camadas. A grade da coleção mostra apenas as cartas, sem nomes ou retângulos externos, no painel fornecido `Meta_AI_painel_vermelho_dourado_1440x2160_20261129_115246.webp` (1440 × 2160, VP8 opaco com fundo preto), usando composição `screen` para neutralizar o preto externo. A área da grade usa inset 15% 10% 16%, três colunas e duas linhas; cada carta mantém proporção fixa 2:3 com altura automática e sem estiramento. Contadores de 22 px ficam abaixo de cada carta em texto simples com tipografia herdada. Os botões mantêm o nome apenas no atributo acessível `aria-label`. Coleção de waifus e Bestiário usam o mesmo componente de galeria e detalhe.
 - **Implementado:** Perfil com páginas Personagem, Status e Equipamento de Cartas; seleção de carta adquirida pelo Bestiário. No painel Waifus, as cartas adquiridas abrem ampliadas e revelam o verso por arraste horizontal, com setas indicativas e descrição/passivas/habilidade/skin; cada passiva apresenta seu nome e efeito uma única vez.
 - **Implementado:** no Perfil → Equipamento de Cartas, os três espaços ficam posicionados acima e sem título redundante; cada carta equipada exibe, em uma área própria abaixo da arte, somente os nomes e valores da habilidade automática e das passivas cadastradas; Gosma Azul mostra dano, recarga e custo de energia, sem texto explicativo. O botão da Transformação Slime permanece abaixo desse bloco, exibindo somente `LIGADO` ou `DESLIGADO`; não existe atalho de transformação na HUD.
 - **Implementado:** o botão mantém o mesmo elemento e listener durante as atualizações periódicas da HUD; texto curto (`LIGADO`/`DESLIGADO`), estado acessível e bloqueio por morte são atualizados sem desmontá-lo.
 - **Validado pelo usuário no Android:** aplicação e remoção das passivas da carta ao equipar/desequipar (aprovação comunicada em 29/11/2026).
+
+### Arquitetura atual dos painéis
+
+- **Implementado:** `HtmlGameUI` continua como ponto de entrada e gerenciador da camada HTML, preservando a integração com Phaser e o histórico de navegação.
+- **Implementado:** `src/ui/core/PanelRegistry.js` é a fonte única de configuração para os seis painéis atualmente registrados: Perfil, Menu, Bestiário, Coleção de waifus, Inventário e Casa.
+- **Implementado:** `src/ui/frames/PanelFrame.js` gera a estrutura visual compartilhada (arte da moldura, fechar, voltar e área de conteúdo). O conteúdo e as regras de domínio permanecem nos painéis existentes.
+- **Implementado:** `src/ui/layout/GridLayout.js` normaliza largura mínima, quantidade máxima de colunas e espaçamento; `CardGallery` aplica as regras à galeria compartilhada.
+- **Implementado:** CSS Grid e container queries ajustam a coleção de três para duas/uma coluna quando a área interna é estreita. O arranjo de cartas não exige coordenadas individuais.
+- **Preservado:** cartas continuam compostas por arte original, moldura de qualidade e selo em camadas independentes. Molduras ornamentadas permanecem imagens integrais; Nine Slice não foi aplicado.
+- **Não adotado:** nenhuma dependência externa de UI foi adicionada. O layout usa recursos nativos do navegador, já compatíveis com a camada HTML atual.
+- **Pendente de validação:** execução da suíte completa, build e teste visual em Android para confirmar o comportamento real em diferentes dimensões e orientações.
 
 ## 7. Build e publicação
 
@@ -87,6 +98,8 @@
 6. Planejar novas ilhas somente com assets e critérios de transição aprovados.
 
 ## Documentos relacionados
+
+- [Arquitetura do sistema de interface](ARQUITETURA_DO_SISTEMA_DE_INTERFACE.md) — registro de painéis, molduras reutilizáveis, grades automáticas e contrato de cartas.
 
 - [Sistema de skins](SISTEMA_DE_SKINS.md) — contratos de atlas, forma e sincronização da aparência.
 - [Arquitetura do sistema de waifus](ARQUITETURA_DO_SISTEMA_DE_WAIFUS.md) — coleção, equipamento e habilidades.
