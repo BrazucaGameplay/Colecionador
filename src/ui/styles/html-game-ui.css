@@ -1699,3 +1699,81 @@
 .html-game-ui__panel--bestiary .html-game-ui__card-detail-hint-text {
   display: none;
 }
+
+
+/* Tipografia unificada das descrições: legível em Android sem comprimir o conteúdo. */
+.html-game-ui__info-description,
+.html-game-ui__waifu-equip-description,
+.html-game-ui__card-description,
+.html-game-ui__card-back-item,
+.html-game-ui__card-back-item strong,
+.html-game-ui__card-back-section-title,
+.html-game-ui__card-back-quantity,
+.html-game-ui__card-stats,
+.html-game-ui__card-no-stats,
+.html-game-ui__card-error {
+  font-size: clamp(12px, 2.7vw, 14px);
+  line-height: 1.45;
+}
+.html-game-ui__waifu-equip-description {
+  line-height: 1.4;
+}
+.html-game-ui__card-back-item {
+  gap: 4px;
+}
+.html-game-ui__card-back-item strong {
+  font-weight: 700;
+}
+.html-game-ui__card-back-section-title {
+  letter-spacing: .1em;
+  margin-top: 2px;
+}
+.html-game-ui__card-back-list {
+  gap: 8px;
+}
+
+/* Frente/verso: título e subtítulo ocupam linhas próprias; conteúdo longo rola dentro da carta. */
+:is(.html-game-ui__panel--bestiary, .html-game-ui__panel--waifus) .html-game-ui__card-face--back {
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 8px;
+  padding: 8% 9%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  box-sizing: border-box;
+  scrollbar-width: thin;
+}
+:is(.html-game-ui__panel--bestiary, .html-game-ui__panel--waifus) .html-game-ui__card-detail-title {
+  display: block;
+  flex: 0 0 auto;
+  width: 100%;
+  margin: 0 0 2px;
+  font-size: clamp(15px, 3.5vw, 18px);
+  line-height: 1.35;
+  letter-spacing: .04em;
+  text-align: center;
+}
+:is(.html-game-ui__panel--bestiary, .html-game-ui__panel--waifus) .html-game-ui__card-back-subtitle {
+  display: block;
+  flex: 0 0 auto;
+  width: 100%;
+  margin: 0 0 3px;
+  font-size: clamp(12px, 2.8vw, 14px);
+  line-height: 1.35;
+  letter-spacing: .14em;
+  text-align: center;
+}
+:is(.html-game-ui__panel--bestiary, .html-game-ui__panel--waifus) .html-game-ui__card-description {
+  flex: 0 0 auto;
+  margin: 0 0 4px;
+  font-size: clamp(12px, 2.8vw, 14px);
+  line-height: 1.5;
+}
+:is(.html-game-ui__panel--bestiary, .html-game-ui__panel--waifus) .html-game-ui__card-stats {
+  flex: 0 0 auto;
+  max-height: none;
+  gap: 8px 12px;
+  padding: 12px;
+  font-size: clamp(12px, 2.7vw, 14px);
+  line-height: 1.45;
+}

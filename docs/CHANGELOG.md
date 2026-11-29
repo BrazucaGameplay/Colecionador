@@ -1,3 +1,11 @@
+## 2.17.0 — legibilidade e hierarquia das descrições (29/11/2026)
+
+- Aumentado o tamanho mínimo e máximo das descrições de cartas, habilidades, skins, equipamentos e painéis informativos.
+- Padronizado o espaçamento entre título, subtítulo e corpo do verso das cartas.
+- Títulos e subtítulos agora ocupam linhas próprias, sem sobreposição.
+- Conteúdo longo permanece acessível por rolagem interna no verso da carta.
+- Ajustes apenas de apresentação; dados, progressão e gameplay inalterados.
+
 ## 2.16.9 — aumentar sensibilidade dos gestos horizontais (29/11/2026)
 
 - Painéis do Perfil passam a reconhecer arrastes horizontais a partir de 18px (antes 36px).
