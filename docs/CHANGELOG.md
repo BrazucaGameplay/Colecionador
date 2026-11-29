@@ -1,3 +1,12 @@
+## 2.19.6 — correção do painel de ações da Casa (29/11/2026)
+
+- Corrigidos os seletores CSS para a classe real do painel vertical compartilhado com a Jaula.
+- Carta do espaço alinhada no topo da primeira coluna, na mesma posição da primeira carta da grade da Casa.
+- Informações da carta alinhadas ao lado, sem centralização vertical.
+- Ações com tipografia Almendra, cores douradas e acabamento de botão compatível com o tema do jogo.
+- Mantidos os quatro comandos de ação; o botão Voltar do painel continua sendo a navegação de retorno da seleção de cartas.
+- Versão PATCH: 2.19.5 → 2.19.6.
+
 ## 2.19.5 — refinamento do painel de ações da Casa (29/11/2026)
 
 - A carta selecionada no painel de ações fica no topo, alinhada à primeira coluna da grade da Casa.
