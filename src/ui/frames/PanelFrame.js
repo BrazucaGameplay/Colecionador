@@ -11,7 +11,7 @@ function createElement(tag, className, text) {
 /** Estrutura visual comum de todos os painéis HTML. O conteúdo é fornecido pelo painel. */
 export function createPanelFrame({ key, definition, onClose, onBack }) {
   const node = createElement('section', 'html-game-ui__panel ' + definition.className);
-  node.dataset.panelKey = key;
+  node.setAttribute('data-panel-key', key);
   node.setAttribute('role', 'dialog');
   node.setAttribute('aria-modal', 'true');
   node.setAttribute('aria-label', definition.label);
@@ -52,7 +52,8 @@ export function createPanelFrame({ key, definition, onClose, onBack }) {
 
   const content = createElement('div', 'html-game-ui__panel-content');
   if (definition.contentInsets) {
-    content.style.setProperty('--panel-content-inset', definition.contentInsets);
+    if (typeof content.style.setProperty === 'function') content.style.setProperty('--panel-content-inset', definition.contentInsets);
+    else content.style['--panel-content-inset'] = definition.contentInsets;
   }
   node.append(content);
 
