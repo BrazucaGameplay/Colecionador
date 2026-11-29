@@ -27,7 +27,7 @@ test('agregador soma passivas planas, percentuais e escala por nível', () => {
 test('Player aplica passivas temporárias sem gravá-las nos atributos-base', () => {
   const player = new Player();
   player.setWaifuPassiveModifiers({attack:{flat:2,percent:10},maxHealth:{flat:20,percent:0}});
-  assert.equal(player.stats.attack,7.7);
+  assert.ok(Math.abs(player.stats.attack-7.7)<1e-10);
   assert.equal(player.stats.maxHealth,120);
   assert.equal(player.toSaveData().stats.attack,5);
   player.setWaifuPassiveModifiers({});

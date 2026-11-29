@@ -19,7 +19,7 @@ export function aggregatePassiveAbilities(equippedCards, resolveDefinition = get
 
 /** Coordena a habilidade automática, passivas e skin concedidas pelas cartas equipadas. */
 export default class WaifuAbilitySystem {
-  constructor({ equipment, onProjectile = () => {}, onSkinChange = () => {}, onStateChange = () => {}, onPassiveChange = () => {}, canToggle = () => true, activeManualAbilityIds = [], activeSkinIds = [] } = {}) {
+  constructor({ equipment, onProjectile = () => {}, onSkinChange = () => {}, onStateChange = () => {}, onPassiveChange = () => {}, canToggle = () => true, activeManualAbilityIds = [], activeSkinIds = null } = {}) {
     this.equipment = equipment; this.onProjectile = onProjectile; this.onSkinChange = onSkinChange;
     this.onStateChange = onStateChange; this.onPassiveChange = onPassiveChange; this.canToggle = canToggle;
     this.nextActivationAt = new Map();

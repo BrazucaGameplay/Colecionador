@@ -1,3 +1,9 @@
+## 2.14.1 — compatibilidade da restauração de skins e precisão dos testes (29/11/2026)
+
+- Corrigida a migração de saves: a lista antiga `activeWaifuAbilityIds` agora é lida quando o novo campo `activeWaifuSkinIds` não existe.
+- Corrigida a expectativa numérica do teste de aplicação percentual para tolerância de ponto flutuante; nenhuma regra de atributo foi alterada.
+- Versão PATCH: 2.14.0 → 2.14.1.
+
 ## 2.14.0 — contrato unificado de habilidades, passivas e skins das cartas (29/11/2026)
 
 - Padronizado o contrato: uma habilidade automática, até cinco passivas e uma skin por carta.
