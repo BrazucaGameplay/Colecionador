@@ -1,0 +1,98 @@
+# Arquitetura do sistema de interface
+
+**Versão de referência:** 2.16.0  
+**Implementação ativa:** HTML/CSS integrado à cena Phaser `GameUI`.
+
+## 1. Princípios
+
+- Um único ponto de entrada para a camada HTML: `src/ui/HtmlGameUI.js`.
+- Uma única configuração por painel em `src/ui/core/PanelRegistry.js`.
+- Uma estrutura visual comum em `src/ui/frames/PanelFrame.js`.
+- Conteúdo e regras de domínio permanecem separados da moldura.
+- Layout de grades é calculado pelo CSS Grid a partir da área disponível; não posicionar cada carta individualmente.
+- Artes originais e molduras ornamentadas devem preservar proporção e composição. Não deformar cartas para preencher células.
+
+## 2. Responsabilidades dos módulos
+
+| Módulo | Responsabilidade |
+|---|---|
+| `HtmlGameUI.js` | Ciclo de vida dos painéis, integração com Phaser, navegação e histórico |
+| `PanelRegistry.js` | Rótulo acessível, classes, arte da moldura, controles e área útil |
+| `PanelFrame.js` | DOM comum: arte, fechar, voltar e contêiner de conteúdo |
+| `GridLayout.js` | Normalização de largura mínima, máximo de colunas e espaçamento |
+| `CardGallery.js` | Grade, detalhe, verso e navegação de cartas |
+| `WaifuCardLayers.js` | Composição da arte original, moldura de qualidade e selo |
+| `html-game-ui.css` | Geometria responsiva, áreas úteis, estilos e comportamento visual |
+
+O `HtmlGameUI` já exerce o papel de gerenciador da camada HTML. Não criar um segundo UI Manager em paralelo.
+
+## 3. Contrato do registro de painéis
+
+Cada chave aceita por `openPanel(key)` precisa existir no `PanelRegistry`. O registro informa:
+
+- `label`: nome acessível do diálogo.
+- `className`: classes de geometria e estilo.
+- `frameAsset`: caminho da arte integral da moldura.
+- `closeable`: presença do botão de fechar.
+- `contentInsets`: área útil relativa à moldura, quando necessária.
+- `grid`: regras específicas da grade, quando aplicáveis.
+
+Painel desconhecido deve falhar explicitamente antes de substituir o painel atualmente aberto.
+
+### Adicionar um painel
+
+1. Adicionar sua definição ao registro com arte e classe existentes/aprovadas.
+2. Criar apenas o conteúdo específico necessário em `HtmlPanel`.
+3. Reutilizar `PanelFrame` para moldura e controles.
+4. Reutilizar `CardGallery` e `GridLayout` quando o conteúdo for uma coleção.
+5. Adicionar testes de registro, navegação, acessibilidade e layout.
+6. Atualizar este documento, `UI_ASSETS.md`, estado e changelog quando houver mudança de contrato.
+
+Não criar uma nova moldura DOM ou um sistema de grade por painel.
+
+## 4. Contrato de cartas e molduras
+
+- A arte original da carta é um asset independente.
+- Moldura de qualidade e selo são camadas visuais independentes, compostas por `WaifuCardLayers.js`.
+- Qualidade D/C/B/A/S e raridade da personagem são classificações distintas; não misturar os dois sistemas.
+- A galeria compartilhada recebe os dados prontos e não altera coleção, drops, equipamento ou progressão.
+- A grade deve preservar o aspecto 2:3 das cartas e permitir rolagem quando houver mais itens que o espaço visível.
+
+### Molduras integrais e Nine Slice
+
+As molduras de cartas e o painel atual da coleção são artes ornamentadas completas. Devem ser exibidas como imagens integrais com proporção preservada; não aplicar Nine Slice nem dividir essas artes em nove regiões.
+
+Nine Slice pode ser avaliado futuramente para caixas retangulares, botões e painéis desenhados especificamente com cantos e bordas extensíveis. Não adicionar essa técnica aos assets existentes sem uma arte preparada para isso.
+
+## 5. Layout automático
+
+`GridLayout.js` normaliza os parâmetros e define propriedades CSS no elemento da grade. CSS Grid faz a distribuição real com base no tamanho do contêiner.
+
+Para a coleção de waifus:
+- três colunas e duas linhas como padrão;
+- redução para duas ou uma coluna em contêineres estreitos;
+- proporção 2:3 mantida;
+- contadores fora da arte, conforme o layout aprovado;
+- sem nomes ou cartões retangulares de fundo na coleção.
+
+Para outras galerias, usar a grade responsiva compartilhada e permitir que o conteúdo excedente role dentro da área útil da moldura.
+
+## 6. Ferramentas e dependências
+
+O layout atual usa recursos nativos de HTML/CSS (Grid, Flexbox e container queries). Nenhuma biblioteca adicional é necessária para o arranjo dos painéis.
+
+Phaser Editor é ferramenta opcional de autoria visual para cenas Phaser; não substitui o runtime dos painéis HTML. Texture packers são úteis para spritesheets e atlas de animação, mas não devem combinar as artes individuais das cartas da coleção.
+
+Não introduzir dependências de interface ou ferramentas de empacotamento no runtime sem requisito medido e aprovado.
+
+## 7. Validação
+
+Executar antes de integrar:
+- `npm test`;
+- `npm run build`;
+- verificação dos caminhos das molduras e cartas;
+- teste de abrir/fechar e voltar em cada painel;
+- teste de grade com coleção vazia, poucas cartas e coleção longa;
+- teste de telas estreitas e altas no Android, incluindo rolagem e áreas seguras.
+
+A suíte automatizada não substitui a validação visual no aparelho. Não declarar publicação confirmada sem workflow do SHA final.
