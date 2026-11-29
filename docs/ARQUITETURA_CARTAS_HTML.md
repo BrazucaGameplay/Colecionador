@@ -9,7 +9,8 @@ Cartas ilustradas de monstros comuns, Boss e waifus usam o mesmo grupo de aprese
 - Exibir o arquivo oficial sem alterar pixels.
 - Preservar resolução intrínseca e proporção. Não cortar, esticar, deformar, filtrar, recomprimir ou sobrepor texto.
 - A imagem cabe por inteiro (contain); grade, painel e viewport se adaptam à imagem.
-- Não usar crop de capa, máscara que esconda a arte, moldura sobre a imagem ou texto sobreposto.
+- Não usar crop de capa, máscara que esconda a arte ou texto sobreposto.
+- Exceção exclusiva para waifus: compor a arte original intacta sob uma moldura transparente escolhida pela qualidade e um símbolo de raridade independente no canto superior esquerdo. Monstros e Boss continuam sem moldura sobreposta.
 - 2:3 é a proporção visual padrão das cartas ilustradas; não converter arquivo original para forçar essa proporção.
 - Visualização ampliada respeita a proporção e a tela, sem cortar.
 - Falha de carregamento deve ser reportada, nunca substituída silenciosamente por arte fictícia.
@@ -21,6 +22,8 @@ public/assets/cards/
   monsters/<species-id>/card.<ext>
   bosses/<boss-id>/card.<ext>
   waifus/<waifu-id>/card.<ext>
+  waifus/frames/moldura_<qualidade>.webp
+  waifus/frames/simbolo_raridade_<codigo>.webp
 ```
 IDs estáveis, minúsculos, sem espaços/acentos. Spritesheets de gameplay não pertencem a esse diretório. A origem principal das cartas de waifus permanece no repositório separado; este repositório recebe cópia final somente quando necessária para o bundle.
 
@@ -45,3 +48,6 @@ O procedimento oficial, em cinco etapas, está centralizado em [PROCESSO_ADICION
 
 ## Estado e entrega
 As cartas oficiais continuam organizadas em pastas individuais e preservadas sem conversão. O componente compartilhado consome os catálogos de monstros/Boss e o catálogo de waifus, filtrando a coleção do jogador para mostrar somente cartas adquiridas. O verso das waifus deriva diretamente dos dados do catálogo. O componente compartilhado usa a definição cadastrada como fonte de dados e não faz varredura automática de arquivos.
+
+## Classificação visual das waifus
+A qualidade seleciona uma das cinco molduras transparentes em `public/assets/cards/waifus/frames/`; a raridade é um atributo fixo do catálogo e seleciona um símbolo independente. A moldura nunca substitui nem altera a arte original. O componente compartilhado aplica as camadas apenas quando `category === 'waifu'`; bestiário de monstros/Boss permanece inalterado. Os símbolos N/R/É/L/M ainda não estão presentes no diretório de assets e não podem ser simulados com os selos D/C/B/A/S.

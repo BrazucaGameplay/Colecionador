@@ -113,6 +113,7 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
     assert.equal(ui.activePanel.key, 'profile');
     assert.equal(ui.activePanel.page, 2, 'a seleção retorna à terceira página do Perfil');
     assert.ok(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-equip-card-image'));
+    assert.ok(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-card-frame'));
     const abilityDescriptions = findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-equip-ability-descriptions');
     assert.ok(abilityDescriptions, 'cada carta equipada possui sua própria área de habilidades');
     const abilityItems = findAllByClass(abilityDescriptions, 'html-game-ui__waifu-equip-ability-item');
@@ -190,6 +191,7 @@ test('painel Waifus exibe apenas cartas adquiridas sem moldura individual', () =
     const image = findByClass(panel.cardGallery.gallery, 'html-game-ui__card-image');
     assert.ok(image);
     assert.ok(image.src.endsWith('/assets/cards/waifus/carta.slime.webp'));
+    assert.ok(findByClass(panel.cardGallery.gallery, 'html-game-ui__waifu-card-frame'));
     assert.equal(findByClass(panel.cardGallery.gallery, 'html-game-ui__card-name').textContent, 'Donzela Slime');
     assert.equal(findByClass(panel.cardGallery.gallery, 'html-game-ui__card-empty'), null);
     assert.match(panel.node.className, /html-game-ui__panel--bestiary/);
@@ -333,4 +335,29 @@ test('equipamento do Perfil remove o título e reserva espaço individual para d
   assert.ok(layout.includes('min-height: 72px'));
   assert.equal(ui.includes("'CARTAS EQUIPADAS'"), false);
   assert.ok(ui.includes('const displayedAbilities = [definition?.activeAbility, ...(definition?.passiveAbilities || [])].filter(Boolean);'));
+});
+
+test('camada de moldura usa a qualidade da instância sem alterar a arte original', () => {
+  const dom = installFakeDom();
+  try {
+    const game = {
+      waifuCollection: [
+        { waifuId: 'slime-maiden', name: 'Donzela Slime', quality: 'D', instanceId: 'slime-d' },
+        { waifuId: 'slime-maiden', name: 'Donzela Slime', quality: 'S', instanceId: 'slime-s' }
+      ]
+    };
+    const scene = { scale: { width: 960, height: 540 }, scene: { get: name => name === 'Game' ? game : null } };
+    const ui = new HtmlGameUI(scene);
+    ui.openPanel('waifus');
+    const tiles = findAllByClass(ui.activePanel.cardGallery.gallery, 'html-game-ui__card-tile');
+    assert.equal(tiles.length, 2, 'qualidades distintas formam pilhas distintas');
+    const frames = tiles.map(tile => findByClass(tile, 'html-game-ui__waifu-card-frame'));
+    assert.ok(frames[0].src.endsWith('/moldura_pebleia.webp'));
+    assert.ok(frames[1].src.endsWith('/moldura_rainha.webp'));
+    const originals = tiles.map(tile => findByClass(tile, 'html-game-ui__card-image'));
+    assert.ok(originals.every(image => image.src.endsWith('/carta.slime.webp')));
+    assert.equal(findByClass(tiles[0], 'html-game-ui__waifu-card-rarity'), null,
+      'não usa os selos D/C/B/A/S como se fossem os símbolos N/R/É/L/M');
+    ui.destroy();
+  } finally { dom.restore(); }
 });

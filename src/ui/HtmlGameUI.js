@@ -6,6 +6,7 @@ import { STAT_UPGRADES } from '../entities/Player.js';
 const BASE = import.meta.env?.BASE_URL ?? '/';
 const asset = path => BASE + path;
 import { WAIFU_CATALOG } from '../data/waifus/catalog.js';
+import { createWaifuCardArt } from '../rendering/cards/WaifuCardLayers.js';
 const WAIFU_CARD_ASSETS = Object.freeze(Object.fromEntries(WAIFU_CATALOG.map(card => [card.id, card.cardAsset])));
 const UI = Object.freeze({
   vertical: asset('assets/ui/panels/painel_vertical_900x1350_transparente.webp'),
@@ -321,6 +322,7 @@ class HtmlPanel {
         category: 'waifu',
         quantity: stack.quantity,
         quality: stack.quality,
+        rarity: definition.rarity,
         name: stack.name || definition.name
       } : null;
     }).filter(Boolean);
@@ -376,7 +378,7 @@ class HtmlPanel {
   buildWaifuEquipmentPage() {
     const equipment = this.game?.waifuEquipment;
     const equipped = equipment?.getEquippedSlots?.() || equipment?.getEquipped?.() || [];
-    const signature = equipped.map(card => card ? card.instanceId || card.waifuId : '-').join('|');
+    const signature = equipped.map(card => card ? [card.instanceId || card.waifuId, card.quality || 'D', card.rarity || ''].join(':') : '-').join('|');
     if (signature === this.waifuEquipSignature && this.waifuEquipSlots.children.length === 3) {
       this.refreshWaifuAbilityButtons();
       return;
@@ -391,11 +393,12 @@ class HtmlPanel {
       const frame = element('div', 'html-game-ui__waifu-equip-card-frame');
       if (card) {
         const definition = WAIFU_CATALOG.find(item => item.id === card.waifuId);
-        const image = element('img', 'html-game-ui__waifu-equip-card-image');
-        image.src = asset(WAIFU_CARD_ASSETS[card.waifuId]);
-        image.alt = 'Carta equipada: ' + (card.name || definition?.name || 'Waifu');
-        image.draggable = false;
-        frame.append(image);
+        const art = createWaifuCardArt({
+          card: { ...definition, ...card, rarity: card.rarity || definition?.rarity },
+          imageClass: 'html-game-ui__waifu-equip-card-image',
+          alt: 'Carta equipada: ' + (card.name || definition?.name || 'Waifu')
+        });
+        frame.append(art.node);
         frame.append(imageButton('REMOVER', UI.button200, () => this.unequipWaifu(index), 'html-game-ui__waifu-equip-equip'));
         slot.append(frame);
         const abilityDescriptions = element('div', 'html-game-ui__waifu-equip-ability-descriptions');
@@ -469,11 +472,11 @@ class HtmlPanel {
       const tile = element('button', 'html-game-ui__waifu-selection-card');
       tile.type = 'button';
       tile.setAttribute('aria-label', 'Equipar ' + (card.name || definition.name));
-      const image = element('img', 'html-game-ui__card-image');
-      image.src = asset(WAIFU_CARD_ASSETS[card.waifuId]);
-      image.alt = 'Carta de ' + (card.name || definition.name);
-      image.draggable = false;
-      tile.append(image, element('span', 'html-game-ui__card-name', card.name || definition.name));
+      const art = createWaifuCardArt({
+        card: { ...definition, ...card, rarity: card.rarity || definition.rarity },
+        alt: 'Carta de ' + (card.name || definition.name)
+      });
+      tile.append(art.node, element('span', 'html-game-ui__card-name', card.name || definition.name));
       tile.addEventListener('click', () => {
         const result = equipment.equip(card.instanceId, this.waifuSlot);
         if (!result?.changed) return;

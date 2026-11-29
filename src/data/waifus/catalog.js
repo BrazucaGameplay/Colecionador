@@ -1,8 +1,11 @@
+import { isWaifuRarity } from './classification.js';
+
 /** Catálogo único de cartas. Cada carta concede no máximo uma habilidade automática, cinco passivas e uma skin. */
 export const WAIFU_CATALOG = Object.freeze([
   Object.freeze({
     id: 'slime-maiden',
     name: 'Donzela Slime',
+    rarity: 'common',
     cardAsset: 'assets/cards/waifus/carta.slime.webp',
     description: 'Uma criatura gelatinosa que aprendeu a assumir uma forma humanoide. Sua resistência incomum protege quem a equipa, enquanto sua gosma azul atinge os inimigos à distância.',
     activeAbility: Object.freeze({ id: 'blue-slime-projectile', name: 'Gosma Azul', description: 'Dano: 10 | Recarga: 10 s | Energia: 10', kind: 'projectile', damage: 10, cooldownMs: 10000, energyCost: 10, projectileSpeed: 520 }),
@@ -15,7 +18,7 @@ export const WAIFU_CATALOG = Object.freeze([
 ]);
 const PASSIVE_STATS = new Set(['attack','defense','penetration','attackSpeed','movementSpeed','maxHealth','maxEnergy','healthRegen','energyRegen']);
 export function validateWaifuDefinition(definition) {
-  if (!definition || typeof definition.id !== 'string' || !definition.id) return false;
+  if (!definition || typeof definition.id !== 'string' || !definition.id || !isWaifuRarity(definition.rarity)) return false;
   if (definition.activeAbility && (!definition.activeAbility.id || !definition.activeAbility.kind)) return false;
   const passives = definition.passiveAbilities ?? [];
   if (!Array.isArray(passives) || passives.length > 5) return false;

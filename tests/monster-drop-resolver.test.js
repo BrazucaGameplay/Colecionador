@@ -18,8 +18,8 @@ test('Slime tem 20% de chance de conceder a carta Donzela Slime', () => {
   const drop = rollMonsterDrops('slime', { random: sequence(0.199999, 0.999999) });
   assert.equal(drop.length, 1);
   assert.deepEqual(
-    { waifuId: drop[0].waifuId, name: drop[0].name, quality: drop[0].quality },
-    { waifuId: 'slime-maiden', name: 'Donzela Slime', quality: 'D' }
+    { waifuId: drop[0].waifuId, name: drop[0].name, rarity: drop[0].rarity, quality: drop[0].quality },
+    { waifuId: 'slime-maiden', name: 'Donzela Slime', rarity: 'common', quality: 'D' }
   );
   assert.deepEqual(rollMonsterDrops('slime', { random: sequence(0.2) }), []);
 });
@@ -47,4 +47,14 @@ test('qualidade só é sorteada quando a carta cai', () => {
 
 test('rejeita fonte aleatória fora do intervalo válido', () => {
   assert.throws(() => rollMonsterDrops('slime', { random: () => 1 }), RangeError);
+});
+
+test('raridade da Donzela Slime é fixa enquanto a qualidade continua variável', () => {
+  const expected = ['S', 'A', 'B', 'C', 'D'];
+  const tickets = [0, 0.01, 0.03, 0.06, 0.1];
+  for (let index = 0; index < tickets.length; index++) {
+    const [item] = rollMonsterDrops('slime', { random: sequence(0, tickets[index]) });
+    assert.equal(item.rarity, 'common');
+    assert.equal(item.quality, expected[index]);
+  }
 });

@@ -1,5 +1,6 @@
 import { getMonsterDropTable } from '../../data/monsters/drop-tables.js';
 import { isWaifuQuality } from '../../data/waifus/classification.js';
+import { getWaifuDefinition } from '../../data/waifus/catalog.js';
 
 function randomUnit(random) {
   const value = Number(random());
@@ -37,11 +38,14 @@ export function rollMonsterDrops(speciesId, { random = Math.random } = {}) {
     if (randomUnit(random) >= entry.chance) continue;
 
     if (entry.kind === 'waifu-card') {
+      const definition = getWaifuDefinition(entry.waifuId);
+      if (!definition?.rarity) throw new Error('Waifu sem raridade fixa cadastrada: ' + entry.waifuId);
       results.push(Object.freeze({
         kind: entry.kind,
         dropId: entry.id,
         waifuId: entry.waifuId,
         name: entry.name,
+        rarity: definition.rarity,
         quality: resolveWeightedQuality(entry.qualityWeights, random)
       }));
       continue;

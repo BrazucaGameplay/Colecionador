@@ -38,12 +38,15 @@ A Donzela Slime mantém Skin 2 no campo `skin`, com ID `slime-skin-transformatio
 
 ## Aquisição, coleção e equipamento
 - Waifus são obtidas exclusivamente por drops de monstros.
-- Cada aquisição é uma instância persistida com `instanceId`, `waifuId`, qualidade, nível, data e espécie de origem.
+- Cada aquisição é uma instância persistida com `instanceId`, `waifuId`, raridade fixa herdada do catálogo, qualidade sorteada, nível, data e espécie de origem.
 - Cópias são instâncias distintas; `WaifuEquipmentManager` mantém até três instâncias, valida propriedade e impede equipar a mesma espécie duas vezes.
 - Os três espaços do Perfil representam cartas; cada carta pode conceder habilidade, passivas e skin.
 
-## Classificações
-Raridade é fixa por personagem: Comum, Rara, Épica, Lendária ou Mítica. Qualidade é fixa na aquisição: D Plebeia, C Nobre, B Dama, A Princesa e S Rainha. Nível da instância é independente. A estrutura suporta escalonamento passivo por nível; não aplica escalonamento por raridade/qualidade sem regra aprovada.
+## Classificações independentes
+- **Raridade:** atributo fixo no cadastro da personagem. Valores: Comum (N), Rara (R), Épica (É), Lendária (L) e Mítica (M). Cópias da mesma waifu nunca rolam raridade diferente.
+- **Qualidade:** atributo sorteado uma única vez em cada aquisição. Valores: D Plebeia, C Nobre, B Dama, A Princesa e S Rainha. Cópias da mesma waifu podem ter qualidades diferentes.
+- **Combinações:** cinco raridades × cinco qualidades = 25 combinações possíveis. A Donzela Slime tem raridade fixa Comum (N); sua qualidade continua sendo sorteada pela tabela de drop atual.
+- **Nível:** independente de raridade e qualidade. Não há escalonamento de passivas por raridade/qualidade sem regra aprovada.
 
 ## Arquivos centrais
 - `src/data/waifus/catalog.js`: contrato e dados das cartas.

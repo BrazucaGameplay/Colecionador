@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.15.4  
-**Atualizado em:** 29/11/2026 — correção da repetição dos valores das passivas no verso das cartas.
+**Versão do código-base consultado:** 2.15.5  
+**Atualizado em:** 29/11/2026 — classificação independente de raridade/qualidade e molduras por qualidade.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -25,9 +25,9 @@
 
 - **Implementado:** movimento por toque/destino, arraste de câmera e zoom por pinça; não há joystick virtual.
 - **Implementado:** combate de ação, ataque automático, combate de monstros, vida/energia, experiência, níveis e atributos.
-- **Implementado:** Slime como espécie registrada e primeira entrada do bestiário; drops de cartas e coleção persistente.
+- **Implementado:** Slime como espécie registrada e primeira entrada do bestiário; drops de cartas e coleção persistente. A Donzela Slime possui raridade fixa Comum (N), enquanto cada aquisição sorteia qualidade D/C/B/A/S pela tabela existente.
 - **Implementado:** equipamento de até três cartas, sem duplicar espécie nos espaços.
-- **Implementado:** cada carta suporta uma habilidade automática, até cinco passivas e uma skin. Donzela Slime concede Gosma Azul automática (10 de dano, custo de 10 de energia e recarga de 10 segundos), passivas Vitalidade Gelatinosa (+100 vida máxima) e Defesa Natural (+5 defesa), e Skin 2 alternável. A habilidade não dispara nem inicia recarga sem energia suficiente.
+- **Implementado:** cada carta suporta uma raridade fixa, qualidade individual por aquisição, uma habilidade automática, até cinco passivas e uma skin. Donzela Slime concede Gosma Azul automática (10 de dano, custo de 10 de energia e recarga de 10 segundos), passivas Vitalidade Gelatinosa (+100 vida máxima) e Defesa Natural (+5 defesa), e Skin 2 alternável. A habilidade não dispara nem inicia recarga sem energia suficiente.
 - **Implementado:** Skin 1 como aparência padrão; Skin 2 como forma derivada do estado ativo da habilidade. Desequipar a carta encerra a forma após a Skin 1 ser aplicada.
 - **Parcial:** bestiário apresenta conteúdo Slime, mas descoberta e histórico persistente de encontros ainda não estão completos.
 - **Implementado:** agregação e aplicação de passivas flat/percentuais, com escalonamento opcional por nível; Donzela Slime concede +100 de vida máxima e +5 de defesa enquanto equipada.
@@ -52,12 +52,13 @@
 - **Implementado e validado anteriormente em Android:** quatro animações da Skin 2, oito direções e 12 quadros por direção; essa validação de arte/animação não substitui a validação da nova integração da habilidade.
 - **Implementado:** escala da Skin 2 isolada por ID da skin; Skin 1 preserva sua escala-base sem os multiplicadores da Skin 2. Testes de regressão adicionados; validação visual final no Android ainda depende de aparelho.
 - **Implementado:** retratos WebP `perfilSkin1.webp` nas duas pastas de skin.
-- **Implementado:** assets do Slime em `public/assets/monsters`, carta da Donzela Slime em `public/assets/cards/waifus` e assets do mundo/UI em `public/assets`.
+- **Implementado:** assets do Slime em `public/assets/monsters`, carta da Donzela Slime em `public/assets/cards/waifus`, cinco molduras de qualidade em `public/assets/cards/waifus/frames` e assets do mundo/UI em `public/assets`.
+- **Parcial:** as molduras D/C/B/A/S são aplicadas como camada transparente sem alterar a arte original. Os símbolos de raridade N/R/É/L/M ainda não foram fornecidos; os arquivos D/C/B/A/S existentes são selos de qualidade e não são usados como raridade.
 - **Preservado nesta atualização:** nenhum asset binário foi alterado.
 
 ## 6. Interface e experiência mobile
 
-- **Implementado:** HUD Phaser e interface HTML/CSS para Perfil, menu, coleção, bestiário e equipamento. Coleção de waifus e Bestiário usam o mesmo componente de galeria e detalhe.
+- **Implementado:** HUD Phaser e interface HTML/CSS para Perfil, menu, coleção, bestiário e equipamento. As cartas de waifu recebem moldura de qualidade na coleção, detalhe, seleção de equipamento e Perfil; monstros/Boss permanecem sem essas camadas. Coleção de waifus e Bestiário usam o mesmo componente de galeria e detalhe.
 - **Implementado:** Perfil com páginas Personagem, Status e Equipamento de Cartas; seleção de carta adquirida pelo Bestiário. No painel Waifus, as cartas adquiridas abrem ampliadas e revelam o verso por arraste horizontal, com setas indicativas e descrição/passivas/habilidade/skin; cada passiva apresenta seu nome e efeito uma única vez.
 - **Implementado:** no Perfil → Equipamento de Cartas, os três espaços ficam posicionados acima e sem título redundante; cada carta equipada exibe, em uma área própria abaixo da arte, somente os nomes e valores da habilidade automática e das passivas cadastradas; Gosma Azul mostra dano, recarga e custo de energia, sem texto explicativo. O botão da Transformação Slime permanece abaixo desse bloco, exibindo somente `LIGADO` ou `DESLIGADO`; não existe atalho de transformação na HUD.
 - **Implementado:** o botão mantém o mesmo elemento e listener durante as atualizações periódicas da HUD; texto curto (`LIGADO`/`DESLIGADO`), estado acessível e bloqueio por morte são atualizados sem desmontá-lo.
@@ -78,7 +79,7 @@
 
 ## 9. Próximas prioridades
 
-1. Validar no Android a exibição dos valores da Gosma Azul e o consumo de energia de 10 por disparo, além da apresentação frente/verso das cartas waifu.
+1. Fornecer os cinco símbolos finais de raridade N/R/É/L/M em `public/assets/cards/waifus/frames/` e validar no Android o encaixe das molduras e símbolos.
 2. Confirmar o workflow e a publicação do commit atual.
 3. Revisar a configuração de descarte de IP no projeto PostHog realmente usado pela produção e concluir a avaliação LGPD.
 4. Gerar e validar APK antes da publicação na Google Play.

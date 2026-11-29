@@ -6,7 +6,9 @@ import {
   WAIFU_QUALITY_IDS,
   WAIFU_RARITY_IDS,
   isWaifuQuality,
-  isWaifuRarity
+  isWaifuRarity,
+  getWaifuQuality,
+  getWaifuRarity
 } from '../src/data/waifus/classification.js';
 
 test('classificações de raridade e qualidade mantêm os nomes aprovados', () => {
@@ -27,4 +29,14 @@ test('classificações aceitam somente IDs cadastrados', () => {
   assert.equal(isWaifuRarity('divine'), false);
   assert.equal(isWaifuQuality('S'), true);
   assert.equal(isWaifuQuality('SS'), false);
+});
+
+test('qualidade aponta para as cinco molduras reais e raridade é um eixo separado', () => {
+  assert.deepEqual(
+    WAIFU_QUALITY_IDS.map(id => getWaifuQuality(id).frameAsset.split('/').at(-1)),
+    ['moldura_pebleia.webp', 'moldura_nobre.webp', 'moldura_dama.webp', 'moldura_princesa.webp', 'moldura_rainha.webp']
+  );
+  assert.deepEqual(WAIFU_RARITY_IDS.map(id => getWaifuRarity(id).code), ['N', 'R', 'É', 'L', 'M']);
+  assert.ok(WAIFU_RARITY_IDS.every(id => getWaifuRarity(id).symbolAsset === null),
+    'não inventa caminhos para símbolos de raridade que ainda não existem no repositório');
 });

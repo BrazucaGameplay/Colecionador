@@ -1,4 +1,5 @@
 import { getBestiaryCatalog } from '../../data/bestiary/index.js';
+import { createWaifuCardArt } from '../../rendering/cards/WaifuCardLayers.js';
 
 const BASE = import.meta.env?.BASE_URL ?? '/';
 const asset = path => BASE + path;
@@ -53,7 +54,7 @@ export default class CardGallery {
   setEntries(entries) {
     const next = Array.isArray(entries) ? entries : [];
     const signature = next.map(entry => [
-      entry.id, entry.cardAsset, entry.quantity || 1, entry.description || '',
+      entry.id, entry.cardAsset, entry.quantity || 1, entry.description || '', entry.quality || '', entry.rarity || '',
       (entry.passiveAbilities || []).map(passive => passive.id + ':' + passive.effect?.stat + ':' + passive.effect?.value).join(',')
     ].join(':')).join('|');
     if (signature === this.entriesSignature) return false;
@@ -103,16 +104,23 @@ export default class CardGallery {
         this.page = 'detail';
         this.render();
       });
-      const image = node('img', 'html-game-ui__card-image');
-      image.src = asset(entry.cardAsset);
-      image.alt = 'Carta de ' + entry.name;
-      image.draggable = false;
+      let image;
+      if (entry.category === 'waifu') {
+        const art = createWaifuCardArt({ card: entry, alt: 'Carta de ' + entry.name });
+        image = art.image;
+        card.append(art.node);
+      } else {
+        image = node('img', 'html-game-ui__card-image');
+        image.src = asset(entry.cardAsset);
+        image.alt = 'Carta de ' + entry.name;
+        image.draggable = false;
+        card.append(image);
+      }
       image.addEventListener('error', () => {
         card.className += ' has-error';
         image.remove();
         card.append(node('span', 'html-game-ui__card-error', 'Falha ao carregar a carta'));
       }, { once: true });
-      card.append(image);
       if (entry.quantity > 1) {
         const count = node('span', 'html-game-ui__card-quantity', String(entry.quantity));
         count.setAttribute('aria-label', `${entry.quantity} cartas nesta pilha`);
@@ -173,15 +181,22 @@ export default class CardGallery {
 
     const inner = node('div', 'html-game-ui__card-flip-inner');
     const front = node('div', 'html-game-ui__card-face html-game-ui__card-face--front');
-    const image = node('img', 'html-game-ui__card-expanded');
-    image.src = asset(entry.cardAsset);
-    image.alt = 'Carta original de ' + entry.name;
-    image.draggable = false;
+    let image;
+    if (entry.category === 'waifu') {
+      const art = createWaifuCardArt({ card: entry, imageClass: 'html-game-ui__card-expanded', alt: 'Arte original de ' + entry.name });
+      image = art.image;
+      front.append(art.node);
+    } else {
+      image = node('img', 'html-game-ui__card-expanded');
+      image.src = asset(entry.cardAsset);
+      image.alt = 'Carta original de ' + entry.name;
+      image.draggable = false;
+      front.append(image);
+    }
     image.addEventListener('error', () => {
       front.append(node('span', 'html-game-ui__card-error', 'Não foi possível carregar a carta original.'));
       image.remove();
     }, { once: true });
-    front.append(image);
 
     const back = node('div', 'html-game-ui__card-face html-game-ui__card-face--back');
     back.append(node('span', 'html-game-ui__card-detail-title', entry.name));

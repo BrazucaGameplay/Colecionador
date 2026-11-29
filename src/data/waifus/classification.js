@@ -1,37 +1,27 @@
 /**
- * Classificações oficiais das waifus.
- * Raridade é definida no cadastro da personagem; qualidade é definida
- * uma única vez quando a waifu é obtida. Nenhuma das duas evolui.
+ * Classificações independentes das cartas de waifus.
+ * Raridade é fixa por personagem; qualidade é sorteada uma vez por aquisição.
  */
-
 export const WAIFU_RARITIES = Object.freeze({
-  COMMON: Object.freeze({ id: 'common', name: 'Comum', symbol: 'circle', frameAsset: 'frames/common.webp' }),
-  RARE: Object.freeze({ id: 'rare', name: 'Rara', symbol: 'diamond', frameAsset: 'frames/rare.webp' }),
-  EPIC: Object.freeze({ id: 'epic', name: 'Épica', symbol: 'star', frameAsset: 'frames/epic.webp' }),
-  LEGENDARY: Object.freeze({ id: 'legendary', name: 'Lendária', symbol: 'crown', frameAsset: 'frames/legendary.webp' }),
-  MYTHICAL: Object.freeze({ id: 'mythical', name: 'Mítica', symbol: 'celestial-star', frameAsset: 'frames/mythical.webp' })
+  COMMON: Object.freeze({ id: 'common', name: 'Comum', code: 'N', symbol: 'circle', symbolAsset: null }),
+  RARE: Object.freeze({ id: 'rare', name: 'Rara', code: 'R', symbol: 'diamond', symbolAsset: null }),
+  EPIC: Object.freeze({ id: 'epic', name: 'Épica', code: 'É', symbol: 'star', symbolAsset: null }),
+  LEGENDARY: Object.freeze({ id: 'legendary', name: 'Lendária', code: 'L', symbol: 'crown', symbolAsset: null }),
+  MYTHICAL: Object.freeze({ id: 'mythical', name: 'Mítica', code: 'M', symbol: 'celestial-star', symbolAsset: null })
 });
 
 export const WAIFU_QUALITIES = Object.freeze({
-  D: Object.freeze({ id: 'D', name: 'Plebeia', sealAsset: 'seals/plebeia.webp' }),
-  C: Object.freeze({ id: 'C', name: 'Nobre', sealAsset: 'seals/nobre.webp' }),
-  B: Object.freeze({ id: 'B', name: 'Dama', sealAsset: 'seals/dama.webp' }),
-  A: Object.freeze({ id: 'A', name: 'Princesa', sealAsset: 'seals/princesa.webp' }),
-  S: Object.freeze({ id: 'S', name: 'Rainha', sealAsset: 'seals/rainha.webp' })
+  D: Object.freeze({ id: 'D', name: 'Plebeia', frameAsset: 'assets/cards/waifus/frames/moldura_pebleia.webp' }),
+  C: Object.freeze({ id: 'C', name: 'Nobre', frameAsset: 'assets/cards/waifus/frames/moldura_nobre.webp' }),
+  B: Object.freeze({ id: 'B', name: 'Dama', frameAsset: 'assets/cards/waifus/frames/moldura_dama.webp' }),
+  A: Object.freeze({ id: 'A', name: 'Princesa', frameAsset: 'assets/cards/waifus/frames/moldura_princesa.webp' }),
+  S: Object.freeze({ id: 'S', name: 'Rainha', frameAsset: 'assets/cards/waifus/frames/moldura_rainha.webp' })
 });
 
-export const WAIFU_RARITY_IDS = Object.freeze(
-  Object.values(WAIFU_RARITIES).map(({ id }) => id)
-);
+export const WAIFU_RARITY_IDS = Object.freeze(Object.values(WAIFU_RARITIES).map(({ id }) => id));
+export const WAIFU_QUALITY_IDS = Object.freeze(Object.values(WAIFU_QUALITIES).map(({ id }) => id));
 
-export const WAIFU_QUALITY_IDS = Object.freeze(
-  Object.values(WAIFU_QUALITIES).map(({ id }) => id)
-);
-
-export function isWaifuRarity(value) {
-  return WAIFU_RARITY_IDS.includes(value);
-}
-
-export function isWaifuQuality(value) {
-  return WAIFU_QUALITY_IDS.includes(value);
-}
+export function isWaifuRarity(value) { return WAIFU_RARITY_IDS.includes(value); }
+export function isWaifuQuality(value) { return WAIFU_QUALITY_IDS.includes(value); }
+export function getWaifuRarity(value) { return Object.values(WAIFU_RARITIES).find(item => item.id === value) || null; }
+export function getWaifuQuality(value) { return WAIFU_QUALITIES[value] || null; }

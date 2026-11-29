@@ -1,3 +1,11 @@
+## 2.15.5 — separar raridade e qualidade e integrar molduras (29/11/2026)
+
+- Raridade passa a ser atributo fixo da definição da waifu; qualidade continua sendo sorteada por aquisição.
+- Donzela Slime foi cadastrada com raridade fixa Comum (N), mantendo a rolagem de qualidade existente (D/C/B/A/S).
+- Cinco molduras oficiais por qualidade foram integradas em camadas transparentes na coleção, detalhe, seleção de equipamento e Perfil, preservando a arte original.
+- Símbolos de raridade N/R/É/L/M ficaram preparados no contrato, mas não são exibidos até os arquivos finais correspondentes serem adicionados; os selos D/C/B/A/S existentes não são substitutos.
+- Versão PATCH: 2.15.4 → 2.15.5.
+
 ## 2.15.4 — corrigir repetição dos valores das passivas no verso (29/11/2026)
 
 - Corrigido o verso das cartas waifu: cada passiva mostra o nome em destaque e o valor do efeito abaixo, sem repetir o mesmo atributo/valor.
