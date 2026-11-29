@@ -72,8 +72,8 @@
   aspect-ratio: 1383 / 947;
 }
 .html-game-ui__panel--menu {
-  width: min(560px, calc(100vw - 40px), calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 64px) * 1383 / 947));
-  aspect-ratio: 1383 / 947;
+  width: min(560px, calc(100vw - 40px), calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 64px) * 3 / 2));
+  aspect-ratio: 3 / 2;
   max-height: calc(100% - 16px);
   overflow: visible;
 }
