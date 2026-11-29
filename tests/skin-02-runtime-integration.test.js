@@ -21,6 +21,47 @@ test('as duas skins usam o mesmo nome e formato WebP para os retratos do Perfil'
   }
 });
 
+test('Skin 01 registra os quatro atlas legados 128x128 e fica selecionável no runtime', async () => {
+  const skinDirectory = path.join(root, 'public/assets/characters/sprites/skin_01');
+  const metadataByKey = new Map();
+  const textureByKey = new Map();
+  const createdAnimations = new Map();
+  for (const [animation, basename] of Object.entries(CHARACTER_SKINS.skin_01.animations)) {
+    const key = 'character-animation-' + animation;
+    const metadata = JSON.parse(await readFile(path.join(skinDirectory, basename + '.json'), 'utf8'));
+    assert.deepEqual(metadata.frameSize, { width: 128, height: 128 });
+    metadataByKey.set(key + '-meta', metadata);
+    textureByKey.set(key, {
+      frames: new Set(),
+      has(name) { return this.frames.has(name); },
+      add(name) { this.frames.add(name); }
+    });
+  }
+  const scene = {
+    characterAnimationsBySkin: new Map(),
+    playerAtlasPivots: new Map(),
+    cache: { json: { get: key => metadataByKey.get(key) } },
+    textures: { get: key => textureByKey.get(key) },
+    anims: {
+      exists: key => createdAnimations.has(key),
+      create: config => createdAnimations.set(config.key, config)
+    }
+  };
+  registerPlayerSpriteAnimations(scene);
+  assert.ok(scene.characterAnimationsBySkin.has('skin_01'));
+  assert.equal(createdAnimations.size, 32);
+  for (const config of createdAnimations.values()) {
+    const metadata = [...metadataByKey.values()].find(item => item.frameCount === config.frames.length);
+    assert.ok(metadata, 'animação deve usar a contagem declarada no atlas');
+  }
+  const manager = new SkinManager({
+    selectedSkin: 'skin_2',
+    assetValidator: id => scene.characterAnimationsBySkin.has(id)
+  });
+  assert.equal(manager.selectSkin('skin_01').changed, true);
+  assert.equal(manager.getSelectedSkin(), 'skin_01');
+});
+
 test('Skin 02 registra as quatro animações Grab3D e fica selecionável no runtime', async () => {
   const metadataByKey = new Map();
   const textureByKey = new Map();
