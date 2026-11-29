@@ -369,15 +369,19 @@ test('camada de moldura usa a qualidade da instância sem alterar a arte origina
   } finally { dom.restore(); }
 });
 
-test('coleção waifu usa painel dedicado e molduras WebP com alfa nativo', () => {
+test('coleção waifu usa o painel 1440x2160 e preserva a proporção 2:3 das cartas', () => {
   const css = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
-  const layout = css.slice(css.lastIndexOf('/* Coleção de waifus — painel exclusivo'));
-  assert.ok(layout.includes('width: min(680px'));
-  assert.ok(layout.includes('inset: 13% 11% 13%'));
-  assert.ok(layout.includes('inset: 12% 11% 12%'));
+  const ui = readFileSync(new URL('../src/ui/HtmlGameUI.js', import.meta.url), 'utf8');
+  const layout = css.slice(css.lastIndexOf('/* Coleção de waifus — painel 1440×2160'));
+  assert.ok(ui.includes('Meta_AI_painel_vermelho_dourado_1440x2160_20261129_115246.webp'));
+  assert.ok(layout.includes('aspect-ratio: 2 / 3'));
+  assert.ok(layout.includes('mix-blend-mode: screen'), 'fundo preto opaco do painel é neutralizado');
+  assert.ok(layout.includes('inset: 15% 10% 16%'));
   assert.ok(layout.includes('grid-template-columns: repeat(3, minmax(0, 1fr))'));
-  assert.ok(layout.includes('background: transparent'));
+  assert.ok(layout.includes('grid-template-rows: repeat(2, max-content)'));
+  assert.ok(layout.includes('flex: 0 0 auto'));
+  assert.ok(layout.includes('height: auto'));
   assert.ok(layout.includes('position: static'));
-  assert.ok(!layout.includes('mix-blend-mode: screen'), 'não depende de mistura para remover fundo preto');
-  assert.ok(css.includes('.html-game-ui__waifu-card-quality-symbol'), 'selo de qualidade continua definido no CSS compartilhado');
+  assert.ok(layout.includes('flex: 0 0 22px'));
+  assert.ok(css.includes('.html-game-ui__waifu-card-quality-symbol'));
 });

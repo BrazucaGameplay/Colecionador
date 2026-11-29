@@ -10,7 +10,7 @@ import { createWaifuCardArt } from '../rendering/cards/WaifuCardLayers.js';
 const WAIFU_CARD_ASSETS = Object.freeze(Object.fromEntries(WAIFU_CATALOG.map(card => [card.id, card.cardAsset])));
 const UI = Object.freeze({
   vertical: asset('assets/ui/panels/painel_vertical_900x1350_transparente.webp'),
-  waifuCollection: asset('assets/ui/panels/painel_colecao_waifus.svg'),
+  waifuCollection: asset('assets/ui/panels/Meta_AI_painel_vermelho_dourado_1440x2160_20261129_115246.webp'),
   wide: asset('assets/ui/panels/perfil_moldura_fundo_vermelho.webp'),
   menuWide: asset('assets/ui/panels/menu_principal_moldura_completa.svg'),
   close: asset('assets/ui/buttons/fechar_circular.svg'),

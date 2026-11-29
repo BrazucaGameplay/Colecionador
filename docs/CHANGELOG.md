@@ -1,3 +1,12 @@
+## 2.15.13 — integrar novo painel da coleção de waifus (29/11/2026)
+
+- Substituído o painel SVG anterior pelo novo asset fornecido: `Meta_AI_painel_vermelho_dourado_1440x2160_20261129_115246.webp` (1440 × 2160, 2:3).
+- O arquivo é WebP VP8 sem canal alfa; a camada do painel usa composição screen para neutralizar o fundo preto externo sem editar ou recomprimir o asset.
+- Área útil configurada em 80% da largura e 69% da altura, alinhada ao campo vermelho.
+- Grade de três colunas e duas linhas usa altura automática e proporção fixa 2:3 por carta. Contador permanece abaixo, com 22 px reservados.
+- Botões fechar/voltar e cartas, molduras e selos mantidos.
+- Versão PATCH: 2.15.12 → 2.15.13.
+
 ## 2.15.12 — ajustar encaixe da coleção no painel mobile (29/11/2026)
 
 - Recuada a área útil horizontal da grade de waifus de 7% para 11% em cada lado, mantendo três colunas e duas linhas.

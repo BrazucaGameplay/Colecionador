@@ -1625,35 +1625,57 @@
   }
 }
 
-/* Coleção de waifus — painel exclusivo, cartas com arte visível e contagem abaixo. */
+/* Coleção de waifus — painel 1440×2160 fornecido pelo usuário. */
 .html-game-ui__panel--waifus {
   width: min(680px, calc(100vw - 14px), calc((100dvh - 20px) * 2 / 3));
   aspect-ratio: 2 / 3;
 }
-.html-game-ui__panel--waifus .html-game-ui__panel-art { object-fit: fill; }
-.html-game-ui__panel--waifus .html-game-ui__close { top: 5.5%; right: 5%; width: clamp(38px, 9%, 58px); }
+.html-game-ui__panel--waifus .html-game-ui__panel-art {
+  object-fit: contain;
+  object-position: center;
+  /* O WebP fornecido é VP8 opaco com fundo preto; screen neutraliza apenas o preto externo. */
+  mix-blend-mode: screen;
+}
+.html-game-ui__panel--waifus .html-game-ui__close {
+  top: 5.5%; right: 5%; width: clamp(38px, 9%, 58px);
+}
 .html-game-ui__panel--waifus .html-game-ui__panel-back { bottom: 5.2%; }
-.html-game-ui__panel--waifus .html-game-ui__card-gallery-host { inset: 13% 11% 13%; }
+
+/* Área útil calculada dentro do campo vermelho: 80% da largura e 69% da altura. */
+.html-game-ui__panel--waifus .html-game-ui__card-gallery-host {
+  inset: 15% 10% 16%;
+}
 .html-game-ui__panel--waifus .html-game-ui__card-grid {
-  height: 100%;
+  display: grid;
+  width: 100%; height: 100%;
+  box-sizing: border-box;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: repeat(2, minmax(0, 1fr));
-  grid-auto-rows: minmax(0, 1fr);
-  align-content: stretch; align-items: stretch; justify-items: stretch;
-  gap: clamp(5px, 1.1vw, 11px) clamp(4px, .8vw, 9px);
-  padding: 0; overflow-y: auto;
+  grid-template-rows: repeat(2, max-content);
+  grid-auto-rows: max-content;
+  align-content: center;
+  align-items: start;
+  justify-items: stretch;
+  column-gap: clamp(5px, 1.2vw, 10px);
+  row-gap: clamp(12px, 2.2vh, 22px);
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 .html-game-ui__panel--waifus .html-game-ui__card-tile {
-  width: 100%; height: 100%; min-width: 0; min-height: 0;
-  display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start;
+  width: 100%; height: auto; min-width: 0; min-height: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
   gap: 3px; padding: 0; border: 0; border-radius: 0;
   background: transparent; box-shadow: none; overflow: visible;
 }
 .html-game-ui__panel--waifus .html-game-ui__card-tile > .html-game-ui__waifu-card-art {
-  flex: 1 1 auto; width: 100%; height: calc(100% - 24px); min-height: 0;
-  max-width: 100%; max-height: calc(100% - 24px); aspect-ratio: 2 / 3;
+  flex: 0 0 auto;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-width: 100%;
+  max-height: none;
+  aspect-ratio: 2 / 3;
 }
-/* As molduras WebP possuem alfa real; a composição usa transparência nativa. */
 .html-game-ui__panel--waifus .html-game-ui__card-quantity {
   position: static; inset: auto; z-index: 3; display: block;
   flex: 0 0 22px; width: 100%; min-width: 0; height: 22px;
@@ -1663,5 +1685,5 @@
   line-height: 20px; text-align: center; text-shadow: 0 1px 2px #260509, 0 0 5px #260509;
 }
 @media (max-height: 760px) {
-  .html-game-ui__panel--waifus .html-game-ui__card-gallery-host { inset: 12% 11% 12%; }
+  .html-game-ui__panel--waifus .html-game-ui__card-gallery-host { inset: 14% 10% 15%; }
 }

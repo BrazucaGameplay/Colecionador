@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.15.12  
-**Atualizado em:** 29/11/2026 — ajuste da área útil da coleção para encaixar as três colunas dentro da moldura do painel.
+**Versão do código-base consultado:** 2.15.13  
+**Atualizado em:** 29/11/2026 — integração do novo painel 1440 × 2160 e dimensionamento da grade sem deformar as cartas.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -58,7 +58,7 @@
 
 ## 6. Interface e experiência mobile
 
-- **Implementado:** HUD Phaser e interface HTML/CSS para Perfil, menu, coleção, bestiário e equipamento. As cartas de waifu recebem moldura e selo de qualidade na coleção, detalhe, seleção de equipamento e Perfil; monstros/Boss permanecem sem essas camadas. A grade da coleção mostra apenas as cartas, sem nomes ou retângulos externos, em painel SVG exclusivo com área interna ampliada. As molduras usam composição `screen` para revelar a arte original no centro; contadores ficam abaixo de cada carta em texto simples com tipografia herdada. Os botões mantêm o nome apenas no atributo acessível `aria-label`. Coleção de waifus e Bestiário usam o mesmo componente de galeria e detalhe.
+- **Implementado:** HUD Phaser e interface HTML/CSS para Perfil, menu, coleção, bestiário e equipamento. As cartas de waifu recebem moldura e selo de qualidade na coleção, detalhe, seleção de equipamento e Perfil; monstros/Boss permanecem sem essas camadas. A grade da coleção mostra apenas as cartas, sem nomes ou retângulos externos, no painel fornecido `Meta_AI_painel_vermelho_dourado_1440x2160_20261129_115246.webp` (1440 × 2160, VP8 opaco com fundo preto), usando composição `screen` para neutralizar o preto externo. A área da grade usa inset 15% 10% 16%, três colunas e duas linhas; cada carta mantém proporção fixa 2:3 com altura automática e sem estiramento. Contadores de 22 px ficam abaixo de cada carta em texto simples com tipografia herdada. Os botões mantêm o nome apenas no atributo acessível `aria-label`. Coleção de waifus e Bestiário usam o mesmo componente de galeria e detalhe.
 - **Implementado:** Perfil com páginas Personagem, Status e Equipamento de Cartas; seleção de carta adquirida pelo Bestiário. No painel Waifus, as cartas adquiridas abrem ampliadas e revelam o verso por arraste horizontal, com setas indicativas e descrição/passivas/habilidade/skin; cada passiva apresenta seu nome e efeito uma única vez.
 - **Implementado:** no Perfil → Equipamento de Cartas, os três espaços ficam posicionados acima e sem título redundante; cada carta equipada exibe, em uma área própria abaixo da arte, somente os nomes e valores da habilidade automática e das passivas cadastradas; Gosma Azul mostra dano, recarga e custo de energia, sem texto explicativo. O botão da Transformação Slime permanece abaixo desse bloco, exibindo somente `LIGADO` ou `DESLIGADO`; não existe atalho de transformação na HUD.
 - **Implementado:** o botão mantém o mesmo elemento e listener durante as atualizações periódicas da HUD; texto curto (`LIGADO`/`DESLIGADO`), estado acessível e bloqueio por morte são atualizados sem desmontá-lo.
