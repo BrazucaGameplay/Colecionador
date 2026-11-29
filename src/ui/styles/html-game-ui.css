@@ -59,6 +59,14 @@
   width: min(360px, calc(100vw - 24px), calc((100dvh - 24px) * 956 / 1406));
   aspect-ratio: 956 / 1406;
 }
+.html-game-ui__panel--square {
+  width: min(600px, calc(100vw - 24px), calc(100dvh - 24px));
+  aspect-ratio: 1 / 1;
+}
+.html-game-ui__panel--wide-2x1 {
+  width: min(760px, calc(100vw - 24px), calc((100dvh - 24px) * 2));
+  aspect-ratio: 2 / 1;
+}
 .html-game-ui__panel--wide {
   width: min(600px, calc(100vw - 24px), calc((100dvh - 24px) * 1383 / 947));
   aspect-ratio: 1383 / 947;
@@ -536,9 +544,9 @@
 
 
 /* Bestiário: layout definido pela área interna da moldura, não pelo tamanho da carta. */
-.html-game-ui__panel--bestiary {
-  width: min(560px, calc(100vw - 28px), calc((100dvh - 32px) * 2 / 3));
-  aspect-ratio: 2 / 3;
+ .html-game-ui__panel--bestiary {
+  width: min(560px, calc(100vw - 28px), calc(100dvh - 32px));
+  aspect-ratio: 1 / 1;
   overflow: hidden;
 }
 .html-game-ui__panel--bestiary .html-game-ui__panel-content {
@@ -648,8 +656,9 @@
 :is(.html-game-ui__panel--bestiary, .html-game-ui__panel--waifus) .html-game-ui__card-flip {
   position: relative;
   display: block;
-  width: min(72%, 250px);
-  height: min(100%, 420px);
+  width: min(72%, 250px, calc(62dvh * 2 / 3));
+  height: auto;
+  aspect-ratio: 2 / 3;
   min-height: 0;
   padding: 0;
   border: 0;
@@ -1179,17 +1188,17 @@
   box-sizing: border-box;
 }
 /* Este frame, e não o slot externo, determina a geometria 2:3 da carta. */
-.html-game-ui__waifu-equip-card-frame {
+ .html-game-ui__waifu-equip-card-frame {
   position: relative;
   display: block;
   flex: 0 0 auto;
   width: 100%;
   min-width: 0;
   aspect-ratio: 2 / 3;
-  overflow: hidden;
-  border: 1px solid rgba(255, 205, 112, .72);
-  border-radius: 7px;
-  background: linear-gradient(160deg, rgba(48, 7, 8, .86), rgba(105, 8, 8, .72));
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   box-sizing: border-box;
 }
 .html-game-ui__waifu-equip-card-frame .html-game-ui__waifu-equip-card-image {
@@ -1206,25 +1215,20 @@
   object-fit: contain;
   object-position: center;
 }
-.html-game-ui__waifu-equip-card-frame .html-game-ui__waifu-equip-equip {
-  position: absolute;
+.html-game-ui__waifu-equip-slot > .html-game-ui__waifu-equip-equip {
+  position: relative;
   z-index: 2;
-  left: 3%;
-  bottom: 3%;
-  width: 94%;
-  max-width: 94%;
+  width: 100%;
+  max-width: 100%;
   min-width: 0;
   height: clamp(25px, 5.5vw, 34px);
   min-height: 25px;
   margin: 0;
   font-size: clamp(7px, 1.8vw, 10px);
 }
-.html-game-ui__waifu-equip-slot-label {
-  position: absolute;
+ .html-game-ui__waifu-equip-slot-label {
+  position: relative;
   z-index: 1;
-  top: 8%;
-  left: 3%;
-  right: 3%;
   margin: 0;
   color: #e8c68d;
   font-size: clamp(8px, 2vw, 10px);
@@ -1449,15 +1453,17 @@
 
 
 /* Cartas waifu: arte intacta sob moldura de qualidade em camada transparente. */
-.html-game-ui__waifu-card-art {
+ .html-game-ui__waifu-card-art {
   position: relative;
   isolation: isolate;
   display: block;
-  flex: 1 1 auto;
+  flex: 0 0 auto;
   width: 100%;
+  height: auto;
   min-width: 0;
   min-height: 0;
   aspect-ratio: 2 / 3;
+  container-type: inline-size;
   overflow: hidden;
 }
 .html-game-ui__waifu-card-art > .html-game-ui__card-image,
@@ -1477,7 +1483,7 @@
   object-fit: contain;
   object-position: center;
 }
-.html-game-ui__waifu-card-frame {
+ .html-game-ui__waifu-card-frame {
   position: absolute;
   z-index: 1;
   inset: 0;
@@ -1486,7 +1492,7 @@
   height: 100%;
   max-width: 100%;
   max-height: 100%;
-  object-fit: fill;
+  object-fit: contain;
   object-position: center;
   pointer-events: none;
   user-select: none;
@@ -1503,13 +1509,15 @@
 }
 :is(.html-game-ui__panel--bestiary, .html-game-ui__panel--waifus) .html-game-ui__card-tile > .html-game-ui__waifu-card-art {
   width: 100%;
-  height: 100%;
-  max-height: min(22dvh, 220px);
+  height: auto;
+  max-height: none;
+  aspect-ratio: 2 / 3;
 }
 :is(.html-game-ui__panel--bestiary, .html-game-ui__panel--waifus) .html-game-ui__card-face--front > .html-game-ui__waifu-card-art {
   width: 100%;
   height: 100%;
-  max-height: 100%;
+  max-height: none;
+  aspect-ratio: 2 / 3;
 }
 .html-game-ui__waifu-equip-card-frame > .html-game-ui__waifu-card-art {
   position: absolute;
@@ -1524,28 +1532,29 @@
   height: 100%;
   object-fit: contain;
 }
-.html-game-ui__waifu-selection-card > .html-game-ui__waifu-card-art {
+ .html-game-ui__waifu-selection-card > .html-game-ui__waifu-card-art {
   width: 100%;
   height: auto;
-  max-height: 20dvh;
+  max-height: none;
+  aspect-ratio: 2 / 3;
   flex: 0 0 auto;
 }
 
 
-.html-game-ui__waifu-card-quality-symbol {
+ .html-game-ui__waifu-card-quality-symbol {
   position: absolute;
   z-index: 2;
-  top: 1%;
-  left: 1%;
-  width: 25%;
+  top: 2cqw;
+  left: 2cqw;
+  width: 24cqw;
   height: auto;
-  max-height: 25%;
+  max-height: none;
   object-fit: contain;
   pointer-events: none;
   user-select: none;
 }
 
-/* Coleção de waifus — painel 1440×2160 fornecido pelo usuário. */
+/* Coleção de waifus — painel vertical 1440×2160 com composição nativa. */
 .html-game-ui__panel--waifus {
   width: min(680px, calc(100vw - 14px), calc((100dvh - 20px) * 2 / 3));
   aspect-ratio: 2 / 3;
@@ -1553,8 +1562,6 @@
 .html-game-ui__panel--waifus .html-game-ui__panel-art {
   object-fit: contain;
   object-position: center;
-  /* O WebP fornecido é VP8 opaco com fundo preto; screen neutraliza apenas o preto externo. */
-  mix-blend-mode: screen;
 }
 .html-game-ui__panel--waifus .html-game-ui__close {
   top: 5.5%; right: 5%; width: clamp(38px, 9%, 58px);
