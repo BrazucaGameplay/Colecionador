@@ -1626,3 +1626,14 @@
 @container (max-width: 160px) {
   .html-game-ui__panel--waifus .html-game-ui__card-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+
+/* Estado final explícito: a frente mostra apenas a arte e a moldura do próprio asset. */
+:is(.html-game-ui__panel--bestiary, .html-game-ui__panel--waifus) .html-game-ui__card-face--front {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 5px;
+  box-sizing: border-box;
+}

@@ -398,8 +398,8 @@ test('frente da carta não desenha moldura retangular externa à arte', () => {
   const blockStart = css.indexOf('{', index);
   const blockEnd = css.indexOf('}', blockStart);
   const face = index >= 0 && blockStart >= 0 && blockEnd >= 0 ? css.slice(blockStart + 1, blockEnd) : '';
-  assert.match(face, /border:\\s*0/);
-  assert.match(face, /border-radius:\\s*0/);
-  assert.match(face, /background:\\s*transparent/);
-  assert.match(face, /box-shadow:\\s*none/);
+  assert.match(face, /border:\s*0/);
+  assert.match(face, /border-radius:\s*0/);
+  assert.match(face, /background:\s*transparent/);
+  assert.match(face, /box-shadow:\s*none/);
 });
