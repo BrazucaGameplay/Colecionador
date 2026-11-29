@@ -127,3 +127,16 @@ test('Donzela Slime usa o retrato atualizado presente no bundle', () => {
   assert.equal(slime.cardAsset, 'assets/cards/waifus/carta_slime.webp');
   assert.equal(existsSync(new URL('../public/' + slime.cardAsset, import.meta.url)), true);
 });
+
+
+test('arte da waifu e moldura mantêm a mesma escala de origem e a arte fica centralizada', () => {
+  const css = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
+  const layer = css.slice(css.lastIndexOf('/* Cartas waifu:'));
+  const image = layer.match(/\.html-game-ui__waifu-card-art > \.html-game-ui__card-image,[\\s\\S]*?\\{([^}]*)\\}/)?.[1] || '';
+  assert.match(image, /top:\\s*50%/);
+  assert.match(image, /left:\\s*50%/);
+  assert.match(image, /width:\\s*72\\.704918%/);
+  assert.match(image, /height:\\s*76\\.775956%/);
+  assert.match(image, /translate\\(-50%,\\s*-50%\\)/);
+  assert.match(image, /object-fit:\\s*fill/);
+});

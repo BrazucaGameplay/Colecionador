@@ -1,3 +1,9 @@
+## 2.16.6 — escala conjunta da arte e moldura das waifus (29/11/2026)
+
+- A moldura continua definindo o tamanho externo da carta.
+- A arte da waifu é reduzida proporcionalmente à moldura usando as dimensões originais dos arquivos (887×1405 para 1220×1830) e centralizada nos dois eixos.
+- A mesma composição é aplicada à galeria e às cartas equipadas; não altera imagens originais, molduras, selos ou regras de jogo.
+
 ## 2.16.5 — integrar novas molduras e retrato da Donzela Slime (29/11/2026)
 
 - Atualizadas as artes das molduras B, A e S mantendo os nomes de arquivo já registrados no catálogo de qualidades.
