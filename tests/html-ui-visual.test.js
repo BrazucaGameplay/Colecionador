@@ -190,7 +190,7 @@ test('painel Waifus exibe apenas cartas adquiridas sem nomes ou retângulos exte
     assert.equal(panel.cardGallery.page, 'gallery');
     const image = findByClass(panel.cardGallery.gallery, 'html-game-ui__card-image');
     assert.ok(image);
-    assert.ok(image.src.endsWith('/assets/cards/waifus/carta.slime.webp'));
+    assert.ok(image.src.endsWith('/assets/cards/waifus/carta_slime.webp'));
     assert.ok(findByClass(panel.cardGallery.gallery, 'html-game-ui__waifu-card-frame'));
     assert.equal(findByClass(panel.cardGallery.gallery, 'html-game-ui__card-name'), null, 'nome não é exibido na coleção');
     assert.ok(findByClass(panel.cardGallery.gallery, 'html-game-ui__waifu-card-quality-symbol'), 'selo da qualidade D é aplicado');
@@ -364,7 +364,7 @@ test('camada de moldura usa a qualidade da instância sem alterar a arte origina
     assert.ok(frames[0].src.endsWith('/rank1_moldura.webp'));
     assert.ok(frames[1].src.endsWith('/moldura_rank5.webp'));
     const originals = tiles.map(tile => findByClass(tile, 'html-game-ui__card-image'));
-    assert.ok(originals.every(image => image.src.endsWith('/carta.slime.webp')));
+    assert.ok(originals.every(image => image.src.endsWith('/carta_slime.webp')));
     const seals = tiles.map(tile => findByClass(tile, 'html-game-ui__waifu-card-quality-symbol'));
     assert.ok(seals.every(Boolean), 'cada carta recebe o selo correspondente à sua qualidade');
     assert.ok(seals[0].src.endsWith('/simbolo_raridade_D.webp'));

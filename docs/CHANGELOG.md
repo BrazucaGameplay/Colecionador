@@ -1,3 +1,11 @@
+## 2.16.5 — integrar novas molduras e retrato da Donzela Slime (29/11/2026)
+
+- Atualizadas as artes das molduras B, A e S mantendo os nomes de arquivo já registrados no catálogo de qualidades.
+- Integrado o novo retrato `carta_slime.webp` como arte ativa da Donzela Slime; removidas as referências de código ao nome legado `carta.slime.webp`.
+- Atualizados testes e documentação para manter nomes e caminhos consistentes.
+- Mantida a composição aprovada: arte centralizada, moldura sobreposta e selo acima; sem alterações de gameplay ou spawn.
+- Versão PATCH: 2.16.4 → 2.16.5.
+
 ## 2.16.4 — sobreposição direta das molduras de waifu (29/11/2026)
 
 - A arte da waifu é centralizada e dimensionada proporcionalmente para preencher a caixa 2:3 (`object-fit: cover`).

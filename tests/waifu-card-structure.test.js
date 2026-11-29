@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { WAIFU_CATALOG, validateWaifuDefinition } from '../src/data/waifus/catalog.js';
 import { WAIFU_QUALITIES } from '../src/data/waifus/classification.js';
 import { aggregatePassiveAbilities } from '../src/systems/waifus/WaifuAbilitySystem.js';
@@ -119,4 +119,11 @@ test('composição da carta sobrepõe moldura à arte centralizada sem exigir ja
   assert.match(frame, /inset:\s*0/);
   assert.match(frame, /object-fit:\s*fill/);
   assert.match(frame, /z-index:\s*1/);
+});
+
+
+test('Donzela Slime usa o retrato atualizado presente no bundle', () => {
+  const slime = WAIFU_CATALOG.find(item => item.id === 'slime-maiden');
+  assert.equal(slime.cardAsset, 'assets/cards/waifus/carta_slime.webp');
+  assert.equal(existsSync(new URL('../public/' + slime.cardAsset, import.meta.url)), true);
 });

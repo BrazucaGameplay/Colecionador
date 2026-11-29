@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.16.3  
-**Atualizado em:** 29/11/2026 — centralização do registro de painéis, molduras HTML e regras de grade.
+**Versão do código-base consultado:** 2.16.5  
+**Atualizado em:** 29/11/2026 — integração das novas molduras e do retrato atualizado da Donzela Slime.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -52,9 +52,10 @@
 - **Implementado e validado anteriormente em Android:** quatro animações da Skin 2, oito direções e 12 quadros por direção; essa validação de arte/animação não substitui a validação da nova integração da habilidade.
 - **Implementado:** escala da Skin 2 isolada por ID da skin; Skin 1 preserva sua escala-base sem os multiplicadores da Skin 2. Testes de regressão adicionados; validação visual final no Android ainda depende de aparelho.
 - **Implementado:** retratos WebP `perfilSkin1.webp` nas duas pastas de skin.
-- **Implementado:** assets do Slime em `public/assets/monsters`, carta da Donzela Slime em `public/assets/cards/waifus`, cinco molduras de qualidade e cinco selos D/C/B/A/S em `public/assets/cards/waifus/frames`, além dos assets do mundo/UI em `public/assets`.
+- **Implementado:** assets do Slime em `public/assets/monsters`, retrato ativo da Donzela Slime em `public/assets/cards/waifus/carta_slime.webp`, cinco molduras de qualidade e cinco selos D/C/B/A/S em `public/assets/cards/waifus/frames`, além dos assets do mundo/UI em `public/assets`.
+- **Implementado nesta versão:** novas versões das molduras B/A/S (mantidos os nomes `moldura_rank3.webp`, `moldura_rank4.webp`, `moldura_rank5.webp`) e novo retrato da Donzela Slime (`carta_slime.webp`), referenciado pelo catálogo. O nome antigo `carta.slime.webp` não deve mais ser usado.
 - **Implementado:** as molduras D/C/B/A/S e seus selos correspondentes são aplicados em camadas separadas, sem alterar a arte original. Os selos representam exclusivamente qualidade; raridade permanece como atributo independente.
-- **Preservado nesta atualização:** nenhum asset binário foi alterado.
+- **Atualizado nesta versão:** arquivos binários das molduras B/A/S e retrato da Donzela Slime enviados pelo usuário; os demais assets foram preservados.
 
 ## 6. Interface e experiência mobile
 

@@ -23,3 +23,10 @@ Os símbolos representam qualidade, independente da raridade da personagem. Arte
 ## Geometria
 
 Cada carta waifu usa caixa única 2:3 dimensionada pela largura do contexto. Moldura e arte ocupam o mesmo retângulo com `object-fit: contain`; o selo acompanha a largura por container query. Painéis não definem altura nem max-height para a arte.
+
+
+## Cartas de waifus
+
+- Donzela Slime — arte oficial ativa: `public/assets/cards/waifus/carta_slime.webp`.
+- O catálogo `src/data/waifus/catalog.js` é a fonte única do caminho de cada arte; não usar nomes alternativos ou caminhos antigos.
+- Molduras ativas por qualidade: D `rank1_moldura.webp`, C `rank2_moldura.webp`, B `moldura_rank3.webp`, A `moldura_rank4.webp`, S `moldura_rank5.webp`. Os arquivos B/A/S foram atualizados em 29/11/2026 sem alteração dos seus nomes públicos.

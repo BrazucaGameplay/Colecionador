@@ -6,7 +6,7 @@ export const WAIFU_CATALOG = Object.freeze([
     id: 'slime-maiden',
     name: 'Donzela Slime',
     rarity: 'common',
-    cardAsset: 'assets/cards/waifus/carta.slime.webp',
+    cardAsset: 'assets/cards/waifus/carta_slime.webp',
     description: 'Uma criatura gelatinosa que aprendeu a assumir uma forma humanoide. Sua resistência incomum protege quem a equipa, enquanto sua gosma azul atinge os inimigos à distância.',
     activeAbility: Object.freeze({ id: 'blue-slime-projectile', name: 'Gosma Azul', description: 'Dano: 10 | Recarga: 10 s | Energia: 10', kind: 'projectile', damage: 10, cooldownMs: 10000, energyCost: 10, projectileSpeed: 520 }),
     passiveAbilities: Object.freeze([
