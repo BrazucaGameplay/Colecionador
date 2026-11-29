@@ -2169,12 +2169,24 @@
 .html-game-ui__house-move-target:disabled { opacity:.35; }
 .html-game-ui__house-cancel { align-self:center; min-width:110px; min-height:27px; }
 @media (max-width:520px) {
-  .html-game-ui__panel--wide-2x1 { width:min(360px,calc(100vw - 24px),calc((100dvh - 24px) * 3 / 4)); aspect-ratio:3/4; }
-  .html-game-ui__house { inset:16% 9% 14%; gap:5px; }
-  .html-game-ui__house-grid { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(5,minmax(0,1fr)); gap:5px; }
-  .html-game-ui__house-card-name { font-size:11px; }
-  .html-game-ui__house-card-quality { font-size:10px; }
-  .html-game-ui__house-slot-actions { gap:3px; }
-  .html-game-ui__house-action { min-height:22px; font-size:9px; }
-  .html-game-ui__house-move-grid { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(5,minmax(0,1fr)); }
+  /* Preserva a proporção original 2:1 da moldura da Casa também no Android. */
+  .html-game-ui__panel--wide-2x1 { width:min(760px,calc(100vw - 16px),calc((100dvh - 24px) * 2)); aspect-ratio:2/1; }
+  .html-game-ui__house { inset:18% 8% 17%; gap:4px; }
+  .html-game-ui__house-grid { grid-template-columns:repeat(5,minmax(0,1fr)); grid-template-rows:repeat(2,minmax(0,1fr)); gap:4px; }
+  .html-game-ui__house-slot { justify-content:center; padding:2px; cursor:pointer; }
+  .html-game-ui__house-card-art { flex:0 0 auto; width:28px; max-height:90%; }
+  .html-game-ui__house-slot-details { display:none; }
+  .html-game-ui__house-add { font-size:8px; padding:1px; }
+  .html-game-ui__house-move-grid { grid-template-columns:repeat(5,minmax(0,1fr)); grid-template-rows:repeat(2,minmax(0,1fr)); }
+  .html-game-ui__house-action-summary { display:flex; align-items:center; justify-content:center; gap:12px; min-height:0; flex:1 1 auto; }
+  .html-game-ui__house-action-summary > :first-child { width:64px; max-height:96px; aspect-ratio:2/3; }
+  .html-game-ui__house-action-name { color:#F5D58A; font-size:16px; }
+  .html-game-ui__house-action-quality { color:#E8DCC8; font-size:13px; }
+  .html-game-ui__house-action-buttons { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
 }
+
+.html-game-ui__house-action-summary { display:flex; align-items:center; gap:10px; min-height:0; }
+.html-game-ui__house-action-summary > :first-child { width:54px; max-height:82px; aspect-ratio:2/3; }
+.html-game-ui__house-action-name { color:#F5D58A; font-size:14px; font-weight:700; }
+.html-game-ui__house-action-quality { color:#E8DCC8; font-size:12px; }
+.html-game-ui__house-action-buttons { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; }

@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.19.0  
-**Atualizado em:** 29/11/2026 — implementação do sistema de Casa com dez espaços individuais.
+**Versão do código-base consultado:** 2.19.1  
+**Atualizado em:** 29/11/2026 — refinamento responsivo mobile da Casa.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 

@@ -1,3 +1,10 @@
+## 2.19.1 — refinamento mobile do painel Casa (29/11/2026)
+
+- Preservada a proporção original 2:1 da moldura da Casa em telas estreitas, evitando distorção do asset.
+- Em Android/mobile, as dez posições permanecem em grade compacta de cinco colunas por duas linhas; tocar em uma posição ocupada abre ações dedicadas com controles maiores.
+- Mantidas as ações de adicionar, trocar, mover e retirar, sem alterar o modelo de instâncias ou a persistência.
+- Versão PATCH: 2.19.0 → 2.19.1.
+
 ## 2.19.0 — Casa com dez espaços individuais para cartas waifu (29/11/2026)
 
 - Implementado `WaifuHouseManager` com dez posições fixas desde o início, armazenando referências `instanceId` da coleção principal.

@@ -317,6 +317,7 @@ class HtmlPanel {
     this.houseHost.replaceChildren();
     if (this.houseMode === 'select') return this.renderHouseChooser();
     if (this.houseMode === 'move') return this.renderHouseMoveTargets();
+    if (this.houseMode === 'actions') return this.renderHouseActions();
     const slots = this.game.waifuHouse.getSlots();
     const heading = element('div', 'html-game-ui__house-heading');
     heading.append(element('span', 'html-game-ui__house-title', 'CASA'),
@@ -345,6 +346,12 @@ class HtmlPanel {
         );
         details.append(actions);
         tile.append(details);
+        tile.addEventListener('click', event => {
+          if (event.target.closest('button')) return;
+          this.houseActionSlot = slot.slotId;
+          this.houseMode = 'actions';
+          this.renderHouse();
+        });
       } else {
         const add = imageButton('+ ADICIONAR', null, () => {
           this.houseMode = 'select'; this.houseSelectionSlot = slot.slotId; this.renderHouse();
@@ -356,6 +363,33 @@ class HtmlPanel {
     }
     this.houseHost.append(grid);
   }
+  renderHouseActions() {
+    const slot = this.game.waifuHouse.getSlots()[this.houseActionSlot];
+    if (!slot?.card) {
+      this.houseMode = 'slots';
+      return this.renderHouse();
+    }
+    const definition = WAIFU_CATALOG.find(item => item.id === slot.card.waifuId);
+    this.houseHost.append(element('div', 'html-game-ui__house-heading', 'ESPAÇO ' + (slot.slotId + 1)));
+    const summary = element('div', 'html-game-ui__house-action-summary');
+    if (definition?.cardAsset) {
+      const art = createWaifuCardArt({ card: { ...definition, ...slot.card, rarity: slot.card.rarity || definition.rarity },
+        alt: 'Carta de ' + (slot.card.name || definition.name) });
+      summary.append(art.node);
+    }
+    summary.append(element('div', 'html-game-ui__house-action-name', slot.card.name || definition?.name || 'Waifu'),
+      element('div', 'html-game-ui__house-action-quality', 'Qualidade ' + (slot.card.quality || 'D') + ' · Nível ' + (slot.card.level || 1)));
+    this.houseHost.append(summary);
+    const buttons = element('div', 'html-game-ui__house-action-buttons');
+    buttons.append(
+      imageButton('TROCAR CARTA', null, () => { this.houseMode = 'select'; this.houseSelectionSlot = slot.slotId; this.renderHouse(); }, 'html-game-ui__house-action'),
+      imageButton('MOVER ESPAÇO', null, () => { this.houseMode = 'move'; this.houseMoveSource = slot.slotId; this.renderHouse(); }, 'html-game-ui__house-action'),
+      imageButton('RETIRAR CARTA', null, () => { this.game.waifuHouse.remove(slot.slotId); this.houseMode = 'slots'; this.owner.refresh(); }, 'html-game-ui__house-action'),
+      imageButton('CANCELAR', null, () => { this.houseMode = 'slots'; this.houseActionSlot = null; this.renderHouse(); }, 'html-game-ui__house-cancel')
+    );
+    this.houseHost.append(buttons);
+  }
+
   renderHouseChooser() {
     const slot = this.houseSelectionSlot;
     this.houseHost.append(element('div', 'html-game-ui__house-heading', 'ESCOLHA UMA CARTA · ESPAÇO ' + (slot + 1)),
@@ -640,7 +674,7 @@ class HtmlPanel {
 
   handleBack() {
     if (this.key === 'house' && this.houseMode !== 'slots') {
-      this.houseMode = 'slots'; this.houseSelectionSlot = null; this.houseMoveSource = null;
+      this.houseMode = 'slots'; this.houseSelectionSlot = null; this.houseMoveSource = null; this.houseActionSlot = null;
       this.renderHouse(); this.updateBackButton(); return;
     }
     if (this.key === 'bestiary' && this.waifuSlot !== null) { this.owner.goBackPanel(); return; }
