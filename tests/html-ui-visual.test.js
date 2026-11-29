@@ -432,3 +432,14 @@ test('tile do bestiário não recebe moldura retangular externa', () => {
   assert.match(layout, /\.html-game-ui__panel--bestiary \.html-game-ui__card-name\s*\{\s*display:\s*none/s);
   assert.match(layout, /\.html-game-ui__card-flip\s*\{[^}]*font-size:\s*0/s);
 });
+
+
+test('verso do bestiário organiza título, status e atributos sem sobreposição', () => {
+  const css = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
+  const layout = css.slice(css.lastIndexOf('/* Bestiário: verso com hierarquia'));
+  assert.match(layout, /card-face--back\s*\{[^}]*justify-content:\s*flex-start/s);
+  assert.match(layout, /card-detail-title\s*\{[^}]*flex:\s*0 0 auto/s);
+  assert.match(layout, /card-back-subtitle\s*\{[^}]*margin:\s*0 0 12px/s);
+  assert.match(layout, /card-stats\s*\{[^}]*line-height:\s*1\.35/s);
+  assert.match(layout, /card-detail-hint-text\s*\{\s*display:\s*none/s);
+});

@@ -1,3 +1,9 @@
+## 2.16.8 — corrigir hierarquia do verso no Bestiário (29/11/2026)
+
+- Separados título, cabeçalho STATUS e atributos com espaçamento e line-height explícitos no verso dos monstros.
+- A lista de atributos passa a respeitar o espaço interno da carta em telas móveis.
+- Removida a instrução textual redundante de arrastar para virar no detalhe do Bestiário; o gesto e o toque continuam ativos.
+
 ## 2.16.7 — remover moldura retangular externa das cartas (29/11/2026)
 
 - Removida a borda, o fundo, o arredondamento e a sombra da face frontal da carta ampliada.

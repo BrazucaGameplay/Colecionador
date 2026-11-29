@@ -1660,3 +1660,42 @@
   color: transparent;
   text-shadow: none;
 }
+
+
+/* Bestiário: verso com hierarquia vertical estável em telas móveis. */
+.html-game-ui__panel--bestiary .html-game-ui__card-face--back {
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 0;
+  padding: 12% 10% 9%;
+  overflow: hidden;
+}
+.html-game-ui__panel--bestiary .html-game-ui__card-detail-title {
+  flex: 0 0 auto;
+  margin: 0 0 7px;
+  font-size: clamp(13px, 3.2vw, 16px);
+  line-height: 1.25;
+}
+.html-game-ui__panel--bestiary .html-game-ui__card-back-subtitle {
+  flex: 0 0 auto;
+  margin: 0 0 12px;
+  text-align: center;
+  line-height: 1.3;
+}
+.html-game-ui__panel--bestiary .html-game-ui__card-stats {
+  flex: 0 1 auto;
+  width: 100%;
+  max-height: 70%;
+  min-height: 0;
+  gap: 7px 10px;
+  padding: 10px;
+  font-size: clamp(10px, 2.5vw, 12px);
+  line-height: 1.35;
+}
+.html-game-ui__panel--bestiary .html-game-ui__card-stats dt,
+.html-game-ui__panel--bestiary .html-game-ui__card-stats dd {
+  line-height: 1.35;
+}
+.html-game-ui__panel--bestiary .html-game-ui__card-detail-hint-text {
+  display: none;
+}
