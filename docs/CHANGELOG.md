@@ -1,3 +1,9 @@
+## 2.15.4 — corrigir repetição dos valores das passivas no verso (29/11/2026)
+
+- Corrigido o verso das cartas waifu: cada passiva mostra o nome em destaque e o valor do efeito abaixo, sem repetir o mesmo atributo/valor.
+- Adicionado teste de regressão para as duas passivas da Donzela Slime.
+- Versão PATCH: 2.15.3 → 2.15.4.
+
 ## 2.15.3 — valores objetivos e custo de energia da Gosma Azul (29/11/2026)
 
 - Gosma Azul mantém 10 de dano e 10 segundos de recarga, agora com custo efetivo de 10 de energia por disparo.

@@ -229,7 +229,14 @@ test('coleção de waifus usa a galeria do Bestiário e preserva pilhas por qual
     assert.equal(panel.cardGallery.flipped,true,'arrastar para a esquerda mostra o verso');
     assert.ok(findByClass(panel.cardGallery.gallery,'html-game-ui__card-detail-hints'));
     assert.ok(findByClass(panel.cardGallery.gallery,'html-game-ui__card-description'));
-    assert.ok(findByClass(panel.cardGallery.gallery,'html-game-ui__card-back-list'));
+    const passiveList = findByClass(panel.cardGallery.gallery, 'html-game-ui__card-back-list');
+    assert.ok(passiveList);
+    const passiveRows = passiveList.children;
+    assert.equal(passiveRows.length, 2, 'cada passiva aparece uma única vez');
+    assert.equal(passiveRows[0].children[0].textContent, 'Vitalidade Gelatinosa');
+    assert.equal(passiveRows[0].children[1].textContent, 'Vida máxima +100');
+    assert.equal(passiveRows[1].children[0].textContent, 'Defesa Natural');
+    assert.equal(passiveRows[1].children[1].textContent, 'Defesa +5');
     panel.handleBack();
     assert.equal(panel.cardGallery.page,'gallery');
     ui.destroy();

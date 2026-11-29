@@ -194,8 +194,8 @@ export default class CardGallery {
         const passives = node('div', 'html-game-ui__card-back-list');
         for (const passive of entry.passiveAbilities) {
           const item = node('div', 'html-game-ui__card-back-item');
-          item.append(node('strong', '', passiveValue(passive)));
-          item.append(node('span', '', passive.description || passive.name));
+          item.append(node('strong', '', passive.name));
+          item.append(node('span', '', passiveValue(passive)));
           passives.append(item);
         }
         back.append(passives);
