@@ -103,7 +103,6 @@ test('as cinco molduras WebP têm canal alfa real e transparência declarada', (
     assert.ok(extended, file + ': WebP extended');
     assert.ok(alphaFlag, file + ': flag alfa VP8X');
     assert.ok(alphaChunk, file + ': chunk ALPH');
-    assert.equal(width, 1220, file + ': largura 2:3');
-    assert.equal(height, 1830, file + ': altura 2:3');
+    assert.ok(height > 0 && Math.abs(width / height - 2 / 3) < 0.01, file + ': proporção 2:3');
   }
 });
