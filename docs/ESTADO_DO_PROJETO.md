@@ -3,7 +3,7 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.13.68  
+**Versão do código-base consultado:** 2.13.69  
 **Atualizado em:** 29/11/2026 — isolamento da calibração de escala da Skin 2 e atualização do registro de auditoria/publicação.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).

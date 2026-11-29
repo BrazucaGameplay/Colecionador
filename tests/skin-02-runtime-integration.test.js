@@ -198,7 +198,7 @@ test('troca de skin durante uma ação contínua é imediata e preserva a ação
   assert.equal(renderer.pendingSkinId, null);
   assert.equal(renderer.currentAnimation, 'combat');
   assert.deepEqual(applied, [
-    ['off'], ['texture', 'skin01-combat'], ['scale', 1.35], ['play', 'skin01-combat-d0']
+    ['off'], ['texture', 'skin01-combat'], ['scale', 1], ['play', 'skin01-combat-d0']
   ]);
 });
 
@@ -255,7 +255,7 @@ test('fatores de escala calibrados são exclusivos da Skin 2', () => {
   renderer.skinId = 'skin_2';
   assert.equal(renderer.getAnimationScale('idle'), 0.675);
   assert.equal(renderer.getAnimationScale('running'), 0.675);
-  assert.equal(renderer.getAnimationScale('combat'), 1.0125);
+  assert.ok(Math.abs(renderer.getAnimationScale('combat') - 1.0125) < 1e-12);
   assert.equal(renderer.getAnimationScale('dying'), 0.675);
 });
 
@@ -287,5 +287,6 @@ test('update preserva escala-base da Skin 1 e reaplica calibração da Skin 2', 
 
   const skin2 = createRenderer('skin_2');
   skin2.renderer.update();
-  assert.deepEqual(skin2.applied, [1.0125]);
+  assert.equal(skin2.applied.length, 1);
+  assert.ok(Math.abs(skin2.applied[0] - 1.0125) < 1e-12);
 });

@@ -1,3 +1,10 @@
+## 2.13.69 — ajuste de precisão dos testes de escala (29/11/2026)
+
+- Ajustados os testes de regressão para refletir a escala-base efetiva do renderer de teste e comparar o resultado decimal com tolerância numérica.
+- Nenhuma alteração no comportamento do runtime, nos fatores de escala da Skin 2 ou na escala-base da Skin 1.
+- Nenhuma alteração em assets, spawn, população, combate, habilidades ou regras de gameplay.
+- Versão PATCH: 2.13.68 → 2.13.69.
+
 ## 2.13.68 — isolamento da escala calibrada da Skin 2 (29/11/2026)
 
 - Corrigido o renderer para aplicar os fatores de escala 50% (Parado, Corrida e Morte) e 75% (Combate) exclusivamente quando a skin ativa é `skin_2`.
