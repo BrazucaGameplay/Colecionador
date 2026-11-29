@@ -69,7 +69,7 @@ test('Skin 01 registra os quatro atlas legados 128x128 e fica selecionável no r
   }
   const manager = new SkinManager({
     selectedSkin: 'skin_2',
-    assetValidator: id => scene.characterAnimationsBySkin.has(id)
+    assetValidator: id => id === 'skin_2' || scene.characterAnimationsBySkin.has(id)
   });
   assert.equal(manager.selectSkin('skin_01').changed, true);
   assert.equal(manager.getSelectedSkin(), 'skin_01');

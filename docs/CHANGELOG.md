@@ -1,3 +1,10 @@
+## 2.13.66 — ajuste do cenário de teste de seleção da Skin 1 (28/11/2026)
+
+- Corrigido o cenário do teste de regressão para iniciar com Skin 2 válida no `SkinManager` e validar a seleção da Skin 1 sem que o fallback do construtor deixe a Skin 1 já selecionada.
+- Mantida a verificação explícita de cada JSON, direção e sequência de quadros dos quatro atlas legados.
+- Nenhuma alteração no runtime, assets binários, spawn, população, combate ou habilidades.
+- Versão PATCH: 2.13.65 → 2.13.66.
+
 ## 2.13.65 — correção do registro dos atlas legados da Skin 1 (28/11/2026)
 
 - Corrigido o carregador da Skin 1 para interpretar as dimensões declaradas em cada JSON legado (quadros 128 × 128), validar os limites do atlas e registrar as oito direções sem exigir dimensões fixas da Skin 2.
