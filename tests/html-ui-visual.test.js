@@ -403,3 +403,38 @@ test('frente da carta não desenha moldura retangular externa à arte', () => {
   assert.match(face, /background:\s*transparent/);
   assert.match(face, /box-shadow:\s*none/);
 });
+
+
+test('galeria do bestiário não repete nomes abaixo da arte', async () => {
+  const dom = installFakeDom();
+  try {
+    const gallery = new CardGallery(dom.root);
+    const tile = findByClass(gallery.gallery, 'html-game-ui__card-tile');
+    assert.ok(tile);
+    assert.equal(findByClass(tile, 'html-game-ui__card-name'), null);
+    assert.equal(tile.getAttribute('aria-label'), 'Carta de Slime');
+    gallery.destroy();
+  } finally { dom.restore(); }
+});
+
+test('controle de virar carta não exibe texto sobre a arte e mantém rótulo acessível', async () => {
+  const dom = installFakeDom();
+  try {
+    const gallery = new CardGallery(dom.root);
+    const tile = findByClass(gallery.gallery, 'html-game-ui__card-tile');
+    tile.click();
+    const flip = findByClass(gallery.gallery, 'html-game-ui__card-flip');
+    assert.ok(flip);
+    assert.equal(flip.textContent, '');
+    assert.match(flip.getAttribute('aria-label'), /Mostrar verso da carta de Slime/);
+    gallery.destroy();
+  } finally { dom.restore(); }
+});
+
+test('tile do bestiário não recebe moldura retangular externa', () => {
+  const css = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
+  const layout = css.slice(css.lastIndexOf('/* Bestiário: somente a arte'));
+  assert.match(layout, /\.html-game-ui__panel--bestiary \.html-game-ui__card-tile\s*\{[^}]*border:\s*0/s);
+  assert.match(layout, /\.html-game-ui__panel--bestiary \.html-game-ui__card-name\s*\{\s*display:\s*none/s);
+  assert.match(layout, /\.html-game-ui__card-flip\s*\{[^}]*font-size:\s*0/s);
+});

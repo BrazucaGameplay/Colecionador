@@ -130,7 +130,7 @@ export default class CardGallery {
         count.setAttribute('aria-label', `${entry.quantity} cartas nesta pilha`);
         card.append(count);
       }
-      if (entry.category !== 'waifu') card.append(node('span', 'html-game-ui__card-name', entry.name));
+      // O nome aparece somente no verso/detalhe; a grade fica apenas com a arte.
       grid.append(card);
     }
     this.gallery.append(grid);
@@ -155,7 +155,7 @@ export default class CardGallery {
       return;
     }
     const detail = node('div', 'html-game-ui__card-detail');
-    const flip = button('Virar carta de ' + entry.name, 'html-game-ui__card-flip');
+    const flip = button('', 'html-game-ui__card-flip');
     flip.setAttribute('aria-pressed', 'false');
     flip.setAttribute('aria-label', 'Mostrar verso da carta de ' + entry.name);
     flip.addEventListener('pointerdown', event => {

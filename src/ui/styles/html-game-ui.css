@@ -1637,3 +1637,26 @@
   padding: 5px;
   box-sizing: border-box;
 }
+
+
+/* Bestiário: somente a arte da carta, sem cartão/retângulo externo ou legenda duplicada. */
+.html-game-ui__panel--bestiary .html-game-ui__card-tile {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  gap: 0;
+  overflow: visible;
+}
+.html-game-ui__panel--bestiary .html-game-ui__card-name {
+  display: none;
+}
+
+/* O botão de virar é uma superfície tátil invisível; seu nome permanece acessível. */
+:is(.html-game-ui__panel--bestiary, .html-game-ui__panel--waifus) .html-game-ui__card-flip {
+  font-size: 0;
+  line-height: 0;
+  color: transparent;
+  text-shadow: none;
+}
