@@ -1,3 +1,12 @@
+## 2.19.4 — Jaula e Casa com estrutura visual compartilhada (29/11/2026)
+
+- Menu e rótulo acessível da antiga coleção de waifus passam a se chamar Jaula; chave interna e dados permanecem compatíveis.
+- Casa mantém painel e estado independentes, mas passa a usar a mesma moldura vertical, área útil e configuração de grade da Jaula.
+- Doze células individuais 2:3 em três colunas; cartas ocupam sua célula sem sobreposição e espaços vazios recebem botão de adicionar centralizado e translúcido.
+- Seleção de cartas também usa a grade vertical 2:3 e rolagem por toque, eliminando miniaturas deformadas.
+- Sem novos assets ou dependências.
+- Versão PATCH: 2.19.3 → 2.19.4.
+
 ## 2.19.3 — Casa no painel vertical de cartas (29/11/2026)
 
 - Casa passa a usar o mesmo asset de painel vertical da coleção de waifus (Painel_1440x2160.webp), sem compartilhar lógica ou responsabilidades com a galeria de cartas.

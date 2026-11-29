@@ -2292,3 +2292,154 @@
 .html-game-ui__panel--house .html-game-ui__house-action { min-height:32px; font-size:11px; }
 .html-game-ui__panel--house .html-game-ui__house-cancel { min-height:30px; }
 @media (max-height:760px) { .html-game-ui__panel--house .html-game-ui__house { inset:14% 10% 15%; } }
+
+
+/* Jaula e Casa usam a mesma moldura, área útil e grade vertical de cartas.
+   A Casa mantém doze células próprias; cada carta ocupa integralmente sua célula. */
+.html-game-ui__panel--waifus .html-game-ui__house {
+  position: absolute;
+  inset: var(--panel-content-inset, 15% 10% 16%);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  gap: 8px;
+  overflow: hidden;
+  color: #E8DCC8;
+}
+.html-game-ui__panel--waifus .html-game-ui__house-heading {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 22px;
+  color: #F5D58A;
+  font-family: "Almendra", Georgia, serif;
+  font-size: clamp(13px, 3.2vw, 17px);
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+.html-game-ui__panel--waifus .html-game-ui__house-grid {
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(var(--card-grid-max-columns, 3), minmax(0, 1fr));
+  grid-template-rows: none;
+  grid-auto-rows: max-content;
+  align-content: start;
+  align-items: start;
+  justify-items: stretch;
+  column-gap: var(--card-grid-gap, 10px);
+  row-gap: clamp(12px, 2.2vh, 22px);
+  padding: 2px 4px 12px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,211,140,.65) transparent;
+}
+.html-game-ui__panel--waifus .html-game-ui__house-slot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: 2 / 3;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.html-game-ui__panel--waifus .html-game-ui__house-slot > .html-game-ui__waifu-card-art {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: none;
+  aspect-ratio: 2 / 3;
+}
+.html-game-ui__panel--waifus .html-game-ui__house-add {
+  position: absolute;
+  z-index: 3;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 38%;
+  height: auto;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid rgba(255,225,170,.28);
+  border-radius: 50%;
+  background: rgba(116,73,37,.16);
+  box-shadow: 0 1px 5px rgba(0,0,0,.16), inset 0 1px 3px rgba(255,244,202,.12);
+  color: rgba(255,239,202,.62);
+  font-family: Georgia, serif;
+  font-size: clamp(22px, 5.5vw, 30px);
+  font-weight: 400;
+  line-height: 1;
+  text-shadow: 0 1px 3px rgba(35,12,7,.35);
+  opacity: .72;
+}
+.html-game-ui__panel--waifus .html-game-ui__house-add > span { font-size: 0; }
+.html-game-ui__panel--waifus .html-game-ui__house-add::before { content: "+"; }
+.html-game-ui__panel--waifus .html-game-ui__house-add:active,
+.html-game-ui__panel--waifus .html-game-ui__house-slot:focus-visible .html-game-ui__house-add {
+  background: rgba(116,73,37,.3);
+  border-color: rgba(255,225,170,.58);
+  opacity: 1;
+}
+.html-game-ui__panel--waifus .html-game-ui__house-chooser-grid {
+  flex: 1 1 auto;
+  min-height: 0;
+  grid-template-rows: none;
+  grid-auto-rows: max-content;
+  align-content: start;
+}
+.html-game-ui__panel--waifus .html-game-ui__house-chooser-card {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  text-align: center;
+  overflow: visible;
+}
+.html-game-ui__panel--waifus .html-game-ui__house-chooser-card > .html-game-ui__waifu-card-art {
+  flex: 0 0 auto;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  max-height: none;
+  aspect-ratio: 2 / 3;
+}
+.html-game-ui__panel--waifus .html-game-ui__house-chooser-details {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: clamp(10px, 2.4vw, 13px);
+  text-align: center;
+}
+.html-game-ui__panel--waifus .html-game-ui__house-chooser-details strong { color: #F5D58A; }
+.html-game-ui__panel--waifus .html-game-ui__house-chooser-details span { color: #E8DCC8; }
+@media (max-height: 760px) {
+  .html-game-ui__panel--waifus .html-game-ui__house { inset: 14% 10% 15%; }
+}

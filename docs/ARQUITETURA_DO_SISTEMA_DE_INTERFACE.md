@@ -68,7 +68,7 @@ Nine Slice pode ser avaliado futuramente para caixas retangulares, botões e pai
 
 `GridLayout.js` normaliza os parâmetros e define propriedades CSS no elemento da grade. CSS Grid faz a distribuição real com base no tamanho do contêiner.
 
-Para a coleção de waifus:
+Para a Jaula (antiga coleção de waifus):
 - três colunas e duas linhas como padrão;
 - redução para duas ou uma coluna em contêineres estreitos;
 - proporção 2:3 mantida;
@@ -79,7 +79,7 @@ Para outras galerias, usar a grade responsiva compartilhada e permitir que o con
 
 ## 6. Painel Casa
 
-O painel Casa é conteúdo do `HtmlGameUI`, registrado no `PanelRegistry` e renderizado dentro de `PanelFrame`. Apresenta dez posições individuais. A seleção usa as instâncias da coleção principal e reutiliza `WaifuCardLayers` para arte, moldura e selo de qualidade. A interface oferece adicionar, retirar, substituir e mover/trocar posições; não mantém cópias de dados nem implementa regras de domínio. A disposição usa CSS Grid responsivo: cinco colunas por duas linhas em telas largas e duas colunas por cinco linhas em telas estreitas.
+Casa é um painel independente, com estado e ações próprios, mas usa exatamente a mesma moldura vertical, área útil, configuração de três colunas e sistema de grade da Jaula. Apresenta doze células individuais com proporção 2:3: cada carta ocupa integralmente sua célula e cada célula vazia exibe somente um botão de adicionar centralizado e translúcido. A grade rola verticalmente por toque. A seleção usa instâncias da coleção Jaula e reutiliza `WaifuCardLayers`; a interface oferece adicionar, retirar, substituir e mover/trocar posições, sem duplicar dados nem implementar regras de domínio.
 
 ## 7. Ferramentas e dependências
 

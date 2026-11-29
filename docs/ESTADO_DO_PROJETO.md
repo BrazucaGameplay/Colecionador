@@ -4,7 +4,7 @@
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
 **Versão do código-base consultado:** 2.19.3  
-**Atualizado em:** 29/11/2026 — Casa vertical com 12 espaços e rolagem.
+**Atualizado em:** 29/11/2026 — Jaula e Casa com moldura e grade vertical compartilhadas.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -27,7 +27,7 @@
 - **Implementado:** combate de ação, ataque automático, combate de monstros, vida/energia, experiência, níveis e atributos.
 - **Implementado:** Slime como espécie registrada e primeira entrada do bestiário; drops de cartas e coleção persistente. A Donzela Slime possui raridade fixa Comum (N), enquanto cada aquisição sorteia qualidade D/C/B/A/S pela tabela existente.
 - **Implementado:** equipamento de até três cartas, sem duplicar espécie nos espaços.
-- **Implementado:** Casa com dez espaços disponíveis desde o início; cada posição referencia uma instância individual da coleção, permite cópias distintas da mesma waifu, substituição e reorganização, sem duplicar ou remover a carta da coleção.
+- **Implementado:** Casa com doze espaços disponíveis desde o início; cada posição referencia uma instância individual da coleção, permite cópias distintas da mesma waifu, substituição e reorganização, sem duplicar ou remover a carta da coleção.
 - **Implementado:** cada carta suporta uma raridade fixa, qualidade individual por aquisição, uma habilidade automática, até cinco passivas e uma skin. Donzela Slime concede Gosma Azul automática (10 de dano, custo de 10 de energia e recarga de 10 segundos), passivas Vitalidade Gelatinosa (+100 vida máxima) e Defesa Natural (+5 defesa), e Skin 2 alternável. A habilidade não dispara nem inicia recarga sem energia suficiente.
 - **Implementado:** Skin 1 como aparência padrão; Skin 2 como forma derivada do estado ativo da habilidade. Desequipar a carta encerra a forma após a Skin 1 ser aplicada.
 - **Parcial:** bestiário apresenta conteúdo Slime, mas descoberta e histórico persistente de encontros ainda não estão completos.
@@ -39,7 +39,7 @@
 - **Implementado:** Phaser 4.2.1, Vite 8.3.8, Node/npm conforme engines e lockfile, Capacitor 8.6.2.
 - **Implementado:** cenas Boot, Preload, Menu, Game e GameUI.
 - **Implementado:** sistemas separados para mundo, navegação, câmera, input, movimento, combate, progressão, monstros, waifus, persistência e renderização.
-- **Implementado:** `WaifuHouseManager` mantém dez referências `instanceId`, valida propriedade e unicidade, reconcilia referências inválidas e notifica a persistência. A interface HTML possui registro central de painéis, estrutura reutilizável de moldura e configuração compartilhada de grades.
+- **Implementado:** `WaifuHouseManager` mantém doze referências `instanceId`, valida propriedade e unicidade, reconcilia referências inválidas e notifica a persistência. A interface HTML possui registro central de painéis, estrutura reutilizável de moldura e configuração compartilhada de grades.
 - **Implementado:** `WaifuAbilitySystem` coordena habilidade automática, agrega passivas e calcula/aplica a skin somente após `syncAppearance()`; `SkinManager` valida/aplica a seleção; `CharacterSpriteRenderer` troca atlas preservando a ação corrente.
 - **Implementado:** `Player.baseStats` mantém atributos permanentes; `Player.stats` contém valores efetivos após passivas. Desequipar remove bônus sem alterar pontos distribuídos.
 - **Implementado:** progressão por quatro atributos evolutivos (Força, Vitalidade, Agilidade e Poder Interno), separados dos dez status derivados. Os coeficientes iniciais estão configurados na fonte central de atributos. Poder da Habilidade inicia em 1.0 (100%) e multiplica o dano das habilidades automáticas. Três pontos são concedidos por nível.
@@ -62,8 +62,8 @@
 
 ## 6. Interface e experiência mobile
 
-- **Implementado:** HUD Phaser e interface HTML/CSS para Perfil, menu, coleção, bestiário e equipamento. `PanelRegistry.js` centraliza moldura, rótulo acessível, classes e área útil; `PanelFrame.js` cria a estrutura comum; `GridLayout.js` normaliza as regras da grade compartilhada. As cartas de waifu recebem moldura e selo de qualidade na coleção, detalhe, seleção de equipamento e Perfil; monstros/Boss permanecem sem essas camadas. A grade da coleção mostra apenas as cartas, sem nomes ou retângulos externos, no painel `Painel_1440x2160.webp` (1440 × 2160, proporção 2:3), exibido integralmente sem modo de mistura. A área da grade usa inset 15% 10% 16%, três colunas e duas linhas; cada carta é dimensionada pela largura e preserva a proporção 2:3. Contadores de 22 px ficam abaixo de cada carta em texto simples com tipografia herdada. Os botões mantêm o nome apenas no atributo acessível `aria-label`. Coleção de waifus e Bestiário usam o mesmo componente de galeria e detalhe.
-- **Implementado:** Perfil com páginas Personagem, Status e Equipamento de Cartas; seleção de carta adquirida pelo Bestiário. No painel Waifus, as cartas adquiridas abrem ampliadas e revelam o verso por arraste horizontal, com setas indicativas e descrição/passivas/habilidade/skin; cada passiva apresenta seu nome e efeito uma única vez.
+- **Implementado:** HUD Phaser e interface HTML/CSS para Perfil, menu, coleção, bestiário e equipamento. `PanelRegistry.js` centraliza moldura, rótulo acessível, classes e área útil; `PanelFrame.js` cria a estrutura comum; `GridLayout.js` normaliza as regras da grade compartilhada. As cartas de waifu recebem moldura e selo de qualidade na coleção, detalhe, seleção de equipamento e Perfil; monstros/Boss permanecem sem essas camadas. A grade da coleção mostra apenas as cartas, sem nomes ou retângulos externos, no painel `Painel_1440x2160.webp` (1440 × 2160, proporção 2:3), exibido integralmente sem modo de mistura. A área da grade usa inset 15% 10% 16%, três colunas e duas linhas; cada carta é dimensionada pela largura e preserva a proporção 2:3. Contadores de 22 px ficam abaixo de cada carta em texto simples com tipografia herdada. Os botões mantêm o nome apenas no atributo acessível `aria-label`. Jaula e Bestiário usam o mesmo componente de galeria e detalhe.
+- **Implementado:** Perfil com páginas Personagem, Status e Equipamento de Cartas; seleção de carta adquirida pelo Bestiário. Na Jaula, as cartas adquiridas abrem ampliadas e revelam o verso por arraste horizontal, com setas indicativas e descrição/passivas/habilidade/skin; cada passiva apresenta seu nome e efeito uma única vez.
 - **Implementado:** no Perfil → Equipamento de Cartas, os três espaços ficam posicionados acima e sem título redundante; cada carta equipada exibe, em uma área própria abaixo da arte, somente os nomes e valores da habilidade automática e das passivas cadastradas; Gosma Azul mostra dano, recarga e custo de energia, sem texto explicativo. O botão da Transformação Slime permanece abaixo desse bloco, exibindo somente `LIGADO` ou `DESLIGADO`; não existe atalho de transformação na HUD.
 - **Implementado:** o botão mantém o mesmo elemento e listener durante as atualizações periódicas da HUD; texto curto (`LIGADO`/`DESLIGADO`), estado acessível e bloqueio por morte são atualizados sem desmontá-lo.
 - **Validado pelo usuário no Android:** aplicação e remoção das passivas da carta ao equipar/desequipar (aprovação comunicada em 29/11/2026).
@@ -71,8 +71,8 @@
 ### Arquitetura atual dos painéis
 
 - **Implementado:** `HtmlGameUI` continua como ponto de entrada e gerenciador da camada HTML, preservando a integração com Phaser e o histórico de navegação.
-- **Implementado:** painel Casa apresenta dez posições responsivas, seleção de instâncias individuais, adição, retirada, substituição e movimentação/troca entre posições; reutiliza a moldura horizontal `painel_1200x600.webp` e as artes/molduras de qualidade existentes. Os cards ficam diretamente sobre a área interna, sem retângulos individuais de fundo/borda.
-- **Implementado:** `src/ui/core/PanelRegistry.js` é a fonte única de configuração para os seis painéis atualmente registrados: Perfil, Menu, Bestiário, Coleção de waifus, Inventário e Casa.
+- **Implementado:** painel Casa apresenta doze posições responsivas, seleção de instâncias individuais, adição, retirada, substituição e movimentação/troca entre posições; reutiliza a moldura vertical `Painel_1440x2160.webp` e a mesma grade de três colunas da Jaula e as artes/molduras de qualidade existentes. Os cards ficam diretamente sobre a área interna, sem retângulos individuais de fundo/borda.
+- **Implementado:** `src/ui/core/PanelRegistry.js` é a fonte única de configuração para os seis painéis atualmente registrados: Perfil, Menu, Bestiário, Jaula, Inventário e Casa.
 - **Implementado:** `src/ui/frames/PanelFrame.js` gera a estrutura visual compartilhada (arte da moldura, fechar, voltar e área de conteúdo). O conteúdo e as regras de domínio permanecem nos painéis existentes.
 - **Implementado:** `src/ui/layout/GridLayout.js` normaliza largura mínima, quantidade máxima de colunas e espaçamento; `CardGallery` aplica as regras à galeria compartilhada.
 - **Implementado:** CSS Grid e container queries ajustam a coleção de três para duas/uma coluna quando a área interna é estreita. O arranjo de cartas não exige coordenadas individuais.
@@ -96,7 +96,7 @@
 
 ## 9. Próximas prioridades
 
-1. Validar no Android o layout responsivo da Casa, as dez posições, seleção de cartas, ações de retirar/substituir/mover e legibilidade.
+1. Validar no Android o layout responsivo da Casa, as doze posições, seleção de cartas, ações de retirar/substituir/mover e legibilidade.
 2. Confirmar o workflow e a publicação do commit atual.
 3. Revisar a configuração de descarte de IP no projeto PostHog realmente usado pela produção e concluir a avaliação LGPD.
 4. Gerar e validar APK antes da publicação na Google Play.

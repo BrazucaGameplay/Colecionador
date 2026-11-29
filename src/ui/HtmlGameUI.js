@@ -233,7 +233,7 @@ class HtmlPanel {
   }
 
   buildMenu() {
-    const entries = [['Bestiário','bestiary'],['Waifus','waifus'],['Inventário','inventory'],['Casa','house']];
+    const entries = [['Bestiário','bestiary'],['Jaula','waifus'],['Inventário','inventory'],['Casa','house']];
     const grid = element('div', 'html-game-ui__menu-grid');
     for (const [label, key] of entries) {
       grid.append(imageButton(label, UI.button400, () => this.owner.openPanel(key)));
@@ -323,36 +323,30 @@ class HtmlPanel {
     heading.append(element('span', 'html-game-ui__house-title', 'CASA'),
       element('span', 'html-game-ui__house-count', slots.filter(slot => slot.instanceId).length + ' / 12'));
     this.houseHost.append(heading);
-    const grid = element('div', 'html-game-ui__house-grid');
+    const grid = element('div', 'html-game-ui__card-grid html-game-ui__house-grid');
     for (const slot of slots) {
-      const tile = element('article', 'html-game-ui__house-slot' + (slot.card ? ' is-occupied' : ' is-empty'));
+      const tile = element('button', 'html-game-ui__card-tile html-game-ui__house-slot' + (slot.card ? ' is-occupied' : ' is-empty'));
+      tile.type = 'button';
       tile.setAttribute('data-house-slot', String(slot.slotId));
       if (slot.card) {
         const definition = WAIFU_CATALOG.find(item => item.id === slot.card.waifuId);
         if (definition?.cardAsset) {
           const art = createWaifuCardArt({ card: { ...definition, ...slot.card, rarity: slot.card.rarity || definition.rarity },
             alt: 'Carta de ' + (slot.card.name || definition.name) });
-          art.node.classList.add('html-game-ui__house-card-art');
           tile.append(art.node);
         }
-        tile.setAttribute('role', 'button');
-        tile.setAttribute('tabindex', '0');
         tile.setAttribute('aria-label', (slot.card.name || definition?.name || 'Waifu') + ', espaço ' + (slot.slotId + 1));
-        const openActions = () => { this.houseActionSlot = slot.slotId; this.houseMode = 'actions'; this.renderHouse(); };
-        tile.addEventListener('click', openActions);
-        tile.addEventListener('keydown', event => {
-          if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openActions(); }
-        });
+        tile.addEventListener('click', () => { this.houseActionSlot = slot.slotId; this.houseMode = 'actions'; this.renderHouse(); });
       } else {
+        tile.setAttribute('aria-label', 'Adicionar carta ao espaço ' + (slot.slotId + 1));
         const add = imageButton('+', null, () => {
           this.houseMode = 'select'; this.houseSelectionSlot = slot.slotId; this.renderHouse();
         }, 'html-game-ui__house-add');
-        add.setAttribute('aria-label', 'Adicionar carta ao espaço ' + (slot.slotId + 1));
+        add.setAttribute('aria-hidden', 'true');
         tile.append(add);
       }
       grid.append(tile);
-    }
-    this.houseHost.append(grid);
+    }    this.houseHost.append(grid);
   }
   renderHouseActions() {
     const slot = this.game.waifuHouse.getSlots()[this.houseActionSlot];
@@ -385,7 +379,7 @@ class HtmlPanel {
     const slot = this.houseSelectionSlot;
     this.houseHost.append(element('div', 'html-game-ui__house-heading', 'ESCOLHA UMA CARTA · ESPAÇO ' + (slot + 1)),
       element('p', 'html-game-ui__house-help', 'Cada cópia aparece separadamente. Cartas armazenadas em outros espaços não são listadas.'));
-    const grid = element('div', 'html-game-ui__house-chooser-grid');
+    const grid = element('div', 'html-game-ui__card-grid html-game-ui__house-chooser-grid');
     const housedElsewhere = new Set(this.game.waifuHouse.getSlots()
       .filter(item => item.instanceId && item.slotId !== slot).map(item => item.instanceId));
     const available = (this.game.waifuCollection || []).filter(card =>
@@ -394,7 +388,7 @@ class HtmlPanel {
     for (const card of available) {
       const definition = WAIFU_CATALOG.find(item => item.id === card.waifuId);
       if (!definition) continue;
-      const tile = element('button', 'html-game-ui__house-chooser-card');
+      const tile = element('button', 'html-game-ui__card-tile html-game-ui__house-chooser-card');
       tile.type = 'button';
       tile.setAttribute('aria-label', 'Selecionar ' + (card.name || definition.name) + ', qualidade ' + (card.quality || 'D'));
       const art = createWaifuCardArt({ card: { ...definition, ...card, rarity: card.rarity || definition.rarity },

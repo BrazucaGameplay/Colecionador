@@ -182,7 +182,7 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
 });
 
 
-test('painel Waifus exibe apenas cartas adquiridas sem nomes ou retângulos externos', () => {
+test('painel Jaula exibe apenas cartas adquiridas sem nomes ou retângulos externos', () => {
   const dom = installFakeDom();
   try {
     const game = {
@@ -479,4 +479,25 @@ test('descrições usam fonte legível e o título do verso não colide com o su
   assert.match(layout, /\.html-game-ui__card-detail-title\s*\{[^}]*line-height:\s*1\.35/s);
   assert.match(layout, /\.html-game-ui__card-back-subtitle\s*\{[^}]*margin:\s*0 0 3px/s);
   assert.match(layout, /\.html-game-ui__card-face--back\s*\{[^}]*overflow-y:\s*auto/s);
+});
+
+
+test('menu chama a coleção de cartas de Jaula sem alterar a chave interna do painel', () => {
+  const source = readFileSync(new URL('../src/ui/HtmlGameUI.js', import.meta.url), 'utf8');
+  assert.match(source, /\['Jaula','waifus'\]/);
+  assert.doesNotMatch(source, /\['Waifus','waifus'\]/);
+});
+
+test('Casa usa a mesma configuração vertical da Jaula e mantém células individuais 2:3', () => {
+  const registry = readFileSync(new URL('../src/ui/core/PanelRegistry.js', import.meta.url), 'utf8');
+  const css = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
+  const house = registry.match(/house:\s*\{([\s\S]*?)\n  \}/)?.[1] || '';
+  const jaula = registry.match(/waifus:\s*\{([\s\S]*?)\n  \}/)?.[1] || '';
+  assert.match(house, /className: 'html-game-ui__panel--vertical html-game-ui__panel--waifus'/);
+  assert.match(house, /frameAsset: asset\('assets\/ui\/panels\/Painel_1440x2160\.webp'\)/);
+  assert.match(house, /grid: \{ minColumnWidth: 68, maxColumns: 3, gap: 10 \}/);
+  assert.match(jaula, /grid: \{ minColumnWidth: 68, maxColumns: 3, gap: 10 \}/);
+  assert.match(css, /\.html-game-ui__panel--waifus \.html-game-ui__house-slot\s*\{[^}]*aspect-ratio: 2 \/ 3/s);
+  assert.match(css, /\.html-game-ui__panel--waifus \.html-game-ui__house-grid\s*\{[^}]*overflow-y: auto/s);
+  assert.match(css, /\.html-game-ui__panel--waifus \.html-game-ui__house-add\s*\{[^}]*background: rgba\(116,73,37,\.16\)/s);
 });

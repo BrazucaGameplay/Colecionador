@@ -4,11 +4,11 @@ Registro ativo: `src/ui/core/PanelRegistry.js`.
 
 ## Painéis
 
-- `Painel_1440x2160.webp` — Perfil e coleção, vertical 2:3.
+- `Painel_1440x2160.webp` — Perfil, Jaula e Casa, vertical 2:3.
 - `painel_3x2_600x400.webp` — Menu, horizontal 3:2.
 - `Meta_3x3_1200x1200.webp` — Bestiário, quadrado 1:1.
 - `painel_1200x1200.webp` — Inventário, quadrado 1:1.
-- `painel_1200x600.webp` — Casa, horizontal 2:1.
+- `painel_1200x600.webp` — asset horizontal legado, não utilizado na Casa.
 
 ## Molduras e símbolos
 
