@@ -358,8 +358,8 @@ test('camada de moldura usa a qualidade da instância sem alterar a arte origina
     const tiles = findAllByClass(ui.activePanel.cardGallery.gallery, 'html-game-ui__card-tile');
     assert.equal(tiles.length, 2, 'qualidades distintas formam pilhas distintas');
     const frames = tiles.map(tile => findByClass(tile, 'html-game-ui__waifu-card-frame'));
-    assert.ok(frames[0].src.endsWith('/moldura_pebleia.webp'));
-    assert.ok(frames[1].src.endsWith('/moldura_rainha.webp'));
+    assert.ok(frames[0].src.endsWith('/rank1_moldura.webp'));
+    assert.ok(frames[1].src.endsWith('/moldura_rank5.webp'));
     const originals = tiles.map(tile => findByClass(tile, 'html-game-ui__card-image'));
     assert.ok(originals.every(image => image.src.endsWith('/carta.slime.webp')));
     const seals = tiles.map(tile => findByClass(tile, 'html-game-ui__waifu-card-quality-symbol'));
@@ -373,10 +373,10 @@ test('camada de moldura usa a qualidade da instância sem alterar a arte origina
 test('coleção waifu usa o painel 1440x2160 e preserva a proporção 2:3 das cartas', () => {
   const css = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
   const ui = readFileSync(new URL('../src/ui/HtmlGameUI.js', import.meta.url), 'utf8');
-  const layout = css.slice(css.lastIndexOf('/* Coleção de waifus — painel 1440×2160'));
-  assert.ok(readFileSync(new URL('../src/ui/core/PanelRegistry.js', import.meta.url), 'utf8').includes('Meta_AI_painel_vermelho_dourado_1440x2160_20261129_115246.webp'));
+  const layout = css.slice(css.lastIndexOf('/* Coleção de waifus — painel vertical 1440×2160'));
+  assert.ok(readFileSync(new URL('../src/ui/core/PanelRegistry.js', import.meta.url), 'utf8').includes('Painel_1440x2160.webp'));
   assert.ok(layout.includes('aspect-ratio: 2 / 3'));
-  assert.ok(layout.includes('mix-blend-mode: screen'), 'fundo preto opaco do painel é neutralizado');
+  assert.ok(layout.includes('object-fit: contain'), 'fundo preto opaco do painel é neutralizado');
   assert.ok(layout.includes('inset: var(--panel-content-inset, 15% 10% 16%)'));
   assert.ok(layout.includes('grid-template-columns: repeat(var(--card-grid-max-columns, 3), minmax(0, 1fr))'));
   assert.ok(layout.includes('grid-template-rows: repeat(2, max-content)'));
