@@ -147,3 +147,43 @@ test('troca de skin durante uma ação contínua é imediata e preserva a ação
     ['off'], ['texture', 'skin01-combat'], ['scale', 0.75], ['play', 'skin01-combat-d0']
   ]);
 });
+
+
+test('renderer troca atlas durante dying sem interromper nem substituir a ação de morte', () => {
+  const applied = [];
+  const animation = { key: 'skin01-dying', loop: false };
+  const renderer = Object.create(CharacterSpriteRenderer.prototype);
+  renderer.destroyed = false;
+  renderer.skinId = 'skin_2';
+  renderer.pendingSkinId = null;
+  renderer.actionToken = 11;
+  renderer.actionState = { activeAction: 'dying' };
+  renderer.scene = {
+    characterAnimationsBySkin: new Map([['skin_01', { dying: animation, idle: { key: 'skin01-idle', loop: true } }]]),
+    playerAtlasPivots: new Map(),
+    anims: { exists: key => key === 'skin01-dying-d0' }
+  };
+  renderer.sprite = {
+    off() {}, stop() {},
+    setTexture(key) { applied.push(['texture', key]); },
+    setOrigin() { return this; },
+    setScale(scale) { applied.push(['scale', scale]); return this; },
+    play(key) { applied.push(['play', key]); },
+    once(event, callback, context) { applied.push(['once', event, callback, context]); }
+  };
+  renderer.depthManager = { apply() {} };
+  renderer.baseScale = 1;
+  renderer.direction = 0;
+  renderer.moving = false;
+  renderer.x = 0;
+  renderer.y = 0;
+  renderer.currentAnimation = 'dying';
+
+  const result = renderer.setSkin('skin_01');
+  assert.deepEqual(result, { changed: true, skinId: 'skin_01' });
+  assert.equal(renderer.actionState.activeAction, 'dying');
+  assert.equal(renderer.actionToken, 11);
+  assert.equal(renderer.currentAnimation, 'dying');
+  assert.ok(applied.some(item => item[0] === 'play' && item[1] === 'skin01-dying-d0'));
+  assert.ok(applied.some(item => item[0] === 'once' && item[1] === 'animationcomplete'));
+});

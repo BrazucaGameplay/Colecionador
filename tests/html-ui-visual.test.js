@@ -6,6 +6,7 @@ import HtmlGameUI from '../src/ui/HtmlGameUI.js';
 import { installFakeDom, findByClass, findAllByClass } from './helpers/fake-dom.js';
 import WaifuEquipmentManager from '../src/systems/waifus/WaifuEquipmentManager.js';
 import WaifuAbilitySystem from '../src/systems/waifus/WaifuAbilitySystem.js';
+import SkinManager from '../src/rendering/characters/SkinManager.js';
 
 test('retrato do Perfil usa encaixe nativo e uma única geometria responsiva', () => {
   const css = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
@@ -33,27 +34,30 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
   try {
     const player = new Player({ saveData: { statPoints: 1 } });
     let saves = 0;
+    let game;
     const ownedCard = { instanceId: 'owned-slime-1', waifuId: 'slime-maiden', name: 'Donzela Slime', quality: 'D' };
-    const equipment = new WaifuEquipmentManager({ collection: [ownedCard] });
-    const game = {
+    const equipment = new WaifuEquipmentManager({
+      collection: [ownedCard],
+      onChange: () => game?.persistProgress()
+    });
+    const renderer = {
+      selectedSkin: 'skin_01',
+      setSkin(skinId) { this.selectedSkin = skinId; return { changed: true, skinId }; }
+    };
+    game = {
       player,
       progression: { getRequiredExperience: level => 100 * level },
       persistProgress() { saves++; },
-      skinManager: {
-        selectedSkin: 'skin_01',
-        getSelectedSkin() { return this.selectedSkin; },
-        getSelectedDefinition() { return { id: this.selectedSkin, portrait: 'assets/characters/sprites/' + this.selectedSkin + '/perfilSkin1.webp' }; },
-        isSelectable(id) { return id === 'skin_2'; },
-        selectSkin(id) { if (id !== 'skin_01' && id !== 'skin_2') return { changed: false }; this.selectedSkin = id; return { changed: true }; }
-      },
       waifuEquipment: equipment
     };
+    game.skinManager = new SkinManager({
+      assetValidator: () => true,
+      onChange: ({ selectedSkin }) => renderer.setSkin(selectedSkin)
+    });
     game.waifuAbilities = new WaifuAbilitySystem({
       equipment,
-      onSkinChange: ({ skinId }) => {
-        game.skinManager.selectedSkin = skinId;
-        return { changed: true };
-      },
+      canToggle: () => player.alive,
+      onSkinChange: ({ skinId }) => game.skinManager.selectSkin(skinId),
       onStateChange: () => game.persistProgress()
     });
     const scene = {
@@ -114,12 +118,17 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
     assert.equal(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-skin-ability-name'), null);
     assert.equal(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-skin-ability-description'), null);
     assert.equal(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-skin-ability-bonus'), null);
-    assert.equal(skinToggle.children.at(-1).textContent, 'ATIVAR SKIN 2');
+    assert.equal(skinToggle.children.at(-1).textContent, 'ATIVAR TRANSFORMAÇÃO SLIME');
+    ui.refresh();
+    assert.equal(ui.abilityShortcutButton.hidden, false, 'atalho aparece na HUD enquanto a carta está equipada');
+    assert.equal(ui.abilityShortcutButton.textContent, 'Transformação Slime');
     assert.equal(ui.activePanel.toggleManualWaifuAbility('slime-skin-transformation'), true);
     assert.equal(game.skinManager.getSelectedSkin(), 'skin_2');
-    assert.equal(saves, 3, 'ativação da habilidade persiste seu estado');
-    assert.equal(ui.activePanel.toggleManualWaifuAbility('slime-skin-transformation'), true);
-    assert.equal(game.skinManager.getSelectedSkin(), 'skin_01');
+    assert.equal(saves, 3, 'equipamento e ativação persistem uma vez cada');
+    assert.equal(ui.abilityShortcutButton.getAttribute('aria-pressed'), 'true');
+    ui.abilityShortcutButton.click();
+    assert.equal(game.skinManager.getSelectedSkin(), 'skin_01', 'atalho da HUD desativa a forma');
+    assert.equal(ui.abilityShortcutButton.getAttribute('aria-pressed'), 'false');
     const returnedProfile = ui.activePanel;
     findByClass(returnedProfile.node, 'html-game-ui__panel-back').click();
     assert.equal(returnedProfile.page, 1, 'o botão Voltar retorna à página anterior');

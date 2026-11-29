@@ -1,25 +1,18 @@
-import { getWaifuDefinition, WAIFU_CATALOG } from '../../data/waifus/catalog.js';
+import { getWaifuDefinition } from '../../data/waifus/catalog.js';
+import { DEFAULT_CHARACTER_SKIN } from '../../data/characters/CharacterSkinCatalog.js';
 
-/**
- * Executa habilidades declaradas nas cartas equipadas.
- * Habilidades automáticas e habilidades manuais têm ciclos independentes.
- */
+/** Habilidades automáticas e transformações manuais das cartas equipadas. */
 export default class WaifuAbilitySystem {
-  constructor({
-    equipment,
-    onProjectile = () => {},
-    onSkinChange = () => {},
-    onStateChange = () => {},
-    activeManualAbilityIds = []
-  } = {}) {
+  constructor({ equipment, onProjectile = () => {}, onSkinChange = () => {}, onStateChange = () => {}, canToggle = () => true, activeManualAbilityIds = [] } = {}) {
     this.equipment = equipment;
     this.onProjectile = onProjectile;
     this.onSkinChange = onSkinChange;
     this.onStateChange = onStateChange;
+    this.canToggle = canToggle;
     this.nextActivationAt = new Map();
-    this.activeManualAbilityIds = new Set(
-      Array.isArray(activeManualAbilityIds) ? activeManualAbilityIds : []
-    );
+    this.activeManualAbilityIds = new Set(Array.isArray(activeManualAbilityIds) ? activeManualAbilityIds : []);
+    this.appearanceSyncPending = false;
+    this.lastAppearanceRetryAt = -500;
     this.destroyed = false;
   }
 
@@ -37,81 +30,108 @@ export default class WaifuAbilitySystem {
     return Boolean(this.getEquippedDefinitionForAbility(abilityId));
   }
 
-  isManualAbilityActive(abilityId) {
-    return this.activeManualAbilityIds.has(abilityId);
+  canToggleManualAbility(abilityId) {
+    if (!this.canActivateManualAbility(abilityId)) return false;
+    try { return this.canToggle() === true; } catch { return false; }
   }
 
-  getActiveManualAbilityIds() {
-    return [...this.activeManualAbilityIds];
+  isManualAbilityActive(abilityId) { return this.activeManualAbilityIds.has(abilityId); }
+  getActiveManualAbilityIds() { return [...this.activeManualAbilityIds]; }
+
+  getDesiredSkin(activeIds = this.activeManualAbilityIds) {
+    for (const abilityId of activeIds) {
+      const entry = this.getEquippedDefinitionForAbility(abilityId);
+      if (entry?.ability.kind === 'form' && entry.ability.skinId) return entry.ability.skinId;
+    }
+    return DEFAULT_CHARACTER_SKIN;
+  }
+
+  /** Único ponto de aplicação visual. O estado só é confirmado pelo chamador após sucesso. */
+  syncAppearance(activeIds = this.activeManualAbilityIds) {
+    const skinId = this.getDesiredSkin(activeIds);
+    try {
+      const result = this.onSkinChange({ skinId, activeManualAbilityIds: [...activeIds] });
+      if (result?.changed === false && result.reason !== 'already-selected') {
+        this.appearanceSyncPending = true;
+        return { changed: false, skinId, reason: result.reason || 'skin-change-rejected' };
+      }
+      this.appearanceSyncPending = false;
+      return { changed: true, skinId, alreadySelected: result?.reason === 'already-selected' };
+    } catch (error) {
+      this.appearanceSyncPending = true;
+      return { changed: false, skinId, reason: 'skin-change-error', error };
+    }
+  }
+
+  notifyStateChange() {
+    this.onStateChange?.(this.getActiveManualAbilityIds(), { skinId: this.getDesiredSkin() });
   }
 
   toggleManualAbility(abilityId) {
     const entry = this.getEquippedDefinitionForAbility(abilityId);
     if (!entry) return { changed: false, active: false, reason: 'ability-not-equipped' };
-
-    const wasActive = this.activeManualAbilityIds.has(abilityId);
-    const nextActive = !wasActive;
-    const targetSkin = nextActive ? entry.ability.skinId : entry.ability.defaultSkinId;
-    const skinResult = this.onSkinChange({ card: entry.card, ability: entry.ability, active: nextActive, skinId: targetSkin });
-    if (skinResult?.changed === false && skinResult?.reason !== 'already-selected') {
-      return { changed: false, active: wasActive, reason: skinResult.reason || 'skin-change-rejected' };
+    if (entry.ability.kind !== 'form' || !entry.ability.skinId) {
+      return { changed: false, active: this.isManualAbilityActive(abilityId), reason: 'unsupported-ability-kind' };
+    }
+    if (!this.canToggleManualAbility(abilityId)) {
+      return { changed: false, active: this.isManualAbilityActive(abilityId), reason: 'player-unavailable' };
     }
 
-    if (nextActive) this.activeManualAbilityIds.add(abilityId);
-    else this.activeManualAbilityIds.delete(abilityId);
-    this.onStateChange(this.getActiveManualAbilityIds());
-    return { changed: true, active: nextActive, abilityId, skinId: targetSkin };
+    const next = new Set(this.activeManualAbilityIds);
+    const nextActive = !next.has(abilityId);
+    if (nextActive) next.add(abilityId);
+    else next.delete(abilityId);
+    const appearance = this.syncAppearance(next);
+    if (!appearance.changed) {
+      return { changed: false, active: this.isManualAbilityActive(abilityId), abilityId, skinId: appearance.skinId, reason: appearance.reason };
+    }
+
+    this.activeManualAbilityIds = next;
+    this.notifyStateChange();
+    return { changed: true, active: nextActive, abilityId, skinId: appearance.skinId };
   }
 
-  /**
-   * Revalida habilidades persistidas sempre que o conjunto de cartas muda.
-   * Se a carta que concede a transformação deixar de estar equipada,
-   * encerra o efeito e restaura a Skin 1.
-   */
   reconcileEquipment() {
-    if (this.destroyed) return false;
-    let changed = false;
-    for (const abilityId of [...this.activeManualAbilityIds]) {
-      const entry = this.getEquippedDefinitionForAbility(abilityId);
-      if (entry) continue;
-      const owner = WAIFU_CATALOG.find(item => item.manualAbilities?.some(ability => ability.id === abilityId));
-      const ability = owner?.manualAbilities?.find(item => item.id === abilityId);
-      this.activeManualAbilityIds.delete(abilityId);
-      if (ability?.defaultSkinId) {
-        this.onSkinChange({ card: null, ability, active: false, skinId: ability.defaultSkinId });
-      }
-      changed = true;
+    if (this.destroyed) return { changed: false, synchronized: false, reason: 'destroyed' };
+    const next = new Set([...this.activeManualAbilityIds].filter(id => {
+      const entry = this.getEquippedDefinitionForAbility(id);
+      return Boolean(entry && entry.ability.kind === 'form' && entry.ability.skinId);
+    }));
+    const stateChanged = next.size !== this.activeManualAbilityIds.size ||
+      [...this.activeManualAbilityIds].some(id => !next.has(id));
+    const appearance = this.syncAppearance(next);
+    if (!appearance.changed) {
+      return { changed: false, synchronized: false, reason: appearance.reason, skinId: appearance.skinId };
     }
-    if (changed) this.onStateChange(this.getActiveManualAbilityIds());
-    return changed;
+    this.activeManualAbilityIds = next;
+    if (stateChanged) this.notifyStateChange();
+    return { changed: stateChanged, synchronized: true, skinId: appearance.skinId };
   }
 
   restoreManualAbilities() {
-    if (this.destroyed) return { restored: [], discarded: [] };
-    const restored = [];
+    if (this.destroyed) return { restored: [], discarded: [], pending: [] };
+    const original = [...this.activeManualAbilityIds];
+    const candidate = new Set();
     const discarded = [];
-    for (const abilityId of [...this.activeManualAbilityIds]) {
-      const entry = this.getEquippedDefinitionForAbility(abilityId);
-      if (!entry) {
-        this.activeManualAbilityIds.delete(abilityId);
-        discarded.push(abilityId);
-        continue;
-      }
-      const result = this.onSkinChange({
-        card: entry.card,
-        ability: entry.ability,
-        active: true,
-        skinId: entry.ability.skinId
-      });
-      if (result?.changed === false && result?.reason !== 'already-selected') {
-        this.activeManualAbilityIds.delete(abilityId);
-        discarded.push(abilityId);
-      } else {
-        restored.push(abilityId);
-      }
+    for (const id of original) {
+      const entry = this.getEquippedDefinitionForAbility(id);
+      if (entry && entry.ability.kind === 'form' && entry.ability.skinId) candidate.add(id);
+      else discarded.push(id);
     }
-    if (discarded.length) this.onStateChange(this.getActiveManualAbilityIds());
-    return { restored, discarded };
+    const appearance = this.syncAppearance(candidate);
+    if (!appearance.changed) {
+      return { restored: [], discarded: [], pending: [...candidate], reason: appearance.reason };
+    }
+    this.activeManualAbilityIds = candidate;
+    const stateChanged = original.length !== candidate.size || original.some(id => !candidate.has(id));
+    if (stateChanged) this.notifyStateChange();
+    return { restored: [...candidate], discarded, pending: [] };
+  }
+
+  retryPendingAppearanceSync(now = 0) {
+    if (this.destroyed || !this.appearanceSyncPending || now - this.lastAppearanceRetryAt < 500) return null;
+    this.lastAppearanceRetryAt = now;
+    return this.reconcileEquipment();
   }
 
   tryActivate(target, now = 0) {
@@ -137,5 +157,6 @@ export default class WaifuAbilitySystem {
     this.onProjectile = null;
     this.onSkinChange = null;
     this.onStateChange = null;
+    this.canToggle = null;
   }
 }

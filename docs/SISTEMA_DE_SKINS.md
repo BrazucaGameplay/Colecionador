@@ -72,14 +72,17 @@ A skin só pode ser selecionada quando o catálogo a marca como pronta, os quatr
 **Regra para futuras alterações:** não reintroduzir normalização por quadro, exceções por frame ou compensações de escala sem um defeito reproduzível que exija isso. Primeiro verificar o atlas e seu JSON, corrigir o mapeamento/seleção do frame e fazer o menor ajuste de escala necessário. Qualquer nova calibração deve ser validada no Android antes de ser considerada concluída.
 
 
-## Integração da Skin 2 como habilidade da Donzela Slime
+## Integração da Skin 2 como habilidade de forma da Donzela Slime
 
-- A fonte da habilidade é `src/data/waifus/catalog.js`, em `manualAbilities`. O identificador é `slime-skin-transformation`, com Skin 2 como estado ativo e Skin 1 como estado padrão.
-- `WaifuAbilitySystem.js` controla ativação manual, estado ativo, restauração do save e validação da carta equipada. Não existe cooldown para essa habilidade.
-- `WaifuEquipmentManager.js` notifica mudanças de equipamento e coleção. O sistema de habilidades reconcilia o estado e encerra a transformação se a Donzela Slime deixar de estar equipada.
-- `HtmlGameUI.js` mantém o botão existente no slot da carta e apenas encaminha o comando para o sistema de habilidades. A interface não seleciona skins diretamente.
-- A habilidade automática Gosma Azul permanece independente, com seu próprio projétil e cooldown de 10 segundos.
-- A Skin 2 não é reativada por um valor cosmético antigo do save. Somente o estado da habilidade manual pode restaurá-la, e apenas quando a carta está equipada.
+- O catálogo `src/data/waifus/catalog.js` declara a transformação `slime-skin-transformation` com `kind: 'form'` e `skinId: 'skin_2'`. A habilidade declara somente a aparência que concede; não mantém uma segunda cópia da skin padrão.
+- `DEFAULT_CHARACTER_SKIN`, em `src/data/characters/CharacterSkinCatalog.js`, é a única fonte da aparência básica. `CharacterSpriteRenderer`, `SkinManager` e `WaifuAbilitySystem` usam essa constante.
+- `WaifuAbilitySystem.getDesiredSkin()` deriva a aparência do conjunto de habilidades de forma ativas e das cartas que continuam equipadas. `toggleManualAbility`, `reconcileEquipment` e `restoreManualAbilities` passam pelo mesmo ponto de aplicação: `syncAppearance()`.
+- A transição é confirmada em duas fases: o sistema calcula a aparência pretendida, solicita a aplicação ao `SkinManager`/renderer e só então confirma o conjunto de habilidades e notifica a persistência. Recusa ou exceção não altera o estado confirmado.
+- Se um atlas ainda não estiver disponível durante a restauração, os IDs salvos permanecem em memória e não são sobrescritos. O sistema mantém uma sincronização pendente e tenta novamente após o carregamento; a carta ausente do equipamento só é removida do estado persistido depois que a Skin 1 for aplicada.
+- O botão é bloqueado quando o protagonista está morto. O renderer preserva a ação lógica ativa, inclusive `dying`, ao trocar o atlas; o bloqueio impede que o jogador inicie uma transformação durante a morte.
+- O atalho de ativação fica na HUD, próximo ao retrato, e só aparece enquanto uma carta equipada concede uma habilidade de forma. O controle no espaço da carta permanece disponível no Perfil e usa o nome declarado em `ability.name`.
+- Não há cooldown para a transformação: ela permanece ativa até o jogador desativá-la manualmente ou a carta deixar de estar equipada.
+- A habilidade automática Gosma Azul permanece independente, com projétil, dano e cooldown próprios. A UI não seleciona skins diretamente.
 
 ## Correção de troca durante ações contínuas — 2.13.57
 

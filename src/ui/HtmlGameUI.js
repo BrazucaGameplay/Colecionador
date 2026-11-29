@@ -95,6 +95,20 @@ export default class HtmlGameUI {
       this.openProfile();
     });
     this.root.append(this.portraitButton);
+
+    this.abilityShortcutButton = element('button', 'html-game-ui__hud-ability');
+    this.abilityShortcutButton.type = 'button';
+    this.abilityShortcutButton.hidden = true;
+    this.abilityShortcutButton.setAttribute('aria-pressed', 'false');
+    this.abilityShortcutButton.addEventListener('pointerdown', event => event.stopPropagation());
+    this.abilityShortcutButton.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopPropagation();
+      const entry = this.getEquippedFormAbility();
+      if (entry) this.toggleManualAbility(entry.ability.id);
+    });
+    this.root.append(this.abilityShortcutButton);
+
     this.layout();
     this.refresh();
   }
@@ -113,7 +127,44 @@ export default class HtmlGameUI {
     }
     this.portraitButton.hidden = !portrait;
     if (!portrait) this.portraitFallback.hidden = false;
+    this.refreshAbilityShortcut();
     this.activePanel?.refresh?.();
+  }
+
+  getEquippedFormAbility() {
+    const equipment = this.gameScene?.waifuEquipment;
+    for (const card of equipment?.getEquipped?.() || []) {
+      const definition = WAIFU_CATALOG.find(item => item.id === card.waifuId);
+      const ability = definition?.manualAbilities?.find(item => item.kind === 'form' && item.skinId);
+      if (ability) return { card, definition, ability };
+    }
+    return null;
+  }
+
+  refreshAbilityShortcut() {
+    if (!this.abilityShortcutButton) return;
+    const entry = this.getEquippedFormAbility();
+    const system = this.gameScene?.waifuAbilities;
+    if (!entry || !system) {
+      this.abilityShortcutButton.hidden = true;
+      return;
+    }
+    const active = system.isManualAbilityActive(entry.ability.id);
+    const canToggle = system.canToggleManualAbility?.(entry.ability.id) ??
+      (system.canActivateManualAbility?.(entry.ability.id) === true && this.gameScene?.player?.alive !== false);
+    this.abilityShortcutButton.hidden = false;
+    this.abilityShortcutButton.textContent = entry.ability.name;
+    this.abilityShortcutButton.disabled = !canToggle;
+    this.abilityShortcutButton.setAttribute('aria-label', (active ? 'Desativar ' : 'Ativar ') + entry.ability.name);
+    this.abilityShortcutButton.setAttribute('aria-pressed', String(active));
+    this.abilityShortcutButton.setAttribute('data-active', String(active));
+  }
+
+  toggleManualAbility(abilityId) {
+    const result = this.gameScene?.waifuAbilities?.toggleManualAbility?.(abilityId);
+    if (!result?.changed) return false;
+    this.refresh();
+    return true;
   }
 
   layout() {
@@ -133,7 +184,13 @@ export default class HtmlGameUI {
     const barWidth = Math.min(220, width * 0.58);
     const barHeight = barWidth * 201 / 600;
     const centerY = height - barHeight - 6 - 54;
-    return Math.abs(x - width / 2) <= 40 && Math.abs(y - centerY) <= 52;
+    if (Math.abs(x - width / 2) <= 40 && Math.abs(y - centerY) <= 52) return true;
+    if (!this.abilityShortcutButton?.hidden) {
+      const left = Math.max(8, width / 2 - 154);
+      const top = height - 38 - 38;
+      if (x >= left && x <= left + 112 && y >= top && y <= top + 38) return true;
+    }
+    return false;
   }
 
   openPanel(key, { pushHistory = true, waifuSlot = null, page = 0 } = {}) {
@@ -180,9 +237,11 @@ export default class HtmlGameUI {
   destroy() {
     this.closePanel();
     this.portraitButton?.remove();
+    this.abilityShortcutButton?.remove();
     this.root?.remove();
     this.root = null;
     this.portraitButton = null;
+    this.abilityShortcutButton = null;
     this.portraitImage = null;
     this.gameScene = null;
     this.onPanelVisibilityChange = null;
@@ -406,13 +465,14 @@ class HtmlPanel {
           const abilitySystem = this.game?.waifuAbilities;
           const active = abilitySystem?.isManualAbilityActive?.(ability.id) || false;
           const abilityButton = imageButton(
-            active ? 'DESATIVAR SKIN 2' : 'ATIVAR SKIN 2',
+            (active ? 'DESATIVAR ' : 'ATIVAR ') + ability.name,
             UI.button300,
             () => this.toggleManualWaifuAbility(ability.id),
             'html-game-ui__waifu-skin-toggle'
           );
           abilityButton.setAttribute('aria-pressed', String(active));
-          abilityButton.disabled = !abilitySystem?.canActivateManualAbility?.(ability.id);
+          abilityButton.disabled = !(abilitySystem?.canToggleManualAbility?.(ability.id) ??
+            (abilitySystem?.canActivateManualAbility?.(ability.id) === true && this.game?.player?.alive !== false));
           slot.append(abilityButton);
         }
       } else {
@@ -426,11 +486,7 @@ class HtmlPanel {
   }
 
   toggleManualWaifuAbility(abilityId) {
-    const result = this.game?.waifuAbilities?.toggleManualAbility?.(abilityId);
-    if (!result?.changed) return false;
-    this.owner.refresh();
-    this.buildWaifuEquipmentPage();
-    return true;
+    return this.owner.toggleManualAbility(abilityId);
   }
 
   buildWaifuSelection() {
@@ -456,7 +512,6 @@ class HtmlPanel {
       tile.addEventListener('click', () => {
         const result = equipment.equip(card.instanceId, this.waifuSlot);
         if (!result?.changed) return;
-        this.game?.persistProgress?.();
         const owner = this.owner;
         owner.panelHistory.clear();
         owner.openPanel('profile', { pushHistory: false, page: 2 });
@@ -469,16 +524,13 @@ class HtmlPanel {
   equipWaifu(instanceId, slot = null) {
     const result = this.game?.waifuEquipment?.equip?.(instanceId, slot);
     if (!result?.changed) return false;
-    this.game?.persistProgress?.();
-    this.buildWaifuEquipmentPage();
     return true;
   }
 
   unequipWaifu(slot) {
     const result = this.game?.waifuEquipment?.unequip?.(slot);
     if (!result?.changed) return false;
-    this.game?.persistProgress?.();
-    this.buildWaifuEquipmentPage();
+    this.owner.refresh();
     return true;
   }
 

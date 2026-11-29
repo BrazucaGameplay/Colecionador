@@ -59,3 +59,11 @@ test('fábrica de animações cria somente quatro pacotes por skin',()=>{
  assert.ok(animations.combat.path.endsWith('/skin_01/skin-batalha-combate_dd'));
  assert.ok(animations.dying.path.endsWith('/skin_01/skin-basicas-dead'));
 });
+
+test('falha lançada pelo renderer é devolvida como resultado controlado', () => {
+ const manager=new SkinManager({catalog:testCatalog,assetValidator:()=>true,onChange:()=>{throw new Error('renderer failure');}});
+ const result=manager.selectSkin('skin_test');
+ assert.equal(result.changed,false);
+ assert.equal(result.reason,'renderer-error');
+ assert.equal(manager.getSelectedSkin(),DEFAULT_CHARACTER_SKIN);
+});

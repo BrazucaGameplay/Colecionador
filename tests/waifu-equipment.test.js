@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import WaifuEquipmentManager from '../src/systems/waifus/WaifuEquipmentManager.js';
 import WaifuAbilitySystem from '../src/systems/waifus/WaifuAbilitySystem.js';
+import SkinManager from '../src/rendering/characters/SkinManager.js';
+import { DEFAULT_CHARACTER_SKIN } from '../src/data/characters/CharacterSkinCatalog.js';
 
 const card = (instanceId, waifuId = 'slime-maiden', quality = 'D') => ({ instanceId, waifuId, name: waifuId === 'slime-maiden' ? 'Donzela Slime' : 'Outra Waifu', quality });
 
@@ -84,43 +86,181 @@ test('reconciliação de saves antigos mantém apenas a primeira carta equipada 
 });
 
 
-test('habilidade manual da Slime alterna Skin 2 e Skin 1 sem cooldown', () => {
+
+function createSkinHarness({ loaded = ['skin_01', 'skin_2'], rejected = [] } = {}) {
+  const loadedSkins = new Set(loaded);
+  const rejectedSkins = new Set(rejected);
+  const renderer = {
+    selectedSkin: DEFAULT_CHARACTER_SKIN,
+    setSkin(skinId) {
+      if (rejectedSkins.has(skinId)) return { changed: false, reason: 'renderer-rejected' };
+      this.selectedSkin = skinId;
+      return { changed: true, skinId };
+    }
+  };
+  const manager = new SkinManager({
+    assetValidator: id => loadedSkins.has(id),
+    onChange: ({ selectedSkin }) => renderer.setSkin(selectedSkin)
+  });
+  return { manager, renderer, loadedSkins, rejectedSkins };
+}
+
+test('transformação manual deriva a aparência do estado e alterna sem cooldown', () => {
   const equipment = new WaifuEquipmentManager({ collection: [card('slime')] });
   equipment.equip('slime');
-  const skinChanges = [];
+  const skins = createSkinHarness();
   const savedStates = [];
-  const transitionOrder = [];
   const abilities = new WaifuAbilitySystem({
     equipment,
-    onSkinChange: ({ skinId }) => {
-      skinChanges.push(skinId);
-      transitionOrder.push('skin:' + skinId);
-      return { changed: true };
-    },
-    onStateChange: ids => {
-      savedStates.push(ids);
-      transitionOrder.push('state:' + (ids.length ? 'active' : 'inactive'));
-    }
+    onSkinChange: ({ skinId }) => skins.manager.selectSkin(skinId),
+    onStateChange: ids => savedStates.push(ids)
   });
+
+  assert.equal(abilities.getDesiredSkin(), DEFAULT_CHARACTER_SKIN);
   assert.equal(abilities.canActivateManualAbility('slime-skin-transformation'), true);
-  assert.equal(abilities.isManualAbilityActive('slime-skin-transformation'), false);
   assert.deepEqual(abilities.toggleManualAbility('slime-skin-transformation'), {
     changed: true, active: true, abilityId: 'slime-skin-transformation', skinId: 'skin_2'
   });
-  assert.equal(abilities.isManualAbilityActive('slime-skin-transformation'), true);
+  assert.equal(abilities.getDesiredSkin(), 'skin_2');
+  assert.equal(skins.manager.getSelectedSkin(), 'skin_2');
   assert.equal(abilities.toggleManualAbility('slime-skin-transformation').active, false);
-  assert.equal(abilities.isManualAbilityActive('slime-skin-transformation'), false);
-  assert.deepEqual(skinChanges, ['skin_2', 'skin_01']);
+  assert.equal(abilities.getDesiredSkin(), DEFAULT_CHARACTER_SKIN);
+  assert.equal(skins.manager.getSelectedSkin(), DEFAULT_CHARACTER_SKIN);
   assert.deepEqual(savedStates, [['slime-skin-transformation'], []]);
-  assert.deepEqual(transitionOrder, [
-    'skin:skin_2', 'state:active',
-    'skin:skin_01', 'state:inactive'
-  ], 'a UI/save notification must observe the committed visual transition');
+});
+
+test('falha ao aplicar Skin 2 não ativa a habilidade nem persiste estado divergente', () => {
+  const equipment = new WaifuEquipmentManager({ collection: [card('slime')] });
+  equipment.equip('slime');
+  const skins = createSkinHarness({ rejected: ['skin_2'] });
+  const savedStates = [];
+  const abilities = new WaifuAbilitySystem({
+    equipment,
+    onSkinChange: ({ skinId }) => skins.manager.selectSkin(skinId),
+    onStateChange: ids => savedStates.push(ids)
+  });
+
+  const result = abilities.toggleManualAbility('slime-skin-transformation');
+  assert.equal(result.changed, false);
+  assert.equal(result.reason, 'renderer-rejected');
+  assert.equal(abilities.isManualAbilityActive('slime-skin-transformation'), false);
+  assert.equal(skins.manager.getSelectedSkin(), DEFAULT_CHARACTER_SKIN);
+  assert.deepEqual(savedStates, []);
+});
+
+test('falha ao restaurar asset preserva o save e permite sincronizar depois do carregamento', () => {
+  const equipment = new WaifuEquipmentManager({ collection: [card('slime')], equippedIds: ['slime'] });
+  const skins = createSkinHarness({ loaded: ['skin_01'] });
+  const savedStates = [];
+  const abilities = new WaifuAbilitySystem({
+    equipment,
+    activeManualAbilityIds: ['slime-skin-transformation'],
+    onSkinChange: ({ skinId }) => skins.manager.selectSkin(skinId),
+    onStateChange: ids => savedStates.push(ids)
+  });
+
+  assert.deepEqual(abilities.restoreManualAbilities(), {
+    restored: [], discarded: [], pending: ['slime-skin-transformation'], reason: 'skin-not-ready'
+  });
+  assert.deepEqual(abilities.getActiveManualAbilityIds(), ['slime-skin-transformation']);
+  assert.deepEqual(savedStates, []);
+  assert.equal(skins.manager.getSelectedSkin(), DEFAULT_CHARACTER_SKIN);
+
+  skins.loadedSkins.add('skin_2');
+  assert.deepEqual(abilities.restoreManualAbilities(), {
+    restored: ['slime-skin-transformation'], discarded: [], pending: []
+  });
+  assert.equal(skins.manager.getSelectedSkin(), 'skin_2');
+});
+
+test('reconciliação não confirma remoção da habilidade se Skin 1 for recusada', () => {
+  let abilities;
+  let reconciliation;
+  const skins = createSkinHarness();
+  const savedStates = [];
+  const equipment = new WaifuEquipmentManager({
+    collection: [card('slime')],
+    equippedIds: ['slime'],
+    onChange: () => { reconciliation = abilities?.reconcileEquipment(); }
+  });
+  abilities = new WaifuAbilitySystem({
+    equipment,
+    onSkinChange: ({ skinId }) => skins.manager.selectSkin(skinId),
+    onStateChange: ids => savedStates.push(ids)
+  });
+  abilities.toggleManualAbility('slime-skin-transformation');
+  skins.rejectedSkins.add(DEFAULT_CHARACTER_SKIN);
+
+  equipment.unequip(0);
+  assert.equal(reconciliation.synchronized, false);
+  assert.equal(abilities.isManualAbilityActive('slime-skin-transformation'), true);
+  assert.equal(skins.manager.getSelectedSkin(), 'skin_2');
+  assert.deepEqual(savedStates, [['slime-skin-transformation']]);
+
+  skins.rejectedSkins.delete(DEFAULT_CHARACTER_SKIN);
+  const retried = abilities.retryPendingAppearanceSync(1000);
+  assert.equal(retried.synchronized, true);
+  assert.equal(retried.changed, true);
+  assert.equal(abilities.isManualAbilityActive('slime-skin-transformation'), false);
+  assert.equal(skins.manager.getSelectedSkin(), DEFAULT_CHARACTER_SKIN);
+  assert.deepEqual(savedStates, [['slime-skin-transformation'], []]);
+});
+
+test('restauração descarta habilidade somente quando a carta não está equipada', () => {
+  const equipment = new WaifuEquipmentManager({ collection: [card('slime')] });
+  const skins = createSkinHarness();
+  const abilities = new WaifuAbilitySystem({
+    equipment,
+    activeManualAbilityIds: ['slime-skin-transformation'],
+    onSkinChange: ({ skinId }) => skins.manager.selectSkin(skinId)
+  });
+
+  assert.deepEqual(abilities.restoreManualAbilities(), {
+    restored: [], discarded: ['slime-skin-transformation'], pending: []
+  });
+  assert.deepEqual(abilities.getActiveManualAbilityIds(), []);
+  assert.equal(skins.manager.getSelectedSkin(), DEFAULT_CHARACTER_SKIN);
+});
+
+test('habilidade manual não pode alternar quando o protagonista está morto', () => {
+  const equipment = new WaifuEquipmentManager({ collection: [card('slime')] });
+  equipment.equip('slime');
+  const skins = createSkinHarness();
+  const abilities = new WaifuAbilitySystem({
+    equipment,
+    canToggle: () => false,
+    onSkinChange: ({ skinId }) => skins.manager.selectSkin(skinId)
+  });
+
+  assert.equal(abilities.canToggleManualAbility('slime-skin-transformation'), false);
+  assert.deepEqual(abilities.toggleManualAbility('slime-skin-transformation'), {
+    changed: false, active: false, reason: 'player-unavailable'
+  });
+  assert.equal(skins.manager.getSelectedSkin(), DEFAULT_CHARACTER_SKIN);
+});
+
+test('exceção do renderer é convertida em falha controlada sem escapar para a UI', () => {
+  const equipment = new WaifuEquipmentManager({ collection: [card('slime')] });
+  equipment.equip('slime');
+  const manager = new SkinManager({
+    assetValidator: () => true,
+    onChange: () => { throw new Error('renderer failure'); }
+  });
+  const abilities = new WaifuAbilitySystem({
+    equipment,
+    onSkinChange: ({ skinId }) => manager.selectSkin(skinId)
+  });
+
+  const result = abilities.toggleManualAbility('slime-skin-transformation');
+  assert.equal(result.changed, false);
+  assert.equal(result.reason, 'renderer-error');
+  assert.equal(abilities.isManualAbilityActive('slime-skin-transformation'), false);
+  assert.equal(manager.getSelectedSkin(), DEFAULT_CHARACTER_SKIN);
 });
 
 test('remover a carta Slime encerra a transformação e salva estado desativado', () => {
   let abilities;
-  const skins = [];
+  const skins = createSkinHarness();
   const savedStates = [];
   const equipment = new WaifuEquipmentManager({
     collection: [card('slime'), card('wolf', 'wolf-maiden')],
@@ -129,44 +269,19 @@ test('remover a carta Slime encerra a transformação e salva estado desativado'
   equipment.equip('slime');
   abilities = new WaifuAbilitySystem({
     equipment,
-    onSkinChange: ({ skinId }) => { skins.push(skinId); return { changed: true }; },
+    onSkinChange: ({ skinId }) => skins.manager.selectSkin(skinId),
     onStateChange: ids => savedStates.push(ids)
   });
-  assert.equal(abilities.toggleManualAbility('slime-skin-transformation').active, true);
+  abilities.toggleManualAbility('slime-skin-transformation');
   equipment.unequip(0);
   assert.equal(abilities.isManualAbilityActive('slime-skin-transformation'), false);
-  assert.deepEqual(skins, ['skin_2', 'skin_01']);
+  assert.equal(skins.manager.getSelectedSkin(), DEFAULT_CHARACTER_SKIN);
   assert.deepEqual(savedStates, [['slime-skin-transformation'], []]);
-});
-
-test('transformação ativa é restaurada somente se a carta Slime continuar equipada', () => {
-  const equipped = new WaifuEquipmentManager({ collection: [card('slime')], equippedIds: ['slime'] });
-  const skins = [];
-  const restored = new WaifuAbilitySystem({
-    equipment: equipped,
-    activeManualAbilityIds: ['slime-skin-transformation'],
-    onSkinChange: ({ skinId }) => { skins.push(skinId); return { changed: true }; }
-  });
-  assert.deepEqual(restored.restoreManualAbilities(), {
-    restored: ['slime-skin-transformation'], discarded: []
-  });
-  assert.deepEqual(skins, ['skin_2']);
-
-  const notEquipped = new WaifuEquipmentManager({ collection: [card('slime')] });
-  const discarded = new WaifuAbilitySystem({
-    equipment: notEquipped,
-    activeManualAbilityIds: ['slime-skin-transformation'],
-    onSkinChange: ({ skinId }) => { skins.push(skinId); return { changed: true }; }
-  });
-  assert.deepEqual(discarded.restoreManualAbilities(), {
-    restored: [], discarded: ['slime-skin-transformation']
-  });
-  assert.deepEqual(discarded.getActiveManualAbilityIds(), []);
 });
 
 test('mudança de coleção que invalida carta equipada também reconcilia transformação', () => {
   let abilities;
-  const skins = [];
+  const skins = createSkinHarness();
   const equipment = new WaifuEquipmentManager({
     collection: [card('slime')],
     equippedIds: ['slime'],
@@ -175,10 +290,10 @@ test('mudança de coleção que invalida carta equipada também reconcilia trans
   abilities = new WaifuAbilitySystem({
     equipment,
     activeManualAbilityIds: ['slime-skin-transformation'],
-    onSkinChange: ({ skinId }) => { skins.push(skinId); return { changed: true }; }
+    onSkinChange: ({ skinId }) => skins.manager.selectSkin(skinId)
   });
   abilities.restoreManualAbilities();
   equipment.setCollection([]);
   assert.equal(abilities.isManualAbilityActive('slime-skin-transformation'), false);
-  assert.deepEqual(skins, ['skin_2', 'skin_01']);
+  assert.equal(skins.manager.getSelectedSkin(), DEFAULT_CHARACTER_SKIN);
 });

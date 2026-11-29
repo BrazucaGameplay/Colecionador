@@ -43,8 +43,12 @@ export default class SkinManager {
   }
 
   selectSkin(id) {
-    if (!this.isSelectable(id)) {
-      return { changed: false, selectedSkin: this.selectedSkin, reason: 'skin-not-ready' };
+    try {
+      if (!this.isSelectable(id)) {
+        return { changed: false, selectedSkin: this.selectedSkin, reason: 'skin-not-ready' };
+      }
+    } catch (error) {
+      return { changed: false, selectedSkin: this.selectedSkin, reason: 'skin-validation-error', error };
     }
     if (id === this.selectedSkin) {
       return { changed: false, selectedSkin: this.selectedSkin, reason: 'already-selected' };
@@ -56,7 +60,7 @@ export default class SkinManager {
       result = this.onChange({ previousSkin, selectedSkin: id });
     } catch (error) {
       this.selectedSkin = previousSkin;
-      throw error;
+      return { changed: false, selectedSkin: previousSkin, reason: 'renderer-error', error };
     }
     if (result?.changed === false) {
       this.selectedSkin = previousSkin;

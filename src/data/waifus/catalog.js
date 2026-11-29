@@ -21,9 +21,8 @@ export const WAIFU_CATALOG = Object.freeze([
         id: 'slime-skin-transformation',
         name: 'Transformação Slime',
         description: 'Alterna manualmente entre a aparência básica e a Skin 2.',
-        kind: 'skin-toggle',
-        skinId: 'skin_2',
-        defaultSkinId: 'skin_01'
+        kind: 'form',
+        skinId: 'skin_2'
       })
     ]),
     passiveStats: Object.freeze({})

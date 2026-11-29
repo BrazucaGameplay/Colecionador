@@ -1,3 +1,16 @@
+## 2.13.61 — aparência derivada do estado da habilidade de forma (28/11/2026)
+
+- Centralizada a transição visual em `WaifuAbilitySystem.syncAppearance()`: ativação, desativação, reconciliação de equipamento e restauração calculam a aparência desejada pelo conjunto de habilidades de forma.
+- O catálogo da Donzela Slime declara `kind: 'form'` e `skinId: 'skin_2'`; `DEFAULT_CHARACTER_SKIN` é a única fonte da aparência básica.
+- Recusa do renderer ou exceção não confirma a mudança de estado. Falhas temporárias de asset na restauração preservam os IDs salvos e permitem nova sincronização; reconciliação não persiste a remoção da habilidade antes de aplicar Skin 1.
+- Toggle bloqueado com protagonista morto. Teste comportamental confirma que o renderer preserva a ação lógica `dying` durante a troca de atlas.
+- Adicionado atalho da Transformação Slime na HUD, próximo ao retrato, visível somente com a carta equipada. O botão do Perfil usa o nome do catálogo.
+- Removidas atualizações redundantes da página de equipamento e gravações duplicadas no fluxo de equipar/desequipar pela interface.
+- Reforçados testes comportamentais com SkinManager real e renderer falso, incluindo rejeição, exceção, asset indisponível, retry e reconciliação.
+- Melhorado o ID de instância de cartas com `crypto.randomUUID()`; listener de SHUTDOWN registrado antes da inicialização assíncrona.
+- Nenhuma alteração em spawn, população de monstros, distribuição, cooldown da Gosma Azul ou assets.
+- Versão PATCH: 2.13.60 → 2.13.61.
+
 ## 2.13.60 — integração de monitoramento de erros PostHog (28/11/2026)
 
 - Integrado o SDK oficial posthog-js à inicialização do jogo.

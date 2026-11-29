@@ -24,6 +24,8 @@ export default class Game extends Phaser.Scene {
 
   async create() {
     this.initialized = false;
+    this._shutdownRequested = false;
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, this.shutdown, this);
     // Preload e Game são cenas distintas. Reanexar os dados registrados ao contexto desta cena.
     attachPlayerSpriteRegistry(this);
     this.saveManager = new SaveManager({ key: SAVE_KEY });
@@ -36,13 +38,15 @@ export default class Game extends Phaser.Scene {
       onChange: () => {
         // Reconcile the skill against the new equipment before persisting either state.
         // If reconciliation changes the skill, onStateChange performs the single save.
-        const abilityStateChanged = this.waifuAbilities?.reconcileEquipment() ?? false;
-        if (!abilityStateChanged) this.persistProgress();
+        const reconciliation = this.waifuAbilities?.reconcileEquipment();
+        if (reconciliation?.synchronized === false) return;
+        if (!reconciliation?.changed) this.persistProgress();
       }
     });
 
     this.worldBootstrap = new WorldBootstrap(this);
     const playerSpawn = await this.worldBootstrap.initialize();
+    if (this._shutdownRequested) return;
 
     // Logical player state remains independent of its visual renderer.
     this.player = new Player({ x: playerSpawn.x, y: playerSpawn.y, speed: 220, saveData: this.savedProgress.player });
@@ -52,9 +56,8 @@ export default class Game extends Phaser.Scene {
       y: playerSpawn.y,
       depthManager: this.depthManager
     });
-    // Skin 1 é sempre o estado básico. A Skin 2 só é aplicada pela habilidade manual da Slime.
+    // SkinManager usa DEFAULT_CHARACTER_SKIN como única fonte da aparência básica.
     this.skinManager = new SkinManager({
-      selectedSkin: 'skin_01',
       assetValidator: id => this.characterRenderer?.isSkinLoaded(id) ?? false,
       onChange: ({ selectedSkin }) => {
         const result = this.characterRenderer?.setSkin(selectedSkin);
@@ -69,9 +72,9 @@ export default class Game extends Phaser.Scene {
       activeManualAbilityIds: this.savedProgress.activeWaifuAbilityIds,
       onProjectile: payload => this.launchWaifuProjectile(payload),
       onSkinChange: ({ skinId }) => this.skinManager.selectSkin(skinId),
+      canToggle: () => this.player?.alive === true,
       onStateChange: () => {
         this.persistProgress();
-        this.uiScene?.refreshHud();
       }
     });
     this.waifuAbilities.restoreManualAbilities();
@@ -94,7 +97,7 @@ export default class Game extends Phaser.Scene {
             level: 1,
             obtainedAt: Date.now(),
             sourceSpeciesId: monster.definition.id,
-            instanceId: `waifu-${Date.now()}-${this.waifuCollection.length}`
+            instanceId: `waifu-${crypto.randomUUID()}`
           });
           this.waifuCollection.push(acquisition);
           this.waifuEquipment?.setCollection(this.waifuCollection);
@@ -121,7 +124,6 @@ export default class Game extends Phaser.Scene {
     // Game permanece ativo enquanto a interface é exibida em cena própria.
     this.scene.launch('GameUI');
 
-    this.events.once(Phaser.Scenes.Events.SHUTDOWN, this.shutdown, this);
     this._cooldown = 0;
     this.initialized = true;
     window.dispatchEvent(new CustomEvent('colecionador:game-ready'));
@@ -146,6 +148,7 @@ export default class Game extends Phaser.Scene {
 
   update(time, delta = 16.67) {
     if (!this.initialized) return;
+    this.waifuAbilities?.retryPendingAppearanceSync(time);
     const updateStartedAt = performance.now();
     if (!this.player?.alive) {
       this.movement?.clearDestination();
@@ -179,6 +182,8 @@ export default class Game extends Phaser.Scene {
   }
 
   shutdown() {
+    this._shutdownRequested = true;
+    this.initialized = false;
     this.persistProgress();
 
     if (this.scene.isActive('GameUI')) this.scene.stop('GameUI');
