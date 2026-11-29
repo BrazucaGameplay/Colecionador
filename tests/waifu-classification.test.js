@@ -34,7 +34,7 @@ test('classificações aceitam somente IDs cadastrados', () => {
 test('qualidade aponta para as cinco molduras reais e raridade é um eixo separado', () => {
   assert.deepEqual(
     WAIFU_QUALITY_IDS.map(id => getWaifuQuality(id).frameAsset.split('/').at(-1)),
-    ['moldura_pebleia.webp', 'moldura_nobre.webp', 'moldura_dama.webp', 'moldura_princesa.webp', 'moldura_rainha.webp']
+    ['rank1_moldura.webp', 'rank2_moldura.webp', 'moldura_rank3.webp', 'moldura_rank4.webp', 'moldura_rank5.webp']
   );
   assert.deepEqual(WAIFU_RARITY_IDS.map(id => getWaifuRarity(id).code), ['N', 'R', 'É', 'L', 'M']);
   assert.ok(WAIFU_RARITY_IDS.every(id => getWaifuRarity(id).symbolAsset === null),
