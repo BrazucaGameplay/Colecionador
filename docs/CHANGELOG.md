@@ -1,3 +1,11 @@
+## 2.18.9 — aumento de legibilidade das descrições (29/11/2026)
+
+- Aumentado o tamanho das descrições de cartas, habilidades, informações e equipamentos para 14–16 px em telas móveis.
+- Ajustadas descrições compactas de habilidades equipadas para 10–12 px, evitando texto minúsculo sem comprometer a grade.
+- Padronizadas as descrições em Cormorant Garamond e marfim Ouro Real; títulos e nomes de habilidades usam Almendra e dourado.
+- Mantida a paleta semântica: valores em branco quente, Poder da Habilidade em lilás, Vida vermelha e Energia azul.
+- Versão PATCH: 2.18.8 → 2.18.9.
+
 ## 2.18.8 — paleta Ouro Real e tipografia Almendra + Cormorant Garamond (29/11/2026)
 
 - Aplicada a paleta Ouro Real à interface HTML: títulos em ouro, textos em marfim, valores em branco quente e Poder da Habilidade em lilás.

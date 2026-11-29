@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.18.8  
-**Atualizado em:** 29/11/2026 — paleta Ouro Real e tipografia Almendra + Cormorant Garamond.
+**Versão do código-base consultado:** 2.18.9  
+**Atualizado em:** 29/11/2026 — aumento da legibilidade das descrições.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -128,3 +128,10 @@
 - **Implementado:** paleta Ouro Real aplicada à interface HTML: ouro #F5D58A em títulos/categorias, marfim #E8DCC8 em textos, branco quente #FFF0C9 em valores, lilás #C9A7F5 em Poder da Habilidade, vermelho em Vida e azul em Energia, com divisórias em ouro envelhecido #A77A3D.
 - **Implementado:** Almendra em títulos e cabeçalhos; Cormorant Garamond em textos, atributos, descrições e valores. Fontes carregadas via Google Fonts, com fallbacks serifados se o serviço estiver indisponível.
 - **Mantido:** molduras, layout, regras de gameplay e cálculos.
+
+## 12. Legibilidade das descrições e auditoria de cores
+
+- **Implementado:** descrições gerais de cartas, habilidades, equipamentos e painéis informativos em Cormorant Garamond, 14–16 px, cor marfim #E8DCC8 e entrelinha 1.5.
+- **Implementado:** descrições compactas de habilidades equipadas em 10–12 px para respeitar a largura reduzida de cada slot.
+- **Verificado visualmente no Android (captura enviada):** títulos/categorias dourados #F5D58A, textos marfim, valores branco quente #FFF0C9, Poder da Habilidade lilás #C9A7F5, Vida vermelha e Energia azul.
+- **Mantido:** fontes Almendra e Cormorant Garamond, layout e regras de gameplay.

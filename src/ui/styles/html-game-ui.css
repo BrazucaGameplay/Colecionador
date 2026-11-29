@@ -2084,3 +2084,48 @@
 }
 .html-game-ui__vital-label { color: #F5D58A; }
 .html-game-ui__vital-value { color: #FFF0C9; }
+
+
+/* Descrições: tamanho reforçado para leitura no Android e cores da paleta Ouro Real. */
+.html-game-ui__info-description,
+.html-game-ui__waifu-equip-description,
+.html-game-ui__card-description,
+.html-game-ui__card-back-item,
+.html-game-ui__card-back-item strong,
+.html-game-ui__card-back-section-title,
+.html-game-ui__card-back-quantity,
+.html-game-ui__card-stats,
+.html-game-ui__card-no-stats,
+.html-game-ui__card-error {
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-size: clamp(14px, 3.1vw, 16px);
+  line-height: 1.5;
+  color: #E8DCC8;
+}
+.html-game-ui__waifu-equip-ability-description {
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-size: clamp(10px, 2.4vw, 12px);
+  line-height: 1.35;
+  color: #E8DCC8;
+}
+.html-game-ui__waifu-equip-ability-name,
+.html-game-ui__card-back-section-title,
+.html-game-ui__card-detail-title,
+.html-game-ui__card-back-subtitle {
+  font-family: "Almendra", Georgia, serif;
+  color: #F5D58A;
+}
+.html-game-ui__card-description,
+.html-game-ui__info-description,
+.html-game-ui__waifu-equip-description {
+  color: #E8DCC8;
+}
+@media (max-width: 390px) {
+  .html-game-ui__info-description,
+  .html-game-ui__waifu-equip-description,
+  .html-game-ui__card-description,
+  .html-game-ui__card-back-item,
+  .html-game-ui__card-stats {
+    font-size: 14px;
+  }
+}

@@ -473,8 +473,8 @@ test('gestos horizontais dos painéis e cartas usam limiar mais sensível', () =
 
 test('descrições usam fonte legível e o título do verso não colide com o subtítulo', () => {
   const css = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
-  const layout = css.slice(css.lastIndexOf('/* Tipografia unificada das descrições'));
-  assert.match(layout, /\.html-game-ui__card-description,[\s\S]*?font-size:\s*clamp\(12px,\s*2\.7vw,\s*14px\)/);
+  const layout = css.slice(css.lastIndexOf('/* Descrições: tamanho reforçado'));
+  assert.match(layout, /\.html-game-ui__card-description,[\s\S]*?font-size:\s*clamp\(14px,\s*3\.1vw,\s*16px\)/);
   assert.match(layout, /\.html-game-ui__card-detail-title\s*\{[^}]*flex:\s*0 0 auto/s);
   assert.match(layout, /\.html-game-ui__card-detail-title\s*\{[^}]*line-height:\s*1\.35/s);
   assert.match(layout, /\.html-game-ui__card-back-subtitle\s*\{[^}]*margin:\s*0 0 3px/s);
