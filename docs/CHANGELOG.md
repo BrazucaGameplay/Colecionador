@@ -1,3 +1,8 @@
+## 2.18.5 — remover registro provisório obsoleto (29/11/2026)
+
+- Removida a entrada provisória anterior que descrevia coeficientes neutros e compatibilidade com saves antigos, substituída pela implementação final 2.18.0.
+- Versão PATCH: 2.18.4 → 2.18.5.
+
 ## 2.18.4 — corrigir cenários de teste de dano recebido (29/11/2026)
 
 - Separadas as expectativas de Vida máxima padrão e Vida máxima com Vitalidade no teste de combate de monstros.
@@ -28,15 +33,6 @@
 - Mantidos três pontos por nível e passivas das waifus como modificadores dos status efetivos.
 - Adicionados testes para conversões, multiplicador de habilidade, passivas e alocação.
 - Versão MINOR: 2.17.0 → 2.18.0.
-
-## Em desenvolvimento — estrutura de atributos do jogador (29/11/2026)
-
-- Introduzidos os quatro atributos evolutivos: Força, Vitalidade, Agilidade e Poder Interno.
-- Separados pontos distribuídos, status-base legados e status efetivos com passivas das waifus.
-- Adicionado Poder da Habilidade com multiplicador inicial 1.0 (100%), aplicado ao dano das habilidades automáticas.
-- Coeficientes por ponto permanecem neutros nesta etapa; nenhum balanceamento foi presumido.
-- Saves antigos preservam os status existentes e iniciam os novos atributos em zero.
-- Mantidos três pontos por nível e aliases temporários para chamadas antigas de alocação.
 
 ## 2.17.0 — legibilidade e hierarquia das descrições (29/11/2026)
 
