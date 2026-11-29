@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.15.11  
-**Atualizado em:** 29/11/2026 — confirmação do canal alfa nas cinco molduras WebP, composição nativa e ajuste do teste visual.
+**Versão do código-base consultado:** 2.15.12  
+**Atualizado em:** 29/11/2026 — ajuste da área útil da coleção para encaixar as três colunas dentro da moldura do painel.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -79,7 +79,7 @@
 
 ## 9. Próximas prioridades
 
-1. Validar no Android o painel exclusivo, a visibilidade integral da arte dentro das molduras e a posição dos contadores abaixo das cartas.
+1. Validar no Android o encaixe das três colunas dentro da moldura do painel, a visibilidade integral das cartas e a posição dos contadores.
 2. Confirmar o workflow e a publicação do commit atual.
 3. Revisar a configuração de descarte de IP no projeto PostHog realmente usado pela produção e concluir a avaliação LGPD.
 4. Gerar e validar APK antes da publicação na Google Play.

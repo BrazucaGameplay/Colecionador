@@ -1633,7 +1633,7 @@
 .html-game-ui__panel--waifus .html-game-ui__panel-art { object-fit: fill; }
 .html-game-ui__panel--waifus .html-game-ui__close { top: 5.5%; right: 5%; width: clamp(38px, 9%, 58px); }
 .html-game-ui__panel--waifus .html-game-ui__panel-back { bottom: 5.2%; }
-.html-game-ui__panel--waifus .html-game-ui__card-gallery-host { inset: 13% 7% 13%; }
+.html-game-ui__panel--waifus .html-game-ui__card-gallery-host { inset: 13% 11% 13%; }
 .html-game-ui__panel--waifus .html-game-ui__card-grid {
   height: 100%;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1663,5 +1663,5 @@
   line-height: 20px; text-align: center; text-shadow: 0 1px 2px #260509, 0 0 5px #260509;
 }
 @media (max-height: 760px) {
-  .html-game-ui__panel--waifus .html-game-ui__card-gallery-host { inset: 12% 7% 12%; }
+  .html-game-ui__panel--waifus .html-game-ui__card-gallery-host { inset: 12% 11% 12%; }
 }

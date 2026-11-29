@@ -373,7 +373,8 @@ test('coleção waifu usa painel dedicado e molduras WebP com alfa nativo', () =
   const css = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
   const layout = css.slice(css.lastIndexOf('/* Coleção de waifus — painel exclusivo'));
   assert.ok(layout.includes('width: min(680px'));
-  assert.ok(layout.includes('inset: 13% 7% 13%'));
+  assert.ok(layout.includes('inset: 13% 11% 13%'));
+  assert.ok(layout.includes('inset: 12% 11% 12%'));
   assert.ok(layout.includes('grid-template-columns: repeat(3, minmax(0, 1fr))'));
   assert.ok(layout.includes('background: transparent'));
   assert.ok(layout.includes('position: static'));

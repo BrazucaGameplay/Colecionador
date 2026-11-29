@@ -1,3 +1,11 @@
+## 2.15.12 — ajustar encaixe da coleção no painel mobile (29/11/2026)
+
+- Recuada a área útil horizontal da grade de waifus de 7% para 11% em cada lado, mantendo três colunas e duas linhas.
+- O ajuste evita que as molduras das cartas encostem ou ultrapassem os ornamentos laterais do painel.
+- Mantidos os assets das cartas, molduras, selos, contadores, ordem e regras da coleção.
+- Atualizada a documentação para registrar a composição por alfa nativo e o novo limite de área útil.
+- Versão PATCH: 2.15.11 → 2.15.12.
+
 ## 2.15.11 — corrigir escopo da asserção visual das molduras (29/11/2026)
 
 - Ajustado o teste para procurar a classe do selo no CSS compartilhado, fora do bloco específico de layout da coleção.
