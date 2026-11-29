@@ -401,6 +401,7 @@ class HtmlPanel {
       return;
     }
     this.waifuEquipSignature = signature;
+    this.waifuAbilityButtons = [];
     this.waifuEquipSlots.replaceChildren();
     for (let index = 0; index < 3; index++) {
       const card = equipped[index];
@@ -425,7 +426,8 @@ class HtmlPanel {
             () => this.toggleManualWaifuAbility(ability.id),
             'html-game-ui__waifu-skin-toggle'
           );
-          abilityButton.dataset.abilityId = ability.id;
+          abilityButton.abilityId = ability.id;
+          this.waifuAbilityButtons.push(abilityButton);
           abilityButton.setAttribute('aria-pressed', String(active));
           abilityButton.disabled = !(abilitySystem?.canToggleManualAbility?.(ability.id) ??
             (abilitySystem?.canActivateManualAbility?.(ability.id) === true && this.game?.player?.alive !== false));
@@ -444,8 +446,8 @@ class HtmlPanel {
 
   refreshWaifuAbilityButtons() {
     const abilitySystem = this.game?.waifuAbilities;
-    for (const button of this.waifuEquipSlots.querySelectorAll('.html-game-ui__waifu-skin-toggle')) {
-      const abilityId = button.dataset.abilityId;
+    for (const button of this.waifuAbilityButtons || []) {
+      const abilityId = button.abilityId;
       const active = abilitySystem?.isManualAbilityActive?.(abilityId) === true;
       const definition = WAIFU_CATALOG.find(item => item.manualAbilities?.some(ability => ability.id === abilityId));
       const ability = definition?.manualAbilities?.find(item => item.id === abilityId);
@@ -594,7 +596,7 @@ class HtmlPanel {
     }
     this.updateBackButton();
     if (this.page === 1) this.refreshProfileData();
-    if (this.page === 2) this.refreshWaifuAbilityButtons();
+    if (this.page === 2) this.buildWaifuEquipmentPage();
   }
 
   refreshProfileData() {

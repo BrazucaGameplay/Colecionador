@@ -1,3 +1,10 @@
+## 2.13.64 — atualização segura do equipamento sem recriar o botão (28/11/2026)
+
+- Refinada a correção do painel: a atualização periódica verifica a assinatura das cartas equipadas e só reconstrói os slots quando o equipamento realmente muda.
+- O estado visual da transformação é atualizado diretamente nos botões existentes, sem depender de APIs DOM não suportadas pelo ambiente de teste.
+- A atualização periódica também detecta equipar/desequipar cartas e reconstrói os slots somente nesses casos.
+- Versão PATCH: 2.13.63 → 2.13.64.
+
 ## 2.13.63 — transformação no painel e botão persistente durante atualizações (28/11/2026)
 
 - Removido o atalho da Transformação Slime da HUD; o único controle fica abaixo da carta que concede a habilidade em Perfil → Cartas Equipadas.
