@@ -64,7 +64,7 @@ test('persiste doze referências e notifica alterações', () => {
   const house = new WaifuHouseManager({ collection, onChange: () => notifications++ });
   house.place('slime-D-1', 9);
   assert.equal(notifications, 1);
-  assert.equal(house.toSaveData().length, 10);
+  assert.equal(house.toSaveData().length, 12);
   assert.equal(house.toSaveData()[9], 'slime-D-1');
 });
 
