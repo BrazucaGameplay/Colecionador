@@ -1,3 +1,8 @@
+## 2.18.4 — corrigir cenários de teste de dano recebido (29/11/2026)
+
+- Separadas as expectativas de Vida máxima padrão e Vida máxima com Vitalidade no teste de combate de monstros.
+- Versão PATCH: 2.18.3 → 2.18.4.
+
 ## 2.18.3 — ajustar expectativa de vida com Vitalidade (29/11/2026)
 
 - Ajustada a expectativa do teste de dano para considerar a Vida máxima concedida pelos dois pontos de Vitalidade do cenário.

@@ -232,7 +232,7 @@ test('MonsterCombatSystem ataca a 2 m, respeita cooldown de 1 ataque/s e usa pen
   const combat = new MonsterCombatSystem({ player, getAttackers: () => [entry] });
 
   combat.update(0);
-  assert.equal(player.health, 119);
+  assert.equal(player.health, 99);
   assert.equal(entry.renderer.playCalls, 1);
   combat.update(999);
   assert.equal(player.health, 99);
@@ -252,7 +252,7 @@ test('dano recebido pelo jogador considera penetração sem alterar os status do
   assert.equal(blocked.applied, 0);
   const penetrated = player.takeDamage(2, 10, 1);
   assert.equal(penetrated.applied, 1);
-  assert.equal(player.health, 99);
+  assert.equal(player.health, 119);
   assert.equal(player.stats.defense, 2);
 });
 
