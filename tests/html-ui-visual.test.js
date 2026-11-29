@@ -428,7 +428,7 @@ test('Bestiário não mostra moldura externa nem nome duplicado abaixo da carta'
 test('tile do bestiário não recebe moldura retangular externa', () => {
   const css = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
   const layout = css.slice(css.lastIndexOf('/* Bestiário: somente a arte'));
-  assert.match(layout, /\.html-game-ui__panel--bestiary \.html-game-ui__card-tile\\s*\\{[^}]*border:\\s*0/s);
-  assert.match(layout, /\.html-game-ui__panel--bestiary \.html-game-ui__card-name\\s*\\{\\s*display:\\s*none/s);
-  assert.match(layout, /\.html-game-ui__card-flip\\s*\\{[^}]*font-size:\\s*0/s);
+  assert.match(layout, /\.html-game-ui__panel--bestiary \.html-game-ui__card-tile\s*\{[^}]*border:\s*0/s);
+  assert.match(layout, /\.html-game-ui__panel--bestiary \.html-game-ui__card-name\s*\{\s*display:\s*none/s);
+  assert.match(layout, /\.html-game-ui__card-flip\s*\{[^}]*font-size:\s*0/s);
 });
