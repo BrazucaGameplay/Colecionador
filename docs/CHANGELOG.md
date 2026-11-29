@@ -1,3 +1,10 @@
+## 2.16.1 — consolidar validação e compatibilidade do framework de interface (29/11/2026)
+
+- Ajustado o adaptador de layout para trabalhar com o DOM de teste e com CSSStyleDeclaration do navegador.
+- Removidos overrides antigos e redundantes da grade de waifus, mantendo o layout aprovado no registro e nas regras responsivas.
+- Ampliada a cobertura automatizada para configuração da grade.
+- Versão PATCH: 2.16.0 → 2.16.1.
+
 ## 2.16.0 — centralizar estrutura de painéis e arranjo de cartas (29/11/2026)
 
 - Criado registro único de painéis para definir rótulo acessível, classe visual, moldura, controles e área útil.
