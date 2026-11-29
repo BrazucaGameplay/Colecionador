@@ -1,3 +1,12 @@
+## 2.13.65 — correção do registro dos atlas legados da Skin 1 (28/11/2026)
+
+- Corrigido o carregador da Skin 1 para interpretar as dimensões declaradas em cada JSON legado (quadros 128 × 128), validar os limites do atlas e registrar as oito direções sem exigir dimensões fixas da Skin 2.
+- Mantido o registro da Skin 2 pelo formato Grab3D (quadros 384 × 384, oito direções e 12 quadros por direção).
+- Reforçado o teste de integração para associar cada animação ao JSON exato do seu atlas e conferir os oito conjuntos direcionais, evitando associação ambígua por quantidade de quadros.
+- Documentado o suporte aos dois formatos de atlas e corrigida a descrição do único controle de transformação, que permanece em Perfil → Cartas Equipadas (não na HUD).
+- Nenhuma alteração em assets binários, spawn, população máxima, distribuição, combate ou regras de habilidades.
+- Versão PATCH: 2.13.64 → 2.13.65.
+
 ## 2.13.64 — atualização segura do equipamento sem recriar o botão (28/11/2026)
 
 - Refinada a correção do painel: a atualização periódica verifica a assinatura das cartas equipadas e só reconstrói os slots quando o equipamento realmente muda.

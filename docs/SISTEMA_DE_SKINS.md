@@ -17,7 +17,7 @@ Os metadados mantêm um pivô único por atlas. Não há escala, pivô ou normal
 - `src/data/characters/CharacterSkinCatalog.js`: catálogo, retrato e quatro arquivos por skin.
 - `src/data/characters/CharacterAnimationCatalog.js`: comportamento dos quatro estados.
 - `SkinManager.js`: valida os assets e aplica a skin solicitada pelo sistema de habilidades; não concede nem controla a habilidade.
-- `CharacterSpriteAssetLoader.js`: carrega os PNGs/JSONs, registra os quadros e cria oito animações direcionais por estado.
+- `CharacterSpriteAssetLoader.js`: carrega os PNGs/JSONs e registra os dois contratos de atlas: formato legado da Skin 01 (dimensões de quadro/atlas declaradas no JSON, atualmente quadros de 128 × 128) e formato Grab3D da Skin 02 (quadros de 384 × 384). Cria oito animações direcionais por estado.
 - `CharacterSpriteRenderer.js`: apresenta a animação atual com escala base única e pivô definido pelo atlas.
 - `Game.js`: conecta seleção, renderer e persistência.
 - `HtmlGameUI.js`: exibe retratos e páginas do perfil.
@@ -40,7 +40,7 @@ public/assets/characters/sprites/
     morte.png / .json
 ```
 
-Os nomes dos atlas são definidos no catálogo e correspondem aos arquivos presentes. O carregador interpreta diretamente o formato exportado pelo Grab3D; o registro mantém as oito direções e os 12 quadros de cada sequência.
+Os nomes dos atlas são definidos no catálogo e correspondem aos arquivos presentes. O carregador identifica o formato Grab3D pelos metadados do export e valida suas oito direções com 12 quadros por sequência. Para a Skin 01, interpreta o formato legado: dimensões de quadro e atlas, quantidade de quadros e direções são lidas do JSON, sem impor as dimensões do Grab3D. Os atlas legados atuais usam quadros de 128 × 128.
 
 ## Seleção e persistência
 
@@ -80,7 +80,7 @@ A skin só pode ser selecionada quando o catálogo a marca como pronta, os quatr
 - A transição é confirmada em duas fases: o sistema calcula a aparência pretendida, solicita a aplicação ao `SkinManager`/renderer e só então confirma o conjunto de habilidades e notifica a persistência. Recusa ou exceção não altera o estado confirmado.
 - Se um atlas ainda não estiver disponível durante a restauração, os IDs salvos permanecem em memória e não são sobrescritos. O sistema mantém uma sincronização pendente e tenta novamente após o carregamento; a carta ausente do equipamento só é removida do estado persistido depois que a Skin 1 for aplicada.
 - O botão é bloqueado quando o protagonista está morto. O renderer preserva a ação lógica ativa, inclusive `dying`, ao trocar o atlas; o bloqueio impede que o jogador inicie uma transformação durante a morte.
-- O atalho de ativação fica na HUD, próximo ao retrato, e só aparece enquanto uma carta equipada concede uma habilidade de forma. O controle no espaço da carta permanece disponível no Perfil e usa o nome declarado em `ability.name`.
+- O único controle de ativação fica abaixo da carta que concede a habilidade de forma em Perfil → Cartas Equipadas e usa o nome declarado em `ability.name`. Não existe atalho de transformação na HUD.
 - Não há cooldown para a transformação: ela permanece ativa até o jogador desativá-la manualmente ou a carta deixar de estar equipada.
 - A habilidade automática Gosma Azul permanece independente, com projétil, dano e cooldown próprios. A UI não seleciona skins diretamente.
 

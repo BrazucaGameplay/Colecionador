@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.13.64  
-**Atualizado em:** 28/11/2026 — correção da transformação no painel de cartas.
+**Versão do código-base consultado:** 2.13.65  
+**Atualizado em:** 28/11/2026 — correção do registro dos atlas legados da Skin 1 e atualização do contrato de skins.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -38,12 +38,14 @@
 - **Implementado:** cenas Boot, Preload, Menu, Game e GameUI.
 - **Implementado:** sistemas separados para mundo, navegação, câmera, input, movimento, combate, progressão, monstros, waifus, persistência e renderização.
 - **Implementado:** `WaifuAbilitySystem` calcula a aparência pretendida e confirma o estado somente após `syncAppearance()`; `SkinManager` valida/aplica a seleção; `CharacterSpriteRenderer` troca atlas preservando a ação corrente.
+- **Implementado:** `CharacterSpriteAssetLoader` registra os atlas legados da Skin 1 conforme dimensões declaradas nos JSONs (128 × 128) e os atlas Grab3D da Skin 2 conforme seu contrato (384 × 384), sem misturar os formatos.
 - **Implementado:** uma constante `DEFAULT_CHARACTER_SKIN` define a aparência básica. O catálogo da Donzela Slime declara `kind: 'form'` e apenas `skinId`.
 - **Implementado:** monitoramento de exceções PostHog; autocapture, pageviews automáticos e gravação de sessões permanecem desativados.
 
 ## 5. Assets
 
 - **Implementado:** duas skins de protagonista em `public/assets/characters/sprites/skin_01` e `skin_2`, cada uma com atlas PNG/JSON para parado, corrida, combate e morte.
+- **Implementado:** Skin 1 preserva atlas legados com quadros de 128 × 128; Skin 2 usa atlas Grab3D de 4608 × 3072, com quadros de 384 × 384, oito direções e 12 quadros por direção. O carregador trata os formatos separadamente.
 - **Implementado e validado anteriormente em Android:** quatro animações da Skin 2, oito direções e 12 quadros por direção; essa validação de arte/animação não substitui a validação da nova integração da habilidade.
 - **Implementado:** retratos WebP `perfilSkin1.webp` nas duas pastas de skin.
 - **Implementado:** assets do Slime em `public/assets/monsters`, carta da Donzela Slime em `public/assets/cards/waifus` e assets do mundo/UI em `public/assets`.
@@ -53,14 +55,14 @@
 
 - **Implementado:** HUD Phaser e interface HTML/CSS para Perfil, menu, coleção, bestiário e equipamento.
 - **Implementado:** Perfil com páginas Personagem, Status e Equipamento de Cartas; seleção de carta adquirida pelo Bestiário.
-- **Implementado:** botão da Transformação Slime abaixo da carta Donzela Slime no painel Perfil → Cartas Equipadas, com nome vindo de `ability.name`; não existe atalho duplicado na HUD.
+- **Implementado:** único botão da Transformação Slime abaixo da carta Donzela Slime no painel Perfil → Cartas Equipadas, com nome vindo de `ability.name`; não existe atalho de transformação na HUD.
 - **Implementado:** o botão mantém o mesmo elemento e listener durante as atualizações periódicas da HUD; texto, estado ativo e bloqueio por morte são atualizados sem desmontá-lo.
 - **Pendente de validação física:** conferir no Android a posição final, toque, ativação/desativação, persistência, restauração e desequipamento durante movimento e combate.
 
 ## 7. Build e publicação
 
 - **Implementado:** scripts npm de teste e build Vite; workflow GitHub Actions para validação, testes, build e publicação no GitHub Pages.
-- **Pendente de confirmação:** resultado do workflow correspondente ao commit 2.13.61 e confirmação do artefato publicado.
+- **Pendente de confirmação:** execução do workflow disparado pela versão 2.13.65, resultado dos testes/build e confirmação da publicação correspondente ao commit que contém esta versão. A existência dos commits anteriores não comprova deploy.
 - **Pendente:** build Android/APK e validação de instalação.
 
 ## 8. Privacidade e dados

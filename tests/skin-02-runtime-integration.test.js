@@ -24,6 +24,7 @@ test('as duas skins usam o mesmo nome e formato WebP para os retratos do Perfil'
 test('Skin 01 registra os quatro atlas legados 128x128 e fica selecionável no runtime', async () => {
   const skinDirectory = path.join(root, 'public/assets/characters/sprites/skin_01');
   const metadataByKey = new Map();
+  const metadataByAnimation = new Map();
   const textureByKey = new Map();
   const createdAnimations = new Map();
   for (const [animation, basename] of Object.entries(CHARACTER_SKINS.skin_01.animations)) {
@@ -31,6 +32,7 @@ test('Skin 01 registra os quatro atlas legados 128x128 e fica selecionável no r
     const metadata = JSON.parse(await readFile(path.join(skinDirectory, basename + '.json'), 'utf8'));
     assert.deepEqual(metadata.frameSize, { width: 128, height: 128 });
     metadataByKey.set(key + '-meta', metadata);
+    metadataByAnimation.set(animation, metadata);
     textureByKey.set(key, {
       frames: new Set(),
       has(name) { return this.frames.has(name); },
@@ -50,9 +52,20 @@ test('Skin 01 registra os quatro atlas legados 128x128 e fica selecionável no r
   registerPlayerSpriteAnimations(scene);
   assert.ok(scene.characterAnimationsBySkin.has('skin_01'));
   assert.equal(createdAnimations.size, 32);
-  for (const config of createdAnimations.values()) {
-    const metadata = [...metadataByKey.values()].find(item => item.frameCount === config.frames.length);
-    assert.ok(metadata, 'animação deve usar a contagem declarada no atlas');
+  for (const [animation, metadata] of metadataByAnimation) {
+    const atlasKey = 'character-animation-' + animation;
+    for (let direction = 0; direction < (metadata.directionCount || 8); direction++) {
+      const config = createdAnimations.get(atlasKey + '-d' + direction);
+      assert.ok(config, 'animação ausente: ' + animation + ' direção ' + direction);
+      assert.equal(config.frames.length, metadata.frameCount, animation + ' direção ' + direction);
+      const expectedFrames = metadata.frames
+        .filter(record => Number(record.direction) === direction)
+        .map(record => Number(record.frame))
+        .sort((a, b) => a - b)
+        .map(frameIndex => 'd' + direction + '-f' + frameIndex);
+      assert.deepEqual(config.frames.map(frame => frame.frame), expectedFrames,
+        'quadros devem pertencer ao JSON correto: ' + animation + ' direção ' + direction);
+    }
   }
   const manager = new SkinManager({
     selectedSkin: 'skin_2',
