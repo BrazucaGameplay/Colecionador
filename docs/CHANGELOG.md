@@ -1,3 +1,8 @@
+## 2.18.3 — ajustar expectativa de vida com Vitalidade (29/11/2026)
+
+- Ajustada a expectativa do teste de dano para considerar a Vida máxima concedida pelos dois pontos de Vitalidade do cenário.
+- Versão PATCH: 2.18.2 → 2.18.3.
+
 ## 2.18.2 — alinhar testes ao modelo atual do jogador (29/11/2026)
 
 - Atualizados os testes de combate e passivas para configurar Vitalidade e verificar atributos atuais, sem depender do formato antigo de saves.
