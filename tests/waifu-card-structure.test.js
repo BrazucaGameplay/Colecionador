@@ -106,3 +106,17 @@ test('as cinco molduras WebP têm canal alfa real e transparência declarada', (
     assert.ok(height > 0 && Math.abs(width / height - 2 / 3) < 0.01, file + ': proporção 2:3');
   }
 });
+
+
+test('composição da carta sobrepõe moldura à arte centralizada sem exigir janela alfa', () => {
+  const css = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
+  const art = css.match(/\.html-game-ui__waifu-card-art > \.html-game-ui__card-image,[\s\S]*?\{([^}]*)\}/)?.[1] || '';
+  const frame = css.match(/\.html-game-ui__waifu-card-frame\s*\{([^}]*)\}/)?.[1] || '';
+  assert.match(art, /object-fit:\s*cover/);
+  assert.match(art, /object-position:\s*center/);
+  assert.match(art, /z-index:\s*0/);
+  assert.match(frame, /position:\s*absolute/);
+  assert.match(frame, /inset:\s*0/);
+  assert.match(frame, /object-fit:\s*fill/);
+  assert.match(frame, /z-index:\s*1/);
+});
