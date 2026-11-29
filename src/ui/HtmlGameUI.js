@@ -1,6 +1,8 @@
 import { CHARACTER_SKINS, DEFAULT_CHARACTER_SKIN } from '../data/characters/CharacterSkinCatalog.js';
 import CardGallery from './cards/CardGallery.js';
 import PanelNavigationHistory from './PanelNavigationHistory.js';
+import { getPanelDefinition } from './core/PanelRegistry.js';
+import { createPanelFrame } from './frames/PanelFrame.js';
 import { STAT_UPGRADES } from '../entities/Player.js';
 
 const BASE = import.meta.env?.BASE_URL ?? '/';
@@ -9,10 +11,6 @@ import { WAIFU_CATALOG } from '../data/waifus/catalog.js';
 import { createWaifuCardArt } from '../rendering/cards/WaifuCardLayers.js';
 const WAIFU_CARD_ASSETS = Object.freeze(Object.fromEntries(WAIFU_CATALOG.map(card => [card.id, card.cardAsset])));
 const UI = Object.freeze({
-  vertical: asset('assets/ui/panels/painel_vertical_900x1350_transparente.webp'),
-  waifuCollection: asset('assets/ui/panels/Meta_AI_painel_vermelho_dourado_1440x2160_20261129_115246.webp'),
-  wide: asset('assets/ui/panels/perfil_moldura_fundo_vermelho.webp'),
-  menuWide: asset('assets/ui/panels/menu_principal_moldura_completa.svg'),
   close: asset('assets/ui/buttons/fechar_circular.svg'),
   button200: asset('assets/ui/buttons/botao_sem_ornamento_central_200x100.webp'),
   button300: asset('assets/ui/buttons/botao_sem_ornamento_central_300x100.webp'),
@@ -147,6 +145,7 @@ export default class HtmlGameUI {
   }
 
   openPanel(key, { pushHistory = true, waifuSlot = null, page = 0 } = {}) {
+    getPanelDefinition(key);
     const previousPanel = this.activePanel;
     const previousKey = previousPanel?.key;
     if (pushHistory && previousPanel && previousKey !== key) {
@@ -207,44 +206,18 @@ class HtmlPanel {
     this.key = key;
     this.waifuSlot = waifuSlot;
     this.page = page;
-    this.node = element('section', 'html-game-ui__panel ' + (key === 'profile' ? 'html-game-ui__panel--vertical' : key === 'bestiary' ? 'html-game-ui__panel--bestiary' : key === 'waifus' ? 'html-game-ui__panel--bestiary html-game-ui__panel--waifus' : key === 'menu' ? 'html-game-ui__panel--wide html-game-ui__panel--menu' : 'html-game-ui__panel--wide'));
-    this.node.setAttribute('role', 'dialog');
-    this.node.setAttribute('aria-modal', 'true');
-    this.node.setAttribute('aria-label', key === 'profile' ? 'Perfil do personagem' : key === 'menu' ? 'Menu principal' : (INFO[key]?.[0] || 'Painel'));
-    this.node.addEventListener('pointerdown', event => event.stopPropagation());
-    this.art = element('img', 'html-game-ui__panel-art');
-    this.art.src = key === 'waifus' ? UI.waifuCollection : key === 'profile' || key === 'bestiary' ? UI.vertical : key === 'menu' ? UI.menuWide : UI.wide;
-    this.art.alt = '';
-    this.art.draggable = false;
-    this.node.append(this.art);
-
-    this.closeButton = null;
-    if (key !== 'profile') {
-      this.closeButton = element('button', 'html-game-ui__close');
-      this.closeButton.type = 'button';
-      this.closeButton.setAttribute('aria-label', 'Fechar painel');
-      const closeImg = element('img');
-      closeImg.src = UI.close;
-      closeImg.alt = '';
-      this.closeButton.append(closeImg);
-      this.closeButton.addEventListener('click', event => {
-        event.preventDefault();
-        event.stopPropagation();
-        owner.closePanel();
-      });
-    }
-    this.backButton = element('button', 'html-game-ui__panel-back', '‹');
-    this.backButton.type = 'button';
-    this.backButton.setAttribute('aria-label', 'Voltar');
-    this.backButton.addEventListener('click', event => {
-      event.preventDefault();
-      event.stopPropagation();
-      this.handleBack();
+    this.definition = getPanelDefinition(key);
+    const frame = createPanelFrame({
+      key,
+      definition: this.definition,
+      onClose: () => owner.closePanel(),
+      onBack: () => this.handleBack()
     });
-    if (this.closeButton) this.node.append(this.closeButton);
-    this.node.append(this.backButton);
-    this.content = element('div', 'html-game-ui__panel-content');
-    this.node.append(this.content);
+    this.node = frame.node;
+    this.art = frame.art;
+    this.closeButton = frame.closeButton;
+    this.backButton = frame.backButton;
+    this.content = frame.content;
     if (key === 'profile') this.buildProfile(skin);
     else if (key === 'menu') this.buildMenu();
     else this.buildInfo();
