@@ -1,3 +1,14 @@
+## 2.19.0 — Casa com dez espaços individuais para cartas waifu (29/11/2026)
+
+- Implementado `WaifuHouseManager` com dez posições fixas desde o início, armazenando referências `instanceId` da coleção principal.
+- Cada posição recebe uma instância individual; cópias da mesma waifu são permitidas quando possuem identificadores distintos.
+- Implementadas adição, retirada, substituição e movimentação/troca de cartas entre posições.
+- A Casa não duplica nem remove cartas da coleção; equipamento e armazenamento continuam referenciando as mesmas instâncias.
+- Persistidas as dez referências no progresso do jogador e reconciliadas referências inexistentes/duplicadas ao carregar ou atualizar a coleção.
+- Criado painel responsivo integrado ao menu, com artes, molduras e selos de qualidade existentes, seletor de cartas individuais e ações por espaço.
+- Adicionados testes unitários para capacidade, propriedade, unicidade, cópias, substituição, retirada, movimentação, reconciliação e persistência.
+- Versão MINOR: 2.18.10 → 2.19.0.
+
 ## 2.18.9 — aumento de legibilidade das descrições (29/11/2026)
 
 - Aumentado o tamanho das descrições de cartas, habilidades, informações e equipamentos para 14–16 px em telas móveis.

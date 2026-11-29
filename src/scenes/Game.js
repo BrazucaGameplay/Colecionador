@@ -14,6 +14,7 @@ import SaveManager from '../systems/persistence/SaveManager.js';
 import GameSystemsBootstrap from '../core/lifecycle/GameSystemsBootstrap.js';
 import WaifuEquipmentManager from '../systems/waifus/WaifuEquipmentManager.js';
 import WaifuAbilitySystem from '../systems/waifus/WaifuAbilitySystem.js';
+import WaifuHouseManager from '../systems/waifus/WaifuHouseManager.js';
 import { getWaifuDefinition } from '../data/waifus/catalog.js';
 
 // Teste de escala: ilha circular com 4096 px de diâmetro.
@@ -43,6 +44,12 @@ export default class Game extends Phaser.Scene {
         if (reconciliation?.synchronized === false) return;
         if (!reconciliation?.changed) this.persistProgress();
       }
+    });
+
+    this.waifuHouse = new WaifuHouseManager({
+      collection: this.waifuCollection,
+      slots: this.savedProgress.waifuHouseSlots,
+      onChange: () => this.persistProgress()
     });
 
     this.worldBootstrap = new WorldBootstrap(this);
@@ -104,6 +111,7 @@ export default class Game extends Phaser.Scene {
           });
           this.waifuCollection.push(acquisition);
           this.waifuEquipment?.setCollection(this.waifuCollection);
+          this.waifuHouse?.setCollection(this.waifuCollection);
           this.events.emit('waifu:acquired', acquisition);
         }
         this.persistProgress();
@@ -148,7 +156,7 @@ export default class Game extends Phaser.Scene {
 
   persistProgress() {
     if (!this.player || !this.saveManager) return false;
-    return this.saveManager.save({score:this.score,player:this.player.toSaveData(),waifus:this.waifuCollection || [],equippedWaifuIds:this.waifuEquipment?.toSaveData() || [],activeWaifuSkinIds:this.waifuAbilities?.getActiveSkinIds() || []});
+    return this.saveManager.save({score:this.score,player:this.player.toSaveData(),waifus:this.waifuCollection || [],equippedWaifuIds:this.waifuEquipment?.toSaveData() || [],waifuHouseSlots:this.waifuHouse?.toSaveData() || Array(10).fill(null),activeWaifuSkinIds:this.waifuAbilities?.getActiveSkinIds() || []});
   }
 
   update(time, delta = 16.67) {
@@ -198,6 +206,7 @@ export default class Game extends Phaser.Scene {
     this.gameSystemsBootstrap?.destroy();
     this.waifuAbilities?.destroy(); this.waifuAbilities = null;
     this.waifuEquipment?.destroy(); this.waifuEquipment = null;
+    this.waifuHouse?.destroy(); this.waifuHouse = null;
     this.gameSystemsBootstrap = null;
     this.saveManager = null;
     this.skinManager?.destroy();

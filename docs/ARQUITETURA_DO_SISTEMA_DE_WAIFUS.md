@@ -48,9 +48,14 @@ A Donzela Slime mantém Skin 2 no campo `skin`, com ID `slime-skin-transformatio
 - **Combinações:** cinco raridades × cinco qualidades = 25 combinações possíveis. A Donzela Slime tem raridade fixa Comum (N); sua qualidade continua sendo sorteada pela tabela de drop atual.
 - **Nível:** independente de raridade e qualidade. Não há escalonamento de passivas por raridade/qualidade sem regra aprovada.
 
+## Casa e armazenamento de instâncias
+
+`WaifuHouseManager` mantém dez posições disponíveis desde o início. Cada posição armazena somente o `instanceId` de uma carta já pertencente à coleção principal; os dados da carta não são copiados. Cópias da mesma espécie podem ocupar posições distintas quando são instâncias diferentes. O manager valida propriedade, unicidade e limites, e oferece adição/substituição, retirada e movimentação/troca. A Casa não altera os três slots de equipamento: coleção, armazenamento e equipamento mantêm referências à mesma instância. As dez referências são persistidas em `waifuHouseSlots`.
+
 ## Arquivos centrais
 - `src/data/waifus/catalog.js`: contrato e dados das cartas.
 - `src/systems/waifus/WaifuEquipmentManager.js`: equipamento e persistência.
+- `src/systems/waifus/WaifuHouseManager.js`: dez posições de armazenamento e validação de instâncias.
 - `src/systems/waifus/WaifuAbilitySystem.js`: habilidade automática, agregação passiva e controle da skin.
 - `src/entities/Player.js`: atributos-base e efetivos.
 - `src/ui/HtmlGameUI.js` e `src/ui/cards/CardGallery.js`: coleção de cartas adquiridas e detalhe frente/verso compartilhado com o Bestiário.

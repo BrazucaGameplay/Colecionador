@@ -77,7 +77,11 @@ Para a coleção de waifus:
 
 Para outras galerias, usar a grade responsiva compartilhada e permitir que o conteúdo excedente role dentro da área útil da moldura.
 
-## 6. Ferramentas e dependências
+## 6. Painel Casa
+
+O painel Casa é conteúdo do `HtmlGameUI`, registrado no `PanelRegistry` e renderizado dentro de `PanelFrame`. Apresenta dez posições individuais. A seleção usa as instâncias da coleção principal e reutiliza `WaifuCardLayers` para arte, moldura e selo de qualidade. A interface oferece adicionar, retirar, substituir e mover/trocar posições; não mantém cópias de dados nem implementa regras de domínio. A disposição usa CSS Grid responsivo: cinco colunas por duas linhas em telas largas e duas colunas por cinco linhas em telas estreitas.
+
+## 7. Ferramentas e dependências
 
 O layout atual usa recursos nativos de HTML/CSS (Grid, Flexbox e container queries). Nenhuma biblioteca adicional é necessária para o arranjo dos painéis.
 
@@ -85,7 +89,7 @@ Phaser Editor é ferramenta opcional de autoria visual para cenas Phaser; não s
 
 Não introduzir dependências de interface ou ferramentas de empacotamento no runtime sem requisito medido e aprovado.
 
-## 7. Validação
+## 8. Validação
 
 Executar antes de integrar:
 - `npm test`;
