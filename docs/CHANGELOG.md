@@ -1,3 +1,10 @@
+## 2.13.62 — alinhamento da HUD e correção da expectativa visual (28/11/2026)
+
+- Alinhado verticalmente o atalho de transformação ao centro do retrato, usando a mesma geometria responsiva do HUD; evita sobrepor as barras inferiores.
+- O fallback do retrato consulta `DEFAULT_CHARACTER_SKIN`, sem repetir o ID literal da skin padrão.
+- Corrigida a expectativa do teste de UI para respeitar a capitalização original de `ability.name`.
+- Versão PATCH: 2.13.61 → 2.13.62.
+
 ## 2.13.61 — aparência derivada do estado da habilidade de forma (28/11/2026)
 
 - Centralizada a transição visual em `WaifuAbilitySystem.syncAppearance()`: ativação, desativação, reconciliação de equipamento e restauração calculam a aparência desejada pelo conjunto de habilidades de forma.

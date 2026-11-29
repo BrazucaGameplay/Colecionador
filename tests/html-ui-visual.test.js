@@ -118,7 +118,7 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
     assert.equal(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-skin-ability-name'), null);
     assert.equal(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-skin-ability-description'), null);
     assert.equal(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-skin-ability-bonus'), null);
-    assert.equal(skinToggle.children.at(-1).textContent, 'ATIVAR TRANSFORMAÇÃO SLIME');
+    assert.equal(skinToggle.children.at(-1).textContent, 'ATIVAR Transformação Slime');
     ui.refresh();
     assert.equal(ui.abilityShortcutButton.hidden, false, 'atalho aparece na HUD enquanto a carta está equipada');
     assert.equal(ui.abilityShortcutButton.textContent, 'Transformação Slime');

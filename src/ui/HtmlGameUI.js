@@ -1,4 +1,4 @@
-import { CHARACTER_SKINS } from '../data/characters/CharacterSkinCatalog.js';
+import { CHARACTER_SKINS, DEFAULT_CHARACTER_SKIN } from '../data/characters/CharacterSkinCatalog.js';
 import CardGallery from './cards/CardGallery.js';
 import PanelNavigationHistory from './PanelNavigationHistory.js';
 import { STAT_UPGRADES } from '../entities/Player.js';
@@ -114,7 +114,7 @@ export default class HtmlGameUI {
   }
 
   getSelectedSkin() {
-    return this.gameScene?.skinManager?.getSelectedDefinition?.() || CHARACTER_SKINS.skin_01;
+    return this.gameScene?.skinManager?.getSelectedDefinition?.() || CHARACTER_SKINS[DEFAULT_CHARACTER_SKIN];
   }
 
   refresh() {
@@ -173,7 +173,9 @@ export default class HtmlGameUI {
     const height = this.scene.scale.height;
     const barWidth = Math.min(220, width * 0.58);
     const barHeight = barWidth * 201 / 600;
-    this.portraitButton.style.bottom = Math.max(0, barHeight + 12) + 'px';
+    const portraitBottom = Math.max(0, barHeight + 12);
+    this.portraitButton.style.bottom = portraitBottom + 'px';
+    if (this.abilityShortcutButton) this.abilityShortcutButton.style.bottom = Math.max(0, portraitBottom + 29) + 'px';
   }
 
   isUiPointer(x, y) {
@@ -187,7 +189,7 @@ export default class HtmlGameUI {
     if (Math.abs(x - width / 2) <= 40 && Math.abs(y - centerY) <= 52) return true;
     if (!this.abilityShortcutButton?.hidden) {
       const left = Math.max(8, width / 2 - 154);
-      const top = height - 38 - 38;
+      const top = centerY - 19;
       if (x >= left && x <= left + 112 && y >= top && y <= top + 38) return true;
     }
     return false;

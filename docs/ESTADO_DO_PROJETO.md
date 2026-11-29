@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.13.61  
-**Atualizado em:** 28/11/2026 — centralização da aparência das habilidades de forma e atalho da transformação na HUD.
+**Versão do código-base consultado:** 2.13.62  
+**Atualizado em:** 28/11/2026 — refinamento do atalho da transformação na HUD.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -54,7 +54,7 @@
 - **Implementado:** HUD Phaser e interface HTML/CSS para Perfil, menu, coleção, bestiário e equipamento.
 - **Implementado:** Perfil com páginas Personagem, Status e Equipamento de Cartas; seleção de carta adquirida pelo Bestiário.
 - **Implementado:** botão da habilidade no espaço da carta, com nome vindo de `ability.name`.
-- **Implementado nesta versão:** atalho da Transformação Slime na HUD, próximo ao retrato, visível apenas enquanto a carta que concede a habilidade está equipada e bloqueado quando o protagonista está morto.
+- **Implementado:** atalho da Transformação Slime na HUD, alinhado ao retrato, visível apenas enquanto a carta que concede a habilidade está equipada e bloqueado quando o protagonista está morto.
 - **Pendente de validação física:** conferir o novo atalho, ativação/desativação, persistência, restauração e desequipamento durante movimento e combate no Android.
 
 ## 7. Build e publicação
