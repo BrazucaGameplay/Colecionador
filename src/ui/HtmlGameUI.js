@@ -550,7 +550,7 @@ class HtmlPanel {
       const deltaX = event.clientX - start.x;
       const deltaY = event.clientY - start.y;
       start = null;
-      if (Math.abs(deltaX) < 36 || Math.abs(deltaX) < Math.abs(deltaY) * 1.15) return;
+      if (Math.abs(deltaX) < 18 || Math.abs(deltaX) < Math.abs(deltaY) * 1.05) return;
       const direction = deltaX < 0 ? 'forward' : 'backward';
       this.setPage(this.page + (direction === 'forward' ? 1 : -1), direction);
     });

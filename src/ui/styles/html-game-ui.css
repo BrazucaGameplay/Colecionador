@@ -667,7 +667,7 @@
   color: inherit;
   perspective: 1100px;
   cursor: pointer;
-  touch-action: manipulation;
+  touch-action: pan-y;
 }
 :is(.html-game-ui__panel--bestiary, .html-game-ui__panel--waifus) .html-game-ui__card-flip-inner {
   position: absolute;

@@ -1,3 +1,10 @@
+## 2.16.9 — aumentar sensibilidade dos gestos horizontais (29/11/2026)
+
+- Painéis do Perfil passam a reconhecer arrastes horizontais a partir de 18px (antes 36px).
+- Cartas do Bestiário e da coleção de Waifus passam a reconhecer arrastes a partir de 16px (antes 28px).
+- Ajustado o reconhecimento direcional para aceitar gestos menos inclinados, mantendo a rolagem vertical.
+- Definido `touch-action: pan-y` no controle de virar cartas para evitar que o navegador capture o gesto horizontal.
+
 ## 2.16.8 — corrigir hierarquia do verso no Bestiário (29/11/2026)
 
 - Separados título, cabeçalho STATUS e atributos com espaçamento e line-height explícitos no verso dos monstros.

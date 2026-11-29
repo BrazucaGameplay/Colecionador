@@ -253,7 +253,7 @@ test('coleção de waifus usa a galeria do Bestiário e preserva pilhas por qual
 test('gesto para a direita retorna à frente e setas de orientação existem no detalhe', () => {
   const source = readFileSync(new URL('../src/ui/cards/CardGallery.js', import.meta.url), 'utf8');
   const css = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
-  assert.ok(source.includes('Math.abs(dx) >= 28'));
+  assert.ok(source.includes('Math.abs(dx) >= 16'));
   assert.ok(source.includes('this.setFlipped(dx < 0)'));
   assert.match(source,/html-game-ui__card-detail-arrow/);
   assert.ok(css.includes('.html-game-ui__card-detail-hints'));
@@ -442,4 +442,17 @@ test('verso do bestiário organiza título, status e atributos sem sobreposiçã
   assert.match(layout, /card-back-subtitle\s*\{[^}]*margin:\s*0 0 12px/s);
   assert.match(layout, /card-stats\s*\{[^}]*line-height:\s*1\.35/s);
   assert.match(layout, /card-detail-hint-text\s*\{\s*display:\s*none/s);
+});
+
+
+test('gestos horizontais dos painéis e cartas usam limiar mais sensível', () => {
+  const ui = readFileSync(new URL('../src/ui/HtmlGameUI.js', import.meta.url), 'utf8');
+  const gallery = readFileSync(new URL('../src/ui/cards/CardGallery.js', import.meta.url), 'utf8');
+  const css = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
+  assert.ok(ui.includes('Math.abs(deltaX) < 18'), 'painéis respondem a arrastes a partir de 18px');
+  assert.ok(ui.includes('Math.abs(deltaY) * 1.05'), 'painéis mantêm preferência por gesto horizontal');
+  assert.ok(gallery.includes('Math.abs(dx) >= 16'), 'cartas respondem a arrastes a partir de 16px');
+  assert.ok(gallery.includes('Math.abs(dy) * 1.05'), 'cartas mantêm proteção contra gesto vertical');
+  const flipRule = css.match(/:is\(\.html-game-ui__panel--bestiary, \.html-game-ui__panel--waifus\) \.html-game-ui__card-flip\s*\{([^}]*)\}/s)?.[1] || '';
+  assert.match(flipRule, /touch-action:\s*pan-y/);
 });

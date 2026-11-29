@@ -171,7 +171,7 @@ export default class CardGallery {
       if (!start || (start.pointerId !== undefined && event.pointerId !== start.pointerId)) return;
       const dx = event.clientX - start.x;
       const dy = event.clientY - start.y;
-      if (Math.abs(dx) >= 28 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+      if (Math.abs(dx) >= 16 && Math.abs(dx) > Math.abs(dy) * 1.05) {
         this.setFlipped(dx < 0);
       } else if (Math.abs(dx) < 12 && Math.abs(dy) < 12) {
         this.setFlipped(!this.flipped);
