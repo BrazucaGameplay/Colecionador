@@ -26,7 +26,7 @@ const definitions = {
     className: 'html-game-ui__panel--bestiary html-game-ui__panel--waifus',
     frameAsset: asset('assets/ui/panels/Meta_AI_painel_vermelho_dourado_1440x2160_20261129_115246.webp'),
     closeable: true,
-    contentInsets: '14% 11% 18%',
+    contentInsets: '15% 10% 16%',
     grid: { minColumnWidth: 68, maxColumns: 3, gap: 10 }
   },
   inventory: {
