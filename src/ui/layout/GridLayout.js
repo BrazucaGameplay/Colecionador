@@ -17,7 +17,7 @@ export function resolveGridLayout(options = {}) {
 
 export function applyGridLayout(element, options = {}) {
   const layout = resolveGridLayout(options);
-  element.dataset.layout = 'responsive-grid';
+  element.setAttribute('data-layout', 'responsive-grid');
   const setStyle = (name, value) => {
     if (typeof element.style.setProperty === 'function') element.style.setProperty(name, value);
     else element.style[name] = value;
