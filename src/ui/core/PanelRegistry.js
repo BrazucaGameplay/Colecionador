@@ -5,7 +5,7 @@ const definitions = {
   profile: {
     label: 'Perfil do personagem',
     className: 'html-game-ui__panel--vertical',
-    frameAsset: asset('assets/ui/panels/painel_vertical_900x1350_transparente.webp'),
+    frameAsset: asset('assets/ui/panels/Painel_1440x2160.webp'),
     closeable: false
   },
   menu: {
@@ -16,8 +16,8 @@ const definitions = {
   },
   bestiary: {
     label: 'Bestiário',
-    className: 'html-game-ui__panel--bestiary',
-    frameAsset: asset('assets/ui/panels/painel_vertical_900x1350_transparente.webp'),
+    className: 'html-game-ui__panel--square html-game-ui__panel--bestiary',
+    frameAsset: asset('assets/ui/panels/Meta_3x3_1200x1200.webp'),
     closeable: true,
     contentInsets: '14% 11% 18%'
   },
@@ -31,8 +31,8 @@ const definitions = {
   },
   inventory: {
     label: 'Inventário',
-    className: 'html-game-ui__panel--wide',
-    frameAsset: asset('assets/ui/panels/perfil_moldura_fundo_vermelho.webp'),
+    className: 'html-game-ui__panel--wide-2x1',
+    frameAsset: asset('assets/ui/panels/painel_1200x600.webp'),
     closeable: true
   },
   house: {
