@@ -1,3 +1,9 @@
+## 2.16.2 — alinhar teste visual ao layout de linhas automáticas (29/11/2026)
+
+- A suíte revelou uma asserção antiga que esperava linhas fracionadas, embora a coleção já use linhas `max-content` para manter a altura automática da carta e reservar a linha do contador.
+- Atualizada a asserção para validar o contrato efetivo, sem alterar a geometria aprovada.
+- Versão PATCH: 2.16.1 → 2.16.2.
+
 ## 2.16.1 — consolidar validação e compatibilidade do framework de interface (29/11/2026)
 
 - Ajustado o adaptador de layout para trabalhar com o DOM de teste e com CSSStyleDeclaration do navegador.
