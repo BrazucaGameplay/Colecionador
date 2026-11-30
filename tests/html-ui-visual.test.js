@@ -600,6 +600,7 @@ test('renderização dos detalhes não usa métodos de Array em HTMLCollection',
 
 test('inventário mostra apenas rosa e quantidade até selecionar o item; detalhes aparecem sem caixas', () => {
   const dom = installFakeDom();
+  let ui;
   try {
     const game = {
       itemInventory: { getQuantity: id => id === 'rose' ? 76 : 0 },
@@ -607,7 +608,7 @@ test('inventário mostra apenas rosa e quantidade até selecionar o item; detalh
       giveGiftToWaifu: () => ({ changed: true })
     };
     const scene = { scale: { width: 960, height: 540 }, scene: { get: name => name === 'Game' ? game : null } };
-    const ui = new HtmlGameUI(scene);
+    ui = new HtmlGameUI(scene);
     ui.openPanel('inventory');
     const panel = ui.activePanel;
     assert.equal(findByClass(panel.node, 'html-game-ui__panel-back'), null);
@@ -627,7 +628,7 @@ test('inventário mostra apenas rosa e quantidade até selecionar o item; detalh
     ui.openPanel('waifus');
     assert.equal(findByClass(ui.activePanel.node, 'html-game-ui__panel-back'), null);
     ui.destroy();
-  } finally { dom.restore(); }
+  } finally { ui?.destroy(); dom.restore(); }
 });
 test('intimidade remove interação, mantém rosa com uso e conserva navegação de retorno da Casa', () => {
   const dom = installFakeDom();

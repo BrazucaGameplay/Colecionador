@@ -358,3 +358,61 @@ test('equipar abre a Jaula, lista somente cartas da Casa e exige tocar em EQUIPA
     ui.destroy();
   } finally { dom.restore(); }
 });
+
+
+test('refresh periódico preserva os elementos do inventário e atualiza somente a quantidade', () => {
+  const dom = installFakeDom();
+  try {
+    let quantity = 1;
+    const game = {
+      skinManager: { getSelectedDefinition: () => ({ portrait: '' }) },
+      itemInventory: { getQuantity: id => id === 'rose' ? quantity : 0 }
+    };
+    const scene = { scale: { width: 960, height: 540 }, scene: { get: () => game } };
+    const ui = new HtmlGameUI(scene);
+    ui.openPanel('inventory');
+    const panel = ui.activePanel;
+    const row = findByClass(panel.inventoryList, 'html-game-ui__inventory-item');
+    const quantityNode = row.children[1];
+    const emptyState = panel.inventoryEmpty;
+
+    for (let index = 0; index < 10; index += 1) ui.refresh();
+    assert.equal(findByClass(panel.inventoryList, 'html-game-ui__inventory-item'), row,
+      'a atualização sem mudança de dados deve preservar a mesma carta/linha');
+    assert.equal(row.children[1], quantityNode, 'o nó da quantidade deve permanecer estável');
+    assert.equal(panel.inventoryEmpty, emptyState, 'o estado vazio não deve ser recriado');
+
+    quantity = 3;
+    ui.refresh();
+    assert.equal(findByClass(panel.inventoryList, 'html-game-ui__inventory-item'), row,
+      'alterar a quantidade não deve reconstruir a linha nem seus listeners');
+    assert.equal(quantityNode.textContent, '3');
+    row.click();
+    assert.equal(findByClass(panel.inventoryList, 'html-game-ui__inventory-details') !== null, true);
+    ui.destroy();
+  } finally { dom.restore(); }
+});
+
+test('refresh periódico preserva a seleção de waifu e não duplica a classe CSS', () => {
+  const dom = installFakeDom();
+  try {
+    const game = {
+      skinManager: { getSelectedDefinition: () => ({ portrait: '' }) },
+      waifuHouse: { getSlots: () => [] },
+      waifuEquipment: { getEquippedSlots: () => [null, null, null] }
+    };
+    const scene = { scale: { width: 960, height: 540 }, scene: { get: () => game } };
+    const ui = new HtmlGameUI(scene);
+    ui.openPanel('waifus', { waifuSlot: 0 });
+    const panel = ui.activePanel;
+    const host = panel.waifuGalleryHost;
+    const grid = findByClass(host, 'html-game-ui__waifu-selection-grid');
+
+    for (let index = 0; index < 10; index += 1) ui.refresh();
+    assert.equal(findByClass(host, 'html-game-ui__waifu-selection-grid'), grid,
+      'a seleção deve preservar a grade e seus listeners quando os dados não mudam');
+    assert.equal(host.className.split('html-game-ui__waifu-selection').length - 1, 1,
+      'a classe CSS deve existir apenas uma vez');
+    ui.destroy();
+  } finally { dom.restore(); }
+});

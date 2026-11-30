@@ -1,3 +1,15 @@
+## 2.20.30 — corrige seleção e detalhes do inventário
+- Os detalhes da carta permanecem reutilizáveis, mas saem do DOM quando nenhuma carta está selecionada; isso preserva a navegação e evita reconstrução desnecessária.
+- O teste de inventário agora garante a remoção dos detalhes ao desselecionar e destrói a interface mesmo em caso de falha.
+- Versão PATCH: 2.20.29 → 2.20.30.
+
+## 2.20.29 — atualiza a interface HTML de forma incremental
+- A seleção de cartas preserva a grade e os listeners quando coleção, Casa e equipamento não mudam; a classe CSS é aplicada uma única vez.
+- O inventário mantém as linhas e atualiza somente quantidades, seleção e descrição quando os dados correspondentes mudam.
+- Atualizações do Perfil e dos controles de habilidade evitam reescrever texto, atributos e estilos quando os valores permanecem iguais.
+- Incluídos testes de regressão para identidade dos elementos DOM durante atualizações periódicas.
+- Versão PATCH: 2.20.28 → 2.20.29.
+
 ## 2.20.26 — corrige travamentos e alvos inalcançáveis no combate
 - Pré-computada uma grade binária de obstáculos estáticos após o registro das árvores; `isWalkable()` consulta terreno e bloqueio sem criar arrays ou closures no caminho quente do A*.
 - Adicionada invalidação da grade quando um obstáculo é registrado e reconstrução explícita para futuras alterações dinâmicas.

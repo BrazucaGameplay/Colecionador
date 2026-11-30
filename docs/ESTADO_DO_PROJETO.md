@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.20.28  
-**Atualizado em:** 30/11/2026 — Corrige o contexto dos temporizadores na persistência acionada ao derrotar monstros.
+**Versão do código-base consultado:** 2.20.30  
+**Atualizado em:** 30/11/2026 — Correção da seleção do inventário e atualização incremental da interface HTML.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -73,6 +73,7 @@
 ### Arquitetura atual dos painéis
 
 - **Implementado:** `HtmlGameUI` continua como ponto de entrada e gerenciador da camada HTML, preservando a integração com Phaser e o histórico de navegação.
+- **Implementado na 2.20.29:** a seleção de cartas e o Inventário preservam seus elementos DOM entre atualizações periódicas; quantidades, seleção e estados acessíveis são atualizados somente quando mudam. Os controles do Perfil também evitam escritas redundantes. Testes automatizados cobrem a identidade dos nós durante o refresh; validação visual no Android ainda depende do aparelho.
 - **Implementado:** painel Casa apresenta doze posições responsivas em três colunas, seleção de instâncias individuais, adição, retirada, substituição e movimentação/troca entre posições. Reutiliza a moldura vertical `Painel_1440x2160.webp`, a área útil visual e as arte final e símbolos de qualidade da Jaula, mas mantém grade CSS própria e independente da galeria. Cada célula preserva proporção 2:3 e os cards ficam diretamente sobre a área interna, sem retângulos individuais de fundo/borda. A rolagem vertical é nativa, delimitada ao conteúdo, com `overscroll-behavior-y: contain`, `overflow-anchor: none`, `touch-action: pan-y` e inércia para toque.
 - **Implementado:** `src/ui/core/PanelRegistry.js` é a fonte única de configuração para os seis painéis atualmente registrados: Perfil, Menu, Bestiário, Jaula, Inventário e Casa.
 - **Implementado:** `src/ui/frames/PanelFrame.js` gera a estrutura visual compartilhada (arte da moldura, fechar, voltar e área de conteúdo). O conteúdo e as regras de domínio permanecem nos painéis existentes.
