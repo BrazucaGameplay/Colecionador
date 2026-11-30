@@ -96,3 +96,41 @@ test('perseguição com rota indisponível respeita intervalo antes de tentar A*
   f.combat.update(750);
   assert.equal(pathCalls, 2, 'uma rota ausente é tentada novamente após o intervalo de segurança');
 });
+
+
+test('alvo sem rota é ignorado temporariamente e o combate seleciona outro monstro', () => {
+  const f = setup();
+  const alternative = { id: 'slime-2', x: 320, y: 0, alive: true };
+  let targets = [f.target, alternative];
+  f.combat.getTargets = () => targets;
+  f.movement.navigation.findPath = () => [];
+  f.combat.update(0);
+  assert.equal(f.combat.target, null);
+  assert.equal(f.combat.unreachable.get('slime-1'), 5000);
+
+  f.combat.update(250);
+  assert.equal(f.combat.target, alternative);
+  assert.deepEqual(f.movement.destination, { x: 320, y: 0 });
+});
+
+test('alvo que termina fora do alcance de ataque é marcado inalcançável', () => {
+  const f = setup();
+  f.combat.update(0);
+  assert.ok(f.movement.destination);
+  f.movement.destination = null;
+  f.movement.route.length = 0;
+  f.combat.update(250);
+  assert.equal(f.combat.target, null);
+  assert.equal(f.combat.unreachable.get('slime-1'), 5250);
+});
+
+test('limite de nós da busca é proporcional ao alcance de detecção', () => {
+  const f = setup();
+  let receivedMaxNodes = null;
+  f.movement.navigation.findPath = (x, y, tx, ty, maxNodes) => {
+    receivedMaxNodes = maxNodes;
+    return [{ x: tx, y: ty }];
+  };
+  f.combat.update(0);
+  assert.equal(receivedMaxNodes, Math.ceil((2 * f.combat.detectionRange / 24) ** 2));
+});
