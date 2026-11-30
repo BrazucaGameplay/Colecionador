@@ -164,6 +164,60 @@ export default class Game extends Phaser.Scene {
 
     this._cooldown = 0;
     this.initialized = true;
+    if (import.meta.env.DEV && new URLSearchParams(window.location.search).has('e2e')) {
+      const scene = this;
+      window.__colecionadorE2E = {
+        startCombat(distance = 240) {
+          const entry = [...scene.monsterManager.entries.values()].find(item => item.entity.alive);
+          if (!entry) throw new Error('Nenhum monstro vivo disponível para o teste de combate.');
+          const point = scene.navigation.findNearestWalkablePoint(
+            scene.player.x + distance, scene.player.y, 18
+          );
+          if (!point) throw new Error('Não foi encontrado um ponto caminhável para o monstro de teste.');
+          entry.entity.setPosition(point.x, point.y);
+          entry.renderer?.setTransform(point.x, point.y);
+          const now = scene.time.now;
+          scene.monsterManager.setEntryMode(entry, 'pursuit', now);
+          // Mantém o alvo estável para medir a perseguição do jogador isoladamente.
+          entry.nextSimulationAt = Number.POSITIVE_INFINITY;
+          scene.combat.unreachable.delete(entry.entity.id);
+          scene.combat.target = null;
+          scene.combat.targetId = null;
+          scene.combat.nextRetargetAt = 0;
+          scene.combat.nextPathAt = 0;
+          scene.combat.lastPathTargetX = null;
+          scene.combat.lastPathTargetY = null;
+          return {
+            id: entry.entity.id,
+            initialHealth: entry.entity.health,
+            playerX: scene.player.x,
+            playerY: scene.player.y,
+            targetX: point.x,
+            targetY: point.y
+          };
+        },
+        getCombatState(id) {
+          const entry = scene.monsterManager.entries.get(id);
+          if (!entry) return null;
+          return {
+            health: entry.entity.health,
+            alive: entry.entity.alive,
+            mode: entry.mode,
+            targetId: scene.combat.targetId,
+            playerX: scene.player.x,
+            playerY: scene.player.y,
+            targetX: entry.entity.x,
+            targetY: entry.entity.y,
+            distance: Math.hypot(entry.entity.x - scene.player.x, entry.entity.y - scene.player.y),
+            moving: scene.player.moving,
+            destination: scene.movement.destination ? { ...scene.movement.destination } : null,
+            routeLength: scene.movement.route.length,
+            inCombat: scene.player.isInCombat(scene.time.now),
+            combatUpdateMs: scene.performanceMonitor?.lastUpdateMs ?? null
+          };
+        }
+      };
+    }
     window.dispatchEvent(new CustomEvent('colecionador:game-ready'));
   }
 
@@ -248,6 +302,9 @@ export default class Game extends Phaser.Scene {
   }
 
   shutdown() {
+    if (window.__colecionadorE2E && window.__colecionadorE2E.getCombatState) {
+      delete window.__colecionadorE2E;
+    }
     this._shutdownRequested = true;
     this.initialized = false;
     this.flushProgress();
