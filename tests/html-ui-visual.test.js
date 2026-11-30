@@ -42,6 +42,7 @@ test('HUD mostra três habilidades equipadas e autoataque apenas como indicador'
     assert.ok(autoAttack);
     assert.equal(autoAttack.tagName, 'DIV');
     assert.equal(autoAttack.getAttribute('role'), 'img');
+    assert.match(readHtmlGameUICss(), /\.html-game-ui__auto-attack\s*\{[^}]*position:\s*relative/s);
     assert.equal(findByClass(ui.combatControls, 'html-game-ui__auto-attack-cooldown').textContent, '0.5');
     buttons[0].click();
     assert.deepEqual(casts, ['slime-slot-1']);
