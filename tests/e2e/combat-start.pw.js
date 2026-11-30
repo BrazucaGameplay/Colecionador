@@ -30,11 +30,11 @@ test('inicia perseguição e aplica o primeiro ataque sem bloquear o Chromium', 
   const scenario = await page.evaluate(() => window.__colecionadorE2E.startCombat(240));
   expect(scenario.initialHealth).toBeGreaterThan(0);
 
-  await expect.poll(async () => page.evaluate(id =>
-    window.__colecionadorE2E.getCombatState(id), scenario.id
-  ), { timeout: 20_000, intervals: [100, 250, 500] }).toMatchObject({
-    inCombat: true
-  });
+  await expect.poll(async () => page.evaluate(({ id, initialHealth }) => {
+    const state = window.__colecionadorE2E.getCombatState(id);
+    return state.health < initialHealth && state.distance <= 150;
+  }, { id: scenario.id, initialHealth: scenario.initialHealth }),
+  { timeout: 60_000, intervals: [250, 500, 1000] }).toBe(true);
 
   const result = await page.evaluate(id => ({
     state: window.__colecionadorE2E.getCombatState(id),
