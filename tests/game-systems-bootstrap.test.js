@@ -53,7 +53,6 @@ function harness() {
     entries: new Map(), getAliveEntities: () => [target], getCombatEntries: () => [],
     damage: (...args) => attacks.push(args), update() {}, syncActorRenderers() {}
   };
-  const playerBody = { player, object: player, sync() {} };
   const characterRenderer = {
     playAction: (...args) => actions.push(args), setTransform() {}, setMoving() {},
     setDirection() {}, update() {}
@@ -65,7 +64,7 @@ function harness() {
     getMaximumZoom: () => 0.6, clampToWorld: () => cameraCalls.push(['clamp']),
     handleManualPan: () => cameraCalls.push(['pan']), followPlayer: options => cameraCalls.push(['follow', options])
   };
-  return { scene, player, target, playerBody, monsterManager, characterRenderer, camera, cameraController,
+  return { scene, player, target, monsterManager, characterRenderer, camera, cameraController,
     inputHandlers: inputElement.listeners, inputElement, scaleHandlers, marker, monitorLayer, attacks, actions, cameraCalls };
 }
 
@@ -74,7 +73,7 @@ test('bootstrap integra simulação, combate, toque e encerra os listeners', () 
   const levelUps = [];
   const bootstrap = new GameSystemsBootstrap(f.scene);
   const systems = bootstrap.initialize({
-    player: f.player, playerBody: f.playerBody, characterRenderer: f.characterRenderer,
+    player: f.player, characterRenderer: f.characterRenderer,
     camera: f.camera, cameraController: f.cameraController, monsterManager: f.monsterManager,
     showLevelUpNotice: level => levelUps.push(level)
   });
