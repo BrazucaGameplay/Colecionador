@@ -38,7 +38,7 @@ test('preserva JSON corrompido e restaura backup válido', () => {
   const corrupt='{broken-save';
   const s=storage({save:corrupt,'save.bak':JSON.stringify(valid)});
   const manager=new SaveManager({key:'save',storage:s,now:()=>777,logger:logger()});
-  assert.deepEqual(manager.load(),valid);
+  assert.deepEqual(manager.load(),{...valid,schemaVersion:1});
   assert.equal(s.getItem('save.corrupt-777'),corrupt);
   assert.equal(s.getItem('save'),JSON.stringify(valid));
   assert.equal(manager.corrupted,false);
