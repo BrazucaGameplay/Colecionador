@@ -465,11 +465,12 @@ class HtmlPanel {
         item.append(value);
       }
       skills.append(item);
+      return item;
     };
     if (definition?.activeAbility) {
       const ability = definition.activeAbility, damage = getIntimacyScaledValue(ability.damage, ability.intimacyDamagePerLevel, intimacy.level);
-      appendSkill({ name: ability.name, description: ability.flavorDescription || ability.description, statLabel: 'Dano', base: damage.base, bonus: '+' + damage.bonus });
-      skills.children.at(-1).append(element('div', 'html-game-ui__house-action-skill-meta', 'Recarga: ' + (ability.cooldownMs / 1000) + ' s · Energia: ' + ability.energyCost));
+      const activeSkill = appendSkill({ name: ability.name, description: ability.flavorDescription || ability.description, statLabel: 'Dano', base: damage.base, bonus: '+' + damage.bonus });
+      activeSkill.append(element('div', 'html-game-ui__house-action-skill-meta', 'Recarga: ' + (ability.cooldownMs / 1000) + ' s · Energia: ' + ability.energyCost));
     }
     for (const passive of definition?.passiveAbilities || []) {
       const effect = passive.effect || {}, scaled = getIntimacyScaledValue(effect.value, effect.intimacyPerLevel, intimacy.level);

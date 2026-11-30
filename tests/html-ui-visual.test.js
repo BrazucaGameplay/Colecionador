@@ -529,3 +529,37 @@ test('detalhes da carta na Casa exibem valores-base e bônus de intimidade em ca
  assert.match(source,/getIntimacyScaledValue\(ability\.damage, ability\.intimacyDamagePerLevel, intimacy\.level\)/);
  assert.match(css,/html-game-ui__house-action-skill-bonus[\s\S]*?color:\s*#65D9FF/);
 });
+
+
+test('painel de detalhes da carta na Casa renderiza habilidade, passivas e ações', () => {
+  const dom = installFakeDom();
+  try {
+    const card = { instanceId: 'slime-house-test', waifuId: 'slime-maiden', name: 'Donzela Slime', level: 1, quality: 'D' };
+    const game = {
+      waifuHouse: { getSlots: () => [{ slotId: 0, instanceId: card.instanceId, card }] },
+      waifuIntimacy: { getProgress: () => ({ level: 16, experience: 0, experienceToNextLevel: 100, interactions: 0 }) }
+    };
+    const scene = { scale: { width: 960, height: 540 }, scene: { get: name => name === 'Game' ? game : null } };
+    const ui = new HtmlGameUI(scene);
+    ui.openPanel('house');
+    const panel = ui.activePanel;
+    panel.houseActionSlot = 0;
+    panel.houseMode = 'actions';
+    panel.renderHouse();
+
+    assert.ok(findByClass(panel.node, 'html-game-ui__house-action-summary'));
+    assert.ok(findByClass(panel.node, 'html-game-ui__house-action-skills'));
+    assert.equal(findAllByClass(panel.node, 'html-game-ui__house-action-skill').length, 3);
+    assert.ok(findByClass(panel.node, 'html-game-ui__house-action-skill-meta'));
+    assert.ok(findByClass(panel.node, 'html-game-ui__house-action-buttons'));
+    ui.destroy();
+  } finally {
+    dom.restore();
+  }
+});
+
+test('renderização dos detalhes não usa métodos de Array em HTMLCollection', () => {
+  const source = readFileSync(new URL('../src/ui/HtmlGameUI.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(source, /skills\.children\.at\(/);
+  assert.match(source, /const activeSkill = appendSkill[\s\S]*?activeSkill\.append\(/);
+});

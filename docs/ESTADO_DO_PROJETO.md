@@ -3,7 +3,7 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.20.8  
+**Versão do código-base consultado:** 2.20.9  
 **Atualizado em:** 30/11/2026 — Rosa integrada ao drop do Slime, inventário e presentes de intimidade; ícone de rosa sem nome e quantidade abaixo no inventário; equipamento limitado às cartas armazenadas na Casa, com ação explícita EQUIPAR na Jaula; nível de intimidade exibido pela instância também na carta equipada, com progresso persistente por instanceId.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
@@ -144,3 +144,8 @@
 - **Implementado:** painel de detalhes com descrição de habilidade ativa/passivas e separação entre valores-base e bônus de intimidade.
 - **Implementado:** Donzela Slime recebe +1 dano, +5 vida máxima e +0,5 defesa por nível acima do nível 1. Bônus ativos no combate e nas estatísticas efetivas; nível 1 preserva os valores-base.
 - **Implementado:** subir intimidade recalcula as passivas equipadas sem contaminar atributos permanentes.
+
+
+## Correção da janela de detalhes da Casa (2.20.9)
+- **Corrigido:** erro de compatibilidade DOM que interrompia a renderização do painel após a inserção da habilidade ativa.
+- **Validado por teste:** a janela exibe habilidade, duas passivas, metadados de recarga/energia e botões de ação.

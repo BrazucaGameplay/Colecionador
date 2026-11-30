@@ -1,3 +1,9 @@
+## 2.20.9 — correção do painel de detalhes da Casa
+- Corrigido erro de renderização causado pelo uso de `.at()` em `HTMLCollection`, que interrompia a montagem do painel após limpar seu conteúdo.
+- A habilidade ativa agora mantém uma referência direta ao elemento criado; descrição, valores, recarga, energia e passivas são renderizados sem acessar a coleção DOM por métodos de Array.
+- Adicionado teste de renderização do painel com a Donzela Slime, além de proteção contra regressão.
+- Versão PATCH: 2.20.8 → 2.20.9.
+
 ## 2.20.8 — atributos e habilidades escalados por intimidade
 - A janela de detalhes da carta na Casa apresenta descrição da habilidade ativa e passivas, com valores-base e bônus de intimidade separados.
 - Valores-base em dourado e bônus em azul-claro; no nível 1 os bônus são zero.
