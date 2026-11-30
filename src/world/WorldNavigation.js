@@ -333,7 +333,8 @@ export default class WorldNavigation {
   }
 
   findPath(startX, startY, endX, endY, maxNodes = MAX_SEARCH_NODES) {
-    const nodeLimit = Math.max(1, Math.min(MAX_SEARCH_NODES, Math.floor(maxNodes) || MAX_SEARCH_NODES));
+    const requestedLimit = Number.isFinite(maxNodes) ? Math.floor(maxNodes) : MAX_SEARCH_NODES;
+    const nodeLimit = Math.max(1, Math.min(MAX_SEARCH_NODES, requestedLimit));
     const start = this.nearestWalkable(Math.floor(startX / CELL), Math.floor(startY / CELL));
     const end = this.nearestWalkable(Math.floor(endX / CELL), Math.floor(endY / CELL));
     if (!start || !end) return [];
