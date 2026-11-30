@@ -1,3 +1,12 @@
+## 2.22.0 — HUD de combate e habilidades manuais
+
+- Adiciona três espaços verticais na lateral esquerda da HUD, alinhados aos três slots de cartas equipadas.
+- Cada botão usa a arte da carta e aciona manualmente sua habilidade ativa, respeitando alvo, energia e cooldown individual.
+- O autoataque continua automático; um indicador não interativo mostra sua recarga real.
+- Remove a execução automática de habilidades no evento de autoataque.
+- Mantém as passivas e as skins separadas das habilidades de combate.
+- Versão MINOR: 2.21.0 → 2.22.0.
+
 ## 2.21.0 — substitui a arquitetura de movimentação e combate
 
 - Introduz simulação central com passo fixo, fila de comandos e resolução de intenções por ator.
