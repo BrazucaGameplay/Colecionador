@@ -9,7 +9,11 @@ export default class NavigationService {
     if (!target) return [];
     return this.world.findPath(actor.x, actor.y, target.x, target.y, maxNodes);
   }
-  findWalkablePoint(x, y, radius = 10) { return this.world.findNearestWalkablePoint(x, y, radius); }
+  findWalkablePoint(x, y, radius = 10) {
+    const px = Math.max(0, Math.min(this.world.width, Number(x) || 0));
+    const py = Math.max(0, Math.min(this.world.height, Number(y) || 0));
+    return this.world.findNearestWalkablePoint(px, py, radius);
+  }
   isWalkable(x, y, radius = 10) { return this.world.isAreaWalkable(x, y, radius); }
   destroy() { this.world = null; }
 }
