@@ -39,12 +39,12 @@ export default class GameSystemsBootstrap {
     scene.navigationService = new NavigationService(scene.navigation);
     scene.movementIntents = new MovementIntentResolver();
     scene.gameplayCommands = new GameplayCommandQueue();
-    scene.movement = new MovementEngine({
+    scene.movementEngine = new MovementEngine({
       navigation: scene.navigationService, intents: scene.movementIntents
     });
-    scene.movement.registerActor(player, { id: 'player', radius: 10 });
-    scene.combat = new CombatDirector({
-      player, movement: scene.movement, intents: scene.movementIntents,
+    scene.movementEngine.registerActor(player, { id: 'player', radius: 10 });
+    scene.combatDirector = new CombatDirector({
+      player, movement: scene.movementEngine, intents: scene.movementIntents,
       getTargets: () => monsterManager.getAliveEntities()
     });
     scene.combatResolver = new CombatResolver({
@@ -66,7 +66,7 @@ export default class GameSystemsBootstrap {
     scene.gameplaySimulation = new GameplaySimulation({
       commands: scene.gameplayCommands,
       movement: scene.movement,
-      combatDirector: scene.combat,
+      combatDirector: scene.combatDirector,
       combatResolver: scene.combatResolver,
       monsterAI: scene.monsterAI,
       player,
@@ -101,10 +101,9 @@ export default class GameSystemsBootstrap {
     });
 
     // Alias de leitura usado pelo diagnóstico de gameplay e pela HUD.
-    scene.monsterCombat = scene.combatResolver;
-    this.initialized = true;
+        this.initialized = true;
     return {
-      progression: scene.progression, movement: scene.movement, combat: scene.combat,
+      progression: scene.progression, movement: scene.movement, combatDirector: scene.combatDirector,
       combatResolver: scene.combatResolver, monsterAI: scene.monsterAI,
       gameplaySimulation: scene.gameplaySimulation, touchInput: scene.touchInput,
       performanceMonitor: scene.performanceMonitor, destinationMarker: scene.destinationMarker
@@ -117,9 +116,9 @@ export default class GameSystemsBootstrap {
     scene.performanceMonitor?.destroy(); scene.performanceMonitor = null;
     scene.touchInput?.destroy(); scene.touchInput = null;
     scene.gameplaySimulation?.destroy(); scene.gameplaySimulation = null;
-    scene.combatResolver = null; scene.monsterCombat = null; scene.combat = null;
+    scene.combatResolver = null; scene.combatDirector = null;
     scene.monsterAI = null; scene.actorRendererSync = null;
-    scene.movement = null; scene.movementIntents = null; scene.gameplayCommands = null;
+    scene.movementEngine = null; scene.movementIntents = null; scene.gameplayCommands = null;
     scene.navigationService?.destroy(); scene.navigationService = null;
     scene.destinationMarker?.destroy(); scene.destinationMarker = null;
     scene.progression = null;
