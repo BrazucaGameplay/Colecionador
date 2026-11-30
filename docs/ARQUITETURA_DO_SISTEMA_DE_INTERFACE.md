@@ -19,7 +19,7 @@
 | `HtmlGameUI.js` | Ciclo de vida da camada HTML, integração com Phaser, navegação e histórico |
 | `HtmlPanel.js` | Construção, atualização e ações específicas dos painéis |
 | `dom.js` | Criação padronizada de elementos HTML e resolução de caminhos de assets |
-| `styles/html-game-ui/` | Estilos divididos por responsabilidade, importados em ordem pelo ponto de entrada `html-game-ui.css` |
+| `styles/html-game-ui/` | `core.css` define a moldura e a base; `cards.css` define a galeria compartilhada; `waifus.css` define equipamento e integração da seleção; `profile-cards.css` define Perfil, coleção e tipografia; `house-inventory.css` define Casa e Inventário. A ordem é centralizada em `index.css` |
 | `PanelRegistry.js` | Rótulo acessível, classes, arte da moldura, controles e área útil |
 | `PanelFrame.js` | DOM comum: arte, fechar, voltar e contêiner de conteúdo |
 | `GridLayout.js` | Normalização de largura mínima, máximo de colunas e espaçamento |
@@ -105,3 +105,12 @@ Executar antes de integrar:
 **Validação manual registrada em 29/11/2026:** o usuário confirmou no Android o funcionamento dos conteúdos atuais, incluindo a rolagem da Casa após a correção estrutural da grade. A validação não deve ser generalizada para aparelhos, resoluções ou orientações que não tenham sido testados.
 
 A suíte automatizada não substitui a validação visual no aparelho. Não declarar publicação confirmada sem workflow do SHA final.
+
+
+## 7. Auditoria estrutural do CSS
+
+- A auditoria considera responsabilidade, seletores repetidos, overrides, ordem de importação e correspondência entre classes declaradas e classes construídas pela interface; o tamanho dos arquivos, isoladamente, não determina uma divisão.
+- Removidos de `waifus.css` os estilos da implementação anterior da galeria (`waifu-gallery-host`, `waifu-grid`, `waifu-tile`, `waifu-image`, `waifu-name`, `waifu-empty`, `waifu-error` e o contador antigo `waifu-stack-count`). Esses seletores não são gerados pelo `HtmlPanel`; a coleção atual utiliza `card-gallery-host`, `CardGallery`, `card-grid` e `card-quantity`.
+- Consolidada a declaração duplicada da frente da carta em `cards.css`, mantendo as mesmas propriedades e a mesma cascata efetiva.
+- Permanecem identificados para revisão posterior os seletores compartilhados do Perfil com blocos em `core.css` e `profile-cards.css`, além dos overrides específicos da Casa. Eles não foram removidos porque parte das propriedades-base ainda participa da composição atual; a consolidação exige validação visual por painel.
+- A remoção desta etapa não altera dimensões, cores, espaçamentos ou comportamento dos painéis ativos.

@@ -1,3 +1,11 @@
+## 2.20.23 — auditoria estrutural inicial do CSS
+
+- Removidos estilos da implementação anterior da galeria de waifus e do contador antigo, sem correspondência no DOM atual.
+- Consolidada uma regra duplicada da frente das cartas, preservando suas propriedades e a cascata efetiva.
+- Documentadas as responsabilidades dos módulos CSS e os overrides que permanecem para revisão com validação visual.
+- Nenhuma regra visual ativa, arte ou comportamento de gameplay foi alterado.
+- Versão PATCH: 2.20.22 → 2.20.23.
+
 ## 2.20.22 — modularização da interface HTML e dos estilos
 
 - Separada a camada de controle `HtmlGameUI` da construção e atualização dos painéis em `HtmlPanel`.
