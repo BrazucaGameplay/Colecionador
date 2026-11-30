@@ -623,3 +623,23 @@
 .html-game-ui__intimacy-rose-icon { font-family:system-ui,sans-serif; font-size:clamp(28px,8vw,40px); line-height:1; }
 .html-game-ui__intimacy-rose-count { color:#E9C47E; font-size:clamp(14px,3.2vw,17px); font-weight:700; }
 
+
+
+/* Inscrição da carta: nome destacado e tonalidade vinculada à qualidade exibida. */
+.html-game-ui__waifu-card-inscription-name {
+  font-size: clamp(9px, 5.2cqw, 21px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: .015em;
+  -webkit-text-stroke: .18px currentColor;
+}
+.html-game-ui__waifu-card-art[data-quality="D"] .html-game-ui__waifu-card-inscription-name { color: #e3e8f0; }
+.html-game-ui__waifu-card-art[data-quality="C"] .html-game-ui__waifu-card-inscription-name { color: #a8e7a9; }
+.html-game-ui__waifu-card-art[data-quality="B"] .html-game-ui__waifu-card-inscription-name { color: #9bd8ff; }
+.html-game-ui__waifu-card-art[data-quality="A"] .html-game-ui__waifu-card-inscription-name { color: #e2b2ff; }
+.html-game-ui__waifu-card-art[data-quality="S"] .html-game-ui__waifu-card-inscription-name { color: #ffe18a; }
+.html-game-ui__waifu-card-inscription-level {
+  font-size: clamp(7px, 3.6cqw, 14px);
+  color: #fff0d8;
+  font-weight: 600;
+}
