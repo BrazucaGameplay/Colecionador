@@ -149,7 +149,7 @@ export default class HtmlGameUI {
     const cooldown = game.combatResolver?.getPlayerAttackCooldown?.(now) || { remainingMs: 0, durationMs: 0, progress: 1, ready: true };
     const remaining = cooldown.remainingMs || 0;
     const progress = Math.max(0, Math.min(1, cooldown.progress ?? 1));
-    this.autoAttackStatus.style.setProperty('--cooldown-progress', String(progress));
+    this.autoAttackStatus.style.background = 'conic-gradient(#e9b95f ' + (progress * 100) + '%, rgba(35,22,18,.94) 0)';
     this.autoAttackCooldown.textContent = remaining > 0 ? (remaining / 1000).toFixed(1) : '';
     this.autoAttackStatus.setAttribute('aria-label', remaining > 0
       ? 'Autoataque em recarga por ' + (remaining / 1000).toFixed(1) + ' segundos'
@@ -175,9 +175,11 @@ export default class HtmlGameUI {
     if (this.activePanel) return true;
     if (this.combatControls && this.scene) {
       const height = this.scene.scale.height;
-      const controlsHeight = 3 * 52 + 2 * 7 + 8 + 60;
-      const top = height - 12 - controlsHeight;
-      if (x >= 8 && x <= 72 && y >= top && y <= height - 12) return true;
+      const skillSize = Math.max(42, Math.min(56, this.scene.scale.width * 0.13));
+      const gap = height <= 620 ? 4 : 7;
+      const controlsHeight = 3 * skillSize + 3 * gap + 60;
+      const top = height - Math.max(12, 12) - controlsHeight;
+      if (x >= 8 && x <= 8 + skillSize && y >= top && y <= height - 12) return true;
     }
     if (!this.portraitButton || this.portraitButton.hidden || !this.scene) return false;
     const width = this.scene.scale.width;
