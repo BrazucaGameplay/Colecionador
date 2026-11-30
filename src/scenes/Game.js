@@ -180,15 +180,10 @@ export default class Game extends Phaser.Scene {
           entry.renderer?.setTransform(point.x, point.y);
           const now = scene.time.now;
           scene.monsterManager.setEntryMode(entry, 'pursuit', now);
-          // Mantém o alvo estável para medir a perseguição do jogador isoladamente.
-          entry.nextSimulationAt = Number.POSITIVE_INFINITY;
           scene.combat.unreachable.delete(entry.entity.id);
           scene.combat.target = null;
           scene.combat.targetId = null;
-          scene.combat.nextRetargetAt = 0;
-          scene.combat.nextPathAt = 0;
-          scene.combat.lastPathTargetX = null;
-          scene.combat.lastPathTargetY = null;
+          scene.combat.nextSelectionAt = 0;
           return {
             id: entry.entity.id,
             initialHealth: entry.entity.health,
