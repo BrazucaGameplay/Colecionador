@@ -1,6 +1,6 @@
 /** Coalesces frequent progress updates into one synchronous storage write. */
 export default class DebouncedSaveScheduler {
-  constructor(save, { delay = 1000, setTimer = setTimeout, clearTimer = clearTimeout } = {}) {
+  constructor(save, { delay = 1000, setTimer = (callback, ms) => globalThis.setTimeout(callback, ms), clearTimer = timer => globalThis.clearTimeout(timer) } = {}) {
     if (typeof save !== 'function') throw new TypeError('DebouncedSaveScheduler exige uma função de gravação.');
     this.save = save;
     this.delay = Math.max(0, Number(delay) || 0);
