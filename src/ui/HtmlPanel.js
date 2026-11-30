@@ -746,12 +746,15 @@ export default class HtmlPanel {
 
   refreshAttributeDetails() {
     if (!this.attributeDetails) return;
-    this.attributeDetails.replaceChildren();
     const key = this.selectedAttribute;
+    if (key === this.attributeDetailsKey) return;
+    this.attributeDetailsKey = key;
+    this.attributeDetails.replaceChildren();
     for (const row of this.statRows || []) {
       const selected = row.key === key;
-      row.row.classList.toggle('is-selected', selected);
-      row.row.setAttribute('aria-expanded', String(selected));
+      if (row.row.classList.contains('is-selected') !== selected) row.row.classList.toggle('is-selected', selected);
+      const expanded = String(selected);
+      if (row.row.getAttribute('aria-expanded') !== expanded) row.row.setAttribute('aria-expanded', expanded);
     }
     if (!key || !PLAYER_ATTRIBUTES[key]) {
       this.attributeDetails.hidden = true;
@@ -837,8 +840,8 @@ export default class HtmlPanel {
     } else {
       label = 'Voltar ao menu';
     }
-    this.backButton.textContent = direction;
-    this.backButton.setAttribute('aria-label', label);
+    if (this.backButton.textContent !== direction) this.backButton.textContent = direction;
+    if (this.backButton.getAttribute('aria-label') !== label) this.backButton.setAttribute('aria-label', label);
   }
 
   bindProfileSwipe() {
@@ -904,7 +907,7 @@ export default class HtmlPanel {
       const pending = this.pendingStatPoints?.[row.key] || 0;
       const valueText = STAT_UPGRADES[row.key].format(player.attributes[row.key]) + (pending ? ' +' + pending : '');
       if (row.value.textContent !== valueText) row.value.textContent = valueText;
-      row.value.classList.toggle('has-pending', pending > 0);
+      if (row.value.classList.contains('has-pending') !== (pending > 0)) row.value.classList.toggle('has-pending', pending > 0);
       const minusDisabled = pending < 1;
       const plusDisabled = player.statPoints - pendingTotal <= 0;
       if (row.minus.disabled !== minusDisabled) row.minus.disabled = minusDisabled;
@@ -962,8 +965,10 @@ export default class HtmlPanel {
       this.profilePortraitFallback.hidden = false;
       this.portrait.src = portrait;
     }
-    this.portrait.hidden = !portrait;
-    this.profilePortraitFallback.hidden = Boolean(portrait && this.portrait.complete && this.portrait.naturalWidth > 0);
+    const portraitHidden = !portrait;
+    const fallbackHidden = Boolean(portrait && this.portrait.complete && this.portrait.naturalWidth > 0);
+    if (this.portrait.hidden !== portraitHidden) this.portrait.hidden = portraitHidden;
+    if (this.profilePortraitFallback.hidden !== fallbackHidden) this.profilePortraitFallback.hidden = fallbackHidden;
     this.refreshProfileData();
     if (this.page === 2) this.buildWaifuEquipmentPage();
     this.updateBackButton();
