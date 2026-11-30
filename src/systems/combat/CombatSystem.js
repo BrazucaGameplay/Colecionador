@@ -66,7 +66,9 @@ export default class CombatSystem {
       this.movement.stopAutomaticMovement(); return;
     }
     if (this.movement.hasManualDestination) {
-      this.target = null; this.targetId = null; this.movement.stopAutomaticMovement(); return;
+      this.target = null; this.targetId = null;
+      this.lastPathTargetX = null; this.lastPathTargetY = null;
+      this.movement.stopAutomaticMovement(); return;
     }
     if ((this.target && !this.target.alive) || now >= this.nextRetargetAt) this.refreshTarget(now);
     const target = this.target;
