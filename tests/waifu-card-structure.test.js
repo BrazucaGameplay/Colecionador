@@ -95,6 +95,6 @@ test('a arte waifu recebe inscrição de nome e intimidade dentro da própria ca
   assert.match(source, /html-game-ui__waifu-card-inscription-name/);
   assert.match(source, /cardDisplayName/);
   assert.ok(source.includes("level.textContent = 'Intimidade Nv. ' + intimacyLevel;"));
-  assert.match(css, /\\.html-game-ui__waifu-card-inscription\\s*\\{[^}]*position:\\s*absolute/s);
-  assert.match(css, /\\.html-game-ui__waifu-card-inscription\\s*\\{[^}]*bottom:\\s*2\\.2%/s);
+  assert.ok(css.includes('.html-game-ui__waifu-card-inscription {'));
+  assert.ok(css.includes('position: absolute; z-index: 2; left: 8%; right: 8%; bottom: 2.2%; height: 13.2%;'));
 });
