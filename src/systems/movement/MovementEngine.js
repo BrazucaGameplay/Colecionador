@@ -63,7 +63,7 @@ export default class MovementEngine {
         state.destination = { x: intent.x, y: intent.y };
         state.intentKey = key;
       }
-      let remaining = (Number(actor.speed) || 0) * (Number(actor.stats?.movementSpeed) || 1) * elapsed / 1000;
+      let remaining = (Number(actor.speed) || 0) * elapsed / 1000;
       let directionX = 0, directionY = 0;
       while (remaining > 0 && state.route.length) {
         const point = state.route[0];
