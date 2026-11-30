@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.19.12  
-**Atualizado em:** 29/11/2026 — documentação consolidada após validação da Casa e dos painéis atuais no Android.
+**Versão do código-base consultado:** 2.19.13  
+**Atualizado em:** 29/11/2026 — caminho da nova arte da Donzela Slime sincronizado com o arquivo enviado pelo usuário.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -56,8 +56,8 @@
 - **Implementado e validado anteriormente em Android:** quatro animações da Skin 2, oito direções e 12 quadros por direção; essa validação de arte/animação não substitui a validação da nova integração da habilidade.
 - **Implementado:** escala da Skin 2 isolada por ID da skin; Skin 1 preserva sua escala-base sem os multiplicadores da Skin 2. Testes de regressão adicionados; validação visual final no Android ainda depende de aparelho.
 - **Implementado:** retratos WebP `perfilSkin1.webp` nas duas pastas de skin.
-- **Implementado:** assets do Slime em `public/assets/monsters`, carta final da Donzela Slime em `public/assets/cards/waifus/Card_slime.webp`, com moldura incorporada, e cinco símbolos D/C/B/A/S em `public/assets/cards/waifus/frames`, além dos assets do mundo/UI em `public/assets`.
-- **Implementado nesta versão:** nova carta final da Donzela Slime (`Card_slime.webp`), já com a moldura fixa da raridade incorporada e referenciada pelo catálogo.
+- **Implementado:** assets do Slime em `public/assets/monsters`, carta final da Donzela Slime em `public/assets/cards/waifus/card_slime.webp`, com moldura incorporada, e cinco símbolos D/C/B/A/S em `public/assets/cards/waifus/frames`, além dos assets do mundo/UI em `public/assets`.
+- **Implementado nesta versão:** nova carta final da Donzela Slime (`card_slime.webp`), já com a moldura fixa da raridade incorporada e referenciada pelo catálogo.
 - **Implementado:** somente os símbolos D/C/B/A/S são sobrepostos às cartas e representam a qualidade individual. A moldura de raridade faz parte do próprio arquivo de cada carta; não existe classificação ou camada de raridade no runtime.
 - **Atualizado nesta versão:** arquivo binário da nova carta final da Donzela Slime enviado pelo usuário; os símbolos de qualidade existentes foram preservados e o símbolo D foi renomeado para `simbolo_qualidade_D.webp`.
 

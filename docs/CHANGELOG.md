@@ -1,3 +1,10 @@
+## 2.19.13 — integração da nova arte da Donzela Slime (29/11/2026)
+
+- Catálogo atualizado para carregar `card_slime.webp`, substituindo o nome antigo `Card_slime.webp`.
+- Teste estrutural e documentação sincronizados com o nome exato do arquivo enviado pelo usuário.
+- Mantido o contrato visual: moldura de raridade incorporada à imagem e somente o símbolo D/C/B/A/S sobreposto como qualidade individual.
+- Versão PATCH: 2.19.12 → 2.19.13.
+
 ## 2.19.12 — qualidade identificada visualmente apenas pelo símbolo (29/11/2026)
 
 - Removidos os rótulos textuais de qualidade dos detalhes e da seleção da Casa; a qualidade fica indicada visualmente somente pelo símbolo D/C/B/A/S.
@@ -7,13 +14,13 @@
 ## 2.19.11 — validação do catálogo de drops e documentação do asset ativo (29/11/2026)
 
 - Preservada a validação de existência da waifu no catálogo ao resolver drops, sem reintroduzir metadados de raridade.
-- README das cartas atualizado para identificar `Card_slime.webp` como arte final ativa.
+- README das cartas atualizado para identificar `card_slime.webp` como arte final ativa.
 - Versões dos manifests e documentos de estado sincronizadas.
 - Versão PATCH: 2.19.10 → 2.19.11.
 
 ## 2.19.10 — cartas finais com raridade incorporada e símbolo de qualidade (29/11/2026)
 
-- A nova carta `Card_slime.webp` passa a ser a arte oficial da Donzela Slime e já contém sua moldura fixa.
+- A nova carta `card_slime.webp` passa a ser a arte oficial da Donzela Slime e já contém sua moldura fixa.
 - Removida a composição de molduras por qualidade: a imagem ocupa integralmente a caixa 2:3 e somente o símbolo D/C/B/A/S é sobreposto.
 - Removidos do runtime os dados, validadores, atributos visuais e metadados de raridade; a raridade passa a existir somente na arte final criada pelo usuário.
 - Mantida a qualidade individual por aquisição e a tabela atual de probabilidades do drop.
