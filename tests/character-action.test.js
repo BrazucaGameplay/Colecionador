@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import CharacterActionState, { ACTION_PRIORITY } from '../src/rendering/characters/CharacterActionState.js';
 import Player from '../src/entities/Player.js';
 import MovementSystem from '../src/systems/movement/MovementSystem.js';
+import CharacterSpriteRenderer from '../src/rendering/characters/CharacterSpriteRenderer.js';
 
 test('corrida não substitui uma ação de combate protegida', () => {
   const state = new CharacterActionState();
@@ -92,4 +93,23 @@ test('movimento pausa durante ataque sem perder destino e rota', () => {
   movement.update(100);
   assert.equal(player.x, 5);
   assert.equal(movement.route.length, 1);
+});
+
+
+test('skin 1 dobra a escala visível apenas durante a animação de combate', () => {
+  const renderer = Object.create(CharacterSpriteRenderer.prototype);
+  renderer.baseScale = 1.35;
+  renderer.skinId = 'skin_01';
+  assert.equal(renderer.getAnimationScale('combat'), 2.7);
+  assert.equal(renderer.getAnimationScale('idle'), 1.35);
+  assert.equal(renderer.getAnimationScale('running'), 1.35);
+  assert.equal(renderer.getAnimationScale('dying'), 1.35);
+});
+
+test('escala de combate da skin 2 permanece inalterada', () => {
+  const renderer = Object.create(CharacterSpriteRenderer.prototype);
+  renderer.baseScale = 1.35;
+  renderer.skinId = 'skin_2';
+  assert.equal(renderer.getAnimationScale('combat'), 1.35 * 0.75);
+  assert.equal(renderer.getAnimationScale('idle'), 1.35 * 0.5);
 });

@@ -1,3 +1,9 @@
+## 2.20.14 — indicador compacto e escala de combate da Skin 1
+- Indicador de versão no jogo agora exibe somente `vX.Y.Z`, sem o nome do projeto; reposicionado a 2 px dos limites inferiores/direitos, respeitando safe area do dispositivo.
+- Animação de combate da Skin 1 agora usa 2x a escala base, duplicando o tamanho visível durante o ataque. Idle, corrida e morte mantêm a escala anterior; Skin 2 não é alterada.
+- Adicionado teste para garantir a escala de combate da Skin 1 e preservar a escala da Skin 2.
+- Versão PATCH: 2.20.13 → 2.20.14.
+
 ## 2.20.13 — título dinâmico das cartas e remoção dos avisos de drop
 - Inscrição das cartas: o título agora é montado automaticamente com a classificação oficial da qualidade e o nome da espécie, sem texto fixo no catálogo.
 - Exemplos: S + Slime = “Rainha Slime”; B + Slime = “Dama Slime”; D + Slime = “Plebeia Slime”. A/C seguem a mesma tabela central de qualidades.
