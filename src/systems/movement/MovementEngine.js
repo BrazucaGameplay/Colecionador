@@ -13,7 +13,7 @@ export default class MovementEngine {
   registerActor(actor, { id = actor?.id || this.playerId, radius = 10, zone = null } = {}) {
     if (!actor || !id) throw new TypeError('Ator e identificador são obrigatórios.');
     this.actors.set(id, { actor, radius, zone });
-    this.states.set(id, { route: [], destination: null, intentKey: '', manual: false });
+    this.states.set(id, { route: [], destination: null, intentKey: '', manual: false, failed: false });
     return id;
   }
   unregisterActor(id) {
@@ -24,12 +24,13 @@ export default class MovementEngine {
     if (this.paused) return false;
     const point = this.navigation.findWalkablePoint(x, y, this.actors.get(this.playerId)?.radius ?? 10);
     if (!point) return false;
-    this.states.get(this.playerId).manual = true;
+    const state = this.states.get(this.playerId);
+    state.manual = true; state.failed = false; state.intentKey = ''; state.route.length = 0;
     return this.submitIntent(this.playerId, { kind: 'manual', x: point.x, y: point.y });
   }
   clearManualDestination() {
     const state = this.states.get(this.playerId);
-    if (state) { state.manual = false; state.route.length = 0; state.destination = null; state.intentKey = ''; }
+    if (state) { state.manual = false; state.route.length = 0; state.destination = null; state.intentKey = ''; state.failed = false; }
     this.intents.clear(this.playerId);
     this.actors.get(this.playerId)?.actor?.setMoving(false);
   }
@@ -51,12 +52,14 @@ export default class MovementEngine {
       }
       if (id === this.playerId && state.manual && intent.kind !== 'manual') continue;
       const key = `${intent.kind}:${Math.round(intent.x / 24)}:${Math.round(intent.y / 24)}`;
+      if (key !== state.intentKey) { state.failed = false; state.route.length = 0; }
+      if (state.failed && key === state.intentKey) { actor.setMoving(false); continue; }
       if (key !== state.intentKey || !state.route.length) {
         const path = this.navigation.findPath(actor, intent, intent.maxNodes);
         if (!path.length) {
-          actor.setMoving(false);
+          actor.setMoving(false); state.failed = true; state.intentKey = key;
           if (id === this.playerId && intent.kind === 'manual') this.clearManualDestination();
-          else { state.route.length = 0; state.destination = null; state.intentKey = ''; }
+          else { state.route.length = 0; state.destination = null; }
           continue;
         }
         state.route = path;
@@ -80,7 +83,7 @@ export default class MovementEngine {
           const canY = this.navigation.isWalkable(actor.x, nextY, radius);
           if (canX && !canY) actor.setPosition(nextX, actor.y);
           else if (canY && !canX) actor.setPosition(actor.x, nextY);
-          else { state.route.length = 0; break; }
+          else { state.route.length = 0; state.failed = true; state.intentKey = key; break; }
         } else actor.setPosition(nextX, nextY);
         directionX = nx; directionY = ny; remaining -= step;
         if (step < distance) break;
@@ -90,7 +93,7 @@ export default class MovementEngine {
       actor.setMoving(moved);
       if (moved) actor.setFacing(directionX, directionY);
       if (!state.route.length) {
-        state.destination = null; state.intentKey = '';
+        state.destination = null; state.intentKey = ''; state.failed = false;
         if (id === this.playerId) {
           if (state.manual) state.manual = false;
           this.intents.clear(id);
