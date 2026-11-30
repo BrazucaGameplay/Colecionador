@@ -15,7 +15,7 @@ test('HUD usa ícone específico da habilidade e não o retrato da carta', () =>
 test('HUD mantém o símbolo único de espada e o anel usa o progresso real do autoataque', () => {
   const source = readHtmlGameUISource();
   const css = readHtmlGameUICss();
-  assert.ok(source.includes("'html-game-ui__auto-attack-glyph', '🗡'"));
+  assert.ok(source.includes("createElementNS('http://www.w3.org/2000/svg', 'svg')"));\n  assert.ok(source.includes('html-game-ui__auto-attack-sword'));
   assert.ok(source.includes("setProperty('--cooldown-progress', String(progress))"));
   assert.ok(css.includes('.html-game-ui__auto-attack'));
   assert.ok(css.includes('var(--cooldown-progress, 1)'));
