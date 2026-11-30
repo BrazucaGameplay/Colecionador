@@ -56,82 +56,31 @@ test('Player aplica passivas temporárias sem gravá-las nos atributos-base', ()
   assert.equal(player.stats.maxHealth,100);
 });
 
-test('as cinco qualidades possuem moldura e selo D/C/B/A/S próprios', () => {
-  const expected = {
-    D: ['rank1_moldura.webp', 'simbolo_raridade_D.webp'],
-    C: ['rank2_moldura.webp', 'simbolo_qualidade_C.webp'],
-    B: ['moldura_rank3.webp', 'simbolo_qualidade_B.webp'],
-    A: ['moldura_rank4.webp', 'simbolo_qualidade_A.webp'],
-    S: ['moldura_rank5.webp', 'simbolo_qualidade_S.webp']
-  };
-  for (const [id, [frame, symbol]] of Object.entries(expected)) {
-    assert.ok(WAIFU_QUALITIES[id].frameAsset.endsWith(frame));
-    assert.ok(WAIFU_QUALITIES[id].symbolAsset.endsWith(symbol));
+test('as cinco qualidades apontam somente para os símbolos oficiais', () => {
+  const expected = { D:'simbolo_qualidade_D.webp', C:'simbolo_qualidade_C.webp', B:'simbolo_qualidade_B.webp', A:'simbolo_qualidade_A.webp', S:'simbolo_qualidade_S.webp' };
+  for (const [id, filename] of Object.entries(expected)) {
+    assert.ok(WAIFU_QUALITIES[id].symbolAsset.endsWith(filename));
+    assert.equal(Object.hasOwn(WAIFU_QUALITIES[id], 'frameAsset'), false);
+    assert.equal(existsSync(new URL('../public/' + WAIFU_QUALITIES[id].symbolAsset, import.meta.url)), true);
   }
 });
 
-test('as cinco molduras WebP têm canal alfa real e transparência declarada', () => {
-  const files = [
-    'rank1_moldura.webp',
-    'rank2_moldura.webp',
-    'moldura_rank3.webp',
-    'moldura_rank4.webp',
-    'moldura_rank5.webp'
-  ];
-  for (const file of files) {
-    const bytes = readFileSync(new URL('../public/assets/cards/waifus/frames/' + file, import.meta.url));
-    assert.equal(bytes.toString('ascii', 0, 4), 'RIFF', file + ': contêiner RIFF');
-    assert.equal(bytes.toString('ascii', 8, 12), 'WEBP', file + ': formato WebP');
-    let offset = 12;
-    let extended = false;
-    let alphaChunk = false;
-    let alphaFlag = false;
-    let width = 0;
-    let height = 0;
-    while (offset + 8 <= bytes.length) {
-      const type = bytes.toString('ascii', offset, offset + 4);
-      const size = bytes.readUInt32LE(offset + 4);
-      const data = offset + 8;
-      if (type === 'VP8X') {
-        extended = true;
-        alphaFlag = (bytes[data] & 0x10) !== 0;
-        width = 1 + bytes.readUIntLE(data + 4, 3);
-        height = 1 + bytes.readUIntLE(data + 7, 3);
-      }
-      if (type === 'ALPH') alphaChunk = true;
-      offset = data + size + (size % 2);
-    }
-    assert.ok(extended, file + ': WebP extended');
-    assert.ok(alphaFlag, file + ': flag alfa VP8X');
-    assert.ok(alphaChunk, file + ': chunk ALPH');
-    assert.ok(height > 0 && Math.abs(width / height - 2 / 3) < 0.01, file + ': proporção 2:3');
-  }
-});
-
-
-test('composição da carta centraliza a arte em escala relativa à moldura', () => {
+test('a carta final ocupa a caixa inteira e não recebe moldura adicional', () => {
   const css = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
   const layer = css.slice(css.lastIndexOf('/* Cartas waifu:'));
   const art = layer.match(/\.html-game-ui__waifu-card-art > \.html-game-ui__card-image,[\s\S]*?\{([^}]*)\}/)?.[1] || '';
-  const frame = layer.match(/\.html-game-ui__waifu-card-frame\s*\{([^}]*)\}/)?.[1] || '';
-  assert.match(art, /top:\s*50%/);
-  assert.doesNotMatch(art, /inset:\s*auto/);
-  assert.match(art, /left:\s*50%/);
-  assert.match(art, /width:\s*72\.704918%/);
-  assert.match(art, /height:\s*76\.775956%/);
-  assert.match(art, /transform:\s*translate\(-50%,\s*-50%\)/);
-  assert.match(art, /object-fit:\s*fill/);
-  assert.match(art, /z-index:\s*0/);
-  assert.match(frame, /position:\s*absolute/);
-  assert.match(frame, /inset:\s*0/);
-  assert.match(frame, /object-fit:\s*fill/);
-  assert.match(frame, /z-index:\s*1/);
+  assert.match(art, /inset:\s*0/);
+  assert.match(art, /width:\s*100%/);
+  assert.match(art, /height:\s*100%/);
+  assert.match(art, /object-fit:\s*contain/);
+  assert.match(layer, /\.html-game-ui__waifu-card-quality-symbol/);
+  assert.doesNotMatch(layer, /waifu-card-frame|waifu-card-rarity/);
 });
-
 
 test('Donzela Slime usa o retrato atualizado presente no bundle', () => {
   const slime = WAIFU_CATALOG.find(item => item.id === 'slime-maiden');
-  assert.equal(slime.cardAsset, 'assets/cards/waifus/carta_slime.webp');
+  assert.equal(slime.cardAsset, 'assets/cards/waifus/Card_slime.webp');
+  assert.equal(Object.hasOwn(slime, 'rarity'), false, 'a raridade fica incorporada à arte, não nos dados do jogo');
   assert.equal(existsSync(new URL('../public/' + slime.cardAsset, import.meta.url)), true);
 });
 

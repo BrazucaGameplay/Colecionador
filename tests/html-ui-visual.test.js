@@ -126,7 +126,8 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
     assert.equal(ui.activePanel.key, 'profile');
     assert.equal(ui.activePanel.page, 2, 'a seleção retorna à terceira página do Perfil');
     assert.ok(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-equip-card-image'));
-    assert.ok(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-card-frame'));
+    assert.ok(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-card-quality-symbol'));
+    assert.equal(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-card-frame'), null);
     const abilityDescriptions = findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-equip-ability-descriptions');
     assert.ok(abilityDescriptions, 'cada carta equipada possui sua própria área de habilidades');
     const abilityItems = findAllByClass(abilityDescriptions, 'html-game-ui__waifu-equip-ability-item');
@@ -203,8 +204,8 @@ test('painel Jaula exibe apenas cartas adquiridas sem nomes ou retângulos exter
     assert.equal(panel.cardGallery.page, 'gallery');
     const image = findByClass(panel.cardGallery.gallery, 'html-game-ui__card-image');
     assert.ok(image);
-    assert.ok(image.src.endsWith('/assets/cards/waifus/carta_slime.webp'));
-    assert.ok(findByClass(panel.cardGallery.gallery, 'html-game-ui__waifu-card-frame'));
+    assert.ok(image.src.endsWith('/assets/cards/waifus/Card_slime.webp'));
+    assert.equal(findByClass(panel.cardGallery.gallery, 'html-game-ui__waifu-card-frame'), null, 'a raridade já está na imagem e não recebe outra moldura');
     assert.equal(findByClass(panel.cardGallery.gallery, 'html-game-ui__card-name'), null, 'nome não é exibido na coleção');
     assert.ok(findByClass(panel.cardGallery.gallery, 'html-game-ui__waifu-card-quality-symbol'), 'selo da qualidade D é aplicado');
     const tile = findByClass(panel.cardGallery.gallery, 'html-game-ui__card-tile');
@@ -373,15 +374,13 @@ test('camada de moldura usa a qualidade da instância sem alterar a arte origina
     ui.openPanel('waifus');
     const tiles = findAllByClass(ui.activePanel.cardGallery.gallery, 'html-game-ui__card-tile');
     assert.equal(tiles.length, 2, 'qualidades distintas formam pilhas distintas');
-    const frames = tiles.map(tile => findByClass(tile, 'html-game-ui__waifu-card-frame'));
-    assert.ok(frames[0].src.endsWith('/rank1_moldura.webp'));
-    assert.ok(frames[1].src.endsWith('/moldura_rank5.webp'));
     const originals = tiles.map(tile => findByClass(tile, 'html-game-ui__card-image'));
-    assert.ok(originals.every(image => image.src.endsWith('/carta_slime.webp')));
+    assert.ok(originals.every(image => image.src.endsWith('/Card_slime.webp')));
     const seals = tiles.map(tile => findByClass(tile, 'html-game-ui__waifu-card-quality-symbol'));
-    assert.ok(seals.every(Boolean), 'cada carta recebe o selo correspondente à sua qualidade');
-    assert.ok(seals[0].src.endsWith('/simbolo_raridade_D.webp'));
+    assert.ok(seals.every(Boolean), 'cada carta recebe somente o símbolo correspondente à sua qualidade');
+    assert.ok(seals[0].src.endsWith('/simbolo_qualidade_D.webp'));
     assert.ok(seals[1].src.endsWith('/simbolo_qualidade_S.webp'));
+    assert.ok(tiles.every(tile => findByClass(tile, 'html-game-ui__waifu-card-frame') === null));
     ui.destroy();
   } finally { dom.restore(); }
 });

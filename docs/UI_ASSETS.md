@@ -10,23 +10,23 @@ Registro ativo: `src/ui/core/PanelRegistry.js`.
 - `painel_1200x1200.webp` — Inventário, quadrado 1:1.
 - `painel_1200x600.webp` — asset horizontal legado, não utilizado na Casa.
 
-## Molduras e símbolos
+## Símbolos de qualidade
 
-- D — `rank1_moldura.webp` + `simbolo_raridade_D.webp`
-- C — `rank2_moldura.webp` + `simbolo_qualidade_C.webp`
-- B — `moldura_rank3.webp` + `simbolo_qualidade_B.webp`
-- A — `moldura_rank4.webp` + `simbolo_qualidade_A.webp`
-- S — `moldura_rank5.webp` + `simbolo_qualidade_S.webp`
+- D — `simbolo_qualidade_D.webp`
+- C — `simbolo_qualidade_C.webp`
+- B — `simbolo_qualidade_B.webp`
+- A — `simbolo_qualidade_A.webp`
+- S — `simbolo_qualidade_S.webp`
 
-Os símbolos representam qualidade, independente da raridade da personagem. Arte, moldura e selo são camadas independentes.
+Os símbolos são a única camada adicional da carta e representam exclusivamente a qualidade individual. A raridade já vem incorporada à moldura do arquivo final enviado pelo usuário; o runtime não possui molduras por qualidade nem estruturas de raridade.
 
 ## Geometria
 
-Cada carta waifu usa caixa única 2:3 dimensionada pela largura do contexto. Moldura e arte ocupam o mesmo retângulo com `object-fit: contain`; o selo acompanha a largura por container query. Painéis não definem altura nem max-height para a arte.
+Cada carta waifu usa caixa única 2:3 dimensionada pela largura do contexto. A imagem final integral ocupa a caixa com `object-fit: contain`; o símbolo acompanha a largura por container query. Painéis não definem altura nem max-height para a arte.
 
 
 ## Cartas de waifus
 
-- Donzela Slime — arte oficial ativa: `public/assets/cards/waifus/carta_slime.webp`.
+- Donzela Slime — carta final oficial: `public/assets/cards/waifus/Card_slime.webp` (moldura fixa já incorporada).
 - O catálogo `src/data/waifus/catalog.js` é a fonte única do caminho de cada arte; não usar nomes alternativos ou caminhos antigos.
-- Molduras ativas por qualidade: D `rank1_moldura.webp`, C `rank2_moldura.webp`, B `moldura_rank3.webp`, A `moldura_rank4.webp`, S `moldura_rank5.webp`. Os arquivos B/A/S foram atualizados em 29/11/2026 sem alteração dos seus nomes públicos.
+- Não existem molduras selecionadas pela qualidade. O catálogo referencia o arquivo final de cada carta, e o runtime aplica somente o símbolo de qualidade.

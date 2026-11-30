@@ -15,7 +15,6 @@ import GameSystemsBootstrap from '../core/lifecycle/GameSystemsBootstrap.js';
 import WaifuEquipmentManager from '../systems/waifus/WaifuEquipmentManager.js';
 import WaifuAbilitySystem from '../systems/waifus/WaifuAbilitySystem.js';
 import WaifuHouseManager from '../systems/waifus/WaifuHouseManager.js';
-import { getWaifuDefinition } from '../data/waifus/catalog.js';
 
 // Teste de escala: ilha circular com 4096 px de diâmetro.
 
@@ -33,7 +32,10 @@ export default class Game extends Phaser.Scene {
     this.saveManager = new SaveManager({ key: SAVE_KEY });
     this.savedProgress = this.saveManager.load();
     this.score = Math.max(0, Number(this.savedProgress.score) || 0);
-    this.waifuCollection = Array.isArray(this.savedProgress.waifus) ? this.savedProgress.waifus.map((card, index) => ({ ...card, rarity: card.rarity || getWaifuDefinition(card.waifuId)?.rarity, instanceId: card.instanceId || `legacy-${card.waifuId}-${card.obtainedAt || index}` })) : [];
+    this.waifuCollection = Array.isArray(this.savedProgress.waifus) ? this.savedProgress.waifus.map((card, index) => {
+      const { rarity: _obsoleteRarity, ...ownedCard } = card || {};
+      return { ...ownedCard, instanceId: ownedCard.instanceId || `legacy-${ownedCard.waifuId}-${ownedCard.obtainedAt || index}` };
+    }) : [];
     this.waifuEquipment = new WaifuEquipmentManager({
       collection: this.waifuCollection,
       equippedIds: this.savedProgress.equippedWaifuIds,
@@ -102,7 +104,6 @@ export default class Game extends Phaser.Scene {
           const acquisition = Object.freeze({
             waifuId: drop.waifuId,
             name: drop.name,
-            rarity: drop.rarity,
             quality: drop.quality,
             level: 1,
             obtainedAt: Date.now(),

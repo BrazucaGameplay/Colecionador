@@ -1,6 +1,6 @@
 # Arquitetura do sistema de interface
 
-**Versão de referência:** 2.19.9  
+**Versão de referência:** 2.19.10  
 **Implementação ativa:** HTML/CSS integrado à cena Phaser `GameUI`.
 
 ## 1. Princípios
@@ -21,7 +21,7 @@
 | `PanelFrame.js` | DOM comum: arte, fechar, voltar e contêiner de conteúdo |
 | `GridLayout.js` | Normalização de largura mínima, máximo de colunas e espaçamento |
 | `CardGallery.js` | Grade, detalhe, verso e navegação de cartas |
-| `WaifuCardLayers.js` | Composição da arte original, moldura de qualidade e selo |
+| `WaifuCardLayers.js` | Exibição da carta final integral e sobreposição do símbolo de qualidade |
 | `html-game-ui.css` | Geometria responsiva, áreas úteis, estilos e comportamento visual |
 
 O `HtmlGameUI` já exerce o papel de gerenciador da camada HTML. Não criar um segundo UI Manager em paralelo.
@@ -52,9 +52,9 @@ Não criar uma nova moldura DOM ou um sistema de grade por painel.
 
 ## 4. Contrato de cartas e molduras
 
-- A arte original da carta é um asset independente.
-- Moldura de qualidade e selo são camadas visuais independentes, compostas por `WaifuCardLayers.js`.
-- Qualidade D/C/B/A/S e raridade da personagem são classificações distintas; não misturar os dois sistemas.
+- A imagem da waifu é o asset final completo, com sua moldura fixa de raridade incorporada à própria arte.
+- `WaifuCardLayers.js` não desenha moldura adicional: somente sobrepõe o símbolo D/C/B/A/S da qualidade individual.
+- A raridade não existe como dado ou estrutura visual no runtime; ela é definida no arquivo de imagem.
 - A galeria compartilhada recebe os dados prontos e não altera coleção, drops, equipamento ou progressão.
 - A grade compartilhada deve preservar o aspecto 2:3 das cartas e permitir rolagem quando houver mais itens que o espaço visível. A Casa é exceção deliberada: mantém grade independente para não herdar posicionamento absoluto e dimensionamento da galeria.
 

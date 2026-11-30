@@ -297,7 +297,6 @@ class HtmlPanel {
         category: 'waifu',
         quantity: stack.quantity,
         quality: stack.quality,
-        rarity: definition.rarity,
         name: stack.name || definition.name
       } : null;
     }).filter(Boolean);
@@ -333,7 +332,7 @@ class HtmlPanel {
       if (slot.card) {
         const definition = WAIFU_CATALOG.find(item => item.id === slot.card.waifuId);
         if (definition?.cardAsset) {
-          const art = createWaifuCardArt({ card: { ...definition, ...slot.card, rarity: slot.card.rarity || definition.rarity },
+          const art = createWaifuCardArt({ card: { ...definition, ...slot.card },
             alt: 'Carta de ' + (slot.card.name || definition.name) });
           tile.append(art.node);
         }
@@ -370,7 +369,7 @@ class HtmlPanel {
     const summary = element('div', 'html-game-ui__house-action-summary');
     const cardCell = element('div', 'html-game-ui__house-action-card-cell');
     if (definition?.cardAsset) {
-      const art = createWaifuCardArt({ card: { ...definition, ...slot.card, rarity: slot.card.rarity || definition.rarity },
+      const art = createWaifuCardArt({ card: { ...definition, ...slot.card },
         alt: 'Carta de ' + (slot.card.name || definition.name) });
       art.node.classList.add('html-game-ui__house-action-card');
       cardCell.append(art.node);
@@ -406,7 +405,7 @@ class HtmlPanel {
       const tile = element('button', 'html-game-ui__card-tile html-game-ui__house-chooser-card');
       tile.type = 'button';
       tile.setAttribute('aria-label', 'Selecionar ' + (card.name || definition.name) + ', qualidade ' + (card.quality || 'D'));
-      const art = createWaifuCardArt({ card: { ...definition, ...card, rarity: card.rarity || definition.rarity },
+      const art = createWaifuCardArt({ card: { ...definition, ...card },
         alt: 'Carta de ' + (card.name || definition.name) });
       tile.append(art.node);
       const details = element('span', 'html-game-ui__house-chooser-details');
@@ -542,7 +541,7 @@ class HtmlPanel {
   buildWaifuEquipmentPage() {
     const equipment = this.game?.waifuEquipment;
     const equipped = equipment?.getEquippedSlots?.() || equipment?.getEquipped?.() || [];
-    const signature = equipped.map(card => card ? [card.instanceId || card.waifuId, card.quality || 'D', card.rarity || ''].join(':') : '-').join('|');
+    const signature = equipped.map(card => card ? [card.instanceId || card.waifuId, card.quality || 'D'].join(':') : '-').join('|');
     if (signature === this.waifuEquipSignature && this.waifuEquipSlots.children.length === 3) {
       this.refreshWaifuAbilityButtons();
       return;
@@ -558,7 +557,7 @@ class HtmlPanel {
       if (card) {
         const definition = WAIFU_CATALOG.find(item => item.id === card.waifuId);
         const art = createWaifuCardArt({
-          card: { ...definition, ...card, rarity: card.rarity || definition?.rarity },
+          card: { ...definition, ...card },
           imageClass: 'html-game-ui__waifu-equip-card-image',
           alt: 'Carta equipada: ' + (card.name || definition?.name || 'Waifu')
         });
@@ -636,7 +635,7 @@ class HtmlPanel {
       tile.type = 'button';
       tile.setAttribute('aria-label', 'Equipar ' + (card.name || definition.name));
       const art = createWaifuCardArt({
-        card: { ...definition, ...card, rarity: card.rarity || definition.rarity },
+        card: { ...definition, ...card },
         alt: 'Carta de ' + (card.name || definition.name)
       });
       tile.append(art.node, element('span', 'html-game-ui__card-name', card.name || definition.name));

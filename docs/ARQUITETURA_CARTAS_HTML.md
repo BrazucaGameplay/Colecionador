@@ -8,9 +8,9 @@ Cartas ilustradas de monstros comuns, Boss e waifus usam o mesmo grupo de aprese
 ## Integridade visual obrigatória
 - Exibir o arquivo oficial sem alterar pixels.
 - Preservar os arquivos originais e não editar seus pixels. O CSS pode dimensionar a composição visual sem alterar os assets.
-- Monstros e Boss exibem a imagem inteira (`contain`). Para waifus, a moldura define a caixa externa 2:3; a arte é centralizada nos dois eixos e dimensionada pelas proporções relativas dos arquivos originais (sem `cover`), e a moldura fica em camada superior; o selo fica acima das duas camadas.
+- Monstros e Boss exibem a imagem inteira (`contain`). Para waifus, o arquivo oficial contém a carta completa em proporção 2:3, incluindo a moldura fixa da raridade. A imagem é exibida integralmente com `object-fit: contain`; somente o símbolo de qualidade D/C/B/A/S é sobreposto.
 - Não usar crop de capa, máscara que esconda a arte ou texto sobreposto. A face frontal ampliada não pode desenhar borda, fundo, arredondamento ou sombra retangular externos à arte/moldura.
-- Exceção exclusiva para waifus: compor a arte original intacta sob uma moldura transparente escolhida pela qualidade e um selo D/C/B/A/S de qualidade no canto superior esquerdo. Monstros e Boss continuam sem moldura sobreposta.
+- Waifus: usar a imagem final integral, sem adicionar moldura, borda ou camada de raridade; sobrepor somente o símbolo D/C/B/A/S da qualidade no canto superior esquerdo. Monstros e Boss continuam sem camadas adicionais.
 - 2:3 é a proporção visual padrão das cartas ilustradas; não converter arquivo original para forçar essa proporção.
 - Visualização ampliada respeita a proporção e a tela, sem cortar.
 - Falha de carregamento deve ser reportada, nunca substituída silenciosamente por arte fictícia.
@@ -21,8 +21,7 @@ Cartas ilustradas de monstros comuns, Boss e waifus usam o mesmo grupo de aprese
 public/assets/cards/
   monsters/<species-id>/card.<ext>
   bosses/<boss-id>/card.<ext>
-  waifus/<waifu-id>/card.<ext>
-  waifus/frames/moldura_<qualidade>.webp
+  waifus/<card-file>.<ext>
   waifus/frames/simbolo_qualidade_<codigo>.webp
 ```
 IDs estáveis, minúsculos, sem espaços/acentos. Spritesheets de gameplay não pertencem a esse diretório. A origem principal das cartas de waifus permanece no repositório separado; este repositório recebe cópia final somente quando necessária para o bundle.
@@ -50,7 +49,8 @@ O procedimento oficial, em cinco etapas, está centralizado em [PROCESSO_ADICION
 As cartas oficiais continuam organizadas em pastas individuais e preservadas sem conversão. O componente compartilhado consome os catálogos de monstros/Boss e o catálogo de waifus, filtrando a coleção do jogador para mostrar somente cartas adquiridas. O verso das waifus deriva diretamente dos dados do catálogo. O componente compartilhado usa a definição cadastrada como fonte de dados e não faz varredura automática de arquivos.
 
 ## Classificação visual das waifus
-A qualidade seleciona uma das cinco molduras transparentes e o selo D/C/B/A/S correspondente em `public/assets/cards/waifus/frames/`. A raridade permanece um atributo independente e não é representada por esses selos. A moldura nunca substitui nem altera a arte original. O componente compartilhado aplica as camadas apenas quando `category === 'waifu'`; bestiário de monstros/Boss permanece inalterado. Na grade da coleção waifu, cada célula exibe somente a carta composta, sem nome ou retângulo externo; a área útil da moldura vertical é ampliada para a grade 3 × 2.
+
+A qualidade D/C/B/A/S é sorteada por aquisição e seleciona somente o símbolo correspondente em `public/assets/cards/waifus/frames/`. A raridade é fixa por personagem e está incorporada à moldura da imagem final criada e enviada pelo usuário; não existe camada, enum, metadado ou cálculo de raridade no runtime. O componente compartilhado exibe a imagem integral e aplica somente o símbolo de qualidade quando `category === 'waifu'`; bestiário de monstros/Boss permanece inalterado.
 
 ## Painel da coleção de waifus
-A coleção usa painel exclusivo `public/assets/ui/panels/painel_colecao_waifus.svg`, com grade de três colunas e duas linhas, área útil horizontal limitada a 78% da largura do painel para manter as cartas dentro da moldura decorativa. Cada carta é composta por arte original, moldura e selo de qualidade. A composição CSS atual centraliza a arte nos dois eixos e aplica à arte a mesma escala física relativa usada na moldura, com base nas dimensões originais dos arquivos; a moldura fica na camada superior e o selo de qualidade ocupa a camada mais alta. A face frontal ampliada é transparente e não adiciona um retângulo externo. O contador é texto simples abaixo da carta, com fonte herdada da interface; nunca fica sobre a imagem.
+A coleção usa painel exclusivo `public/assets/ui/panels/painel_colecao_waifus.svg`, com grade de três colunas e duas linhas, área útil horizontal limitada a 78% da largura do painel para manter as cartas dentro da moldura decorativa. Cada carta é uma imagem final integral com sua moldura fixa incorporada. A composição CSS dimensiona a imagem completa na caixa 2:3; o símbolo de qualidade ocupa uma camada superior. Não há moldura HTML adicional. A face frontal ampliada é transparente e não adiciona um retângulo externo. O contador é texto simples abaixo da carta, com fonte herdada da interface; nunca fica sobre a imagem.

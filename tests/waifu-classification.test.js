@@ -1,42 +1,23 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {
-  WAIFU_QUALITIES,
-  WAIFU_RARITIES,
-  WAIFU_QUALITY_IDS,
-  WAIFU_RARITY_IDS,
-  isWaifuQuality,
-  isWaifuRarity,
-  getWaifuQuality,
-  getWaifuRarity
-} from '../src/data/waifus/classification.js';
+import { WAIFU_QUALITIES, WAIFU_QUALITY_IDS, isWaifuQuality, getWaifuQuality } from '../src/data/waifus/classification.js';
 
-test('classificações de raridade e qualidade mantêm os nomes aprovados', () => {
-  assert.deepEqual(
-    Object.values(WAIFU_RARITIES).map(({ name }) => name),
-    ['Comum', 'Rara', 'Épica', 'Lendária', 'Mítica']
-  );
-  assert.deepEqual(
-    Object.values(WAIFU_QUALITIES).map(({ id, name }) => [id, name]),
-    [['D', 'Plebeia'], ['C', 'Nobre'], ['B', 'Dama'], ['A', 'Princesa'], ['S', 'Rainha']]
-  );
+test('qualidades mantêm os nomes e a ordem aprovados', () => {
+  assert.deepEqual(Object.values(WAIFU_QUALITIES).map(({ id, name }) => [id, name]),
+    [['D', 'Plebeia'], ['C', 'Nobre'], ['B', 'Dama'], ['A', 'Princesa'], ['S', 'Rainha']]);
 });
 
-test('classificações aceitam somente IDs cadastrados', () => {
-  assert.deepEqual(WAIFU_RARITY_IDS, ['common', 'rare', 'epic', 'legendary', 'mythical']);
+test('somente as cinco qualidades individuais são classificadas', () => {
   assert.deepEqual(WAIFU_QUALITY_IDS, ['D', 'C', 'B', 'A', 'S']);
-  assert.equal(isWaifuRarity('mythical'), true);
-  assert.equal(isWaifuRarity('divine'), false);
   assert.equal(isWaifuQuality('S'), true);
   assert.equal(isWaifuQuality('SS'), false);
+  assert.equal(getWaifuQuality('unknown'), null);
 });
 
-test('qualidade aponta para as cinco molduras reais e raridade é um eixo separado', () => {
-  assert.deepEqual(
-    WAIFU_QUALITY_IDS.map(id => getWaifuQuality(id).frameAsset.split('/').at(-1)),
-    ['rank1_moldura.webp', 'rank2_moldura.webp', 'moldura_rank3.webp', 'moldura_rank4.webp', 'moldura_rank5.webp']
-  );
-  assert.deepEqual(WAIFU_RARITY_IDS.map(id => getWaifuRarity(id).code), ['N', 'R', 'É', 'L', 'M']);
-  assert.ok(WAIFU_RARITY_IDS.every(id => getWaifuRarity(id).symbolAsset === null),
-    'não inventa caminhos para símbolos de raridade que ainda não existem no repositório');
+test('cada qualidade aponta somente para seu símbolo; nenhuma moldura é selecionada por qualidade', () => {
+  const expected = { D:'simbolo_qualidade_D.webp', C:'simbolo_qualidade_C.webp', B:'simbolo_qualidade_B.webp', A:'simbolo_qualidade_A.webp', S:'simbolo_qualidade_S.webp' };
+  for (const [id, filename] of Object.entries(expected)) {
+    assert.ok(WAIFU_QUALITIES[id].symbolAsset.endsWith(filename));
+    assert.equal(Object.hasOwn(WAIFU_QUALITIES[id], 'frameAsset'), false);
+  }
 });

@@ -1,6 +1,6 @@
 # Arquitetura do sistema de waifus
 
-**Status:** coleção e equipamento de até três cartas; cada carta suporta uma habilidade automática, até cinco passivas e uma skin.
+**Status:** coleção e equipamento de até três cartas; cada carta usa arte final com moldura fixa incorporada e símbolo de qualidade individual, além de uma habilidade automática, até cinco passivas e uma skin.
 
 ## Regra central
 A carta é a única fonte de habilidades, passivas e skin. Não existe catálogo independente de habilidades nem equipamento separado de skills. Toda definição fica em `src/data/waifus/catalog.js`.
@@ -38,15 +38,16 @@ A Donzela Slime mantém Skin 2 no campo `skin`, com ID `slime-skin-transformatio
 
 ## Aquisição, coleção e equipamento
 - Waifus são obtidas exclusivamente por drops de monstros.
-- Cada aquisição é uma instância persistida com `instanceId`, `waifuId`, raridade fixa herdada do catálogo, qualidade sorteada, nível, data e espécie de origem.
+- Cada aquisição é uma instância persistida com `instanceId`, `waifuId`, qualidade sorteada, nível, data e espécie de origem. A raridade não é um dado do runtime: já está representada na moldura incorporada à arte final da personagem.
 - Cópias são instâncias distintas; `WaifuEquipmentManager` mantém até três instâncias, valida propriedade e impede equipar a mesma espécie duas vezes.
 - Os três espaços do Perfil representam cartas; cada carta pode conceder habilidade, passivas e skin.
 
-## Classificações independentes
-- **Raridade:** atributo fixo no cadastro da personagem. Valores: Comum (N), Rara (R), Épica (É), Lendária (L) e Mítica (M). Cópias da mesma waifu nunca rolam raridade diferente.
-- **Qualidade:** atributo sorteado uma única vez em cada aquisição. Valores: D Plebeia, C Nobre, B Dama, A Princesa e S Rainha. Cópias da mesma waifu podem ter qualidades diferentes.
-- **Combinações:** cinco raridades × cinco qualidades = 25 combinações possíveis. A Donzela Slime tem raridade fixa Comum (N); sua qualidade continua sendo sorteada pela tabela de drop atual.
-- **Nível:** independente de raridade e qualidade. Não há escalonamento de passivas por raridade/qualidade sem regra aprovada.
+## Qualidade individual da carta
+
+- **Qualidade:** sorteada uma única vez em cada aquisição. Valores: D Plebeia, C Nobre, B Dama, A Princesa e S Rainha. Cópias da mesma waifu podem ter qualidades diferentes.
+- O símbolo D/C/B/A/S correspondente é a única camada visual adicionada pelo jogo.
+- A raridade é fixa por personagem e já está incorporada à moldura do arquivo final da carta. Não existe catálogo, enum, campo de save, cálculo, atributo DOM ou moldura de raridade no runtime.
+- Qualidade não altera a raridade visual da arte nem os atributos/passivas por si só.
 
 ## Casa e armazenamento de instâncias
 
