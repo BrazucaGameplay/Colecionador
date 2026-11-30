@@ -8,7 +8,6 @@ import { MONSTER_DEFINITIONS } from '../../data/monsters/index.js';
 import { isMonsterInView } from '../../rendering/monsters/MonsterRenderer.js';
 import MonsterFactory from './MonsterFactory.js';
 import MonsterSpawner from './MonsterSpawner.js';
-import MonsterBehaviorController from './MonsterBehaviorController.js';
 
 export const PLAYER_ATTACK_RANGE_SQUARED = PLAYER_ATTACK_RANGE_WORLD_UNITS ** 2;
 export const MONSTER_PURSUIT_DISTANCE_SQUARED = MONSTER_PURSUIT_DISTANCE_WORLD_UNITS ** 2;
@@ -145,17 +144,9 @@ export default class MonsterManager {
     else this.combatEntries.delete(entry);
     this.updateTargetMembership(entry, active);
 
-    if (previousMode === 'pursuit' && mode !== 'pursuit') {
-      entry.behavior?.destroy();
-      entry.behavior = null;
-    }
+    if (previousMode === 'pursuit') entry.behavior = null;
 
     if (mode === 'pursuit') {
-      if (!entry.behavior) {
-        entry.behavior = new MonsterBehaviorController({
-          navigation: this.navigation, zone: entry.zone, definition: entry.entity.definition
-        });
-      }
       entry.nextSimulationAt = now + stablePhase(entry.entity.id);
       entry.lastSimulationAt = now;
       entry.lastMoving = false;
@@ -233,8 +224,7 @@ export default class MonsterManager {
     this.metrics.spawnMs = performance.now() - phase;
 
     phase = performance.now();
-    this.updateActivation(now);
-    this.metrics.activationMs = performance.now() - phase;
+    this.metrics.activationMs = 0;
 
     phase = performance.now();
     this.updateVisibility(now);
@@ -248,16 +238,7 @@ export default class MonsterManager {
         continue;
       }
       entity.update(delta, now);
-      if (entry.mode !== 'pursuit' || now < entry.nextSimulationAt) {
-        if (entry.renderer.update(now)) entry.renderer.play('idle', now);
-        continue;
-      }
-
-      const elapsed = Math.min(50, Math.max(0, now - entry.lastSimulationAt));
-      entry.lastSimulationAt = now;
-      entry.nextSimulationAt = now + AI_TICK_MS;
-      const moved = entry.behavior.pursue(entity, this.playerBody.player, elapsed);
-      if (moved) entry.renderer.setTransform(entity.x, entity.y);
+      entry.renderer.setTransform(entity.x, entity.y);
       if (entity.moving !== entry.lastMoving) {
         entry.lastMoving = entity.moving;
         entry.renderer.play(entity.moving ? 'walking' : 'idle', now);
@@ -276,7 +257,7 @@ export default class MonsterManager {
   remove(id) {
     const entry = this.entries.get(id);
     if (!entry) return false;
-    entry.behavior?.destroy();
+    entry.behavior?.destroy?.();
     if (!this.factory?.release(entry)) entry.renderer?.destroy();
     this.activeEntries.delete(entry);
     this.combatEntries.delete(entry);
