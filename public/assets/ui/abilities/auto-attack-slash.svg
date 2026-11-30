@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<defs>
+ <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffbe0"/><stop offset=".28" stop-color="#ffe6a0"/><stop offset=".62" stop-color="#c68b38"/><stop offset="1" stop-color="#fff0bd"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff2bd"/><stop offset=".48" stop-color="#e2a746"/><stop offset="1" stop-color="#78421a"/></linearGradient>
+ <linearGradient id="arc" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff9cf"/><stop offset=".42" stop-color="#ffd36d"/><stop offset="1" stop-color="#e87527" stop-opacity="0"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<path d="M14 101Q42 18 112 10Q98 74 32 113" fill="none" stroke="url(#arc)" stroke-width="10" stroke-linecap="round" filter="url(#glow)" opacity=".95"/>
+<path d="M33 94L91 24Q99 15 108 12Q107 25 99 34L44 103Z" fill="url(#steel)" stroke="#5b3518" stroke-width="4" stroke-linejoin="round"/>
+<path d="M35 93L45 103L31 116L19 104Z" fill="url(#gold)" stroke="#5b3518" stroke-width="4"/>
+<path d="M15 108L35 88L43 96L23 116Z" fill="url(#gold)" stroke="#5b3518" stroke-width="4"/>
+<path d="M48 83L92 30" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+<path d="M10 34L18 47L32 50L18 54L10 68L6 54L-6 50L6 47Z" fill="#fff1ae" opacity=".9"/>
+<path d="M105 72L111 82L122 85L111 88L105 99L101 88L90 85L101 82Z" fill="#ffcf69" opacity=".85"/>
+</svg>
