@@ -2,7 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import CharacterActionState, { ACTION_PRIORITY } from '../src/rendering/characters/CharacterActionState.js';
 import Player from '../src/entities/Player.js';
-import MovementSystem from '../src/systems/movement/MovementSystem.js';
+import MovementIntentResolver from '../src/systems/gameplay/MovementIntentResolver.js';
+import NavigationService from '../src/systems/movement/NavigationService.js';
+import MovementEngine from '../src/systems/movement/MovementEngine.js';
 import CharacterSpriteRenderer from '../src/rendering/characters/CharacterSpriteRenderer.js';
 
 test('corrida não substitui uma ação de combate protegida', () => {
@@ -73,26 +75,28 @@ test('animação em loop não é finalizada por evento de conclusão', () => {
   assert.equal(state.activeAction, 'running');
 });
 
-test('movimento pausa durante ataque sem perder destino e rota', () => {
+test('motor suspenso não move atores e aceita destino após retomar', () => {
   const player = new Player({ x: 0, y: 0, speed: 100 });
-  const navigation = {
-    width: 500,
-    height: 500,
+  const world = {
+    width: 500, height: 500,
     findNearestWalkablePoint: (x, y) => ({ x, y }),
-    findPath: () => [{ x: 100, y: 0 }],
+    findPath: (_sx, _sy, x, y) => [{ x, y }],
     isAreaWalkable: () => true
   };
-  const movement = new MovementSystem(player, navigation);
-  assert.equal(movement.setDestination(100, 0), true);
+  const intents = new MovementIntentResolver();
+  const movement = new MovementEngine({ navigation: new NavigationService(world), intents });
+  movement.registerActor(player, { id: 'player', radius: 10 });
   movement.setPaused(true);
+  assert.equal(movement.setManualDestination(100, 0), false);
   movement.update(1000);
   assert.equal(player.x, 0);
-  assert.equal(movement.route.length, 1);
-  assert.deepEqual(movement.destination, { x: 100, y: 0 });
+  assert.equal(movement.destination, null);
   movement.setPaused(false);
-  movement.update(100);
+  assert.equal(movement.setManualDestination(100, 0), true);
+  movement.update(50);
   assert.equal(player.x, 5);
   assert.equal(movement.route.length, 1);
+  movement.destroy();
 });
 
 
