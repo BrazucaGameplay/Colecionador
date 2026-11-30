@@ -1,6 +1,5 @@
 import * as Phaser from 'phaser';
 import Player from '../entities/Player.js';
-import PlayerBodyAdapter from '../entities/PlayerBodyAdapter.js';
 import CharacterSpriteRenderer from '../rendering/characters/CharacterSpriteRenderer.js';
 import { attachPlayerSpriteRegistry } from '../rendering/characters/CharacterSpriteAssetLoader.js';
 import SkinManager from '../rendering/characters/SkinManager.js';
@@ -80,7 +79,6 @@ export default class Game extends Phaser.Scene {
 
     // Logical player state remains independent of its visual renderer.
     this.player = new Player({ x: playerSpawn.x, y: playerSpawn.y, speed: 220, saveData: this.savedProgress.player });
-    this.playerBody = new PlayerBodyAdapter(this, this.player);
     this.characterRenderer = new CharacterSpriteRenderer(this, {
       x: playerSpawn.x,
       y: playerSpawn.y,
@@ -113,7 +111,7 @@ export default class Game extends Phaser.Scene {
 
     this.monsterManager = new MonsterManager(this, {
       navigation: this.navigation,
-      playerBody: this.playerBody,
+      player: this.player,
       depthManager: this.depthManager,
       spawnZones: ISLAND_01_MONSTER_SPAWNS,
       onKill: ({ monster, experience = 0 } = {}) => {
@@ -166,6 +164,7 @@ export default class Game extends Phaser.Scene {
     this.initialized = true;
     if (import.meta.env.DEV && new URLSearchParams(window.location.search).has('e2e')) {
       const scene = this;
+      const trackedCombatEntries = new Map();
       window.__colecionadorE2E = {
         startCombat(distance = 240) {
           let entry = [...scene.monsterManager.entries.values()].find(item => item.entity.alive);
@@ -174,6 +173,7 @@ export default class Game extends Phaser.Scene {
             entry = [...scene.monsterManager.entries.values()].find(item => item.entity.alive);
           }
           if (!entry) throw new Error('Nenhum monstro vivo disponível para o teste de combate.');
+          trackedCombatEntries.set(entry.entity.id, entry);
           const point = scene.navigation.findNearestWalkablePoint(
             scene.player.x + distance, scene.player.y, 18
           );
@@ -182,15 +182,10 @@ export default class Game extends Phaser.Scene {
           entry.renderer?.setTransform(point.x, point.y);
           const now = scene.time.now;
           scene.monsterManager.setEntryMode(entry, 'pursuit', now);
-          // Mantém o alvo estável para medir a perseguição do jogador isoladamente.
-          entry.nextSimulationAt = Number.POSITIVE_INFINITY;
-          scene.combat.unreachable.delete(entry.entity.id);
-          scene.combat.target = null;
-          scene.combat.targetId = null;
-          scene.combat.nextRetargetAt = 0;
-          scene.combat.nextPathAt = 0;
-          scene.combat.lastPathTargetX = null;
-          scene.combat.lastPathTargetY = null;
+          scene.combatDirector.unreachable.delete(entry.entity.id);
+          scene.combatDirector.target = null;
+          scene.combatDirector.targetId = null;
+          scene.combatDirector.nextSelectionAt = 0;
           return {
             id: entry.entity.id,
             initialHealth: entry.entity.health,
@@ -201,21 +196,21 @@ export default class Game extends Phaser.Scene {
           };
         },
         getCombatState(id) {
-          const entry = scene.monsterManager.entries.get(id);
-          if (!entry) return null;
+          const entry = scene.monsterManager.entries.get(id) || trackedCombatEntries.get(id);
+          if (!entry?.entity) return null;
           return {
             health: entry.entity.health,
             alive: entry.entity.alive,
             mode: entry.mode,
-            targetId: scene.combat.targetId,
+            targetId: scene.combatDirector.targetId,
             playerX: scene.player.x,
             playerY: scene.player.y,
             targetX: entry.entity.x,
             targetY: entry.entity.y,
             distance: Math.hypot(entry.entity.x - scene.player.x, entry.entity.y - scene.player.y),
             moving: scene.player.moving,
-            destination: scene.movement.destination ? { ...scene.movement.destination } : null,
-            routeLength: scene.movement.route.length,
+            destination: scene.movementEngine.destination ? { ...scene.movementEngine.destination } : null,
+            routeLength: scene.movementEngine.route.length,
             inCombat: scene.player.isInCombat(scene.time.now),
             combatUpdateMs: scene.performanceMonitor?.lastUpdateMs ?? null
           };
@@ -275,29 +270,14 @@ export default class Game extends Phaser.Scene {
     this.waifuAbilities?.retryPendingAppearanceSync(time);
     const updateStartedAt = performance.now();
     if (!this.player?.alive) {
-      this.movement?.clearDestination();
+      this.movementEngine?.clearManualDestination();
       if (this.characterRenderer?.activeAction !== 'dying') this.characterRenderer?.playAction('dying');
     }
-    this.movement?.setPaused(!this.player?.alive);
-    this.combat?.update(this.time.now);
-    this.movement?.update(delta);
-    this.player?.update(delta, this.time.now);
-    this.playerBody?.sync();
-
-    this.characterRenderer?.setTransform(this.player.x, this.player.y);
-    this.characterRenderer?.setMoving(this.player.moving);
-    if (this.player.moving) {
-      this.characterRenderer?.setDirection(this.player.facing.x, this.player.facing.y);
-    }
-    this.characterRenderer?.update(delta, this.camera);
+    this.movementEngine?.setPaused(!this.player?.alive);
+    this.gameplaySimulation?.advance(delta, this.time.now, this.camera);
     this.cameraController?.update(delta);
-
-    if (!this.movement?.destination) this.destinationMarker?.setVisible(false);
-
-    this.monsterManager?.update(this.time.now, delta);
-    this.monsterCombat?.update(this.time.now);
+    if (!this.movementEngine?.destination) this.destinationMarker?.setVisible(false);
     this.performanceMonitor?.update(delta, performance.now() - updateStartedAt, this.monsterManager?.metrics);
-    // O renderer do personagem e os objetos do cenário usam a mesma escala de profundidade.
   }
 
   showLevelUpNotice(level) {
@@ -336,11 +316,9 @@ export default class Game extends Phaser.Scene {
     this.savedProgress = null;
     this.uiCamera = null;
     this.monsterManager?.destroy();
-    this.playerBody?.destroy();
     this.characterRenderer?.destroy();
     this.worldBootstrap?.destroy();
     this.worldBootstrap = null;
-    this.playerBody = null;
     this.characterRenderer = null;
     this.player = null;
     this.uiScene = null;

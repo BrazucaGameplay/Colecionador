@@ -35,10 +35,6 @@ const config = {
   input: {
     keyboard: false
   },
-  physics: {
-    default: 'arcade',
-    arcade: { gravity: { y: 0 }, debug: false }
-  },
   scene: [Boot, Preload, Game, GameUI]
 };
 

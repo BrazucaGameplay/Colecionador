@@ -265,13 +265,13 @@ export default class WorldNavigation {
     return blocked;
   }
 
-  isWalkable(col, row) {
+  isWalkable(col, row, radius = 12) {
     if (col < 0 || row < 0 || col >= this.cols || row >= this.rows) return false;
     const index = row * this.cols + col;
     if (this.walkableGrid && this.walkableGrid[index] !== 1) return false;
     if (!this.walkableGrid && !this.isInsideIsland(col * CELL + CELL / 2, row * CELL + CELL / 2)) return false;
-    if (this.blockedGrid) return this.blockedGrid[index] === 0;
-    return !this.isBlockedByObstacle(col * CELL + CELL / 2, row * CELL + CELL / 2, 12);
+    if (this.blockedGrid && radius === 12) return this.blockedGrid[index] === 0;
+    return !this.isBlockedByObstacle(col * CELL + CELL / 2, row * CELL + CELL / 2, radius);
   }
 
   /**
@@ -319,24 +319,25 @@ export default class WorldNavigation {
     return true;
   }
 
-  nearestWalkable(col, row) {
-    if (this.isWalkable(col, row)) return { col, row };
-    for (let radius = 1; radius < 20; radius++) {
-      for (let y = -radius; y <= radius; y++) {
-        for (let x = -radius; x <= radius; x++) {
-          if (Math.max(Math.abs(x), Math.abs(y)) !== radius) continue;
-          if (this.isWalkable(col + x, row + y)) return { col: col + x, row: row + y };
+  nearestWalkable(col, row, actorRadius = 12) {
+    if (this.isWalkable(col, row, actorRadius)) return { col, row };
+    for (let searchRadius = 1; searchRadius < 20; searchRadius++) {
+      for (let y = -searchRadius; y <= searchRadius; y++) {
+        for (let x = -searchRadius; x <= searchRadius; x++) {
+          if (Math.max(Math.abs(x), Math.abs(y)) !== searchRadius) continue;
+          if (this.isWalkable(col + x, row + y, actorRadius)) return { col: col + x, row: row + y };
         }
       }
     }
     return null;
   }
 
-  findPath(startX, startY, endX, endY, maxNodes = MAX_SEARCH_NODES) {
+  findPath(startX, startY, endX, endY, maxNodes = MAX_SEARCH_NODES, actorRadius = 12) {
     const requestedLimit = Number.isFinite(maxNodes) ? Math.floor(maxNodes) : MAX_SEARCH_NODES;
     const nodeLimit = Math.max(1, Math.min(MAX_SEARCH_NODES, requestedLimit));
-    const start = this.nearestWalkable(Math.floor(startX / CELL), Math.floor(startY / CELL));
-    const end = this.nearestWalkable(Math.floor(endX / CELL), Math.floor(endY / CELL));
+    const radius = Math.max(0, Number(actorRadius) || 12);
+    const start = this.nearestWalkable(Math.floor(startX / CELL), Math.floor(startY / CELL), radius);
+    const end = this.nearestWalkable(Math.floor(endX / CELL), Math.floor(endY / CELL), radius);
     if (!start || !end) return [];
     const key = (col, row) => row * this.cols + col;
     const startKey = key(start.col, start.row);
@@ -374,8 +375,8 @@ export default class WorldNavigation {
       for (const [dx, dy, weight] of DIRECTIONS) {
         const col = current.col + dx;
         const row = current.row + dy;
-        if (!this.isWalkable(col, row)) continue;
-        if (dx && dy && (!this.isWalkable(current.col + dx, current.row) || !this.isWalkable(current.col, current.row + dy))) continue;
+        if (!this.isWalkable(col, row, radius)) continue;
+        if (dx && dy && (!this.isWalkable(current.col + dx, current.row, radius) || !this.isWalkable(current.col, current.row + dy, radius))) continue;
         const nextKey = key(col, row);
         if (closed.has(nextKey)) continue;
         const cost = current.g + weight;

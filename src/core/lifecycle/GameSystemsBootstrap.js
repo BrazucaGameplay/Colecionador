@@ -1,11 +1,17 @@
-import MovementSystem from '../../systems/movement/MovementSystem.js';
-import CombatSystem from '../../systems/combat/CombatSystem.js';
 import ProgressionSystem from '../../systems/progression/ProgressionSystem.js';
-import MonsterCombatSystem from '../../systems/monsters/MonsterCombatSystem.js';
 import PerformanceMonitor from '../../ui/PerformanceMonitor.js';
 import TouchInputController from '../../systems/input/TouchInputController.js';
+import NavigationService from '../../systems/movement/NavigationService.js';
+import MovementEngine from '../../systems/movement/MovementEngine.js';
+import MovementIntentResolver from '../../systems/gameplay/MovementIntentResolver.js';
+import GameplayCommandQueue from '../../systems/gameplay/GameplayCommandQueue.js';
+import GameplaySimulation from '../../systems/gameplay/GameplaySimulation.js';
+import CombatDirector from '../../systems/combat/CombatDirector.js';
+import CombatResolver from '../../systems/combat/CombatResolver.js';
+import MonsterAIController from '../../systems/monsters/MonsterAIController.js';
+import ActorRendererSync from '../../systems/gameplay/ActorRendererSync.js';
 
-/** Creates and owns the gameplay systems coordinated by the Game scene. */
+/** Monta e encerra a simulação de gameplay e seus adaptadores de cena. */
 export default class GameSystemsBootstrap {
   constructor(scene) {
     if (!scene) throw new TypeError('GameSystemsBootstrap precisa de uma cena.');
@@ -14,51 +20,72 @@ export default class GameSystemsBootstrap {
   }
 
   initialize({
-    player,
-    characterRenderer,
-    camera,
-    cameraController,
-    monsterManager,
-    showLevelUpNotice = () => {},
-    waifuAbilities = null
+    player, characterRenderer, camera, cameraController, monsterManager,
+    showLevelUpNotice = () => {}, waifuAbilities = null
   } = {}) {
     const scene = this.scene;
-    if (!scene || this.initialized) {
-      throw new Error('GameSystemsBootstrap já foi inicializado ou foi encerrado.');
-    }
+    if (!scene || this.initialized) throw new Error('GameSystemsBootstrap já foi inicializado ou foi encerrado.');
     if (!player || !characterRenderer || !camera || !cameraController || !monsterManager) {
-      throw new TypeError('GameSystemsBootstrap exige jogador, renderer, câmera e gerenciador de monstros.');
+      throw new TypeError('GameSystemsBootstrap exige jogador, renderer, câmera e monstros.');
     }
 
     scene.progression = new ProgressionSystem({
       statPointsPerLevel: 3,
       onLevelUp: ({ level }) => showLevelUpNotice(level)
     });
-
     scene.destinationMarker = scene.add.circle(0, 0, 12, 0xfacc15, 0.18)
-      .setStrokeStyle(2, 0xfacc15, 0.95)
-      .setDepth(900)
-      .setVisible(false);
+      .setStrokeStyle(2, 0xfacc15, 0.95).setDepth(900).setVisible(false);
 
-    scene.movement = new MovementSystem(player, scene.navigation);
-    scene.combat = new CombatSystem({
+    scene.navigationService = new NavigationService(scene.navigation);
+    scene.movementIntents = new MovementIntentResolver();
+    scene.gameplayCommands = new GameplayCommandQueue();
+    scene.movementEngine = new MovementEngine({
+      navigation: scene.navigationService, intents: scene.movementIntents
+    });
+    scene.movementEngine.registerActor(player, { id: 'player', radius: 10 });
+    scene.combatDirector = new CombatDirector({
+      player, movement: scene.movementEngine, intents: scene.movementIntents,
+      getTargets: () => monsterManager.getAliveEntities()
+    });
+    scene.combatResolver = new CombatResolver({
       player,
-      movement: scene.movement,
-      getTargets: () => monsterManager?.getAliveEntities() || [],
-      onAttack: (target, damage, now, penetration, attackIntervalMs) => {
-        characterRenderer?.playAction('combat', { durationMs: attackIntervalMs });
+      getTargets: () => monsterManager.getAliveEntities(),
+      getAttackers: () => monsterManager.getCombatEntries(),
+      onPlayerAttack: (target, damage, now, penetration, interval) => {
+        characterRenderer.playAction('combat', { durationMs: interval });
         waifuAbilities?.tryActivate(target, now);
-        monsterManager?.damage(target.id, damage, now, penetration);
+        monsterManager.damage(target.id, damage, now, penetration);
       }
     });
-    scene.monsterCombat = new MonsterCombatSystem({
+    scene.monsterAI = new MonsterAIController({
+      player, manager: monsterManager, movement: scene.movementEngine, intents: scene.movementIntents
+    });
+    scene.actorRendererSync = new ActorRendererSync({
+      player, playerRenderer: characterRenderer, monsterManager
+    });
+    scene.gameplaySimulation = new GameplaySimulation({
+      commands: scene.gameplayCommands,
+      movement: scene.movementEngine,
+      combatDirector: scene.combatDirector,
+      combatResolver: scene.combatResolver,
+      monsterAI: scene.monsterAI,
       player,
-      getAttackers: () => monsterManager?.getCombatEntries() || []
+      monsterManager,
+      rendererSync: scene.actorRendererSync,
+      commandHandlers: {
+        'move-player': ({ x, y }) => {
+          const accepted = scene.movementEngine.setManualDestination(x, y);
+          if (accepted) {
+            const destination = scene.movementEngine.destination;
+            scene.destinationMarker.setPosition(destination.x, destination.y).setVisible(true);
+            cameraController.followPlayer({ smoothReturn: true });
+          } else scene.destinationMarker.setVisible(false);
+        }
+      }
     });
 
     scene.performanceMonitor = new PerformanceMonitor(scene);
     cameraController.createHudCamera(scene.performanceMonitor.layer);
-
     scene.touchInput = new TouchInputController(scene, {
       camera,
       getMinZoom: () => cameraController.getMinimumZoom(),
@@ -68,50 +95,32 @@ export default class GameSystemsBootstrap {
         scene.performanceMonitor?.containsScreenPoint(x, y) || false,
       onPan: () => cameraController.handleManualPan(),
       onTap: (screenX, screenY) => {
-        const target = camera.getWorldPoint(screenX, screenY);
-        const accepted = scene.movement.setDestination(target.x, target.y);
-        if (accepted) {
-          const destination = scene.movement.destination;
-          scene.destinationMarker.setPosition(destination.x, destination.y).setVisible(true);
-          // Retoma o follow somente depois de exploração manual.
-          cameraController.followPlayer({ smoothReturn: true });
-        } else {
-          scene.destinationMarker.setVisible(false);
-        }
+        const point = camera.getWorldPoint(screenX, screenY);
+        scene.gameplayCommands.enqueue({ type: 'move-player', x: point.x, y: point.y });
       }
     });
 
     this.initialized = true;
     return {
-      progression: scene.progression,
-      movement: scene.movement,
-      combat: scene.combat,
-      monsterCombat: scene.monsterCombat,
-      performanceMonitor: scene.performanceMonitor,
-      touchInput: scene.touchInput,
-      destinationMarker: scene.destinationMarker
+      progression: scene.progression, movementEngine: scene.movementEngine, combatDirector: scene.combatDirector,
+      combatResolver: scene.combatResolver, monsterAI: scene.monsterAI,
+      gameplaySimulation: scene.gameplaySimulation, touchInput: scene.touchInput,
+      performanceMonitor: scene.performanceMonitor, destinationMarker: scene.destinationMarker
     };
   }
 
   destroy() {
     const scene = this.scene;
     if (!scene) return;
-
-    scene.performanceMonitor?.destroy();
-    scene.performanceMonitor = null;
-    scene.touchInput?.destroy();
-    scene.touchInput = null;
-    scene.combat?.destroy();
-    scene.combat = null;
-    scene.monsterCombat?.destroy();
-    scene.monsterCombat = null;
-    scene.movement?.destroy();
-    scene.movement = null;
-    scene.destinationMarker?.destroy();
-    scene.destinationMarker = null;
+    scene.performanceMonitor?.destroy(); scene.performanceMonitor = null;
+    scene.touchInput?.destroy(); scene.touchInput = null;
+    scene.gameplaySimulation?.destroy(); scene.gameplaySimulation = null;
+    scene.combatResolver = null; scene.combatDirector = null;
+    scene.monsterAI = null; scene.actorRendererSync = null;
+    scene.movementEngine = null; scene.movementIntents = null; scene.gameplayCommands = null;
+    scene.navigationService?.destroy(); scene.navigationService = null;
+    scene.destinationMarker?.destroy(); scene.destinationMarker = null;
     scene.progression = null;
-
-    this.initialized = false;
-    this.scene = null;
+    this.initialized = false; this.scene = null;
   }
 }

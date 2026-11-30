@@ -1,3 +1,12 @@
+## 2.21.0 — substitui a arquitetura de movimentação e combate
+
+- Introduz simulação central com passo fixo, fila de comandos e resolução de intenções por ator.
+- Unifica a movimentação do jogador e dos monstros em um motor cinemático com navegação A*.
+- Separa direção de combate, resolução de ataques, IA de monstros e sincronização visual.
+- Remove os sistemas antigos de movimento, combate e perseguição; o corpo Arcade do jogador deixa de controlar sua posição.
+- Atualiza os testes para os novos contratos. CI aprovado: 249 testes automatizados, 4 testes de navegador Chromium e build de produção. Publicação e validação Android pendentes.
+- Versão MINOR: 2.20.30 → 2.21.0.
+
 ## 2.20.30 — corrige seleção e detalhes do inventário
 - Os detalhes da carta permanecem reutilizáveis, mas saem do DOM quando nenhuma carta está selecionada; isso preserva a navegação e evita reconstrução desnecessária.
 - O teste de inventário agora garante a remoção dos detalhes ao desselecionar e destrói a interface mesmo em caso de falha.

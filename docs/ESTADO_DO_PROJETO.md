@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.20.30  
-**Atualizado em:** 30/11/2026 — Correção da seleção do inventário e atualização incremental da interface HTML.
+**Versão desta branch:** 2.21.0 (CI aprovado; Android pendente)  
+**Atualizado em:** 30/11/2026 — CI aprovado para a nova arquitetura de movimentação e combate; publicação e validação Android pendentes.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -24,8 +24,8 @@
 
 ## 3. Gameplay
 
-- **Implementado:** movimento por toque/destino, arraste de câmera e zoom por pinça; não há joystick virtual.
-- **Implementado:** combate de ação, ataque automático, combate de monstros, vida/energia, experiência, níveis e atributos. Na perseguição automática, A* consulta uma grade de bloqueio pré-computada, limita nós pelo alcance de detecção e abandona temporariamente alvos sem rota ou fora do alcance após a chegada.
+- **Implementado:** entrada por toque/destino, arraste de câmera e zoom por pinça; não há joystick virtual.
+- **Implementado na branch `refactor/gameplay-simulation-architecture`:** simulação central de passo fixo, motor de movimento compartilhado, navegação A*, direção/resolução de combate e IA de monstros. CI aprovado com 249 testes automatizados, 4 testes Chromium e build de produção; validação Android pendente após publicação.
 - **Implementado:** Slime como espécie registrada e primeira entrada do bestiário; drop da carta Donzela Slime (20%) e drop independente da Rosa (30%), com coleção e inventário persistentes. A arte da Donzela Slime já incorpora a moldura fixa da personagem; cada aquisição sorteia somente qualidade D/C/B/A/S.
 - **Implementado:** equipamento de até três cartas, sem duplicar espécie nos espaços.
 - **Implementado:** Casa com doze espaços disponíveis desde o início; cada posição referencia uma instância individual da coleção, permite cópias distintas da mesma waifu, substituição e reorganização, sem duplicar ou remover a carta da coleção.
@@ -40,7 +40,8 @@
 
 - **Implementado:** Phaser 4.2.1, Vite 8.3.8, Node/npm conforme engines e lockfile, Capacitor 8.6.2.
 - **Implementado:** cenas Boot, Preload, Menu, Game e GameUI.
-- **Implementado:** sistemas separados para mundo, navegação, câmera, input, movimento, combate, progressão, monstros, itens/inventário, waifus, persistência e renderização.
+- **Implementado:** sistemas separados para mundo, navegação, câmera, input, progressão, monstros, itens/inventário, waifus, persistência e renderização.
+- **Implementado na branch `refactor/gameplay-simulation-architecture`:** `GameplaySimulation`, `GameplayCommandQueue`, `MovementIntentResolver`, `NavigationService`, `MovementEngine`, `CombatDirector`, `CombatResolver`, `MonsterAIController` e `ActorRendererSync` substituem a movimentação e o combate anteriores. O jogador não usa mais um corpo Arcade como fonte de posição; a posição lógica é a fonte única. CI aprovado; validação Android pendente.
 - **Implementado:** `WaifuHouseManager` mantém doze referências `instanceId`, valida propriedade e unicidade, reconcilia referências inválidas e notifica a persistência. ItemInventoryManager valida IDs do catálogo, empilha quantidades e persiste itens; WaifuIntimacyManager.addIntimacy() aplica pontos à instância individual. A interface HTML possui registro central de painéis e estrutura reutilizável de moldura; a Casa usa uma grade CSS própria, isolada das regras da galeria genérica.
 - **Implementado:** `WaifuAbilitySystem` coordena habilidade automática, agrega passivas e calcula/aplica a skin somente após `syncAppearance()`; `SkinManager` valida/aplica a seleção; `CharacterSpriteRenderer` troca atlas preservando a ação corrente.
 - **Implementado:** `Player.baseStats` mantém atributos permanentes; `Player.stats` contém valores efetivos após passivas. Desequipar remove bônus sem alterar pontos distribuídos.
@@ -106,6 +107,8 @@
 4. Planejar novas ilhas somente com assets e critérios de transição aprovados.
 
 ## Documentos relacionados
+
+- [Arquitetura de movimentação e combate](ARQUITETURA_MOVIMENTO_COMBATE.md) — simulação central, intenções, navegação, movimento, combate e IA.
 
 - [Arquitetura do sistema de interface](ARQUITETURA_DO_SISTEMA_DE_INTERFACE.md) — registro de painéis, molduras reutilizáveis, grades automáticas e contrato de cartas.
 

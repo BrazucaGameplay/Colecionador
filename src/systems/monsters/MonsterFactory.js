@@ -19,8 +19,7 @@ export default class MonsterFactory {
     });
     const renderer = this.rendererPool.pop()?.reset(entity, definition) ||
       new MonsterRenderer(this.scene, entity, definition, this.depthManager);
-    return { entity, renderer, behavior: null, zone, mode: 'dormant', removeAt: null,
-      nextSimulationAt: 0, lastSimulationAt: 0, lastMoving: false };
+    return { entity, renderer, zone, mode: 'dormant', removeAt: null, lastMoving: false };
   }
 
   release(entry) {
