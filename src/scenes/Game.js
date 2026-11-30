@@ -16,6 +16,8 @@ import WaifuEquipmentManager from '../systems/waifus/WaifuEquipmentManager.js';
 import WaifuAbilitySystem from '../systems/waifus/WaifuAbilitySystem.js';
 import WaifuHouseManager from '../systems/waifus/WaifuHouseManager.js';
 import WaifuIntimacyManager from '../systems/waifus/WaifuIntimacyManager.js';
+import ItemInventoryManager from '../systems/items/ItemInventoryManager.js';
+import { getItemDefinition } from '../data/items/catalog.js';
 
 // Teste de escala: ilha circular com 4096 px de diâmetro.
 
@@ -56,6 +58,7 @@ export default class Game extends Phaser.Scene {
     });
 
     this.waifuIntimacy = new WaifuIntimacyManager({ collection: this.waifuCollection, progress: this.savedProgress.waifuIntimacy, onChange: () => this.persistProgress() });
+    this.itemInventory = new ItemInventoryManager({ items: this.savedProgress.inventoryItems, onChange: () => this.persistProgress() });
 
     this.worldBootstrap = new WorldBootstrap(this);
     const playerSpawn = await this.worldBootstrap.initialize();
@@ -103,6 +106,11 @@ export default class Game extends Phaser.Scene {
         this.progression.award(this.player, experience);
         const drops = rollMonsterDrops(monster?.definition?.id);
         for (const drop of drops) {
+          if (drop.kind === 'item') {
+            const added = this.itemInventory?.add(drop.itemId);
+            if (added?.changed) this.events.emit('item:acquired', { itemId: drop.itemId, name: drop.name, quantity: added.quantity });
+            continue;
+          }
           if (drop.kind !== 'waifu-card') continue;
           const acquisition = Object.freeze({
             waifuId: drop.waifuId,
@@ -158,9 +166,24 @@ export default class Game extends Phaser.Scene {
     return true;
   }
 
+  giveGiftToWaifu(instanceId, itemId) {
+    const item = getItemDefinition(itemId);
+    if (!item?.giftIntimacy) return { changed: false, reason: 'not-a-gift' };
+    if (!this.waifuIntimacy?.getProgress(instanceId)) return { changed: false, reason: 'not-owned' };
+    const consumed = this.itemInventory?.consume(itemId);
+    if (!consumed?.changed) return consumed || { changed: false, reason: 'inventory-unavailable' };
+    const result = this.waifuIntimacy.addIntimacy(instanceId, item.giftIntimacy);
+    if (!result.changed) {
+      this.itemInventory.add(itemId);
+      return result;
+    }
+    this.events.emit('item:used', { itemId, instanceId, intimacy: item.giftIntimacy });
+    return result;
+  }
+
   persistProgress() {
     if (!this.player || !this.saveManager) return false;
-    return this.saveManager.save({score:this.score,player:this.player.toSaveData(),waifus:this.waifuCollection || [],equippedWaifuIds:this.waifuEquipment?.toSaveData() || [],waifuHouseSlots:this.waifuHouse?.toSaveData() || Array(12).fill(null),waifuIntimacy:this.waifuIntimacy?.toSaveData() || {},activeWaifuSkinIds:this.waifuAbilities?.getActiveSkinIds() || []});
+    return this.saveManager.save({score:this.score,player:this.player.toSaveData(),waifus:this.waifuCollection || [],equippedWaifuIds:this.waifuEquipment?.toSaveData() || [],waifuHouseSlots:this.waifuHouse?.toSaveData() || Array(12).fill(null),waifuIntimacy:this.waifuIntimacy?.toSaveData() || {},inventoryItems:this.itemInventory?.toSaveData() || {},activeWaifuSkinIds:this.waifuAbilities?.getActiveSkinIds() || []});
   }
 
   update(time, delta = 16.67) {
@@ -212,6 +235,7 @@ export default class Game extends Phaser.Scene {
     this.waifuEquipment?.destroy(); this.waifuEquipment = null;
     this.waifuHouse?.destroy(); this.waifuHouse = null;
     this.waifuIntimacy?.destroy(); this.waifuIntimacy = null;
+    this.itemInventory?.destroy(); this.itemInventory = null;
     this.gameSystemsBootstrap = null;
     this.saveManager = null;
     this.skinManager?.destroy();
