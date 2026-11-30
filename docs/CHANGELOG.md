@@ -1,3 +1,8 @@
+## 2.20.30 — corrige seleção e detalhes do inventário
+- Os detalhes da carta permanecem reutilizáveis, mas saem do DOM quando nenhuma carta está selecionada; isso preserva a navegação e evita reconstrução desnecessária.
+- O teste de inventário agora garante a remoção dos detalhes ao desselecionar e destrói a interface mesmo em caso de falha.
+- Versão PATCH: 2.20.29 → 2.20.30.
+
 ## 2.20.29 — atualiza a interface HTML de forma incremental
 - A seleção de cartas preserva a grade e os listeners quando coleção, Casa e equipamento não mudam; a classe CSS é aplicada uma única vez.
 - O inventário mantém as linhas e atualiza somente quantidades, seleção e descrição quando os dados correspondentes mudam.
