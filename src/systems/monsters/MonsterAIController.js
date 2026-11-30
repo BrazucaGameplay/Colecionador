@@ -5,6 +5,14 @@ export default class MonsterAIController {
     this.nextDecisionAt = 0; this.decisionIntervalMs = 100;
   }
   update(now) {
+    if (!this.player?.alive) {
+      for (const entry of this.manager.entries.values()) {
+        this.intents.clear(entry.entity.id);
+        this.movement.unregisterActor(entry.entity.id);
+        entry.entity.setMoving(false);
+      }
+      return;
+    }
     if (now < this.nextDecisionAt) return;
     this.nextDecisionAt = now + this.decisionIntervalMs;
     for (const entry of this.manager.entries.values()) {
