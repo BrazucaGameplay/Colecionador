@@ -13,7 +13,6 @@ export const PLAYER_ATTACK_RANGE_SQUARED = PLAYER_ATTACK_RANGE_WORLD_UNITS ** 2;
 export const MONSTER_PURSUIT_DISTANCE_SQUARED = MONSTER_PURSUIT_DISTANCE_WORLD_UNITS ** 2;
 export const MONSTER_IDLE_DISTANCE_SQUARED = MONSTER_IDLE_DISTANCE_WORLD_UNITS ** 2;
 export const MONSTER_ACTIVATION_DISTANCE_SQUARED = MONSTER_ACTIVATION_DISTANCE_WORLD_UNITS ** 2;
-const AI_TICK_MS = 33;
 
 export function getMonsterBehaviorMode(player, monster) {
   if (!player || !monster || !Number.isFinite(player.x) || !Number.isFinite(player.y) ||
@@ -26,12 +25,6 @@ export function getMonsterBehaviorMode(player, monster) {
   if (distanceSquared <= MONSTER_IDLE_DISTANCE_SQUARED) return 'idle';
   if (distanceSquared <= MONSTER_ACTIVATION_DISTANCE_SQUARED) return 'visual';
   return 'dormant';
-}
-
-function stablePhase(id) {
-  let hash = 0;
-  for (let i = 0; i < id.length; i++) hash = (hash * 31 + id.charCodeAt(i)) >>> 0;
-  return hash % AI_TICK_MS;
 }
 
 export default class MonsterManager {
@@ -144,11 +137,7 @@ export default class MonsterManager {
     else this.combatEntries.delete(entry);
     this.updateTargetMembership(entry, active);
 
-    if (previousMode === 'pursuit') entry.behavior = null;
-
     if (mode === 'pursuit') {
-      entry.nextSimulationAt = now + stablePhase(entry.entity.id);
-      entry.lastSimulationAt = now;
       entry.lastMoving = false;
       entry.renderer.setShadowEnabled(true);
       entry.renderer.play('idle', now);
@@ -175,16 +164,6 @@ export default class MonsterManager {
     entry.renderer.play('idle', now);
   }
 
-  updateActivation(now) {
-    if (now < this.nextActivationCheckAt) return;
-    this.nextActivationCheckAt = now + this.activationCheckIntervalMs;
-    const player = this.playerBody.player;
-    for (const entry of this.entries.values()) {
-      if (entry.entity.dead) continue;
-      const mode = getMonsterBehaviorMode(player, entry.entity);
-      if (mode !== entry.mode) this.setEntryMode(entry, mode, now);
-    }
-  }
 
   damage(id, amount = 1, now = this.scene.time.now, penetration = 0) {
     const entry = this.entries.get(id);
@@ -257,7 +236,6 @@ export default class MonsterManager {
   remove(id) {
     const entry = this.entries.get(id);
     if (!entry) return false;
-    entry.behavior?.destroy?.();
     if (!this.factory?.release(entry)) entry.renderer?.destroy();
     this.activeEntries.delete(entry);
     this.combatEntries.delete(entry);
