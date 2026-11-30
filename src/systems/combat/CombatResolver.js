@@ -1,5 +1,7 @@
+import { PLAYER_ATTACK_RANGE_WORLD_UNITS } from '../../core/config/index.js';
+
 export default class CombatResolver {
-  constructor({ player, getTargets, getAttackers, onPlayerAttack = () => {}, attackRange = 150 } = {}) {
+  constructor({ player, getTargets, getAttackers, onPlayerAttack = () => {}, attackRange = PLAYER_ATTACK_RANGE_WORLD_UNITS } = {}) {
     this.player = player; this.getTargets = getTargets; this.getAttackers = getAttackers; this.onPlayerAttack = onPlayerAttack;
     this.attackRangeSquared = attackRange * attackRange; this.nextPlayerAttackAt = 0; this.destroyed = false;
   }
