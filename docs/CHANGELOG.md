@@ -1,3 +1,7 @@
+## 2.20.4 — ícone pequeno da Rosa no inventário
+- Adicionado um pequeno símbolo visual de rosa ao lado do nome do item na lista e nos detalhes, sem alterar o tamanho do painel ou a quantidade exibida.
+- Versão PATCH: 2.20.3 → 2.20.4.
+
 ## 2.20.3 — inventário vazio e uso por seleção
 - O inventário deixa de listar itens do catálogo com quantidade zero; sem itens, exibe somente o estado vazio.
 - Itens obtidos aparecem como entradas selecionáveis com nome e quantidade. A descrição e o botão USAR surgem somente após tocar no item.
