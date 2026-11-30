@@ -82,7 +82,7 @@ export default class HtmlGameUI {
     this.autoAttackStatus.setAttribute('role', 'img');
     this.autoAttackStatus.setAttribute('aria-label', 'Autoataque pronto');
     this.autoAttackGlyph = element('img', 'html-game-ui__auto-attack-glyph');
-    this.autoAttackGlyph.src = asset('assets/ui/abilities/auto-attack-slash.svg');
+    this.autoAttackGlyph.src = asset('assets/ui/abilities/auto-attack-sword.svg');
     this.autoAttackGlyph.alt = '';
     this.autoAttackGlyph.draggable = false;
     this.autoAttackStatus.append(this.autoAttackGlyph);
@@ -137,8 +137,11 @@ export default class HtmlGameUI {
       button.classList.toggle('html-game-ui__skill-button--empty', !slot);
       button.classList.toggle('html-game-ui__skill-button--cooldown', Boolean(slot?.remainingMs > 0));
       const remaining = slot?.remainingMs || 0;
+      const duration = Math.max(1, slot?.cooldownMs || 1);
+      const cooldownProgress = Math.max(0, Math.min(1, 1 - remaining / duration));
       entry.cooldown.hidden = !slot || remaining <= 0;
-      entry.cooldown.textContent = remaining > 0 ? String(Math.ceil(remaining / 1000)) : '';
+      entry.cooldown.textContent = '';
+      entry.cooldown.style.setProperty('--cooldown-progress', String(cooldownProgress));
       const canUse = Boolean(slot && player?.alive && player.energy >= slot.energyCost && target?.alive && remaining <= 0);
       button.disabled = !canUse;
       button.setAttribute('aria-label', slot
