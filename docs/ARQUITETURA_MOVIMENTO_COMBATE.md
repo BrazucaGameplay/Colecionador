@@ -34,7 +34,7 @@ Substituir a movimentação e o combate acoplados por uma simulação central, c
 - Uma intenção manual substitui a perseguição automática.
 - Monstros em perseguição usam A* e respeitam obstáculos e a zona de surgimento.
 - Rotas sem solução não são recalculadas em todos os frames; o alvo do jogador pode ser temporariamente descartado para selecionar outro.
-- O corpo Arcade do jogador foi removido. `PlayerBodyAdapter` preserva somente o contrato lógico de acesso ao jogador.
+- O plugin Arcade foi removido da configuração do Phaser. A posição lógica do ator é a única fonte de verdade; não existe corpo físico paralelo.
 
 ## Regras de combate
 
