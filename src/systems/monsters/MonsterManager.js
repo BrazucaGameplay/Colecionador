@@ -128,7 +128,6 @@ export default class MonsterManager {
 
   setEntryMode(entry, mode, now) {
     if (entry.mode === mode) return;
-    const previousMode = entry.mode;
     entry.mode = mode;
     const active = mode === 'pursuit' || mode === 'combat';
     if (active) this.activeEntries.add(entry);
