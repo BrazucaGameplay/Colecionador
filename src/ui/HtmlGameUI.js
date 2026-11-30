@@ -63,10 +63,9 @@ export default class HtmlGameUI {
       const image = element('img', 'html-game-ui__skill-icon');
       image.alt = '';
       image.draggable = false;
-      const number = element('span', 'html-game-ui__skill-number', String(index + 1));
       const cooldown = element('span', 'html-game-ui__skill-cooldown');
       cooldown.hidden = true;
-      button.append(image, number, cooldown);
+      button.append(image, cooldown);
       button.addEventListener('pointerdown', event => event.stopPropagation());
       button.addEventListener('click', event => {
         event.preventDefault();
@@ -76,15 +75,17 @@ export default class HtmlGameUI {
         this.gameScene?.activateWaifuAbility?.(instanceId);
         this.refresh();
       });
-      this.skillButtons.push({ button, image, number, cooldown, instanceId: null, icon: '' });
+      this.skillButtons.push({ button, image, cooldown, instanceId: null, icon: '' });
       this.combatControls.append(button);
     }
     this.autoAttackStatus = element('div', 'html-game-ui__auto-attack');
     this.autoAttackStatus.setAttribute('role', 'img');
     this.autoAttackStatus.setAttribute('aria-label', 'Autoataque pronto');
-    this.autoAttackGlyph = element('span', 'html-game-ui__auto-attack-glyph', '⚔');
-    this.autoAttackCooldown = element('span', 'html-game-ui__auto-attack-cooldown');
-    this.autoAttackStatus.append(this.autoAttackGlyph, this.autoAttackCooldown);
+    this.autoAttackGlyph = element('img', 'html-game-ui__auto-attack-glyph');
+    this.autoAttackGlyph.src = asset('assets/ui/abilities/auto-attack.svg');
+    this.autoAttackGlyph.alt = '';
+    this.autoAttackGlyph.draggable = false;
+    this.autoAttackStatus.append(this.autoAttackGlyph);
     this.combatControls.append(this.autoAttackStatus);
     this.root.append(this.combatControls);
 
@@ -135,7 +136,6 @@ export default class HtmlGameUI {
       }
       button.classList.toggle('html-game-ui__skill-button--empty', !slot);
       button.classList.toggle('html-game-ui__skill-button--cooldown', Boolean(slot?.remainingMs > 0));
-      entry.number.hidden = Boolean(slot);
       const remaining = slot?.remainingMs || 0;
       entry.cooldown.hidden = !slot || remaining <= 0;
       entry.cooldown.textContent = remaining > 0 ? String(Math.ceil(remaining / 1000)) : '';
@@ -150,7 +150,6 @@ export default class HtmlGameUI {
     const remaining = cooldown.remainingMs || 0;
     const progress = Math.max(0, Math.min(1, cooldown.progress ?? 1));
     this.autoAttackStatus.style.background = 'conic-gradient(#e9b95f ' + (progress * 100) + '%, rgba(35,22,18,.94) 0)';
-    this.autoAttackCooldown.textContent = remaining > 0 ? (remaining / 1000).toFixed(1) : '';
     this.autoAttackStatus.setAttribute('aria-label', remaining > 0
       ? 'Autoataque em recarga por ' + (remaining / 1000).toFixed(1) + ' segundos'
       : 'Autoataque pronto');
@@ -175,9 +174,9 @@ export default class HtmlGameUI {
     if (this.activePanel) return true;
     if (this.combatControls && this.scene) {
       const height = this.scene.scale.height;
-      const skillSize = Math.max(42, Math.min(56, this.scene.scale.width * 0.13));
+      const skillSize = Math.max(48, Math.min(64, this.scene.scale.width * 0.15));
       const gap = height <= 620 ? 4 : 7;
-      const controlsHeight = 3 * skillSize + 3 * gap + 60;
+      const controlsHeight = 3 * skillSize + 3 * gap + 64;
       const top = height - Math.max(12, 12) - controlsHeight;
       if (x >= 8 && x <= 8 + skillSize && y >= top && y <= height - 12) return true;
     }
