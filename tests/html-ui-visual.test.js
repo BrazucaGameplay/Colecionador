@@ -204,7 +204,7 @@ test('painel Jaula exibe apenas cartas adquiridas sem nomes ou retângulos exter
     assert.equal(panel.cardGallery.page, 'gallery');
     const image = findByClass(panel.cardGallery.gallery, 'html-game-ui__card-image');
     assert.ok(image);
-    assert.ok(image.src.endsWith('/assets/cards/waifus/Card_slime.webp'));
+    assert.ok(image.src.endsWith('/assets/cards/waifus/card_slime.webp'));
     assert.equal(findByClass(panel.cardGallery.gallery, 'html-game-ui__waifu-card-frame'), null, 'a raridade já está na imagem e não recebe outra moldura');
     assert.equal(findByClass(panel.cardGallery.gallery, 'html-game-ui__card-name'), null, 'nome não é exibido na coleção');
     assert.ok(findByClass(panel.cardGallery.gallery, 'html-game-ui__waifu-card-quality-symbol'), 'selo da qualidade D é aplicado');
@@ -375,7 +375,7 @@ test('camada de moldura usa a qualidade da instância sem alterar a arte origina
     const tiles = findAllByClass(ui.activePanel.cardGallery.gallery, 'html-game-ui__card-tile');
     assert.equal(tiles.length, 2, 'qualidades distintas formam pilhas distintas');
     const originals = tiles.map(tile => findByClass(tile, 'html-game-ui__card-image'));
-    assert.ok(originals.every(image => image.src.endsWith('/Card_slime.webp')));
+    assert.ok(originals.every(image => image.src.endsWith('/card_slime.webp')));
     const seals = tiles.map(tile => findByClass(tile, 'html-game-ui__waifu-card-quality-symbol'));
     assert.ok(seals.every(Boolean), 'cada carta recebe somente o símbolo correspondente à sua qualidade');
     assert.ok(seals[0].src.endsWith('/simbolo_qualidade_D.webp'));
