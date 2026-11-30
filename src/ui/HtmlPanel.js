@@ -121,40 +121,76 @@ export default class HtmlPanel {
 
   buildInventory() {
     this.inventoryList = element('div', 'html-game-ui__inventory-list');
-    this.content.append(this.inventoryList);
+    this.inventoryEmpty = element('div', 'html-game-ui__inventory-empty', 'Seu inventário está vazio.');
+    this.inventoryItems = element('div', 'html-game-ui__inventory-items');
+    this.inventoryDetails = element('section', 'html-game-ui__inventory-details');
+    this.inventoryDetails.hidden = true;
+    this.inventoryRows = new Map();
+    this.inventoryDetailItemId = null;
     this.selectedInventoryItemId = null;
+    this.inventoryList.append(this.inventoryEmpty, this.inventoryItems, this.inventoryDetails);
+    this.content.append(this.inventoryList);
     this.renderInventory();
   }
 
   renderInventory() {
     if (!this.inventoryList) return;
-    this.inventoryList.replaceChildren();
     const ownedItems = Object.values(ITEM_CATALOG)
       .map(item => ({ item, quantity: this.game?.itemInventory?.getQuantity(item.id) || 0 }))
       .filter(entry => entry.quantity > 0);
-    if (ownedItems.length === 0) {
-      this.inventoryList.append(element('div', 'html-game-ui__inventory-empty', 'Seu inventário está vazio.'));
-      return;
+    const ownedIds = new Set(ownedItems.map(({ item }) => item.id));
+
+    for (const [itemId, row] of this.inventoryRows) {
+      if (ownedIds.has(itemId)) continue;
+      row.remove();
+      this.inventoryRows.delete(itemId);
     }
-    const list = element('div', 'html-game-ui__inventory-items');
-    this.inventoryList.classList.toggle('is-detail', Boolean(this.selectedInventoryItemId));
+    if (this.selectedInventoryItemId && !ownedIds.has(this.selectedInventoryItemId)) {
+      this.selectedInventoryItemId = null;
+    }
+
     for (const { item, quantity } of ownedItems) {
+      let row = this.inventoryRows.get(item.id);
+      if (!row) {
+        row = element('button', 'html-game-ui__inventory-item');
+        row.type = 'button';
+        row.append(
+          element('span', 'html-game-ui__inventory-item-icon', item.id === 'rose' ? '🌹' : '📦'),
+          element('span', 'html-game-ui__inventory-item-quantity', String(quantity))
+        );
+        row.quantityNode = row.children[1];
+        row.addEventListener('click', () => {
+          this.selectedInventoryItemId = this.selectedInventoryItemId === item.id ? null : item.id;
+          this.renderInventory();
+        });
+        this.inventoryRows.set(item.id, row);
+        this.inventoryItems.append(row);
+      }
+
+      const quantityText = String(quantity);
+      if (row.quantityNode.textContent !== quantityText) row.quantityNode.textContent = quantityText;
       const selected = this.selectedInventoryItemId === item.id;
-      const row = element('button', 'html-game-ui__inventory-item' + (selected ? ' is-selected' : ''));
-      row.type = 'button';
-      row.setAttribute('aria-pressed', String(selected));
-      row.append(element('span', 'html-game-ui__inventory-item-icon', item.id === 'rose' ? '🌹' : '📦'),
-        element('span', 'html-game-ui__inventory-item-quantity', String(quantity)));
-      row.addEventListener('click', () => { this.selectedInventoryItemId = selected ? null : item.id; this.renderInventory(); });
-      list.append(row);
+      row.classList.toggle('is-selected', selected);
+      if (row.getAttribute('aria-pressed') !== String(selected)) {
+        row.setAttribute('aria-pressed', String(selected));
+      }
     }
-    this.inventoryList.append(list);
-    const selectedEntry = ownedItems.find(entry => entry.item.id === this.selectedInventoryItemId);
-    if (!selectedEntry) return;
-    const details = element('section', 'html-game-ui__inventory-details');
-    const { item, quantity } = selectedEntry;
-    details.append(element('div', 'html-game-ui__inventory-item-description', item.description));
-    this.inventoryList.append(details);
+
+    const selectedEntry = ownedItems.find(({ item }) => item.id === this.selectedInventoryItemId);
+    this.inventoryEmpty.hidden = ownedItems.length > 0;
+    this.inventoryItems.hidden = ownedItems.length === 0;
+    this.inventoryList.classList.toggle('is-detail', Boolean(selectedEntry));
+    this.inventoryDetails.hidden = !selectedEntry;
+
+    if (selectedEntry && this.inventoryDetailItemId !== selectedEntry.item.id) {
+      this.inventoryDetails.replaceChildren(
+        element('div', 'html-game-ui__inventory-item-description', selectedEntry.item.description)
+      );
+      this.inventoryDetailItemId = selectedEntry.item.id;
+    } else if (!selectedEntry && this.inventoryDetailItemId !== null) {
+      this.inventoryDetails.replaceChildren();
+      this.inventoryDetailItemId = null;
+    }
   }
 
   renderWaifuCollection() {
@@ -594,11 +630,16 @@ export default class HtmlPanel {
       const definition = WAIFU_CATALOG.find(item => item.skin?.id === abilityId);
       const ability = definition?.skin;
       if (!ability) continue;
-      button.querySelector('span').textContent = active ? 'LIGADO' : 'DESLIGADO';
-      button.setAttribute('aria-label', ability.name + ': ' + (active ? 'Ligado' : 'Desligado'));
-      button.setAttribute('aria-pressed', String(active));
-      button.disabled = !(abilitySystem?.canToggleSkin?.(abilityId) ??
+      const caption = active ? 'LIGADO' : 'DESLIGADO';
+      const ariaLabel = ability.name + ': ' + (active ? 'Ligado' : 'Desligado');
+      const pressed = String(active);
+      const disabled = !(abilitySystem?.canToggleSkin?.(abilityId) ??
         (abilitySystem?.canActivateSkin?.(abilityId) === true && this.game?.player?.alive !== false));
+      const labelNode = button.querySelector('span');
+      if (labelNode.textContent !== caption) labelNode.textContent = caption;
+      if (button.getAttribute('aria-label') !== ariaLabel) button.setAttribute('aria-label', ariaLabel);
+      if (button.getAttribute('aria-pressed') !== pressed) button.setAttribute('aria-pressed', pressed);
+      if (button.disabled !== disabled) button.disabled = disabled;
     }
   }
 
@@ -607,16 +648,27 @@ export default class HtmlPanel {
   }
 
   buildWaifuSelection() {
-    this.waifuGalleryHost.className += ' html-game-ui__waifu-selection';
-    this.waifuGalleryHost.replaceChildren();
-    this.addText(this.waifuGalleryHost, 'html-game-ui__waifu-selection-title', 'ESCOLHA UMA CARTA DA CASA PARA EQUIPAR');
-    const grid = element('div', 'html-game-ui__waifu-selection-grid');
+    if (!this.waifuGalleryHost) return;
+    this.waifuGalleryHost.classList.add('html-game-ui__waifu-selection');
     const equipment = this.game?.waifuEquipment;
     const equipped = equipment?.getEquippedSlots?.() || [];
-    const slotSpecies = equipped[this.waifuSlot]?.waifuId || null;
     const housedCards = (this.game?.waifuHouse?.getSlots?.() || [])
       .map(slot => slot?.card)
       .filter(Boolean);
+    const signature = JSON.stringify({
+      slot: this.waifuSlot,
+      equipped: equipped.map(card => card ? [card.instanceId, card.waifuId, card.quality] : null),
+      housed: housedCards.map(card => {
+        const intimacy = this.game?.waifuIntimacy?.getProgress(card.instanceId);
+        return [card.instanceId, card.waifuId, card.name, card.quality, card.level, intimacy?.level || 1];
+      })
+    });
+    if (signature === this.waifuSelectionSignature && this.waifuGalleryHost.children.length > 0) return;
+    this.waifuSelectionSignature = signature;
+    this.waifuGalleryHost.replaceChildren();
+    this.addText(this.waifuGalleryHost, 'html-game-ui__waifu-selection-title', 'ESCOLHA UMA CARTA DA CASA PARA EQUIPAR');
+    const grid = element('div', 'html-game-ui__waifu-selection-grid');
+    const slotSpecies = equipped[this.waifuSlot]?.waifuId || null;
     const available = housedCards.filter(card =>
       card.instanceId &&
       !equipped.some((item, index) => index !== this.waifuSlot && item?.instanceId === card.instanceId) &&
@@ -832,7 +884,8 @@ export default class HtmlPanel {
     if (!player || !this.summary) return;
     const required = this.game.progression?.getRequiredExperience(player.level) ?? 0;
     const pendingTotal = Object.values(this.pendingStatPoints || {}).reduce((sum, value) => sum + value, 0);
-    this.summary.textContent = 'NÍVEL ' + player.level + '  •  EXP ' + player.experience + '/' + required + '  •  PONTOS ' + (player.statPoints - pendingTotal);
+    const summary = 'NÍVEL ' + player.level + '  •  EXP ' + player.experience + '/' + required + '  •  PONTOS ' + (player.statPoints - pendingTotal);
+    if (this.summary.textContent !== summary) this.summary.textContent = summary;
     for (const key of ['health', 'energy']) {
       const current = Math.max(0, Number(player[key]) || 0);
       const maximum = Math.max(0, Number(player.stats[key === 'health' ? 'maxHealth' : 'maxEnergy']) || 0);
@@ -845,7 +898,8 @@ export default class HtmlPanel {
     }
     for (const row of this.statRows) {
       const pending = this.pendingStatPoints?.[row.key] || 0;
-      row.value.textContent = STAT_UPGRADES[row.key].format(player.attributes[row.key]) + (pending ? ' +' + pending : '');
+      const valueText = STAT_UPGRADES[row.key].format(player.attributes[row.key]) + (pending ? ' +' + pending : '');
+      if (row.value.textContent !== valueText) row.value.textContent = valueText;
       row.value.classList.toggle('has-pending', pending > 0);
       row.minus.disabled = pending < 1;
       row.plus.disabled = player.statPoints - pendingTotal <= 0;
@@ -855,11 +909,12 @@ export default class HtmlPanel {
     this.refreshAttributeDetails();
     for (const [key, node] of Object.entries(this.derivedStatValues || {})) {
       const value = player.stats[key];
-      node.textContent = key === 'skillPower'
+      const valueText = key === 'skillPower'
         ? Math.round(value * 100) + '%'
         : ['attackSpeed', 'movementSpeed'].includes(key)
           ? value.toFixed(2) + 'x'
           : Number.isInteger(value) ? String(value) : value.toFixed(1);
+      if (node.textContent !== valueText) node.textContent = valueText;
     }
   }
 
@@ -868,13 +923,13 @@ export default class HtmlPanel {
     if (this.key === 'house') {
       if (this.houseMode === 'slots') {
         const count = this.houseHost?.querySelector('.html-game-ui__house-count');
-        if (count) count.textContent = this.game.waifuHouse.getSlots().filter(slot => slot.instanceId).length + ' / 12';
+        const value = this.game.waifuHouse.getSlots().filter(slot => slot.instanceId).length + ' / 12';
+        if (count && count.textContent !== value) count.textContent = value;
       } else if (this.houseMode === 'intimacy') {
         const count = this.game.itemInventory?.getQuantity('rose') || 0;
-        const caption = this.roseGiftButton?.querySelector('span');
         const roseCount = this.houseHost?.querySelector('.html-game-ui__intimacy-rose-count');
-        if (roseCount) roseCount.textContent = String(count);
-        if (this.roseGiftButton) this.roseGiftButton.disabled = count < 1;
+        if (roseCount && roseCount.textContent !== String(count)) roseCount.textContent = String(count);
+        if (this.roseGiftButton && this.roseGiftButton.disabled !== (count < 1)) this.roseGiftButton.disabled = count < 1;
         this.updateBackButton();
       } else {
         this.updateBackButton();
