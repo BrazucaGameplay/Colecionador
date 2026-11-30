@@ -42,7 +42,7 @@ jobs:
       - name: Audit all dependencies
         run: npm audit --audit-level=low
       - name: Run automated tests
-        run: npm test -- --test-reporter=spec
+        run: npm test
       - name: Install Chromium for browser smoke tests
         run: npx playwright install --with-deps chromium
       - name: Run responsive browser smoke tests
