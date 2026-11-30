@@ -22,7 +22,7 @@ test('HUD mostra três habilidades equipadas e autoataque apenas como indicador'
       player: { alive: true, energy: 50 },
       waifuAbilities: {
         getActiveAbilitySlots: () => [
-          { instanceId: 'slime-slot-1', cardName: 'Donzela Slime', icon: 'assets/cards/waifus/card_slime.webp', name: 'Gosma Azul', energyCost: 10, remainingMs: 0 },
+          { instanceId: 'slime-slot-1', cardName: 'Donzela Slime', icon: 'assets/ui/abilities/blue-slime-projectile.svg', name: 'Gosma Azul', energyCost: 10, remainingMs: 0 },
           null, null
         ]
       },
@@ -36,13 +36,19 @@ test('HUD mostra três habilidades equipadas e autoataque apenas como indicador'
     assert.equal(buttons.length, 3);
     assert.equal(buttons[0].disabled, false);
     assert.match(buttons[0].getAttribute('aria-label'), /Gosma Azul/);
+    assert.ok(findByClass(buttons[0], 'html-game-ui__skill-icon').src.endsWith('/assets/ui/abilities/blue-slime-projectile.svg'));
     assert.equal(buttons[1].disabled, true);
     assert.equal(buttons[2].disabled, true);
     const autoAttack = findByClass(ui.combatControls, 'html-game-ui__auto-attack');
     assert.ok(autoAttack);
     assert.equal(autoAttack.tagName, 'DIV');
     assert.equal(autoAttack.getAttribute('role'), 'img');
-    assert.equal(findByClass(ui.combatControls, 'html-game-ui__auto-attack-cooldown').textContent, '0.5');
+    const autoAttackIcon = findByClass(ui.combatControls, 'html-game-ui__auto-attack-glyph');
+    assert.equal(autoAttackIcon.tagName, 'IMG');
+    assert.ok(autoAttackIcon.src.endsWith('/assets/ui/abilities/auto-attack.svg'));
+    assert.equal(autoAttack.textContent, '', 'autoataque não apresenta números nem letras');
+    assert.doesNotMatch(readHtmlGameUICss(), /html-game-ui__auto-attack-cooldown/);
+    assert.match(readHtmlGameUICss(), /html-game-ui-auto-attack-pulse/);
     buttons[0].click();
     assert.deepEqual(casts, ['slime-slot-1']);
     assert.equal(ui.isUiPointer(20, 844 - 30), true);

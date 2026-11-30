@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<defs>
+ <linearGradient id="blade" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff8d6"/><stop offset=".35" stop-color="#f7d27a"/><stop offset=".72" stop-color="#b87924"/><stop offset="1" stop-color="#fff0b0"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff0ae"/><stop offset=".5" stop-color="#d99a37"/><stop offset="1" stop-color="#704017"/></linearGradient>
+</defs>
+<g stroke="#4a260e" stroke-width="5" stroke-linejoin="round">
+ <path d="M23 17L88 82L99 72L34 7Q20 3 23 17Z" fill="url(#blade)"/>
+ <path d="M105 17L40 82L29 72L94 7Q108 3 105 17Z" fill="url(#blade)"/>
+ <path d="M15 24L29 10L43 24L29 38Z" fill="url(#gold)"/>
+ <path d="M113 24L99 10L85 24L99 38Z" fill="url(#gold)"/>
+ <path d="M78 78L100 100M50 78L28 100" stroke="url(#gold)" stroke-width="8" stroke-linecap="round"/>
+ <path d="M91 91L108 108M37 91L20 108" stroke="#b77b2d" stroke-width="10" stroke-linecap="round"/>
+</g>
+<path d="M64 9L68 31L89 37L68 43L64 65L60 43L39 37L60 31Z" fill="#fff4c6" opacity=".9"/>
+</svg>
