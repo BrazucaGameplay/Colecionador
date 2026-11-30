@@ -10,7 +10,7 @@ function sequence(...values) {
 
 test('cada espécie possui tabela própria e espécie sem cadastro não herda drops', () => {
   assert.deepEqual(Object.keys(MONSTER_DROP_TABLES), ['slime']);
-  assert.equal(getMonsterDropTable('slime').length, 1);
+  assert.equal(getMonsterDropTable('slime').length, 2);
   assert.deepEqual(getMonsterDropTable('wolf'), []);
 });
 
@@ -38,11 +38,17 @@ test('qualidades respeitam exatamente S 1%, A 2%, B 3%, C 4%, D 90%', () => {
   }
 });
 
+test('Slime tem 30% de chance de conceder uma Rosa', () => {
+  const [drop] = rollMonsterDrops('slime', { random: sequence(0.9, 0.299999) });
+  assert.deepEqual(drop, { kind: 'item', dropId: 'slime-rose', itemId: 'rose', name: 'Rosa' });
+  assert.deepEqual(rollMonsterDrops('slime', { random: sequence(0.9, 0.3) }), []);
+});
+
 test('qualidade só é sorteada quando a carta cai', () => {
   let calls = 0;
   const random = () => { calls++; return 0.5; };
   assert.deepEqual(rollMonsterDrops('slime', { random }), []);
-  assert.equal(calls, 1);
+  assert.equal(calls, 2);
 });
 
 test('rejeita fonte aleatória fora do intervalo válido', () => {
