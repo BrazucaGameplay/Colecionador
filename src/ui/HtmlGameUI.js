@@ -313,7 +313,7 @@ class HtmlPanel {
     const details = element('section', 'html-game-ui__inventory-details');
     const { item, quantity } = selectedEntry;
     details.append(element('div', 'html-game-ui__inventory-detail-icon', item.id === 'rose' ? '🌹' : '📦'),
-      element('div', 'html-game-ui__inventory-detail-quantity', quantity),
+      element('div', 'html-game-ui__inventory-detail-quantity', String(quantity)),
       element('div', 'html-game-ui__inventory-item-description', item.description),
       imageButton('USAR', null, () => this.showInventoryItemTargets(item), 'html-game-ui__inventory-use'));
     this.inventoryList.append(details);
