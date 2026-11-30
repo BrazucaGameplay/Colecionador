@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<defs>
+ <linearGradient id="blade" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#6d7888"/><stop offset=".18" stop-color="#f5f8ff"/><stop offset=".38" stop-color="#aab7c9"/><stop offset=".55" stop-color="#fff"/><stop offset=".76" stop-color="#77869a"/><stop offset="1" stop-color="#e9eff9"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1b4"/><stop offset=".25" stop-color="#f7cf69"/><stop offset=".58" stop-color="#a85e20"/><stop offset=".82" stop-color="#ffdf83"/><stop offset="1" stop-color="#754017"/></linearGradient>
+ <linearGradient id="leather" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#75412c"/><stop offset=".5" stop-color="#321c1a"/><stop offset="1" stop-color="#9a5b37"/></linearGradient>
+ <linearGradient id="ruby" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0e8"/><stop offset=".3" stop-color="#ff5871"/><stop offset=".7" stop-color="#a50029"/><stop offset="1" stop-color="#510018"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.5"/><feOffset dx="1" dy="2"/><feComponentTransfer><feFuncA type="linear" slope=".65"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g filter="url(#shadow)" stroke="#392016" stroke-linejoin="round">
+ <!-- blade -->
+ <path d="M37 84L96 15L119 4L111 28L45 91Z" fill="url(#blade)" stroke="#493c35" stroke-width="2.4"/>
+ <path d="M43 82L101 20L112 12L104 27L46 88Z" fill="none" stroke="#fff" stroke-width="2" opacity=".9"/>
+ <path d="M47 85L111 27" fill="none" stroke="#58677b" stroke-width="1.8" opacity=".8"/>
+ <path d="M96 15L119 4L111 28" fill="none" stroke="#fff" stroke-width="1.4"/>
+ <!-- cross guard -->
+ <path d="M25 65Q18 53 8 49Q5 47 8 43L13 37Q16 34 20 39L42 61L60 79L80 98Q85 102 81 106L76 111Q72 114 69 109Q63 97 53 91L36 76Z" fill="url(#gold)" stroke="#513018" stroke-width="3"/>
+ <path d="M13 43L38 67M48 78L74 103" fill="none" stroke="#fff0b3" stroke-width="2.5" opacity=".8"/>
+ <!-- hilt and grip -->
+ <path d="M34 72L52 90L35 108L17 90Z" fill="url(#leather)" stroke="#392016" stroke-width="2.5"/>
+ <path d="M32 77L47 92M26 83L42 99M21 89L36 105" fill="none" stroke="#d5a06c" stroke-width="3"/>
+ <path d="M30 72L42 60L55 73L42 86Z" fill="url(#gold)" stroke="#573318" stroke-width="2.5"/>
+ <path d="M26 105L42 119L54 107L39 94Z" fill="url(#gold)" stroke="#573318" stroke-width="2.5"/>
+ <path d="M29 108L40 117L49 108L38 99Z" fill="url(#ruby)" stroke="#ffdf9b" stroke-width="1.5"/>
+ <path d="M34 74L42 67L48 73L40 81Z" fill="url(#ruby)" stroke="#ffdf9b" stroke-width="1.4"/>
+ <path d="M29 70L42 57L55 70L42 83Z" fill="none" stroke="#ffdc82" stroke-width="1.6"/>
+</g>
+<path d="M78 35L91 21" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".9"/>
+<path d="M9 24L13 34L23 38L13 42L9 52L5 42L-5 38L5 34Z" fill="#fff3be" opacity=".8"/>
+</svg>
