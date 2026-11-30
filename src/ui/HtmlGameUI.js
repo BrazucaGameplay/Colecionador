@@ -333,7 +333,8 @@ class HtmlPanel {
       if (slot.card) {
         const definition = WAIFU_CATALOG.find(item => item.id === slot.card.waifuId);
         if (definition?.cardAsset) {
-          const art = createWaifuCardArt({ card: { ...definition, ...slot.card },
+          const intimacy = this.game.waifuIntimacy?.getProgress(slot.card.instanceId);
+          const art = createWaifuCardArt({ card: { ...definition, ...slot.card, intimacyLevel: intimacy?.level || 1 },
             alt: 'Carta de ' + (slot.card.name || definition.name) });
           tile.append(art.node);
         }
@@ -443,7 +444,8 @@ class HtmlPanel {
       const tile = element('button', 'html-game-ui__card-tile html-game-ui__house-chooser-card');
       tile.type = 'button';
       tile.setAttribute('aria-label', 'Selecionar ' + (card.name || definition.name) + ', qualidade ' + (card.quality || 'D'));
-      const art = createWaifuCardArt({ card: { ...definition, ...card },
+      const intimacy = this.game.waifuIntimacy?.getProgress(card.instanceId);
+      const art = createWaifuCardArt({ card: { ...definition, ...card, intimacyLevel: intimacy?.level || 1 },
         alt: 'Carta de ' + (card.name || definition.name) });
       tile.append(art.node);
       const details = element('span', 'html-game-ui__house-chooser-details');
