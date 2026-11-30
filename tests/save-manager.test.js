@@ -12,7 +12,7 @@ test('carrega save existente sem mudar chave ou formato', () => {
   const previous={score:17,player:{level:4,experience:125,statPoints:2,stats:{attack:8},health:75,energy:40},at:123456};
   const s=storage({'colecionador-save-v1':JSON.stringify(previous)});
   const manager=new SaveManager({key:'colecionador-save-v1',storage:s,logger:logger()});
-  assert.deepEqual(manager.load(),previous);
+  assert.deepEqual(manager.load(),{...previous,schemaVersion:1});
 });
 
 test('mescla atualizações e preserva a versão anterior no backup', () => {
@@ -21,8 +21,8 @@ test('mescla atualizações e preserva a versão anterior no backup', () => {
   const manager=new SaveManager({key:'save',storage:s,now:()=>987654,logger:logger()});
   manager.load();
   assert.equal(manager.save({score:6,player:{level:2}}),true);
-  assert.deepEqual(JSON.parse(s.getItem('save')),{score:6,settings:{music:true},player:{level:2},at:987654});
-  assert.deepEqual(JSON.parse(s.getItem('save.bak')),original);
+  assert.deepEqual(JSON.parse(s.getItem('save')),{score:6,settings:{music:true},schemaVersion:1,player:{level:2},at:987654});
+  assert.deepEqual(JSON.parse(s.getItem('save.bak')),{...original,schemaVersion:1});
 });
 
 test('mantém campos de progressão compatíveis com Player.toSaveData', () => {
