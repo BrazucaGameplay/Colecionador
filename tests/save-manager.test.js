@@ -15,12 +15,14 @@ test('carrega save existente sem mudar chave ou formato', () => {
   assert.deepEqual(manager.load(),previous);
 });
 
-test('mescla atualizações e preserva timestamp no campo at', () => {
-  const s=storage({save:JSON.stringify({score:5,settings:{music:true}})});
+test('mescla atualizações e preserva a versão anterior no backup', () => {
+  const original={score:5,settings:{music:true}};
+  const s=storage({save:JSON.stringify(original)});
   const manager=new SaveManager({key:'save',storage:s,now:()=>987654,logger:logger()});
   manager.load();
   assert.equal(manager.save({score:6,player:{level:2}}),true);
   assert.deepEqual(JSON.parse(s.getItem('save')),{score:6,settings:{music:true},player:{level:2},at:987654});
+  assert.deepEqual(JSON.parse(s.getItem('save.bak')),original);
 });
 
 test('mantém campos de progressão compatíveis com Player.toSaveData', () => {
@@ -31,13 +33,40 @@ test('mantém campos de progressão compatíveis com Player.toSaveData', () => {
   assert.deepEqual(Object.keys(player).sort(),['energy','experience','health','level','statPoints','stats']);
 });
 
-test('JSON malformado, array e null iniciam progresso vazio', () => {
-  const log=logger();
-  for(const raw of ['{broken','[]','null']) {
-    const manager=new SaveManager({key:'save',storage:storage({save:raw}),logger:log});
-    assert.deepEqual(manager.load(),{});
+test('preserva JSON corrompido e restaura backup válido', () => {
+  const valid={score:31,player:{level:8},at:100};
+  const corrupt='{broken-save';
+  const s=storage({save:corrupt,'save.bak':JSON.stringify(valid)});
+  const manager=new SaveManager({key:'save',storage:s,now:()=>777,logger:logger()});
+  assert.deepEqual(manager.load(),valid);
+  assert.equal(s.getItem('save.corrupt-777'),corrupt);
+  assert.equal(s.getItem('save'),JSON.stringify(valid));
+  assert.equal(manager.corrupted,false);
+  assert.equal(manager.save({score:32}),true);
+  assert.deepEqual(JSON.parse(s.getItem('save.bak')),valid);
+});
+
+test('bloqueia gravação quando save e backup são inválidos', () => {
+  const corrupt='{broken';
+  const s=storage({save:corrupt,'save.bak':'[]'});
+  const manager=new SaveManager({key:'save',storage:s,now:()=>888,logger:logger()});
+  assert.deepEqual(manager.load(),{});
+  assert.equal(manager.corrupted,true);
+  assert.equal(s.getItem('save.corrupt-888'),corrupt);
+  assert.equal(manager.save({score:1}),false);
+  assert.equal(s.getItem('save'),corrupt);
+});
+
+test('array e null são preservados como dados inválidos e não sobrescritos', () => {
+  for (const raw of ['[]','null']) {
+    const s=storage({save:raw});
+    const manager=new SaveManager({key:'save',storage:s,now:()=>123,logger:logger()});
+    manager.load();
+    assert.equal(manager.corrupted,true);
+    assert.equal(s.getItem('save.corrupt-123'),raw);
+    assert.equal(manager.save({score:1}),false);
+    assert.equal(s.getItem('save'),raw);
   }
-  assert.equal(log.warnings.length,1);
 });
 
 test('falha de storage é capturada e save retorna false', () => {
@@ -46,7 +75,6 @@ test('falha de storage é capturada e save retorna false', () => {
   const manager=new SaveManager({key:'save',storage:s,logger:log,now:()=>42});
   assert.deepEqual(manager.load(),{});
   assert.equal(manager.save({score:1}),false);
-  assert.equal(manager.data.score,1);
   assert.equal(log.warnings.length,2);
 });
 
