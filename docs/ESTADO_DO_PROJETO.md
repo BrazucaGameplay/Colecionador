@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.20.29  
-**Atualizado em:** 30/11/2026 — Atualização incremental da interface HTML.
+**Versão do código-base consultado:** 2.20.30  
+**Atualizado em:** 30/11/2026 — Correção da seleção do inventário e atualização incremental da interface HTML.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
