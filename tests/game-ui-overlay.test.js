@@ -122,7 +122,7 @@ test('menu abre painéis informativos e o toque fora ou o X fecha o overlay', ()
 
     const globalBack = findByClass(ui.activePanel.node, 'html-game-ui__panel-back');
     const globalClose = findByClass(ui.activePanel.node, 'html-game-ui__close');
-    assert.ok(globalBack, 'o botão global deve ficar no rodapé do painel');
+    assert.equal(globalBack, null, 'o menu principal não exibe botão Voltar');
     assert.ok(globalClose, 'o X global deve ficar no canto superior direito');
     assert.equal(findByClass(ui.activePanel.node, 'html-game-ui__card-category-arrow'), null);
     assert.equal(findByClass(ui.activePanel.node, 'html-game-ui__profile-controls'), null);
@@ -167,8 +167,8 @@ test('menu abre painéis informativos e o toque fora ou o X fecha o overlay', ()
     assert.equal(ui.activePanel, null, 'o X fecha o inventário sem voltar a outro painel');
 
     ui.openPanel('menu');
-    findByClass(ui.activePanel.node, 'html-game-ui__panel-back').click();
-    assert.equal(ui.activePanel, null, 'o botão global do menu retorna ao jogo');
+    findByClass(ui.activePanel.node, 'html-game-ui__close').click();
+    assert.equal(ui.activePanel, null, 'o X do menu fecha o painel');
 
     ui.openPanel('inventory');
     assert.equal(findByClass(ui.activePanel.node, 'html-game-ui__panel-back'), null);

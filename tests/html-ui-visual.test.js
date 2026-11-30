@@ -95,10 +95,25 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
     assert.equal(panel.statsPage.hidden, false);
     const attackPlus = findAllByClass(panel.statsPage, 'html-game-ui__plus')[0];
     assert.ok(attackPlus);
+    const strengthRow = findAllByClass(panel.statsPage, 'html-game-ui__stat-row')[0];
+    strengthRow.click();
+    const strengthDetails = findByClass(panel.statsPage, 'html-game-ui__attribute-details');
+    assert.equal(strengthDetails.hidden, false);
+    assert.match(findByClass(strengthDetails, 'html-game-ui__attribute-details-description').textContent, /Ataque e Penetração/);
+    assert.match(findByClass(strengthDetails, 'html-game-ui__attribute-effects').textContent, /Ataque \+2/);
     attackPlus.click();
-    assert.equal(player.stats.attack, 7);
+    assert.equal(player.stats.attack, 5, 'ponto provisório não altera os status reais');
+    assert.equal(player.statPoints, 1, 'ponto ainda não é consumido antes de confirmar');
+    assert.equal(saves, 0, 'alteração provisória não salva');
+    assert.equal(findByClass(panel.statsPage, 'html-game-ui__confirm-stats').hidden, false);
+    findAllByClass(panel.statsPage, 'html-game-ui__minus')[0].click();
+    assert.equal(findByClass(panel.statsPage, 'html-game-ui__confirm-stats').hidden, true,
+      'retirar o ponto provisório oculta Confirmar');
+    attackPlus.click();
+    findByClass(panel.statsPage, 'html-game-ui__confirm-stats').click();
+    assert.equal(player.stats.attack, 7, 'confirmar aplica os efeitos do atributo');
     assert.equal(player.statPoints, 0);
-    assert.equal(saves, 1);
+    assert.equal(saves, 1, 'todas as alterações são salvas em uma única confirmação');
     assert.equal(findAllByClass(panel.statsPage, 'html-game-ui__profile-section-title').map(node => node.textContent).join('|'),
       'ATRIBUTOS|OFENSIVO|DEFENSIVO|RECURSOS E MOBILIDADE');
     assert.equal(findAllByClass(panel.statsPage, 'html-game-ui__derived-stat').length, 10,

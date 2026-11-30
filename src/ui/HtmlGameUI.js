@@ -4,7 +4,7 @@ import PanelNavigationHistory from './PanelNavigationHistory.js';
 import { getPanelDefinition } from './core/PanelRegistry.js';
 import { createPanelFrame } from './frames/PanelFrame.js';
 import { STAT_UPGRADES } from '../entities/Player.js';
-import { DERIVED_STAT_LABELS } from '../data/player/PlayerAttributeConfig.js';
+import { DERIVED_STAT_LABELS, PLAYER_ATTRIBUTES } from '../data/player/PlayerAttributeConfig.js';
 
 const BASE = import.meta.env?.BASE_URL ?? '/';
 const HUD_PORTRAIT_DROP = 10;
@@ -601,20 +601,47 @@ class HtmlPanel {
       this.vitalsBars[vital.key] = { value, fill };
     }
     this.statsPage.append(this.vitals);
+    this.pendingStatPoints = Object.fromEntries(Object.keys(PLAYER_ATTRIBUTES).map(key => [key, 0]));
+    this.selectedAttribute = null;
     this.attributesSection = element('section', 'html-game-ui__profile-section html-game-ui__attributes-section');
     this.addText(this.attributesSection, 'html-game-ui__profile-section-title', 'ATRIBUTOS');
     this.attributesGrid = element('div', 'html-game-ui__attributes-grid');
     this.statRows = [];
     for (const [key, definition] of Object.entries(STAT_UPGRADES)) {
       const row = element('div', 'html-game-ui__stat-row');
-      this.addText(row, 'html-game-ui__stat-label', definition.label);
+      row.setAttribute('role', 'button');
+      row.setAttribute('tabindex', '0');
+      row.setAttribute('aria-expanded', 'false');
+      const label = this.addText(row, 'html-game-ui__stat-label', definition.label);
       const value = this.addText(row, 'html-game-ui__stat-value', '');
+      const controls = element('div', 'html-game-ui__stat-controls');
+      const minus = imageButton('−', UI.button200, () => this.removePendingStat(key), 'html-game-ui__minus');
       const plus = imageButton('+', UI.button200, () => this.allocateStat(key), 'html-game-ui__plus');
-      row.append(value, plus);
+      controls.append(minus, plus);
+      row.append(value, controls);
+      const toggleDetails = event => {
+        if (event?.target?.tagName === 'BUTTON') return;
+        this.selectedAttribute = this.selectedAttribute === key ? null : key;
+        this.refreshAttributeDetails();
+      };
+      row.addEventListener('click', toggleDetails);
+      row.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          this.selectedAttribute = this.selectedAttribute === key ? null : key;
+          this.refreshAttributeDetails();
+        }
+      });
       this.attributesGrid.append(row);
-      this.statRows.push({ key, value, plus });
+      this.statRows.push({ key, row, label, value, minus, plus });
     }
     this.attributesSection.append(this.attributesGrid);
+    this.attributeDetails = element('section', 'html-game-ui__attribute-details');
+    this.attributeDetails.hidden = true;
+    this.attributesSection.append(this.attributeDetails);
+    this.confirmStatsButton = imageButton('CONFIRMAR', UI.button300, () => this.confirmPendingStats(), 'html-game-ui__confirm-stats');
+    this.confirmStatsButton.hidden = true;
+    this.attributesSection.append(this.confirmStatsButton);
     this.statsPage.append(this.attributesSection);
 
     this.derivedStats = element('div', 'html-game-ui__derived-groups');
@@ -793,10 +820,68 @@ class HtmlPanel {
   }
 
   allocateStat(key) {
-    if (!this.game?.player?.allocateStat(key)) return false;
+    const player = this.game?.player;
+    if (!player || !Object.hasOwn(this.pendingStatPoints || {}, key)) return false;
+    const pendingTotal = Object.values(this.pendingStatPoints).reduce((sum, value) => sum + value, 0);
+    if (pendingTotal >= player.statPoints) return false;
+    this.pendingStatPoints[key] += 1;
+    this.refreshProfileData();
+    return true;
+  }
+
+  removePendingStat(key) {
+    if (!Object.hasOwn(this.pendingStatPoints || {}, key) || this.pendingStatPoints[key] < 1) return false;
+    this.pendingStatPoints[key] -= 1;
+    this.refreshProfileData();
+    return true;
+  }
+
+  confirmPendingStats() {
+    const player = this.game?.player;
+    if (!player) return false;
+    const pendingTotal = Object.values(this.pendingStatPoints).reduce((sum, value) => sum + value, 0);
+    if (!pendingTotal || pendingTotal > player.statPoints) return false;
+    for (const [key, count] of Object.entries(this.pendingStatPoints)) {
+      for (let index = 0; index < count; index += 1) {
+        if (!player.allocateStat(key)) return false;
+      }
+    }
+    this.pendingStatPoints = Object.fromEntries(Object.keys(PLAYER_ATTRIBUTES).map(key => [key, 0]));
     this.game.persistProgress?.();
     this.refreshProfileData();
     return true;
+  }
+
+  refreshAttributeDetails() {
+    if (!this.attributeDetails) return;
+    this.attributeDetails.replaceChildren();
+    const key = this.selectedAttribute;
+    for (const row of this.statRows || []) {
+      const selected = row.key === key;
+      row.row.classList.toggle('is-selected', selected);
+      row.row.setAttribute('aria-expanded', String(selected));
+    }
+    if (!key || !PLAYER_ATTRIBUTES[key]) {
+      this.attributeDetails.hidden = true;
+      return;
+    }
+    const definition = PLAYER_ATTRIBUTES[key];
+    this.attributeDetails.hidden = false;
+    this.attributeDetails.append(
+      element('div', 'html-game-ui__attribute-details-title', definition.label),
+      element('div', 'html-game-ui__attribute-details-description', definition.description)
+    );
+    const effects = element('div', 'html-game-ui__attribute-effects');
+    for (const [stat, amount] of Object.entries(definition.effects)) {
+      const formatted = stat === 'skillPower'
+        ? '+' + Math.round(amount * 100) + '%'
+        : ['attackSpeed', 'movementSpeed'].includes(stat)
+          ? '+' + amount.toFixed(2) + 'x'
+          : '+' + amount;
+      effects.append(element('span', 'html-game-ui__attribute-effect',
+        DERIVED_STAT_LABELS[stat] + ' ' + formatted));
+    }
+    this.attributeDetails.append(effects);
   }
 
   handleBack() {
@@ -906,7 +991,8 @@ class HtmlPanel {
     const player = this.game?.player;
     if (!player || !this.summary) return;
     const required = this.game.progression?.getRequiredExperience(player.level) ?? 0;
-    this.summary.textContent = 'NÍVEL ' + player.level + '  •  EXP ' + player.experience + '/' + required + '  •  PONTOS ' + player.statPoints;
+    const pendingTotal = Object.values(this.pendingStatPoints || {}).reduce((sum, value) => sum + value, 0);
+    this.summary.textContent = 'NÍVEL ' + player.level + '  •  EXP ' + player.experience + '/' + required + '  •  PONTOS ' + (player.statPoints - pendingTotal);
     for (const key of ['health', 'energy']) {
       const current = Math.max(0, Number(player[key]) || 0);
       const maximum = Math.max(0, Number(player.stats[key === 'health' ? 'maxHealth' : 'maxEnergy']) || 0);
@@ -918,9 +1004,15 @@ class HtmlPanel {
       bar.fill.setAttribute('aria-valuemax', String(Math.round(maximum)));
     }
     for (const row of this.statRows) {
-      row.value.textContent = STAT_UPGRADES[row.key].format(player.attributes[row.key]);
-      row.plus.disabled = player.statPoints <= 0;
+      const pending = this.pendingStatPoints?.[row.key] || 0;
+      row.value.textContent = STAT_UPGRADES[row.key].format(player.attributes[row.key]) + (pending ? ' +' + pending : '');
+      row.value.classList.toggle('has-pending', pending > 0);
+      row.minus.disabled = pending < 1;
+      row.plus.disabled = player.statPoints - pendingTotal <= 0;
     }
+    this.confirmStatsButton.hidden = pendingTotal === 0;
+    this.confirmStatsButton.disabled = pendingTotal === 0 || pendingTotal > player.statPoints;
+    this.refreshAttributeDetails();
     for (const [key, node] of Object.entries(this.derivedStatValues || {})) {
       const value = player.stats[key];
       node.textContent = key === 'skillPower'

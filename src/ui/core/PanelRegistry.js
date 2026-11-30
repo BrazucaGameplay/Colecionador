@@ -12,8 +12,7 @@ const definitions = {
     label: 'Menu principal',
     className: 'html-game-ui__panel--wide html-game-ui__panel--menu',
     frameAsset: asset('assets/ui/panels/painel_3x2_600x400.webp'),
-    closeable: true,
-    backable: true
+    closeable: true
   },
   bestiary: {
     label: 'Bestiário',

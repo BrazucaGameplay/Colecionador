@@ -1,3 +1,10 @@
+## 2.20.12 — distribuição provisória e descrição de atributos
+- Menu principal sem seta inferior de Voltar; mantém o botão X para fechar.
+- Perfil > Status: tocar em um atributo abre a descrição e os efeitos exatos por ponto.
+- Pontos de atributo agora são provisórios: controles +/− permitem distribuir e retirar pontos antes da confirmação.
+- O botão CONFIRMAR aparece apenas com pontos pendentes; somente ao confirmar os atributos, status e progresso são atualizados e salvos.
+- Versão PATCH: 2.20.11 → 2.20.12.
+
 ## 2.20.11 — ajuste do retrato HUD e navegação do Perfil
 - Retrato do personagem no HUD deslocado 10 px para baixo, com a área de toque acompanhando a nova posição; preservado espaço mínimo em relação à barra de Vida.
 - Removida a seta Voltar do Perfil em todas as páginas; a navegação entre Personagem, Status e Cartas Equipadas continua sendo feita por gesto lateral.

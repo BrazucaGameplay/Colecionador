@@ -1767,14 +1767,14 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 5px 8px;
 }
-.html-game-ui__stat-row {
+ .html-game-ui__stat-row {
   position: relative;
   inset: auto;
   width: auto;
   height: auto;
   min-height: 36px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(40px, 44px);
+  grid-template-columns: minmax(0, 1fr) auto minmax(78px, 86px);
   align-items: center;
   gap: 4px;
   padding: 3px 5px;
@@ -1785,7 +1785,21 @@
 }
 .html-game-ui__stat-row:nth-child(n) { top: auto; }
 .html-game-ui__stat-value { min-width: 14px; }
-.html-game-ui__plus { height: 29px; min-height: 29px; }
+.html-game-ui__stat-row { cursor: pointer; transition: border-color .16s ease, background .16s ease; }
+.html-game-ui__stat-row.is-selected { border-color: rgba(255,211,140,.82); background: rgba(126,43,18,.42); }
+.html-game-ui__stat-value.has-pending { color: #9DE8FF; }
+.html-game-ui__stat-controls { display:flex; align-items:center; justify-content:flex-end; gap:3px; }
+.html-game-ui__stat-controls .html-game-ui__button { width:38px; min-width:38px; height:29px; min-height:29px; padding:0; }
+.html-game-ui__stat-controls .html-game-ui__button:disabled { opacity:.35; filter:grayscale(.75); }
+.html-game-ui__attribute-details { grid-column:1 / -1; margin-top:5px; padding:8px 10px; border:1px solid rgba(255,211,140,.52); border-radius:6px; background:rgba(39,7,8,.68); }
+.html-game-ui__attribute-details[hidden], .html-game-ui__confirm-stats[hidden] { display:none !important; }
+.html-game-ui__attribute-details-title { color:#FFE0A0; font-weight:800; letter-spacing:.08em; font-size:clamp(11px,2.8vw,14px); }
+.html-game-ui__attribute-details-description { margin-top:3px; color:#F4E3CA; font-size:clamp(11px,2.65vw,13px); line-height:1.3; }
+.html-game-ui__attribute-effects { display:flex; flex-wrap:wrap; gap:4px 10px; margin-top:6px; }
+.html-game-ui__attribute-effect { color:#9DE8FF; font-size:clamp(10px,2.45vw,12px); font-weight:700; }
+.html-game-ui__confirm-stats { display:block; width:min(190px,70%); min-height:34px; margin:7px auto 0; }
+.html-game-ui__confirm-stats img { width:100%; height:100%; object-fit:fill; }
+.html-game-ui__confirm-stats span { position:absolute; inset:0; display:grid; place-items:center; color:#FFE8B5; font-weight:800; font-size:12px; text-shadow:0 1px 3px #4b1209; }
 .html-game-ui__derived-groups {
   display: flex;
   flex-direction: column;

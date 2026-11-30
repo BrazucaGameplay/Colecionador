@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.20.11  
-**Atualizado em:** 30/11/2026 — Retrato HUD reposicionado junto à barra de Vida; Perfil sem seta Voltar e com navegação por gestos; inventário exibe apenas descrição ao selecionar a rosa, mantendo o uso de presentes na Casa.
+**Versão do código-base consultado:** 2.20.12  
+**Atualizado em:** 30/11/2026 — Menu sem seta Voltar; Perfil > Status mostra descrição e efeitos por ponto dos atributos, com distribuição provisória reversível e confirmação explícita antes de salvar.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
