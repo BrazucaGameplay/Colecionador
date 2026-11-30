@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test('inicia perseguição e aplica o primeiro ataque sem bloquear o Chromium', async ({ page }) => {
   const pageErrors = [];
-  page.on('pageerror', error => pageErrors.push(error.message));
+  page.on('pageerror', error => pageErrors.push({ message: error.message, stack: error.stack }));
 
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto('/?e2e=1', { waitUntil: 'domcontentloaded' });
@@ -40,6 +40,8 @@ test('inicia perseguição e aplica o primeiro ataque sem bloquear o Chromium', 
     state: window.__colecionadorE2E.getCombatState(id),
     longTasks: [...(window.__colecionadorLongTasks || [])]
   }), scenario.id);
+
+  console.log('E2E_COMBAT_DIAGNOSTIC', JSON.stringify({ scenario, result, pageErrors }));
 
   expect(result.state.health).toBeLessThan(scenario.initialHealth);
   expect(result.state.distance).toBeLessThanOrEqual(150);
