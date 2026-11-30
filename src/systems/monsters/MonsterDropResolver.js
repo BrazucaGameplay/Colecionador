@@ -39,7 +39,12 @@ export function rollMonsterDrops(speciesId, { random = Math.random } = {}) {
       }));
       continue;
     }
-    results.push(Object.freeze({ kind: entry.kind, dropId: entry.id }));
+    results.push(Object.freeze({
+      kind: entry.kind,
+      dropId: entry.id,
+      ...(entry.itemId ? { itemId: entry.itemId } : {}),
+      ...(entry.name ? { name: entry.name } : {})
+    }));
   }
   return Object.freeze(results);
 }
