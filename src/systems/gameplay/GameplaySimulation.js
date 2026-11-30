@@ -1,0 +1,40 @@
+const FIXED_STEP_MS = 1000 / 60;
+const MAX_FRAME_DELTA_MS = 100;
+const MAX_STEPS_PER_FRAME = 6;
+export default class GameplaySimulation {
+  constructor({ commands, movement, combatDirector, combatResolver, monsterAI, player, monsterManager, rendererSync, commandHandlers = {} } = {}) {
+    this.commands = commands; this.movement = movement; this.combatDirector = combatDirector; this.combatResolver = combatResolver;
+    this.monsterAI = monsterAI; this.player = player; this.monsterManager = monsterManager; this.rendererSync = rendererSync;
+    this.commandHandlers = commandHandlers; this.accumulator = 0; this.elapsed = 0; this.destroyed = false; this.lastSteps = 0;
+  }
+  advance(delta, now, camera) {
+    if (this.destroyed) return 0;
+    this.accumulator += Math.min(MAX_FRAME_DELTA_MS, Math.max(0, Number(delta) || 0));
+    let steps = 0;
+    while (this.accumulator >= FIXED_STEP_MS && steps < MAX_STEPS_PER_FRAME) {
+      this.step(FIXED_STEP_MS, now - this.accumulator + FIXED_STEP_MS, camera);
+      this.accumulator -= FIXED_STEP_MS; steps += 1;
+    }
+    this.lastSteps = steps;
+    if (steps === MAX_STEPS_PER_FRAME && this.accumulator >= FIXED_STEP_MS) this.accumulator = 0;
+    return steps;
+  }
+  step(delta, now, camera) {
+    this.commands.drain(command => this.commandHandlers[command.type]?.(command));
+    this.monsterAI.update(now);
+    this.combatDirector.update(now);
+    this.combatResolver.setTarget(this.combatDirector.targetId);
+    this.movement.update(delta);
+    this.combatResolver.update(now);
+    this.player.update(delta, now);
+    this.monsterManager.update(now, delta);
+    this.rendererSync.update(delta, now, camera);
+  }
+  destroy() {
+    if (this.destroyed) return;
+    this.destroyed = true; this.commands?.destroy(); this.monsterAI?.destroy(); this.combatDirector?.destroy();
+    this.combatResolver?.destroy(); this.movement?.destroy(); this.rendererSync?.destroy();
+    this.commands = null; this.monsterAI = null; this.combatDirector = null; this.combatResolver = null;
+    this.movement = null; this.rendererSync = null; this.player = null; this.monsterManager = null; this.commandHandlers = null;
+  }
+}
