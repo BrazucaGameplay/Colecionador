@@ -10,6 +10,7 @@ const BASE = import.meta.env?.BASE_URL ?? '/';
 const asset = path => BASE + path;
 import { WAIFU_CATALOG } from '../data/waifus/catalog.js';
 import { createWaifuCardArt } from '../rendering/cards/WaifuCardLayers.js';
+import { ITEM_CATALOG } from '../data/items/catalog.js';
 const WAIFU_CARD_ASSETS = Object.freeze(Object.fromEntries(WAIFU_CATALOG.map(card => [card.id, card.cardAsset])));
 const UI = Object.freeze({
   button200: asset('assets/ui/buttons/botao_sem_ornamento_central_200x100.webp'),
@@ -19,7 +20,7 @@ const UI = Object.freeze({
 const INFO = Object.freeze({
   bestiary: ['BESTIÁRIO', 'Registros ainda não conectados', 'O catálogo de espécies será preenchido quando os encontros e as derrotas forem integrados ao sistema de bestiário.'],
   waifus: ['WAIFUS', 'Sistema de vínculos pendente', 'Este painel aguarda a integração dos cards, dos vínculos, dos presentes e das habilidades. Nenhum personagem ou bônus fictício será criado.'],
-  inventory: ['INVENTÁRIO', 'Catálogo de itens pendente', 'O inventário será ativado quando o catálogo e as instâncias de itens estiverem conectados aos drops e ao salvamento.'],
+  inventory: ['INVENTÁRIO', 'Itens disponíveis', 'Itens obtidos durante a exploração. Presentes podem ser usados nas waifus armazenadas na Casa.'],
   house: ['CASA', 'Sistema ainda não implementado', 'A casa aguarda os sistemas de construção, melhorias e armazenamento. Abrir este painel não consome recursos nem altera o mundo.']
 });
 
@@ -251,6 +252,7 @@ class HtmlPanel {
   }
 
   buildInfo() {
+    if (this.key === 'inventory') { this.buildInventory(); return; }
     if (this.key === 'waifus') {
       this.waifuGalleryHost = element('div', 'html-game-ui__card-gallery-host');
       this.cardGallery = new CardGallery(this.waifuGalleryHost, { entries: [], category: 'waifus', layout: this.definition.grid });
@@ -270,6 +272,25 @@ class HtmlPanel {
     this.addText(this.content, 'html-game-ui__info-title', title);
     this.addText(this.content, 'html-game-ui__info-status', status);
     this.addText(this.content, 'html-game-ui__info-description', description);
+  }
+
+  buildInventory() {
+    this.inventoryList = element('div', 'html-game-ui__inventory-list');
+    this.content.append(this.inventoryList);
+    this.renderInventory();
+  }
+
+  renderInventory() {
+    if (!this.inventoryList) return;
+    this.inventoryList.replaceChildren();
+    for (const item of Object.values(ITEM_CATALOG)) {
+      const quantity = this.game?.itemInventory?.getQuantity(item.id) || 0;
+      const row = element('section', 'html-game-ui__inventory-item');
+      row.append(element('div', 'html-game-ui__inventory-item-name', item.name),
+        element('div', 'html-game-ui__inventory-item-description', item.description),
+        element('div', 'html-game-ui__inventory-item-quantity', 'Quantidade: ' + quantity));
+      this.inventoryList.append(row);
+    }
   }
 
   renderWaifuCollection() {
@@ -421,10 +442,15 @@ class HtmlPanel {
     this.houseHost.append(interaction);
     const gifts = element('section', 'html-game-ui__intimacy-section');
     gifts.append(element('div', 'html-game-ui__intimacy-section-title', 'PRESENTES'),
-      element('p', 'html-game-ui__intimacy-help', 'Espaços preparados para conectar os presentes ao inventário em uma etapa posterior.'));
-    const giftSlots = element('div', 'html-game-ui__intimacy-gift-slots');
-    for (let i = 0; i < 3; i++) { const gift = element('div', 'html-game-ui__intimacy-gift-slot', '+'); gift.setAttribute('aria-label', 'Espaço de presente ' + (i + 1)); giftSlots.append(gift); }
-    gifts.append(giftSlots); this.houseHost.append(gifts);
+      element('p', 'html-game-ui__intimacy-help', 'Dê presentes para aumentar a intimidade desta waifu.'));
+    const roseCount = this.game.itemInventory?.getQuantity('rose') || 0;
+    const roseButton = imageButton('DAR ROSA · ' + roseCount, null, () => {
+      const result = this.game.giveGiftToWaifu?.(card.instanceId, 'rose');
+      if (result?.changed) this.renderHouse();
+    }, 'html-game-ui__intimacy-interact');
+    roseButton.disabled = roseCount < 1;
+    gifts.append(roseButton);
+    this.houseHost.append(gifts);
     this.houseHost.append(imageButton('VOLTAR', null, () => { this.houseMode = 'actions'; this.renderHouse(); }, 'html-game-ui__house-cancel'));
   }
 
