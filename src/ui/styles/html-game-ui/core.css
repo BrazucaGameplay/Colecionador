@@ -510,8 +510,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  width: 68px;
+  gap: 6px;
+  width: 60px;
   pointer-events: none;
 }
 .html-game-ui__skill-button {
@@ -519,8 +519,8 @@
   display: grid;
   place-items: center;
   flex: 0 0 auto;
-  width: clamp(50px, 15vw, 64px);
-  height: clamp(50px, 15vw, 64px);
+  width: clamp(44px, 12vw, 52px);
+  height: clamp(44px, 12vw, 52px);
   padding: 5px;
   overflow: hidden;
   border: 2px solid #f4d17f;
@@ -584,8 +584,8 @@
   display: grid;
   place-items: center;
   flex: 0 0 auto;
-  width: 68px;
-  height: 68px;
+  width: 56px;
+  height: 56px;
   box-sizing: border-box;
   padding: 5px;
   border: 2px solid #f7d887;
@@ -612,6 +612,6 @@
 }
 @media (max-height: 620px) {
   .html-game-ui__combat-controls { gap: 4px; }
-  .html-game-ui__skill-button { width: 46px; height: 46px; }
-  .html-game-ui__auto-attack { width: 52px; height: 52px; }
+  .html-game-ui__skill-button { width: 44px; height: 44px; }
+  .html-game-ui__auto-attack { width: 48px; height: 48px; }
 }
