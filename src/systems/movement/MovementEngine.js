@@ -84,12 +84,12 @@ export default class MovementEngine {
         const nextX = actor.x + nx * step, nextY = actor.y + ny * step;
         const configuredZoneRadius = Number(zone?.radius);
         const zoneRadius = Number.isFinite(configuredZoneRadius) ? Math.max(0, configuredZoneRadius - radius) : Infinity;
-        if ((zone && Math.hypot(nextX - zone.x, nextY - zone.y) > zoneRadius) ||
-            !this.navigation.isWalkable(nextX, nextY, radius)) {
+        const withinZone = (x, y) => !zone || Math.hypot(x - zone.x, y - zone.y) <= zoneRadius;
+        if (!withinZone(nextX, nextY) || !this.navigation.isWalkable(nextX, nextY, radius)) {
           const canX = this.navigation.isWalkable(nextX, actor.y, radius);
           const canY = this.navigation.isWalkable(actor.x, nextY, radius);
-          if (canX && !canY) actor.setPosition(nextX, actor.y);
-          else if (canY && !canX) actor.setPosition(actor.x, nextY);
+          if (canX && !canY && withinZone(nextX, actor.y)) actor.setPosition(nextX, actor.y);
+          else if (canY && !canX && withinZone(actor.x, nextY)) actor.setPosition(actor.x, nextY);
           else { state.route.length = 0; state.destination = null; state.failed = true; state.intentKey = key; break; }
         } else actor.setPosition(nextX, nextY);
         directionX = nx; directionY = ny; remaining -= step;
