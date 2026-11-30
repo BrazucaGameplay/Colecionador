@@ -61,7 +61,7 @@ export default class MovementEngine {
       if (key !== state.intentKey) { state.failed = false; state.route.length = 0; }
       if (state.failed && key === state.intentKey) { actor.setMoving(false); continue; }
       if (key !== state.intentKey || !state.route.length) {
-        const path = this.navigation.findPath(actor, intent, intent.maxNodes);
+        const path = this.navigation.findPath(actor, intent, intent.maxNodes, radius);
         if (!path.length) {
           actor.setMoving(false); state.failed = true; state.intentKey = key;
           if (id === this.playerId && intent.kind === 'manual') this.clearManualDestination();
@@ -82,7 +82,8 @@ export default class MovementEngine {
         const step = Math.min(distance, remaining);
         const nx = dx / distance, ny = dy / distance;
         const nextX = actor.x + nx * step, nextY = actor.y + ny * step;
-        const zoneRadius = Math.max(0, Number(zone?.radius) || Infinity);
+        const configuredZoneRadius = Number(zone?.radius);
+        const zoneRadius = Number.isFinite(configuredZoneRadius) ? Math.max(0, configuredZoneRadius - radius) : Infinity;
         if ((zone && Math.hypot(nextX - zone.x, nextY - zone.y) > zoneRadius) ||
             !this.navigation.isWalkable(nextX, nextY, radius)) {
           const canX = this.navigation.isWalkable(nextX, actor.y, radius);
