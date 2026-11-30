@@ -53,7 +53,6 @@ export default class GameSystemsBootstrap {
       getAttackers: () => monsterManager.getCombatEntries(),
       onPlayerAttack: (target, damage, now, penetration, interval) => {
         characterRenderer.playAction('combat', { durationMs: interval });
-        waifuAbilities?.tryActivate(target, now);
         monsterManager.damage(target.id, damage, now, penetration);
       }
     });
