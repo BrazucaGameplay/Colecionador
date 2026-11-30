@@ -71,6 +71,15 @@ test('consulta de área preserva a máscara e bloqueia obstáculos', () => {
   assert.equal(navigation.isAreaWalkable(5, 5, 10), false);
 });
 
+test('A* considera o raio real do monstro ao contornar obstáculos', () => {
+  const navigation = new WorldNavigation(480, 240);
+  navigation.setWalkableGrid(new Uint8Array(navigation.cols * navigation.rows).fill(1));
+  navigation.addObstacle(240, 120, 18, 18);
+  const path = navigation.findPath(48, 120, 432, 120, 12000, 18);
+  assert.ok(path.length > 0);
+  assert.ok(path.every(point => navigation.isAreaWalkable(point.x, point.y, 18)));
+});
+
 test('consulta otimizada continua respeitando os nove pontos de amostragem', () => {
   const navigation = new WorldNavigation(240, 240);
   const grid = new Uint8Array(navigation.cols * navigation.rows).fill(1);
