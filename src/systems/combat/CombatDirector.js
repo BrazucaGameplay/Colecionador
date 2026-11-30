@@ -22,20 +22,22 @@ export default class CombatDirector {
       return;
     }
     if (!this.target?.alive || now >= this.nextSelectionAt) {
+      const previousId = this.targetId;
       this.target = this.selectTarget(now); this.targetId = this.target?.id ?? null;
       this.nextSelectionAt = now + this.selectionInterval;
+      if (this.targetId !== previousId) this.movement.resetIntent('player');
     }
     if (!this.target) { this.intents.clear('player'); return; }
+    const dx = this.target.x - this.player.x, dy = this.target.y - this.player.y;
+    const distance = Math.hypot(dx, dy);
+    this.player.setFacing(dx, dy);
+    if (distance <= this.attackRange) { this.movement.resetIntent('player'); return; }
     if (this.movement.hasFailedIntent?.('player')) {
       this.markUnreachable(this.target.id, now);
       this.target = null; this.targetId = null; this.movement.resetIntent('player');
       this.nextSelectionAt = now;
       return;
     }
-    const dx = this.target.x - this.player.x, dy = this.target.y - this.player.y;
-    const distance = Math.hypot(dx, dy);
-    this.player.setFacing(dx, dy);
-    if (distance <= this.attackRange) { this.intents.clear('player'); return; }
     this.intents.submit('player', { kind: 'pursuit', x: this.target.x, y: this.target.y, priority: 50, maxNodes: 12000 });
   }
   markUnreachable(targetId, now, duration = 5000) { this.unreachable.set(targetId, now + duration); }
