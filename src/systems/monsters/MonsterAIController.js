@@ -5,6 +5,8 @@ export default class MonsterAIController {
     this.nextDecisionAt = 0; this.decisionIntervalMs = 100; this.registered = new Set();
   }
   update(now) {
+    if (now < this.nextDecisionAt) return;
+    this.nextDecisionAt = now + this.decisionIntervalMs;
     if (!this.player?.alive) {
       for (const entry of this.manager.entries.values()) {
         this.intents.clear(entry.entity.id);
@@ -13,8 +15,6 @@ export default class MonsterAIController {
       }
       return;
     }
-    if (now < this.nextDecisionAt) return;
-    this.nextDecisionAt = now + this.decisionIntervalMs;
     for (const id of this.registered) {
       if (!this.manager.entries.has(id)) { this.movement.unregisterActor(id); this.registered.delete(id); }
     }
