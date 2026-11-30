@@ -1,3 +1,8 @@
+## 2.20.1 — nome e intimidade integrados à carta
+- Faixa bronze de todas as cartas de waifus passa a exibir o nome e o nível de intimidade.
+- Donzela Slime usa o nome visual “Waifu Slime”; o nível exibido acompanha o progresso individual da instância na Casa.
+- A inscrição fica sobre a faixa existente, sem alterar a imagem original, a moldura de raridade ou o símbolo de qualidade.
+
 ## 2.20.0 — Estrutura inicial de intimidade
 - Intimidade acessível exclusivamente pelas cartas armazenadas na Casa; substitui Mover espaço no painel de ações.
 - Progresso e nível independentes por `instanceId`, com persistência no save.
