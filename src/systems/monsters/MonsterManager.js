@@ -46,8 +46,6 @@ export default class MonsterManager {
     this.activeEntries = new Set();
     this.combatEntries = new Set();
     this.targetEntities = [];
-    this.activationCheckIntervalMs = 250;
-    this.nextActivationCheckAt = 0;
     this.visibilityCheckIntervalMs = 150;
     this.spawnerCheckIntervalMs = 500;
     this.nextSpawnerCheckAt = 0;
@@ -216,12 +214,6 @@ export default class MonsterManager {
         continue;
       }
       entity.update(delta, now);
-      entry.renderer.setTransform(entity.x, entity.y);
-      if (entity.moving !== entry.lastMoving) {
-        entry.lastMoving = entity.moving;
-        entry.renderer.play(entity.moving ? 'walking' : 'idle', now);
-      }
-      if (entry.renderer.update(now)) entry.renderer.play(entity.moving ? 'walking' : 'idle', now);
     }
     this.metrics.simulationMs = performance.now() - phase;
     this.metrics.totalMs = performance.now() - started;
@@ -230,6 +222,18 @@ export default class MonsterManager {
     const combatCount = this.combatEntries?.size ?? 0;
     this.metrics.combat = combatCount;
     this.metrics.pursuing = this.activeEntries.size - combatCount;
+  }
+
+  syncActorRenderers(now) {
+    for (const entry of this.activeEntries) {
+      const entity = entry.entity;
+      entry.renderer.setTransform(entity.x, entity.y);
+      if (entity.moving !== entry.lastMoving) {
+        entry.lastMoving = entity.moving;
+        entry.renderer.play(entity.moving ? 'walking' : 'idle', now);
+      }
+      if (entry.renderer.update(now)) entry.renderer.play(entity.moving ? 'walking' : 'idle', now);
+    }
   }
 
   remove(id) {
