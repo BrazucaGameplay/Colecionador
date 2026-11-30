@@ -1,3 +1,11 @@
+## 2.22.1 — refinamento visual da HUD de combate (30/11/2026)
+
+- Aumentado o nome inscrito na faixa da carta e aplicada a cor correspondente à qualidade D/C/B/A/S.
+- Criado ícone próprio da habilidade Gosma Azul; a HUD passa a usar o ícone declarado pela habilidade, sem reaproveitar o retrato inteiro da carta.
+- Refinados os medalhões de habilidade com acabamento dourado e relevo.
+- Autoataque simplificado para um único símbolo de espada dentro de um círculo; o anel externo preenche conforme o progresso real da recarga/velocidade de ataque.
+- Versão PATCH: 2.22.0 → 2.22.1.
+
 ## 2.22.0 — HUD de combate e habilidades manuais
 
 - Adiciona três espaços verticais na lateral esquerda da HUD, alinhados aos três slots de cartas equipadas.
