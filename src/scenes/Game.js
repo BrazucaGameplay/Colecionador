@@ -220,6 +220,15 @@ export default class Game extends Phaser.Scene {
     window.dispatchEvent(new CustomEvent('colecionador:game-ready'));
   }
 
+  activateWaifuAbility(instanceId) {
+    if (!this.player?.alive || !this.waifuAbilities) return { changed: false, reason: 'player-unavailable' };
+    const now = this.time?.now ?? 0;
+    const target = this.combatDirector?.target?.alive
+      ? this.combatDirector.target
+      : this.combatDirector?.selectTarget(now);
+    return this.waifuAbilities.activateAbility(instanceId, target, now);
+  }
+
   launchWaifuProjectile({ ability, target }) {
     if (!target?.alive || !this.add || !this.tweens || !this.player) return false;
     const energyCost = Math.max(0, Number(ability.energyCost) || 0);

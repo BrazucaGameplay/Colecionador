@@ -18,7 +18,7 @@ export function aggregatePassiveAbilities(equippedCards, resolveDefinition = get
   return modifiers;
 }
 
-/** Coordena a habilidade automática, passivas e skin concedidas pelas cartas equipadas. */
+/** Coordena habilidades manuais, passivas e skins concedidas pelas cartas equipadas. */
 export default class WaifuAbilitySystem {
   constructor({ equipment, onProjectile = () => {}, onSkinChange = () => {}, onStateChange = () => {}, onPassiveChange = () => {}, canToggle = () => true, getIntimacyLevel = () => 1, activeManualAbilityIds = [], activeSkinIds = null } = {}) {
     this.equipment = equipment; this.onProjectile = onProjectile; this.onSkinChange = onSkinChange;
@@ -98,21 +98,41 @@ export default class WaifuAbilitySystem {
     if (this.destroyed || !this.appearanceSyncPending || now - this.lastAppearanceRetryAt < 500) return null;
     this.lastAppearanceRetryAt = now; return this.reconcileEquipment();
   }
-  tryActivate(target, now = 0) {
-    if (this.destroyed || !target?.alive || !this.equipment) return [];
-    const activated = [];
-    for (const card of this.equipment.getEquipped()) {
-      const baseAbility = getWaifuDefinition(card.waifuId)?.activeAbility; if (!baseAbility) continue;
-      const intimacyLevel = Math.max(1, Math.floor(Number(this.getIntimacyLevel(card.instanceId, card)) || 1));
-      const intimacyBonus = (Number(baseAbility.intimacyDamagePerLevel) || 0) * (intimacyLevel - 1);
-      const ability = { ...baseAbility, baseDamage: baseAbility.damage, intimacyBonus, damage: baseAbility.damage + intimacyBonus };
-      const key = card.instanceId; if (now < (this.nextActivationAt.get(key) || 0)) continue;
-      const launched = this.onProjectile({ card, ability, target, now });
-      if (launched === false) continue;
-      this.nextActivationAt.set(key, now + ability.cooldownMs);
-      activated.push({ cardInstanceId: key, abilityId: ability.id, targetId: target.id });
-    }
-    return activated;
+  buildActiveAbility(card) {
+    const baseAbility = getWaifuDefinition(card?.waifuId)?.activeAbility;
+    if (!card || !baseAbility) return null;
+    const intimacyLevel = Math.max(1, Math.floor(Number(this.getIntimacyLevel(card.instanceId, card)) || 1));
+    const intimacyBonus = (Number(baseAbility.intimacyDamagePerLevel) || 0) * (intimacyLevel - 1);
+    return { ...baseAbility, baseDamage: baseAbility.damage, intimacyBonus, damage: baseAbility.damage + intimacyBonus };
+  }
+  getActiveAbilitySlots(now = 0) {
+    if (this.destroyed || !this.equipment) return [null, null, null];
+    return this.equipment.getEquippedSlots().slice(0, 3).concat([null, null, null]).slice(0, 3).map(card => {
+      const ability = this.buildActiveAbility(card);
+      if (!card || !ability) return null;
+      const readyAt = this.nextActivationAt.get(card.instanceId) || 0;
+      return {
+        instanceId: card.instanceId, cardName: card.name || getWaifuDefinition(card.waifuId)?.name || 'Waifu',
+        icon: getWaifuDefinition(card.waifuId)?.cardAsset || '',
+        abilityId: ability.id, name: ability.name, energyCost: ability.energyCost || 0,
+        cooldownMs: ability.cooldownMs || 0, remainingMs: Math.max(0, readyAt - now)
+      };
+    });
+  }
+  activateAbility(instanceId, target, now = 0) {
+    if (this.destroyed || !this.equipment) return { changed: false, reason: 'unavailable' };
+    if (!target?.alive) return { changed: false, reason: 'no-target' };
+    if (this.canToggle() !== true) return { changed: false, reason: 'player-unavailable' };
+    const card = this.equipment.getEquipped().find(item => item.instanceId === instanceId);
+    if (!card) return { changed: false, reason: 'not-equipped' };
+    const ability = this.buildActiveAbility(card);
+    if (!ability) return { changed: false, reason: 'no-active-ability' };
+    const readyAt = this.nextActivationAt.get(instanceId) || 0;
+    if (now < readyAt) return { changed: false, reason: 'cooldown', remainingMs: readyAt - now };
+    const launched = this.onProjectile({ card, ability, target, now });
+    if (launched === false) return { changed: false, reason: 'activation-rejected' };
+    this.nextActivationAt.set(instanceId, now + ability.cooldownMs);
+    return { changed: true, abilityId: ability.id, cardInstanceId: instanceId, targetId: target.id, cooldownMs: ability.cooldownMs };
   }
   destroy() {
     this.destroyed = true; this.nextActivationAt.clear(); this.activeSkinIds.clear(); this.equipment = null;

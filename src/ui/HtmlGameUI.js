@@ -52,6 +52,42 @@ export default class HtmlGameUI {
     });
     this.root.append(this.portraitButton);
 
+    this.combatControls = element('div', 'html-game-ui__combat-controls');
+    this.combatControls.setAttribute('aria-label', 'Controles de combate');
+    this.skillButtons = [];
+    for (let index = 0; index < 3; index++) {
+      const button = element('button', 'html-game-ui__skill-button html-game-ui__skill-button--empty');
+      button.type = 'button';
+      button.disabled = true;
+      button.setAttribute('aria-label', 'Espaço de habilidade ' + (index + 1) + ' vazio');
+      const image = element('img', 'html-game-ui__skill-icon');
+      image.alt = '';
+      image.draggable = false;
+      const number = element('span', 'html-game-ui__skill-number', String(index + 1));
+      const cooldown = element('span', 'html-game-ui__skill-cooldown');
+      cooldown.hidden = true;
+      button.append(image, number, cooldown);
+      button.addEventListener('pointerdown', event => event.stopPropagation());
+      button.addEventListener('click', event => {
+        event.preventDefault();
+        event.stopPropagation();
+        const instanceId = button.dataset.instanceId;
+        if (!instanceId) return;
+        this.gameScene?.activateWaifuAbility?.(instanceId);
+        this.refresh();
+      });
+      this.skillButtons.push({ button, image, number, cooldown, instanceId: null, icon: '' });
+      this.combatControls.append(button);
+    }
+    this.autoAttackStatus = element('div', 'html-game-ui__auto-attack');
+    this.autoAttackStatus.setAttribute('role', 'img');
+    this.autoAttackStatus.setAttribute('aria-label', 'Autoataque pronto');
+    this.autoAttackGlyph = element('span', 'html-game-ui__auto-attack-glyph', '⚔');
+    this.autoAttackCooldown = element('span', 'html-game-ui__auto-attack-cooldown');
+    this.autoAttackStatus.append(this.autoAttackGlyph, this.autoAttackCooldown);
+    this.combatControls.append(this.autoAttackStatus);
+    this.root.append(this.combatControls);
+
     this.layout();
     this.refresh();
   }
@@ -70,7 +106,54 @@ export default class HtmlGameUI {
     }
     if (this.portraitButton.hidden !== !portrait) this.portraitButton.hidden = !portrait;
     if (!portrait && this.portraitFallback.hidden) this.portraitFallback.hidden = false;
+    this.refreshCombatControls();
     this.activePanel?.refresh?.();
+  }
+
+  refreshCombatControls() {
+    const game = this.gameScene;
+    if (!game || !this.skillButtons) return;
+    const now = game.time?.now ?? 0;
+    const player = game.player;
+    const slots = game.waifuAbilities?.getActiveAbilitySlots?.(now) || [null, null, null];
+    const target = game.combatDirector?.target?.alive
+      ? game.combatDirector.target
+      : game.combatDirector?.selectTarget?.(now);
+    this.skillButtons.forEach((entry, index) => {
+      const slot = slots[index] || null;
+      const button = entry.button;
+      if (slot?.instanceId !== entry.instanceId) {
+        entry.instanceId = slot?.instanceId || null;
+        button.dataset.instanceId = entry.instanceId || '';
+      }
+      if (slot?.icon && slot.icon !== entry.icon) {
+        entry.icon = slot.icon;
+        entry.image.src = asset(slot.icon);
+      } else if (!slot?.icon && entry.icon) {
+        entry.icon = '';
+        entry.image.removeAttribute('src');
+      }
+      button.classList.toggle('html-game-ui__skill-button--empty', !slot);
+      button.classList.toggle('html-game-ui__skill-button--cooldown', Boolean(slot?.remainingMs > 0));
+      entry.number.hidden = Boolean(slot);
+      const remaining = slot?.remainingMs || 0;
+      entry.cooldown.hidden = !slot || remaining <= 0;
+      entry.cooldown.textContent = remaining > 0 ? String(Math.ceil(remaining / 1000)) : '';
+      const canUse = Boolean(slot && player?.alive && player.energy >= slot.energyCost && target?.alive && remaining <= 0);
+      button.disabled = !canUse;
+      button.setAttribute('aria-label', slot
+        ? slot.name + ' — ' + slot.cardName + (remaining > 0 ? ', recarga ' + Math.ceil(remaining / 1000) + ' segundos' : ', ' + (canUse ? 'pronta' : 'indisponível'))
+        : 'Espaço de habilidade ' + (index + 1) + ' vazio');
+      button.title = slot ? slot.name : 'Espaço vazio';
+    });
+    const cooldown = game.combatResolver?.getPlayerAttackCooldown?.(now) || { remainingMs: 0, durationMs: 0, progress: 1, ready: true };
+    const remaining = cooldown.remainingMs || 0;
+    const progress = Math.max(0, Math.min(1, cooldown.progress ?? 1));
+    this.autoAttackStatus.style.background = 'conic-gradient(#e9b95f ' + (progress * 100) + '%, rgba(35,22,18,.94) 0)';
+    this.autoAttackCooldown.textContent = remaining > 0 ? (remaining / 1000).toFixed(1) : '';
+    this.autoAttackStatus.setAttribute('aria-label', remaining > 0
+      ? 'Autoataque em recarga por ' + (remaining / 1000).toFixed(1) + ' segundos'
+      : 'Autoataque pronto');
   }
 
   toggleManualAbility(abilityId) {
@@ -90,6 +173,14 @@ export default class HtmlGameUI {
 
   isUiPointer(x, y) {
     if (this.activePanel) return true;
+    if (this.combatControls && this.scene) {
+      const height = this.scene.scale.height;
+      const skillSize = Math.max(42, Math.min(56, this.scene.scale.width * 0.13));
+      const gap = height <= 620 ? 4 : 7;
+      const controlsHeight = 3 * skillSize + 3 * gap + 60;
+      const top = height - Math.max(12, 12) - controlsHeight;
+      if (x >= 8 && x <= 8 + skillSize && y >= top && y <= height - 12) return true;
+    }
     if (!this.portraitButton || this.portraitButton.hidden || !this.scene) return false;
     const width = this.scene.scale.width;
     const height = this.scene.scale.height;
@@ -145,10 +236,14 @@ export default class HtmlGameUI {
   destroy() {
     this.closePanel();
     this.portraitButton?.remove();
+    this.combatControls?.remove();
     this.root?.remove();
     this.root = null;
     this.portraitButton = null;
     this.portraitImage = null;
+    this.combatControls = null;
+    this.skillButtons = null;
+    this.autoAttackStatus = null;
     this.gameScene = null;
     this.onPanelVisibilityChange = null;
     this.scene = null;

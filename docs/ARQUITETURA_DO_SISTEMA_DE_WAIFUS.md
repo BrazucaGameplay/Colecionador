@@ -1,6 +1,6 @@
 # Arquitetura do sistema de waifus
 
-**Status:** coleção e equipamento de até três cartas; cada carta usa arte final com moldura fixa incorporada e símbolo de qualidade individual, além de uma habilidade automática, até cinco passivas e uma skin.
+**Status:** coleção e equipamento de até três cartas; cada carta usa arte final com moldura fixa incorporada e símbolo de qualidade individual, além de uma habilidade ativa manual, até cinco passivas e uma skin.
 
 ## Regra central
 A carta é a única fonte de habilidades, passivas e skin. Não existe catálogo independente de habilidades nem equipamento separado de skills. Toda definição fica em `src/data/waifus/catalog.js`.
@@ -9,7 +9,7 @@ A carta é a única fonte de habilidades, passivas e skin. Não existe catálogo
 O catálogo declara `displaySpeciesName` separadamente da qualidade individual sorteada em cada aquisição. A inscrição da arte combina o título oficial da qualidade (D Plebeia, C Nobre, B Dama, A Princesa, S Rainha) com o nome da espécie. Exemplos: S + Slime = “Rainha Slime”; B + Slime = “Dama Slime”. O título não é fixado no catálogo da espécie e é recalculado por instância.
 
 ## Contrato único de cada carta
-- `activeAbility`: zero ou uma habilidade de combate por carta. Mantém o comportamento atual de execução automática no ciclo de ataque, com tipo, parâmetros, dano e cooldown.
+- `activeAbility`: zero ou uma habilidade de combate por carta. Concede uma habilidade manual de combate, com tipo, parâmetros, dano, custo de energia e cooldown, acionada pelo slot da carta equipada.
 - `passiveAbilities`: lista de zero a cinco passivas, cada uma com `id`, `name`, `description` e `effect`.
 - `skin`: zero ou uma skin concedida pela carta, com `id`, `name`, `description` e `skinId`. Não ocupa slot de habilidade ou passiva.
 
@@ -29,8 +29,8 @@ passiveAbilities: Object.freeze([
 
 Não cadastrar passivas fictícias: cada carta recebe somente os efeitos aprovados. A Donzela Slime possui Vitalidade Gelatinosa (+100 vida máxima) e Defesa Natural (+5 defesa).
 
-## Habilidade automática
-`activeAbility` é executada por `WaifuAbilitySystem.tryActivate()` no ciclo de combate. Gosma Azul causa 10 de dano, consome 10 de energia por disparo e possui recarga de 10 segundos por instância equipada. Se o jogador não tiver energia suficiente, o projétil não é lançado e a recarga não começa. A descrição da habilidade exibe somente `Dano: 10 | Recarga: 10 s | Energia: 10`. As descrições das passivas mostram somente os atributos e valores (`Vida máxima: +100` e `Defesa: +5`). Uma carta sem habilidade deixa o campo ausente.
+## Habilidade ativa manual
+`activeAbility` é acionada pelo jogador no botão correspondente à carta equipada, por `WaifuAbilitySystem.activateAbility()`. Cada uma das três posições de equipamento alimenta o slot de habilidade correspondente na HUD. Gosma Azul causa 10 de dano, consome 10 de energia por disparo e possui recarga de 10 segundos por instância equipada. Se o jogador não tiver energia suficiente, o projétil não é lançado e a recarga não começa. O autoataque permanece automático e independente; sua recarga é apenas exibida por um indicador não interativo. A descrição da habilidade exibe somente `Dano: 10 | Recarga: 10 s | Energia: 10`. As descrições das passivas mostram somente os atributos e valores (`Vida máxima: +100` e `Defesa: +5`). Uma carta sem habilidade deixa o campo ausente.
 
 ## Skin
 `skin` é um vínculo de aparência separado da habilidade de combate. O sistema valida que a carta que concede a skin continua equipada, aplica via `SkinManager` e só confirma/persiste a alternância depois do sucesso do renderer. Ao desequipar a carta, a aparência padrão é restaurada. O estado é salvo em `activeWaifuSkinIds`; saves antigos em `activeWaifuAbilityIds` são lidos como migração compatível.
@@ -64,13 +64,13 @@ Na interface, **Jaula** é o nome do painel de coleção; **Casa** é o painel s
 - `src/data/waifus/catalog.js`: contrato e dados das cartas.
 - `src/systems/waifus/WaifuEquipmentManager.js`: equipamento e persistência.
 - `src/systems/waifus/WaifuHouseManager.js`: doze posições de armazenamento e validação de instâncias.
-- `src/systems/waifus/WaifuAbilitySystem.js`: habilidade automática, agregação passiva e controle da skin.
+- `src/systems/waifus/WaifuAbilitySystem.js`: habilidades ativas manuais, agregação passiva e controle da skin.
 - `src/entities/Player.js`: atributos-base e efetivos.
 - `src/ui/HtmlGameUI.js` e `src/ui/cards/CardGallery.js`: coleção de cartas adquiridas e detalhe frente/verso compartilhado com o Bestiário.
 - `src/scenes/Game.js`: integração, persistência e aplicação de modificadores.
 
 ## Estado atual e limites
-- Donzela Slime: uma habilidade automática (Gosma Azul: 10 dano, 10 energia, 10 s de recarga), duas passivas (+100 vida máxima e +5 defesa) e uma skin (Skin 2).
+- Donzela Slime: uma habilidade ativa manual (Gosma Azul: 10 dano, 10 energia, 10 s de recarga), duas passivas (+100 vida máxima e +5 defesa) e uma skin (Skin 2).
 - Nenhum bônus passivo fictício ou alteração de balanceamento foi adicionado.
 - Outras cartas serão preenchidas no catálogo quando seus efeitos forem definidos.
 - Presentes, evolução de nível e balanceamento das passivas permanecem pendentes.

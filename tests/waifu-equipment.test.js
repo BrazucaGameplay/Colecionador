@@ -26,24 +26,29 @@ test('equipamento remove carta e reconcilia IDs ausentes do save', () => {
   assert.equal(equipment.getEquippedSlots()[2].instanceId, 'b');
 });
 
-test('habilidade da carta dispara automaticamente e respeita cooldown individual de dez segundos', () => {
+test('habilidade da carta exige acionamento manual e respeita cooldown individual', () => {
   const equipment = new WaifuEquipmentManager({ collection: [card('a')] });
   equipment.equip('a');
   const events = [];
-  const abilities = new WaifuAbilitySystem({ equipment, onProjectile: event => events.push(event) });
+  const abilities = new WaifuAbilitySystem({ equipment, onProjectile: event => { events.push(event); return true; } });
   const target = { id: 'slime-1', alive: true };
-  assert.equal(abilities.tryActivate(target, 0).length, 1);
+  assert.equal(abilities.getActiveAbilitySlots(0)[0].name, 'Gosma Azul');
+  assert.equal(abilities.getActiveAbilitySlots(0).length, 3);
+  assert.equal(abilities.getActiveAbilitySlots(0)[1], null);
+  assert.equal(events.length, 0, 'a habilidade não dispara sozinha');
+  const cast = abilities.activateAbility('a', target, 0);
+  assert.equal(cast.changed, true);
   assert.equal(events[0].ability.id, 'blue-slime-projectile');
   assert.equal(events[0].ability.damage, 10);
   assert.equal(events[0].ability.cooldownMs, 10000);
   assert.equal(events[0].ability.energyCost, 10);
-  assert.equal(abilities.tryActivate(target, 9999).length, 0);
-  assert.equal(abilities.tryActivate(target, 10000).length, 1);
+  assert.equal(abilities.getActiveAbilitySlots(9999)[0].remainingMs, 1);
+  assert.equal(abilities.activateAbility('a', target, 9999).reason, 'cooldown');
+  assert.equal(abilities.activateAbility('a', target, 10000).changed, true);
   assert.equal(events.length, 2);
 });
 
-
-test('habilidade automática só inicia recarga depois de lançar e cobrar energia', () => {
+test('habilidade manual só inicia recarga depois de o projétil ser lançado e energia cobrada', () => {
   const equipment = new WaifuEquipmentManager({ collection: [card('a')] });
   equipment.equip('a');
   let energy = 5;
@@ -58,31 +63,34 @@ test('habilidade automática só inicia recarga depois de lançar e cobrar energ
     }
   });
   const target = { id: 'slime-1', alive: true };
-  assert.deepEqual(abilities.tryActivate(target, 0), []);
+  assert.equal(abilities.activateAbility('a', target, 0).reason, 'activation-rejected');
   assert.equal(energy, 5);
   assert.equal(shots, 0);
   energy = 20;
-  assert.equal(abilities.tryActivate(target, 100).length, 1);
+  assert.equal(abilities.activateAbility('a', target, 100).changed, true);
   assert.equal(energy, 10);
   assert.equal(shots, 1);
-  assert.equal(abilities.tryActivate(target, 9999).length, 0);
+  assert.equal(abilities.activateAbility('a', target, 9999).reason, 'cooldown');
   assert.equal(energy, 10);
-  assert.equal(abilities.tryActivate(target, 10100).length, 1);
+  assert.equal(abilities.activateAbility('a', target, 10100).changed, true);
   assert.equal(energy, 0);
   assert.equal(shots, 2);
 });
 
-test('habilidade não dispara sem alvo vivo ou sem carta equipada', () => {
+test('habilidade manual exige carta equipada, jogador ativo e alvo vivo', () => {
   const equipment = new WaifuEquipmentManager({ collection: [card('a')] });
   let shots = 0;
-  const abilities = new WaifuAbilitySystem({ equipment, onProjectile: () => { shots++; } });
-  assert.deepEqual(abilities.tryActivate({ id: 'dead', alive: false }, 0), []);
-  assert.deepEqual(abilities.tryActivate({ id: 'live', alive: true }, 0), []);
+  let alive = true;
+  const abilities = new WaifuAbilitySystem({ equipment, canToggle: () => alive, onProjectile: () => { shots++; return true; } });
+  assert.equal(abilities.activateAbility('a', { id: 'dead', alive: false }, 0).reason, 'no-target');
+  assert.equal(abilities.activateAbility('a', { id: 'live', alive: true }, 0).reason, 'not-equipped');
   equipment.equip('a');
-  assert.equal(abilities.tryActivate({ id: 'live', alive: true }, 0).length, 1);
+  alive = false;
+  assert.equal(abilities.activateAbility('a', { id: 'live', alive: true }, 0).reason, 'player-unavailable');
+  alive = true;
+  assert.equal(abilities.activateAbility('a', { id: 'live', alive: true }, 0).changed, true);
   assert.equal(shots, 1);
 });
-
 
 test('equipamento preserva o slot escolhido mesmo quando os anteriores estão vazios', () => {
   const equipment = new WaifuEquipmentManager({ collection: [card('a'), card('b', 'monkey-maiden')] });
