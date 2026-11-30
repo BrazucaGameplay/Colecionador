@@ -99,6 +99,7 @@ export default class MovementEngine {
         if (step < distance) break;
         state.route.shift();
       }
+      if (state.failed) { actor.setMoving(false); continue; }
       const moved = Math.hypot(directionX, directionY) > 0;
       actor.setMoving(moved);
       if (moved) actor.setFacing(directionX, directionY);
