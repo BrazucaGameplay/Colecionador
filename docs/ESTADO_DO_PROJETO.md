@@ -3,7 +3,7 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.20.15  
+**Versão do código-base consultado:** 2.20.16  
 **Atualizado em:** 30/11/2026 — Indicador de versão compacto no canto inferior direito; animação de combate da Skin 1 duplicada em escala, sem alterar locomoção ou Skin 2.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
@@ -151,9 +151,19 @@
 - **Validado por teste:** a janela exibe habilidade, duas passivas, metadados de recarga/energia e botões de ação.
 
 
-## 7. Testes de interface e navegador — versão 2.20.15
+## 7. Testes automatizados — versão 2.20.15
 
 - **Implementado na branch de atualização:** testes de DOM passam a usar Happy DOM, substituindo o DOM artesanal anterior e preservando os helpers de busca e despacho de eventos usados pelos testes existentes.
 - **Implementado na branch de atualização:** Playwright Test com Chromium e smoke tests em 360×800, 390×844 e 768×1024 CSS pixels. Os testes verificam inicialização, canvas visível, encerramento da tela de carregamento, dimensões responsivas e ausência de exceções JavaScript.
 - **Integrado na branch de atualização:** workflow de PR e publicação executam os testes Node existentes e os smoke tests do Chromium antes do build/publicação.
-- **Validado no GitHub Actions (commit `712ea7ea51a651cf780d70ed4731ffd7b6308a0d`):** `npm ci`, `npm audit --audit-level=low`, os 232 testes Node, os três smoke tests Chromium (360×800, 390×844 e 768×1024) e `npm run build` concluíram com sucesso. O build emitiu apenas o aviso informativo de tamanho do bundle já conhecido do Vite. A alteração aguarda integração à `main` e confirmação do deploy.
+- **Validado no GitHub Actions (main, commit `b444d4b1ecd49120b7bd4c2ab98c953133c69eab`):** workflow de publicação concluído com sucesso, incluindo `npm ci`, `npm audit --audit-level=low`, 232 testes Node, três smoke tests Chromium (360×800, 390×844 e 768×1024), build Vite, validadores de assets e verificação da integridade do código publicado. O deploy desse commit foi confirmado.
+
+
+## 13. Política e alcance dos testes — versão 2.20.16
+
+- **Regra permanente:** os testes cobrem a camada afetada pela mudança, não apenas a interface. A validação considera lógica de domínio, integração entre sistemas, navegador/UI, mundo/assets, persistência, build e Android real conforme o escopo.
+- **Cobertura Node identificada no repositório:** há arquivos de teste dedicados a combate, atributos, input touch, câmera, monstros, ativação e drops, inventário, equipamento e Casa de waifus, intimidade, navegação/obstáculos do mundo, objetos do mundo, salvamento, bestiário, skins e estrutura de cartas, além de interface e layout.
+- **Cobertura de navegador:** Playwright executa smoke tests Chromium em três viewports e verifica inicialização, canvas, loading, dimensões e erros JavaScript.
+- **Limite conhecido:** os smoke tests Playwright atuais não percorrem todos os painéis, botões e fluxos de gameplay; tampouco simulam integralmente uma sessão Android/WebView. A existência de testes por sistema não significa cobertura exaustiva de todas as regras e combinações.
+- **Validação Android:** mudanças que afetem gestos, toque, rolagem, viewport ou comportamento específico do WebView devem permanecer marcadas como pendentes até serem verificadas no aparelho. Uma publicação bem-sucedida não equivale a aprovação manual no Android.
+- **Referência normativa:** consultar a seção 12 de `PROCESSO_OBRIGATORIO_DE_ATUALIZACAO.md` para a matriz de testes e critérios de conclusão.

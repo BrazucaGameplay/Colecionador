@@ -149,3 +149,29 @@ Fluxo obrigatório:
 Não criar mudanças apenas para satisfazer testes, não enfraquecer testes válidos para obter aprovação e não gastar o ciclo inteiro repetindo verificações sem avançar na correção. Quando uma validação falhar, o próximo passo é corrigir a implementação; quando passar, prosseguir para a publicação. Testes manuais em Android devem ser solicitados/registrados apenas quando o comportamento depender efetivamente do aparelho ou de interação física que não possa ser reproduzida no ambiente disponível.
 
 Esta seção esclarece e delimita as seções de auditoria e encerramento deste documento: recap e verificações devem ser proporcionais à alteração, e não podem substituir a implementação solicitada nem exigir uma bateria completa de testes sem relação com o escopo.
+
+
+## 12. Política obrigatória de testes por camada do jogo
+
+Os testes automatizados **não se limitam à interface**. Toda alteração deve ser validada na camada correspondente e nas integrações que ela possa afetar. A suíte deve evoluir junto com os sistemas do jogo.
+
+### Camadas que devem receber cobertura
+
+1. **Lógica e regras de domínio (testes unitários):** atributos, progressão, dano, defesa, custos e recargas de habilidades, estados, regras de equipamento, intimidade, recompensas, drops, inventário e demais cálculos determinísticos. Testar limites, entradas inválidas e casos extremos.
+2. **Integração entre sistemas:** fluxo de combate com atributos e habilidades; monstros com ativação, morte e drops; waifus com equipamento, passivas e atributos; inventário com consumo; progressão com distribuição de pontos; mundo com navegação, colisões e spawn; persistência com os dados que o sistema atual realmente utiliza.
+3. **Interface e navegador (Happy DOM/Playwright):** estrutura e comportamento dos painéis, navegação, botões, cartas, eventos de ponteiro/toque, arraste, rolagem, responsividade, inicialização e erros de JavaScript. Happy DOM valida comportamento DOM sem renderização real; Playwright/Chromium valida o navegador e a aplicação web.
+4. **Mundo, renderização e assets:** carregamento e integridade de atlas, JSONs, imagens e áudio; dimensões/âncoras; referências no build; colisões, câmera, camadas e desempenho quando houver lógica automatizável. Testes de arquivo/manifest não substituem inspeção visual.
+5. **Persistência:** serialização, desserialização, validação de dados e operações de salvar/carregar, conforme o modelo atual. Não criar compatibilidade com formatos antigos sem requisito de produção e autorização.
+6. **Build e distribuição:** instalação reproduzível, auditoria de dependências, validação de configuração, build, conteúdo do artefato, versão e integridade dos recursos publicados.
+7. **Android real:** validar no aparelho/WebView quando a mudança afetar comportamento que Chromium desktop não reproduz com fidelidade, especialmente toque, gesto de arraste/pinça, rolagem, orientação, viewport, teclado, ciclo de vida, armazenamento e desempenho. Se o agente não tiver acesso ao aparelho, registrar como pendente de validação do usuário; não declarar essa etapa aprovada.
+
+### Regra de seleção e conclusão
+
+- Para cada tarefa, identificar explicitamente os sistemas e fluxos afetados antes de escolher os testes.
+- Executar os testes unitários e de integração relevantes, testes de navegador quando houver impacto web/UI, validadores de assets quando houver impacto em recursos e build de produção.
+- Mudanças transversais exigem testar os fluxos integrados afetados, não apenas o arquivo diretamente editado.
+- Quando um sistema novo ou uma correção revelar ausência de cobertura, criar testes para o comportamento solicitado e seus casos críticos no mesmo ciclo, sem inventar testes frágeis que apenas reproduzam a implementação.
+- Não exigir testes de áreas sem relação com a mudança, mas também não limitar a validação a interface quando a alteração atingir gameplay, dados ou mundo.
+- Uma suíte verde comprova somente os cenários cobertos. O relatório deve nomear o que foi testado e declarar as lacunas relevantes; nunca usar "todos os sistemas testados" sem cobertura demonstrável.
+- Para mudanças de interface que alterem a experiência mobile, a validação no Android é obrigatória antes de declarar a experiência mobile aprovada. Se ainda não ocorreu, a atualização pode estar publicada, mas a validação mobile deve constar como pendente.
+- Happy DOM e Playwright não substituem testes de lógica do jogo, nem a validação em Android. Da mesma forma, testes unitários não comprovam a experiência visual ou tátil no aparelho.
