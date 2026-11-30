@@ -11,6 +11,45 @@ import WaifuEquipmentManager from '../src/systems/waifus/WaifuEquipmentManager.j
 import WaifuAbilitySystem from '../src/systems/waifus/WaifuAbilitySystem.js';
 import SkinManager from '../src/rendering/characters/SkinManager.js';
 
+test('HUD mostra três habilidades equipadas e autoataque apenas como indicador', () => {
+  const dom = installFakeDom();
+  let ui;
+  try {
+    const target = { id: 'slime-target', alive: true };
+    const casts = [];
+    const game = {
+      time: { now: 2500 },
+      player: { alive: true, energy: 50 },
+      waifuAbilities: {
+        getActiveAbilitySlots: () => [
+          { instanceId: 'slime-slot-1', cardName: 'Donzela Slime', icon: 'assets/cards/waifus/card_slime.webp', name: 'Gosma Azul', energyCost: 10, remainingMs: 0 },
+          null, null
+        ]
+      },
+      combatDirector: { target, selectTarget: () => target },
+      combatResolver: { getPlayerAttackCooldown: () => ({ remainingMs: 500, progress: 0.5 }) },
+      activateWaifuAbility: id => { casts.push(id); return { changed: true }; }
+    };
+    const scene = { scale: { width: 390, height: 844 }, scene: { get: name => name === 'Game' ? game : null } };
+    ui = new HtmlGameUI(scene);
+    const buttons = findAllByClass(ui.combatControls, 'html-game-ui__skill-button');
+    assert.equal(buttons.length, 3);
+    assert.equal(buttons[0].disabled, false);
+    assert.match(buttons[0].getAttribute('aria-label'), /Gosma Azul/);
+    assert.equal(buttons[1].disabled, true);
+    assert.equal(buttons[2].disabled, true);
+    const autoAttack = findByClass(ui.combatControls, 'html-game-ui__auto-attack');
+    assert.ok(autoAttack);
+    assert.equal(autoAttack.tagName, 'DIV');
+    assert.equal(autoAttack.getAttribute('role'), 'img');
+    assert.equal(findByClass(ui.combatControls, 'html-game-ui__auto-attack-cooldown').textContent, '0.5');
+    buttons[0].click();
+    assert.deepEqual(casts, ['slime-slot-1']);
+    assert.equal(ui.isUiPointer(20, 844 - 30), true);
+    ui.destroy();
+  } finally { ui?.destroy(); dom.restore(); }
+});
+
 test('CSS do Perfil e da Casa não mantém seletores de layout obsoletos', () => {
   const css = readHtmlGameUICss();
   const house = getPanelDefinition('house');
