@@ -50,6 +50,22 @@ test('ataque ocorre no alcance e respeita cooldown lógico', () => {
   assert.equal(f.attacks.length, 2);
 });
 
+test('HUD recebe a recarga real do autoataque após cada golpe', () => {
+  const f = setup();
+  f.target.x = 100;
+  f.director.update(0);
+  f.resolver.setTarget(f.director.targetId);
+  assert.deepEqual(f.resolver.getPlayerAttackCooldown(0), {
+    remainingMs: 0, durationMs: 0, progress: 1, ready: true
+  });
+  f.resolver.update(0);
+  assert.equal(f.resolver.getPlayerAttackCooldown(0).remainingMs, 1000);
+  assert.equal(f.resolver.getPlayerAttackCooldown(0).progress, 0);
+  assert.equal(f.resolver.getPlayerAttackCooldown(500).remainingMs, 500);
+  assert.equal(f.resolver.getPlayerAttackCooldown(500).progress, 0.5);
+  assert.equal(f.resolver.getPlayerAttackCooldown(1000).ready, true);
+});
+
 test('intenção manual tem prioridade sobre perseguição automática', () => {
   const f = setup();
   assert.equal(f.movement.setManualDestination(800, 800), true);
