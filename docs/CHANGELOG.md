@@ -1,3 +1,10 @@
+## 2.20.29 — atualiza a interface HTML de forma incremental
+- A seleção de cartas preserva a grade e os listeners quando coleção, Casa e equipamento não mudam; a classe CSS é aplicada uma única vez.
+- O inventário mantém as linhas e atualiza somente quantidades, seleção e descrição quando os dados correspondentes mudam.
+- Atualizações do Perfil e dos controles de habilidade evitam reescrever texto, atributos e estilos quando os valores permanecem iguais.
+- Incluídos testes de regressão para identidade dos elementos DOM durante atualizações periódicas.
+- Versão PATCH: 2.20.28 → 2.20.29.
+
 ## 2.20.26 — corrige travamentos e alvos inalcançáveis no combate
 - Pré-computada uma grade binária de obstáculos estáticos após o registro das árvores; `isWalkable()` consulta terreno e bloqueio sem criar arrays ou closures no caminho quente do A*.
 - Adicionada invalidação da grade quando um obstáculo é registrado e reconstrução explícita para futuras alterações dinâmicas.
