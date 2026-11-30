@@ -58,14 +58,14 @@ export default class GameSystemsBootstrap {
       }
     });
     scene.monsterAI = new MonsterAIController({
-      player, manager: monsterManager, movement: scene.movement, intents: scene.movementIntents
+      player, manager: monsterManager, movement: scene.movementEngine, intents: scene.movementIntents
     });
     scene.actorRendererSync = new ActorRendererSync({
       player, playerRenderer: characterRenderer, monsterManager
     });
     scene.gameplaySimulation = new GameplaySimulation({
       commands: scene.gameplayCommands,
-      movement: scene.movement,
+      movement: scene.movementEngine,
       combatDirector: scene.combatDirector,
       combatResolver: scene.combatResolver,
       monsterAI: scene.monsterAI,
@@ -74,9 +74,9 @@ export default class GameSystemsBootstrap {
       rendererSync: scene.actorRendererSync,
       commandHandlers: {
         'move-player': ({ x, y }) => {
-          const accepted = scene.movement.setManualDestination(x, y);
+          const accepted = scene.movementEngine.setManualDestination(x, y);
           if (accepted) {
-            const destination = scene.movement.destination;
+            const destination = scene.movementEngine.destination;
             scene.destinationMarker.setPosition(destination.x, destination.y).setVisible(true);
             cameraController.followPlayer({ smoothReturn: true });
           } else scene.destinationMarker.setVisible(false);
@@ -100,10 +100,9 @@ export default class GameSystemsBootstrap {
       }
     });
 
-    // Alias de leitura usado pelo diagnóstico de gameplay e pela HUD.
-        this.initialized = true;
+    this.initialized = true;
     return {
-      progression: scene.progression, movement: scene.movement, combatDirector: scene.combatDirector,
+      progression: scene.progression, movementEngine: scene.movementEngine, combatDirector: scene.combatDirector,
       combatResolver: scene.combatResolver, monsterAI: scene.monsterAI,
       gameplaySimulation: scene.gameplaySimulation, touchInput: scene.touchInput,
       performanceMonitor: scene.performanceMonitor, destinationMarker: scene.destinationMarker
