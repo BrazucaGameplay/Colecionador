@@ -1,28 +1,14 @@
 /**
- * Phaser Arcade body adapter for the logical Player.
- * It is invisible and contains no character art or animation.
+ * Adaptador de compatibilidade entre o estado lógico do jogador e os sistemas
+ * que consultam playerBody.player. Não cria um segundo corpo físico.
  */
 export default class PlayerBodyAdapter {
-  constructor(scene, player, { radius = 10 } = {}) {
+  constructor(scene, player) {
+    if (!scene || !player) throw new TypeError('PlayerBodyAdapter exige cena e jogador.');
+    this.scene = scene;
     this.player = player;
-    this.object = scene.add.zone(player.x, player.y, radius * 2, radius * 2);
-    scene.physics.add.existing(this.object);
-    this.object.setVisible(false);
-    this.object.body.setCircle(radius);
-    this.object.body.setAllowGravity(false);
-    this.object.body.setImmovable(true);
-    this.sync();
+    this.object = player;
   }
-
-  sync() {
-    if (!this.object || !this.player) return;
-    this.object.setPosition(this.player.x, this.player.y);
-    this.object.body?.reset(this.player.x, this.player.y);
-  }
-
-  destroy() {
-    this.object?.destroy();
-    this.object = null;
-    this.player = null;
-  }
+  sync() { return Boolean(this.player); }
+  destroy() { this.object = null; this.player = null; this.scene = null; }
 }
