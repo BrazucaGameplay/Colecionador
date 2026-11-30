@@ -7,9 +7,13 @@ export default class GameplayCommandQueue {
   }
   drain(handler) {
     if (this.destroyed || typeof handler !== 'function') return 0;
-    const commands = this.pending.splice(0);
-    for (const command of commands) handler(command);
-    return commands.length;
+    let processed = 0;
+    while (this.pending.length) {
+      const command = this.pending.shift();
+      handler(command);
+      processed += 1;
+    }
+    return processed;
   }
   clear() { this.pending.length = 0; }
   destroy() { this.clear(); this.destroyed = true; }
