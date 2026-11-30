@@ -1,3 +1,10 @@
+## 2.20.7 — Intimidade acompanha a instância da carta
+- A carta equipada agora lê e exibe o nível de intimidade salvo para seu próprio `instanceId`, em vez de usar o padrão visual Nv. 1.
+- A assinatura de atualização do equipamento considera nível e experiência, atualizando a arte quando a intimidade progride.
+- Na coleção, cópias com níveis de intimidade diferentes passam a formar pilhas visuais separadas.
+- O progresso continua salvo em `waifuIntimacy`, indexado pelo `instanceId` permanente da cópia, independentemente de estar na Casa ou equipada.
+- Versão PATCH: 2.20.6 → 2.20.7.
+
 ## 2.20.6 — Equipamento limitado à Casa
 - O botão EQUIPAR do Perfil abre a Jaula em modo de seleção, com ação EQUIPAR explícita em cada carta.
 - Somente instâncias armazenadas na Casa podem ser equipadas; cartas fora da Casa são rejeitadas também pelo gerenciador de equipamento.

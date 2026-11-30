@@ -45,12 +45,14 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
       selectedSkin: 'skin_01',
       setSkin(skinId) { this.selectedSkin = skinId; return { changed: true, skinId }; }
     };
+    let intimacyProgress = { level: 16, experience: 25, experienceToNextLevel: 100, interactions: 150 };
     game = {
       player,
       progression: { getRequiredExperience: level => 100 * level },
       persistProgress() { saves++; },
       waifuEquipment: equipment,
-      waifuHouse: { getSlots: () => [{ slotId: 0, instanceId: ownedCard.instanceId, card: ownedCard }] }
+      waifuHouse: { getSlots: () => [{ slotId: 0, instanceId: ownedCard.instanceId, card: ownedCard }] },
+      waifuIntimacy: { getProgress: instanceId => instanceId === ownedCard.instanceId ? { ...intimacyProgress } : null }
     };
     game.skinManager = new SkinManager({
       assetValidator: () => true,
@@ -117,6 +119,12 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
     assert.equal(panel.waifuEquipPage.hidden, false);
     assert.equal(panel.waifuEquipSlots.children.length, 3);
     assert.equal(panel.waifuEquipList.children.length, 0, 'a página de equipamento não exibe a lista de cartas disponíveis');
+    assert.equal(findByClass(panel.waifuEquipSlots.children[0], 'html-game-ui__waifu-card-inscription-level').textContent,
+      'Intimidade Nv. 16', 'a carta mantém seu nível de intimidade ao ser equipada');
+    intimacyProgress = { ...intimacyProgress, level: 17, experience: 2 };
+    panel.refresh();
+    assert.equal(findByClass(panel.waifuEquipSlots.children[0], 'html-game-ui__waifu-card-inscription-level').textContent,
+      'Intimidade Nv. 17', 'alterações de intimidade atualizam a carta equipada sem trocar sua instância');
     const equip = findByClass(panel.waifuEquipSlots.children[0], 'html-game-ui__waifu-equip-equip');
     assert.ok(equip);
     equip.click();

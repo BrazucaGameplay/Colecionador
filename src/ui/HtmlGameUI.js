@@ -348,11 +348,15 @@ class HtmlPanel {
     for (const acquisition of collection) {
       if (!acquisition || !WAIFU_CARD_ASSETS[acquisition.waifuId]) continue;
       // Uma pilha representa apenas cópias da mesma carta e da mesma qualidade.
-      const key = JSON.stringify([acquisition.waifuId, acquisition.quality || 'D']);
+      const intimacy = this.game?.waifuIntimacy?.getProgress(acquisition.instanceId);
+      const intimacyLevel = intimacy?.level || 1;
+      // Cópias com níveis diferentes não compartilham a mesma pilha visual.
+      const key = JSON.stringify([acquisition.waifuId, acquisition.quality || 'D', intimacyLevel]);
       const stack = stacks.get(key) || {
         waifuId: acquisition.waifuId,
         name: acquisition.name || 'Waifu',
         quality: acquisition.quality || 'D',
+        intimacyLevel,
         quantity: 0
       };
       stack.quantity += 1;
@@ -366,6 +370,7 @@ class HtmlPanel {
         category: 'waifu',
         quantity: stack.quantity,
         quality: stack.quality,
+        intimacyLevel: stack.intimacyLevel,
         name: stack.name || definition.name
       } : null;
     }).filter(Boolean);
@@ -656,7 +661,12 @@ class HtmlPanel {
   buildWaifuEquipmentPage() {
     const equipment = this.game?.waifuEquipment;
     const equipped = equipment?.getEquippedSlots?.() || equipment?.getEquipped?.() || [];
-    const signature = equipped.map(card => card ? [card.instanceId || card.waifuId, card.quality || 'D'].join(':') : '-').join('|');
+    const signature = equipped.map(card => {
+      if (!card) return '-';
+      const intimacy = this.game?.waifuIntimacy?.getProgress(card.instanceId);
+      return [card.instanceId || card.waifuId, card.quality || 'D', intimacy?.level || 1,
+        intimacy?.experience || 0, intimacy?.experienceToNextLevel || 100].join(':');
+    }).join('|');
     if (signature === this.waifuEquipSignature && this.waifuEquipSlots.children.length === 3) {
       this.refreshWaifuAbilityButtons();
       return;
@@ -671,8 +681,9 @@ class HtmlPanel {
       const frame = element('div', 'html-game-ui__waifu-equip-card-frame');
       if (card) {
         const definition = WAIFU_CATALOG.find(item => item.id === card.waifuId);
+        const intimacy = this.game?.waifuIntimacy?.getProgress(card.instanceId);
         const art = createWaifuCardArt({
-          card: { ...definition, ...card },
+          card: { ...definition, ...card, intimacyLevel: intimacy?.level || 1 },
           imageClass: 'html-game-ui__waifu-equip-card-image',
           alt: 'Carta equipada: ' + (card.name || definition?.name || 'Waifu')
         });
