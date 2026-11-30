@@ -122,3 +122,22 @@ test('habilidade manual aplica o bônus de dano da intimidade no disparo', () =>
   assert.equal(system.activateAbility('slime-16',{id:'target',alive:true},0).changed,true);
   assert.equal(launched.ability.baseDamage,10);assert.equal(launched.ability.intimacyBonus,15);assert.equal(launched.ability.damage,25);system.destroy();
 });
+
+
+test('nome da carta cresce e acompanha a cor da qualidade D/C/B/A/S', () => {
+  const css = readHtmlGameUICss();
+  assert.ok(css.includes('font-size: clamp(8px, 5cqw, 20px);'));
+  const expected = {
+    D: '#D8E2F0',
+    C: '#79D99B',
+    B: '#78C7F2',
+    A: '#C9A0F4',
+    S: '#F4CF70'
+  };
+  for (const [quality, color] of Object.entries(expected)) {
+    assert.ok(
+      css.includes('.html-game-ui__waifu-card-art[data-quality="' + quality + '"] .html-game-ui__waifu-card-inscription-name { color: ' + color + '; }'),
+      'a qualidade ' + quality + ' usa a cor própria no nome'
+    );
+  }
+});
