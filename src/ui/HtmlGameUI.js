@@ -298,8 +298,8 @@ class HtmlPanel {
       const row = element('button', 'html-game-ui__inventory-item' + (selected ? ' is-selected' : ''));
       row.type = 'button';
       row.setAttribute('aria-pressed', String(selected));
-      row.append(element('span', 'html-game-ui__inventory-item-label', (item.id === 'rose' ? '🌹' : '') + item.name),
-        element('span', 'html-game-ui__inventory-item-quantity', '× ' + quantity));
+      row.append(element('span', 'html-game-ui__inventory-item-icon', item.id === 'rose' ? '🌹' : '📦'),
+        element('span', 'html-game-ui__inventory-item-quantity', quantity));
       row.addEventListener('click', () => { this.selectedInventoryItemId = item.id; this.renderInventory(); });
       list.append(row);
     }
@@ -310,9 +310,9 @@ class HtmlPanel {
       return;
     }
     const { item, quantity } = selectedEntry;
-    details.append(element('div', 'html-game-ui__inventory-detail-name', (item.id === 'rose' ? '🌹 ' : '') + item.name),
+    details.append(element('div', 'html-game-ui__inventory-detail-icon', item.id === 'rose' ? '🌹' : '📦'),
+      element('div', 'html-game-ui__inventory-detail-quantity', quantity),
       element('div', 'html-game-ui__inventory-item-description', item.description),
-      element('div', 'html-game-ui__inventory-detail-quantity', 'Quantidade: ' + quantity),
       imageButton('USAR', null, () => this.showInventoryItemTargets(item), 'html-game-ui__inventory-use'));
   }
 
