@@ -151,6 +151,7 @@ export default class Game extends Phaser.Scene {
     this.gameSystemsBootstrap = new GameSystemsBootstrap(this);
     this.gameSystemsBootstrap.initialize({
       player: this.player,
+      playerBody: this.playerBody,
       characterRenderer: this.characterRenderer,
       camera: this.camera,
       cameraController: this.cameraController,
@@ -275,29 +276,14 @@ export default class Game extends Phaser.Scene {
     this.waifuAbilities?.retryPendingAppearanceSync(time);
     const updateStartedAt = performance.now();
     if (!this.player?.alive) {
-      this.movement?.clearDestination();
+      this.movement?.clearManualDestination();
       if (this.characterRenderer?.activeAction !== 'dying') this.characterRenderer?.playAction('dying');
     }
     this.movement?.setPaused(!this.player?.alive);
-    this.combat?.update(this.time.now);
-    this.movement?.update(delta);
-    this.player?.update(delta, this.time.now);
-    this.playerBody?.sync();
-
-    this.characterRenderer?.setTransform(this.player.x, this.player.y);
-    this.characterRenderer?.setMoving(this.player.moving);
-    if (this.player.moving) {
-      this.characterRenderer?.setDirection(this.player.facing.x, this.player.facing.y);
-    }
-    this.characterRenderer?.update(delta, this.camera);
+    this.gameplaySimulation?.advance(delta, this.time.now, this.camera);
     this.cameraController?.update(delta);
-
     if (!this.movement?.destination) this.destinationMarker?.setVisible(false);
-
-    this.monsterManager?.update(this.time.now, delta);
-    this.monsterCombat?.update(this.time.now);
     this.performanceMonitor?.update(delta, performance.now() - updateStartedAt, this.monsterManager?.metrics);
-    // O renderer do personagem e os objetos do cenário usam a mesma escala de profundidade.
   }
 
   showLevelUpNotice(level) {
