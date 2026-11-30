@@ -3,7 +3,7 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.20.14  
+**Versão do código-base consultado:** 2.20.15  
 **Atualizado em:** 30/11/2026 — Indicador de versão compacto no canto inferior direito; animação de combate da Skin 1 duplicada em escala, sem alterar locomoção ou Skin 2.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
@@ -149,3 +149,11 @@
 ## Correção da janela de detalhes da Casa (2.20.9)
 - **Corrigido:** erro de compatibilidade DOM que interrompia a renderização do painel após a inserção da habilidade ativa.
 - **Validado por teste:** a janela exibe habilidade, duas passivas, metadados de recarga/energia e botões de ação.
+
+
+## 7. Testes de interface e navegador — versão 2.20.15
+
+- **Implementado na branch de atualização:** testes de DOM passam a usar Happy DOM, substituindo o DOM artesanal anterior e preservando os helpers de busca e despacho de eventos usados pelos testes existentes.
+- **Implementado na branch de atualização:** Playwright Test com Chromium e smoke tests em 360×800, 390×844 e 768×1024 CSS pixels. Os testes verificam inicialização, canvas visível, encerramento da tela de carregamento, dimensões responsivas e ausência de exceções JavaScript.
+- **Integrado na branch de atualização:** workflow de PR e publicação executam os testes Node existentes e os smoke tests do Chromium antes do build/publicação.
+- **Validação pendente:** instalação real das dependências, geração do lockfile npm, execução dos testes e confirmação do workflow no commit final. Esta mudança ainda não foi incorporada à `main`.
