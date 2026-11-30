@@ -877,6 +877,11 @@ class HtmlPanel {
       }
       return;
     }
+    if (this.key === 'inventory') {
+      this.renderInventory();
+      this.updateBackButton();
+      return;
+    }
     if (this.key === 'waifus') {
       this.renderWaifuCollection();
       this.updateBackButton();
