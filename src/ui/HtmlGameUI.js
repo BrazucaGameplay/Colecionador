@@ -449,6 +449,7 @@ class HtmlPanel {
       if (result?.changed) this.renderHouse();
     }, 'html-game-ui__intimacy-interact');
     roseButton.disabled = roseCount < 1;
+    this.roseGiftButton = roseButton;
     gifts.append(roseButton);
     this.houseHost.append(gifts);
     this.houseHost.append(imageButton('VOLTAR', null, () => { this.houseMode = 'actions'; this.renderHouse(); }, 'html-game-ui__house-cancel'));
@@ -872,6 +873,12 @@ class HtmlPanel {
       if (this.houseMode === 'slots') {
         const count = this.houseHost?.querySelector('.html-game-ui__house-count');
         if (count) count.textContent = this.game.waifuHouse.getSlots().filter(slot => slot.instanceId).length + ' / 12';
+      } else if (this.houseMode === 'intimacy') {
+        const count = this.game.itemInventory?.getQuantity('rose') || 0;
+        const caption = this.roseGiftButton?.querySelector('span');
+        if (caption) caption.textContent = 'DAR ROSA · ' + count;
+        if (this.roseGiftButton) this.roseGiftButton.disabled = count < 1;
+        this.updateBackButton();
       } else {
         this.updateBackButton();
       }
