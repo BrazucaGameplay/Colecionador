@@ -187,7 +187,7 @@ test('CombatSystem ataca somente dentro de 2 m e detecta alvos ate 10 m', () => 
     stopped: false,
     destination: null,
     stopAutomaticMovement() { this.stopped = true; },
-    setAutomaticDestination(x, y) { this.destination = { x, y }; }
+    setAutomaticDestination(x, y) { this.destination = { x, y }; return true; }
   };
   const target = { id: 'target', x: 150, y: 0, alive: true, defense: 0 };
   let attacks = 0;

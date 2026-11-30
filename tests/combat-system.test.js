@@ -94,5 +94,61 @@ test('perseguição com rota indisponível respeita intervalo antes de tentar A*
   assert.equal(pathCalls, 1);
 
   f.combat.update(750);
-  assert.equal(pathCalls, 2, 'uma rota ausente é tentada novamente após o intervalo de segurança');
+  assert.equal(pathCalls, 1, 'um alvo sem rota não deve ser retentado durante a janela de bloqueio');
+
+  f.combat.update(5000);
+  assert.equal(pathCalls, 2, 'o alvo volta a ser considerado depois dos cinco segundos');
+});
+
+
+test('alvo sem rota é ignorado temporariamente e o combate seleciona outro monstro', () => {
+  const f = setup();
+  const alternative = { id: 'slime-2', x: 320, y: 0, alive: true };
+  let targets = [f.target, alternative];
+  f.combat.getTargets = () => targets;
+  f.movement.navigation.findPath = (x, y, tx, ty) => tx === 320 ? [{ x: tx, y: ty }] : [];
+  f.combat.update(0);
+  assert.equal(f.combat.target, null);
+  assert.equal(f.combat.unreachable.get('slime-1'), 5000);
+
+  f.combat.update(250);
+  assert.equal(f.combat.target, alternative);
+  assert.deepEqual(f.movement.destination, { x: 320, y: 0 });
+});
+
+test('alvo que termina fora do alcance de ataque é marcado inalcançável', () => {
+  const f = setup();
+  f.combat.update(0);
+  assert.ok(f.movement.destination);
+  f.movement.destination = null;
+  f.movement.route.length = 0;
+  f.combat.update(250);
+  assert.equal(f.combat.target, null);
+  assert.equal(f.combat.unreachable.get('slime-1'), 5250);
+});
+
+test('limite de nós da busca é proporcional ao alcance de detecção', () => {
+  const f = setup();
+  let receivedMaxNodes = null;
+  f.movement.navigation.findPath = (x, y, tx, ty, maxNodes) => {
+    receivedMaxNodes = maxNodes;
+    return [{ x: tx, y: ty }];
+  };
+  f.combat.update(0);
+  assert.equal(receivedMaxNodes, Math.ceil((2 * f.combat.detectionRange / 24) ** 2));
+});
+
+
+test('sair do alcance após atacar inicia uma nova perseguição em vez de bloquear o alvo', () => {
+  const f = setup();
+  f.target.x = 100;
+  f.combat.update(0);
+  assert.equal(f.attacks.length, 1);
+  assert.equal(f.combat.unreachable.has('slime-1'), false);
+
+  f.target.x = 300;
+  f.combat.update(1000);
+  assert.equal(f.combat.target, f.target);
+  assert.deepEqual(f.movement.destination, { x: 300, y: 0 });
+  assert.equal(f.combat.unreachable.has('slime-1'), false);
 });

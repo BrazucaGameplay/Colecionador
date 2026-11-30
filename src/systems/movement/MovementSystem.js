@@ -17,16 +17,16 @@ export default class MovementSystem {
     this.hasManualDestination = accepted;
     return accepted;
   }
-  setAutomaticDestination(x, y) {
+  setAutomaticDestination(x, y, maxNodes) {
     if (this.hasManualDestination || this.paused) return false;
-    return this.setRoute(x, y);
+    return this.setRoute(x, y, maxNodes);
   }
-  setRoute(x, y) {
+  setRoute(x, y, maxNodes) {
     const target = this.navigation.findNearestWalkablePoint(
       Math.max(0, Math.min(this.navigation.width, x)), Math.max(0, Math.min(this.navigation.height, y))
     );
     if (!target) { if (!this.hasManualDestination) this.stopAutomaticMovement(); return false; }
-    const path = this.navigation.findPath(this.player.x, this.player.y, target.x, target.y);
+    const path = this.navigation.findPath(this.player.x, this.player.y, target.x, target.y, maxNodes);
     if (!path.length) { if (!this.hasManualDestination) this.stopAutomaticMovement(); return false; }
     this.route = path; this.destination = target; return true;
   }

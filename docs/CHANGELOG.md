@@ -1,3 +1,11 @@
+## 2.20.26 — corrige travamentos e alvos inalcançáveis no combate
+- Pré-computada uma grade binária de obstáculos estáticos após o registro das árvores; `isWalkable()` consulta terreno e bloqueio sem criar arrays ou closures no caminho quente do A*.
+- Adicionada invalidação da grade quando um obstáculo é registrado e reconstrução explícita para futuras alterações dinâmicas.
+- A busca A* aceita limite de nós; a perseguição usa um orçamento proporcional ao alcance de detecção.
+- O combate ignora por cinco segundos alvos sem rota e alvos cuja rota termina fora do alcance de ataque, permitindo selecionar outro monstro.
+- Testes de regressão cobrem a grade pré-computada, invalidação, troca de alvo, fim da rota fora do alcance e orçamento de nós.
+- Versão PATCH: 2.20.25 → 2.20.26.
+
 ## 2.20.25 — reduz recálculos de rota durante a perseguição
 - A seleção automática de alvos continua sendo atualizada normalmente, mas não reinicia o temporizador de rota quando o mesmo monstro permanece selecionado.
 - O caminho A* é recalculado no máximo a cada 750 ms e somente quando o alvo se desloca pelo menos 48 unidades ou quando não há rota válida.
