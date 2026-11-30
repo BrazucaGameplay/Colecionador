@@ -62,3 +62,12 @@ test('obstáculos elípticos bloqueiam área do personagem e mantêm consultas l
   assert.equal(navigation.isAreaWalkable(120, 120, 10), true);
   assert.ok(navigation.getNearbyObstacles(240, 240).length > 0);
 });
+
+
+test('A* respeita o orçamento máximo de nós recebido', () => {
+  const navigation = new WorldNavigation(240, 240);
+  navigation.setWalkableGrid(new Uint8Array(navigation.cols * navigation.rows).fill(1));
+
+  assert.deepEqual(navigation.findPath(12, 12, 228, 228, 1), []);
+  assert.ok(navigation.findPath(12, 12, 228, 228, 100).length > 0);
+});
