@@ -319,13 +319,13 @@ export default class WorldNavigation {
     return true;
   }
 
-  nearestWalkable(col, row, radius = 12) {
-    if (this.isWalkable(col, row, radius)) return { col, row };
-    for (let radius = 1; radius < 20; radius++) {
-      for (let y = -radius; y <= radius; y++) {
-        for (let x = -radius; x <= radius; x++) {
-          if (Math.max(Math.abs(x), Math.abs(y)) !== radius) continue;
-          if (this.isWalkable(col + x, row + y)) return { col: col + x, row: row + y };
+  nearestWalkable(col, row, actorRadius = 12) {
+    if (this.isWalkable(col, row, actorRadius)) return { col, row };
+    for (let searchRadius = 1; searchRadius < 20; searchRadius++) {
+      for (let y = -searchRadius; y <= searchRadius; y++) {
+        for (let x = -searchRadius; x <= searchRadius; x++) {
+          if (Math.max(Math.abs(x), Math.abs(y)) !== searchRadius) continue;
+          if (this.isWalkable(col + x, row + y, actorRadius)) return { col: col + x, row: row + y };
         }
       }
     }
