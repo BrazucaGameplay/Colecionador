@@ -1,0 +1,33 @@
+export default class CombatResolver {
+  constructor({ player, getTargets, getAttackers, onPlayerAttack = () => {}, attackRange = 150 } = {}) {
+    this.player = player; this.getTargets = getTargets; this.getAttackers = getAttackers; this.onPlayerAttack = onPlayerAttack;
+    this.attackRangeSquared = attackRange * attackRange; this.nextPlayerAttackAt = 0; this.destroyed = false;
+  }
+  update(now) {
+    if (this.destroyed || !this.player?.alive) return;
+    const target = this.getTargets?.().find(item => item?.id === this.targetId) || null;
+    if (target?.alive) {
+      const dx = target.x - this.player.x, dy = target.y - this.player.y;
+      if (dx * dx + dy * dy <= this.attackRangeSquared && now >= this.nextPlayerAttackAt) {
+        const aps = Math.max(0.1, Number(this.player.stats?.attackSpeed) || 1);
+        const interval = 1000 / aps; this.nextPlayerAttackAt = now + interval;
+        this.player.markCombat(now);
+        const damage = Math.max(1, Math.floor(Number(this.player.stats?.attack) || 1));
+        this.onPlayerAttack(target, damage, now, this.player.stats?.penetration || 0, interval);
+      }
+    }
+    for (const entry of this.getAttackers?.() || []) {
+      const monster = entry?.entity;
+      if (!monster?.alive || entry.mode !== 'combat') continue;
+      const dx = this.player.x - monster.x, dy = this.player.y - monster.y;
+      if (dx * dx + dy * dy > this.attackRangeSquared || now < (monster.nextMonsterAttackAt || 0)) continue;
+      const interval = 1000 / Math.max(0.1, Number(monster.stats?.attackSpeed) || 1);
+      monster.nextMonsterAttackAt = now + interval;
+      this.player.takeDamage(Math.max(1, Math.floor(Number(monster.stats?.attack) || 1)), now, monster.stats?.penetration || 0);
+      this.player.markCombat(now);
+      entry.renderer?.play?.('attack', now);
+    }
+  }
+  setTarget(id) { this.targetId = id; }
+  destroy() { this.destroyed = true; this.player = null; this.getTargets = null; this.getAttackers = null; this.onPlayerAttack = null; }
+}
