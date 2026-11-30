@@ -28,7 +28,7 @@ export default class CombatDirector {
     if (!this.target) { this.intents.clear('player'); return; }
     if (this.movement.hasFailedIntent?.('player')) {
       this.markUnreachable(this.target.id, now);
-      this.target = null; this.targetId = null; this.intents.clear('player');
+      this.target = null; this.targetId = null; this.movement.resetIntent('player');
       this.nextSelectionAt = now;
       return;
     }
