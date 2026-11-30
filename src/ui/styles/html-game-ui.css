@@ -2771,3 +2771,6 @@
   .html-game-ui__inventory-list { grid-template-columns:minmax(0,1fr); align-content:start; }
   .html-game-ui__inventory-details { min-height:90px; }
 }
+
+.html-game-ui__inventory-item-label { display:flex; align-items:center; gap:5px; min-width:0; color:#F5D58A; font:700 clamp(14px,3.4vw,18px) "Almendra",Georgia,serif; }
+.html-game-ui__inventory-item-label::first-letter { font-family:system-ui,sans-serif; font-size:16px; }
