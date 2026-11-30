@@ -1,3 +1,8 @@
+## 2.20.5 — Rosa sem nome no inventário
+- A entrada da Rosa no inventário passa a mostrar somente a figura da rosa, com a quantidade logo abaixo; o nome foi removido.
+- Ao selecionar o item, os detalhes também exibem a figura e a quantidade, mantendo descrição e botão de uso.
+- Versão PATCH: 2.20.4 → 2.20.5.
+
 ## 2.20.4 — ícone pequeno da Rosa no inventário
 - Adicionado um pequeno símbolo visual de rosa ao lado do nome do item na lista e nos detalhes, sem alterar o tamanho do painel ou a quantidade exibida.
 - Versão PATCH: 2.20.3 → 2.20.4.
