@@ -30,7 +30,7 @@ export default class MovementEngine {
     const point = this.navigation.findWalkablePoint(x, y, this.actors.get(this.playerId)?.radius ?? 10);
     if (!point) { this.clearManualDestination(); return false; }
     const state = this.states.get(this.playerId);
-    state.manual = true; state.failed = false; state.intentKey = ''; state.route.length = 0;
+    state.manual = true; state.failed = false; state.intentKey = ''; state.route.length = 0; state.destination = point;
     return this.submitIntent(this.playerId, { kind: 'manual', x: point.x, y: point.y });
   }
   clearManualDestination() {
