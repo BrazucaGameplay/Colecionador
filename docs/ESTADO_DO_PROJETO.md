@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.20.25  
-**Atualizado em:** 30/11/2026 — Redução de recálculos de rota na perseguição automática do combate.
+**Versão do código-base consultado:** 2.20.26  
+**Atualizado em:** 30/11/2026 — Otimização da grade de obstáculos e recuperação de alvos inalcançáveis no combate.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -25,7 +25,7 @@
 ## 3. Gameplay
 
 - **Implementado:** movimento por toque/destino, arraste de câmera e zoom por pinça; não há joystick virtual.
-- **Implementado:** combate de ação, ataque automático, combate de monstros, vida/energia, experiência, níveis e atributos. Na perseguição automática, a rota A* é atualizada quando o alvo muda de posição de forma relevante ou quando a rota deixa de existir, evitando recálculos síncronos contínuos.
+- **Implementado:** combate de ação, ataque automático, combate de monstros, vida/energia, experiência, níveis e atributos. Na perseguição automática, A* consulta uma grade de bloqueio pré-computada, limita nós pelo alcance de detecção e abandona temporariamente alvos sem rota ou fora do alcance após a chegada.
 - **Implementado:** Slime como espécie registrada e primeira entrada do bestiário; drop da carta Donzela Slime (20%) e drop independente da Rosa (30%), com coleção e inventário persistentes. A arte da Donzela Slime já incorpora a moldura fixa da personagem; cada aquisição sorteia somente qualidade D/C/B/A/S.
 - **Implementado:** equipamento de até três cartas, sem duplicar espécie nos espaços.
 - **Implementado:** Casa com doze espaços disponíveis desde o início; cada posição referencia uma instância individual da coleção, permite cópias distintas da mesma waifu, substituição e reorganização, sem duplicar ou remover a carta da coleção.
