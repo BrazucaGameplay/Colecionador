@@ -355,10 +355,10 @@ test('equipar abre a Jaula, lista somente cartas da Casa e exige tocar em EQUIPA
     assert.equal(ui.activePanel.key, 'waifus');
     assert.equal(ui.activePanel.waifuSlot, 0);
     assert.equal(findByClass(ui.activePanel.node, 'html-game-ui__waifu-selection-title').textContent, 'ESCOLHA UMA CARTA DA CASA PARA EQUIPAR');
-    const cards = ui.activePanel.node.querySelectorAll('.html-game-ui__waifu-selection-card');
-    assert.equal(cards.length, 1);
+    const grid = findByClass(ui.activePanel.node, 'html-game-ui__waifu-selection-grid');
+    assert.equal(grid.children.length, 1);
     assert.equal(equipped[0], null, 'abrir a Jaula não equipa automaticamente');
-    findByClass(cards[0], 'html-game-ui__waifu-selection-equip').click();
+    findByClass(grid.children[0], 'html-game-ui__waifu-selection-equip').click();
     assert.equal(equipped[0], housed);
     assert.equal(ui.activePanel.key, 'profile');
     ui.destroy();

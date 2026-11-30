@@ -38,6 +38,7 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
     const ownedCard = { instanceId: 'owned-slime-1', waifuId: 'slime-maiden', name: 'Donzela Slime', quality: 'D' };
     const equipment = new WaifuEquipmentManager({
       collection: [ownedCard],
+      isEligible: instanceId => instanceId === ownedCard.instanceId,
       onChange: () => game?.persistProgress()
     });
     const renderer = {
@@ -48,7 +49,8 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
       player,
       progression: { getRequiredExperience: level => 100 * level },
       persistProgress() { saves++; },
-      waifuEquipment: equipment
+      waifuEquipment: equipment,
+      waifuHouse: { getSlots: () => [{ slotId: 0, instanceId: ownedCard.instanceId, card: ownedCard }] }
     };
     game.skinManager = new SkinManager({
       assetValidator: () => true,
@@ -118,10 +120,10 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
     const equip = findByClass(panel.waifuEquipSlots.children[0], 'html-game-ui__waifu-equip-equip');
     assert.ok(equip);
     equip.click();
-    assert.equal(ui.activePanel.key, 'bestiary', 'EQUIPAR abre o Bestiário em modo de seleção');
-    const selectable = findByClass(ui.activePanel.cardGalleryHost, 'html-game-ui__waifu-selection-card');
-    assert.ok(selectable, 'o Bestiário mostra cartas adquiridas disponíveis');
-    selectable.click();
+    assert.equal(ui.activePanel.key, 'waifus', 'EQUIPAR abre a Jaula em modo de seleção');
+    const selectable = findByClass(ui.activePanel.waifuGalleryHost, 'html-game-ui__waifu-selection-card');
+    assert.ok(selectable, 'a Jaula mostra somente cartas armazenadas na Casa');
+    findByClass(selectable, 'html-game-ui__waifu-selection-equip').click();
     assert.equal(equipment.getEquipped()[0].waifuId, 'slime-maiden');
     assert.equal(ui.activePanel.key, 'profile');
     assert.equal(ui.activePanel.page, 2, 'a seleção retorna à terceira página do Perfil');
