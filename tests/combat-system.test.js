@@ -94,7 +94,10 @@ test('perseguição com rota indisponível respeita intervalo antes de tentar A*
   assert.equal(pathCalls, 1);
 
   f.combat.update(750);
-  assert.equal(pathCalls, 2, 'uma rota ausente é tentada novamente após o intervalo de segurança');
+  assert.equal(pathCalls, 1, 'um alvo sem rota não deve ser retentado durante a janela de bloqueio');
+
+  f.combat.update(5000);
+  assert.equal(pathCalls, 2, 'o alvo volta a ser considerado depois dos cinco segundos');
 });
 
 
