@@ -119,12 +119,6 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
     assert.equal(panel.waifuEquipPage.hidden, false);
     assert.equal(panel.waifuEquipSlots.children.length, 3);
     assert.equal(panel.waifuEquipList.children.length, 0, 'a página de equipamento não exibe a lista de cartas disponíveis');
-    assert.equal(findByClass(panel.waifuEquipSlots.children[0], 'html-game-ui__waifu-card-inscription-level').textContent,
-      'Intimidade Nv. 16', 'a carta mantém seu nível de intimidade ao ser equipada');
-    intimacyProgress = { ...intimacyProgress, level: 17, experience: 2 };
-    panel.refresh();
-    assert.equal(findByClass(panel.waifuEquipSlots.children[0], 'html-game-ui__waifu-card-inscription-level').textContent,
-      'Intimidade Nv. 17', 'alterações de intimidade atualizam a carta equipada sem trocar sua instância');
     const equip = findByClass(panel.waifuEquipSlots.children[0], 'html-game-ui__waifu-equip-equip');
     assert.ok(equip);
     equip.click();
@@ -135,6 +129,12 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
     assert.equal(equipment.getEquipped()[0].waifuId, 'slime-maiden');
     assert.equal(ui.activePanel.key, 'profile');
     assert.equal(ui.activePanel.page, 2, 'a seleção retorna à terceira página do Perfil');
+    assert.equal(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-card-inscription-level').textContent,
+      'Intimidade Nv. 16', 'a carta mantém seu nível de intimidade ao ser equipada');
+    intimacyProgress = { ...intimacyProgress, level: 17, experience: 2 };
+    ui.activePanel.refresh();
+    assert.equal(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-card-inscription-level').textContent,
+      'Intimidade Nv. 17', 'alterações de intimidade atualizam a carta equipada sem trocar sua instância');
     assert.ok(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-equip-card-image'));
     assert.ok(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-card-quality-symbol'));
     assert.equal(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-card-frame'), null);
