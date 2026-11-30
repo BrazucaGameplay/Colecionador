@@ -3,7 +3,7 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.20.16  
+**Versão do código-base consultado:** 2.20.20  
 **Atualizado em:** 30/11/2026 — Indicador de versão compacto no canto inferior direito; animação de combate da Skin 1 duplicada em escala, sem alterar locomoção ou Skin 2.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
@@ -111,7 +111,7 @@
 - [Arquitetura do sistema de waifus](ARQUITETURA_DO_SISTEMA_DE_WAIFUS.md) — coleção, equipamento e habilidades.
 - [Arquitetura de monstros e Boss](ARQUITETURA_MONSTROS_E_BOSSES.md) — contratos de conteúdo e combate.
 - [Arquitetura do mundo por ilhas](ARQUITETURA_DO_MUNDO_POR_ILHAS.md) — direção de expansão.
-- [Processo obrigatório de atualização](PROCESSO_OBRIGATORIO_DE_ATUALIZACAO.md) — versionamento, auditoria e publicação.
+- [Agente.md](../agente.md) — única fonte de regras e comandos operacionais.
 - [Changelog](CHANGELOG.md) — histórico de alterações.
 
 ## 9. Interface e experiência mobile — Perfil
@@ -166,4 +166,4 @@
 - **Cobertura de navegador:** Playwright executa smoke tests Chromium em três viewports e verifica inicialização, canvas, loading, dimensões e erros JavaScript.
 - **Limite conhecido:** os smoke tests Playwright atuais não percorrem todos os painéis, botões e fluxos de gameplay; tampouco simulam integralmente uma sessão Android/WebView. A existência de testes por sistema não significa cobertura exaustiva de todas as regras e combinações.
 - **Validação Android:** mudanças que afetem gestos, toque, rolagem, viewport ou comportamento específico do WebView devem permanecer marcadas como pendentes até serem verificadas no aparelho. Uma publicação bem-sucedida não equivale a aprovação manual no Android.
-- **Referência normativa:** consultar a seção 12 de `PROCESSO_OBRIGATORIO_DE_ATUALIZACAO.md` para a matriz de testes e critérios de conclusão.
+- **Cobertura atual:** a matriz de testes e os critérios operacionais estão centralizados em [Agente.md](../agente.md).

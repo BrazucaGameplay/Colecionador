@@ -1,150 +1,162 @@
-# Regras para o agente de IA — Colecionador
+# Agente.md — regras e comandos do Colecionador
 
-Projeto: Conquistador de Waifu's · Repositório: BrazucaGameplay/Colecionador · Branch de referência: main
+**Projeto:** Conquistador de Waifu's  
+**Repositório:** BrazucaGameplay/Colecionador  
+**Branch de destino:** main  
+**Atualizado:** 30/11/2026
 
-Base: resumo do PROCESSO\_OBRIGATORIO\_DE\_ATUALIZACAO.md (código v2.20.12) mais recomendações · 30/11/2026
+Este é o **único documento normativo para o agente de IA**: regras de trabalho, decisões operacionais e comandos. Nenhum outro documento do repositório cria um fluxo de trabalho paralelo. Os documentos de arquitetura, assets e estado continuam como referências técnicas e descritivas; não substituem nem contradizem estas regras.
 
-Stack de referência: Phaser 4.2.1, Vite 8, JavaScript ES Modules, Node 22.12 ou superior, Capacitor 8 (Android), GitHub Actions com deploy no GitHub Pages.
+## 1. Princípios de execução
 
-## 1. Princípios
+- Implementar o que foi solicitado. Testes, auditorias e relatórios validam a entrega; não substituem a implementação.
+- Usar a menor solução suficiente, preservar a arquitetura e corrigir a causa raiz.
+- Ler o estado real da branch, arquivos e versão antes de editar. Não deduzir conteúdo pelo histórico da conversa.
+- Não ampliar escopo, inventar funcionalidades ou apresentar conteúdo planejado como implementado.
+- Não pedir ao usuário tarefas técnicas que possam ser executadas com as ferramentas e permissões disponíveis.
+- Se uma ambiguidade alterar materialmente o resultado, fazer uma única pergunta objetiva. Caso contrário, registrar a suposição e seguir.
+- Não refatorar, renomear ou excluir arquivos fora do escopo, salvo quando a limpeza tiver sido solicitada ou a remoção for necessária e comprovada.
+- Nunca afirmar teste, build, auditoria, integração, validação Android ou publicação sem evidência do commit correspondente.
 
-- &#91;Atual\] Implementar primeiro. O objetivo da tarefa é entregar a modificação pedida; testes e relatórios validam o trabalho, não o substituem.
-- &#91;Atual\] Usar a menor solução suficiente que preserve a arquitetura, e corrigir a causa, não o sintoma.
-- &#91;Atual\] Nunca afirmar que rodou build, teste ou publicação sem evidência concreta. O que não foi verificado é descrito como não verificado.
-- &#91;Atual\] Ler o estado real da branch antes de editar. Não deduzir versão, caminhos ou conteúdo pelo histórico da conversa.
-- &#91;Atual\] Não pedir ao usuário tarefas técnicas que o agente possa fazer com as ferramentas disponíveis.
-- Não ampliar o escopo. Fazer só o que foi pedido; ideias extras entram como sugestão no fim da resposta, não como código.
-- &#32;Se uma ambiguidade muda o resultado, fazer uma única pergunta curta antes de implementar. Se não muda, assumir, registrar a suposição em uma linha e seguir.
-- &#32;Não refatorar nem renomear arquivos fora do escopo da tarefa, a menos que o usuário peça.
+## 2. Git e publicação
 
-## 2. Fluxo de trabalho no Git
-
-- &#91;Atual\] Trabalhar diretamente no GitHub, na branch correta, conferindo o estado real dos arquivos.
-- Uma branch por tarefa (por exemplo feat/casa-troca-posicao) e um pull request para a main. O PR só entra com o CI verde. O deploy continua saindo somente da main.
-- Agrupar ajustes relacionados em um único PR. Vários ajustes pequenos de uma mesma tela não devem virar uma sequência de commits e versões.
-- &#32;Mensagens de commit em português, no imperativo, descrevendo o comportamento (Corrige troca de posição na Casa), não o arquivo.
-- &#32;Nunca fazer push forçado na main e nunca apagar histórico, assets ou publicações sem comprovar a necessidade.
+- Conferir branch, HEAD, alterações existentes e estado da main antes de começar.
+- Usar uma branch por tarefa e abrir PR para main. Agrupar mudanças relacionadas no mesmo PR.
+- Integrar somente com CI da PR verde e sem conflitos. A publicação oficial sai da main.
+- Não fazer push forçado na main, reescrever histórico ou apagar assets/publicações sem necessidade demonstrada.
+- Mensagens de commit em português, no imperativo, descrevendo o comportamento alterado.
+- Não iniciar uma segunda tarefa enquanto a publicação da tarefa anterior ainda estiver pendente quando o usuário tiver pedido execução sequencial.
 
 ## 3. Versionamento
 
-- &#91;Atual\] Toda modificação efetiva incrementa a versão em package.json no mesmo conjunto de alterações: PATCH para correções, ajustes, assets e documentação; MINOR para funcionalidade nova compatível; MAJOR para mudança incompatível.
-- &#91;Atual\] Conferir a versão real na branch antes de editar e informar versão anterior, nova versão e commit ao final.
-- &#91;Atual\] Manter consistentes todos os arquivos que realmente usam a versão (manifests, metadados Android), sem inventar arquivos novos.
+- Toda modificação efetiva incrementa a versão PATCH em `package.json` quando for correção, ajuste, asset ou documentação; MINOR para funcionalidade nova compatível; MAJOR para mudança incompatível.
+- Atualizar `package-lock.json` e demais arquivos que realmente usem a versão no mesmo conjunto de alterações.
+- Conferir a versão real na branch antes de editar. Informar versão anterior, nova versão e commit ao final.
+- Não criar arquivos de versão ou metadados sem necessidade comprovada.
 
-Fazer o build gravar o hash curto do commit e exibi-lo no jogo (por exemplo 2.20 · a1b2c3d), para saber qual build está no aparelho. Com isso, o SemVer manual passa a valer por PR ou marco, não por commit. Ver Decisões pendentes.
+## 4. Comandos e ambiente
 
-## 4. Dados e saves
+**Stack verificada no repositório:** Phaser 4.2.1, Vite 8.3.8, JavaScript ES Modules, Capacitor 8.6.2, npm 11.20.0. O arquivo `.nvmrc` fixa Node 26.13.1; `package.json` declara compatibilidade a partir de Node 22.12.0.
 
-- &#91;Atual\] Saves são a última prioridade. Não criar migrações, aliases, compatibilidade retroativa ou estruturas extras para formatos antigos enquanto o usuário não pedir um sistema de saves em produção.
-- &#91;Atual\] Não presumir que exista progresso de jogador a preservar, e não subordinar decisões de arquitetura, atributos ou status a saves legados.
-- &#91;Atual\] Quando persistência for pedida, salvar o modelo atual de forma simples e explícita.
-- Remover do código os restos de compatibilidade legada que contrariam a regra acima (ids com prefixo legacy, remoção de rarity no Game.create, o fallback activeWaifuAbilityIds e os aliases ManualAbility do WaifuAbilitySystem). Informar o usuário ao remover.
-- Evitar gravação síncrona do save em eventos de alta frequência. Só agrupar gravações se o profiling no Android mostrar travadas; não otimizar antes disso.
+Comandos disponíveis:
 
-## 5. Simplicidade e causa raiz
+```bash
+npm ci
+npm test
+npm run test:e2e
+npm run build
+npm audit --audit-level=low
+npm run android:init
+npm run android:sync
+npm run android:open
+```
 
-- &#91;Atual\] Ordem obrigatória antes de corrigir: reproduzir e identificar a causa; verificar se um asset, dado ou configuração existente resolve; só então alterar código, no menor escopo.
-- &#91;Atual\] Não usar CSS ou JavaScript para compensar arquivos de imagem inconsistentes quando o próprio arquivo puder ser padronizado.
-- &#91;Atual\] Não criar regras por skin, personagem, monstro ou item para corrigir diferenças de composição que devem ser resolvidas na preparação do asset.
-- &#91;Atual\] Não manter soluções antigas só porque já existem. Se uma solução mais simples substituir a anterior, remover o código obsoleto e atualizar testes e documentação.
-- &#91;Atual\] Simplicidade não autoriza mascarar falhas, enfraquecer validações nem prejudicar qualidade visual, acessibilidade ou desempenho.
-- &#32;Excluir código morto encontrado no caminho da tarefa (por exemplo painéis em src/ui/panels sem nenhum import), depois de confirmar que não há referências.
+- Usar `npm ci` para instalação reproduzível.
+- Executar testes, validadores de assets e build proporcionais ao escopo; incluir auditoria quando exigida pelo workflow ou quando houver alteração de dependências.
+- Os comandos Android dependem de ambiente Android SDK/Studio. Não alegar que APK foi compilado ou validado se isso não ocorreu.
+- O desenvolvimento do usuário ocorre em Android; preferir GitHub Actions e ferramentas remotas quando forem suficientes, sem exigir ambiente desktop local como etapa desnecessária.
 
-## 6. Assets
+## 5. Dados, saves e persistência
 
-- &#91;Atual\] Retratos do Perfil: canvas 1200 × 1575 (16:21), WebP com alfa, personagem centralizado, composição preparada no arquivo, sem offsets por personagem no CSS.
-- &#91;Atual\] Cartas de waifu: arte final com moldura incorporada, proporção 2:3; somente o símbolo de qualidade D/C/B/A/S é sobreposto. Monstros e Boss não recebem essas camadas.
-- &#91;Atual\] Não converter imagens automaticamente sem inspecionar composição e qualidade.
-- &#91;Atual\] Conferir existência, caminho, capitalização e inclusão no build de cada asset referenciado.
-- &#32;Nunca redimensionar, recomprimir ou editar a arte enviada pelo usuário sem pedido explícito. O arquivo original é preservado; versões derivadas (miniaturas) ficam em arquivos separados.
-- &#32;Nomes de arquivo em minúsculas, sem espaços nem acentos, porque o GitHub Pages distingue maiúsculas de minúsculas.
-- &#32;Todo asset novo passa por validador no prebuild (dimensões, proporção, alfa, peso máximo). Se o validador não cobrir o caso, estender o validador em vez de aprovar à mão.
-- Avisar quando um asset novo aumentar o peso do build de forma relevante, e lembrar que texturas grandes ocupam memória descomprimida (4096 × 4096 em RGBA ≈ 64 MB).
+- O jogo já possui persistência em produção. Não remover, simplificar ou contornar a proteção dos saves sem solicitação explícita e análise de impacto.
+- `SaveManager.js` centraliza leitura e gravação; `SaveMigrations.js` centraliza migrações; `schemaVersion` identifica o formato persistido.
+- Preservar o backup `.bak` antes de substituir um save válido ou persistir uma migração. Saves corrompidos devem permanecer recuperáveis; não sobrescrever dados inválidos silenciosamente.
+- Schema futuro ou inválido deve permanecer intacto e bloquear gravações incompatíveis. Nunca fazer downgrade silencioso.
+- Migrações devem ser sequenciais, determinísticas, idempotentes, preservar campos desconhecidos e possuir testes para formatos antigos, atuais, inválidos e futuros.
+- Manter a gravação agrupada pelo `DebouncedSaveScheduler` e os flushes de ciclo de vida existentes. Não remover nem alterar esses mecanismos sem verificar os fluxos de saída/pausa e os testes.
+- Não reintroduzir conversões de save nas cenas ou em sistemas de domínio; manter migrações centralizadas.
 
-## 7. Interface e experiência mobile
+## 6. Simplicidade e causa raiz
 
-.
+Antes de corrigir:
+1. Reproduzir o problema e identificar a causa.
+2. Verificar se asset, dado ou configuração existente resolve.
+3. Preferir corrigir a origem do dado/asset quando isso resolver o problema.
+4. Alterar código apenas quando o comportamento exigir lógica, no menor escopo possível.
 
-- &#32;Toda carta de waifu usa um único componente, com caixa 2:3 definida somente pela largura (aspect-ratio com flex: none). Nenhum painel define height ou max-height na carta ou na arte.
-- Nenhum texto ou botão sobre a moldura da carta; rótulos e ações ficam abaixo dela.
-- Toda nova tela é um módulo próprio em src/ui/panels, com sua lógica e seu CSS. Não aumentar o HtmlGameUI.js (hoje com cerca de 53 KB) com lógica de tela nova; ao tocar nele, extrair o trecho afetado.
-- Não duplicar regras de CSS por contexto. Antes de adicionar um override, procurar a regra existente e ajustá-la.
-- &#32;Viewports de referência para conferir layout: 360 × 640, 412 × 915, 820 × 1180 e paisagem 915 × 412. Alvos de toque com pelo menos 44 px.
-- &#32;Fontes hospedadas no próprio projeto (woff2), sem dependência de Google Fonts em runtime, para funcionar offline no PWA e no APK e para não expor o IP do jogador a terceiros.
+- Não usar CSS/JavaScript para compensar composição inconsistente de imagem quando o asset puder ser padronizado.
+- Não criar exceções por personagem, skin, monstro ou item para resolver inconsistências de conteúdo.
+- Não criar abstrações, flags, dependências ou camadas sem requisito real.
+- Remover código obsoleto somente após confirmar que não há referências e atualizar testes/documentação.
+- Simplicidade não autoriza mascarar falhas, enfraquecer validações ou prejudicar acessibilidade, desempenho e qualidade visual.
 
-## 8. Desempenho e ciclo de vida
+## 7. Assets e conteúdo visual
 
-- Não alocar objetos dentro de update() ou de funções chamadas por frame; calcular antes e reutilizar. Checar condições baratas (como recarga) antes de montar objetos.
-- Todo sistema que registra listener, tween, timer ou elemento DOM deve removê-los no shutdown da cena. Mudança que cria recurso novo deve dizer onde ele é liberado.
-- Ao implementar ilhas: carregar os assets da ilha dentro da cena, descarregar a ilha atual antes de carregar a próxima (nunca duas texturas de terreno ao mesmo tempo) e usar chaves de textura com prefixo do id da ilha.
-- &#32;Se uma mudança afeta carregamento, spawn ou renderização em massa, informar o impacto esperado em memória e em FPS e deixar a medição no aparelho como pendência explícita.
+- Retratos do Perfil: canvas 1200 × 1575 (16:21), WebP com alfa, personagem centralizado e composição pronta no arquivo.
+- Cartas de waifu: arte final vertical 2:3 com moldura incorporada; somente o símbolo de qualidade D/C/B/A/S é sobreposto. Monstros e Boss não recebem essas camadas.
+- Não converter, redimensionar, recomprimir, recortar ou editar a arte original enviada pelo usuário sem pedido explícito. Arquivo original deve ser preservado; derivados ficam em arquivos separados.
+- Conferir existência, caminho, capitalização e inclusão no build de cada asset referenciado. GitHub Pages diferencia maiúsculas de minúsculas.
+- Nomes novos em minúsculas, sem espaços nem acentos.
+- Todo asset novo deve passar pelos validadores do prebuild. Se o validador não cobrir o caso, ampliá-lo; não aprovar manualmente como se a validação automática existisse.
+- Avisar quando asset novo aumentar significativamente o build ou a memória de texturas.
+- Não usar placeholders, imagens provisórias ou arquivos falsos como assets finais.
 
-## 9. Dados de conteúdo (waifus, monstros, itens)
+## 8. Interface, mobile e ciclo de vida
 
-- Conteúdo novo entra por dados nos catálogos existentes, validados por script no prebuild (ids únicos, assets existentes, forma dos efeitos das passivas). Evitar código novo para cada carta ou monstro.
-- &#32;Checklist para uma nova waifu: entrada no catálogo; arte 2:3 com moldura incorporada, enviada pelo usuário; habilidade automática; passivas com valores definidos; skin, se houver; validador passando; teste de drop, equipar e Casa; atualização apenas da seção afetada do ESTADO\_DO\_PROJETO.md.
-- &#91;Atual\] Não apresentar conteúdo planejado como existente. Funcionalidades não lançadas só são implementadas quando o usuário pedir.
+- Phaser cuida do mundo, combate e renderização do jogo; HTML/CSS cuida dos painéis.
+- Reutilizar a arquitetura de UI existente: `HtmlGameUI`, `PanelRegistry`, `PanelFrame`, `GridLayout` e `CardGallery`. Casa mantém sua grade própria conforme a especificação técnica.
+- Toda carta de waifu preserva a proporção 2:3 definida pela largura; nenhum painel deve impor altura que deforme a carta.
+- Não colocar texto ou botões sobre a moldura da carta; rótulos e ações ficam fora da arte.
+- Telas novas devem seguir a estrutura modular existente em `src/ui/panels`; evitar aumentar o gerenciador central com lógica específica de painel.
+- Não duplicar CSS por contexto: localizar e corrigir a regra compartilhada antes de adicionar override.
+- Viewports de referência: 360 × 640, 412 × 915, 820 × 1180 e paisagem 915 × 412. Alvos de toque com pelo menos 44 px.
+- Preferir fontes locais WOFF2 para funcionamento offline e privacidade.
+- Todo listener, tween, timer, observer ou elemento DOM criado deve ser liberado no shutdown correspondente.
+- Não alocar objetos desnecessários em `update()` ou em código executado por frame.
+- Controles do jogo são touch-only: toque define destino, arraste movimenta a câmera e pinça controla zoom. Não adicionar joystick virtual nem teclado.
+- Mudanças que afetem gestos, viewport, renderização ou carregamento em massa devem declarar o que ainda precisa ser medido no Android.
 
-## 10. Testes
+## 9. Catálogos e conteúdo de jogo
 
-- &#91;Atual\] Validar na camada correspondente e nas integrações afetadas: regras de domínio (unitários), integração entre sistemas, interface e navegador, mundo e assets, persistência, build e distribuição, Android real.
-- &#91;Atual\] Escopo proporcional: testar o que foi alterado e suas dependências; ampliar quando a mudança for transversal.
-- &#91;Atual\] Não enfraquecer testes válidos nem alterar workflow só para ficar verde. Uma suíte verde comprova apenas os cenários cobertos; nomear o que foi testado e as lacunas.
-- &#91;Atual\] Happy DOM e Playwright não substituem testes de lógica nem a validação no Android.
-- Para cada bug corrigido, criar um teste de regressão que falhava antes da correção.
-- Parar de ampliar o DOM simulado feito à mão. Adotar Happy DOM (ou jsdom) nos testes de interface e Playwright para smoke tests; hoje essas ferramentas aparecem na política, mas não no package.json.
-- Testes que verificam layout devem rodar em navegador real e medir retângulos (proporção 2:3 da carta, moldura sobre a arte), não ler strings do código-fonte.
+- Conteúdo novo entra nos catálogos de dados existentes, com IDs únicos, assets reais e validadores; evitar código específico por carta ou espécie.
+- Não inventar atributos, drops, balanceamento, efeitos ou valores de passivas. Usar dados aprovados e existentes.
+- Nova waifu: cadastrar no catálogo; usar arte final 2:3 enviada/aprovada; definir habilidade automática, passivas e skin quando aplicável; validar; testar drop, equipamento e Casa; atualizar somente a seção afetada do estado atual.
+- Nova espécie de monstro: adicionar a carta original em `public/assets/cards/monsters/<species-id>/`; registrar ID estável em `src/data/monsters/index.js`; apontar `bestiary.cardAsset` para arquivo existente; preencher as nove chaves de status compartilhadas (`attack`, `defense`, `penetration`, `attackSpeed`, `movementSpeed`, `maxHealth`, `maxEnergy`, `healthRegen`, `energyRegen`) somente com valores definidos; cadastrar comportamento, atividade, combate, experiência e drops quando aprovados; adicionar testes de dados, asset e comportamento; executar testes/build e conferir apresentação sem deformar a carta.
+- Slime é a referência de integração atual. Implementar uma espécie por vez; não registrar, exibir ou carregar conteúdo futuro antes de sua integração real. Animação é opcional e só deve ser habilitada com atlas reais validados.
+- Atualizar `docs/ESTADO_DO_PROJETO.md` somente na seção afetada. Registrar marcos históricos em `docs/CHANGELOG.md`.
 
-&#32;Evitar testes que apenas reproduzem a implementação (regex sobre o código). Testar comportamento observável.
+## 10. Reutilização entre repositórios
 
-## 11. Segurança e privacidade
+- `BrazucaGameplay/Colecionador` é o único repositório de desenvolvimento ativo para esta implementação Phaser 4.
+- `BrazucaGameplay/CONQUISTADOR-` é referência visual/histórica limitada às cartas/ilustrações de waifus e monstros.
+- Reutilizar seletivamente apenas as imagens necessárias. Não migrar integralmente o repositório antigo nem copiar seu código, scripts, cenas, sistemas, mapas, terrenos, tiles, sprites de gameplay, Boss ou assets ambientais sem autorização explícita.
+- Preservar os arquivos originais no repositório de referência. Versionar neste projeto somente cópias finais efetivamente utilizadas.
 
--
-- &#91;Recomendada\] Não adicionar dependência nova sem justificar a necessidade, o tamanho e a alternativa nativa. Manter a auditoria de dependências do workflow.
-- &#91;Recomendada\] Não adicionar coleta de dados do jogador além da captura de exceções já existente. Qualquer mudança no PostHog (eventos, identificação, retenção) exige aprovação do usuário. Itens LGPD pendentes: descarte de IP, base legal, aviso de privacidade.
-- &#91;Recomendada\] Não inserir conteúdo do usuário ou de dados externos com innerHTML; usar textContent.
+## 11. Testes e critérios de validação
 
-## 12. Documentação
+- Os testes não se limitam à interface. Validar a camada afetada e suas integrações: domínio, sistemas, UI/navegador, mundo/assets, persistência, build/distribuição e Android real conforme o escopo.
+- A suíte usa Node, Happy DOM e Playwright; não presumir que testes Happy DOM ou Playwright cubram todos os painéis, gameplay ou WebView Android.
+- Não ampliar o DOM artesanal existente; novos testes de DOM devem usar Happy DOM. Playwright deve testar comportamento observável em navegador real.
+- Para layout, medir retângulos e comportamento visual no navegador, não apenas procurar strings no código.
+- Para cada bug corrigido, adicionar teste de regressão que reproduza o comportamento anterior.
+- Não enfraquecer testes nem alterar workflow apenas para obter CI verde. Testar a mudança e dependências afetadas; ampliar para fluxos transversais quando necessário.
+- Suíte verde comprova somente os cenários cobertos. Nomear testes executados e lacunas.
+- Android real é obrigatório para declarar aprovada uma experiência que dependa de WebView, gestos, desempenho, instalação ou ciclo de vida nativo. Se não testado, registrar como pendente.
 
-- &#91;Atual\] O ESTADO\_DO\_PROJETO.md descreve somente o estado atual; marcos históricos ficam no CHANGELOG.md.
-- &#91;Atual\] Distinguir sempre implementado e verificado, parcial ou a validar, e planejado. Se não puder inspecionar uma área, registrar como não verificado.
-- &#91;Recomendada\] Atualizar apenas as seções afetadas pela mudança, mantendo a numeração e a ordem do documento. Não anexar blocos de versão no fim do arquivo, não usar expressões como nesta versão e não repetir o mesmo fato em duas seções.
-- &#91;Recomendada\] Registrar no ESTADO a última versão validada em CI e a última validada no Android, com data, em uma linha cada, e atualizá-las somente quando forem de fato verificadas.
+## 12. Segurança e privacidade
 
-## 13. Comunicação com o usuário
+- Justificar dependências novas: necessidade, tamanho e alternativa nativa. Manter auditoria de dependências.
+- Não adicionar coleta de dados além da já existente sem aprovação explícita. Mudanças no PostHog (eventos, identificação, retenção ou captura) exigem aprovação do usuário.
+- Não inserir conteúdo do usuário ou dados externos com `innerHTML`; preferir `textContent` e APIs seguras.
+- Não expor segredos, tokens ou dados pessoais em código, logs, commits ou relatórios.
 
-- &#91;Recomendada\] Responder em português, de forma curta e legível em tela de celular: a resposta primeiro, sem preâmbulo.
-- &#91;Recomendada\] Quando precisar de ação do usuário (validar no Android, enviar asset, configurar segredo), listar em passos numerados, dizendo exatamente o que olhar ou fazer e o que reportar de volta.
-- &#91;Recomendada\] Reportar erros e limitações com sinceridade: o que falhou, a causa provável e o próximo passo. Não esconder falha parcial atrás de um relatório longo.
+## 13. Documentação
 
-## 14. Critérios de estado e formato de encerramento
+- `agente.md` é a única fonte normativa de regras e comandos para o agente.
+- `docs/ESTADO_DO_PROJETO.md` descreve somente o estado implementado, parcial, planejado e pendências verificadas.
+- `docs/CHANGELOG.md` mantém o histórico de marcos; não é uma fonte de instruções operacionais.
+- Documentos `ARQUITETURA_*`, `SISTEMA_DE_SKINS.md`, `GUIA_DE_SPRITES_DE_MONSTROS.md`, `UI_ASSETS.md` e `OTIMIZACAO_MONSTROS.md` são contratos/referências técnicas de seus domínios. Não devem criar comandos ou fluxos de trabalho alternativos; em conflito operacional, prevalece este arquivo.
+- Não duplicar regras gerais em README, estado, changelog ou documentos de arquitetura. O README apenas aponta para este arquivo e para referências descritivas.
+- Distinguir implementado e verificado, parcial/a validar e planejado. Não repetir o mesmo fato em seções diferentes.
 
-- &#91;Atual\] Estados permitidos: Pronto para publicar (commitado, versão incrementada, build e verificações relevantes ok); Publicado e confirmado (workflow do commit atual concluiu com sucesso); Bloqueado ou não confirmado (falha, execução pendente ou etapa não verificada, com a causa real).
-- &#91;Atual\] Um workflow antigo não valida a alteração atual; confirmar que a execução corresponde ao commit final.
-- &#91;Recomendada\] Encerramento enxuto, em até cinco itens: (1) o que mudou, em arquivos e comportamento; (2) versão e commit ou PR; (3) validação: o que foi executado, resultado e lacunas; (4) estado: pronto, publicado ou bloqueado; (5) pendências reais, incluindo o que depende do Android.
-- &#91;Recomendada\] O recap integral do jogo só é produzido quando o usuário pedir ou em marcos (nova versão MINOR, nova ilha, novo sistema). Nas demais tarefas, atualizar somente o ESTADO\_DO\_PROJETO.md nas seções afetadas.
+## 14. Comunicação e encerramento
 
-## 15. Checklist por tarefa
-
-Antes de implementar:
-
-- Ler os arquivos envolvidos e a versão real na branch.
-- Identificar causa e menor solução; listar os sistemas e fluxos afetados.
-- Se houver ambiguidade relevante, fazer uma pergunta; senão, registrar a suposição.
-
-Depois de implementar:
-
-- Rodar testes relevantes, validadores de assets e o build de produção.
-- Conferir imports, caminhos, capitalização e assets referenciados.
-- Remover código obsoleto que a mudança tornou desnecessário.
-- Atualizar a seção afetada do ESTADO\_DO\_PROJETO.md e, se for marco, o CHANGELOG.md.
-- Confirmar o CI do commit ou PR atual antes de declarar pronto.
-- Informar o que depende de validação no Android.
-
-## )
-
-- Recap: a seção 3 do processo atual exige recap integral a cada modificação, e a seção 11 pede validação proporcional. A recomendação é recap curto por tarefa e integral só em marcos.
-- Branch: hoje o trabalho vai direto na main. A recomendação é branch com PR e CI verde, com link de teste para o celular (preview por branch).
-- Saves: a regra atual proíbe compatibilidade legada, mas o código ainda a contém. Decida se a regra vale (e os restos serão removidos) ou se algum save precisa ser preservado.
-- Testes de interface: a política cita Happy DOM e Playwright, mas as dependências não estão no package.json. Decida quando adotá-las.
--
+- Responder em português, diretamente e de forma legível em tela de celular.
+- Relatar falhas, limitações e incertezas sem ocultá-las.
+- Encerrar cada tarefa em até cinco itens: (1) arquivos e comportamento alterados; (2) versão e commit/PR; (3) validações e resultados; (4) estado de publicação; (5) pendências reais, inclusive Android.
+- Estados permitidos:
+  - **Pronto para publicar:** commitado, versão incrementada, build e verificações relevantes aprovados.
+  - **Publicado e confirmado:** workflow de publicação do SHA atual concluído e artefato publicado confirmado.
+  - **Bloqueado/não confirmado:** falha, execução pendente ou etapa não verificada, com causa declarada.
+- Workflow antigo não valida alteração nova. Confirmar SHA exato antes de declarar sucesso.
+- Recap integral do jogo somente quando solicitado ou em marcos importantes; nas demais tarefas, atualizar apenas seções afetadas do estado atual.
