@@ -181,9 +181,9 @@ export default class Game extends Phaser.Scene {
           const now = scene.time.now;
           scene.monsterManager.setEntryMode(entry, 'pursuit', now);
           scene.combatDirector.unreachable.delete(entry.entity.id);
-          scene.combat.target = null;
-          scene.combat.targetId = null;
-          scene.combat.nextSelectionAt = 0;
+          scene.combatDirector.target = null;
+          scene.combatDirector.targetId = null;
+          scene.combatDirector.nextSelectionAt = 0;
           return {
             id: entry.entity.id,
             initialHealth: entry.entity.health,
@@ -200,15 +200,15 @@ export default class Game extends Phaser.Scene {
             health: entry.entity.health,
             alive: entry.entity.alive,
             mode: entry.mode,
-            targetId: scene.combat.targetId,
+            targetId: scene.combatDirector.targetId,
             playerX: scene.player.x,
             playerY: scene.player.y,
             targetX: entry.entity.x,
             targetY: entry.entity.y,
             distance: Math.hypot(entry.entity.x - scene.player.x, entry.entity.y - scene.player.y),
             moving: scene.player.moving,
-            destination: scene.movementEngine.destination ? { ...scene.movement.destination } : null,
-            routeLength: scene.movement.route.length,
+            destination: scene.movementEngine.destination ? { ...scene.movementEngine.destination } : null,
+            routeLength: scene.movementEngine.route.length,
             inCombat: scene.player.isInCombat(scene.time.now),
             combatUpdateMs: scene.performanceMonitor?.lastUpdateMs ?? null
           };
@@ -271,10 +271,10 @@ export default class Game extends Phaser.Scene {
       this.movementEngine?.clearManualDestination();
       if (this.characterRenderer?.activeAction !== 'dying') this.characterRenderer?.playAction('dying');
     }
-    this.movement?.setPaused(!this.player?.alive);
+    this.movementEngine?.setPaused(!this.player?.alive);
     this.gameplaySimulation?.advance(delta, this.time.now, this.camera);
     this.cameraController?.update(delta);
-    if (!this.movement?.destination) this.destinationMarker?.setVisible(false);
+    if (!this.movementEngine?.destination) this.destinationMarker?.setVisible(false);
     this.performanceMonitor?.update(delta, performance.now() - updateStartedAt, this.monsterManager?.metrics);
   }
 
