@@ -20,13 +20,13 @@ export default class GameSystemsBootstrap {
   }
 
   initialize({
-    player, playerBody, characterRenderer, camera, cameraController, monsterManager,
+    player, characterRenderer, camera, cameraController, monsterManager,
     showLevelUpNotice = () => {}, waifuAbilities = null
   } = {}) {
     const scene = this.scene;
     if (!scene || this.initialized) throw new Error('GameSystemsBootstrap já foi inicializado ou foi encerrado.');
-    if (!player || !playerBody || !characterRenderer || !camera || !cameraController || !monsterManager) {
-      throw new TypeError('GameSystemsBootstrap exige jogador, corpo, renderer, câmera e monstros.');
+    if (!player || !characterRenderer || !camera || !cameraController || !monsterManager) {
+      throw new TypeError('GameSystemsBootstrap exige jogador, renderer, câmera e monstros.');
     }
 
     scene.progression = new ProgressionSystem({
@@ -61,7 +61,7 @@ export default class GameSystemsBootstrap {
       player, manager: monsterManager, movement: scene.movement, intents: scene.movementIntents
     });
     scene.actorRendererSync = new ActorRendererSync({
-      player, playerBody, playerRenderer: characterRenderer, monsterManager
+      player, playerRenderer: characterRenderer, monsterManager
     });
     scene.gameplaySimulation = new GameplaySimulation({
       commands: scene.gameplayCommands,
