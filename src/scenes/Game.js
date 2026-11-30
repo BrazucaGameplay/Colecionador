@@ -11,6 +11,7 @@ import { SAVE_KEY } from '../core/config/index.js';
 import WorldBootstrap from '../world/WorldBootstrap.js';
 import CameraController from '../systems/camera/CameraController.js';
 import SaveManager from '../systems/persistence/SaveManager.js';
+import DebouncedSaveScheduler from '../systems/persistence/DebouncedSaveScheduler.js';
 import GameSystemsBootstrap from '../core/lifecycle/GameSystemsBootstrap.js';
 import WaifuEquipmentManager from '../systems/waifus/WaifuEquipmentManager.js';
 import WaifuAbilitySystem from '../systems/waifus/WaifuAbilitySystem.js';
@@ -33,6 +34,16 @@ export default class Game extends Phaser.Scene {
     // Preload e Game são cenas distintas. Reanexar os dados registrados ao contexto desta cena.
     attachPlayerSpriteRegistry(this);
     this.saveManager = new SaveManager({ key: SAVE_KEY });
+    this.saveScheduler = new DebouncedSaveScheduler(() => this.writeProgress(), { delay: 1000 });
+    this._flushOnPageHide = () => this.flushProgress();
+    this._flushOnVisibilityChange = () => {
+      if (document.visibilityState === 'hidden') this.flushProgress();
+    };
+    this._flushOnNativePause = () => this.flushProgress();
+    window.addEventListener('pagehide', this._flushOnPageHide);
+    document.addEventListener('visibilitychange', this._flushOnVisibilityChange);
+    document.addEventListener('pause', this._flushOnNativePause);
+    this.game.events.on(Phaser.Core.Events.PAUSE, this._flushOnNativePause);
     this.savedProgress = this.saveManager.load();
     this.score = Math.max(0, Number(this.savedProgress.score) || 0);
     this.waifuCollection = Array.isArray(this.savedProgress.waifus) ? this.savedProgress.waifus.map((card, index) => {
@@ -189,8 +200,19 @@ export default class Game extends Phaser.Scene {
   }
 
   persistProgress() {
+    if (!this.player || !this.saveManager || !this.saveScheduler) return false;
+    this.saveScheduler.schedule();
+    return true;
+  }
+
+  writeProgress() {
     if (!this.player || !this.saveManager) return false;
     return this.saveManager.save({score:this.score,player:this.player.toSaveData(),waifus:this.waifuCollection || [],equippedWaifuIds:this.waifuEquipment?.toSaveData() || [],waifuHouseSlots:this.waifuHouse?.toSaveData() || Array(12).fill(null),waifuIntimacy:this.waifuIntimacy?.toSaveData() || {},inventoryItems:this.itemInventory?.toSaveData() || {},activeWaifuSkinIds:this.waifuAbilities?.getActiveSkinIds() || []});
+  }
+
+  flushProgress() {
+    if (!this.saveScheduler) return false;
+    return this.saveScheduler.flush();
   }
 
   update(time, delta = 16.67) {
@@ -231,7 +253,13 @@ export default class Game extends Phaser.Scene {
   shutdown() {
     this._shutdownRequested = true;
     this.initialized = false;
-    this.persistProgress();
+    this.flushProgress();
+    this.saveScheduler?.destroy();
+    this.saveScheduler = null;
+    window.removeEventListener('pagehide', this._flushOnPageHide);
+    document.removeEventListener('visibilitychange', this._flushOnVisibilityChange);
+    document.removeEventListener('pause', this._flushOnNativePause);
+    this.game.events.off(Phaser.Core.Events.PAUSE, this._flushOnNativePause);
 
     if (this.scene.isActive('GameUI')) this.scene.stop('GameUI');
     this.cameraController?.destroy();
