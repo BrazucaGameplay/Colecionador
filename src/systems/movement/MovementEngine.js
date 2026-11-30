@@ -20,6 +20,11 @@ export default class MovementEngine {
     this.intents.clear(id); this.actors.delete(id); this.states.delete(id);
   }
   submitIntent(id, intent) { return this.intents.submit(id, intent); }
+  resetIntent(id) {
+    const state = this.states.get(id);
+    if (state) { state.route.length = 0; state.destination = null; state.intentKey = ''; state.failed = false; }
+    this.intents.clear(id);
+  }
   setManualDestination(x, y) {
     if (this.paused) return false;
     const point = this.navigation.findWalkablePoint(x, y, this.actors.get(this.playerId)?.radius ?? 10);
