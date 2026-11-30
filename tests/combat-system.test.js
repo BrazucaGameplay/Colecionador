@@ -137,3 +137,18 @@ test('limite de nós da busca é proporcional ao alcance de detecção', () => {
   f.combat.update(0);
   assert.equal(receivedMaxNodes, Math.ceil((2 * f.combat.detectionRange / 24) ** 2));
 });
+
+
+test('sair do alcance após atacar inicia uma nova perseguição em vez de bloquear o alvo', () => {
+  const f = setup();
+  f.target.x = 100;
+  f.combat.update(0);
+  assert.equal(f.attacks.length, 1);
+  assert.equal(f.combat.unreachable.has('slime-1'), false);
+
+  f.target.x = 300;
+  f.combat.update(1000);
+  assert.equal(f.combat.target, f.target);
+  assert.deepEqual(f.movement.destination, { x: 300, y: 0 });
+  assert.equal(f.combat.unreachable.has('slime-1'), false);
+});
