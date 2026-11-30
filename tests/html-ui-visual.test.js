@@ -179,7 +179,10 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
     assert.equal(findByClass(returnedProfile.node, 'html-game-ui__panel-back'), null, 'o Perfil não possui botão Voltar');
     returnedProfile.content.dispatch('pointerdown', { pointerType: 'touch', clientX: 220, clientY: 220 });
     returnedProfile.content.dispatch('pointerup', { pointerType: 'touch', clientX: 320, clientY: 220 });
-    assert.equal(returnedProfile.page, 0, 'arrastar para a direita retorna de Status a Personagem');
+    assert.equal(returnedProfile.page, 1, 'arrastar para a direita retorna de Skills a Status');
+    returnedProfile.content.dispatch('pointerdown', { pointerType: 'touch', clientX: 220, clientY: 220 });
+    returnedProfile.content.dispatch('pointerup', { pointerType: 'touch', clientX: 320, clientY: 220 });
+    assert.equal(returnedProfile.page, 0, 'arrastar novamente para a direita retorna de Status a Personagem');
     assert.equal(findByClass(returnedProfile.node, 'html-game-ui__close'), null, 'o Perfil não deve exibir botão X/Sair');
     assert.equal(findByClass(returnedProfile.node, 'html-game-ui__panel-back'), null, 'nenhuma página do Perfil exibe Voltar');
     ui.closePanel();
