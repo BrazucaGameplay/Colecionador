@@ -1,3 +1,10 @@
+## 2.19.11 — validação do catálogo de drops e documentação do asset ativo (29/11/2026)
+
+- Preservada a validação de existência da waifu no catálogo ao resolver drops, sem reintroduzir metadados de raridade.
+- README das cartas atualizado para identificar `Card_slime.webp` como arte final ativa.
+- Versões dos manifests e documentos de estado sincronizadas.
+- Versão PATCH: 2.19.10 → 2.19.11.
+
 ## 2.19.10 — cartas finais com raridade incorporada e símbolo de qualidade (29/11/2026)
 
 - A nova carta `Card_slime.webp` passa a ser a arte oficial da Donzela Slime e já contém sua moldura fixa.

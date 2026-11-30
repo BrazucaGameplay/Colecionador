@@ -1,11 +1,11 @@
 # Cartas de waifus
 
-As artes finais distribuídas neste repositório ficam neste diretório. O catálogo em `src/data/waifus/catalog.js` é a fonte única dos caminhos.
+As cartas finais distribuídas neste repositório ficam neste diretório. O catálogo em `src/data/waifus/catalog.js` é a fonte única dos caminhos.
 
 ## Arte cadastrada
 
-- Donzela Slime — `carta_slime.webp` (arquivo ativo).
+- Donzela Slime — `Card_slime.webp` (arquivo ativo, com moldura fixa incorporada).
 
-Não referenciar `carta.slime.webp`: esse nome é legado e não deve ser usado pelo código. Ao adicionar outra waifu, usar nome estável em minúsculas e registrar o caminho em `cardAsset` no catálogo.
+O arquivo `carta_slime.webp` é legado e não deve ser usado pelo código. Ao adicionar outra waifu, registrar o caminho exato em `cardAsset` no catálogo. A imagem final deve preservar sua proporção e sua moldura fixa; o runtime sobrepõe somente o símbolo de qualidade D/C/B/A/S.
 
-Preservar os arquivos originais; não recortar, esticar, recomprimir ou incorporar molduras/selos à ilustração. As artes de carta seguem o formato vertical 2:3, sem borda e sem nome/texto incorporado.
+Preservar os arquivos originais; não recortar, esticar ou recomprimir as cartas finais.

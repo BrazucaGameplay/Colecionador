@@ -1,5 +1,6 @@
 import { getMonsterDropTable } from '../../data/monsters/drop-tables.js';
 import { isWaifuQuality } from '../../data/waifus/classification.js';
+import { getWaifuDefinition } from '../../data/waifus/catalog.js';
 
 function randomUnit(random) {
   const value = Number(random());
@@ -31,6 +32,7 @@ export function rollMonsterDrops(speciesId, { random = Math.random } = {}) {
   for (const entry of table) {
     if (randomUnit(random) >= entry.chance) continue;
     if (entry.kind === 'waifu-card') {
+      if (!getWaifuDefinition(entry.waifuId)) throw new Error('Waifu sem cadastro no catálogo: ' + entry.waifuId);
       results.push(Object.freeze({
         kind: entry.kind, dropId: entry.id, waifuId: entry.waifuId,
         name: entry.name, quality: resolveWeightedQuality(entry.qualityWeights, random)
