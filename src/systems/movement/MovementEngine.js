@@ -28,7 +28,7 @@ export default class MovementEngine {
   setManualDestination(x, y) {
     if (this.paused) return false;
     const point = this.navigation.findWalkablePoint(x, y, this.actors.get(this.playerId)?.radius ?? 10);
-    if (!point) return false;
+    if (!point) { this.clearManualDestination(); return false; }
     const state = this.states.get(this.playerId);
     state.manual = true; state.failed = false; state.intentKey = ''; state.route.length = 0;
     return this.submitIntent(this.playerId, { kind: 'manual', x: point.x, y: point.y });
@@ -109,6 +109,6 @@ export default class MovementEngine {
   }
   destroy() {
     for (const actor of this.actors.values()) actor.actor?.setMoving(false);
-    this.actors.clear(); this.states.clear(); this.navigation = null; this.intents = null;
+    this.actors.clear(); this.states.clear(); this.navigation = null; this.intents?.destroy(); this.intents = null;
   }
 }
