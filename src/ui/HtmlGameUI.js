@@ -69,7 +69,7 @@ export default class HtmlGameUI {
       this.lastPortrait = portrait;
     }
     if (this.portraitButton.hidden !== !portrait) this.portraitButton.hidden = !portrait;
-    if (!portrait && !this.portraitFallback.hidden) this.portraitFallback.hidden = false;
+    if (!portrait && this.portraitFallback.hidden) this.portraitFallback.hidden = false;
     this.activePanel?.refresh?.();
   }
 
