@@ -650,7 +650,7 @@
   padding: 3px;
   border: 2px solid #f4d17d;
   border-radius: 50%;
-  background: conic-gradient(from -90deg, #fff0b0 0%, #d98c2d calc(var(--cooldown-progress, 1) * 100%), rgba(35,14,10,.96) calc(var(--cooldown-progress, 1) * 100%), rgba(35,14,10,.96) 100%);
+  background: conic-gradient(from -90deg, #fff0b0 0%, #d98c2d calc(var(--cooldown-progress, 1) * 1turn), rgba(35,14,10,.96) calc(var(--cooldown-progress, 1) * 100%), rgba(35,14,10,.96) 100%);
   box-shadow: 0 0 0 2px rgba(66,26,10,.9), 0 3px 10px rgba(0,0,0,.82), inset 0 0 8px rgba(255,225,153,.45);
 }
 .html-game-ui__auto-attack::before {
