@@ -324,3 +324,46 @@ test('inventário começa vazio e só revela detalhes e uso após selecionar ite
     ui.destroy();
   } finally { dom.restore(); }
 });
+
+
+test('inventário começa vazio e revela detalhes e botão de uso após selecionar item obtido', () => {
+  const dom = installFakeDom();
+  try {
+    let quantity = 0;
+    let used = null;
+    const slots = [{ slotId: 0, card: { instanceId: 'waifu-1', waifuId: 'slime', name: 'Waifu Slime' } }];
+    const game = {
+      skinManager: { getSelectedDefinition: () => ({ portrait: '' }) },
+      itemInventory: { getQuantity: id => id === 'rose' ? quantity : 0 },
+      waifuHouse: { getSlots: () => slots },
+      giveGiftToWaifu: (instanceId, itemId) => {
+        if (quantity < 1) return { changed: false };
+        quantity -= 1; used = { instanceId, itemId }; return { changed: true };
+      }
+    };
+    const scene = { scale: { width: 960, height: 540 }, scene: { get: () => game } };
+    const ui = new HtmlGameUI(scene);
+    ui.openPanel('inventory');
+    let list = findByClass(ui.activePanel.node, 'html-game-ui__inventory-list');
+    assert.equal(findByClass(list, 'html-game-ui__inventory-empty').textContent, 'Seu inventário está vazio.');
+    assert.equal(findByClass(list, 'html-game-ui__inventory-item'), null);
+
+    quantity = 1;
+    ui.activePanel.renderInventory();
+    list = findByClass(ui.activePanel.node, 'html-game-ui__inventory-list');
+    const rose = findByClass(list, 'html-game-ui__inventory-item');
+    assert.equal(rose.children[0].textContent, 'Rosa');
+    assert.equal(findByClass(list, 'html-game-ui__inventory-details').children.length, 1);
+    rose.click();
+
+    list = findByClass(ui.activePanel.node, 'html-game-ui__inventory-list');
+    assert.equal(findByClass(list, 'html-game-ui__inventory-detail-name').textContent, 'Rosa');
+    assert.match(findByClass(list, 'html-game-ui__inventory-item-description').textContent, /ganhe 1 de intimidade/);
+    findByClass(list, 'html-game-ui__inventory-use').click();
+    findByClass(list, 'html-game-ui__inventory-target').click();
+    assert.deepEqual(used, { instanceId: 'waifu-1', itemId: 'rose' });
+    assert.equal(quantity, 0);
+    assert.equal(findByClass(list, 'html-game-ui__inventory-empty').textContent, 'Seu inventário está vazio.');
+    ui.destroy();
+  } finally { dom.restore(); }
+});
