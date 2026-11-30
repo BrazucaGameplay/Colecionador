@@ -277,20 +277,65 @@ class HtmlPanel {
   buildInventory() {
     this.inventoryList = element('div', 'html-game-ui__inventory-list');
     this.content.append(this.inventoryList);
+    this.selectedInventoryItemId = null;
     this.renderInventory();
   }
 
   renderInventory() {
     if (!this.inventoryList) return;
     this.inventoryList.replaceChildren();
-    for (const item of Object.values(ITEM_CATALOG)) {
-      const quantity = this.game?.itemInventory?.getQuantity(item.id) || 0;
-      const row = element('section', 'html-game-ui__inventory-item');
-      row.append(element('div', 'html-game-ui__inventory-item-name', item.name),
-        element('div', 'html-game-ui__inventory-item-description', item.description),
-        element('div', 'html-game-ui__inventory-item-quantity', 'Quantidade: ' + quantity));
-      this.inventoryList.append(row);
+    const ownedItems = Object.values(ITEM_CATALOG)
+      .map(item => ({ item, quantity: this.game?.itemInventory?.getQuantity(item.id) || 0 }))
+      .filter(entry => entry.quantity > 0);
+    if (ownedItems.length === 0) {
+      this.inventoryList.append(element('div', 'html-game-ui__inventory-empty', 'Seu inventário está vazio.'));
+      return;
     }
+    const list = element('div', 'html-game-ui__inventory-items');
+    const details = element('section', 'html-game-ui__inventory-details');
+    for (const { item, quantity } of ownedItems) {
+      const selected = this.selectedInventoryItemId === item.id;
+      const row = element('button', 'html-game-ui__inventory-item' + (selected ? ' is-selected' : ''));
+      row.type = 'button';
+      row.setAttribute('aria-pressed', String(selected));
+      row.append(element('span', 'html-game-ui__inventory-item-name', item.name),
+        element('span', 'html-game-ui__inventory-item-quantity', '× ' + quantity));
+      row.addEventListener('click', () => { this.selectedInventoryItemId = item.id; this.renderInventory(); });
+      list.append(row);
+    }
+    this.inventoryList.append(list, details);
+    const selectedEntry = ownedItems.find(entry => entry.item.id === this.selectedInventoryItemId);
+    if (!selectedEntry) {
+      details.append(element('div', 'html-game-ui__inventory-hint', 'Toque em um item para ver os detalhes.'));
+      return;
+    }
+    const { item, quantity } = selectedEntry;
+    details.append(element('div', 'html-game-ui__inventory-detail-name', item.name),
+      element('div', 'html-game-ui__inventory-item-description', item.description),
+      element('div', 'html-game-ui__inventory-detail-quantity', 'Quantidade: ' + quantity),
+      imageButton('USAR', null, () => this.showInventoryItemTargets(item), 'html-game-ui__inventory-use'));
+  }
+
+  showInventoryItemTargets(item) {
+    const details = this.inventoryList?.querySelector('.html-game-ui__inventory-details');
+    if (!details) return;
+    details.querySelector('.html-game-ui__inventory-targets')?.remove();
+    const targets = element('div', 'html-game-ui__inventory-targets');
+    targets.append(element('div', 'html-game-ui__inventory-targets-title', 'Escolha uma waifu da Casa:'));
+    const occupied = (this.game?.waifuHouse?.getSlots?.() || []).filter(slot => slot?.card?.instanceId);
+    if (occupied.length === 0) {
+      targets.append(element('div', 'html-game-ui__inventory-hint', 'Adicione uma waifu à Casa antes de usar este presente.'));
+    } else {
+      for (const slot of occupied) {
+        const name = slot.card.name || WAIFU_CATALOG.find(card => card.id === slot.card.waifuId)?.name || 'Waifu';
+        targets.append(imageButton(name, null, () => {
+          const result = this.game?.giveGiftToWaifu?.(slot.card.instanceId, item.id);
+          if (result?.changed) { this.selectedInventoryItemId = null; this.renderInventory(); }
+          else targets.append(element('div', 'html-game-ui__inventory-hint', 'Não foi possível usar o presente.'));
+        }, 'html-game-ui__inventory-target'));
+      }
+    }
+    details.append(targets);
   }
 
   renderWaifuCollection() {
