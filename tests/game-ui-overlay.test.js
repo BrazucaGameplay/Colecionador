@@ -253,9 +253,8 @@ test('fluxo real Perfil → Equipamento → EQUIPAR → seleção → retorno li
     assert.equal(ui.activePanel.key, 'profile');
     assert.equal(ui.activePanel.page, 2);
 
-    findByClass(ui.activePanel.node, 'html-game-ui__panel-back').click();
-    findByClass(ui.activePanel.node, 'html-game-ui__panel-back').click();
-    findByClass(ui.activePanel.node, 'html-game-ui__panel-back').click();
+    assert.equal(findByClass(ui.activePanel.node, 'html-game-ui__panel-back'), null, 'nenhuma aba do Perfil exibe Voltar');
+    ui.closePanel();
     assert.equal(ui.activePanel, null);
     assert.equal(ui.isUiPointer(480, 270), false);
 
@@ -284,20 +283,16 @@ test('fluxo real Perfil → Equipamento → EQUIPAR → seleção → retorno li
 });
 
 
-test('inventário começa vazio e só revela detalhes e uso após selecionar item obtido', () => {
+test('inventário começa vazio e revela somente a descrição ao selecionar item obtido', () => {
   const dom = installFakeDom();
   try {
     let quantity = 0;
-    let used = null;
     const slots = [{ slotId: 0, card: { instanceId: 'waifu-1', waifuId: 'slime', name: 'Waifu Slime' } }];
     const game = {
       skinManager: { getSelectedDefinition: () => ({ portrait: '' }) },
       itemInventory: { getQuantity: id => id === 'rose' ? quantity : 0 },
       waifuHouse: { getSlots: () => slots },
-      giveGiftToWaifu: (instanceId, itemId) => {
-        if (quantity < 1) return { changed: false };
-        quantity -= 1; used = { instanceId, itemId }; return { changed: true };
-      }
+      giveGiftToWaifu: () => { throw new Error('Inventário não deve oferecer uso de presentes.'); }
     };
     const scene = { scale: { width: 960, height: 540 }, scene: { get: () => game } };
     const ui = new HtmlGameUI(scene);
@@ -317,14 +312,11 @@ test('inventário começa vazio e só revela detalhes e uso após selecionar ite
     rose.click();
 
     list = findByClass(ui.activePanel.node, 'html-game-ui__inventory-list');
-    assert.equal(findByClass(list, 'html-game-ui__inventory-detail-icon').textContent, '🌹');
-    assert.equal(findByClass(list, 'html-game-ui__inventory-detail-quantity').textContent, '1');
+    assert.equal(findByClass(list, 'html-game-ui__inventory-details').children.length, 1);
     assert.match(findByClass(list, 'html-game-ui__inventory-item-description').textContent, /ganhe 1 de intimidade/);
-    findByClass(list, 'html-game-ui__inventory-use').click();
-    findByClass(list, 'html-game-ui__inventory-target').click();
-    assert.deepEqual(used, { instanceId: 'waifu-1', itemId: 'rose' });
-    assert.equal(quantity, 0);
-    assert.equal(findByClass(list, 'html-game-ui__inventory-empty').textContent, 'Seu inventário está vazio.');
+    assert.equal(findByClass(list, 'html-game-ui__inventory-use'), null);
+    assert.equal(findByClass(list, 'html-game-ui__inventory-target'), null);
+    assert.equal(quantity, 1);
     ui.destroy();
   } finally { dom.restore(); }
 });

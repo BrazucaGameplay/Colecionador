@@ -176,14 +176,14 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
     assert.equal(originalButton.getAttribute('aria-label'), 'Transformação Slime: Desligado');
     assert.equal(findByClass(ui.root, 'html-game-ui__hud-ability'), null, 'não existe botão de transformação na HUD');
     const returnedProfile = ui.activePanel;
-    findByClass(returnedProfile.node, 'html-game-ui__panel-back').click();
-    assert.equal(returnedProfile.page, 1, 'o botão Voltar retorna à página anterior');
+    assert.equal(findByClass(returnedProfile.node, 'html-game-ui__panel-back'), null, 'o Perfil não possui botão Voltar');
     returnedProfile.content.dispatch('pointerdown', { pointerType: 'touch', clientX: 220, clientY: 220 });
     returnedProfile.content.dispatch('pointerup', { pointerType: 'touch', clientX: 320, clientY: 220 });
     assert.equal(returnedProfile.page, 0, 'arrastar para a direita retorna de Status a Personagem');
     assert.equal(findByClass(returnedProfile.node, 'html-game-ui__close'), null, 'o Perfil não deve exibir botão X/Sair');
-    findByClass(returnedProfile.node, 'html-game-ui__panel-back').click();
-    assert.equal(ui.activePanel, null, 'Voltar na primeira tela retorna ao jogo');
+    assert.equal(findByClass(returnedProfile.node, 'html-game-ui__panel-back'), null, 'nenhuma página do Perfil exibe Voltar');
+    ui.closePanel();
+    assert.equal(ui.activePanel, null, 'o teste fecha o painel ao concluir a navegação');
     assert.equal(dom.root.querySelector('.html-game-ui__shade'), null);
     ui.destroy();
     assert.equal(dom.root.children.length, 0);
