@@ -62,7 +62,7 @@ export default class Game extends Phaser.Scene {
       }
     });
 
-    this.waifuIntimacy = new WaifuIntimacyManager({ collection: this.waifuCollection, progress: this.savedProgress.waifuIntimacy, onChange: () => this.persistProgress() });
+    this.waifuIntimacy = new WaifuIntimacyManager({ collection: this.waifuCollection, progress: this.savedProgress.waifuIntimacy, onChange: () => { this.waifuAbilities?.applyPassiveModifiers(); this.persistProgress(); } });
     this.itemInventory = new ItemInventoryManager({ items: this.savedProgress.inventoryItems, onChange: () => this.persistProgress() });
 
     this.worldBootstrap = new WorldBootstrap(this);
@@ -90,6 +90,7 @@ export default class Game extends Phaser.Scene {
     });
     this.waifuAbilities = new WaifuAbilitySystem({
       equipment: this.waifuEquipment,
+      getIntimacyLevel: instanceId => this.waifuIntimacy?.getProgress(instanceId)?.level || 1,
       activeSkinIds: this.savedProgress.activeWaifuSkinIds || this.savedProgress.activeWaifuAbilityIds,
       onProjectile: payload => this.launchWaifuProjectile(payload),
       onSkinChange: ({ skinId }) => this.skinManager.selectSkin(skinId),

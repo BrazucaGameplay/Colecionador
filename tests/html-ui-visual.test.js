@@ -519,3 +519,13 @@ test('a Casa não repete a qualidade em texto: o símbolo é seu único indicado
   assert.doesNotMatch(source, /element\('span', '', 'Qualidade '/);
   assert.match(source, /'Nível ' \+ \(slot\.card\.level \|\| 1\)/);
 });
+
+
+test('detalhes da carta na Casa exibem valores-base e bônus de intimidade em campos separados', () => {
+ const source=readFileSync(new URL('../src/ui/HtmlGameUI.js',import.meta.url),'utf8');
+ const css=readFileSync(new URL('../src/ui/styles/html-game-ui.css',import.meta.url),'utf8');
+ assert.match(source,/html-game-ui__house-action-skills/);assert.match(source,/html-game-ui__house-action-skill-base/);
+ assert.match(source,/html-game-ui__house-action-skill-bonus/);
+ assert.match(source,/getIntimacyScaledValue\(ability\.damage, ability\.intimacyDamagePerLevel, intimacy\.level\)/);
+ assert.match(css,/html-game-ui__house-action-skill-bonus[\s\S]*?color:\s*#65D9FF/);
+});

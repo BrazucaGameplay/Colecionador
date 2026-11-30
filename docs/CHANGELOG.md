@@ -1,3 +1,10 @@
+## 2.20.8 — atributos e habilidades escalados por intimidade
+- A janela de detalhes da carta na Casa apresenta descrição da habilidade ativa e passivas, com valores-base e bônus de intimidade separados.
+- Valores-base em dourado e bônus em azul-claro; no nível 1 os bônus são zero.
+- Donzela Slime: +1 dano, +5 vida máxima e +0,5 defesa por nível de intimidade acima do nível 1.
+- Os bônus são aplicados ao combate e às estatísticas efetivas; subir intimidade recalcula passivas equipadas sem alterar atributos permanentes.
+- Versão PATCH: 2.20.7 → 2.20.8.
+
 ## 2.20.7 — Intimidade acompanha a instância da carta
 - A carta equipada agora lê e exibe o nível de intimidade salvo para seu próprio `instanceId`, em vez de usar o padrão visual Nv. 1.
 - A assinatura de atualização do equipamento considera nível e experiência, atualizando a arte quando a intimidade progride.

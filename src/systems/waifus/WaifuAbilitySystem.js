@@ -1,7 +1,7 @@
 import { getWaifuDefinition } from '../../data/waifus/catalog.js';
 import { DEFAULT_CHARACTER_SKIN } from '../../data/characters/CharacterSkinCatalog.js';
 
-export function aggregatePassiveAbilities(equippedCards, resolveDefinition = getWaifuDefinition) {
+export function aggregatePassiveAbilities(equippedCards, resolveDefinition = getWaifuDefinition, resolveIntimacyLevel = () => 1) {
   const modifiers = {};
   for (const card of equippedCards || []) {
     const definition = resolveDefinition(card.waifuId);
@@ -9,7 +9,8 @@ export function aggregatePassiveAbilities(equippedCards, resolveDefinition = get
     for (const passive of definition?.passiveAbilities || []) {
       const effect = passive.effect;
       if (!effect || !Number.isFinite(effect.value)) continue;
-      const value = effect.value + (Number(effect.perLevel) || 0) * (level - 1);
+      const intimacyLevel = Math.max(1, Math.floor(Number(resolveIntimacyLevel(card.instanceId, card)) || 1));
+      const value = effect.value + (Number(effect.perLevel) || 0) * (level - 1) + (Number(effect.intimacyPerLevel) || 0) * (intimacyLevel - 1);
       const entry = modifiers[effect.stat] ||= { flat: 0, percent: 0 };
       if (effect.mode === 'flat' || effect.mode === 'percent') entry[effect.mode] += value;
     }
@@ -19,9 +20,9 @@ export function aggregatePassiveAbilities(equippedCards, resolveDefinition = get
 
 /** Coordena a habilidade automática, passivas e skin concedidas pelas cartas equipadas. */
 export default class WaifuAbilitySystem {
-  constructor({ equipment, onProjectile = () => {}, onSkinChange = () => {}, onStateChange = () => {}, onPassiveChange = () => {}, canToggle = () => true, activeManualAbilityIds = [], activeSkinIds = null } = {}) {
+  constructor({ equipment, onProjectile = () => {}, onSkinChange = () => {}, onStateChange = () => {}, onPassiveChange = () => {}, canToggle = () => true, getIntimacyLevel = () => 1, activeManualAbilityIds = [], activeSkinIds = null } = {}) {
     this.equipment = equipment; this.onProjectile = onProjectile; this.onSkinChange = onSkinChange;
-    this.onStateChange = onStateChange; this.onPassiveChange = onPassiveChange; this.canToggle = canToggle;
+    this.onStateChange = onStateChange; this.onPassiveChange = onPassiveChange; this.canToggle = canToggle; this.getIntimacyLevel = getIntimacyLevel;
     this.nextActivationAt = new Map();
     this.activeSkinIds = new Set(Array.isArray(activeSkinIds) ? activeSkinIds : activeManualAbilityIds);
     this.appearanceSyncPending = false; this.lastAppearanceRetryAt = -500; this.destroyed = false;
@@ -71,7 +72,7 @@ export default class WaifuAbilitySystem {
       ? { changed: true, active: result.active, abilityId: id, skinId: result.appliedSkinId }
       : { changed: false, active: result.active, ...(result.skinId ? { skinId: result.skinId } : {}), reason: result.reason };
   }
-  getPassiveModifiers() { return aggregatePassiveAbilities(this.equipment?.getEquipped?.() || []); }
+  getPassiveModifiers() { return aggregatePassiveAbilities(this.equipment?.getEquipped?.() || [], getWaifuDefinition, this.getIntimacyLevel); }
   applyPassiveModifiers() { const modifiers = this.getPassiveModifiers(); this.onPassiveChange?.(modifiers); return modifiers; }
   reconcileEquipment() {
     if (this.destroyed) return { changed: false, synchronized: false, reason: 'destroyed' };
@@ -101,7 +102,10 @@ export default class WaifuAbilitySystem {
     if (this.destroyed || !target?.alive || !this.equipment) return [];
     const activated = [];
     for (const card of this.equipment.getEquipped()) {
-      const ability = getWaifuDefinition(card.waifuId)?.activeAbility; if (!ability) continue;
+      const baseAbility = getWaifuDefinition(card.waifuId)?.activeAbility; if (!baseAbility) continue;
+      const intimacyLevel = Math.max(1, Math.floor(Number(this.getIntimacyLevel(card.instanceId, card)) || 1));
+      const intimacyBonus = (Number(baseAbility.intimacyDamagePerLevel) || 0) * (intimacyLevel - 1);
+      const ability = { ...baseAbility, baseDamage: baseAbility.damage, intimacyBonus, damage: baseAbility.damage + intimacyBonus };
       const key = card.instanceId; if (now < (this.nextActivationAt.get(key) || 0)) continue;
       const launched = this.onProjectile({ card, ability, target, now });
       if (launched === false) continue;
@@ -112,6 +116,6 @@ export default class WaifuAbilitySystem {
   }
   destroy() {
     this.destroyed = true; this.nextActivationAt.clear(); this.activeSkinIds.clear(); this.equipment = null;
-    this.onProjectile = null; this.onSkinChange = null; this.onStateChange = null; this.onPassiveChange = null; this.canToggle = null;
+    this.onProjectile = null; this.onSkinChange = null; this.onStateChange = null; this.onPassiveChange = null; this.canToggle = null; this.getIntimacyLevel = null;
   }
 }

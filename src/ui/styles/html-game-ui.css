@@ -2809,3 +2809,16 @@
   font-size: clamp(8px, 2vw, 10px);
   text-align: center;
 }
+
+
+/* Detalhes da carta na Casa: valores-base dourados e bônus de intimidade em azul. */
+.html-game-ui__panel--waifus .html-game-ui__house-action-summary { align-items: start; }
+.html-game-ui__panel--waifus .html-game-ui__house-action-details { max-height: min(42vh,360px); overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; }
+.html-game-ui__panel--waifus .html-game-ui__house-action-skills { display:flex; flex-direction:column; gap:9px; width:100%; padding-top:5px; }
+.html-game-ui__panel--waifus .html-game-ui__house-action-skill { display:flex; flex-direction:column; gap:2px; width:100%; padding:5px 6px; border:1px solid rgba(219,177,111,.32); border-radius:5px; background:rgba(28,8,8,.32); }
+.html-game-ui__panel--waifus .html-game-ui__house-action-skill-name { color:#F5D58A; font-family:"Almendra",Georgia,serif; font-weight:700; font-size:clamp(12px,3vw,15px); }
+.html-game-ui__panel--waifus .html-game-ui__house-action-skill-description,
+.html-game-ui__panel--waifus .html-game-ui__house-action-skill-meta { margin:0; color:#E8DCC8; font-size:clamp(11px,2.65vw,13px); line-height:1.2; }
+.html-game-ui__panel--waifus .html-game-ui__house-action-skill-value { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px; color:#F5D58A; font-size:clamp(12px,2.9vw,14px); font-weight:700; font-variant-numeric:tabular-nums; }
+.html-game-ui__panel--waifus .html-game-ui__house-action-skill-plus { color:#F5D58A; }
+.html-game-ui__panel--waifus .html-game-ui__house-action-skill-bonus { color:#65D9FF; text-shadow:0 0 5px rgba(40,170,255,.3); }

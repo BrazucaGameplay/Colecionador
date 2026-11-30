@@ -8,7 +8,7 @@ import { DERIVED_STAT_LABELS } from '../data/player/PlayerAttributeConfig.js';
 
 const BASE = import.meta.env?.BASE_URL ?? '/';
 const asset = path => BASE + path;
-import { WAIFU_CATALOG } from '../data/waifus/catalog.js';
+import { WAIFU_CATALOG, getIntimacyScaledValue } from '../data/waifus/catalog.js';
 import { createWaifuCardArt } from '../rendering/cards/WaifuCardLayers.js';
 import { ITEM_CATALOG } from '../data/items/catalog.js';
 const WAIFU_CARD_ASSETS = Object.freeze(Object.fromEntries(WAIFU_CATALOG.map(card => [card.id, card.cardAsset])));
@@ -452,8 +452,30 @@ class HtmlPanel {
       cardCell.append(art.node);
     }
     const details = element('div', 'html-game-ui__house-action-details');
+    const intimacy = this.game.waifuIntimacy?.getProgress(slot.card.instanceId) || { level: 1 };
     details.append(element('div', 'html-game-ui__house-action-name', slot.card.name || definition?.name || 'Waifu'),
-      element('div', 'html-game-ui__house-action-quality', 'Nível ' + (slot.card.level || 1)));
+      element('div', 'html-game-ui__house-action-quality', 'Nível ' + (slot.card.level || 1) + ' · Intimidade Nv. ' + intimacy.level));
+    const skills = element('div', 'html-game-ui__house-action-skills');
+    const appendSkill = ({ name, description, statLabel, base, bonus }) => {
+      const item = element('section', 'html-game-ui__house-action-skill');
+      item.append(element('div', 'html-game-ui__house-action-skill-name', name), element('p', 'html-game-ui__house-action-skill-description', description));
+      if (statLabel) {
+        const value = element('div', 'html-game-ui__house-action-skill-value');
+        value.append(element('span', 'html-game-ui__house-action-skill-label', statLabel + ': '), element('span', 'html-game-ui__house-action-skill-base', String(base)), element('span', 'html-game-ui__house-action-skill-plus', ' + '), element('span', 'html-game-ui__house-action-skill-bonus', String(bonus)));
+        item.append(value);
+      }
+      skills.append(item);
+    };
+    if (definition?.activeAbility) {
+      const ability = definition.activeAbility, damage = getIntimacyScaledValue(ability.damage, ability.intimacyDamagePerLevel, intimacy.level);
+      appendSkill({ name: ability.name, description: ability.description, statLabel: 'Dano', base: damage.base, bonus: '+' + damage.bonus });
+      skills.children.at(-1).append(element('div', 'html-game-ui__house-action-skill-meta', 'Recarga: ' + (ability.cooldownMs / 1000) + ' s · Energia: ' + ability.energyCost));
+    }
+    for (const passive of definition?.passiveAbilities || []) {
+      const effect = passive.effect || {}, scaled = getIntimacyScaledValue(effect.value, effect.intimacyPerLevel, intimacy.level);
+      appendSkill({ name: passive.name, description: passive.description, statLabel: passive.valueDescription || effect.stat, base: '+' + scaled.base, bonus: '+' + scaled.bonus });
+    }
+    details.append(skills);
     summary.append(cardCell, details);
     this.houseHost.append(summary);
     const buttons = element('div', 'html-game-ui__house-action-buttons');

@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { WAIFU_CATALOG, validateWaifuDefinition } from '../src/data/waifus/catalog.js';
 import { WAIFU_QUALITIES } from '../src/data/waifus/classification.js';
-import { aggregatePassiveAbilities } from '../src/systems/waifus/WaifuAbilitySystem.js';
+import { aggregatePassiveAbilities, default as WaifuAbilitySystem } from '../src/systems/waifus/WaifuAbilitySystem.js';
+import { getIntimacyScaledValue } from '../src/data/waifus/catalog.js';
 import Player from '../src/entities/Player.js';
 
 test('Donzela Slime segue o contrato de uma habilidade, até cinco passivas e uma skin', () => {
@@ -13,9 +14,10 @@ test('Donzela Slime segue o contrato de uma habilidade, até cinco passivas e um
   assert.deepEqual(slime.passiveAbilities.map(item => [item.effect.stat,item.effect.mode,item.effect.value]), [['maxHealth','flat',100],['defense','flat',5]]);
   assert.equal(slime.activeAbility.id, 'blue-slime-projectile');
   assert.deepEqual({damage:slime.activeAbility.damage,cooldownMs:slime.activeAbility.cooldownMs,energyCost:slime.activeAbility.energyCost}, {damage:10,cooldownMs:10000,energyCost:10});
-  assert.equal(slime.activeAbility.description, 'Dano: 10 | Recarga: 10 s | Energia: 10');
-  assert.equal(slime.passiveAbilities[0].description, 'Vida máxima: +100');
-  assert.equal(slime.passiveAbilities[1].description, 'Defesa: +5');
+  assert.equal(slime.activeAbility.damage, 10);
+  assert.equal(slime.activeAbility.intimacyDamagePerLevel, 1);
+  assert.equal(slime.passiveAbilities[0].effect.intimacyPerLevel, 5);
+  assert.equal(slime.passiveAbilities[1].effect.intimacyPerLevel, 0.5);
   assert.equal(slime.skin.id, 'slime-skin-transformation');
   const six = Array.from({length:6},(_,i)=>({id:String(i),name:'P',effect:{stat:'attack',mode:'flat',value:1}}));
   assert.equal(validateWaifuDefinition({id:'invalid',passiveAbilities:six}), false);
@@ -97,4 +99,24 @@ test('a arte waifu recebe inscrição de nome e intimidade dentro da própria ca
   assert.ok(source.includes("level.textContent = 'Intimidade Nv. ' + intimacyLevel;"));
   assert.ok(css.includes('.html-game-ui__waifu-card-inscription {'));
   assert.ok(css.includes('position: absolute; z-index: 2; left: 8%; right: 8%; bottom: 2.2%; height: 13.2%;'));
+});
+
+
+test('bônus de intimidade da Donzela Slime escala a partir do nível 2', () => {
+  assert.deepEqual(getIntimacyScaledValue(10,1,16),{base:10,bonus:15,total:25});
+  assert.deepEqual(getIntimacyScaledValue(100,5,16),{base:100,bonus:75,total:175});
+  assert.deepEqual(getIntimacyScaledValue(5,.5,16),{base:5,bonus:7.5,total:12.5});
+  assert.deepEqual(getIntimacyScaledValue(10,1,1),{base:10,bonus:0,total:10});
+});
+test('intimidade aumenta as passivas reais das cartas equipadas', () => {
+  const modifiers=aggregatePassiveAbilities([{instanceId:'slime-16',waifuId:'slime-maiden',level:1}],undefined,id=>id==='slime-16'?16:1);
+  assert.deepEqual(modifiers,{maxHealth:{flat:175,percent:0},defense:{flat:12.5,percent:0}});
+  const player=new Player();player.setWaifuPassiveModifiers(modifiers);
+  assert.equal(player.stats.maxHealth,275);assert.equal(player.stats.defense,12.5);
+});
+test('habilidade ativa aplica o bônus de dano da intimidade no disparo', () => {
+  const card={instanceId:'slime-16',waifuId:'slime-maiden'};let launched;
+  const system=new WaifuAbilitySystem({equipment:{getEquipped:()=>[card]},getIntimacyLevel:()=>16,onProjectile:payload=>{launched=payload;return true;}});
+  assert.equal(system.tryActivate({id:'target',alive:true},0).length,1);
+  assert.equal(launched.ability.baseDamage,10);assert.equal(launched.ability.intimacyBonus,15);assert.equal(launched.ability.damage,25);system.destroy();
 });

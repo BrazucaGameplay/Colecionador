@@ -6,10 +6,10 @@ export const WAIFU_CATALOG = Object.freeze([
     cardDisplayName: 'Waifu Slime',
     cardAsset: 'assets/cards/waifus/card_slime.webp',
     description: 'Uma criatura gelatinosa que aprendeu a assumir uma forma humanoide. Sua resistência incomum protege quem a equipa, enquanto sua gosma azul atinge os inimigos à distância.',
-    activeAbility: Object.freeze({ id: 'blue-slime-projectile', name: 'Gosma Azul', description: 'Dano: 10 | Recarga: 10 s | Energia: 10', kind: 'projectile', damage: 10, cooldownMs: 10000, energyCost: 10, projectileSpeed: 520 }),
+    activeAbility: Object.freeze({ id: 'blue-slime-projectile', name: 'Gosma Azul', description: 'Dispara um projétil de gosma azul contra o inimigo.', damage: 10, intimacyDamagePerLevel: 1, cooldownMs: 10000, energyCost: 10, projectileSpeed: 520 }),
     passiveAbilities: Object.freeze([
-      Object.freeze({ id: 'slime-vitality', name: 'Vitalidade Gelatinosa', description: 'Vida máxima: +100', effect: Object.freeze({ stat: 'maxHealth', mode: 'flat', value: 100 }) }),
-      Object.freeze({ id: 'slime-natural-defense', name: 'Defesa Natural', description: 'Defesa: +5', effect: Object.freeze({ stat: 'defense', mode: 'flat', value: 5 }) })
+      Object.freeze({ id: 'slime-vitality', name: 'Vitalidade Gelatinosa', description: 'A constituição gelatinosa aumenta a resistência e a vida máxima.', valueDescription: 'Vida máxima', effect: Object.freeze({ stat: 'maxHealth', mode: 'flat', value: 100, intimacyPerLevel: 5 }) }),
+      Object.freeze({ id: 'slime-natural-defense', name: 'Defesa Natural', description: 'A camada gelatinosa reforça a defesa contra ataques.', valueDescription: 'Defesa', effect: Object.freeze({ stat: 'defense', mode: 'flat', value: 5, intimacyPerLevel: 0.5 }) })
     ]),
     skin: Object.freeze({ id: 'slime-skin-transformation', name: 'Transformação Slime', description: 'Alterna manualmente entre a aparência básica e a Skin 2.', skinId: 'skin_2' })
   })
@@ -31,3 +31,9 @@ export function validateWaifuDefinition(definition) {
   return true;
 }
 export function getWaifuDefinition(id) { return WAIFU_CATALOG.find(entry => entry.id === id) || null; }
+export function getIntimacyScaledValue(base, perLevel, intimacyLevel = 1) {
+  const value = Number(base) || 0, increment = Number(perLevel) || 0;
+  const level = Math.max(1, Math.floor(Number(intimacyLevel) || 1));
+  const bonus = increment * (level - 1);
+  return { base: value, bonus, total: value + bonus };
+}
