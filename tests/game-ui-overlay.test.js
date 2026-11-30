@@ -53,7 +53,7 @@ test('perfil usa os controles globais e navega lateralmente por personagem, stat
     const ui = new HtmlGameUI(scene);
     ui.openPanel('profile');
     const panel = ui.activePanel;
-    assert.ok(findByClass(panel.node, 'html-game-ui__panel-back'), 'a primeira tela mantém o botão voltar');
+    assert.equal(findByClass(panel.node, 'html-game-ui__panel-back'), null, 'nenhuma aba do Perfil exibe botão voltar');
     assert.equal(findByClass(panel.node, 'html-game-ui__close'), null, 'o perfil não deve exibir botão X/sair');
     assert.equal(findByClass(panel.node, 'html-game-ui__profile-controls'), null);
     const swipeHints = findByClass(panel.node, 'html-game-ui__swipe-hints');
@@ -76,8 +76,7 @@ test('perfil usa os controles globais e navega lateralmente por personagem, stat
     panel.content.dispatch('pointerdown', { pointerType: 'touch', clientX: 200, clientY: 220 });
     panel.content.dispatch('pointerup', { pointerType: 'touch', clientX: 300, clientY: 220 });
     assert.equal(panel.page, 0, 'arrastar novamente para a direita deve retornar à página Personagem');
-    findByClass(panel.node, 'html-game-ui__panel-back').click();
-    assert.equal(ui.activePanel, null, 'o botão voltar na primeira tela deve sair do perfil e retornar ao jogo');
+    assert.equal(findByClass(panel.node, 'html-game-ui__panel-back'), null, 'o Perfil permanece sem botão voltar após navegar pelas abas');
     ui.destroy();
   } finally {
     dom.restore();

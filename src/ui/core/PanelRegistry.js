@@ -6,8 +6,7 @@ const definitions = {
     label: 'Perfil do personagem',
     className: 'html-game-ui__panel--vertical',
     frameAsset: asset('assets/ui/panels/Painel_1440x2160.webp'),
-    closeable: false,
-    backable: true
+    closeable: false
   },
   menu: {
     label: 'Menu principal',

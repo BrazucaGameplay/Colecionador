@@ -587,7 +587,8 @@ test('inventário mostra apenas rosa e quantidade até selecionar o item; detalh
     const details = findByClass(panel.inventoryList, 'html-game-ui__inventory-details');
     assert.ok(details);
     assert.equal(findByClass(details, 'html-game-ui__inventory-item-description').textContent, 'Dê de presente a uma waifu e ganhe 1 de intimidade.');
-    assert.ok(findByClass(details, 'html-game-ui__inventory-use'));
+    assert.equal(findByClass(details, 'html-game-ui__inventory-use'), null);
+    assert.equal(details.children.length, 1, 'detalhes exibem somente a descrição');
     findByClass(panel.inventoryList, 'html-game-ui__inventory-item').click();
     assert.equal(findByClass(panel.inventoryList, 'html-game-ui__inventory-details'), null);
     ui.openPanel('waifus');

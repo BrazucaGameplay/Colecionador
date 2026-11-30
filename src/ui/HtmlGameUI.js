@@ -7,6 +7,7 @@ import { STAT_UPGRADES } from '../entities/Player.js';
 import { DERIVED_STAT_LABELS } from '../data/player/PlayerAttributeConfig.js';
 
 const BASE = import.meta.env?.BASE_URL ?? '/';
+const HUD_PORTRAIT_DROP = 10;
 const asset = path => BASE + path;
 import { WAIFU_CATALOG, getIntimacyScaledValue } from '../data/waifus/catalog.js';
 import { createWaifuCardArt } from '../rendering/cards/WaifuCardLayers.js';
@@ -130,7 +131,7 @@ export default class HtmlGameUI {
     const width = this.scene.scale.width;
     const barWidth = Math.min(220, width * 0.58);
     const barHeight = barWidth * 201 / 600;
-    this.portraitButton.style.bottom = Math.max(0, barHeight + 12) + 'px';
+    this.portraitButton.style.bottom = Math.max(0, barHeight + 12 - HUD_PORTRAIT_DROP) + 'px';
   }
 
   isUiPointer(x, y) {
@@ -140,7 +141,7 @@ export default class HtmlGameUI {
     const height = this.scene.scale.height;
     const barWidth = Math.min(220, width * 0.58);
     const barHeight = barWidth * 201 / 600;
-    const centerY = height - barHeight - 6 - 54;
+    const centerY = height - barHeight - 6 - 54 + HUD_PORTRAIT_DROP;
     if (Math.abs(x - width / 2) <= 40 && Math.abs(y - centerY) <= 52) return true;
     return false;
   }
@@ -312,33 +313,8 @@ class HtmlPanel {
     if (!selectedEntry) return;
     const details = element('section', 'html-game-ui__inventory-details');
     const { item, quantity } = selectedEntry;
-    details.append(element('div', 'html-game-ui__inventory-detail-icon', item.id === 'rose' ? '🌹' : '📦'),
-      element('div', 'html-game-ui__inventory-detail-quantity', String(quantity)),
-      element('div', 'html-game-ui__inventory-item-description', item.description),
-      imageButton('USAR', null, () => this.showInventoryItemTargets(item), 'html-game-ui__inventory-use'));
+    details.append(element('div', 'html-game-ui__inventory-item-description', item.description));
     this.inventoryList.append(details);
-  }
-
-  showInventoryItemTargets(item) {
-    const details = this.inventoryList?.querySelector('.html-game-ui__inventory-details');
-    if (!details) return;
-    details.querySelector('.html-game-ui__inventory-targets')?.remove();
-    const targets = element('div', 'html-game-ui__inventory-targets');
-    targets.append(element('div', 'html-game-ui__inventory-targets-title', 'Escolha uma waifu da Casa:'));
-    const occupied = (this.game?.waifuHouse?.getSlots?.() || []).filter(slot => slot?.card?.instanceId);
-    if (occupied.length === 0) {
-      targets.append(element('div', 'html-game-ui__inventory-hint', 'Adicione uma waifu à Casa antes de usar este presente.'));
-    } else {
-      for (const slot of occupied) {
-        const name = slot.card.name || WAIFU_CATALOG.find(card => card.id === slot.card.waifuId)?.name || 'Waifu';
-        targets.append(imageButton(name, null, () => {
-          const result = this.game?.giveGiftToWaifu?.(slot.card.instanceId, item.id);
-          if (result?.changed) { this.selectedInventoryItemId = null; this.renderInventory(); }
-          else targets.append(element('div', 'html-game-ui__inventory-hint', 'Não foi possível usar o presente.'));
-        }, 'html-game-ui__inventory-target'));
-      }
-    }
-    details.append(targets);
   }
 
   renderWaifuCollection() {

@@ -2765,7 +2765,7 @@
 .html-game-ui__inventory-detail-quantity { text-align:center; }
 .html-game-ui__inventory-details { display:flex; flex-direction:column; align-items:center; gap:9px; width:min(100%,360px); min-width:0; padding:8px 4px; border:0; border-radius:0; background:transparent; text-align:center; }
 .html-game-ui__inventory-item-description { color:#F4E5D0; font-size:clamp(12px,2.9vw,15px); line-height:1.4; }
-.html-game-ui__inventory-use,.html-game-ui__inventory-target { min-height:38px; padding:7px; border:1px solid rgba(220,177,105,.7); border-radius:6px; background:linear-gradient(180deg,rgba(125,48,25,.95),rgba(54,13,12,.98)); color:#FFE7B4; font-weight:700; }
+
 .html-game-ui__inventory-targets { display:flex; flex-direction:column; gap:7px; padding-top:7px; border-top:1px solid rgba(220,177,105,.35); }
 .html-game-ui__inventory-targets-title { color:#F5D58A; font-size:clamp(12px,2.8vw,15px); }
 .html-game-ui__inventory-hint,.html-game-ui__inventory-empty { color:#E8DCC8; font-size:clamp(12px,2.9vw,15px); line-height:1.4; }
@@ -2827,4 +2827,4 @@
 .html-game-ui__intimacy-rose { display:flex; align-items:center; justify-content:center; gap:10px; padding:2px 0 6px; }
 .html-game-ui__intimacy-rose-icon { font-family:system-ui,sans-serif; font-size:clamp(28px,8vw,40px); line-height:1; }
 .html-game-ui__intimacy-rose-count { color:#E9C47E; font-size:clamp(14px,3.2vw,17px); font-weight:700; }
-.html-game-ui__intimacy-use { min-height:42px; padding:8px 22px; border:1px solid rgba(220,177,105,.75); border-radius:7px; background:linear-gradient(180deg,rgba(125,48,25,.95),rgba(54,13,12,.98)); color:#FFE7B4; font-weight:700; }
+

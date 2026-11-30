@@ -1,3 +1,9 @@
+## 2.20.11 — ajuste do retrato HUD e navegação do Perfil
+- Retrato do personagem no HUD deslocado 10 px para baixo, com a área de toque acompanhando a nova posição; preservado espaço mínimo em relação à barra de Vida.
+- Removida a seta Voltar do Perfil em todas as páginas; a navegação entre Personagem, Status e Cartas Equipadas continua sendo feita por gesto lateral.
+- Inventário: seleção da rosa exibe somente sua descrição; removidos o botão USAR e o fluxo de seleção de waifu iniciado pelo inventário. O presente continua disponível na Casa.
+- Versão PATCH: 2.20.10 → 2.20.11.
+
 ## 2.20.10 — simplificação do inventário, intimidade e navegação
 - Inventário: lista inicial mostra somente a rosa e sua quantidade, sem caixas ou texto auxiliar; tocar na rosa abre descrição e botão USAR, e tocar novamente recolhe os detalhes.
 - Intimidade: removida a mecânica INTERAGIR e seus dados/contador do gerenciador; o progresso continua sendo obtido por presentes.
