@@ -93,7 +93,11 @@ export default class MovementEngine {
           const canY = this.navigation.isWalkable(actor.x, nextY, radius);
           if (canX && !canY && isWithinZone(nextX, actor.y, zone, zoneRadius)) actor.setPosition(nextX, actor.y);
           else if (canY && !canX && isWithinZone(actor.x, nextY, zone, zoneRadius)) actor.setPosition(actor.x, nextY);
-          else { state.route.length = 0; state.destination = null; state.failed = true; state.intentKey = key; break; }
+          else {
+            state.route.length = 0; state.destination = null; state.failed = true; state.intentKey = key;
+            if (id === this.playerId && intent.kind === 'manual') this.clearManualDestination();
+            break;
+          }
         } else actor.setPosition(nextX, nextY);
         directionX = nx; directionY = ny; remaining -= step;
         if (step < distance) break;
