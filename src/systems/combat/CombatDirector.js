@@ -9,7 +9,10 @@ export default class CombatDirector {
   selectTarget(now) {
     let chosen = null, best = this.detectionRange * this.detectionRange;
     for (const target of this.getTargets() || []) {
-      if (!target?.alive || (this.unreachable.get(target.id) || 0) > now) continue;
+      if (!target?.alive) continue;
+      const blockedUntil = this.unreachable.get(target.id) || 0;
+      if (blockedUntil > now) continue;
+      if (blockedUntil) this.unreachable.delete(target.id);
       const dx = target.x - this.player.x, dy = target.y - this.player.y, distance = dx * dx + dy * dy;
       if (distance <= best) { chosen = target; best = distance; }
     }
