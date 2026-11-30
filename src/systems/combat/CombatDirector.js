@@ -26,6 +26,12 @@ export default class CombatDirector {
       this.nextSelectionAt = now + this.selectionInterval;
     }
     if (!this.target) { this.intents.clear('player'); return; }
+    if (this.movement.hasFailedIntent?.('player')) {
+      this.markUnreachable(this.target.id, now);
+      this.target = null; this.targetId = null; this.intents.clear('player');
+      this.nextSelectionAt = now;
+      return;
+    }
     const dx = this.target.x - this.player.x, dy = this.target.y - this.player.y;
     const distance = Math.hypot(dx, dy);
     this.player.setFacing(dx, dy);
