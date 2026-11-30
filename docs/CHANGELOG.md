@@ -4,7 +4,7 @@
 - Unifica a movimentação do jogador e dos monstros em um motor cinemático com navegação A*.
 - Separa direção de combate, resolução de ataques, IA de monstros e sincronização visual.
 - Remove os sistemas antigos de movimento, combate e perseguição; o corpo Arcade do jogador deixa de controlar sua posição.
-- Atualiza os testes para os novos contratos. Execução dos testes, build, CI, publicação e validação Android ainda pendentes nesta branch.
+- Atualiza os testes para os novos contratos. CI aprovado: 249 testes automatizados, 4 testes de navegador Chromium e build de produção. Publicação e validação Android pendentes.
 - Versão MINOR: 2.20.30 → 2.21.0.
 
 ## 2.20.30 — corrige seleção e detalhes do inventário
