@@ -101,6 +101,7 @@ test('menu abre painéis informativos e o toque fora ou o X fecha o overlay', ()
       findByClass(ui.activePanel.node, 'html-game-ui__panel-art').src.endsWith('/assets/ui/panels/painel_3x2_600x400.webp'),
       'o menu deve usar a nova moldura raster 3:2'
     );
+    assert.equal(findByClass(ui.activePanel.node, 'html-game-ui__panel-back'), null, 'o menu principal não exibe botão Voltar');
     const menu = findByClass(ui.activePanel.node, 'html-game-ui__menu-grid');
     assert.ok(menu);
     const fps = findByClass(ui.activePanel.node, 'html-game-ui__fps-button');
@@ -122,7 +123,7 @@ test('menu abre painéis informativos e o toque fora ou o X fecha o overlay', ()
 
     const globalBack = findByClass(ui.activePanel.node, 'html-game-ui__panel-back');
     const globalClose = findByClass(ui.activePanel.node, 'html-game-ui__close');
-    assert.equal(globalBack, null, 'o menu principal não exibe botão Voltar');
+    assert.ok(globalBack, 'o Bestiário mantém sua navegação interna');
     assert.ok(globalClose, 'o X global deve ficar no canto superior direito');
     assert.equal(findByClass(ui.activePanel.node, 'html-game-ui__card-category-arrow'), null);
     assert.equal(findByClass(ui.activePanel.node, 'html-game-ui__profile-controls'), null);

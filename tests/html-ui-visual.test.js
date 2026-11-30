@@ -100,7 +100,7 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
     const strengthDetails = findByClass(panel.statsPage, 'html-game-ui__attribute-details');
     assert.equal(strengthDetails.hidden, false);
     assert.match(findByClass(strengthDetails, 'html-game-ui__attribute-details-description').textContent, /Ataque e Penetração/);
-    assert.match(findByClass(strengthDetails, 'html-game-ui__attribute-effects').textContent, /Ataque \+2/);
+    assert.ok(findAllByClass(strengthDetails, 'html-game-ui__attribute-effect').some(node => node.textContent === 'Ataque +2'));
     attackPlus.click();
     assert.equal(player.stats.attack, 5, 'ponto provisório não altera os status reais');
     assert.equal(player.statPoints, 1, 'ponto ainda não é consumido antes de confirmar');
