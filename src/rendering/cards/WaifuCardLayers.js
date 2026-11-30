@@ -17,6 +17,19 @@ export function createWaifuCardArt({ card, imageClass = 'html-game-ui__card-imag
   image.draggable = false;
   wrapper.append(image);
 
+  const cardLabel = card?.cardDisplayName || card?.name || 'Waifu';
+  const intimacyLevel = Math.max(1, Math.floor(Number(card?.intimacyLevel) || 1));
+  const inscription = document.createElement('span');
+  inscription.className = 'html-game-ui__waifu-card-inscription';
+  const name = document.createElement('span');
+  name.className = 'html-game-ui__waifu-card-inscription-name';
+  name.textContent = cardLabel;
+  const level = document.createElement('span');
+  level.className = 'html-game-ui__waifu-card-inscription-level';
+  level.textContent = 'Intimidade Nv. ' + intimacyLevel;
+  inscription.append(name, level);
+  wrapper.append(inscription);
+
   let symbol = null;
   if (quality.symbolAsset) {
     symbol = document.createElement('img');
