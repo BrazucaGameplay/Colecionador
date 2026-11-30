@@ -1,3 +1,10 @@
+## 2.20.3 — inventário vazio e uso por seleção
+- O inventário deixa de listar itens do catálogo com quantidade zero; sem itens, exibe somente o estado vazio.
+- Itens obtidos aparecem como entradas selecionáveis com nome e quantidade. A descrição e o botão USAR surgem somente após tocar no item.
+- Ao usar um presente, o jogador escolhe uma waifu armazenada na Casa; o item é consumido e aplicado à instância escolhida.
+- Adicionado teste de regressão para inventário vazio, seleção, detalhes, uso e remoção após consumo.
+- Versão PATCH: 2.20.2 → 2.20.3.
+
 ## 2.20.2 — Rosa como drop e presente de intimidade
 - Slime passa a ter um segundo drop independente: Rosa com chance de 30% por derrota elegível. O drop da carta Donzela Slime permanece em 20%.
 - Rosa entra no catálogo de itens e é armazenada em pilhas no inventário, com persistência no save.
