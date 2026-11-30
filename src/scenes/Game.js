@@ -164,6 +164,7 @@ export default class Game extends Phaser.Scene {
     this.initialized = true;
     if (import.meta.env.DEV && new URLSearchParams(window.location.search).has('e2e')) {
       const scene = this;
+      const trackedCombatEntries = new Map();
       window.__colecionadorE2E = {
         startCombat(distance = 240) {
           let entry = [...scene.monsterManager.entries.values()].find(item => item.entity.alive);
@@ -172,6 +173,7 @@ export default class Game extends Phaser.Scene {
             entry = [...scene.monsterManager.entries.values()].find(item => item.entity.alive);
           }
           if (!entry) throw new Error('Nenhum monstro vivo disponível para o teste de combate.');
+          trackedCombatEntries.set(entry.entity.id, entry);
           const point = scene.navigation.findNearestWalkablePoint(
             scene.player.x + distance, scene.player.y, 18
           );
@@ -194,8 +196,8 @@ export default class Game extends Phaser.Scene {
           };
         },
         getCombatState(id) {
-          const entry = scene.monsterManager.entries.get(id);
-          if (!entry) return null;
+          const entry = scene.monsterManager.entries.get(id) || trackedCombatEntries.get(id);
+          if (!entry?.entity) return null;
           return {
             health: entry.entity.health,
             alive: entry.entity.alive,
