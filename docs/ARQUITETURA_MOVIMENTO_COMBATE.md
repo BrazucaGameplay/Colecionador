@@ -49,4 +49,4 @@ Substituir a movimentação e o combate acoplados por uma simulação central, c
 
 ## Estado da migração
 
-Implementação estrutural realizada na branch `refactor/gameplay-simulation-architecture`, baseada na `main` em `ac5df0146bfc2f5738e33fb8a0fed97e4068007b`. Os testes foram atualizados para os novos contratos, mas ainda não foram executados conforme a sequência solicitada. Build, CI, publicação e validação Android também permanecem pendentes. A implementação não deve ser considerada validada até concluir essas etapas.
+Implementação estrutural realizada na branch `refactor/gameplay-simulation-architecture`, baseada na `main` em `ac5df0146bfc2f5738e33fb8a0fed97e4068007b`. CI aprovado: 249 testes automatizados, 4 testes de navegador Chromium e build de produção concluídos com sucesso. Publicação e validação Android permanecem pendentes; o funcionamento final no aparelho só será confirmado após essas etapas.
