@@ -6,6 +6,7 @@ import { WAIFU_CATALOG, getIntimacyScaledValue } from '../data/waifus/catalog.js
 import { createWaifuCardArt } from '../rendering/cards/WaifuCardLayers.js';
 import { ITEM_CATALOG } from '../data/items/catalog.js';
 import { createElement as element, getAssetUrl as asset } from './dom.js';
+import { getPanelDefinition } from './core/PanelRegistry.js';
 
 const WAIFU_CARD_ASSETS = Object.freeze(Object.fromEntries(WAIFU_CATALOG.map(card => [card.id, card.cardAsset])));
 const UI = Object.freeze({
