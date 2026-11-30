@@ -2744,3 +2744,18 @@
   display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(6px, 3.2cqw, 13px); line-height: 1.05;
 }
+
+
+/* Inventário de itens empilháveis. */
+.html-game-ui__inventory-list {
+  position: absolute; inset: 31% 13% 13%; display: flex; flex-direction: column;
+  gap: 10px; overflow-y: auto; padding: 8px; color: #fff0d5;
+}
+.html-game-ui__inventory-item {
+  display: flex; flex-direction: column; gap: 6px; padding: 12px;
+  border: 1px solid rgba(220,177,105,.55); border-radius: 9px;
+  background: rgba(35,10,10,.72); box-shadow: inset 0 0 8px rgba(245,213,138,.08);
+}
+.html-game-ui__inventory-item-name { color: #F5D58A; font: 700 clamp(15px,3.5vw,19px) "Almendra",Georgia,serif; }
+.html-game-ui__inventory-item-description { color: #F4E5D0; font-size: clamp(12px,2.9vw,15px); line-height: 1.4; }
+.html-game-ui__inventory-item-quantity { color: #E9C47E; font-size: clamp(12px,2.8vw,14px); font-weight: 700; }
