@@ -180,7 +180,7 @@ export default class Game extends Phaser.Scene {
           entry.renderer?.setTransform(point.x, point.y);
           const now = scene.time.now;
           scene.monsterManager.setEntryMode(entry, 'pursuit', now);
-          scene.combat.unreachable.delete(entry.entity.id);
+          scene.combatDirector.unreachable.delete(entry.entity.id);
           scene.combat.target = null;
           scene.combat.targetId = null;
           scene.combat.nextSelectionAt = 0;
@@ -207,7 +207,7 @@ export default class Game extends Phaser.Scene {
             targetY: entry.entity.y,
             distance: Math.hypot(entry.entity.x - scene.player.x, entry.entity.y - scene.player.y),
             moving: scene.player.moving,
-            destination: scene.movement.destination ? { ...scene.movement.destination } : null,
+            destination: scene.movementEngine.destination ? { ...scene.movement.destination } : null,
             routeLength: scene.movement.route.length,
             inCombat: scene.player.isInCombat(scene.time.now),
             combatUpdateMs: scene.performanceMonitor?.lastUpdateMs ?? null
@@ -268,7 +268,7 @@ export default class Game extends Phaser.Scene {
     this.waifuAbilities?.retryPendingAppearanceSync(time);
     const updateStartedAt = performance.now();
     if (!this.player?.alive) {
-      this.movement?.clearManualDestination();
+      this.movementEngine?.clearManualDestination();
       if (this.characterRenderer?.activeAction !== 'dying') this.characterRenderer?.playAction('dying');
     }
     this.movement?.setPaused(!this.player?.alive);
