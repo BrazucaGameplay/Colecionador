@@ -14,6 +14,20 @@ export default class WaifuIntimacyManager {
     while (next.experience >= next.experienceToNextLevel) { next.experience -= next.experienceToNextLevel; next.level += 1; }
     this.progress[id] = next; this.onChange?.(this.toSaveData()); return { changed: true, progress: { ...next } };
   }
+  addIntimacy(id, amount = 1) {
+    const current = this.getProgress(id);
+    if (!current) return { changed: false, reason: 'not-owned' };
+    const points = Number(amount);
+    if (!Number.isFinite(points) || points <= 0) return { changed: false, reason: 'invalid-amount' };
+    const next = { ...current, experience: current.experience + points };
+    while (next.experience >= next.experienceToNextLevel) {
+      next.experience -= next.experienceToNextLevel;
+      next.level += 1;
+    }
+    this.progress[id] = next;
+    this.onChange?.(this.toSaveData());
+    return { changed: true, progress: { ...next } };
+  }
   setCollection(collection) { this.collection = Array.isArray(collection) ? collection : []; const owned = new Set(this.collection.map(card => card?.instanceId).filter(Boolean)); for (const id of Object.keys(this.progress)) if (!owned.has(id)) delete this.progress[id]; }
   toSaveData() { return Object.fromEntries(Object.entries(this.progress).map(([id, value]) => [id, { ...value }])); }
   destroy() { this.collection = []; this.progress = {}; this.onChange = null; }
