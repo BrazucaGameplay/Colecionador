@@ -79,7 +79,7 @@ test('bootstrap integra simulação, combate, toque e encerra os listeners', () 
   });
 
   assert.equal(bootstrap.initialized, true);
-  assert.equal(systems.movement, f.scene.movement);
+  assert.equal(systems.movementEngine, f.scene.movementEngine);
   assert.equal(f.inputHandlers.size, 4);
   assert.equal(f.cameraCalls[0][0], 'hud');
 
@@ -90,7 +90,7 @@ test('bootstrap integra simulação, combate, toque e encerra os listeners', () 
   f.inputElement.emit('pointerdown', { id: 1, x: 40, y: 60 });
   f.inputElement.emit('pointerup', { id: 1, x: 40, y: 60 });
   f.scene.gameplaySimulation.advance(16.67, 33.34, f.camera);
-  assert.deepEqual(f.scene.movement.destination, { x: 240, y: 360 });
+  assert.deepEqual(f.scene.movementEngine.destination, { x: 240, y: 360 });
   assert.equal(f.marker.visible, true);
   assert.ok(f.cameraCalls.some(call => call[0] === 'follow' && call[1]?.smoothReturn === true));
 
@@ -99,7 +99,7 @@ test('bootstrap integra simulação, combate, toque e encerra os listeners', () 
   assert.equal(f.scaleHandlers.size, 0);
   assert.equal(f.marker.destroyed, true);
   assert.equal(f.monitorLayer.destroyed, true);
-  assert.equal(f.scene.movement, null);
+  assert.equal(f.scene.movementEngine, null);
   assert.equal(f.scene.progression, null);
   assert.equal(bootstrap.scene, null);
 });
