@@ -114,3 +114,12 @@ A suíte automatizada não substitui a validação visual no aparelho. Não decl
 - Consolidada a declaração duplicada da frente da carta em `cards.css`, mantendo as mesmas propriedades e a mesma cascata efetiva.
 - Permanecem identificados para revisão posterior os seletores compartilhados do Perfil com blocos em `core.css` e `profile-cards.css`, além dos overrides específicos da Casa. Eles não foram removidos porque parte das propriedades-base ainda participa da composição atual; a consolidação exige validação visual por painel.
 - A remoção desta etapa não altera dimensões, cores, espaçamentos ou comportamento dos painéis ativos.
+
+
+## 8. Consolidação de regras obsoletas do Perfil e da Casa
+
+- A Casa é registrada em `PanelRegistry.js` com a classe `html-game-ui__panel--waifus`; não existe painel ativo com a classe `html-game-ui__panel--house`. Removidos os dois blocos históricos que estilavam exclusivamente essa classe não atribuída.
+- Removidos os posicionamentos `nth-child` antigos das linhas de atributos do Perfil. A página atual usa fluxo flexível/grade e as linhas são elementos de fluxo, portanto os offsets percentuais antigos não participavam do layout final.
+- Removido o reset `nth-child(n)` que só neutralizava esses offsets agora eliminados.
+- Mantidas as regras de Casa/Jaula efetivamente usadas, inclusive os estilos responsivos e de rolagem. Os demais overrides do Perfil que ainda fornecem tipografia, cores e espaçamento não foram fundidos nesta etapa para evitar alterar a cascata.
+- A alteração remove regras sem efeito no DOM atual; não altera a estrutura dos painéis, dimensões, assets, conteúdo ou comportamento.

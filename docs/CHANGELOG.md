@@ -1,3 +1,11 @@
+## 2.20.24 — limpeza de overrides obsoletos do Perfil e da Casa
+
+- Removidos estilos exclusivos de `html-game-ui__panel--house`, classe que não é atribuída por nenhum painel registrado; Casa e Jaula usam a classe vertical compartilhada `html-game-ui__panel--waifus`.
+- Removidos offsets absolutos antigos das linhas de atributos do Perfil e o reset que os neutralizava; o layout atual utiliza fluxo e grade.
+- Adicionado teste de regressão para a classe real da Casa e ausência dos seletores obsoletos.
+- Mantidos os overrides ativos que ainda definem a apresentação atual.
+- Versão PATCH: 2.20.23 → 2.20.24.
+
 ## 2.20.23 — auditoria estrutural inicial do CSS
 
 - Removidos estilos da implementação anterior da galeria de waifus e do contador antigo, sem correspondência no DOM atual.

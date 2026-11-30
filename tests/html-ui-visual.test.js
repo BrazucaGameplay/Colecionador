@@ -4,11 +4,22 @@ import assert from 'node:assert/strict';
 import Player from '../src/entities/Player.js';
 import HtmlGameUI from '../src/ui/HtmlGameUI.js';
 import { readHtmlGameUICss, readHtmlGameUISource } from './helpers/html-game-ui-source.js';
+import { getPanelDefinition } from '../src/ui/core/PanelRegistry.js';
 
 import { installFakeDom, findByClass, findAllByClass } from './helpers/fake-dom.js';
 import WaifuEquipmentManager from '../src/systems/waifus/WaifuEquipmentManager.js';
 import WaifuAbilitySystem from '../src/systems/waifus/WaifuAbilitySystem.js';
 import SkinManager from '../src/rendering/characters/SkinManager.js';
+
+test('CSS do Perfil e da Casa não mantém seletores de layout obsoletos', () => {
+  const css = readHtmlGameUICss();
+  const house = getPanelDefinition('house');
+  assert.match(house.className, /html-game-ui__panel--waifus/);
+  assert.doesNotMatch(house.className, /html-game-ui__panel--house/);
+  assert.doesNotMatch(css, /html-game-ui__panel--house/);
+  assert.doesNotMatch(css, /html-game-ui__stat-row:nth-child\\(\\d+\\)/);
+  assert.doesNotMatch(css, /html-game-ui__stat-row:nth-child\\(n\\)/);
+});
 
 test('retrato do Perfil usa encaixe nativo e uma única geometria responsiva', () => {
   const css = readHtmlGameUICss();

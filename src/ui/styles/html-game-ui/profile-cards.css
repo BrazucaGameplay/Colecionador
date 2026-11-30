@@ -280,7 +280,6 @@
   background: rgba(48, 7, 9, .36);
   font-size: clamp(11px, 2.7vw, 13px);
 }
-.html-game-ui__stat-row:nth-child(n) { top: auto; }
 .html-game-ui__stat-value { min-width: 14px; }
 .html-game-ui__stat-row { cursor: pointer; transition: border-color .16s ease, background .16s ease; }
 .html-game-ui__stat-row.is-selected { border-color: rgba(255,211,140,.82); background: rgba(126,43,18,.42); }

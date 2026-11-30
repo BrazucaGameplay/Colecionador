@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.20.23  
-**Atualizado em:** 30/11/2026 — Auditoria estrutural inicial do CSS; removidos estilos obsoletos da antiga galeria de waifus.
+**Versão do código-base consultado:** 2.20.24  
+**Atualizado em:** 30/11/2026 — Consolidação de regras obsoletas do Perfil e da Casa.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -78,7 +78,7 @@
 - **Implementado:** `src/ui/frames/PanelFrame.js` gera a estrutura visual compartilhada (arte da moldura, fechar, voltar e área de conteúdo). O conteúdo e as regras de domínio permanecem nos painéis existentes.
 - **Implementado:** `src/ui/layout/GridLayout.js` normaliza largura mínima, quantidade máxima de colunas e espaçamento; `CardGallery` aplica as regras à galeria compartilhada.
 - **Implementado:** CSS Grid e container queries ajustam a coleção de três para duas/uma coluna quando a área interna é estreita. O arranjo de cartas não exige coordenadas individuais.
-- **Auditado:** removidos estilos da antiga galeria de waifus e do contador antigo, sem correspondência no DOM atual; consolidada uma declaração duplicada da frente das cartas. Os overrides compartilhados do Perfil e os estilos da Casa permanecem identificados para revisão com validação visual.
+- **Auditado:** removidos estilos da antiga galeria de waifus, do contador antigo e de uma classe de painel da Casa não atribuída; eliminados offsets antigos do Perfil que eram neutralizados pelo layout atual. Overrides ativos de tipografia, cores e espaçamento foram preservados.
 - **Preservado:** cartas waifu são exibidas como imagens finais integrais com raridade incorporada; somente o símbolo de qualidade é uma camada HTML adicional. Nine Slice não foi aplicado.
 - **Não adotado:** nenhuma dependência externa de UI foi adicionada. O layout usa recursos nativos do navegador, já compatíveis com a camada HTML atual.
 - **Validado na versão 2.16.3:** `npm ci`, `npm audit --audit-level=low`, `npm test`, `npm run build`, verificações de atlas/sprites e conferência de integridade dos arquivos publicados no GitHub Pages concluídos com sucesso.
