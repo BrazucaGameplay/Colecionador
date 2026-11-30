@@ -891,21 +891,29 @@ export default class HtmlPanel {
       const maximum = Math.max(0, Number(player.stats[key === 'health' ? 'maxHealth' : 'maxEnergy']) || 0);
       const ratio = maximum > 0 ? Math.max(0, Math.min(1, current / maximum)) : 0;
       const bar = this.vitalsBars[key];
-      bar.value.textContent = Math.round(current) + ' / ' + Math.round(maximum);
-      bar.fill.style.width = (ratio * 100) + '%';
-      bar.fill.setAttribute('aria-valuenow', String(Math.round(current)));
-      bar.fill.setAttribute('aria-valuemax', String(Math.round(maximum)));
+      const valueText = Math.round(current) + ' / ' + Math.round(maximum);
+      const width = (ratio * 100) + '%';
+      const ariaNow = String(Math.round(current));
+      const ariaMax = String(Math.round(maximum));
+      if (bar.value.textContent !== valueText) bar.value.textContent = valueText;
+      if (bar.fill.style.width !== width) bar.fill.style.width = width;
+      if (bar.fill.getAttribute('aria-valuenow') !== ariaNow) bar.fill.setAttribute('aria-valuenow', ariaNow);
+      if (bar.fill.getAttribute('aria-valuemax') !== ariaMax) bar.fill.setAttribute('aria-valuemax', ariaMax);
     }
     for (const row of this.statRows) {
       const pending = this.pendingStatPoints?.[row.key] || 0;
       const valueText = STAT_UPGRADES[row.key].format(player.attributes[row.key]) + (pending ? ' +' + pending : '');
       if (row.value.textContent !== valueText) row.value.textContent = valueText;
       row.value.classList.toggle('has-pending', pending > 0);
-      row.minus.disabled = pending < 1;
-      row.plus.disabled = player.statPoints - pendingTotal <= 0;
+      const minusDisabled = pending < 1;
+      const plusDisabled = player.statPoints - pendingTotal <= 0;
+      if (row.minus.disabled !== minusDisabled) row.minus.disabled = minusDisabled;
+      if (row.plus.disabled !== plusDisabled) row.plus.disabled = plusDisabled;
     }
-    this.confirmStatsButton.hidden = pendingTotal === 0;
-    this.confirmStatsButton.disabled = pendingTotal === 0 || pendingTotal > player.statPoints;
+    const confirmHidden = pendingTotal === 0;
+    const confirmDisabled = pendingTotal === 0 || pendingTotal > player.statPoints;
+    if (this.confirmStatsButton.hidden !== confirmHidden) this.confirmStatsButton.hidden = confirmHidden;
+    if (this.confirmStatsButton.disabled !== confirmDisabled) this.confirmStatsButton.disabled = confirmDisabled;
     this.refreshAttributeDetails();
     for (const [key, node] of Object.entries(this.derivedStatValues || {})) {
       const value = player.stats[key];
