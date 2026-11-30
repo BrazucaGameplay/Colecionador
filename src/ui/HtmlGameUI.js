@@ -82,7 +82,7 @@ export default class HtmlGameUI {
     this.autoAttackStatus = element('div', 'html-game-ui__auto-attack');
     this.autoAttackStatus.setAttribute('role', 'img');
     this.autoAttackStatus.setAttribute('aria-label', 'Autoataque pronto');
-    this.autoAttackGlyph = element('span', 'html-game-ui__auto-attack-glyph', '⚔');
+    this.autoAttackGlyph = element('span', 'html-game-ui__auto-attack-glyph', '🗡');
     this.autoAttackCooldown = element('span', 'html-game-ui__auto-attack-cooldown');
     this.autoAttackStatus.append(this.autoAttackGlyph, this.autoAttackCooldown);
     this.combatControls.append(this.autoAttackStatus);
@@ -149,8 +149,8 @@ export default class HtmlGameUI {
     const cooldown = game.combatResolver?.getPlayerAttackCooldown?.(now) || { remainingMs: 0, durationMs: 0, progress: 1, ready: true };
     const remaining = cooldown.remainingMs || 0;
     const progress = Math.max(0, Math.min(1, cooldown.progress ?? 1));
-    this.autoAttackStatus.style.background = 'conic-gradient(#e9b95f ' + (progress * 100) + '%, rgba(35,22,18,.94) 0)';
-    this.autoAttackCooldown.textContent = remaining > 0 ? (remaining / 1000).toFixed(1) : '';
+    this.autoAttackStatus.style.setProperty('--cooldown-progress', String(progress));
+    this.autoAttackCooldown.textContent = '';
     this.autoAttackStatus.setAttribute('aria-label', remaining > 0
       ? 'Autoataque em recarga por ' + (remaining / 1000).toFixed(1) + ' segundos'
       : 'Autoataque pronto');
