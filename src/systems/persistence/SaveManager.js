@@ -1,3 +1,5 @@
+import { CURRENT_SAVE_SCHEMA_VERSION, migrateSaveData } from './SaveMigrations.js';
+
 export default class SaveManager {
   constructor({ key, storage = null, now = () => Date.now(), logger = console } = {}) {
     if (typeof key !== 'string' || !key.trim()) throw new TypeError('SaveManager precisa de uma chave de persistência.');
@@ -8,12 +10,11 @@ export default class SaveManager {
     this.logger = logger;
     this.data = {};
     this.corrupted = false;
+    this.incompatible = false;
     this.corruptKey = null;
   }
 
-  getStorage() {
-    return this.storage ?? globalThis.localStorage;
-  }
+  getStorage() { return this.storage ?? globalThis.localStorage; }
 
   parseSave(raw) {
     if (typeof raw !== 'string') return null;
@@ -28,13 +29,27 @@ export default class SaveManager {
       if (raw === null) {
         this.data = {};
         this.corrupted = false;
+        this.incompatible = false;
         return {};
       }
       try {
         const saved = this.parseSave(raw);
         if (!saved) throw new TypeError('Estrutura de save inválida.');
-        this.data = saved;
+        const migration = migrateSaveData(saved);
+        this.data = migration.data;
         this.corrupted = false;
+        this.incompatible = !migration.supported;
+        if (this.incompatible) {
+          this.logger?.warn?.('Save de uma versão de schema não suportada; gravação bloqueada para proteger os dados.', migration.version);
+        } else if (migration.changed) {
+          try {
+            storage.setItem(this.backupKey, raw);
+            storage.setItem(this.key, JSON.stringify(this.data));
+            this.logger?.warn?.('Save legado migrado para o schema atual; versão anterior preservada no backup.');
+          } catch (error) {
+            this.logger?.warn?.('Migração aplicada em memória; não foi possível persistir a versão migrada.', error);
+          }
+        }
         return { ...this.data };
       } catch (error) {
         this.corruptKey = `${this.key}.corrupt-${this.now()}`;
@@ -47,9 +62,13 @@ export default class SaveManager {
         try {
           const backup = this.parseSave(backupRaw);
           if (!backup) throw new TypeError('Estrutura do backup inválida.');
-          this.data = backup;
+          const migration = migrateSaveData(backup);
+          this.data = migration.data;
+          this.incompatible = !migration.supported;
+          if (migration.supported && migration.changed) storage.setItem(this.key, JSON.stringify(this.data));
+          else if (!migration.supported) this.logger?.warn?.('Backup usa schema não suportado; gravação bloqueada.');
+          else storage.setItem(this.key, backupRaw);
           this.corrupted = false;
-          storage.setItem(this.key, backupRaw);
           this.logger?.warn?.('Backup válido restaurado.');
           return { ...this.data };
         } catch (error) {
@@ -69,12 +88,12 @@ export default class SaveManager {
   }
 
   save(patch = {}) {
-    if (this.corrupted) {
-      this.logger?.warn?.('Gravação bloqueada: existe um save inválido sem recuperação confirmada.');
+    if (this.corrupted || this.incompatible) {
+      this.logger?.warn?.('Gravação bloqueada: save corrompido ou com schema não suportado.');
       return false;
     }
     const safePatch = patch && typeof patch === 'object' && !Array.isArray(patch) ? patch : {};
-    const next = { ...this.data, ...safePatch, at: this.now() };
+    const next = { ...this.data, ...safePatch, schemaVersion: CURRENT_SAVE_SCHEMA_VERSION, at: this.now() };
     const storage = this.getStorage();
     try {
       const previousRaw = storage.getItem(this.key);

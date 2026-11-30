@@ -46,10 +46,7 @@ export default class Game extends Phaser.Scene {
     this.game.events.on(Phaser.Core.Events.PAUSE, this._flushOnNativePause);
     this.savedProgress = this.saveManager.load();
     this.score = Math.max(0, Number(this.savedProgress.score) || 0);
-    this.waifuCollection = Array.isArray(this.savedProgress.waifus) ? this.savedProgress.waifus.map((card, index) => {
-      const { rarity: _obsoleteRarity, ...ownedCard } = card || {};
-      return { ...ownedCard, instanceId: ownedCard.instanceId || `legacy-${ownedCard.waifuId}-${ownedCard.obtainedAt || index}` };
-    }) : [];
+    this.waifuCollection = Array.isArray(this.savedProgress.waifus) ? this.savedProgress.waifus : [];
     this.waifuHouse = new WaifuHouseManager({
       collection: this.waifuCollection,
       slots: this.savedProgress.waifuHouseSlots,

@@ -175,3 +175,8 @@ Os testes automatizados **não se limitam à interface**. Toda alteração deve 
 - Uma suíte verde comprova somente os cenários cobertos. O relatório deve nomear o que foi testado e declarar as lacunas relevantes; nunca usar "todos os sistemas testados" sem cobertura demonstrável.
 - Para mudanças de interface que alterem a experiência mobile, a validação no Android é obrigatória antes de declarar a experiência mobile aprovada. Se ainda não ocorreu, a atualização pode estar publicada, mas a validação mobile deve constar como pendente.
 - Happy DOM e Playwright não substituem testes de lógica do jogo, nem a validação em Android. Da mesma forma, testes unitários não comprovam a experiência visual ou tátil no aparelho.
+
+
+## 13. Contrato de schema e migração de saves
+
+Quando a compatibilidade de saves for explicitamente solicitada, `SaveMigrations.js` será a única origem das migrações. Cada save persistido deve conter `schemaVersion`; versões antigas sem o campo são tratadas como schema 0. Migrações devem ser sequenciais, determinísticas e idempotentes, preservar campos desconhecidos e ter testes para dados antigos, atuais, inválidos e versões futuras. Saves com schema futuro/desconhecido não podem ser rebaixados nem sobrescritos por uma versão antiga do jogo. O raw original deve permanecer recuperável por backup antes de persistir uma migração. A lógica de cenas/sistemas não deve conter conversões legadas duplicadas.
