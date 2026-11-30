@@ -45,7 +45,7 @@ test('HUD mostra três habilidades equipadas e autoataque apenas como indicador'
     assert.equal(autoAttack.getAttribute('role'), 'img');
     const autoAttackIcon = findByClass(ui.combatControls, 'html-game-ui__auto-attack-glyph');
     assert.equal(autoAttackIcon.tagName, 'IMG');
-    assert.ok(autoAttackIcon.src.endsWith('/assets/ui/abilities/auto-attack.svg'));
+    assert.ok(autoAttackIcon.src.endsWith('/assets/ui/abilities/auto-attack-slash.svg'));
     assert.equal(autoAttack.textContent, '', 'autoataque não apresenta números nem letras');
     assert.doesNotMatch(readHtmlGameUICss(), /html-game-ui__auto-attack-cooldown/);
     assert.match(readHtmlGameUICss(), /html-game-ui-auto-attack-pulse/);
