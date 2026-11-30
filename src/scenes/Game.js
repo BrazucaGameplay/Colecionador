@@ -57,8 +57,9 @@ export default class Game extends Phaser.Scene {
         // Reconcile the skill against the new equipment before persisting either state.
         // If reconciliation changes the skill, onStateChange performs the single save.
         const reconciliation = this.waifuAbilities?.reconcileEquipment();
-        if (reconciliation?.synchronized === false) return;
-        if (!reconciliation?.changed) this.persistProgress();
+        // O equipamento já foi alterado pelo manager. Mesmo se a aparência
+        // não sincronizar, persista os IDs equipados; o retry corrigirá a skin depois.
+        if (reconciliation?.synchronized === false || !reconciliation?.changed) this.persistProgress();
       }
     });
 
