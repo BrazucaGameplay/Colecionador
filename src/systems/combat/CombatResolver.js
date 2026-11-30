@@ -5,7 +5,10 @@ export default class CombatResolver {
   }
   update(now) {
     if (this.destroyed || !this.player?.alive) return;
-    const target = this.getTargets?.().find(item => item?.id === this.targetId) || null;
+    let target = null;
+    for (const candidate of this.getTargets?.() || []) {
+      if (candidate?.id === this.targetId) { target = candidate; break; }
+    }
     if (target?.alive) {
       const dx = target.x - this.player.x, dy = target.y - this.player.y;
       if (dx * dx + dy * dy <= this.attackRangeSquared && now >= this.nextPlayerAttackAt) {
