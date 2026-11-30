@@ -237,7 +237,7 @@ test('painel Jaula exibe apenas cartas adquiridas sem nomes ou retângulos exter
     assert.equal(findByClass(panel.cardGallery.gallery, 'html-game-ui__card-name'), null, 'nome não é exibido na coleção');
     assert.ok(findByClass(panel.cardGallery.gallery, 'html-game-ui__waifu-card-quality-symbol'), 'selo da qualidade D é aplicado');
     const tile = findByClass(panel.cardGallery.gallery, 'html-game-ui__card-tile');
-    assert.equal(findByClass(tile, 'html-game-ui__waifu-card-inscription-name').textContent, 'Waifu Slime');
+    assert.equal(findByClass(tile, 'html-game-ui__waifu-card-inscription-name').textContent, 'Plebeia Slime');
     assert.equal(findByClass(tile, 'html-game-ui__waifu-card-inscription-level').textContent, 'Intimidade Nv. 1');
     assert.equal(tile.getAttribute('aria-label'), 'Carta de Donzela Slime', 'nome continua acessível por leitor de tela');
     assert.equal(findByClass(panel.cardGallery.gallery, 'html-game-ui__card-empty'), null);

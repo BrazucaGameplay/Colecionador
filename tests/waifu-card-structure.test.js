@@ -93,9 +93,10 @@ test('a arte waifu recebe inscrição de nome e intimidade dentro da própria ca
   const source = readFileSync(new URL('../src/rendering/cards/WaifuCardLayers.js', import.meta.url), 'utf8');
   const css = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
   const slime = WAIFU_CATALOG.find(item => item.id === 'slime-maiden');
-  assert.equal(slime.cardDisplayName, 'Waifu Slime');
+  assert.equal(slime.displaySpeciesName, 'Slime');
   assert.match(source, /html-game-ui__waifu-card-inscription-name/);
-  assert.match(source, /cardDisplayName/);
+  assert.match(source, /getWaifuCardDisplayName/);
+  assert.match(source, /displaySpeciesName/);
   assert.ok(source.includes("level.textContent = 'Intimidade Nv. ' + intimacyLevel;"));
   assert.ok(css.includes('.html-game-ui__waifu-card-inscription {'));
   assert.ok(css.includes('position: absolute; z-index: 2; left: 8%; right: 8%; bottom: 2.2%; height: 13.2%;'));

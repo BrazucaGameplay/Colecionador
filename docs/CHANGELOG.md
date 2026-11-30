@@ -1,3 +1,10 @@
+## 2.20.13 — título dinâmico das cartas e remoção dos avisos de drop
+- Inscrição das cartas: o título agora é montado automaticamente com a classificação oficial da qualidade e o nome da espécie, sem texto fixo no catálogo.
+- Exemplos: S + Slime = “Rainha Slime”; B + Slime = “Dama Slime”; D + Slime = “Plebeia Slime”. A/C seguem a mesma tabela central de qualidades.
+- O catálogo declara o nome da espécie separadamente; cada instância mantém sua própria qualidade, sem misturar a identidade da espécie com a qualidade sorteada na aquisição.
+- Removidos os avisos flutuantes de carta/item obtido, seus métodos, listeners e eventos de UI. Os drops continuam sendo armazenados na coleção/inventário e persistidos normalmente.
+- Versão PATCH: 2.20.12 → 2.20.13.
+
 ## 2.20.12 — distribuição provisória e descrição de atributos
 - Menu principal sem seta inferior de Voltar; mantém o botão X para fechar.
 - Perfil > Status: tocar em um atributo abre a descrição e os efeitos exatos por ponto.

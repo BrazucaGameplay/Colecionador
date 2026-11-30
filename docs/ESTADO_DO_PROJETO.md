@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.20.12  
-**Atualizado em:** 30/11/2026 — Menu sem seta Voltar; Perfil > Status mostra descrição e efeitos por ponto dos atributos, com distribuição provisória reversível e confirmação explícita antes de salvar.
+**Versão do código-base consultado:** 2.20.13  
+**Atualizado em:** 30/11/2026 — Inscrição das cartas deriva automaticamente da qualidade individual e do nome da espécie; removidos avisos flutuantes de aquisição sem alterar armazenamento de drops.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -29,7 +29,7 @@
 - **Implementado:** Slime como espécie registrada e primeira entrada do bestiário; drop da carta Donzela Slime (20%) e drop independente da Rosa (30%), com coleção e inventário persistentes. A arte da Donzela Slime já incorpora a moldura fixa da personagem; cada aquisição sorteia somente qualidade D/C/B/A/S.
 - **Implementado:** equipamento de até três cartas, sem duplicar espécie nos espaços.
 - **Implementado:** Casa com doze espaços disponíveis desde o início; cada posição referencia uma instância individual da coleção, permite cópias distintas da mesma waifu, substituição e reorganização, sem duplicar ou remover a carta da coleção.
-- **Implementado:** cada carta usa arte final com moldura fixa incorporada, qualidade individual por aquisição e inscrição visual na faixa bronze com nome e nível de intimidade; a Donzela Slime exibe “Waifu Slime”. O nível é lido do progresso individual da instância na Casa. Os atributos exibem valores-base e bônus de intimidade, aplicados ao combate e às passivas equipadas. Cada carta também possui uma habilidade automática, até cinco passivas e uma skin. Donzela Slime concede Gosma Azul automática (10 de dano, custo de 10 de energia e recarga de 10 segundos), passivas Vitalidade Gelatinosa (+100 vida máxima) e Defesa Natural (+5 defesa), e Skin 2 alternável. A habilidade não dispara nem inicia recarga sem energia suficiente.
+- **Implementado:** cada carta usa arte final com moldura fixa incorporada, qualidade individual por aquisição e inscrição visual na faixa bronze com nome e nível de intimidade; a qualidade S da Slime exibe “Rainha Slime”. O nível é lido do progresso individual da instância na Casa. Os atributos exibem valores-base e bônus de intimidade, aplicados ao combate e às passivas equipadas. Cada carta também possui uma habilidade automática, até cinco passivas e uma skin. Donzela Slime concede Gosma Azul automática (10 de dano, custo de 10 de energia e recarga de 10 segundos), passivas Vitalidade Gelatinosa (+100 vida máxima) e Defesa Natural (+5 defesa), e Skin 2 alternável. A habilidade não dispara nem inicia recarga sem energia suficiente.
 - **Implementado:** Skin 1 como aparência padrão; Skin 2 como forma derivada do estado ativo da habilidade. Desequipar a carta encerra a forma após a Skin 1 ser aplicada.
 - **Parcial:** bestiário apresenta conteúdo Slime, mas descoberta e histórico persistente de encontros ainda não estão completos.
 - **Implementado:** agregação e aplicação de passivas flat/percentuais, com escalonamento opcional por nível; Donzela Slime concede +100 de vida máxima e +5 de defesa enquanto equipada.

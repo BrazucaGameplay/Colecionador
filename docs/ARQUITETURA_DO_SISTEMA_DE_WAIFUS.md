@@ -5,6 +5,9 @@
 ## Regra central
 A carta é a única fonte de habilidades, passivas e skin. Não existe catálogo independente de habilidades nem equipamento separado de skills. Toda definição fica em `src/data/waifus/catalog.js`.
 
+## Identidade visual e qualidade individual
+O catálogo declara `displaySpeciesName` separadamente da qualidade individual sorteada em cada aquisição. A inscrição da arte combina o título oficial da qualidade (D Plebeia, C Nobre, B Dama, A Princesa, S Rainha) com o nome da espécie. Exemplos: S + Slime = “Rainha Slime”; B + Slime = “Dama Slime”. O título não é fixado no catálogo da espécie e é recalculado por instância.
+
 ## Contrato único de cada carta
 - `activeAbility`: zero ou uma habilidade de combate por carta. Mantém o comportamento atual de execução automática no ciclo de ataque, com tipo, parâmetros, dano e cooldown.
 - `passiveAbilities`: lista de zero a cinco passivas, cada uma com `id`, `name`, `description` e `effect`.

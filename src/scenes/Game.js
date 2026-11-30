@@ -114,7 +114,7 @@ export default class Game extends Phaser.Scene {
         for (const drop of drops) {
           if (drop.kind === 'item') {
             const added = this.itemInventory?.add(drop.itemId);
-            if (added?.changed) this.events.emit('item:acquired', { itemId: drop.itemId, name: drop.name, quantity: added.quantity });
+            // O item é armazenado sem gerar aviso flutuante na tela.
             continue;
           }
           if (drop.kind !== 'waifu-card') continue;
@@ -130,7 +130,7 @@ export default class Game extends Phaser.Scene {
           this.waifuCollection.push(acquisition);
           this.waifuEquipment?.setCollection(this.waifuCollection);
           this.waifuHouse?.setCollection(this.waifuCollection);
-          this.events.emit('waifu:acquired', acquisition);
+          // A carta entra na coleção e é salva sem gerar aviso flutuante na tela.
         }
         this.persistProgress();
       }

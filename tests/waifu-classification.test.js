@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { WAIFU_QUALITIES, WAIFU_QUALITY_IDS, isWaifuQuality, getWaifuQuality } from '../src/data/waifus/classification.js';
+import { WAIFU_QUALITIES, WAIFU_QUALITY_IDS, isWaifuQuality, getWaifuQuality, getWaifuCardDisplayName } from '../src/data/waifus/classification.js';
 
 test('qualidades mantêm os nomes e a ordem aprovados', () => {
   assert.deepEqual(Object.values(WAIFU_QUALITIES).map(({ id, name }) => [id, name]),
@@ -20,4 +20,12 @@ test('cada qualidade aponta somente para seu símbolo; nenhuma moldura é seleci
     assert.ok(WAIFU_QUALITIES[id].symbolAsset.endsWith(filename));
     assert.equal(Object.hasOwn(WAIFU_QUALITIES[id], 'frameAsset'), false);
   }
+});
+
+test('nome da carta combina automaticamente título da qualidade e espécie', () => {
+  assert.equal(getWaifuCardDisplayName('S', 'Slime'), 'Rainha Slime');
+  assert.equal(getWaifuCardDisplayName('B', 'Slime'), 'Dama Slime');
+  assert.equal(getWaifuCardDisplayName('D', 'Slime'), 'Plebeia Slime');
+  assert.equal(getWaifuCardDisplayName('A', 'Slime'), 'Princesa Slime');
+  assert.equal(getWaifuCardDisplayName('C', 'Slime'), 'Nobre Slime');
 });

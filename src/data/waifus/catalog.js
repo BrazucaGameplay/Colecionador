@@ -3,7 +3,7 @@ export const WAIFU_CATALOG = Object.freeze([
   Object.freeze({
     id: 'slime-maiden',
     name: 'Donzela Slime',
-    cardDisplayName: 'Waifu Slime',
+    displaySpeciesName: 'Slime',
     cardAsset: 'assets/cards/waifus/card_slime.webp',
     description: 'Uma criatura gelatinosa que aprendeu a assumir uma forma humanoide. Sua resistência incomum protege quem a equipa, enquanto sua gosma azul atinge os inimigos à distância.',
     activeAbility: Object.freeze({ id: 'blue-slime-projectile', name: 'Gosma Azul', description: 'Dano: 10 | Recarga: 10 s | Energia: 10', flavorDescription: 'Dispara um projétil de gosma azul contra o inimigo.', kind: 'projectile', damage: 10, intimacyDamagePerLevel: 1, cooldownMs: 10000, energyCost: 10, projectileSpeed: 520 }),
@@ -16,7 +16,7 @@ export const WAIFU_CATALOG = Object.freeze([
 ]);
 const PASSIVE_STATS = new Set(['attack','defense','penetration','attackSpeed','movementSpeed','maxHealth','maxEnergy','healthRegen','energyRegen']);
 export function validateWaifuDefinition(definition) {
-  if (!definition || typeof definition.id !== 'string' || !definition.id || typeof definition.cardAsset !== 'string' || !definition.cardAsset) return false;
+  if (!definition || typeof definition.id !== 'string' || !definition.id || typeof definition.cardAsset !== 'string' || !definition.cardAsset || typeof definition.displaySpeciesName !== 'string' || !definition.displaySpeciesName.trim()) return false;
   if (definition.activeAbility && (!definition.activeAbility.id || !definition.activeAbility.kind)) return false;
   const passives = definition.passiveAbilities ?? [];
   if (!Array.isArray(passives) || passives.length > 5) return false;

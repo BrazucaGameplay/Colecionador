@@ -9,3 +9,9 @@ export const WAIFU_QUALITIES = Object.freeze({
 export const WAIFU_QUALITY_IDS = Object.freeze(Object.values(WAIFU_QUALITIES).map(({ id }) => id));
 export function isWaifuQuality(value) { return WAIFU_QUALITY_IDS.includes(value); }
 export function getWaifuQuality(value) { return WAIFU_QUALITIES[value] || null; }
+export function getWaifuCardDisplayName(qualityId, speciesName) {
+  const species = String(speciesName || '').trim();
+  if (!species) return 'Waifu';
+  const title = getWaifuQuality(qualityId)?.name || 'Waifu';
+  return title + ' ' + species;
+}

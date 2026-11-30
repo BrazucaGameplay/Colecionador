@@ -1,4 +1,4 @@
-import { getWaifuQuality } from '../../data/waifus/classification.js';
+import { getWaifuQuality, getWaifuCardDisplayName } from '../../data/waifus/classification.js';
 
 const BASE = import.meta.env?.BASE_URL ?? '/';
 const asset = path => BASE + path;
@@ -17,7 +17,9 @@ export function createWaifuCardArt({ card, imageClass = 'html-game-ui__card-imag
   image.draggable = false;
   wrapper.append(image);
 
-  const cardLabel = card?.cardDisplayName || card?.name || 'Waifu';
+  const cardLabel = card?.displaySpeciesName
+    ? getWaifuCardDisplayName(quality.id, card.displaySpeciesName)
+    : card?.name || 'Waifu';
   const intimacyLevel = Math.max(1, Math.floor(Number(card?.intimacyLevel) || 1));
   const inscription = document.createElement('span');
   inscription.className = 'html-game-ui__waifu-card-inscription';
