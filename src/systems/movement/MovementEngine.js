@@ -35,6 +35,7 @@ export default class MovementEngine {
     this.actors.get(this.playerId)?.actor?.setMoving(false);
   }
   get hasManualDestination() { return Boolean(this.states.get(this.playerId)?.manual); }
+  hasFailedIntent(id = this.playerId) { return Boolean(this.states.get(id)?.failed); }
   get destination() { return this.states.get(this.playerId)?.destination || null; }
   get route() { return this.states.get(this.playerId)?.route || []; }
   setPaused(value) { this.paused = Boolean(value); if (this.paused) this.clearManualDestination(); }
@@ -83,7 +84,7 @@ export default class MovementEngine {
           const canY = this.navigation.isWalkable(actor.x, nextY, radius);
           if (canX && !canY) actor.setPosition(nextX, actor.y);
           else if (canY && !canX) actor.setPosition(actor.x, nextY);
-          else { state.route.length = 0; state.failed = true; state.intentKey = key; break; }
+          else { state.route.length = 0; state.destination = null; state.failed = true; state.intentKey = key; break; }
         } else actor.setPosition(nextX, nextY);
         directionX = nx; directionY = ny; remaining -= step;
         if (step < distance) break;
