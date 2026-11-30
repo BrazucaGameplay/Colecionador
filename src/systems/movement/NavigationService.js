@@ -7,7 +7,7 @@ export default class NavigationService {
     if (!actor || !destination) return [];
     const target = this.world.findNearestWalkablePoint(destination.x, destination.y, actor.radius ?? 10);
     if (!target) return [];
-    return this.world.findPath(actor.x, actor.y, target.x, target.y, maxNodes);
+    return this.world.findPath(actor.x, actor.y, target.x, target.y, maxNodes, actor.radius ?? 12);
   }
   findWalkablePoint(x, y, radius = 10) {
     const px = Math.max(0, Math.min(this.world.width, Number(x) || 0));
