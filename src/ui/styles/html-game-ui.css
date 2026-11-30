@@ -2726,3 +2726,21 @@
 .html-game-ui__intimacy-gift-slots { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
 .html-game-ui__intimacy-gift-slot { display:grid; place-items:center; min-height:42px; border:1px dashed rgba(220,177,105,.65); border-radius:7px; background:rgba(25,8,9,.5); color:#F5D58A; font-size:22px; }
 .html-game-ui__house--intimacy > .html-game-ui__house-cancel { margin:0 auto; }
+
+
+/* Inscrição integrada à faixa bronze da própria arte final de cada waifu. */
+.html-game-ui__waifu-card-inscription {
+  position: absolute; z-index: 2; left: 8%; right: 8%; bottom: 2.2%; height: 13.2%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 1px; overflow: hidden; pointer-events: none; text-align: center;
+  color: #FFF0D8; text-shadow: 0 1px 2px rgba(38,12,8,.95), 0 0 4px rgba(38,12,8,.75);
+}
+.html-game-ui__waifu-card-inscription-name {
+  display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-family: "Almendra", Georgia, serif; font-size: clamp(7px, 4.2cqw, 17px);
+  font-weight: 700; line-height: 1.12;
+}
+.html-game-ui__waifu-card-inscription-level {
+  display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(6px, 3.2cqw, 13px); line-height: 1.05;
+}
