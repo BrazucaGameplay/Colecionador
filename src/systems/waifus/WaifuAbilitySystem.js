@@ -113,7 +113,7 @@ export default class WaifuAbilitySystem {
       const readyAt = this.nextActivationAt.get(card.instanceId) || 0;
       return {
         instanceId: card.instanceId, cardName: card.name || getWaifuDefinition(card.waifuId)?.name || 'Waifu',
-        icon: getWaifuDefinition(card.waifuId)?.cardAsset || '',
+        icon: ability.iconAsset || '',
         abilityId: ability.id, name: ability.name, energyCost: ability.energyCost || 0,
         cooldownMs: ability.cooldownMs || 0, remainingMs: Math.max(0, readyAt - now)
       };
