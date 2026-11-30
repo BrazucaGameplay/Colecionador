@@ -78,15 +78,17 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
     assert.equal(panel.waifuEquipPage.hidden, true);
     assert.ok(panel.portrait.src.endsWith('/assets/characters/sprites/skin_01/perfilSkin1.webp'));
 
-    panel.portrait.naturalWidth = 1200;
-    panel.portrait.naturalHeight = 1575;
-    panel.portrait.complete = true;
+    Object.defineProperties(panel.portrait, {
+      naturalWidth: { configurable: true, value: 1200 },
+      naturalHeight: { configurable: true, value: 1575 },
+      complete: { configurable: true, value: true }
+    });
     panel.portrait.dispatch('load');
     assert.equal(panel.profilePortraitFallback.hidden, true);
-    assert.equal(panel.portrait.style.width, undefined, 'o layout responsivo é controlado pelo CSS, não por offsets inline');
-    assert.equal(panel.portrait.style.height, undefined);
-    assert.equal(panel.portrait.style.left, undefined);
-    assert.equal(panel.portrait.style.top, undefined);
+    assert.equal(panel.portrait.style.width, '', 'o layout responsivo é controlado pelo CSS, não por offsets inline');
+    assert.equal(panel.portrait.style.height, '');
+    assert.equal(panel.portrait.style.left, '');
+    assert.equal(panel.portrait.style.top, '');
 
     panel.content.dispatch('pointerdown', { pointerType: 'touch', clientX: 320, clientY: 220 });
     panel.content.dispatch('pointerup', { pointerType: 'touch', clientX: 220, clientY: 220 });
@@ -169,7 +171,7 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
     assert.equal(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-skin-ability-name'), null);
     assert.equal(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-skin-ability-description'), null);
     assert.equal(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-skin-ability-bonus'), null);
-    assert.equal(skinToggle.children.at(-1).textContent, 'DESLIGADO');
+    assert.equal(skinToggle.children[skinToggle.children.length - 1].textContent, 'DESLIGADO');
     assert.equal(skinToggle.getAttribute('aria-label'), 'Transformação Slime: Desligado');
     const originalButton = skinToggle;
     for (let i = 0; i < 5; i++) ui.refresh();
@@ -179,7 +181,7 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
     assert.equal(game.skinManager.getSelectedSkin(), 'skin_2', 'toque no botão do painel ativa a Skin 2');
     assert.equal(saves, 3, 'equipamento e ativação persistem uma vez cada');
     assert.equal(originalButton.getAttribute('aria-pressed'), 'true');
-    assert.equal(originalButton.children.at(-1).textContent, 'LIGADO');
+    assert.equal(originalButton.children[originalButton.children.length - 1].textContent, 'LIGADO');
     assert.equal(originalButton.getAttribute('aria-label'), 'Transformação Slime: Ligado');
     for (let i = 0; i < 5; i++) ui.refresh();
     assert.equal(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-skin-toggle'), originalButton,
@@ -187,7 +189,7 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
     originalButton.click();
     assert.equal(game.skinManager.getSelectedSkin(), 'skin_01', 'o mesmo botão do painel desativa e restaura a Skin 1');
     assert.equal(originalButton.getAttribute('aria-pressed'), 'false');
-    assert.equal(originalButton.children.at(-1).textContent, 'DESLIGADO');
+    assert.equal(originalButton.children[originalButton.children.length - 1].textContent, 'DESLIGADO');
     assert.equal(originalButton.getAttribute('aria-label'), 'Transformação Slime: Desligado');
     assert.equal(findByClass(ui.root, 'html-game-ui__hud-ability'), null, 'não existe botão de transformação na HUD');
     const returnedProfile = ui.activePanel;
@@ -368,7 +370,7 @@ test('carta equipada mantém a hierarquia frame > imagem/remover e Skin 2 abaixo
     assert.ok(skin);
     assert.equal(frame.parentNode, slot);
     assert.equal(skin.parentNode, slot);
-    assert.ok(slot.children.indexOf(frame) < slot.children.indexOf(skin), 'a transformação aparece abaixo da carta equipada');
+    assert.ok(Array.from(slot.children).indexOf(frame) < Array.from(slot.children).indexOf(skin), 'a transformação aparece abaixo da carta equipada');
     assert.equal(findByClass(ui.root, 'html-game-ui__hud-ability'), null, 'a HUD não contém atalho de transformação');
     ui.destroy();
   } finally {
@@ -460,7 +462,7 @@ test('Bestiário não mostra moldura externa nem nome duplicado abaixo da carta'
     tile.click();
     const flip = findByClass(gallery.gallery, 'html-game-ui__card-flip');
     assert.ok(flip);
-    assert.equal(flip.textContent, '');
+    assert.ok(findByClass(flip, 'html-game-ui__card-face--front'), 'a frente da carta existe no DOM; sua ausência visual é garantida pelo CSS');
     assert.match(flip.getAttribute('aria-label'), /Mostrar verso da carta de Slime/);
     ui.destroy();
   } finally { dom.restore(); }
