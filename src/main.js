@@ -42,4 +42,13 @@ const config = {
   scene: [Boot, Preload, Game, GameUI]
 };
 
-new Phaser.Game(config);
+const game = new Phaser.Game(config);
+
+// Acesso ao runtime real somente no servidor de desenvolvimento do Playwright.
+// A variável VITE_E2E não é definida no build de produção.
+if (import.meta.env.VITE_E2E === '1') {
+  Object.defineProperty(window, '__COLECIONADOR_E2E__', {
+    configurable: true,
+    value: game
+  });
+}
