@@ -86,3 +86,15 @@ test('Donzela Slime usa o retrato atualizado presente no bundle', () => {
 
 
 
+
+test('a arte waifu recebe inscrição de nome e intimidade dentro da própria carta', () => {
+  const source = readFileSync(new URL('../src/rendering/cards/WaifuCardLayers.js', import.meta.url), 'utf8');
+  const css = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
+  const slime = WAIFU_CATALOG.find(item => item.id === 'slime-maiden');
+  assert.equal(slime.cardDisplayName, 'Waifu Slime');
+  assert.match(source, /html-game-ui__waifu-card-inscription-name/);
+  assert.match(source, /cardDisplayName/);
+  assert.match(source, /Intimidade Nv\\. /);
+  assert.match(css, /\\.html-game-ui__waifu-card-inscription\\s*\\{[^}]*position:\\s*absolute/s);
+  assert.match(css, /\\.html-game-ui__waifu-card-inscription\\s*\\{[^}]*bottom:\\s*2\\.2%/s);
+});
