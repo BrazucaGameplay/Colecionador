@@ -601,3 +601,87 @@
   .html-game-ui__auto-attack { width: 48px; height: 48px; }
   .html-game-ui__auto-attack-glyph { width: 38px; height: 38px; font-size: 22px; }
 }
+
+
+/* HUD de combate: medalhões de habilidade e progresso circular do ataque básico. */
+.html-game-ui__combat-controls {
+  width: 66px;
+  gap: 8px;
+}
+.html-game-ui__skill-button {
+  width: clamp(50px, 14vw, 58px);
+  height: clamp(50px, 14vw, 58px);
+  padding: 3px;
+  border: 2px solid #f0c66e;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #f8df9b 0%, #8b4b16 22%, #3b160c 48%, #d99a37 78%, #fff0b0 100%);
+  box-shadow: 0 0 0 1px rgba(48,15,7,.95), 0 3px 9px rgba(0,0,0,.8), inset 0 0 7px rgba(255,239,184,.75);
+}
+.html-game-ui__skill-button:not(.html-game-ui__skill-button--empty)::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(255,235,174,.68);
+  border-radius: 13px;
+  pointer-events: none;
+}
+.html-game-ui__skill-icon {
+  border-radius: 12px;
+  object-fit: cover;
+  filter: saturate(1.12) contrast(1.04);
+}
+.html-game-ui__skill-button--empty {
+  background: radial-gradient(circle at 32% 25%, #6c4527, #24100c 72%);
+  border-radius: 50%;
+  opacity: .72;
+}
+.html-game-ui__skill-number { font-size: 18px; }
+.html-game-ui__skill-cooldown {
+  border-radius: 12px;
+  background: linear-gradient(145deg, rgba(8,12,20,.72), rgba(8,12,20,.88));
+  font-size: 18px;
+}
+.html-game-ui__auto-attack {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  padding: 3px;
+  border: 2px solid #f4d17d;
+  border-radius: 50%;
+  background: conic-gradient(from -90deg, #fff0b0 0%, #d98c2d calc(var(--cooldown-progress, 1) * 100%), rgba(35,14,10,.96) calc(var(--cooldown-progress, 1) * 100%), rgba(35,14,10,.96) 100%);
+  box-shadow: 0 0 0 2px rgba(66,26,10,.9), 0 3px 10px rgba(0,0,0,.82), inset 0 0 8px rgba(255,225,153,.45);
+}
+.html-game-ui__auto-attack::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(255,230,165,.72);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.html-game-ui__auto-attack-glyph {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(255,224,155,.55);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 25%, #80502a, #24100b 76%);
+  color: #fff1c7;
+  font-family: system-ui, sans-serif;
+  font-size: 27px;
+  line-height: 1;
+  text-shadow: 0 2px 4px #170703, 0 0 8px rgba(255,207,113,.45);
+}
+.html-game-ui__auto-attack-cooldown { display: none !important; }
+@media (max-height: 620px) {
+  .html-game-ui__auto-attack { width: 50px; height: 50px; }
+  .html-game-ui__auto-attack-glyph { width: 38px; height: 38px; font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .html-game-ui__auto-attack { transition: none; }
+}
