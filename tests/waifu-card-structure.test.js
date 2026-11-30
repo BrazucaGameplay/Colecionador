@@ -116,9 +116,9 @@ test('intimidade aumenta as passivas reais das cartas equipadas', () => {
   const player=new Player();player.setWaifuPassiveModifiers(modifiers);
   assert.equal(player.stats.maxHealth,275);assert.equal(player.stats.defense,12.5);
 });
-test('habilidade ativa aplica o bônus de dano da intimidade no disparo', () => {
+test('habilidade manual aplica o bônus de dano da intimidade no disparo', () => {
   const card={instanceId:'slime-16',waifuId:'slime-maiden'};let launched;
   const system=new WaifuAbilitySystem({equipment:{getEquipped:()=>[card]},getIntimacyLevel:()=>16,onProjectile:payload=>{launched=payload;return true;}});
-  assert.equal(system.tryActivate({id:'target',alive:true},0).length,1);
+  assert.equal(system.activateAbility('slime-16',{id:'target',alive:true},0).changed,true);
   assert.equal(launched.ability.baseDamage,10);assert.equal(launched.ability.intimacyBonus,15);assert.equal(launched.ability.damage,25);system.destroy();
 });
