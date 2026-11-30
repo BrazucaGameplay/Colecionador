@@ -28,6 +28,7 @@ export default class CombatResolver {
       if (dx * dx + dy * dy > this.attackRangeSquared || now < (monster.nextMonsterAttackAt || 0)) continue;
       const interval = 1000 / Math.max(0.1, Number(monster.stats?.attackSpeed) || 1);
       monster.nextMonsterAttackAt = now + interval;
+      monster.markCombat(now);
       this.player.takeDamage(Math.max(1, Math.floor(Number(monster.stats?.attack) || 1)), now, monster.stats?.penetration || 0);
       this.player.markCombat(now);
       entry.renderer?.play?.('attack', now);
