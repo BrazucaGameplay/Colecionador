@@ -28,7 +28,6 @@ export default class WorldBootstrap {
 
     scene.worldWidth = ISLAND_DIAMETER;
     scene.worldHeight = ISLAND_DIAMETER;
-    scene.physics.world.setBounds(0, 0, scene.worldWidth, scene.worldHeight);
     scene.navigation = new WorldNavigation(scene.worldWidth, scene.worldHeight);
 
     createOceanBackground(scene);
