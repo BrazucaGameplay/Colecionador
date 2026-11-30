@@ -1,6 +1,5 @@
 import * as Phaser from 'phaser';
 import Player from '../entities/Player.js';
-import PlayerBodyAdapter from '../entities/PlayerBodyAdapter.js';
 import CharacterSpriteRenderer from '../rendering/characters/CharacterSpriteRenderer.js';
 import { attachPlayerSpriteRegistry } from '../rendering/characters/CharacterSpriteAssetLoader.js';
 import SkinManager from '../rendering/characters/SkinManager.js';
@@ -80,7 +79,6 @@ export default class Game extends Phaser.Scene {
 
     // Logical player state remains independent of its visual renderer.
     this.player = new Player({ x: playerSpawn.x, y: playerSpawn.y, speed: 220, saveData: this.savedProgress.player });
-    this.playerBody = new PlayerBodyAdapter(this, this.player);
     this.characterRenderer = new CharacterSpriteRenderer(this, {
       x: playerSpawn.x,
       y: playerSpawn.y,
@@ -113,7 +111,7 @@ export default class Game extends Phaser.Scene {
 
     this.monsterManager = new MonsterManager(this, {
       navigation: this.navigation,
-      playerBody: this.playerBody,
+      player: this.player,
       depthManager: this.depthManager,
       spawnZones: ISLAND_01_MONSTER_SPAWNS,
       onKill: ({ monster, experience = 0 } = {}) => {
@@ -151,7 +149,6 @@ export default class Game extends Phaser.Scene {
     this.gameSystemsBootstrap = new GameSystemsBootstrap(this);
     this.gameSystemsBootstrap.initialize({
       player: this.player,
-      playerBody: this.playerBody,
       characterRenderer: this.characterRenderer,
       camera: this.camera,
       cameraController: this.cameraController,
@@ -322,11 +319,9 @@ export default class Game extends Phaser.Scene {
     this.savedProgress = null;
     this.uiCamera = null;
     this.monsterManager?.destroy();
-    this.playerBody?.destroy();
     this.characterRenderer?.destroy();
     this.worldBootstrap?.destroy();
     this.worldBootstrap = null;
-    this.playerBody = null;
     this.characterRenderer = null;
     this.player = null;
     this.uiScene = null;
