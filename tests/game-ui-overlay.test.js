@@ -309,13 +309,15 @@ test('inventário começa vazio e só revela detalhes e uso após selecionar ite
     ui.activePanel.renderInventory();
     list = findByClass(ui.activePanel.node, 'html-game-ui__inventory-list');
     const rose = findByClass(list, 'html-game-ui__inventory-item');
-    assert.equal(rose.children[0].textContent, '🌹Rosa');
+    assert.equal(rose.children[0].textContent, '🌹');
+    assert.equal(rose.children[1].textContent, '1');
     assert.equal(findByClass(list, 'html-game-ui__inventory-detail-name'), null);
     assert.equal(findByClass(list, 'html-game-ui__inventory-use'), null);
     rose.click();
 
     list = findByClass(ui.activePanel.node, 'html-game-ui__inventory-list');
-    assert.equal(findByClass(list, 'html-game-ui__inventory-detail-name').textContent, 'Rosa');
+    assert.equal(findByClass(list, 'html-game-ui__inventory-detail-icon').textContent, '🌹');
+    assert.equal(findByClass(list, 'html-game-ui__inventory-detail-quantity').textContent, '1');
     assert.match(findByClass(list, 'html-game-ui__inventory-item-description').textContent, /ganhe 1 de intimidade/);
     findByClass(list, 'html-game-ui__inventory-use').click();
     findByClass(list, 'html-game-ui__inventory-target').click();
