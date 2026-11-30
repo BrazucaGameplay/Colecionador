@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.20.24  
-**Atualizado em:** 30/11/2026 — Consolidação de regras obsoletas do Perfil e da Casa.
+**Versão do código-base consultado:** 2.20.25  
+**Atualizado em:** 30/11/2026 — Redução de recálculos de rota na perseguição automática do combate.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -25,7 +25,7 @@
 ## 3. Gameplay
 
 - **Implementado:** movimento por toque/destino, arraste de câmera e zoom por pinça; não há joystick virtual.
-- **Implementado:** combate de ação, ataque automático, combate de monstros, vida/energia, experiência, níveis e atributos.
+- **Implementado:** combate de ação, ataque automático, combate de monstros, vida/energia, experiência, níveis e atributos. Na perseguição automática, a rota A* é atualizada quando o alvo muda de posição de forma relevante ou quando a rota deixa de existir, evitando recálculos síncronos contínuos.
 - **Implementado:** Slime como espécie registrada e primeira entrada do bestiário; drop da carta Donzela Slime (20%) e drop independente da Rosa (30%), com coleção e inventário persistentes. A arte da Donzela Slime já incorpora a moldura fixa da personagem; cada aquisição sorteia somente qualidade D/C/B/A/S.
 - **Implementado:** equipamento de até três cartas, sem duplicar espécie nos espaços.
 - **Implementado:** Casa com doze espaços disponíveis desde o início; cada posição referencia uma instância individual da coleção, permite cópias distintas da mesma waifu, substituição e reorganização, sem duplicar ou remover a carta da coleção.
@@ -46,7 +46,7 @@
 - **Implementado:** `Player.baseStats` mantém atributos permanentes; `Player.stats` contém valores efetivos após passivas. Desequipar remove bônus sem alterar pontos distribuídos.
 - **Implementado:** progressão por quatro atributos evolutivos (Força, Vitalidade, Agilidade e Poder Interno), separados dos dez status derivados. Os coeficientes iniciais estão configurados na fonte central de atributos. Poder da Habilidade inicia em 1.0 (100%) e multiplica o dano das habilidades automáticas. Três pontos são concedidos por nível.
 - **Implementado:** `CharacterSpriteAssetLoader` registra os atlas legados da Skin 1 conforme dimensões declaradas nos JSONs (128 × 128) e os atlas Grab3D da Skin 2 conforme seu contrato (384 × 384), sem misturar os formatos.
-- **Implementado:** `CharacterSpriteRenderer` mantém a Skin 1 em 100% da escala-base nos quatro estados e aplica os fatores calibrados (50%/75%) exclusivamente à Skin 2, tanto nas transições quanto no ciclo de atualização.
+- **Implementado:** `CharacterSpriteRenderer` mantém a escala-base da Skin 1 em idle, corrida e morte e duplica a escala durante combate; a Skin 2 mantém seus fatores calibrados (50%/75%), tanto nas transições quanto no ciclo de atualização.
 - **Implementado:** uma constante `DEFAULT_CHARACTER_SKIN` define a aparência básica. O catálogo da Donzela Slime declara `kind: 'form'` e apenas `skinId`.
 - **Implementado:** monitoramento de exceções PostHog; autocapture, pageviews automáticos e gravação de sessões permanecem desativados.
 

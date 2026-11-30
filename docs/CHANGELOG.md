@@ -1,3 +1,9 @@
+## 2.20.25 — reduz recálculos de rota durante a perseguição
+- A seleção automática de alvos continua sendo atualizada normalmente, mas não reinicia o temporizador de rota quando o mesmo monstro permanece selecionado.
+- O caminho A* é recalculado no máximo a cada 750 ms e somente quando o alvo se desloca pelo menos 48 unidades ou quando não há rota válida.
+- Adicionados testes de regressão para evitar buscas repetidas com o mesmo alvo e tentativas contínuas quando a rota não pode ser encontrada.
+- Versão PATCH: 2.20.24 → 2.20.25.
+
 ## 2.20.24 — limpeza de overrides obsoletos do Perfil e da Casa
 
 - Removidos estilos exclusivos de `html-game-ui__panel--house`, classe que não é atribuída por nenhum painel registrado; Casa e Jaula usam a classe vertical compartilhada `html-game-ui__panel--waifus`.
