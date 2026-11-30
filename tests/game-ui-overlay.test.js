@@ -163,14 +163,16 @@ test('menu abre painéis informativos e o toque fora ou o X fecha o overlay', ()
     const inventoryMenuButton = findByClass(ui.activePanel.node, 'html-game-ui__menu-grid').children[2];
     inventoryMenuButton.click();
     assert.equal(ui.activePanel.key, 'inventory');
-    findByClass(ui.activePanel.node, 'html-game-ui__panel-back').click();
-    assert.equal(ui.activePanel.key, 'menu', 'o botão global deve retornar ao painel anterior');
+    assert.equal(findByClass(ui.activePanel.node, 'html-game-ui__panel-back'), null, 'inventário não exibe seta de retorno');
+    findByClass(ui.activePanel.node, 'html-game-ui__close').click();
+    assert.equal(ui.activePanel, null, 'o X fecha o inventário sem voltar a outro painel');
 
+    ui.openPanel('menu');
     findByClass(ui.activePanel.node, 'html-game-ui__panel-back').click();
-    assert.equal(ui.activePanel, null, 'o botão global deve voltar do menu ao jogo');
+    assert.equal(ui.activePanel, null, 'o botão global do menu retorna ao jogo');
 
     ui.openPanel('inventory');
-    assert.ok(findByClass(ui.activePanel.node, 'html-game-ui__panel-back'));
+    assert.equal(findByClass(ui.activePanel.node, 'html-game-ui__panel-back'), null);
     assert.ok(findByClass(ui.activePanel.node, 'html-game-ui__close'));
     findByClass(ui.activePanel.node, 'html-game-ui__close').click();
     assert.equal(ui.activePanel, null);

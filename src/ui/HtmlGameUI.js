@@ -303,7 +303,7 @@ class HtmlPanel {
       row.type = 'button';
       row.setAttribute('aria-pressed', String(selected));
       row.append(element('span', 'html-game-ui__inventory-item-icon', item.id === 'rose' ? '🌹' : '📦'),
-        element('span', 'html-game-ui__inventory-item-quantity', quantity));
+        element('span', 'html-game-ui__inventory-item-quantity', String(quantity)));
       row.addEventListener('click', () => { this.selectedInventoryItemId = selected ? null : item.id; this.renderInventory(); });
       list.append(row);
     }
