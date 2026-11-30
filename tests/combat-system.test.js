@@ -103,7 +103,7 @@ test('alvo sem rota é ignorado temporariamente e o combate seleciona outro mons
   const alternative = { id: 'slime-2', x: 320, y: 0, alive: true };
   let targets = [f.target, alternative];
   f.combat.getTargets = () => targets;
-  f.movement.navigation.findPath = () => [];
+  f.movement.navigation.findPath = (x, y, tx, ty) => tx === 320 ? [{ x: tx, y: ty }] : [];
   f.combat.update(0);
   assert.equal(f.combat.target, null);
   assert.equal(f.combat.unreachable.get('slime-1'), 5000);
