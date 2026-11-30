@@ -61,14 +61,19 @@ export default class CombatSystem {
   }
   update(now) {
     if (this.destroyed || !this.player.alive) {
-      this.target = null; this.targetId = null; this.movement.stopAutomaticMovement(); return;
+      this.target = null; this.targetId = null;
+      this.lastPathTargetX = null; this.lastPathTargetY = null;
+      this.movement.stopAutomaticMovement(); return;
     }
     if (this.movement.hasManualDestination) {
       this.target = null; this.targetId = null; this.movement.stopAutomaticMovement(); return;
     }
     if ((this.target && !this.target.alive) || now >= this.nextRetargetAt) this.refreshTarget(now);
     const target = this.target;
-    if (!target) { this.movement.stopAutomaticMovement(); this.player.setMoving(false); return; }
+    if (!target) {
+      this.lastPathTargetX = null; this.lastPathTargetY = null;
+      this.movement.stopAutomaticMovement(); this.player.setMoving(false); return;
+    }
     const dx = target.x - this.player.x, dy = target.y - this.player.y;
     const distanceSquared = dx * dx + dy * dy;
     this.player.setFacing(dx, dy);
@@ -106,6 +111,7 @@ export default class CombatSystem {
       return;
     }
     this.movement.stopAutomaticMovement(); this.player.setMoving(false); this.nextPathAt = now;
+    this.lastPathTargetX = null; this.lastPathTargetY = null;
     if (now < this.nextAttackAt) return;
     const configuredAps = Number(this.player.stats?.attackSpeed);
     const aps = Math.max(0.1, Number.isFinite(configuredAps) ? configuredAps : 1);
