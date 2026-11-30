@@ -3,7 +3,7 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.20.20  
+**Versão do código-base consultado:** 2.20.22  
 **Atualizado em:** 30/11/2026 — Indicador de versão compacto no canto inferior direito; animação de combate da Skin 1 duplicada em escala, sem alterar locomoção ou Skin 2.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).

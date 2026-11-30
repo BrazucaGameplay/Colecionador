@@ -1,8 +1,9 @@
+import { readHtmlGameUICss, readHtmlGameUISource } from './helpers/html-game-ui-source.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-const css = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
+const css = readHtmlGameUICss();
 const registry = readFileSync(new URL('../src/ui/core/PanelRegistry.js', import.meta.url), 'utf8');
 
 test('menu principal respeita a área segura e preserva a moldura inteira', () => {

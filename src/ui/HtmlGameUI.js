@@ -1,56 +1,10 @@
 import { CHARACTER_SKINS, DEFAULT_CHARACTER_SKIN } from '../data/characters/CharacterSkinCatalog.js';
-import CardGallery from './cards/CardGallery.js';
 import PanelNavigationHistory from './PanelNavigationHistory.js';
 import { getPanelDefinition } from './core/PanelRegistry.js';
-import { createPanelFrame } from './frames/PanelFrame.js';
-import { STAT_UPGRADES } from '../entities/Player.js';
-import { DERIVED_STAT_LABELS, PLAYER_ATTRIBUTES } from '../data/player/PlayerAttributeConfig.js';
+import HtmlPanel from './HtmlPanel.js';
+import { createElement as element, getAssetUrl as asset } from './dom.js';
 
-const BASE = import.meta.env?.BASE_URL ?? '/';
 const HUD_PORTRAIT_DROP = 10;
-const asset = path => BASE + path;
-import { WAIFU_CATALOG, getIntimacyScaledValue } from '../data/waifus/catalog.js';
-import { createWaifuCardArt } from '../rendering/cards/WaifuCardLayers.js';
-import { ITEM_CATALOG } from '../data/items/catalog.js';
-const WAIFU_CARD_ASSETS = Object.freeze(Object.fromEntries(WAIFU_CATALOG.map(card => [card.id, card.cardAsset])));
-const UI = Object.freeze({
-  button200: asset('assets/ui/buttons/botao_sem_ornamento_central_200x100.webp'),
-  button300: asset('assets/ui/buttons/botao_sem_ornamento_central_300x100.webp'),
-  button400: asset('assets/ui/buttons/botao_sem_ornamento_central_400x100.webp')
-});
-const INFO = Object.freeze({
-  bestiary: ['BESTIÁRIO', 'Registros ainda não conectados', 'O catálogo de espécies será preenchido quando os encontros e as derrotas forem integrados ao sistema de bestiário.'],
-  waifus: ['WAIFUS', 'Sistema de vínculos pendente', 'Este painel aguarda a integração dos cards, dos vínculos, dos presentes e das habilidades. Nenhum personagem ou bônus fictício será criado.'],
-  inventory: ['INVENTÁRIO', 'Itens disponíveis', 'Itens obtidos durante a exploração. Presentes podem ser usados nas waifus armazenadas na Casa.'],
-  house: ['CASA', 'Sistema ainda não implementado', 'A casa aguarda os sistemas de construção, melhorias e armazenamento. Abrir este painel não consome recursos nem altera o mundo.']
-});
-
-function element(tag, className, text) {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (text !== undefined) node.textContent = text;
-  return node;
-}
-
-function imageButton(label, background, onClick, className = '') {
-  const button = element('button', 'html-game-ui__button ' + className);
-  button.type = 'button';
-  if (background) {
-    const img = element('img');
-    img.src = background;
-    img.alt = '';
-    img.draggable = false;
-    button.append(img);
-  }
-  const caption = element('span', '', label);
-  button.append(caption);
-  button.addEventListener('click', event => {
-    event.preventDefault();
-    event.stopPropagation();
-    onClick?.();
-  });
-  return button;
-}
 
 /**
  * Native HTML layer for screen-space panels and player portraits.
