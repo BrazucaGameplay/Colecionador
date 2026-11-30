@@ -35,7 +35,7 @@ test('slime usa os quatro WebP finais já existentes no repositório', () => {
   assert.equal(slime.visual.scale, 0.72);
   assert.equal(slime.visual.shadowScale, 1.5);
   assert.equal(slime.collision.radius, 18);
-  assert.equal(slime.drops.length, 1);
+  assert.equal(slime.drops.length, 2);
   assert.deepEqual(slime.drops[0], {
     id: 'slime-maiden-card',
     kind: 'waifu-card',
@@ -49,6 +49,13 @@ test('slime usa os quatro WebP finais já existentes no repositório', () => {
       { quality: 'C', weight: 4 },
       { quality: 'D', weight: 90 }
     ]
+  });
+  assert.deepEqual(slime.drops[1], {
+    id: 'slime-rose',
+    kind: 'item',
+    itemId: 'rose',
+    name: 'Rosa',
+    chance: 0.3
   });
   assert.deepEqual(slime.stats, {
     attack: 1, defense: 1, penetration: 1, attackSpeed: 1,
