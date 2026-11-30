@@ -174,9 +174,10 @@ export default class HtmlGameUI {
     if (this.activePanel) return true;
     if (this.combatControls && this.scene) {
       const height = this.scene.scale.height;
-      const skillSize = Math.max(48, Math.min(64, this.scene.scale.width * 0.15));
-      const gap = height <= 620 ? 4 : 7;
-      const controlsHeight = 3 * skillSize + 3 * gap + 64;
+      const skillSize = Math.max(44, Math.min(52, this.scene.scale.width * 0.12));
+      const autoAttackSize = height <= 620 ? 48 : 56;
+      const gap = height <= 620 ? 4 : 6;
+      const controlsHeight = 3 * skillSize + autoAttackSize + 4 * gap;
       const top = height - Math.max(12, 12) - controlsHeight;
       if (x >= 8 && x <= 8 + skillSize && y >= top && y <= height - 12) return true;
     }
