@@ -38,6 +38,7 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
     const ownedCard = { instanceId: 'owned-slime-1', waifuId: 'slime-maiden', name: 'Donzela Slime', quality: 'D' };
     const equipment = new WaifuEquipmentManager({
       collection: [ownedCard],
+      isEligible: instanceId => instanceId === ownedCard.instanceId,
       onChange: () => game?.persistProgress()
     });
     const renderer = {
@@ -48,7 +49,8 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
       player,
       progression: { getRequiredExperience: level => 100 * level },
       persistProgress() { saves++; },
-      waifuEquipment: equipment
+      waifuEquipment: equipment,
+      waifuHouse: { getSlots: () => [{ slotId: 0, instanceId: ownedCard.instanceId, card: ownedCard }] }
     };
     game.skinManager = new SkinManager({
       assetValidator: () => true,
