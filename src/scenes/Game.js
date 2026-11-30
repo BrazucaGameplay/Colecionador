@@ -168,7 +168,11 @@ export default class Game extends Phaser.Scene {
       const scene = this;
       window.__colecionadorE2E = {
         startCombat(distance = 240) {
-          const entry = [...scene.monsterManager.entries.values()].find(item => item.entity.alive);
+          let entry = [...scene.monsterManager.entries.values()].find(item => item.entity.alive);
+          for (let attempt = 0; !entry && attempt < 8; attempt++) {
+            scene.monsterManager.spawner.update(scene.time.now + (attempt + 1) * 1000);
+            entry = [...scene.monsterManager.entries.values()].find(item => item.entity.alive);
+          }
           if (!entry) throw new Error('Nenhum monstro vivo disponível para o teste de combate.');
           const point = scene.navigation.findNearestWalkablePoint(
             scene.player.x + distance, scene.player.y, 18
