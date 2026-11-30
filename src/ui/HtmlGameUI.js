@@ -370,7 +370,8 @@ class HtmlPanel {
     const summary = element('div', 'html-game-ui__house-action-summary');
     const cardCell = element('div', 'html-game-ui__house-action-card-cell');
     if (definition?.cardAsset) {
-      const art = createWaifuCardArt({ card: { ...definition, ...slot.card },
+      const intimacy = this.game.waifuIntimacy?.getProgress(slot.card.instanceId);
+      const art = createWaifuCardArt({ card: { ...definition, ...slot.card, intimacyLevel: intimacy?.level || 1 },
         alt: 'Carta de ' + (slot.card.name || definition.name) });
       art.node.classList.add('html-game-ui__house-action-card');
       cardCell.append(art.node);
@@ -400,7 +401,7 @@ class HtmlPanel {
     this.houseHost.append(element('div', 'html-game-ui__house-heading', 'INTIMIDADE'));
     const hero = element('div', 'html-game-ui__intimacy-hero');
     if (definition?.cardAsset) {
-      const art = createWaifuCardArt({ card: { ...definition, ...card }, alt: 'Carta de ' + (card.name || definition.name) });
+      const art = createWaifuCardArt({ card: { ...definition, ...card, intimacyLevel: progress.level }, alt: 'Carta de ' + (card.name || definition.name) });
       art.node.classList.add('html-game-ui__intimacy-card'); hero.append(art.node);
     }
     const details = element('div', 'html-game-ui__intimacy-details');
