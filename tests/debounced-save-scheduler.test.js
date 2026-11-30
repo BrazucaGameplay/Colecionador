@@ -55,3 +55,30 @@ test('destroy cancela timer e impede gravações posteriores', () => {
   assert.equal(scheduler.schedule(), false);
   assert.equal(scheduler.flush(), false);
 });
+
+test('executa temporizadores globais com o contexto correto do navegador', () => {
+  const originalSetTimeout = globalThis.setTimeout;
+  const originalClearTimeout = globalThis.clearTimeout;
+  let scheduled = 0;
+  try {
+    globalThis.setTimeout = function (callback, delay) {
+      assert.equal(this, globalThis);
+      assert.equal(typeof callback, 'function');
+      assert.equal(delay, 1000);
+      scheduled++;
+      return 42;
+    };
+    globalThis.clearTimeout = function (id) {
+      assert.equal(this, globalThis);
+      assert.equal(id, 42);
+    };
+
+    const scheduler = new DebouncedSaveScheduler(() => true);
+    assert.equal(scheduler.schedule(), true);
+    assert.equal(scheduled, 1);
+    scheduler.destroy();
+  } finally {
+    globalThis.setTimeout = originalSetTimeout;
+    globalThis.clearTimeout = originalClearTimeout;
+  }
+});
