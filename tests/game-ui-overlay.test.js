@@ -327,3 +327,40 @@ test('inventário começa vazio e só revela detalhes e uso após selecionar ite
     ui.destroy();
   } finally { dom.restore(); }
 });
+
+
+test('equipar abre a Jaula, lista somente cartas da Casa e exige tocar em EQUIPAR', () => {
+  const dom = installFakeDom();
+  try {
+    const housed = { instanceId: 'house-card', waifuId: 'slime-maiden', name: 'Donzela Slime', quality: 'A' };
+    const notHoused = { instanceId: 'collection-card', waifuId: 'wolf-maiden', name: 'Loba', quality: 'B' };
+    const equipped = [null, null, null];
+    const game = {
+      skinManager: { getSelectedDefinition: () => ({ portrait: '' }) },
+      waifuCollection: [housed, notHoused],
+      waifuHouse: { getSlots: () => [{ slotId: 0, instanceId: housed.instanceId, card: housed }] },
+      waifuEquipment: {
+        getEquippedSlots: () => equipped,
+        equip: (instanceId, slot) => {
+          if (instanceId !== housed.instanceId) return { changed: false };
+          equipped[slot] = housed; return { changed: true };
+        }
+      },
+      persistProgress() {}
+    };
+    const scene = { scale: { width: 960, height: 540 }, scene: { get: () => game } };
+    const ui = new HtmlGameUI(scene);
+    ui.openPanel('profile', { page: 2 });
+    findByClass(ui.activePanel.node, 'html-game-ui__waifu-equip-equip').click();
+    assert.equal(ui.activePanel.key, 'waifus');
+    assert.equal(ui.activePanel.waifuSlot, 0);
+    assert.equal(findByClass(ui.activePanel.node, 'html-game-ui__waifu-selection-title').textContent, 'ESCOLHA UMA CARTA DA CASA PARA EQUIPAR');
+    const cards = ui.activePanel.node.querySelectorAll('.html-game-ui__waifu-selection-card');
+    assert.equal(cards.length, 1);
+    assert.equal(equipped[0], null, 'abrir a Jaula não equipa automaticamente');
+    findByClass(cards[0], 'html-game-ui__waifu-selection-equip').click();
+    assert.equal(equipped[0], housed);
+    assert.equal(ui.activePanel.key, 'profile');
+    ui.destroy();
+  } finally { dom.restore(); }
+});

@@ -1,3 +1,9 @@
+## 2.20.6 — Equipamento limitado à Casa
+- O botão EQUIPAR do Perfil abre a Jaula em modo de seleção, com ação EQUIPAR explícita em cada carta.
+- Somente instâncias armazenadas na Casa podem ser equipadas; cartas fora da Casa são rejeitadas também pelo gerenciador de equipamento.
+- Ao retirar da Casa uma carta equipada, o equipamento é reconciliado e removido.
+- Versão PATCH: 2.20.5 → 2.20.6.
+
 ## 2.20.5 — Rosa sem nome no inventário
 - A entrada da Rosa no inventário passa a mostrar somente a figura da rosa, com a quantidade logo abaixo; o nome foi removido.
 - Ao selecionar o item, os detalhes também exibem a figura e a quantidade, mantendo descrição e botão de uso.

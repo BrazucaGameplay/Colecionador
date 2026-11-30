@@ -328,3 +328,17 @@ test('mudança de coleção que invalida carta equipada também reconcilia trans
   assert.equal(abilities.isManualAbilityActive('slime-skin-transformation'), false);
   assert.equal(skins.manager.getSelectedSkin(), DEFAULT_CHARACTER_SKIN);
 });
+
+
+test('só permite equipar instâncias elegíveis e remove equipamento quando deixam a Casa', () => {
+  const housed = new Set(['a']);
+  const equipment = new WaifuEquipmentManager({
+    collection: [card('a'), card('b', 'wolf-maiden')],
+    isEligible: instanceId => housed.has(instanceId)
+  });
+  assert.equal(equipment.equip('b').reason, 'not-eligible');
+  assert.equal(equipment.equip('a').changed, true);
+  housed.delete('a');
+  assert.equal(equipment.reconcile(), true);
+  assert.deepEqual(equipment.toSaveData(), []);
+});

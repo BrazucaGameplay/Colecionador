@@ -255,9 +255,12 @@ class HtmlPanel {
     if (this.key === 'inventory') { this.buildInventory(); return; }
     if (this.key === 'waifus') {
       this.waifuGalleryHost = element('div', 'html-game-ui__card-gallery-host');
-      this.cardGallery = new CardGallery(this.waifuGalleryHost, { entries: [], category: 'waifus', layout: this.definition.grid });
       this.content.append(this.waifuGalleryHost);
-      this.renderWaifuCollection();
+      if (this.waifuSlot !== null) this.buildWaifuSelection();
+      else {
+        this.cardGallery = new CardGallery(this.waifuGalleryHost, { entries: [], category: 'waifus', layout: this.definition.grid });
+        this.renderWaifuCollection();
+      }
       return;
     }
     if (this.key === 'bestiary') {
@@ -703,7 +706,7 @@ class HtmlPanel {
         }
       } else {
         slot.append(element('span', 'html-game-ui__waifu-equip-slot-label', 'CARTA ' + (index + 1)));
-        slot.append(imageButton('EQUIPAR', UI.button200, () => this.owner.openPanel('bestiary', { waifuSlot: index }), 'html-game-ui__waifu-equip-equip'));
+        slot.append(imageButton('EQUIPAR', UI.button200, () => this.owner.openPanel('waifus', { waifuSlot: index }), 'html-game-ui__waifu-equip-equip'));
       }
       this.waifuEquipSlots.append(slot);
     }
@@ -732,35 +735,43 @@ class HtmlPanel {
   }
 
   buildWaifuSelection() {
-    this.cardGalleryHost.className += ' html-game-ui__waifu-selection';
-    this.addText(this.cardGalleryHost, 'html-game-ui__waifu-selection-title', 'ESCOLHA UMA CARTA PARA EQUIPAR');
+    this.waifuGalleryHost.className += ' html-game-ui__waifu-selection';
+    this.waifuGalleryHost.replaceChildren();
+    this.addText(this.waifuGalleryHost, 'html-game-ui__waifu-selection-title', 'ESCOLHA UMA CARTA DA CASA PARA EQUIPAR');
     const grid = element('div', 'html-game-ui__waifu-selection-grid');
     const equipment = this.game?.waifuEquipment;
     const equipped = equipment?.getEquippedSlots?.() || [];
     const slotSpecies = equipped[this.waifuSlot]?.waifuId || null;
-    const available = (equipment?.getCollection?.() || []).filter(card => !equipped.some(item => item?.instanceId === card.instanceId) && (!equipped.some((item, index) => index !== this.waifuSlot && item?.waifuId === card.waifuId) || card.waifuId === slotSpecies));
-    if (!available.length) grid.append(element('p', 'html-game-ui__card-empty', 'Nenhuma carta disponível para este espaço.'));
+    const housedCards = (this.game?.waifuHouse?.getSlots?.() || [])
+      .map(slot => slot?.card)
+      .filter(Boolean);
+    const available = housedCards.filter(card =>
+      card.instanceId &&
+      !equipped.some((item, index) => index !== this.waifuSlot && item?.instanceId === card.instanceId) &&
+      (!equipped.some((item, index) => index !== this.waifuSlot && item?.waifuId === card.waifuId) ||
+        card.waifuId === slotSpecies));
+    if (!available.length) {
+      grid.append(element('p', 'html-game-ui__card-empty', 'Nenhuma carta disponível na Casa. Adicione cartas à Casa antes de equipar.'));
+    }
     for (const card of available) {
       const definition = WAIFU_CATALOG.find(item => item.id === card.waifuId);
       if (!definition || !WAIFU_CARD_ASSETS[card.waifuId]) continue;
-      const tile = element('button', 'html-game-ui__waifu-selection-card');
-      tile.type = 'button';
-      tile.setAttribute('aria-label', 'Equipar ' + (card.name || definition.name));
+      const tile = element('div', 'html-game-ui__waifu-selection-card');
+      const intimacy = this.game?.waifuIntimacy?.getProgress(card.instanceId);
       const art = createWaifuCardArt({
-        card: { ...definition, ...card },
+        card: { ...definition, ...card, intimacyLevel: intimacy?.level || 1 },
         alt: 'Carta de ' + (card.name || definition.name)
       });
       tile.append(art.node, element('span', 'html-game-ui__card-name', card.name || definition.name));
-      tile.addEventListener('click', () => {
-        const result = equipment.equip(card.instanceId, this.waifuSlot);
+      tile.append(imageButton('EQUIPAR', UI.button200, () => {
+        const result = equipment?.equip(card.instanceId, this.waifuSlot);
         if (!result?.changed) return;
-        const owner = this.owner;
-        owner.panelHistory.clear();
-        owner.openPanel('profile', { pushHistory: false, page: 2 });
-      });
+        this.owner.panelHistory.clear();
+        this.owner.openPanel('profile', { pushHistory: false, page: 2 });
+      }, 'html-game-ui__waifu-selection-equip'));
       grid.append(tile);
     }
-    this.cardGalleryHost.append(grid);
+    this.waifuGalleryHost.append(grid);
   }
 
   equipWaifu(instanceId, slot = null) {
@@ -790,6 +801,7 @@ class HtmlPanel {
       this.renderHouse(); this.updateBackButton(); return;
     }
     if (this.key === 'bestiary' && this.waifuSlot !== null) { this.owner.goBackPanel(); return; }
+    if (this.key === 'waifus' && this.waifuSlot !== null) { this.owner.goBackPanel(); return; }
     if (this.key === 'waifus') {
       if (this.cardGallery?.backToGallery()) {
         this.updateBackButton();
@@ -820,6 +832,8 @@ class HtmlPanel {
     let label = 'Voltar';
     let direction = '‹';
     if (this.key === 'bestiary' && this.waifuSlot !== null) {
+      label = 'Voltar ao equipamento';
+    } else if (this.key === 'waifus' && this.waifuSlot !== null) {
       label = 'Voltar ao equipamento';
     } else if (this.key === 'waifus') {
       label = this.cardGallery?.page === 'detail' ? 'Voltar à coleção de waifus' : 'Voltar ao menu';
@@ -935,7 +949,8 @@ class HtmlPanel {
       return;
     }
     if (this.key === 'waifus') {
-      this.renderWaifuCollection();
+      if (this.waifuSlot !== null) this.buildWaifuSelection();
+      else this.renderWaifuCollection();
       this.updateBackButton();
       return;
     }

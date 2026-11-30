@@ -39,9 +39,20 @@ export default class Game extends Phaser.Scene {
       const { rarity: _obsoleteRarity, ...ownedCard } = card || {};
       return { ...ownedCard, instanceId: ownedCard.instanceId || `legacy-${ownedCard.waifuId}-${ownedCard.obtainedAt || index}` };
     }) : [];
+    this.waifuHouse = new WaifuHouseManager({
+      collection: this.waifuCollection,
+      slots: this.savedProgress.waifuHouseSlots,
+      onChange: () => {
+        const equipmentChanged = this.waifuEquipment?.reconcile();
+        if (equipmentChanged) this.waifuEquipment.notifyChange();
+        else this.persistProgress();
+      }
+    });
+
     this.waifuEquipment = new WaifuEquipmentManager({
       collection: this.waifuCollection,
       equippedIds: this.savedProgress.equippedWaifuIds,
+      isEligible: instanceId => this.waifuHouse?.getSlots().some(slot => slot.instanceId === instanceId) === true,
       onChange: () => {
         // Reconcile the skill against the new equipment before persisting either state.
         // If reconciliation changes the skill, onStateChange performs the single save.
@@ -49,12 +60,6 @@ export default class Game extends Phaser.Scene {
         if (reconciliation?.synchronized === false) return;
         if (!reconciliation?.changed) this.persistProgress();
       }
-    });
-
-    this.waifuHouse = new WaifuHouseManager({
-      collection: this.waifuCollection,
-      slots: this.savedProgress.waifuHouseSlots,
-      onChange: () => this.persistProgress()
     });
 
     this.waifuIntimacy = new WaifuIntimacyManager({ collection: this.waifuCollection, progress: this.savedProgress.waifuIntimacy, onChange: () => this.persistProgress() });
