@@ -1,3 +1,10 @@
+## 2.20.10 — simplificação do inventário, intimidade e navegação
+- Inventário: lista inicial mostra somente a rosa e sua quantidade, sem caixas ou texto auxiliar; tocar na rosa abre descrição e botão USAR, e tocar novamente recolhe os detalhes.
+- Intimidade: removida a mecânica INTERAGIR e seus dados/contador do gerenciador; o progresso continua sendo obtido por presentes.
+- Presentes na Casa: exibe somente a rosa, a quantidade e o botão USAR; removido o botão textual VOLTAR, mantendo a seta inferior para retornar à tela anterior da Casa.
+- Jaula (coleção) e Inventário não exibem mais a seta Voltar, pois não possuem navegação interna de retorno; os demais painéis mantêm a seta quando há ação de navegação.
+- Versão PATCH: 2.20.9 → 2.20.10.
+
 ## 2.20.9 — correção do painel de detalhes da Casa
 - Corrigido erro de renderização causado pelo uso de `.at()` em `HTMLCollection`, que interrompia a montagem do painel após limpar seu conteúdo.
 - A habilidade ativa agora mantém uma referência direta ao elemento criado; descrição, valores, recarga, energia e passivas são renderizados sem acessar a coleção DOM por métodos de Array.

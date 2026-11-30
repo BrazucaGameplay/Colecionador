@@ -563,3 +563,63 @@ test('renderização dos detalhes não usa métodos de Array em HTMLCollection',
   assert.doesNotMatch(source, /skills\.children\.at\(/);
   assert.match(source, /const activeSkill = appendSkill[\s\S]*?activeSkill\.append\(/);
 });
+
+
+test('inventário mostra apenas rosa e quantidade até selecionar o item; detalhes aparecem sem caixas', () => {
+  const dom = installFakeDom();
+  try {
+    const game = {
+      itemInventory: { getQuantity: id => id === 'rose' ? 76 : 0 },
+      waifuHouse: { getSlots: () => [{ slotId: 0, instanceId: 'slime-house', card: { instanceId: 'slime-house', waifuId: 'slime-maiden', name: 'Donzela Slime' } }] },
+      giveGiftToWaifu: () => ({ changed: true })
+    };
+    const scene = { scale: { width: 960, height: 540 }, scene: { get: name => name === 'Game' ? game : null } };
+    const ui = new HtmlGameUI(scene);
+    ui.openPanel('inventory');
+    const panel = ui.activePanel;
+    assert.equal(findByClass(panel.node, 'html-game-ui__panel-back'), null);
+    assert.equal(findByClass(panel.inventoryList, 'html-game-ui__inventory-hint'), null);
+    assert.equal(findByClass(panel.inventoryList, 'html-game-ui__inventory-details'), null);
+    const rose = findByClass(panel.inventoryList, 'html-game-ui__inventory-item');
+    assert.equal(findByClass(rose, 'html-game-ui__inventory-item-icon').textContent, '🌹');
+    assert.equal(findByClass(rose, 'html-game-ui__inventory-item-quantity').textContent, '76');
+    rose.click();
+    const details = findByClass(panel.inventoryList, 'html-game-ui__inventory-details');
+    assert.ok(details);
+    assert.equal(findByClass(details, 'html-game-ui__inventory-item-description').textContent, 'Dê de presente a uma waifu e ganhe 1 de intimidade.');
+    assert.ok(findByClass(details, 'html-game-ui__inventory-use'));
+    findByClass(panel.inventoryList, 'html-game-ui__inventory-item').click();
+    assert.equal(findByClass(panel.inventoryList, 'html-game-ui__inventory-details'), null);
+    ui.openPanel('waifus');
+    assert.equal(findByClass(ui.activePanel.node, 'html-game-ui__panel-back'), null);
+    ui.destroy();
+  } finally { dom.restore(); }
+});
+test('intimidade remove interação, mantém rosa com uso e conserva navegação de retorno da Casa', () => {
+  const dom = installFakeDom();
+  try {
+    const card = { instanceId: 'slime-intimacy-ui', waifuId: 'slime-maiden', name: 'Donzela Slime', level: 1, quality: 'D' };
+    const game = {
+      waifuHouse: { getSlots: () => [{ slotId: 0, instanceId: card.instanceId, card }] },
+      waifuIntimacy: { getProgress: () => ({ level: 26, experience: 25, experienceToNextLevel: 100 }) },
+      itemInventory: { getQuantity: id => id === 'rose' ? 74 : 0 },
+      giveGiftToWaifu: () => ({ changed: true })
+    };
+    const scene = { scale: { width: 960, height: 540 }, scene: { get: name => name === 'Game' ? game : null } };
+    const ui = new HtmlGameUI(scene);
+    ui.openPanel('house');
+    const panel = ui.activePanel;
+    panel.houseActionSlot = 0;
+    panel.houseMode = 'intimacy';
+    panel.renderHouse();
+    assert.ok(findByClass(panel.node, 'html-game-ui__panel-back'));
+    assert.equal(findByClass(panel.node, 'html-game-ui__intimacy-section-title').textContent, 'PRESENTES');
+    assert.equal(findByClass(panel.node, 'html-game-ui__intimacy-interact'), null);
+    assert.equal(findByClass(panel.node, 'html-game-ui__intimacy-help'), null);
+    assert.equal(findByClass(panel.node, 'html-game-ui__house-cancel'), null);
+    assert.equal(findByClass(panel.node, 'html-game-ui__intimacy-rose-icon').textContent, '🌹');
+    assert.equal(findByClass(panel.node, 'html-game-ui__intimacy-rose-count').textContent, '74');
+    assert.ok(findByClass(panel.node, 'html-game-ui__intimacy-use'));
+    ui.destroy();
+  } finally { dom.restore(); }
+});

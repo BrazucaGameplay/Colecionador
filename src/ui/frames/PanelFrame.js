@@ -9,7 +9,7 @@ function createElement(tag, className, text) {
 }
 
 /** Estrutura visual comum de todos os painéis HTML. O conteúdo é fornecido pelo painel. */
-export function createPanelFrame({ key, definition, onClose, onBack }) {
+export function createPanelFrame({ key, definition, onClose, onBack, showBack = Boolean(definition.backable) }) {
   const node = createElement('section', 'html-game-ui__panel ' + definition.className);
   node.setAttribute('data-panel-key', key);
   node.setAttribute('role', 'dialog');
@@ -40,15 +40,18 @@ export function createPanelFrame({ key, definition, onClose, onBack }) {
     node.append(closeButton);
   }
 
-  const backButton = createElement('button', 'html-game-ui__panel-back', '‹');
-  backButton.type = 'button';
-  backButton.setAttribute('aria-label', 'Voltar');
-  backButton.addEventListener('click', event => {
-    event.preventDefault();
-    event.stopPropagation();
-    onBack?.();
-  });
-  node.append(backButton);
+  let backButton = null;
+  if (showBack) {
+    backButton = createElement('button', 'html-game-ui__panel-back', '‹');
+    backButton.type = 'button';
+    backButton.setAttribute('aria-label', 'Voltar');
+    backButton.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopPropagation();
+      onBack?.();
+    });
+    node.append(backButton);
+  }
 
   const content = createElement('div', 'html-game-ui__panel-content');
   if (definition.contentInsets) {

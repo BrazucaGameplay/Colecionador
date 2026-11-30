@@ -6,19 +6,22 @@ const definitions = {
     label: 'Perfil do personagem',
     className: 'html-game-ui__panel--vertical',
     frameAsset: asset('assets/ui/panels/Painel_1440x2160.webp'),
-    closeable: false
+    closeable: false,
+    backable: true
   },
   menu: {
     label: 'Menu principal',
     className: 'html-game-ui__panel--wide html-game-ui__panel--menu',
     frameAsset: asset('assets/ui/panels/painel_3x2_600x400.webp'),
-    closeable: true
+    closeable: true,
+    backable: true
   },
   bestiary: {
     label: 'Bestiário',
     className: 'html-game-ui__panel--square html-game-ui__panel--bestiary',
     frameAsset: asset('assets/ui/panels/Meta_3x3_1200x1200.webp'),
     closeable: true,
+    backable: true,
     contentInsets: '12% 10% 14%'
   },
   waifus: {
@@ -26,6 +29,7 @@ const definitions = {
     className: 'html-game-ui__panel--vertical html-game-ui__panel--waifus',
     frameAsset: asset('assets/ui/panels/Painel_1440x2160.webp'),
     closeable: true,
+    backable: true,
     contentInsets: '15% 10% 16%',
     grid: { minColumnWidth: 68, maxColumns: 3, gap: 10 }
   },

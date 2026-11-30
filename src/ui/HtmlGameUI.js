@@ -212,7 +212,8 @@ class HtmlPanel {
       key,
       definition: this.definition,
       onClose: () => owner.closePanel(),
-      onBack: () => this.handleBack()
+      onBack: () => this.handleBack(),
+      showBack: Boolean(this.definition.backable || (key === 'waifus' && waifuSlot !== null))
     });
     this.node = frame.node;
     this.art = frame.art;
@@ -295,7 +296,7 @@ class HtmlPanel {
       return;
     }
     const list = element('div', 'html-game-ui__inventory-items');
-    const details = element('section', 'html-game-ui__inventory-details');
+    this.inventoryList.classList.toggle('is-detail', Boolean(this.selectedInventoryItemId));
     for (const { item, quantity } of ownedItems) {
       const selected = this.selectedInventoryItemId === item.id;
       const row = element('button', 'html-game-ui__inventory-item' + (selected ? ' is-selected' : ''));
@@ -303,20 +304,19 @@ class HtmlPanel {
       row.setAttribute('aria-pressed', String(selected));
       row.append(element('span', 'html-game-ui__inventory-item-icon', item.id === 'rose' ? '🌹' : '📦'),
         element('span', 'html-game-ui__inventory-item-quantity', quantity));
-      row.addEventListener('click', () => { this.selectedInventoryItemId = item.id; this.renderInventory(); });
+      row.addEventListener('click', () => { this.selectedInventoryItemId = selected ? null : item.id; this.renderInventory(); });
       list.append(row);
     }
-    this.inventoryList.append(list, details);
+    this.inventoryList.append(list);
     const selectedEntry = ownedItems.find(entry => entry.item.id === this.selectedInventoryItemId);
-    if (!selectedEntry) {
-      details.append(element('div', 'html-game-ui__inventory-hint', 'Toque em um item para ver os detalhes.'));
-      return;
-    }
+    if (!selectedEntry) return;
+    const details = element('section', 'html-game-ui__inventory-details');
     const { item, quantity } = selectedEntry;
     details.append(element('div', 'html-game-ui__inventory-detail-icon', item.id === 'rose' ? '🌹' : '📦'),
       element('div', 'html-game-ui__inventory-detail-quantity', quantity),
       element('div', 'html-game-ui__inventory-item-description', item.description),
       imageButton('USAR', null, () => this.showInventoryItemTargets(item), 'html-game-ui__inventory-use'));
+    this.inventoryList.append(details);
   }
 
   showInventoryItemTargets(item) {
@@ -494,7 +494,7 @@ class HtmlPanel {
     if (!slot?.card) { this.houseMode = 'slots'; return this.renderHouse(); }
     const definition = WAIFU_CATALOG.find(item => item.id === slot.card.waifuId);
     const card = slot.card;
-    const progress = this.game.waifuIntimacy?.getProgress(card.instanceId) || { level: 1, experience: 0, experienceToNextLevel: 100, interactions: 0 };
+    const progress = this.game.waifuIntimacy?.getProgress(card.instanceId) || { level: 1, experience: 0, experienceToNextLevel: 100 };
     this.houseHost.classList.add('html-game-ui__house--intimacy');
     this.houseHost.append(element('div', 'html-game-ui__house-heading', 'INTIMIDADE'));
     const hero = element('div', 'html-game-ui__intimacy-hero');
@@ -504,31 +504,26 @@ class HtmlPanel {
     }
     const details = element('div', 'html-game-ui__intimacy-details');
     details.append(element('div', 'html-game-ui__intimacy-name', card.name || definition?.name || 'Waifu'),
-      element('div', 'html-game-ui__intimacy-level', 'Nível de intimidade ' + progress.level),
-      element('div', 'html-game-ui__intimacy-description', 'Fortaleça seu vínculo por meio de interações e presentes.'));
+      element('div', 'html-game-ui__intimacy-level', 'Nível de intimidade ' + progress.level));
     const track = element('div', 'html-game-ui__intimacy-track');
     const fill = element('div', 'html-game-ui__intimacy-fill');
     fill.style.width = Math.max(0, Math.min(100, progress.experience / Math.max(1, progress.experienceToNextLevel) * 100)) + '%';
     track.append(fill); details.append(track, element('div', 'html-game-ui__intimacy-progress', progress.experience + ' / ' + progress.experienceToNextLevel));
     hero.append(details); this.houseHost.append(hero);
-    const interaction = element('section', 'html-game-ui__intimacy-section');
-    interaction.append(element('div', 'html-game-ui__intimacy-section-title', 'INTERAÇÃO'),
-      element('p', 'html-game-ui__intimacy-help', 'Passe um tempo com esta personagem para desenvolver o vínculo.'),
-      imageButton('INTERAGIR', null, () => { if (this.game.waifuIntimacy?.interact(card.instanceId).changed) this.renderHouse(); }, 'html-game-ui__intimacy-interact'));
-    this.houseHost.append(interaction);
     const gifts = element('section', 'html-game-ui__intimacy-section');
-    gifts.append(element('div', 'html-game-ui__intimacy-section-title', 'PRESENTES'),
-      element('p', 'html-game-ui__intimacy-help', 'Dê presentes para aumentar a intimidade desta waifu.'));
+    gifts.append(element('div', 'html-game-ui__intimacy-section-title', 'PRESENTES'));
     const roseCount = this.game.itemInventory?.getQuantity('rose') || 0;
-    const roseButton = imageButton('DAR ROSA · ' + roseCount, null, () => {
+    const rose = element('div', 'html-game-ui__intimacy-rose');
+    rose.append(element('span', 'html-game-ui__intimacy-rose-icon', '🌹'),
+      element('span', 'html-game-ui__intimacy-rose-count', String(roseCount)));
+    const useRose = imageButton('USAR', null, () => {
       const result = this.game.giveGiftToWaifu?.(card.instanceId, 'rose');
       if (result?.changed) this.renderHouse();
-    }, 'html-game-ui__intimacy-interact');
-    roseButton.disabled = roseCount < 1;
-    this.roseGiftButton = roseButton;
-    gifts.append(roseButton);
+    }, 'html-game-ui__intimacy-use');
+    useRose.disabled = roseCount < 1;
+    this.roseGiftButton = useRose;
+    gifts.append(rose, useRose);
     this.houseHost.append(gifts);
-    this.houseHost.append(imageButton('VOLTAR', null, () => { this.houseMode = 'actions'; this.renderHouse(); }, 'html-game-ui__house-cancel'));
   }
 
   renderHouseChooser() {
@@ -969,7 +964,8 @@ class HtmlPanel {
       } else if (this.houseMode === 'intimacy') {
         const count = this.game.itemInventory?.getQuantity('rose') || 0;
         const caption = this.roseGiftButton?.querySelector('span');
-        if (caption) caption.textContent = 'DAR ROSA · ' + count;
+        const roseCount = this.houseHost?.querySelector('.html-game-ui__intimacy-rose-count');
+        if (roseCount) roseCount.textContent = String(count);
         if (this.roseGiftButton) this.roseGiftButton.disabled = count < 1;
         this.updateBackButton();
       } else {
