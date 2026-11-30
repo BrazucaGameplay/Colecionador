@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.20.3  
-**Atualizado em:** 30/11/2026 — Rosa integrada ao drop do Slime, inventário e presentes de intimidade.
+**Versão do código-base consultado:** 2.20.4  
+**Atualizado em:** 30/11/2026 — Rosa integrada ao drop do Slime, inventário e presentes de intimidade; ícone pequeno no inventário.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
