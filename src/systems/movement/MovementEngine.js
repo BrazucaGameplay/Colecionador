@@ -1,5 +1,9 @@
 const ARRIVAL_DISTANCE = 4;
 const MAX_STEP_MS = 50;
+
+function isWithinZone(x, y, zone, radius) {
+  return !zone || Math.hypot(x - zone.x, y - zone.y) <= radius;
+}
 export default class MovementEngine {
   constructor({ navigation, intents, playerId = 'player' } = {}) {
     if (!navigation || !intents) throw new TypeError('MovementEngine exige navegação e resolução de intenções.');
@@ -84,12 +88,11 @@ export default class MovementEngine {
         const nextX = actor.x + nx * step, nextY = actor.y + ny * step;
         const configuredZoneRadius = Number(zone?.radius);
         const zoneRadius = Number.isFinite(configuredZoneRadius) ? Math.max(0, configuredZoneRadius - radius) : Infinity;
-        const withinZone = (x, y) => !zone || Math.hypot(x - zone.x, y - zone.y) <= zoneRadius;
-        if (!withinZone(nextX, nextY) || !this.navigation.isWalkable(nextX, nextY, radius)) {
+        if (!isWithinZone(nextX, nextY, zone, zoneRadius) || !this.navigation.isWalkable(nextX, nextY, radius)) {
           const canX = this.navigation.isWalkable(nextX, actor.y, radius);
           const canY = this.navigation.isWalkable(actor.x, nextY, radius);
-          if (canX && !canY && withinZone(nextX, actor.y)) actor.setPosition(nextX, actor.y);
-          else if (canY && !canX && withinZone(actor.x, nextY)) actor.setPosition(actor.x, nextY);
+          if (canX && !canY && isWithinZone(nextX, actor.y, zone, zoneRadius)) actor.setPosition(nextX, actor.y);
+          else if (canY && !canX && isWithinZone(actor.x, nextY, zone, zoneRadius)) actor.setPosition(actor.x, nextY);
           else { state.route.length = 0; state.destination = null; state.failed = true; state.intentKey = key; break; }
         } else actor.setPosition(nextX, nextY);
         directionX = nx; directionY = ny; remaining -= step;
