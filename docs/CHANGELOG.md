@@ -1,3 +1,9 @@
+## 2.19.12 — qualidade identificada visualmente apenas pelo símbolo (29/11/2026)
+
+- Removidos os rótulos textuais de qualidade dos detalhes e da seleção da Casa; a qualidade fica indicada visualmente somente pelo símbolo D/C/B/A/S.
+- O nível individual continua visível na Casa.
+- Versão PATCH: 2.19.11 → 2.19.12.
+
 ## 2.19.11 — validação do catálogo de drops e documentação do asset ativo (29/11/2026)
 
 - Preservada a validação de existência da waifu no catálogo ao resolver drops, sem reintroduzir metadados de raridade.

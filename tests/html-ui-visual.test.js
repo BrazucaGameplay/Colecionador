@@ -500,3 +500,11 @@ test('Casa usa a mesma configuração vertical da Jaula e mantém células indiv
   assert.match(css, /\.html-game-ui__panel--waifus \.html-game-ui__house-grid\s*\{[^}]*overflow-y: auto/s);
   assert.match(css, /\.html-game-ui__panel--waifus \.html-game-ui__house-add\s*\{[^}]*background: rgba\(116,73,37,\.16\)/s);
 });
+
+
+test('a Casa não repete a qualidade em texto: o símbolo é seu único indicador visual', () => {
+  const source = readFileSync(new URL('../src/ui/HtmlGameUI.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(source, /element\('div', 'html-game-ui__house-action-quality', 'Qualidade '/);
+  assert.doesNotMatch(source, /element\('span', '', 'Qualidade '/);
+  assert.match(source, /'Nível ' \+ \(slot\.card\.level \|\| 1\)/);
+});

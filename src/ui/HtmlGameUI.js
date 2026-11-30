@@ -376,7 +376,7 @@ class HtmlPanel {
     }
     const details = element('div', 'html-game-ui__house-action-details');
     details.append(element('div', 'html-game-ui__house-action-name', slot.card.name || definition?.name || 'Waifu'),
-      element('div', 'html-game-ui__house-action-quality', 'Qualidade ' + (slot.card.quality || 'D') + ' · Nível ' + (slot.card.level || 1)));
+      element('div', 'html-game-ui__house-action-quality', 'Nível ' + (slot.card.level || 1)));
     summary.append(cardCell, details);
     this.houseHost.append(summary);
     const buttons = element('div', 'html-game-ui__house-action-buttons');
@@ -410,7 +410,7 @@ class HtmlPanel {
       tile.append(art.node);
       const details = element('span', 'html-game-ui__house-chooser-details');
       details.append(element('strong', '', card.name || definition.name),
-        element('span', '', 'Qualidade ' + (card.quality || 'D') + ' · Nível ' + (card.level || 1)));
+        element('span', '', 'Nível ' + (card.level || 1)));
       tile.append(details);
       tile.addEventListener('click', () => {
         if (!this.game.waifuHouse.place(card.instanceId, slot).changed) return;

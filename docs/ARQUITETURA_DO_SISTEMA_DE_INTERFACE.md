@@ -1,6 +1,6 @@
 # Arquitetura do sistema de interface
 
-**Versão de referência:** 2.19.11  
+**Versão de referência:** 2.19.12  
 **Implementação ativa:** HTML/CSS integrado à cena Phaser `GameUI`.
 
 ## 1. Princípios
