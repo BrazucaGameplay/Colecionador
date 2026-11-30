@@ -3,7 +3,7 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.20.2  
+**Versão do código-base consultado:** 2.20.3  
 **Atualizado em:** 30/11/2026 — Rosa integrada ao drop do Slime, inventário e presentes de intimidade.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
@@ -33,7 +33,7 @@
 - **Implementado:** Skin 1 como aparência padrão; Skin 2 como forma derivada do estado ativo da habilidade. Desequipar a carta encerra a forma após a Skin 1 ser aplicada.
 - **Parcial:** bestiário apresenta conteúdo Slime, mas descoberta e histórico persistente de encontros ainda não estão completos.
 - **Implementado:** agregação e aplicação de passivas flat/percentuais, com escalonamento opcional por nível; Donzela Slime concede +100 de vida máxima e +5 de defesa enquanto equipada.
-- **Implementado:** Rosa como presente consumível; cada unidade concedida a uma waifu na Casa adiciona 1 ponto de intimidade à instância selecionada. Inventário mostra quantidade e descrição do item.
+- **Implementado:** Rosa como presente consumível; cada unidade concedida a uma waifu na Casa adiciona 1 ponto de intimidade à instância selecionada. Inventário lista somente itens possuídos; ao selecionar um item, exibe descrição e botão de uso, permitindo escolher a waifu da Casa que receberá o presente.
 - **Planejado:** outros presentes, evolução adicional das waifus, definição/balanceamento dos efeitos passivos de cada carta, outras espécies e Boss.
 
 ## 4. Arquitetura
