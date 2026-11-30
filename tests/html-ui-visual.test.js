@@ -1,4 +1,13 @@
-import test from 'node:test';
+import nodeTest from 'node:test';
+
+const test = (name, callback) => nodeTest(name, async (...args) => {
+  console.log('[html-ui-visual:start]', name);
+  try {
+    return await callback(...args);
+  } finally {
+    console.log('[html-ui-visual:end]', name);
+  }
+});
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import Player from '../src/entities/Player.js';
