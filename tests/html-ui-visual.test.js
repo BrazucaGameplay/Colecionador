@@ -171,7 +171,7 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
     assert.equal(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-skin-ability-name'), null);
     assert.equal(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-skin-ability-description'), null);
     assert.equal(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-skin-ability-bonus'), null);
-    assert.equal(skinToggle.children.at(-1).textContent, 'DESLIGADO');
+    assert.equal(skinToggle.children[skinToggle.children.length - 1].textContent, 'DESLIGADO');
     assert.equal(skinToggle.getAttribute('aria-label'), 'Transformação Slime: Desligado');
     const originalButton = skinToggle;
     for (let i = 0; i < 5; i++) ui.refresh();
@@ -181,7 +181,7 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
     assert.equal(game.skinManager.getSelectedSkin(), 'skin_2', 'toque no botão do painel ativa a Skin 2');
     assert.equal(saves, 3, 'equipamento e ativação persistem uma vez cada');
     assert.equal(originalButton.getAttribute('aria-pressed'), 'true');
-    assert.equal(originalButton.children.at(-1).textContent, 'LIGADO');
+    assert.equal(originalButton.children[originalButton.children.length - 1].textContent, 'LIGADO');
     assert.equal(originalButton.getAttribute('aria-label'), 'Transformação Slime: Ligado');
     for (let i = 0; i < 5; i++) ui.refresh();
     assert.equal(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-skin-toggle'), originalButton,
@@ -189,7 +189,7 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
     originalButton.click();
     assert.equal(game.skinManager.getSelectedSkin(), 'skin_01', 'o mesmo botão do painel desativa e restaura a Skin 1');
     assert.equal(originalButton.getAttribute('aria-pressed'), 'false');
-    assert.equal(originalButton.children.at(-1).textContent, 'DESLIGADO');
+    assert.equal(originalButton.children[originalButton.children.length - 1].textContent, 'DESLIGADO');
     assert.equal(originalButton.getAttribute('aria-label'), 'Transformação Slime: Desligado');
     assert.equal(findByClass(ui.root, 'html-game-ui__hud-ability'), null, 'não existe botão de transformação na HUD');
     const returnedProfile = ui.activePanel;
