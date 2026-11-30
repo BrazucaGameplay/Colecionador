@@ -1,6 +1,6 @@
 # Arquitetura do sistema de interface
 
-**Versão de referência:** 2.16.2  
+**Versão de referência:** 2.19.9  
 **Implementação ativa:** HTML/CSS integrado à cena Phaser `GameUI`.
 
 ## 1. Princípios
@@ -46,7 +46,7 @@ Painel desconhecido deve falhar explicitamente antes de substituir o painel atua
 3. Reutilizar `PanelFrame` para moldura e controles.
 4. Reutilizar `CardGallery` e `GridLayout` quando o conteúdo for uma coleção.
 5. Adicionar testes de registro, navegação, acessibilidade e layout.
-6. Atualizar este documento, `UI_ASSETS.md`, estado e changelog quando houver mudança de contrato.
+6. Atualizar este documento, `UI_ASSETS.md` e o estado atual quando houver mudança de contrato; registrar marcos históricos no changelog somente quando fizer parte do escopo de documentação.
 
 Não criar uma nova moldura DOM ou um sistema de grade por painel.
 
@@ -56,7 +56,7 @@ Não criar uma nova moldura DOM ou um sistema de grade por painel.
 - Moldura de qualidade e selo são camadas visuais independentes, compostas por `WaifuCardLayers.js`.
 - Qualidade D/C/B/A/S e raridade da personagem são classificações distintas; não misturar os dois sistemas.
 - A galeria compartilhada recebe os dados prontos e não altera coleção, drops, equipamento ou progressão.
-- A grade deve preservar o aspecto 2:3 das cartas e permitir rolagem quando houver mais itens que o espaço visível.
+- A grade compartilhada deve preservar o aspecto 2:3 das cartas e permitir rolagem quando houver mais itens que o espaço visível. A Casa é exceção deliberada: mantém grade independente para não herdar posicionamento absoluto e dimensionamento da galeria.
 
 ### Molduras integrais e Nine Slice
 
@@ -79,7 +79,7 @@ Para outras galerias, usar a grade responsiva compartilhada e permitir que o con
 
 ## 6. Painel Casa
 
-Casa é um painel independente, com estado e ações próprios, mas usa exatamente a mesma moldura vertical, área útil, configuração de três colunas e sistema de grade da Jaula. Apresenta doze células individuais com proporção 2:3: cada carta ocupa integralmente sua célula e cada célula vazia exibe somente um botão de adicionar centralizado e translúcido. A grade rola verticalmente por toque. A seleção usa instâncias da coleção Jaula e reutiliza `WaifuCardLayers`; a interface oferece adicionar, retirar, substituir e mover/trocar posições, sem duplicar dados nem implementar regras de domínio.
+Casa é um painel independente, com estado e ações próprios. Reutiliza a mesma moldura vertical e a mesma área útil visual da Jaula, mas **não reutiliza sua grade nem as regras de layout da galeria**: a Casa possui grade CSS própria em `html-game-ui.css`, isolada da classe genérica `card-grid`. Apresenta doze células individuais em três colunas, com proporção 2:3; cada carta ocupa integralmente sua célula e cada célula vazia exibe somente um botão de adicionar centralizado e translúcido. A grade tem rolagem vertical própria (`overflow-y: auto`), contenção de overscroll, ancoragem de scroll desativada e suporte a gesto vertical por toque (`touch-action: pan-y`), evitando que atualizações de conteúdo reposicionem a rolagem. A seleção usa instâncias da coleção Jaula e reutiliza `WaifuCardLayers`; a interface oferece adicionar, retirar, substituir e mover/trocar posições, sem duplicar dados nem implementar regras de domínio.
 
 ## 7. Ferramentas e dependências
 
@@ -98,5 +98,7 @@ Executar antes de integrar:
 - teste de abrir/fechar e voltar em cada painel;
 - teste de grade com coleção vazia, poucas cartas e coleção longa;
 - teste de telas estreitas e altas no Android, incluindo rolagem e áreas seguras.
+
+**Validação manual registrada em 29/11/2026:** o usuário confirmou no Android o funcionamento dos conteúdos atuais, incluindo a rolagem da Casa após a correção estrutural da grade. A validação não deve ser generalizada para aparelhos, resoluções ou orientações que não tenham sido testados.
 
 A suíte automatizada não substitui a validação visual no aparelho. Não declarar publicação confirmada sem workflow do SHA final.

@@ -3,7 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.19.8**Atualizado em:** 29/11/2026 — scroll persistente e botões uniformes na Casa.
+**Versão do código-base consultado:** 2.19.9  
+**Atualizado em:** 29/11/2026 — documentação consolidada após validação da Casa e dos painéis atuais no Android.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -12,7 +13,8 @@
 - **Implementado:** RPG de ação 2D com Phaser 4, JavaScript ES Modules e Vite.
 - **Implementado:** aplicação web/PWA configurada para GitHub Pages.
 - **Parcial:** Capacitor 8 está declarado e preparado para empacotamento Android.
-- **Pendente:** APK instalado, testes em aparelho para esta versão e publicação na Google Play.
+- **Validado pelo usuário no Android:** versão 2.19.8, incluindo a Casa após a correção da rolagem.  
+- **Pendente:** geração/validação de APK instalável e publicação na Google Play.
 
 ## 2. Mundo e conteúdo
 
@@ -38,7 +40,7 @@
 - **Implementado:** Phaser 4.2.1, Vite 8.3.8, Node/npm conforme engines e lockfile, Capacitor 8.6.2.
 - **Implementado:** cenas Boot, Preload, Menu, Game e GameUI.
 - **Implementado:** sistemas separados para mundo, navegação, câmera, input, movimento, combate, progressão, monstros, waifus, persistência e renderização.
-- **Implementado:** `WaifuHouseManager` mantém doze referências `instanceId`, valida propriedade e unicidade, reconcilia referências inválidas e notifica a persistência. A interface HTML possui registro central de painéis, estrutura reutilizável de moldura e configuração compartilhada de grades.
+- **Implementado:** `WaifuHouseManager` mantém doze referências `instanceId`, valida propriedade e unicidade, reconcilia referências inválidas e notifica a persistência. A interface HTML possui registro central de painéis e estrutura reutilizável de moldura; a Casa usa uma grade CSS própria, isolada das regras da galeria genérica.
 - **Implementado:** `WaifuAbilitySystem` coordena habilidade automática, agrega passivas e calcula/aplica a skin somente após `syncAppearance()`; `SkinManager` valida/aplica a seleção; `CharacterSpriteRenderer` troca atlas preservando a ação corrente.
 - **Implementado:** `Player.baseStats` mantém atributos permanentes; `Player.stats` contém valores efetivos após passivas. Desequipar remove bônus sem alterar pontos distribuídos.
 - **Implementado:** progressão por quatro atributos evolutivos (Força, Vitalidade, Agilidade e Poder Interno), separados dos dez status derivados. Os coeficientes iniciais estão configurados na fonte central de atributos. Poder da Habilidade inicia em 1.0 (100%) e multiplica o dano das habilidades automáticas. Três pontos são concedidos por nível.
@@ -70,7 +72,7 @@
 ### Arquitetura atual dos painéis
 
 - **Implementado:** `HtmlGameUI` continua como ponto de entrada e gerenciador da camada HTML, preservando a integração com Phaser e o histórico de navegação.
-- **Implementado:** painel Casa apresenta doze posições responsivas, seleção de instâncias individuais, adição, retirada, substituição e movimentação/troca entre posições; reutiliza a moldura vertical `Painel_1440x2160.webp` e a mesma grade de três colunas da Jaula e as artes/molduras de qualidade existentes. Os cards ficam diretamente sobre a área interna, sem retângulos individuais de fundo/borda.
+- **Implementado:** painel Casa apresenta doze posições responsivas em três colunas, seleção de instâncias individuais, adição, retirada, substituição e movimentação/troca entre posições. Reutiliza a moldura vertical `Painel_1440x2160.webp`, a área útil visual e as artes/molduras de qualidade da Jaula, mas mantém grade CSS própria e independente da galeria. Cada célula preserva proporção 2:3 e os cards ficam diretamente sobre a área interna, sem retângulos individuais de fundo/borda. A rolagem vertical é nativa, delimitada ao conteúdo, com `overscroll-behavior-y: contain`, `overflow-anchor: none`, `touch-action: pan-y` e inércia para toque.
 - **Implementado:** `src/ui/core/PanelRegistry.js` é a fonte única de configuração para os seis painéis atualmente registrados: Perfil, Menu, Bestiário, Jaula, Inventário e Casa.
 - **Implementado:** `src/ui/frames/PanelFrame.js` gera a estrutura visual compartilhada (arte da moldura, fechar, voltar e área de conteúdo). O conteúdo e as regras de domínio permanecem nos painéis existentes.
 - **Implementado:** `src/ui/layout/GridLayout.js` normaliza largura mínima, quantidade máxima de colunas e espaçamento; `CardGallery` aplica as regras à galeria compartilhada.
@@ -78,7 +80,7 @@
 - **Preservado:** cartas continuam compostas por arte original, moldura de qualidade e selo em camadas independentes. Molduras ornamentadas permanecem imagens integrais; Nine Slice não foi aplicado.
 - **Não adotado:** nenhuma dependência externa de UI foi adicionada. O layout usa recursos nativos do navegador, já compatíveis com a camada HTML atual.
 - **Validado na versão 2.16.3:** `npm ci`, `npm audit --audit-level=low`, `npm test`, `npm run build`, verificações de atlas/sprites e conferência de integridade dos arquivos publicados no GitHub Pages concluídos com sucesso.
-- **Pendente:** inspeção visual no aparelho Android em diferentes dimensões e orientações.
+- **Validado pelo usuário no Android (29/11/2026):** Jaula e Casa; seleção e apresentação de cartas, ações da Casa e rolagem contínua da grade sem retorno espontâneo. A validação registrada corresponde ao aparelho e à configuração testados pelo usuário; outras dimensões/orientações não foram declaradas como testadas.
 
 ## 7. Build e publicação
 
@@ -95,12 +97,10 @@
 
 ## 9. Próximas prioridades
 
-1. Validar no Android o layout responsivo da Casa, as doze posições, seleção de cartas, ações de retirar/substituir/mover e legibilidade.
-2. Confirmar o workflow e a publicação do commit atual.
-3. Revisar a configuração de descarte de IP no projeto PostHog realmente usado pela produção e concluir a avaliação LGPD.
-4. Gerar e validar APK antes da publicação na Google Play.
-5. Completar bestiário persistente, conteúdo de monstros/Boss, presentes, evolução e definir valores de passivas para as demais cartas.
-6. Planejar novas ilhas somente com assets e critérios de transição aprovados.
+1. Revisar a configuração de descarte de IP no projeto PostHog realmente usado pela produção e concluir a avaliação LGPD.
+2. Gerar e validar APK antes da publicação na Google Play.
+3. Completar bestiário persistente, conteúdo de monstros/Boss, presentes, evolução e definir valores de passivas para as demais cartas.
+4. Planejar novas ilhas somente com assets e critérios de transição aprovados.
 
 ## Documentos relacionados
 

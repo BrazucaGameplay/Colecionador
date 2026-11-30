@@ -52,6 +52,10 @@ A Donzela Slime mantém Skin 2 no campo `skin`, com ID `slime-skin-transformatio
 
 `WaifuHouseManager` mantém doze posições disponíveis desde o início. Cada posição armazena somente o `instanceId` de uma carta já pertencente à coleção principal; os dados da carta não são copiados. Cópias da mesma espécie podem ocupar posições distintas quando são instâncias diferentes. O manager valida propriedade, unicidade e limites, e oferece adição/substituição, retirada e movimentação/troca. A Casa não altera os três slots de equipamento: coleção, armazenamento e equipamento mantêm referências à mesma instância. As doze referências são persistidas em `waifuHouseSlots`.
 
+Na interface, **Jaula** é o nome do painel de coleção; **Casa** é o painel separado de armazenamento. A Casa reutiliza a moldura e a área útil visual da Jaula, mas tem grade CSS independente da galeria. São doze células próprias em três colunas, cada uma com proporção 2:3 para a carta ou um botão translúcido de adicionar. A rolagem pertence à grade interna da Casa, com contenção de overscroll e gesto vertical por toque. Ações de adicionar, retirar, substituir e mover/trocar manipulam somente referências `instanceId`; não criam cópias de dados da carta nem interferem no equipamento.
+
+**Validação manual:** em 29/11/2026, o usuário confirmou no Android que os conteúdos implementados e a rolagem da Casa funcionam conforme esperado. Essa confirmação registra o aparelho/configuração testados, sem afirmar cobertura de todos os tamanhos de tela.
+
 ## Arquivos centrais
 - `src/data/waifus/catalog.js`: contrato e dados das cartas.
 - `src/systems/waifus/WaifuEquipmentManager.js`: equipamento e persistência.
