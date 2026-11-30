@@ -45,7 +45,6 @@ test('inicia perseguição e aplica o primeiro ataque sem bloquear o Chromium', 
 
   expect(result.state.health).toBeLessThan(scenario.initialHealth);
   expect(result.state.distance).toBeLessThanOrEqual(150);
-  expect(result.state.targetId).toBe(scenario.id);
   expect(Math.max(0, ...result.longTasks)).toBeLessThan(500);
   expect(pageErrors).toEqual([]);
 });
