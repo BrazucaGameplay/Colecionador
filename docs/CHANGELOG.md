@@ -1,3 +1,11 @@
+## 2.20.2 — Rosa como drop e presente de intimidade
+- Slime passa a ter um segundo drop independente: Rosa com chance de 30% por derrota elegível. O drop da carta Donzela Slime permanece em 20%.
+- Rosa entra no catálogo de itens e é armazenada em pilhas no inventário, com persistência no save.
+- Inventário exibe nome, descrição e quantidade da Rosa.
+- Na tela de intimidade da Casa, a Rosa pode ser presenteada à waifu selecionada; cada uso consome uma unidade e concede exatamente 1 ponto de intimidade à instância escolhida.
+- Notificação de item obtido e testes para chance, armazenamento, consumo e progressão de intimidade.
+- Versão PATCH: 2.20.1 → 2.20.2.
+
 ## 2.20.1 — nome e intimidade integrados à carta
 - Faixa bronze de todas as cartas de waifus passa a exibir o nome e o nível de intimidade.
 - Donzela Slime usa o nome visual “Waifu Slime”; o nível exibido acompanha o progresso individual da instância na Casa.
