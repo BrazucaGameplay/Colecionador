@@ -677,7 +677,8 @@
   line-height: 1;
   text-shadow: 0 2px 4px #170703, 0 0 8px rgba(255,207,113,.45);
 }
-.html-game-ui__auto-attack-sword { display: block; width: 32px; height: 32px; overflow: visible; filter: drop-shadow(0 1px 2px rgba(0,0,0,.8)) drop-shadow(0 0 5px rgba(255,210,116,.38)); }\n.html-game-ui__auto-attack-cooldown { display: none !important; }
+.html-game-ui__auto-attack-sword { display: block; width: 32px; height: 32px; overflow: visible; filter: drop-shadow(0 1px 2px rgba(0,0,0,.8)) drop-shadow(0 0 5px rgba(255,210,116,.38)); }
+.html-game-ui__auto-attack-cooldown { display: none !important; }
 @media (max-height: 620px) {
   .html-game-ui__auto-attack { width: 50px; height: 50px; }
   .html-game-ui__auto-attack-glyph { width: 38px; height: 38px; font-size: 22px; }
