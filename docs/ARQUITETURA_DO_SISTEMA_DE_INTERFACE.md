@@ -16,7 +16,10 @@
 
 | Módulo | Responsabilidade |
 |---|---|
-| `HtmlGameUI.js` | Ciclo de vida dos painéis, integração com Phaser, navegação e histórico |
+| `HtmlGameUI.js` | Ciclo de vida da camada HTML, integração com Phaser, navegação e histórico |
+| `HtmlPanel.js` | Construção, atualização e ações específicas dos painéis |
+| `dom.js` | Criação padronizada de elementos HTML e resolução de caminhos de assets |
+| `styles/html-game-ui/` | Estilos divididos por responsabilidade, importados em ordem pelo ponto de entrada `html-game-ui.css` |
 | `PanelRegistry.js` | Rótulo acessível, classes, arte da moldura, controles e área útil |
 | `PanelFrame.js` | DOM comum: arte, fechar, voltar e contêiner de conteúdo |
 | `GridLayout.js` | Normalização de largura mínima, máximo de colunas e espaçamento |

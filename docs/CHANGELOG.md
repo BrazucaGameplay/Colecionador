@@ -1,3 +1,12 @@
+## 2.20.22 — modularização da interface HTML e dos estilos
+
+- Separada a camada de controle `HtmlGameUI` da construção e atualização dos painéis em `HtmlPanel`.
+- Centralizadas as funções de criação de elementos DOM e resolução de caminhos de assets em `src/ui/dom.js`.
+- Dividido o CSS da interface em módulos temáticos, mantendo `html-game-ui.css` como ponto de entrada compatível e preservando a ordem integral das regras.
+- Atualizados os testes de estrutura para ler os módulos CSS e as duas classes da interface.
+- Preservados os arquivos existentes em `src/ui/panels/`; nenhum painel, arte ou regra de gameplay foi removido ou alterado.
+- Versão PATCH: 2.20.21 → 2.20.22.
+
 ## 2.20.14 — indicador compacto e escala de combate da Skin 1
 - Indicador de versão no jogo agora exibe somente `vX.Y.Z`, sem o nome do projeto; reposicionado a 2 px dos limites inferiores/direitos, respeitando safe area do dispositivo.
 - Animação de combate da Skin 1 agora usa 2x a escala base, duplicando o tamanho visível durante o ataque. Idle, corrida e morte mantêm a escala anterior; Skin 2 não é alterada.

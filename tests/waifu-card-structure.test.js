@@ -1,3 +1,4 @@
+import { readHtmlGameUICss, readHtmlGameUISource } from './helpers/html-game-ui-source.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -68,7 +69,7 @@ test('as cinco qualidades apontam somente para os símbolos oficiais', () => {
 });
 
 test('a carta final ocupa a caixa inteira e não recebe moldura adicional', () => {
-  const css = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
+  const css = readHtmlGameUICss();
   const layer = css.slice(css.lastIndexOf('/* Cartas waifu:'));
   const art = layer.match(/\.html-game-ui__waifu-card-art > \.html-game-ui__card-image,[\s\S]*?\{([^}]*)\}/)?.[1] || '';
   assert.match(art, /inset:\s*0/);
@@ -91,7 +92,7 @@ test('Donzela Slime usa o retrato atualizado presente no bundle', () => {
 
 test('a arte waifu recebe inscrição de nome e intimidade dentro da própria carta', () => {
   const source = readFileSync(new URL('../src/rendering/cards/WaifuCardLayers.js', import.meta.url), 'utf8');
-  const css = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
+  const css = readHtmlGameUICss();
   const slime = WAIFU_CATALOG.find(item => item.id === 'slime-maiden');
   assert.equal(slime.displaySpeciesName, 'Slime');
   assert.match(source, /html-game-ui__waifu-card-inscription-name/);

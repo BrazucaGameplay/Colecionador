@@ -3,14 +3,16 @@ import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import Player from '../src/entities/Player.js';
 import HtmlGameUI from '../src/ui/HtmlGameUI.js';
+import { readHtmlGameUICss, readHtmlGameUISource } from './helpers/html-game-ui-source.js';
+
 import { installFakeDom, findByClass, findAllByClass } from './helpers/fake-dom.js';
 import WaifuEquipmentManager from '../src/systems/waifus/WaifuEquipmentManager.js';
 import WaifuAbilitySystem from '../src/systems/waifus/WaifuAbilitySystem.js';
 import SkinManager from '../src/rendering/characters/SkinManager.js';
 
 test('retrato do Perfil usa encaixe nativo e uma única geometria responsiva', () => {
-  const css = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
-  const ui = readFileSync(new URL('../src/ui/HtmlGameUI.js', import.meta.url), 'utf8');
+  const css = readHtmlGameUICss();
+  const ui = readHtmlGameUISource();
   const frameRules = css.match(/\.html-game-ui__profile-portrait-frame\s*\{[^}]*\}/g) || [];
   const portraitRules = css.match(/\.html-game-ui__profile-portrait\s*\{[^}]*\}/g) || [];
   assert.equal(frameRules.length, 1, 'o frame deve ter uma única regra de geometria');
@@ -297,7 +299,7 @@ test('coleção de waifus usa a galeria do Bestiário e preserva pilhas por qual
 
 test('gesto para a direita retorna à frente e setas de orientação existem no detalhe', () => {
   const source = readFileSync(new URL('../src/ui/cards/CardGallery.js', import.meta.url), 'utf8');
-  const css = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
+  const css = readHtmlGameUICss();
   assert.ok(source.includes('Math.abs(dx) >= 16'));
   assert.ok(source.includes('this.setFlipped(dx < 0)'));
   assert.match(source,/html-game-ui__card-detail-arrow/);
@@ -306,7 +308,7 @@ test('gesto para a direita retorna à frente e setas de orientação existem no 
 });
 
 test('galeria de waifus compartilha a grade responsiva de três colunas do Bestiário', () => {
-  const source = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
+  const source = readHtmlGameUICss();
   const grid = source.match(/\.html-game-ui__panel--waifus \.html-game-ui__card-grid\s*\{([^}]*)\}/s)?.[1] || '';
   assert.match(grid,/grid-template-columns:\s*repeat\(var\(--card-grid-max-columns,\s*3\),\s*minmax\(0,\s*1fr\)\)/);
   assert.match(grid,/grid-template-rows:\s*repeat\(2,\s*max-content\)/);
@@ -315,7 +317,7 @@ test('galeria de waifus compartilha a grade responsiva de três colunas do Besti
 });
 
 test('layout do equipamento usa frame 2:3 independente dos botões e das ações', () => {
-  const source = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
+  const source = readHtmlGameUICss();
   const css = source.slice(source.lastIndexOf('/* Equipamento do Perfil:'));
   const grid = css.match(/\.html-game-ui__waifu-equip-slots\s*\{([^}]*)\}/s)?.[1] || '';
   const slot = css.match(/\.html-game-ui__waifu-equip-slot\s*\{([^}]*)\}/s)?.[1] || '';
@@ -379,8 +381,8 @@ test('carta equipada mantém a hierarquia frame > imagem/remover e Skin 2 abaixo
 });
 
 test('equipamento do Perfil remove o título e reserva espaço individual para descrições de habilidades', () => {
-  const source = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
-  const ui = readFileSync(new URL('../src/ui/HtmlGameUI.js', import.meta.url), 'utf8');
+  const source = readHtmlGameUICss();
+  const ui = readHtmlGameUISource();
   const layout = source.slice(source.lastIndexOf('/* Perfil > equipamento:'));
   assert.ok(layout.includes('top: 22%'));
   assert.ok(layout.includes('align-content: start'));
@@ -417,8 +419,8 @@ test('camada de moldura usa a qualidade da instância sem alterar a arte origina
 });
 
 test('coleção waifu usa o painel 1440x2160 e preserva a proporção 2:3 das cartas', () => {
-  const css = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
-  const ui = readFileSync(new URL('../src/ui/HtmlGameUI.js', import.meta.url), 'utf8');
+  const css = readHtmlGameUICss();
+  const ui = readHtmlGameUISource();
   const layout = css.slice(css.lastIndexOf('/* Coleção de waifus — painel vertical 1440×2160'));
   assert.ok(readFileSync(new URL('../src/ui/core/PanelRegistry.js', import.meta.url), 'utf8').includes('Painel_1440x2160.webp'));
   assert.ok(layout.includes('aspect-ratio: 2 / 3'));
@@ -435,7 +437,7 @@ test('coleção waifu usa o painel 1440x2160 e preserva a proporção 2:3 das ca
 
 
 test('frente da carta não desenha moldura retangular externa à arte', () => {
-  const css = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
+  const css = readHtmlGameUICss();
   const selector = ':is(.html-game-ui__panel--bestiary, .html-game-ui__panel--waifus) .html-game-ui__card-face--front';
   const index = css.lastIndexOf(selector);
   const blockStart = css.indexOf('{', index);
@@ -469,7 +471,7 @@ test('Bestiário não mostra moldura externa nem nome duplicado abaixo da carta'
 });
 
 test('tile do bestiário não recebe moldura retangular externa', () => {
-  const css = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
+  const css = readHtmlGameUICss();
   const layout = css.slice(css.lastIndexOf('/* Bestiário: somente a arte'));
   assert.match(layout, /\.html-game-ui__panel--bestiary \.html-game-ui__card-tile\s*\{[^}]*border:\s*0/s);
   assert.match(layout, /\.html-game-ui__panel--bestiary \.html-game-ui__card-name\s*\{\s*display:\s*none/s);
@@ -478,7 +480,7 @@ test('tile do bestiário não recebe moldura retangular externa', () => {
 
 
 test('verso do bestiário organiza título, status e atributos sem sobreposição', () => {
-  const css = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
+  const css = readHtmlGameUICss();
   const layout = css.slice(css.lastIndexOf('/* Bestiário: verso com hierarquia'));
   assert.match(layout, /card-face--back\s*\{[^}]*justify-content:\s*flex-start/s);
   assert.match(layout, /card-detail-title\s*\{[^}]*flex:\s*0 0 auto/s);
@@ -489,9 +491,9 @@ test('verso do bestiário organiza título, status e atributos sem sobreposiçã
 
 
 test('gestos horizontais dos painéis e cartas usam limiar mais sensível', () => {
-  const ui = readFileSync(new URL('../src/ui/HtmlGameUI.js', import.meta.url), 'utf8');
+  const ui = readHtmlGameUISource();
   const gallery = readFileSync(new URL('../src/ui/cards/CardGallery.js', import.meta.url), 'utf8');
-  const css = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
+  const css = readHtmlGameUICss();
   assert.ok(ui.includes('Math.abs(deltaX) < 18'), 'painéis respondem a arrastes a partir de 18px');
   assert.ok(ui.includes('Math.abs(deltaY) * 1.05'), 'painéis mantêm preferência por gesto horizontal');
   assert.ok(gallery.includes('Math.abs(dx) >= 16'), 'cartas respondem a arrastes a partir de 16px');
@@ -502,7 +504,7 @@ test('gestos horizontais dos painéis e cartas usam limiar mais sensível', () =
 
 
 test('descrições usam fonte legível e o título do verso não colide com o subtítulo', () => {
-  const css = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
+  const css = readHtmlGameUICss();
   const layout = css.slice(css.lastIndexOf('/* Descrições: tamanho reforçado'));
   assert.match(layout, /\.html-game-ui__card-description,[\s\S]*?font-size:\s*clamp\(14px,\s*3\.1vw,\s*16px\)/);
   assert.match(layout, /\.html-game-ui__card-detail-title\s*\{[^}]*flex:\s*0 0 auto/s);
@@ -513,14 +515,14 @@ test('descrições usam fonte legível e o título do verso não colide com o su
 
 
 test('menu chama a coleção de cartas de Jaula sem alterar a chave interna do painel', () => {
-  const source = readFileSync(new URL('../src/ui/HtmlGameUI.js', import.meta.url), 'utf8');
+  const source = readHtmlGameUISource();
   assert.match(source, /\['Jaula','waifus'\]/);
   assert.doesNotMatch(source, /\['Waifus','waifus'\]/);
 });
 
 test('Casa usa a mesma configuração vertical da Jaula e mantém células individuais 2:3', () => {
   const registry = readFileSync(new URL('../src/ui/core/PanelRegistry.js', import.meta.url), 'utf8');
-  const css = readFileSync(new URL('../src/ui/styles/html-game-ui.css', import.meta.url), 'utf8');
+  const css = readHtmlGameUICss();
   const house = registry.match(/house:\s*\{([\s\S]*?)\n  \}/)?.[1] || '';
   const jaula = registry.match(/waifus:\s*\{([\s\S]*?)\n  \}/)?.[1] || '';
   assert.match(house, /className: 'html-game-ui__panel--vertical html-game-ui__panel--waifus'/);
@@ -534,7 +536,7 @@ test('Casa usa a mesma configuração vertical da Jaula e mantém células indiv
 
 
 test('a Casa não repete a qualidade em texto: o símbolo é seu único indicador visual', () => {
-  const source = readFileSync(new URL('../src/ui/HtmlGameUI.js', import.meta.url), 'utf8');
+  const source = readHtmlGameUISource();
   assert.doesNotMatch(source, /element\('div', 'html-game-ui__house-action-quality', 'Qualidade '/);
   assert.doesNotMatch(source, /element\('span', '', 'Qualidade '/);
   assert.match(source, /'Nível ' \+ \(slot\.card\.level \|\| 1\)/);
@@ -542,8 +544,8 @@ test('a Casa não repete a qualidade em texto: o símbolo é seu único indicado
 
 
 test('detalhes da carta na Casa exibem valores-base e bônus de intimidade em campos separados', () => {
- const source=readFileSync(new URL('../src/ui/HtmlGameUI.js',import.meta.url),'utf8');
- const css=readFileSync(new URL('../src/ui/styles/html-game-ui.css',import.meta.url),'utf8');
+ const source=readHtmlGameUISource();
+ const css=readHtmlGameUICss();
  assert.match(source,/html-game-ui__house-action-skills/);assert.match(source,/html-game-ui__house-action-skill-base/);
  assert.match(source,/html-game-ui__house-action-skill-bonus/);
  assert.match(source,/getIntimacyScaledValue\(ability\.damage, ability\.intimacyDamagePerLevel, intimacy\.level\)/);
@@ -579,7 +581,7 @@ test('painel de detalhes da carta na Casa renderiza habilidade, passivas e açõ
 });
 
 test('renderização dos detalhes não usa métodos de Array em HTMLCollection', () => {
-  const source = readFileSync(new URL('../src/ui/HtmlGameUI.js', import.meta.url), 'utf8');
+  const source = readHtmlGameUISource();
   assert.doesNotMatch(source, /skills\.children\.at\(/);
   assert.match(source, /const activeSkill = appendSkill[\s\S]*?activeSkill\.append\(/);
 });
