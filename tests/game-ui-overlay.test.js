@@ -244,7 +244,7 @@ test('fluxo real Perfil → Equipamento → EQUIPAR → seleção → retorno li
 
     ui.openPanel('profile', { page: 2 });
     findByClass(ui.activePanel.node, 'html-game-ui__waifu-equip-equip').click();
-    assert.equal(ui.activePanel.key, 'bestiary');
+    assert.equal(ui.activePanel.key, 'waifus');
     assert.equal(ui.activePanel.waifuSlot, 0);
     assert.equal(ui.isUiPointer(480, 270), true);
 
