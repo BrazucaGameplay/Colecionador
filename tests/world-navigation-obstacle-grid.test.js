@@ -62,3 +62,31 @@ test('isWalkable e isAreaWalkable respeitam obstáculos próximos e ignoram os d
   assert.equal(navigation.isAreaWalkable(300, 300, 10), false);
   assert.equal(navigation.isAreaWalkable(500, 500, 10), true);
 });
+
+
+test('grade de bloqueio pré-computada torna isWalkable independente da consulta de obstáculos', () => {
+  const navigation = new WorldNavigation(1024, 1024);
+  navigation.setWalkableGrid(new Uint8Array(navigation.cols * navigation.rows).fill(1));
+  navigation.addObstacle(300, 300, 31, 28);
+  navigation.addObstacle(900, 900, 31, 28);
+  const blocked = navigation.rebuildBlockedGrid();
+  assert.ok(blocked instanceof Uint8Array);
+  assert.equal(navigation.isWalkable(12, 12), false);
+  assert.equal(navigation.isWalkable(5, 5), true);
+
+  navigation.isBlockedByObstacle = () => { throw new Error('não deve consultar obstáculos após a pré-computação'); };
+  assert.equal(navigation.isWalkable(12, 12), false);
+  assert.equal(navigation.isWalkable(5, 5), true);
+});
+
+test('adicionar obstáculo invalida a grade consolidada até a reconstrução seguinte', () => {
+  const navigation = new WorldNavigation(512, 512);
+  navigation.setWalkableGrid(new Uint8Array(navigation.cols * navigation.rows).fill(1));
+  navigation.rebuildBlockedGrid();
+  assert.equal(navigation.isWalkable(10, 10), true);
+  navigation.addObstacle(252, 252, 30, 30);
+  assert.equal(navigation.blockedGrid, null);
+  assert.equal(navigation.isWalkable(10, 10), false);
+  navigation.rebuildBlockedGrid();
+  assert.equal(navigation.isWalkable(10, 10), false);
+});
