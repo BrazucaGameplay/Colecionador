@@ -14,7 +14,7 @@ Substituir a movimentação e o combate acoplados por uma simulação central, c
 - `CombatDirector`: seleciona alvos e solicita aproximação por intenção. Não move o jogador diretamente.
 - `CombatResolver`: resolve alcance, cooldown, ataques, dano e ataques dos monstros.
 - `MonsterAIController`: atualiza estados dos monstros e emite intenções de perseguição no intervalo de decisão.
-- `ActorRendererSync`: sincroniza estado lógico com corpo adaptador, sprites e animações.
+- `ActorRendererSync`: sincroniza estado lógico com sprites e animações.
 
 ## Ordem de simulação
 
