@@ -22,6 +22,13 @@ export const MONSTER_DROP_TABLES = Object.freeze({
         Object.freeze({ quality: 'C', weight: 4 }),
         Object.freeze({ quality: 'D', weight: 90 })
       ])
+    }),
+    Object.freeze({
+      id: 'slime-rose',
+      kind: 'item',
+      itemId: 'rose',
+      name: 'Rosa',
+      chance: 0.30
     })
   ])
 });
