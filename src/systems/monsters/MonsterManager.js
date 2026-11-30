@@ -149,8 +149,7 @@ export default class MonsterManager {
       return;
     }
 
-    // Idle, visual e dormant são somente apresentação estática.
-    // Não criam corpo Arcade, controlador de IA ou ciclo de update.
+    // Idle, visual e dormant permanecem fora da simulação de movimento e combate.
     entry.entity.setMoving(false);
     entry.lastMoving = false;
     entry.renderer.setShadowEnabled(false);
