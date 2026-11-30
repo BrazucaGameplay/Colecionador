@@ -128,7 +128,7 @@ export default class HtmlPanel {
     this.inventoryRows = new Map();
     this.inventoryDetailItemId = null;
     this.selectedInventoryItemId = null;
-    this.inventoryList.append(this.inventoryEmpty, this.inventoryItems, this.inventoryDetails);
+    this.inventoryList.append(this.inventoryEmpty, this.inventoryItems);
     this.content.append(this.inventoryList);
     this.renderInventory();
   }
@@ -180,16 +180,24 @@ export default class HtmlPanel {
     this.inventoryEmpty.hidden = ownedItems.length > 0;
     this.inventoryItems.hidden = ownedItems.length === 0;
     this.inventoryList.classList.toggle('is-detail', Boolean(selectedEntry));
-    this.inventoryDetails.hidden = !selectedEntry;
-
-    if (selectedEntry && this.inventoryDetailItemId !== selectedEntry.item.id) {
-      this.inventoryDetails.replaceChildren(
-        element('div', 'html-game-ui__inventory-item-description', selectedEntry.item.description)
-      );
-      this.inventoryDetailItemId = selectedEntry.item.id;
-    } else if (!selectedEntry && this.inventoryDetailItemId !== null) {
-      this.inventoryDetails.replaceChildren();
-      this.inventoryDetailItemId = null;
+    if (selectedEntry) {
+      if (this.inventoryDetails.parentNode !== this.inventoryList) {
+        this.inventoryList.append(this.inventoryDetails);
+      }
+      this.inventoryDetails.hidden = false;
+      if (this.inventoryDetailItemId !== selectedEntry.item.id) {
+        this.inventoryDetails.replaceChildren(
+          element('div', 'html-game-ui__inventory-item-description', selectedEntry.item.description)
+        );
+        this.inventoryDetailItemId = selectedEntry.item.id;
+      }
+    } else {
+      this.inventoryDetails.remove();
+      this.inventoryDetails.hidden = true;
+      if (this.inventoryDetailItemId !== null) {
+        this.inventoryDetails.replaceChildren();
+        this.inventoryDetailItemId = null;
+      }
     }
   }
 
