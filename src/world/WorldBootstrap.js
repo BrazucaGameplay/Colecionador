@@ -45,6 +45,8 @@ export default class WorldBootstrap {
     const validatedTreeIds = new Set(validatedTreeManifest.treeIds);
     const validatedTreeLayout = ISLAND_01_LAYOUT.filter(definition => validatedTreeIds.has(definition.id));
     scene.worldObjects = scene.worldObjectManager.create(validatedTreeLayout);
+    // Troncos são estáticos: consolida a grade de bloqueio uma única vez após registrá-los.
+    scene.navigation.rebuildBlockedGrid();
 
     const spawn = scene.navigation.findNearestWalkablePoint(
       scene.worldWidth / 2,
