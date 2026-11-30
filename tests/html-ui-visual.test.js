@@ -22,7 +22,7 @@ test('HUD mostra três habilidades equipadas e autoataque apenas como indicador'
       player: { alive: true, energy: 50 },
       waifuAbilities: {
         getActiveAbilitySlots: () => [
-          { instanceId: 'slime-slot-1', cardName: 'Donzela Slime', icon: 'assets/cards/waifus/card_slime.webp', name: 'Gosma Azul', energyCost: 10, remainingMs: 0 },
+          { instanceId: 'slime-slot-1', cardName: 'Donzela Slime', icon: 'assets/ui/abilities/ability_slime.webp', name: 'Gosma Azul', energyCost: 10, remainingMs: 0 },
           null, null
         ]
       },
@@ -42,7 +42,7 @@ test('HUD mostra três habilidades equipadas e autoataque apenas como indicador'
     assert.ok(autoAttack);
     assert.equal(autoAttack.tagName, 'DIV');
     assert.equal(autoAttack.getAttribute('role'), 'img');
-    assert.equal(findByClass(ui.combatControls, 'html-game-ui__auto-attack-cooldown').textContent, '0.5');
+    assert.equal(findByClass(ui.combatControls, 'html-game-ui__auto-attack-cooldown').textContent, '', 'o círculo exibe somente a espada; a recarga é indicada pelo anel');
     buttons[0].click();
     assert.deepEqual(casts, ['slime-slot-1']);
     assert.equal(ui.isUiPointer(20, 844 - 30), true);
