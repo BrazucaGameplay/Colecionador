@@ -20,6 +20,20 @@ export class FakeElement {
   }
 
   get isConnected() { return Boolean(this.parentNode); }
+  get classList() {
+    return {
+      add: (...names) => { const current = new Set(this.className.split(/\\s+/).filter(Boolean)); names.forEach(name => current.add(name)); this.className = [...current].join(' '); },
+      remove: (...names) => { const removed = new Set(names); this.className = this.className.split(/\\s+/).filter(name => name && !removed.has(name)).join(' '); },
+      contains: name => this.className.split(/\\s+/).includes(name),
+      toggle: (name, force) => {
+        const has = this.className.split(/\\s+/).includes(name);
+        const shouldAdd = force === undefined ? !has : Boolean(force);
+        if (shouldAdd && !has) this.className = [this.className, name].filter(Boolean).join(' ');
+        if (!shouldAdd && has) this.className = this.className.split(/\\s+/).filter(item => item !== name).join(' ');
+        return shouldAdd;
+      }
+    };
+  }
   get src() { return this._src; }
   set src(value) {
     const base = globalThis.document?.baseURI || 'https://example.test/';
