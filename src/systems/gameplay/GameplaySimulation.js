@@ -5,7 +5,7 @@ export default class GameplaySimulation {
   constructor({ commands, movement, combatDirector, combatResolver, monsterAI, player, monsterManager, rendererSync, commandHandlers = {} } = {}) {
     this.commands = commands; this.movement = movement; this.combatDirector = combatDirector; this.combatResolver = combatResolver;
     this.monsterAI = monsterAI; this.player = player; this.monsterManager = monsterManager; this.rendererSync = rendererSync;
-    this.commandHandlers = commandHandlers; this.accumulator = 0; this.elapsed = 0; this.destroyed = false; this.lastSteps = 0;
+    this.commandHandlers = commandHandlers; this.accumulator = 0; this.destroyed = false; this.lastSteps = 0;
   }
   advance(delta, now, camera) {
     if (this.destroyed) return 0;
