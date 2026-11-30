@@ -28,14 +28,14 @@ export function getMonsterBehaviorMode(player, monster) {
 }
 
 export default class MonsterManager {
-  constructor(scene, { navigation, playerBody, depthManager, spawnZones,
+  constructor(scene, { navigation, player, depthManager, spawnZones,
     definitions = MONSTER_DEFINITIONS, onKill = () => {} } = {}) {
-    if (!scene || !navigation || !playerBody?.object || !Array.isArray(spawnZones)) {
-      throw new TypeError('MonsterManager exige Scene, navegação, corpo do jogador e zonas.');
+    if (!scene || !navigation || !player || !Array.isArray(spawnZones)) {
+      throw new TypeError('MonsterManager exige Scene, navegação, jogador e zonas.');
     }
     this.scene = scene;
     this.navigation = navigation;
-    this.playerBody = playerBody;
+    this.player = player;
     this.definitions = definitions;
     this.onKill = onKill;
     this.entries = new Map();
@@ -61,7 +61,7 @@ export default class MonsterManager {
       canSpawn: definition => definition?.spawnable !== false,
       createMonster: (definition, point, zone) => this.createMonster(definition, point, zone),
       getAliveCount: zoneId => this.countAliveInZone(zoneId),
-      getPlayerPosition: () => this.playerBody.player,
+      getPlayerPosition: () => this.player,
       isOccupied: (point, radius, zoneId) => this.isOccupied(point, radius, zoneId)
     });
     const initialNow = scene.time?.now || 0;
@@ -258,7 +258,7 @@ export default class MonsterManager {
     this.targetEntities.length = 0;
     this.scene = null;
     this.navigation = null;
-    this.playerBody = null;
+    this.player = null;
     this.definitions = null;
     this.onKill = null;
   }
