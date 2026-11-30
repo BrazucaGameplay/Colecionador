@@ -101,15 +101,13 @@ export default class MovementEngine {
       }
       if (state.failed) { actor.setMoving(false); continue; }
       const moved = Math.hypot(directionX, directionY) > 0;
-      actor.setMoving(moved);
       if (moved) actor.setFacing(directionX, directionY);
       if (!state.route.length) {
+        actor.setMoving(false);
         state.destination = null; state.intentKey = ''; state.failed = false;
-        if (id === this.playerId) {
-          if (state.manual) state.manual = false;
-          this.intents.clear(id);
-        } else this.intents.clear(id);
-      }
+        if (id === this.playerId && state.manual) state.manual = false;
+        this.intents.clear(id);
+      } else actor.setMoving(moved);
     }
   }
   destroy() {
