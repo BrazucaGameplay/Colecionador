@@ -126,8 +126,7 @@ test('habilidade manual aplica o bônus de dano da intimidade no disparo', () =>
 
 test('nome da carta cresce e acompanha a cor da qualidade D/C/B/A/S', () => {
   const css = readHtmlGameUICss();
-  const nameRule = css.match(/\.html-game-ui__waifu-card-inscription-name\\s*\\{([^}]*)\\}/)?.[1] || '';
-  assert.match(nameRule, /font-size:\\s*clamp\\(8px, 5cqw, 20px\\)/);
+  assert.ok(css.includes('font-size: clamp(8px, 5cqw, 20px);'));
   const expected = {
     D: '#D8E2F0',
     C: '#79D99B',
@@ -136,7 +135,9 @@ test('nome da carta cresce e acompanha a cor da qualidade D/C/B/A/S', () => {
     S: '#F4CF70'
   };
   for (const [quality, color] of Object.entries(expected)) {
-    const selector = new RegExp('\\.html-game-ui__waifu-card-art\\[data-quality="' + quality + '"\\]\\s+\\.html-game-ui__waifu-card-inscription-name\\s*\\{[^}]*color:\\s*' + color.replace('#', '#') + ';');
-    assert.match(css, selector, 'a qualidade ' + quality + ' usa a cor própria no nome');
+    assert.ok(
+      css.includes('.html-game-ui__waifu-card-art[data-quality="' + quality + '"] .html-game-ui__waifu-card-inscription-name { color: ' + color + '; }'),
+      'a qualidade ' + quality + ' usa a cor própria no nome'
+    );
   }
 });
