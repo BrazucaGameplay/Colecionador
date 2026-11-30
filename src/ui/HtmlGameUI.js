@@ -461,19 +461,19 @@ class HtmlPanel {
       item.append(element('div', 'html-game-ui__house-action-skill-name', name), element('p', 'html-game-ui__house-action-skill-description', description));
       if (statLabel) {
         const value = element('div', 'html-game-ui__house-action-skill-value');
-        value.append(element('span', 'html-game-ui__house-action-skill-label', statLabel + ': '), element('span', 'html-game-ui__house-action-skill-base', String(base)), element('span', 'html-game-ui__house-action-skill-plus', ' + '), element('span', 'html-game-ui__house-action-skill-bonus', String(bonus)));
+        value.append(element('span', 'html-game-ui__house-action-skill-label', statLabel + ': '), element('span', 'html-game-ui__house-action-skill-base', String(base)), element('span', 'html-game-ui__house-action-skill-plus', ' '), element('span', 'html-game-ui__house-action-skill-bonus', String(bonus)));
         item.append(value);
       }
       skills.append(item);
     };
     if (definition?.activeAbility) {
       const ability = definition.activeAbility, damage = getIntimacyScaledValue(ability.damage, ability.intimacyDamagePerLevel, intimacy.level);
-      appendSkill({ name: ability.name, description: ability.description, statLabel: 'Dano', base: damage.base, bonus: '+' + damage.bonus });
+      appendSkill({ name: ability.name, description: ability.flavorDescription || ability.description, statLabel: 'Dano', base: damage.base, bonus: '+' + damage.bonus });
       skills.children.at(-1).append(element('div', 'html-game-ui__house-action-skill-meta', 'Recarga: ' + (ability.cooldownMs / 1000) + ' s · Energia: ' + ability.energyCost));
     }
     for (const passive of definition?.passiveAbilities || []) {
       const effect = passive.effect || {}, scaled = getIntimacyScaledValue(effect.value, effect.intimacyPerLevel, intimacy.level);
-      appendSkill({ name: passive.name, description: passive.description, statLabel: passive.valueDescription || effect.stat, base: '+' + scaled.base, bonus: '+' + scaled.bonus });
+      appendSkill({ name: passive.name, description: passive.flavorDescription || passive.description, statLabel: passive.valueDescription || effect.stat, base: '+' + scaled.base, bonus: '+' + scaled.bonus });
     }
     details.append(skills);
     summary.append(cardCell, details);
