@@ -56,7 +56,7 @@ export default class CardGallery {
   setEntries(entries) {
     const next = Array.isArray(entries) ? entries : [];
     const signature = next.map(entry => [
-      entry.id, entry.cardAsset, entry.quantity || 1, entry.description || '', entry.quality || '',
+      entry.id, entry.cardAsset, entry.quantity || 1, entry.description || '', entry.quality || '', entry.intimacyLevel || 1,
       (entry.passiveAbilities || []).map(passive => passive.id + ':' + passive.effect?.stat + ':' + passive.effect?.value).join(',')
     ].join(':')).join('|');
     if (signature === this.entriesSignature) return false;
