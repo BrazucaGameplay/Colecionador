@@ -10,6 +10,7 @@ import CombatResolver from '../src/systems/combat/CombatResolver.js';
 function setup() {
   const player = new Player({ x: 0, y: 0, speed: 100 });
   const world = {
+    width: 1000, height: 1000,
     findNearestWalkablePoint: (x, y) => ({ x, y }),
     findPath: (_x, _y, x, y) => [{ x, y }],
     isAreaWalkable: () => true
