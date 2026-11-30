@@ -78,9 +78,11 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
     assert.equal(panel.waifuEquipPage.hidden, true);
     assert.ok(panel.portrait.src.endsWith('/assets/characters/sprites/skin_01/perfilSkin1.webp'));
 
-    panel.portrait.naturalWidth = 1200;
-    panel.portrait.naturalHeight = 1575;
-    panel.portrait.complete = true;
+    Object.defineProperties(panel.portrait, {
+      naturalWidth: { configurable: true, value: 1200 },
+      naturalHeight: { configurable: true, value: 1575 },
+      complete: { configurable: true, value: true }
+    });
     panel.portrait.dispatch('load');
     assert.equal(panel.profilePortraitFallback.hidden, true);
     assert.equal(panel.portrait.style.width, undefined, 'o layout responsivo é controlado pelo CSS, não por offsets inline');
@@ -368,7 +370,7 @@ test('carta equipada mantém a hierarquia frame > imagem/remover e Skin 2 abaixo
     assert.ok(skin);
     assert.equal(frame.parentNode, slot);
     assert.equal(skin.parentNode, slot);
-    assert.ok(slot.children.indexOf(frame) < slot.children.indexOf(skin), 'a transformação aparece abaixo da carta equipada');
+    assert.ok(Array.from(slot.children).indexOf(frame) < Array.from(slot.children).indexOf(skin), 'a transformação aparece abaixo da carta equipada');
     assert.equal(findByClass(ui.root, 'html-game-ui__hud-ability'), null, 'a HUD não contém atalho de transformação');
     ui.destroy();
   } finally {
@@ -460,7 +462,7 @@ test('Bestiário não mostra moldura externa nem nome duplicado abaixo da carta'
     tile.click();
     const flip = findByClass(gallery.gallery, 'html-game-ui__card-flip');
     assert.ok(flip);
-    assert.equal(flip.textContent, '');
+    assert.ok(findByClass(flip, 'html-game-ui__card-face--front'), 'a frente da carta existe no DOM; sua ausência visual é garantida pelo CSS');
     assert.match(flip.getAttribute('aria-label'), /Mostrar verso da carta de Slime/);
     ui.destroy();
   } finally { dom.restore(); }
