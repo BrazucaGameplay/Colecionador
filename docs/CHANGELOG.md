@@ -1,5 +1,7 @@
 ## 2.19.13 — integração da nova arte da Donzela Slime (29/11/2026)
 
+- Correção complementar: testes visuais da Jaula e das cartas ampliadas agora validam o nome `card_slime.webp`.
+
 - Catálogo atualizado para carregar `card_slime.webp`, substituindo o nome antigo `Card_slime.webp`.
 - Teste estrutural e documentação sincronizados com o nome exato do arquivo enviado pelo usuário.
 - Mantido o contrato visual: moldura de raridade incorporada à imagem e somente o símbolo D/C/B/A/S sobreposto como qualidade individual.
