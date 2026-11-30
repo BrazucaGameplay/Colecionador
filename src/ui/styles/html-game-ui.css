@@ -2753,13 +2753,17 @@
 }
 .html-game-ui__inventory-items { display:flex; flex-direction:column; gap:8px; min-width:0; }
 .html-game-ui__inventory-item {
-  display:flex; align-items:center; justify-content:space-between; gap:5px; width:100%; min-width:0;
-  padding:10px 8px; border:1px solid rgba(220,177,105,.55); border-radius:8px;
-  background:rgba(35,10,10,.72); color:#fff0d5; text-align:left;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  width:100%; min-width:0; min-height:76px; padding:8px 5px;
+  border:1px solid rgba(220,177,105,.55); border-radius:8px;
+  background:rgba(35,10,10,.72); color:#fff0d5; text-align:center;
 }
+.html-game-ui__inventory-item-icon { display:block; font-family:system-ui,sans-serif; font-size:clamp(25px,7vw,34px); line-height:1.1; }
+.html-game-ui__inventory-detail-icon { text-align:center; font-family:system-ui,sans-serif; font-size:clamp(34px,10vw,48px); line-height:1.1; }
 .html-game-ui__inventory-item.is-selected { border-color:#F5D58A; background:rgba(100,30,18,.82); }
 .html-game-ui__inventory-item-name,.html-game-ui__inventory-detail-name { color:#F5D58A; font:700 clamp(14px,3.4vw,18px) "Almendra",Georgia,serif; }
 .html-game-ui__inventory-item-quantity,.html-game-ui__inventory-detail-quantity { color:#E9C47E; font-size:clamp(12px,2.8vw,14px); font-weight:700; white-space:nowrap; }
+.html-game-ui__inventory-detail-quantity { text-align:center; }
 .html-game-ui__inventory-details { display:flex; flex-direction:column; align-items:stretch; gap:9px; min-width:0; padding:10px; border:1px solid rgba(220,177,105,.45); border-radius:8px; background:rgba(35,10,10,.62); }
 .html-game-ui__inventory-item-description { color:#F4E5D0; font-size:clamp(12px,2.9vw,15px); line-height:1.4; }
 .html-game-ui__inventory-use,.html-game-ui__inventory-target { min-height:38px; padding:7px; border:1px solid rgba(220,177,105,.7); border-radius:6px; background:linear-gradient(180deg,rgba(125,48,25,.95),rgba(54,13,12,.98)); color:#FFE7B4; font-weight:700; }
@@ -2772,5 +2776,3 @@
   .html-game-ui__inventory-details { min-height:90px; }
 }
 
-.html-game-ui__inventory-item-label { display:flex; align-items:center; gap:5px; min-width:0; color:#F5D58A; font:700 clamp(14px,3.4vw,18px) "Almendra",Georgia,serif; }
-.html-game-ui__inventory-item-label::first-letter { font-family:system-ui,sans-serif; font-size:16px; }
