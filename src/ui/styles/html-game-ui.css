@@ -2709,3 +2709,20 @@
   -webkit-overflow-scrolling: touch;
   touch-action: pan-y;
 }
+
+/* Intimidade: tela exclusiva da Casa e progresso individual por instância. */
+.html-game-ui__house--intimacy { overflow-y:auto; overscroll-behavior:contain; touch-action:pan-y; }
+.html-game-ui__intimacy-hero { display:flex; align-items:center; justify-content:center; gap:12px; min-height:26%; }
+.html-game-ui__intimacy-card { flex:0 0 auto; width:clamp(66px,19%,104px); max-height:100%; aspect-ratio:2/3; }
+.html-game-ui__intimacy-details { flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:7px; }
+.html-game-ui__intimacy-name { color:#F5D58A; font-family:"Almendra",Georgia,serif; font-size:clamp(15px,3.7vw,21px); font-weight:700; }
+.html-game-ui__intimacy-level,.html-game-ui__intimacy-progress { color:#F7E7CE; font-size:clamp(12px,2.8vw,15px); }
+.html-game-ui__intimacy-description,.html-game-ui__intimacy-help { margin:0; color:#E8DCC8; font-size:clamp(11px,2.5vw,14px); line-height:1.35; }
+.html-game-ui__intimacy-track { width:100%; height:12px; overflow:hidden; border:1px solid rgba(245,213,138,.75); border-radius:999px; background:rgba(25,8,9,.9); }
+.html-game-ui__intimacy-fill { height:100%; border-radius:inherit; background:linear-gradient(90deg,#9b2635,#f3a04d); }
+.html-game-ui__intimacy-section { display:flex; flex-direction:column; gap:6px; padding:7px 9px; border:1px solid rgba(220,177,105,.35); border-radius:8px; background:rgba(35,10,10,.42); }
+.html-game-ui__intimacy-section-title { color:#F5D58A; font-family:"Almendra",Georgia,serif; font-size:clamp(12px,2.8vw,15px); font-weight:700; }
+.html-game-ui__intimacy-interact { align-self:center; width:65%; min-height:38px; border:1px solid rgba(220,177,105,.7); border-radius:7px; background:linear-gradient(180deg,rgba(125,48,25,.95),rgba(54,13,12,.98)); color:#FFE7B4; font-size:clamp(12px,3vw,15px); }
+.html-game-ui__intimacy-gift-slots { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.html-game-ui__intimacy-gift-slot { display:grid; place-items:center; min-height:42px; border:1px dashed rgba(220,177,105,.65); border-radius:7px; background:rgba(25,8,9,.5); color:#F5D58A; font-size:22px; }
+.html-game-ui__house--intimacy > .html-game-ui__house-cancel { margin:0 auto; }

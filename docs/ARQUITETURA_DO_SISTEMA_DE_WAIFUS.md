@@ -77,3 +77,7 @@ Na interface, **Jaula** é o nome do painel de coleção; **Casa** é o painel s
 ## Apresentação das habilidades no equipamento do Perfil
 
 Na página Perfil → Cartas Equipadas, os três espaços são posicionados na parte superior da área útil, sem o título redundante “CARTAS EQUIPADAS”. Cada carta equipada possui uma área própria logo abaixo da arte, preenchida somente com o nome e a descrição da habilidade automática e das passivas declaradas no catálogo. A descrição geral da personagem e a descrição da skin não são repetidas nesse espaço. O botão de transformação permanece abaixo da área de habilidades; as ações de equipar/remover e os efeitos de gameplay não são alterados.
+
+
+## Intimidade por instância (estrutura 2.20.0)
+`WaifuIntimacyManager` mantém nível, experiência e contagem de interações por `instanceId`, persistidos em `waifuIntimacy`. A tela só é acessível pelas ações de uma carta na Casa. Interagir atualiza o progresso estrutural; valores provisórios não concedem atributos, habilidades ou bônus. Os espaços de presentes ainda não consomem itens nem se conectam ao inventário. O sistema não altera nível geral, qualidade, passivas ou equipamento.

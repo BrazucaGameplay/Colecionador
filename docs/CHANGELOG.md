@@ -1,3 +1,8 @@
+## 2.20.0 — Estrutura inicial de intimidade
+- Intimidade acessível exclusivamente pelas cartas armazenadas na Casa; substitui Mover espaço no painel de ações.
+- Progresso e nível independentes por `instanceId`, com persistência no save.
+- Interação funcional e espaços visuais reservados para presentes; integração com inventário e balanceamento ficam para etapa posterior.
+
 ## 2.19.13 — integração da nova arte da Donzela Slime (29/11/2026)
 
 - Correção complementar: testes visuais da Jaula e das cartas ampliadas agora validam o nome `card_slime.webp`.

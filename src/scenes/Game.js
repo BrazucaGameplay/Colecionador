@@ -15,6 +15,7 @@ import GameSystemsBootstrap from '../core/lifecycle/GameSystemsBootstrap.js';
 import WaifuEquipmentManager from '../systems/waifus/WaifuEquipmentManager.js';
 import WaifuAbilitySystem from '../systems/waifus/WaifuAbilitySystem.js';
 import WaifuHouseManager from '../systems/waifus/WaifuHouseManager.js';
+import WaifuIntimacyManager from '../systems/waifus/WaifuIntimacyManager.js';
 
 // Teste de escala: ilha circular com 4096 px de diâmetro.
 
@@ -53,6 +54,8 @@ export default class Game extends Phaser.Scene {
       slots: this.savedProgress.waifuHouseSlots,
       onChange: () => this.persistProgress()
     });
+
+    this.waifuIntimacy = new WaifuIntimacyManager({ collection: this.waifuCollection, progress: this.savedProgress.waifuIntimacy, onChange: () => this.persistProgress() });
 
     this.worldBootstrap = new WorldBootstrap(this);
     const playerSpawn = await this.worldBootstrap.initialize();
@@ -157,7 +160,7 @@ export default class Game extends Phaser.Scene {
 
   persistProgress() {
     if (!this.player || !this.saveManager) return false;
-    return this.saveManager.save({score:this.score,player:this.player.toSaveData(),waifus:this.waifuCollection || [],equippedWaifuIds:this.waifuEquipment?.toSaveData() || [],waifuHouseSlots:this.waifuHouse?.toSaveData() || Array(12).fill(null),activeWaifuSkinIds:this.waifuAbilities?.getActiveSkinIds() || []});
+    return this.saveManager.save({score:this.score,player:this.player.toSaveData(),waifus:this.waifuCollection || [],equippedWaifuIds:this.waifuEquipment?.toSaveData() || [],waifuHouseSlots:this.waifuHouse?.toSaveData() || Array(12).fill(null),waifuIntimacy:this.waifuIntimacy?.toSaveData() || {},activeWaifuSkinIds:this.waifuAbilities?.getActiveSkinIds() || []});
   }
 
   update(time, delta = 16.67) {
@@ -208,6 +211,7 @@ export default class Game extends Phaser.Scene {
     this.waifuAbilities?.destroy(); this.waifuAbilities = null;
     this.waifuEquipment?.destroy(); this.waifuEquipment = null;
     this.waifuHouse?.destroy(); this.waifuHouse = null;
+    this.waifuIntimacy?.destroy(); this.waifuIntimacy = null;
     this.gameSystemsBootstrap = null;
     this.saveManager = null;
     this.skinManager?.destroy();

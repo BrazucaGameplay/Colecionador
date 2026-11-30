@@ -320,6 +320,7 @@ class HtmlPanel {
     if (this.houseMode === 'select') return this.renderHouseChooser();
     if (this.houseMode === 'move') return this.renderHouseMoveTargets();
     if (this.houseMode === 'actions') return this.renderHouseActions();
+    if (this.houseMode === 'intimacy') return this.renderHouseIntimacy();
     const slots = this.game.waifuHouse.getSlots();
     const heading = element('div', 'html-game-ui__house-heading');
     heading.append(element('span', 'html-game-ui__house-title', 'CASA'),
@@ -382,11 +383,47 @@ class HtmlPanel {
     const buttons = element('div', 'html-game-ui__house-action-buttons');
     buttons.append(
       imageButton('TROCAR CARTA', null, () => { this.houseMode = 'select'; this.houseSelectionSlot = slot.slotId; this.renderHouse(); }, 'html-game-ui__house-action'),
-      imageButton('MOVER ESPAÇO', null, () => { this.houseMode = 'move'; this.houseMoveSource = slot.slotId; this.renderHouse(); }, 'html-game-ui__house-action'),
+      imageButton('INTIMIDADE', null, () => { this.houseMode = 'intimacy'; this.renderHouse(); }, 'html-game-ui__house-action'),
       imageButton('RETIRAR CARTA', null, () => { this.game.waifuHouse.remove(slot.slotId); this.houseMode = 'slots'; this.renderHouse(); this.updateBackButton(); }, 'html-game-ui__house-action'),
       imageButton('CANCELAR', null, () => { this.houseMode = 'slots'; this.houseActionSlot = null; this.renderHouse(); }, 'html-game-ui__house-action')
     );
     this.houseHost.append(buttons);
+  }
+
+  renderHouseIntimacy() {
+    const slot = this.game.waifuHouse.getSlots()[this.houseActionSlot];
+    if (!slot?.card) { this.houseMode = 'slots'; return this.renderHouse(); }
+    const definition = WAIFU_CATALOG.find(item => item.id === slot.card.waifuId);
+    const card = slot.card;
+    const progress = this.game.waifuIntimacy?.getProgress(card.instanceId) || { level: 1, experience: 0, experienceToNextLevel: 100, interactions: 0 };
+    this.houseHost.classList.add('html-game-ui__house--intimacy');
+    this.houseHost.append(element('div', 'html-game-ui__house-heading', 'INTIMIDADE'));
+    const hero = element('div', 'html-game-ui__intimacy-hero');
+    if (definition?.cardAsset) {
+      const art = createWaifuCardArt({ card: { ...definition, ...card }, alt: 'Carta de ' + (card.name || definition.name) });
+      art.node.classList.add('html-game-ui__intimacy-card'); hero.append(art.node);
+    }
+    const details = element('div', 'html-game-ui__intimacy-details');
+    details.append(element('div', 'html-game-ui__intimacy-name', card.name || definition?.name || 'Waifu'),
+      element('div', 'html-game-ui__intimacy-level', 'Nível de intimidade ' + progress.level),
+      element('div', 'html-game-ui__intimacy-description', 'Fortaleça seu vínculo por meio de interações e presentes.'));
+    const track = element('div', 'html-game-ui__intimacy-track');
+    const fill = element('div', 'html-game-ui__intimacy-fill');
+    fill.style.width = Math.max(0, Math.min(100, progress.experience / Math.max(1, progress.experienceToNextLevel) * 100)) + '%';
+    track.append(fill); details.append(track, element('div', 'html-game-ui__intimacy-progress', progress.experience + ' / ' + progress.experienceToNextLevel));
+    hero.append(details); this.houseHost.append(hero);
+    const interaction = element('section', 'html-game-ui__intimacy-section');
+    interaction.append(element('div', 'html-game-ui__intimacy-section-title', 'INTERAÇÃO'),
+      element('p', 'html-game-ui__intimacy-help', 'Passe um tempo com esta personagem para desenvolver o vínculo.'),
+      imageButton('INTERAGIR', null, () => { if (this.game.waifuIntimacy?.interact(card.instanceId).changed) this.renderHouse(); }, 'html-game-ui__intimacy-interact'));
+    this.houseHost.append(interaction);
+    const gifts = element('section', 'html-game-ui__intimacy-section');
+    gifts.append(element('div', 'html-game-ui__intimacy-section-title', 'PRESENTES'),
+      element('p', 'html-game-ui__intimacy-help', 'Espaços preparados para conectar os presentes ao inventário em uma etapa posterior.'));
+    const giftSlots = element('div', 'html-game-ui__intimacy-gift-slots');
+    for (let i = 0; i < 3; i++) { const gift = element('div', 'html-game-ui__intimacy-gift-slot', '+'); gift.setAttribute('aria-label', 'Espaço de presente ' + (i + 1)); giftSlots.append(gift); }
+    gifts.append(giftSlots); this.houseHost.append(gifts);
+    this.houseHost.append(imageButton('VOLTAR', null, () => { this.houseMode = 'actions'; this.renderHouse(); }, 'html-game-ui__house-cancel'));
   }
 
   renderHouseChooser() {
@@ -672,6 +709,7 @@ class HtmlPanel {
   }
 
   handleBack() {
+    if (this.key === 'house' && this.houseMode === 'intimacy') { this.houseMode = 'actions'; this.renderHouse(); this.updateBackButton(); return; }
     if (this.key === 'house' && this.houseMode !== 'slots') {
       this.houseMode = 'slots'; this.houseSelectionSlot = null; this.houseMoveSource = null; this.houseActionSlot = null;
       this.renderHouse(); this.updateBackButton(); return;
