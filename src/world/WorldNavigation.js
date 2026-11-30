@@ -61,6 +61,7 @@ export default class WorldNavigation {
     this.maskWidth = 0;
     this.maskHeight = 0;
     this.walkableGrid = null;
+    this.blockedGrid = null;
     this.circleMask = null;
     this.shapeMask = null;
   }
@@ -72,6 +73,7 @@ export default class WorldNavigation {
     this.maskWidth = 0;
     this.maskHeight = 0;
     this.walkableGrid = new Uint8Array(this.cols * this.rows);
+    this.blockedGrid = null;
     for (let row = 0; row < this.rows; row++) {
       for (let col = 0; col < this.cols; col++) {
         const x = col * CELL + CELL / 2;
@@ -85,6 +87,7 @@ export default class WorldNavigation {
     this.alphaMask = null; this.circleMask = null;
     this.shapeMask = { centerX, centerY, coreRadius: shape.coreRadius, inset: shape.inset };
     this.walkableGrid = new Uint8Array(this.cols * this.rows);
+    this.blockedGrid = null;
     for (let row=0; row<this.rows; row++) for (let col=0; col<this.cols; col++) {
       const x=col*CELL+CELL/2, y=row*CELL+CELL/2;
       this.walkableGrid[row*this.cols+col] = this.isInsideIsland(x,y) ? 1 : 0;
@@ -101,6 +104,7 @@ export default class WorldNavigation {
     this.maskWidth = 0;
     this.maskHeight = 0;
     this.walkableGrid = new Uint8Array(grid);
+    this.blockedGrid = null;
   }
 
   setAlphaMask(rgbaPixels, width, height, threshold = 150) {
@@ -115,6 +119,7 @@ export default class WorldNavigation {
     // Precompute the navigation grid once during scene creation. Previously,
     // every A* expansion sampled the full-resolution alpha mask repeatedly.
     this.walkableGrid = new Uint8Array(this.cols * this.rows);
+    this.blockedGrid = null;
     for (let row = 0; row < this.rows; row++) {
       for (let col = 0; col < this.cols; col++) {
         const x = col * CELL + CELL / 2;
@@ -186,6 +191,7 @@ export default class WorldNavigation {
   addObstacle(x, y, radiusX, radiusY = radiusX) {
     const obstacle = { x, y, radiusX, radiusY };
     this.blockers.push(obstacle);
+    this.blockedGrid = null;
     this.maxObstacleRadiusX = Math.max(this.maxObstacleRadiusX, radiusX);
     this.maxObstacleRadiusY = Math.max(this.maxObstacleRadiusY, radiusY);
 
@@ -219,18 +225,53 @@ export default class WorldNavigation {
     return nearby;
   }
 
+  isBlockedByObstacle(x, y, radius = 12) {
+    if (!this.obstacleGrid.size) return false;
+    const cellSize = this.obstacleGridCellSize;
+    const obstacleCols = Math.ceil(this.width / cellSize);
+    const reachX = this.maxObstacleRadiusX + radius;
+    const reachY = this.maxObstacleRadiusY + radius;
+    const minCol = Math.floor((x - reachX) / cellSize);
+    const maxCol = Math.floor((x + reachX) / cellSize);
+    const minRow = Math.floor((y - reachY) / cellSize);
+    const maxRow = Math.floor((y + reachY) / cellSize);
+
+    for (let row = minRow; row <= maxRow; row++) {
+      for (let col = minCol; col <= maxCol; col++) {
+        if (col < 0 || row < 0 || col >= obstacleCols) continue;
+        const bucket = this.obstacleGrid.get(row * obstacleCols + col);
+        if (!bucket) continue;
+        for (let i = 0; i < bucket.length; i++) {
+          const obstacle = bucket[i];
+          const dx = (x - obstacle.x) / (obstacle.radiusX + radius);
+          const dy = (y - obstacle.y) / (obstacle.radiusY + radius);
+          if (dx * dx + dy * dy < 1) return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  rebuildBlockedGrid() {
+    const blocked = new Uint8Array(this.cols * this.rows);
+    for (let row = 0; row < this.rows; row++) {
+      for (let col = 0; col < this.cols; col++) {
+        const x = col * CELL + CELL / 2;
+        const y = row * CELL + CELL / 2;
+        if (this.isBlockedByObstacle(x, y, 12)) blocked[row * this.cols + col] = 1;
+      }
+    }
+    this.blockedGrid = blocked;
+    return blocked;
+  }
+
   isWalkable(col, row) {
     if (col < 0 || row < 0 || col >= this.cols || row >= this.rows) return false;
     const index = row * this.cols + col;
     if (this.walkableGrid && this.walkableGrid[index] !== 1) return false;
     if (!this.walkableGrid && !this.isInsideIsland(col * CELL + CELL / 2, row * CELL + CELL / 2)) return false;
-    const x = col * CELL + CELL / 2;
-    const y = row * CELL + CELL / 2;
-    return !this.getNearbyObstacles(x, y, 12).some(b => {
-      const dx = (x - b.x) / (b.radiusX + 12);
-      const dy = (y - b.y) / (b.radiusY + 12);
-      return dx * dx + dy * dy < 1;
-    });
+    if (this.blockedGrid) return this.blockedGrid[index] === 0;
+    return !this.isBlockedByObstacle(col * CELL + CELL / 2, row * CELL + CELL / 2, 12);
   }
 
   /**
@@ -291,7 +332,8 @@ export default class WorldNavigation {
     return null;
   }
 
-  findPath(startX, startY, endX, endY) {
+  findPath(startX, startY, endX, endY, maxNodes = MAX_SEARCH_NODES) {
+    const nodeLimit = Math.max(1, Math.min(MAX_SEARCH_NODES, Math.floor(maxNodes) || MAX_SEARCH_NODES));
     const start = this.nearestWalkable(Math.floor(startX / CELL), Math.floor(startY / CELL));
     const end = this.nearestWalkable(Math.floor(endX / CELL), Math.floor(endY / CELL));
     if (!start || !end) return [];
@@ -310,7 +352,7 @@ export default class WorldNavigation {
     open.push({ ...start, key: startKey, g: 0, f: Math.hypot(end.col - start.col, end.row - start.row) });
     let visited = 0;
 
-    while (open.size && visited < MAX_SEARCH_NODES) {
+    while (open.size && visited < nodeLimit) {
       const current = open.pop();
       if (closed.has(current.key)) continue;
       if (current.key === endKey) {
