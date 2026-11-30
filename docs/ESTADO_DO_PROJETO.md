@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão do código-base consultado:** 2.20.1  
-**Atualizado em:** 30/11/2026 — nome e nível de intimidade integrados à faixa bronze das cartas.
+**Versão do código-base consultado:** 2.20.2  
+**Atualizado em:** 30/11/2026 — Rosa integrada ao drop do Slime, inventário e presentes de intimidade.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -26,21 +26,22 @@
 
 - **Implementado:** movimento por toque/destino, arraste de câmera e zoom por pinça; não há joystick virtual.
 - **Implementado:** combate de ação, ataque automático, combate de monstros, vida/energia, experiência, níveis e atributos.
-- **Implementado:** Slime como espécie registrada e primeira entrada do bestiário; drops de cartas e coleção persistente. A arte da Donzela Slime já incorpora a moldura fixa da personagem; cada aquisição sorteia somente qualidade D/C/B/A/S.
+- **Implementado:** Slime como espécie registrada e primeira entrada do bestiário; drop da carta Donzela Slime (20%) e drop independente da Rosa (30%), com coleção e inventário persistentes. A arte da Donzela Slime já incorpora a moldura fixa da personagem; cada aquisição sorteia somente qualidade D/C/B/A/S.
 - **Implementado:** equipamento de até três cartas, sem duplicar espécie nos espaços.
 - **Implementado:** Casa com doze espaços disponíveis desde o início; cada posição referencia uma instância individual da coleção, permite cópias distintas da mesma waifu, substituição e reorganização, sem duplicar ou remover a carta da coleção.
 - **Implementado:** cada carta usa arte final com moldura fixa incorporada, qualidade individual por aquisição e inscrição visual na faixa bronze com nome e nível de intimidade; a Donzela Slime exibe “Waifu Slime”. O nível é lido do progresso individual da instância na Casa. Cada carta também possui uma habilidade automática, até cinco passivas e uma skin. Donzela Slime concede Gosma Azul automática (10 de dano, custo de 10 de energia e recarga de 10 segundos), passivas Vitalidade Gelatinosa (+100 vida máxima) e Defesa Natural (+5 defesa), e Skin 2 alternável. A habilidade não dispara nem inicia recarga sem energia suficiente.
 - **Implementado:** Skin 1 como aparência padrão; Skin 2 como forma derivada do estado ativo da habilidade. Desequipar a carta encerra a forma após a Skin 1 ser aplicada.
 - **Parcial:** bestiário apresenta conteúdo Slime, mas descoberta e histórico persistente de encontros ainda não estão completos.
 - **Implementado:** agregação e aplicação de passivas flat/percentuais, com escalonamento opcional por nível; Donzela Slime concede +100 de vida máxima e +5 de defesa enquanto equipada.
-- **Planejado:** presentes, evolução das waifus, definição/balanceamento dos efeitos passivos de cada carta, outras espécies e Boss.
+- **Implementado:** Rosa como presente consumível; cada unidade concedida a uma waifu na Casa adiciona 1 ponto de intimidade à instância selecionada. Inventário mostra quantidade e descrição do item.
+- **Planejado:** outros presentes, evolução adicional das waifus, definição/balanceamento dos efeitos passivos de cada carta, outras espécies e Boss.
 
 ## 4. Arquitetura
 
 - **Implementado:** Phaser 4.2.1, Vite 8.3.8, Node/npm conforme engines e lockfile, Capacitor 8.6.2.
 - **Implementado:** cenas Boot, Preload, Menu, Game e GameUI.
-- **Implementado:** sistemas separados para mundo, navegação, câmera, input, movimento, combate, progressão, monstros, waifus, persistência e renderização.
-- **Implementado:** `WaifuHouseManager` mantém doze referências `instanceId`, valida propriedade e unicidade, reconcilia referências inválidas e notifica a persistência. A interface HTML possui registro central de painéis e estrutura reutilizável de moldura; a Casa usa uma grade CSS própria, isolada das regras da galeria genérica.
+- **Implementado:** sistemas separados para mundo, navegação, câmera, input, movimento, combate, progressão, monstros, itens/inventário, waifus, persistência e renderização.
+- **Implementado:** `WaifuHouseManager` mantém doze referências `instanceId`, valida propriedade e unicidade, reconcilia referências inválidas e notifica a persistência. ItemInventoryManager valida IDs do catálogo, empilha quantidades e persiste itens; WaifuIntimacyManager.addIntimacy() aplica pontos à instância individual. A interface HTML possui registro central de painéis e estrutura reutilizável de moldura; a Casa usa uma grade CSS própria, isolada das regras da galeria genérica.
 - **Implementado:** `WaifuAbilitySystem` coordena habilidade automática, agrega passivas e calcula/aplica a skin somente após `syncAppearance()`; `SkinManager` valida/aplica a seleção; `CharacterSpriteRenderer` troca atlas preservando a ação corrente.
 - **Implementado:** `Player.baseStats` mantém atributos permanentes; `Player.stats` contém valores efetivos após passivas. Desequipar remove bônus sem alterar pontos distribuídos.
 - **Implementado:** progressão por quatro atributos evolutivos (Força, Vitalidade, Agilidade e Poder Interno), separados dos dez status derivados. Os coeficientes iniciais estão configurados na fonte central de atributos. Poder da Habilidade inicia em 1.0 (100%) e multiplica o dano das habilidades automáticas. Três pontos são concedidos por nível.
