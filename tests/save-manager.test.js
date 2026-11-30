@@ -40,10 +40,11 @@ test('preserva JSON corrompido e restaura backup válido', () => {
   const manager=new SaveManager({key:'save',storage:s,now:()=>777,logger:logger()});
   assert.deepEqual(manager.load(),{...valid,schemaVersion:1});
   assert.equal(s.getItem('save.corrupt-777'),corrupt);
-  assert.equal(s.getItem('save'),JSON.stringify(valid));
+  assert.deepEqual(JSON.parse(s.getItem('save')),{...valid,schemaVersion:1});
+  assert.equal(s.getItem('save.bak'),JSON.stringify(valid));
   assert.equal(manager.corrupted,false);
   assert.equal(manager.save({score:32}),true);
-  assert.deepEqual(JSON.parse(s.getItem('save.bak')),valid);
+  assert.deepEqual(JSON.parse(s.getItem('save.bak')),{...valid,schemaVersion:1});
 });
 
 test('bloqueia gravação quando save e backup são inválidos', () => {
