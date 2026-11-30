@@ -20,7 +20,11 @@ export default class CombatSystem {
     this.nextAttackAt = 0;
     this.nextRetargetAt = 0;
     this.nextPathAt = 0;
-    this.pathRefreshIntervalMs = 250;
+    // A* é síncrono: não recalcular a rota a cada atualização de seleção do alvo.
+    this.pathRefreshIntervalMs = 750;
+    this.targetPathRefreshDistance = 48;
+    this.lastPathTargetX = null;
+    this.lastPathTargetY = null;
     this.target = null;
     this.targetId = null;
     this.targets = [];
@@ -39,11 +43,16 @@ export default class CombatSystem {
     return selected;
   }
   refreshTarget(now) {
+    const previousTargetId = this.targetId;
     this.targets = this.getTargets() || [];
     this.target = this.selectTarget();
     this.targetId = this.target?.id ?? null;
     this.nextRetargetAt = now + this.retargetIntervalMs;
-    this.nextPathAt = now;
+    if (this.targetId !== previousTargetId) {
+      this.nextPathAt = now;
+      this.lastPathTargetX = null;
+      this.lastPathTargetY = null;
+    }
   }
   update(now) {
     if (this.destroyed || !this.player.alive) {
@@ -59,7 +68,15 @@ export default class CombatSystem {
     const distanceSquared = dx * dx + dy * dy;
     this.player.setFacing(dx, dy);
     if (distanceSquared > this.attackRange * this.attackRange) {
-      if (now >= this.nextPathAt) { this.movement.setAutomaticDestination(target.x, target.y); this.nextPathAt = now + this.pathRefreshIntervalMs; }
+      const targetMoved = this.lastPathTargetX === null ||
+        Math.hypot(target.x - this.lastPathTargetX, target.y - this.lastPathTargetY) >= this.targetPathRefreshDistance;
+      const routeMissing = !this.movement.destination;
+      if (now >= this.nextPathAt && (routeMissing || targetMoved)) {
+        this.movement.setAutomaticDestination(target.x, target.y);
+        this.lastPathTargetX = target.x;
+        this.lastPathTargetY = target.y;
+        this.nextPathAt = now + this.pathRefreshIntervalMs;
+      }
       return;
     }
     this.movement.stopAutomaticMovement(); this.player.setMoving(false); this.nextPathAt = now;
