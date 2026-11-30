@@ -17,7 +17,9 @@ export default class CombatDirector {
   }
   update(now) {
     if (!this.player.alive || this.movement.hasManualDestination) {
-      this.target = null; this.targetId = null; this.intents.clear('player'); return;
+      this.target = null; this.targetId = null;
+      if (!this.movement.hasManualDestination) this.intents.clear('player');
+      return;
     }
     if (!this.target?.alive || now >= this.nextSelectionAt) {
       this.target = this.selectTarget(now); this.targetId = this.target?.id ?? null;
