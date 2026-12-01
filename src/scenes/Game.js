@@ -32,6 +32,7 @@ export default class Game extends Phaser.Scene {
   async create() {
     this.initialized = false;
     this._shutdownRequested = false;
+    this._islandTransitionPending = false;
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, this.shutdown, this);
     // Preload e Game são cenas distintas. Reanexar os dados registrados ao contexto desta cena.
     attachPlayerSpriteRegistry(this);
