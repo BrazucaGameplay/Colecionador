@@ -341,10 +341,15 @@ export default class HtmlPanel {
     this.houseHost.append(summary);
     const buttons = element('div', 'html-game-ui__house-action-buttons');
     buttons.append(
-      imageButton('TROCAR CARTA', null, () => { this.houseMode = 'select'; this.houseSelectionSlot = slot.slotId; this.renderHouse(); }, 'html-game-ui__house-action'),
-      imageButton('INTIMIDADE', null, () => { this.houseMode = 'intimacy'; this.renderHouse(); }, 'html-game-ui__house-action'),
-      imageButton('RETIRAR CARTA', null, () => { this.game.waifuHouse.remove(slot.slotId); this.houseMode = 'slots'; this.renderHouse(); this.updateBackButton(); }, 'html-game-ui__house-action'),
-      imageButton('CANCELAR', null, () => { this.houseMode = 'slots'; this.houseActionSlot = null; this.renderHouse(); }, 'html-game-ui__house-action')
+      imageButton('RETIRAR CARTA', null, () => {
+        const result = this.game.waifuHouse.remove(slot.slotId);
+        if (!result?.changed) return;
+        this.houseMode = 'slots';
+        this.houseActionSlot = null;
+        this.renderHouse();
+        this.updateBackButton();
+      }, 'html-game-ui__house-action'),
+      imageButton('INTIMIDADE', null, () => { this.houseMode = 'intimacy'; this.renderHouse(); }, 'html-game-ui__house-action')
     );
     this.houseHost.append(buttons);
   }
