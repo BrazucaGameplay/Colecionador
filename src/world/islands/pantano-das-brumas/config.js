@@ -5,19 +5,15 @@ export const ISLAND_02_CONFIG = Object.freeze({
   name: 'Pântano das Brumas',
   world: Object.freeze({ width: 3072, height: 3072 }),
   shape: Object.freeze({ centerX: 1536, centerY: 1536, coreRadius: 1050, baseRadius: 1480, inset: 24 }),
-  assetVersion: '20261201-island-02-v7-layout-edge-portal',
+  assetVersion: '20261201-island-02-v8-natural-landmarks',
   audioRegionId: 'island-02',
   assets: Object.freeze({
     terrain: Object.freeze({ key: 'island-02-terrain', path: 'assets/world/islands/island-02/terrain.webp' }),
     trees: Object.freeze([]),
     portal: Object.freeze({ key: 'island-02-stone-portal', path: 'assets/world/islands/island-02/portal_pedra_525.webp' }),
     structures: Object.freeze([
-      Object.freeze({ key: 'island-02-watermill', path: 'assets/world/islands/island-02/casa_moinho_525.webp' }),
-      Object.freeze({ key: 'island-02-wizard-tower', path: 'assets/world/islands/island-02/casa_torre_mago_525.webp' }),
-      Object.freeze({ key: 'island-02-forge', path: 'assets/world/islands/island-02/forja_525.webp' }),
       Object.freeze({ key: 'island-02-rock-mountain', path: 'assets/world/islands/island-02/montanha_pedras_525.webp' }),
-      Object.freeze({ key: 'island-02-moss-cave', path: 'assets/world/islands/island-02/caverna_musgo_525.webp' }),
-      Object.freeze({ key: 'island-02-pots-fountain', path: 'assets/world/islands/island-02/fonte_potes_525.webp' })
+      Object.freeze({ key: 'island-02-moss-cave', path: 'assets/world/islands/island-02/caverna_musgo_525.webp' })
     ])
   }),
   treeKeyMap: Object.freeze({}),
@@ -31,12 +27,12 @@ export const ISLAND_02_CONFIG = Object.freeze({
     islandHub: Object.freeze({
       id: 'swamp-return-portal',
       type: 'portal',
-      x: 1330,
-      y: 760,
+      x: 650,
+      y: 1320,
       radiusX: 180,
       radiusY: 300,
       activationRange: 360,
-      approach: Object.freeze({ x: 1330, y: 960 }),
+      approach: Object.freeze({ x: 650, y: 1520 }),
       visualScale: 2.64
     })
   })
