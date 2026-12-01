@@ -3,7 +3,7 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão desta branch:** 2.23.3 (alinhamento do Bestiário corrigido pelo seletor do painel; botão Voltar restaurado)  
+**Versão desta branch:** 2.23.4 (enciclopédia de waifus com nome da espécie e raridade fixa, sem qualidade individual)  
 **Atualizado em:** 01/12/2026 — alinhamento e navegação do Bestiário.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).

@@ -35,7 +35,7 @@ function passiveValue(passive) {
 
 /** Galeria visual compartilhada; catálogo e regras de domínio permanecem externos. */
 export default class CardGallery {
-  constructor(container, { catalog = getBestiaryCatalog(), entries = null, category = 'monsters', layout = null } = {}) {
+  constructor(container, { catalog = getBestiaryCatalog(), entries = null, category = 'monsters', layout = null, waifuPresentation = 'collection' } = {}) {
     this.container = container;
     this.gallery = node('div', 'html-game-ui__card-gallery');
     this.container.replaceChildren(this.gallery);
@@ -43,6 +43,7 @@ export default class CardGallery {
     this.entries = Array.isArray(entries) ? entries : null;
     this.category = category;
     this.gridLayout = layout;
+    this.waifuPresentation = waifuPresentation;
     this.selected = null;
     this.flipped = false;
     this.page = 'gallery';
@@ -110,7 +111,7 @@ export default class CardGallery {
       card.setAttribute('aria-label', 'Carta de ' + entry.name);
       let image;
       if (entry.category === 'waifu') {
-        const art = createWaifuCardArt({ card: entry, alt: 'Carta de ' + entry.name });
+        const art = createWaifuCardArt({ card: entry, alt: 'Carta de ' + entry.name, presentation: this.waifuPresentation });
         image = art.image;
         card.append(art.node);
       } else {
@@ -187,7 +188,7 @@ export default class CardGallery {
     const front = node('div', 'html-game-ui__card-face html-game-ui__card-face--front');
     let image;
     if (entry.category === 'waifu') {
-      const art = createWaifuCardArt({ card: entry, imageClass: 'html-game-ui__card-expanded', alt: 'Arte original de ' + entry.name });
+      const art = createWaifuCardArt({ card: entry, imageClass: 'html-game-ui__card-expanded', alt: 'Arte original de ' + entry.name, presentation: this.waifuPresentation });
       image = art.image;
       front.append(art.node);
     } else {

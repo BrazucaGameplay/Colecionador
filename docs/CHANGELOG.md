@@ -1,3 +1,12 @@
+## 2.23.4 — define identidade e raridade fixa das waifus no Bestiário
+
+- Separa a apresentação da enciclopédia da apresentação das cartas adquiridas.
+- Na enciclopédia, a Donzela Slime aparece sem símbolo de qualidade, com o nome “Donzela Slime” na inscrição da carta e a raridade fixa “RARIDADE: Comum” logo abaixo.
+- A enciclopédia não exibe qualidade sorteada nem nível de intimidade da instância.
+- Coleção, equipamento e demais contextos continuam exibindo qualidade individual, símbolo e nível de intimidade normalmente.
+- Testes não executados.
+- Versão PATCH: 2.23.3 → 2.23.4.
+
 ## 2.23.3 — corrige seletor de alinhamento e restaura Voltar
 
 - Corrige a causa do desalinhamento: o Bestiário usa a classe visual compartilhada de Waifus, então as regras anteriores restritas à classe `panel--bestiary` não eram aplicadas.
