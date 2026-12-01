@@ -38,7 +38,7 @@ test('portal do Pântano das Brumas possui ponto de retorno próximo ao spawn', 
   assert.equal(ISLAND_02_CONFIG.world.height, 3072);
   assert.equal(hub.x, 1330);
   assert.equal(hub.y, 1000, 'portal deve ficar dentro da parte superior da ilha');
-  assert.equal(hub.visualScale, 0.66, 'portal deve manter aumento de 20%');
+  assert.equal(hub.visualScale, 1.32, 'portal deve ter o dobro do tamanho anterior');
   assert.equal(hub.approach.x, 1330);
   assert.equal(hub.approach.y, 1200);
   assert.ok(hub.x > 0 && hub.x < ISLAND_02_CONFIG.world.width);
@@ -63,4 +63,17 @@ test('Pântano das Brumas registra e instancia os seis assets decorativos enviad
     assert.ok(ISLAND_02_CONFIG.structureLayout.some(item => item.id === id && item.assetKey === key));
   }
   assert.equal(new Set(ISLAND_02_CONFIG.structureLayout.map(item => item.id)).size, expected.length);
+});
+
+test('escala das estruturas do Pântano segue os ajustes visuais solicitados', async () => {
+  const { ISLAND_02_CONFIG } = await import('../src/world/islands/pantano-das-brumas/config.js');
+  const byId = Object.fromEntries(ISLAND_02_CONFIG.structureLayout.map(item => [item.id, item]));
+  assert.equal(byId['swamp-moss-cave'].targetHeight, 425, 'caverna reduzida em 15%');
+  assert.equal(byId['swamp-forge'].targetHeight, 780, 'forja em dobro');
+  assert.equal(byId['swamp-wizard-tower'].targetHeight, 920, 'torre do mago em dobro');
+  assert.equal(byId['swamp-watermill'].targetHeight, 705, 'moinho aumentado em 50%');
+  assert.deepEqual(byId['swamp-moss-cave'].collision, { offsetY: -24, radiusX: 200, radiusY: 66 });
+  assert.deepEqual(byId['swamp-forge'].collision, { offsetY: -72, radiusX: 172, radiusY: 140 });
+  assert.deepEqual(byId['swamp-wizard-tower'].collision, { offsetY: -84, radiusX: 208, radiusY: 156 });
+  assert.deepEqual(byId['swamp-watermill'].collision, { offsetY: -69, radiusX: 225, radiusY: 141 });
 });
