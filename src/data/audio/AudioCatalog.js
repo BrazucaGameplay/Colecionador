@@ -13,7 +13,9 @@ export const AUDIO_ASSETS = Object.freeze([
 
 export const MUSIC_TRACKS = Object.freeze({
   regions: Object.freeze({
-    'island-01': { key: 'ambience-forest-island-01', volume: 0.495, loop: true }
+    'island-01': { key: 'ambience-forest-island-01', volume: 0.495, loop: true },
+    // Região independente: reutiliza o áudio da floresta até existir uma trilha própria.
+    'island-02': { key: 'ambience-forest-island-01', volume: 0.495, loop: true }
   }),
   combat: null,
   boss: null
