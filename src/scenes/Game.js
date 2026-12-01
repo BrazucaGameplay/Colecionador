@@ -18,6 +18,7 @@ import WaifuHouseManager from '../systems/waifus/WaifuHouseManager.js';
 import WaifuIntimacyManager from '../systems/waifus/WaifuIntimacyManager.js';
 import ItemInventoryManager from '../systems/items/ItemInventoryManager.js';
 import { getItemDefinition } from '../data/items/catalog.js';
+import AudioManager from '../systems/audio/AudioManager.js';
 
 // Teste de escala: ilha circular com 4096 px de diâmetro.
 
@@ -33,6 +34,8 @@ export default class Game extends Phaser.Scene {
     // Preload e Game são cenas distintas. Reanexar os dados registrados ao contexto desta cena.
     attachPlayerSpriteRegistry(this);
     this.saveManager = new SaveManager({ key: SAVE_KEY });
+    this.audioManager = new AudioManager(this);
+    this.audioManager.setRegion('island-01');
     this.saveScheduler = new DebouncedSaveScheduler(() => this.writeProgress(), { delay: 1000 });
     this._flushOnPageHide = () => this.flushProgress();
     this._flushOnVisibilityChange = () => {
@@ -284,6 +287,9 @@ export default class Game extends Phaser.Scene {
     }
     this.movementEngine?.setPaused(!this.player?.alive);
     this.gameplaySimulation?.advance(delta, this.time.now, this.camera);
+    const combatTarget = this.combatDirector?.target;
+    const bossEncounter = Boolean(combatTarget?.isBoss || combatTarget?.definition?.isBoss || combatTarget?.definition?.type === 'boss');
+    this.audioManager?.setCombat(this.player?.isInCombat(this.time.now) === true, { boss: bossEncounter });
     this.cameraController?.update(delta);
     if (!this.movementEngine?.destination) this.destinationMarker?.setVisible(false);
     this.performanceMonitor?.update(delta, performance.now() - updateStartedAt, this.monsterManager?.metrics);
@@ -301,6 +307,8 @@ export default class Game extends Phaser.Scene {
     this._shutdownRequested = true;
     this.initialized = false;
     this.flushProgress();
+    this.audioManager?.destroy();
+    this.audioManager = null;
     this.saveScheduler?.destroy();
     this.saveScheduler = null;
     window.removeEventListener('pagehide', this._flushOnPageHide);
