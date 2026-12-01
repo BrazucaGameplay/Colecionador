@@ -82,7 +82,7 @@ export default class HtmlGameUI {
     this.autoAttackStatus.setAttribute('role', 'img');
     this.autoAttackStatus.setAttribute('aria-label', 'Autoataque pronto');
     this.autoAttackGlyph = element('img', 'html-game-ui__auto-attack-glyph');
-    this.autoAttackGlyph.src = asset('assets/ui/abilities/auto-attack-sword.svg');
+    this.autoAttackGlyph.src = asset('assets/ui/abilities/auto-attack-blade.svg');
     this.autoAttackGlyph.alt = '';
     this.autoAttackGlyph.draggable = false;
     this.autoAttackStatus.append(this.autoAttackGlyph);
