@@ -4,6 +4,7 @@ import WorldCollisionManager from './WorldCollisionManager.js';
 import WorldObjectManager from './WorldObjectManager.js';
 import { ISLAND_SHAPE } from './IslandShape.js';
 import { calculateOceanBounds } from './OceanBounds.js';
+import { createIslandPortal } from './IslandPortal.js';
 import {
   getTerrainContentHash,
   readWalkableGrid,
@@ -34,6 +35,7 @@ export default class WorldBootstrap {
 
     createOceanBackground(scene, config.shape || ISLAND_SHAPE);
     createGround(scene, config.assets.terrain.key);
+    scene.islandPortal = createIslandPortal(scene, config);
     await createIslandWalkableMask(scene, config);
 
     scene.depthManager = new WorldDepthManager();
@@ -70,6 +72,8 @@ export default class WorldBootstrap {
     scene.worldObjectManager?.destroy();
     scene.collisionManager?.destroy();
     scene.worldObjects = [];
+    scene.islandPortal?.destroy();
+    scene.islandPortal = null;
     scene.groundObject?.destroy();
     scene.groundObject = null;
     scene.terrain = null;
