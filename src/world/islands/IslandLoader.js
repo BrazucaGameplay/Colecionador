@@ -28,10 +28,12 @@ export default class IslandLoader {
     this.scene = scene; this.textureKeys = new Set(); this.audioKeys = new Set();
     this.loadedIslandId = null; this.released = false;
   }
-  async load(config) {
+  async load(config, { onProgress } = {}) {
     if (this.loadedIslandId) throw new Error('IslandLoader já possui uma ilha carregada.');
     if (!config?.id || !config.assets?.terrain || !Array.isArray(config.assets.trees)) throw new TypeError('Configuração de assets da ilha inválida.');
     const scene = this.scene, loader = scene.load, base = import.meta.env.BASE_URL;
+    const reportProgress = (progress, message) => onProgress?.(progress, message);
+    reportProgress(0.02, 'Carregando terreno e estruturas...');
     const queueImage = (key, path) => {
       if (scene.textures.exists(key)) throw new Error('Chave de textura já ocupada: ' + key);
       loader.image(key, base + path + '?v=' + encodeURIComponent(config.assetVersion || config.id)); this.textureKeys.add(key);
@@ -53,20 +55,25 @@ export default class IslandLoader {
     await new Promise((resolve, reject) => {
       let failure = null;
       const onFileError = file => { failure = new Error('Falha ao carregar asset da ilha: ' + file.key); };
+      const onLoaderProgress = progress => reportProgress(0.05 + progress * 0.60, 'Carregando mapa e estruturas...');
       const onComplete = () => {
         loader.off('loaderror', onFileError);
+        loader.off('progress', onLoaderProgress);
         if (failure) reject(failure); else resolve();
       };
       loader.on('loaderror', onFileError);
+      loader.on('progress', onLoaderProgress);
       loader.once('complete', onComplete);
       loader.start();
     });
+    reportProgress(0.66, 'Preparando texturas e recursos da ilha...');
     this.loadedIslandId = config.id; this.released = false;
     const treeTextureKeys = config.treeTextureKeys || [];
     const profiles = treeTextureKeys.length
       ? new TreeTexturePipeline(scene).prepare(treeTextureKeys)
       : Object.freeze({});
     scene.registry.set('treeTextureProfiles', profiles);
+    reportProgress(0.69, 'Texturas da ilha preparadas');
     return profiles;
   }
   release() {
