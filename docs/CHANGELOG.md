@@ -1,3 +1,10 @@
+# 2.24.2 — Alinha documentação da primeira etapa por ilhas
+
+- Atualiza o estado do projeto para refletir a versão efetiva da branch e separar a infraestrutura implementada das etapas ainda pendentes.
+- Documenta que a transição atual salva o progresso e reinicia a cena `Game`, mas ainda não possui conexões de entrada/saída por IDs nem efeito visual.
+- Registra que a persistência individual cobre a posição por ilha; estado de monstros, baús e objetos ainda não está implementado.
+- Sincroniza a documentação com a descrição do PR e incrementa a versão PATCH: 2.24.1 → 2.24.2.
+
 # 2.24.0 — Catálogo e acesso às ilhas
 
 - Registra a Floresta dos Novatos e o catálogo de destinos.
