@@ -1,3 +1,11 @@
+# 2.24.4 — Compartilha o ambiente regional entre ilhas
+
+- Registra o Pântano das Brumas (island-02) como região de áudio independente no catálogo.
+- Reutiliza temporariamente o mesmo arquivo de ambiente da Floresta dos Novatos, mantendo loop e volume-base de 49,5% no canal Música.
+- Mantém a arquitetura preparada para substituir somente a referência de áudio do Pântano quando sua trilha própria estiver pronta.
+- Adiciona cobertura automatizada para reprodução, troca e liberação das instâncias regionais.
+- Versão PATCH: 2.24.3 → 2.24.4.
+
 # 2.24.3 — Integra o Pântano das Brumas
 
 - Adiciona a segunda ilha selecionável, com terreno WebP RGBA de 3072 × 3072 carregado sob demanda.
