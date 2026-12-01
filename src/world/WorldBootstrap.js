@@ -2,8 +2,6 @@ import WorldNavigation from './WorldNavigation.js';
 import WorldDepthManager from './WorldDepthManager.js';
 import WorldCollisionManager from './WorldCollisionManager.js';
 import WorldObjectManager from './WorldObjectManager.js';
-import { ISLAND_01_LAYOUT } from './map-layout/island-01.js';
-import validatedTreeManifest from './map-layout/island-01.validated.json';
 import { ISLAND_SHAPE } from './IslandShape.js';
 import { calculateOceanBounds } from './OceanBounds.js';
 import {
@@ -16,9 +14,11 @@ import {
 const ISLAND_DIAMETER = 4096;
 
 export default class WorldBootstrap {
-  constructor(scene) {
+  constructor(scene, { islandConfig } = {}) {
     if (!scene) throw new TypeError('WorldBootstrap precisa de uma cena.');
+    if (!islandConfig?.id || !islandConfig.world || !islandConfig.assets?.terrain) throw new TypeError('WorldBootstrap precisa de uma configuração de ilha válida.');
     this.scene = scene;
+    this.islandConfig = islandConfig;
     this.initialized = false;
   }
 
@@ -26,13 +26,15 @@ export default class WorldBootstrap {
     const scene = this.scene;
     if (this.initialized) throw new Error('WorldBootstrap já foi inicializado.');
 
-    scene.worldWidth = ISLAND_DIAMETER;
-    scene.worldHeight = ISLAND_DIAMETER;
+    const config = this.islandConfig;
+    scene.islandId = config.id;
+    scene.worldWidth = config.world.width || ISLAND_DIAMETER;
+    scene.worldHeight = config.world.height || ISLAND_DIAMETER;
     scene.navigation = new WorldNavigation(scene.worldWidth, scene.worldHeight);
 
-    createOceanBackground(scene);
-    createGround(scene);
-    await createIslandWalkableMask(scene);
+    createOceanBackground(scene, config.shape || ISLAND_SHAPE);
+    createGround(scene, config.assets.terrain.key);
+    await createIslandWalkableMask(scene, config);
 
     scene.depthManager = new WorldDepthManager();
     scene.collisionManager = new WorldCollisionManager(scene.navigation);
@@ -41,15 +43,16 @@ export default class WorldBootstrap {
       collisionManager: scene.collisionManager
     });
 
-    const validatedTreeIds = new Set(validatedTreeManifest.treeIds);
-    const validatedTreeLayout = ISLAND_01_LAYOUT.filter(definition => validatedTreeIds.has(definition.id));
+    const validatedTreeIds = new Set(config.validatedTreeIds || config.treeLayout.map(item => item.id));
+    const validatedTreeLayout = config.treeLayout.filter(definition => validatedTreeIds.has(definition.id))
+      .map(definition => ({ ...definition, assetKey: config.treeKeyMap?.[definition.assetKey] || definition.assetKey }));
     scene.worldObjects = scene.worldObjectManager.create(validatedTreeLayout);
     // Troncos são estáticos: consolida a grade de bloqueio uma única vez após registrá-los.
     scene.navigation.rebuildBlockedGrid();
 
     const spawn = scene.navigation.findNearestWalkablePoint(
-      scene.worldWidth / 2,
-      scene.worldHeight / 2
+      config.spawn?.x ?? scene.worldWidth / 2,
+      config.spawn?.y ?? scene.worldHeight / 2
     );
     if (!spawn) throw new Error('Não foi encontrado um ponto caminhável para iniciar o jogador.');
 
@@ -58,7 +61,7 @@ export default class WorldBootstrap {
   }
 
   updateOceanBounds(viewWidth, viewHeight) {
-    updateOceanBounds(this.scene, viewWidth, viewHeight);
+    updateOceanBounds(this.scene, viewWidth, viewHeight, this.islandConfig?.shape || ISLAND_SHAPE);
   }
 
   destroy() {
@@ -81,8 +84,8 @@ export default class WorldBootstrap {
   }
 }
 
-function createGround(scene) {
-    const texture = scene.textures.get('island-terrain');
+function createGround(scene, terrainKey) {
+    const texture = scene.textures.get(terrainKey);
     const source = texture?.getSourceImage?.();
     if (!source?.width || !source?.height) {
       throw new Error('A imagem principal da ilha não foi carregada.');
@@ -93,32 +96,33 @@ function createGround(scene) {
     scene.groundObject = scene.add.image(
       scene.worldWidth / 2,
       scene.worldHeight / 2,
-      'island-terrain'
+      terrainKey
     ).setOrigin(0.5).setDisplaySize(scene.worldWidth, scene.worldHeight).setDepth(-1000).setActive(false);
 
     scene.terrain = Object.freeze({
       object: scene.groundObject,
       mode: 'single-image',
-      textureKey: 'island-terrain',
+      textureKey: terrainKey,
       sourceWidth: source.width,
       sourceHeight: source.height
     });
   }
 
-async function createIslandWalkableMask(scene) {
-    const source = scene.textures.get('island-terrain')?.getSourceImage?.();
+async function createIslandWalkableMask(scene, config) {
+    const terrainKey = config.assets.terrain.key;
+    const source = scene.textures.get(terrainKey)?.getSourceImage?.();
     if (!source?.width || !source?.height) {
       throw new Error('Não foi possível gerar a navegação: imagem da ilha indisponível.');
     }
 
     const maskSize = Math.min(1024, source.width, source.height);
     const threshold = 160;
-    const terrainUrl = import.meta.env.BASE_URL +
-      'assets/world/terrain/ilha_terreno.webp?v=20261126-ocean-seamless-512-v36';
+    const terrainUrl = import.meta.env.BASE_URL + config.assets.terrain.path;
     const terrainHash = await getTerrainContentHash(terrainUrl);
     const cacheId = terrainHash
       ? [
           'island-walkable',
+          config.id,
           'island-geometry-v1',
           'grid-algorithm-' + WALKABLE_GRID_ALGORITHM_VERSION,
           scene.worldWidth + 'x' + scene.worldHeight,
@@ -165,16 +169,16 @@ async function createIslandWalkableMask(scene) {
       : false;
   }
 
-function updateOceanBounds(scene, viewWidth, viewHeight) {
+function updateOceanBounds(scene, viewWidth, viewHeight, shape = ISLAND_SHAPE) {
     scene.oceanBounds = calculateOceanBounds(viewWidth, viewHeight);
     if (scene.oceanBackground) {
       scene.oceanBackground
-        .setPosition(ISLAND_SHAPE.centerX, ISLAND_SHAPE.centerY)
+        .setPosition(shape.centerX, shape.centerY)
         .setSize(scene.oceanBounds.width, scene.oceanBounds.height);
     }
   }
 
-function createOceanBackground(scene) {
+function createOceanBackground(scene, shape = ISLAND_SHAPE) {
     const texture = scene.textures.get('ocean-pattern');
     if (!texture?.getSourceImage?.()) {
       throw new Error('A textura original do oceano não foi carregada.');
@@ -182,10 +186,10 @@ function createOceanBackground(scene) {
 
     // O mundo jogável continua em 4096 x 4096. Só a área visual do oceano
     // é expandida para preencher a proporção do viewport, sem bordas pretas.
-    updateOceanBounds(scene, scene.scale.width, scene.scale.height);
+    updateOceanBounds(scene, scene.scale.width, scene.scale.height, shape);
     scene.oceanBackground = scene.add.tileSprite(
-      ISLAND_SHAPE.centerX,
-      ISLAND_SHAPE.centerY,
+      shape.centerX,
+      shape.centerY,
       scene.oceanBounds.width,
       scene.oceanBounds.height,
       'ocean-pattern'

@@ -102,6 +102,7 @@ export default class GameSystemsBootstrap {
       onPan: () => cameraController.handleManualPan(),
       onTap: (screenX, screenY) => {
         const point = camera.getWorldPoint(screenX, screenY);
+        if (scene.tryInteractWithIslandHub?.(point.x, point.y)) return;
         scene.gameplayCommands.enqueue({ type: 'move-player', x: point.x, y: point.y });
       }
     });

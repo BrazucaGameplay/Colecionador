@@ -3,7 +3,7 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão desta branch:** 2.23.7 (ajuste de escala da animação de combate da Skin 1 e do projétil da habilidade)  
+**Versão desta branch:** 2.24.0 (catálogo de ilhas, Árvore Ancestral e carregamento isolado da ilha ativa)  
 **Atualizado em:** 01/12/2026 — alinhamento e navegação do Bestiário.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
@@ -20,7 +20,11 @@
 
 - **Implementado:** uma ilha jogável de 4096 × 4096, com terreno, oceano, vegetação, objetos independentes, navegação e carregamento.
 - **Implementado:** carregamento do mundo, colisões, profundidade, zonas de spawn e gerenciamento de monstros.
-- **Planejado:** ilhas adicionais, portais, pontes e transições. A arquitetura de expansão não significa que uma segunda ilha esteja jogável.
+- **Implementado:** ilha inicial cadastrada como Floresta dos Novatos (`island-01`); painel de seleção acessado pela oca da Árvore Ancestral. Destinos futuros aparecem em cinza e não podem ser selecionados sem configuração disponível.
+- **Implementado:** terreno, vegetação, somente as espécies de monstros usadas nos spawns e áudio comum/regional necessário são carregados sob demanda e liberados no shutdown. Protagonista, UI e oceano permanecem compartilhados.
+- **Impacto esperado:** evita manter texturas de terrenos, vegetação, monstros e ambientes de ilhas inativas na memória; a ilha ativa continua exigindo a memória descomprimida de seus próprios assets. FPS não deve sofrer atualização adicional por ilha inativa, pois ela não instancia entidades nem executa IA. Medição de memória/FPS e validação de toque continuam pendentes no Android.
+- **Implementado:** save registra a ilha atual e a posição de retorno por ilha.
+- **Parcial:** infraestrutura de transição salva o estado e reconstrói a cena, mas ainda não há segunda ilha real para validar uma viagem completa; toque e desempenho precisam de validação no Android.
 
 ## 3. Gameplay
 

@@ -1,0 +1,23 @@
+import { isIslandAvailable } from '../islands/IslandCatalog.js';
+
+export default class WorldTransition {
+  constructor(gameScene) {
+    if (!gameScene?.scene?.restart || !gameScene?.saveManager) throw new TypeError('WorldTransition precisa da cena Game e de persistência.');
+    this.game = gameScene; this.transitioning = false;
+  }
+  travelTo(islandId) {
+    const game = this.game;
+    if (this.transitioning || !isIslandAvailable(islandId)) return false;
+    if (islandId === game.activeIslandId) return true;
+    if (!game.player?.alive) return false;
+    this.transitioning = true;
+    game.movementEngine?.clearManualDestination();
+    game.flushProgress?.();
+    if (!game.writeProgress?.() || !game.saveManager.save({ currentIslandId: islandId })) {
+      this.transitioning = false; return false;
+    }
+    game.registry.set('activeIslandId', islandId);
+    game.scene.restart();
+    return true;
+  }
+}

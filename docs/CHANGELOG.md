@@ -1,3 +1,10 @@
+# 2.24.0 — Catálogo e acesso às ilhas
+
+- Registra a Floresta dos Novatos e o catálogo de destinos.
+- Abre o painel de viagem ao tocar na oca da Árvore Ancestral; destinos indisponíveis aparecem em cinza.
+- Move o carregamento de terreno, vegetação, monstros e áudio para o ciclo de vida da ilha ativa e libera esses recursos no encerramento.
+- Persiste a ilha atual e a posição individual por ilha; prepara a transição com validação de disponibilidade.
+
 ## 2.23.7 — ajusta as animações de combate e habilidade
 
 - Reduzida em 20% a escala visual da animação de combate da Skin 1: de 200% para 160% da escala-base. As demais animações e a Skin 2 permanecem inalteradas.
