@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão desta branch:** 2.24.3 (segunda ilha integrada ao catálogo e ao carregamento isolado)  
-**Atualizado em:** 01/12/2026 — integração inicial do Pântano das Brumas.
+**Versão desta branch:** 2.24.4 (ambiente regional compartilhado entre as duas ilhas)  
+**Atualizado em:** 01/12/2026 — configuração do ambiente regional do Pântano das Brumas.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -49,7 +49,7 @@
 - **Implementado:** catálogo central em `src/data/audio/` e carregamento preparado no Preload. O ambiente regional roda em loop independente das trilhas de combate; trilhas de Boss e combate podem tocar em camada separada.
 - **Implementado:** painel ÁUDIO acessível pelo Menu, com controles de volume e silenciamento.
 - **Implementado:** efeito em loop `player.footsteps`, usando `corrida_floresta_loop_mobile.ogg`; toca enquanto o jogador se move e para ao interromper o movimento ou morrer. O volume segue o canal de efeitos.
-- **Implementado:** ambiente `floresta_ambiente_loop_6s_mobile.ogg` registrado para `island-01`; reproduz continuamente em loop durante exploração, corrida, combate e enquanto os painéis HTML estão abertos, com volume-base 49,5% no canal Música. O loop é liberado no shutdown da cena.
+- **Implementado:** ambiente `floresta_ambiente_loop_6s_mobile.ogg` registrado para `island-01` e reutilizado por `island-02` por meio de entradas regionais independentes no catálogo. Ambas as regiões usam loop contínuo e volume-base 49,5% no canal Música; o arquivo poderá ser substituído por uma trilha própria do Pântano sem alterar o `AudioManager`. O ambiente permanece durante exploração, corrida, combate e abertura dos painéis HTML. Cada instância é liberada na troca de região/shutdown.
 
 ## 5. Arquitetura
 
