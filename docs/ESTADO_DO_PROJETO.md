@@ -3,7 +3,7 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão desta branch:** 2.22.4 (espada no autoataque e recarga visual das habilidades)  
+**Versão desta branch:** 2.22.5 (espada no autoataque e recarga visual das habilidades)  
 **Atualizado em:** 30/11/2026 — HUD de habilidades atualizado; CI, publicação e validação Android pendentes.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
