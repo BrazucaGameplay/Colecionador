@@ -1,3 +1,10 @@
+## 2.22.14 — integra ambiente sonoro da floresta
+
+- Registra `floresta_ambiente_loop_6s_mobile.ogg` no catálogo de áudio como ambiente regional da ilha-01.
+- Reproduz o loop continuamente fora de combate, com volume-base de 45%, respeitando as configurações do canal Música.
+- Mantém a prioridade do sistema para trilhas de combate e Boss quando forem cadastradas.
+- Versão PATCH: 2.22.13 → 2.22.14.
+
 ## 2.22.13 — adiciona efeito sonoro de ataque
 
 - Registra o áudio `combate_espada_mobile.ogg` no catálogo central.

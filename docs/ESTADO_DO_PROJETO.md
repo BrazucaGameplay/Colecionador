@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão desta branch:** 2.22.13 (áudio de passos e efeito de ataque integrados; zoom mínimo/inicial 0,18x)  
-**Atualizado em:** 01/12/2026 — loop de passos e efeito sonoro de ataque integrados; publicação pendente.
+**Versão desta branch:** 2.22.14 (ambiente de floresta integrado à região ilha-01; zoom mínimo/inicial 0,18x)  
+**Atualizado em:** 30/11/2026 — ambiente de floresta integrado à região ilha-01.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -42,6 +42,7 @@
 - **Implementado:** catálogo central em `src/data/audio/` e carregamento preparado no Preload. O modelo híbrido prioriza trilha de Boss, depois combate e, fora de combate, música da região.
 - **Implementado:** painel ÁUDIO acessível pelo Menu, com controles de volume e silenciamento.
 - **Implementado:** efeito em loop `player.footsteps`, usando `corrida_floresta_loop_mobile.ogg`; toca enquanto o jogador se move e para ao interromper o movimento ou morrer. O volume segue o canal de efeitos.
+- **Implementado:** ambiente `floresta_ambiente_loop_6s_mobile.ogg` registrado como trilha regional de `island-01`; reproduz em loop fora de combate, com volume-base 45% no canal Música.
 
 ## 5. Arquitetura
 
