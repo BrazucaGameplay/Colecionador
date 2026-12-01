@@ -142,17 +142,58 @@ export default class HtmlPanel {
       return;
     }
     if (this.key === 'bestiary') {
-      this.cardGalleryHost = element('div', 'html-game-ui__card-gallery-host');
-      this.cardGalleryHost.id = 'bestiary-card-gallery';
-      this.content.append(this.cardGalleryHost);
-      if (this.waifuSlot !== null) this.buildWaifuSelection();
-      else this.cardGallery = new CardGallery(this.cardGalleryHost);
+      if (this.waifuSlot !== null) {
+        this.cardGalleryHost = element('div', 'html-game-ui__card-gallery-host');
+        this.content.append(this.cardGalleryHost);
+        this.buildWaifuSelection();
+      } else {
+        this.bestiaryMode = 'categories';
+        this.buildBestiaryCategories();
+      }
       return;
     }
     const [title, status, description] = INFO[this.key] || INFO.bestiary;
     this.addText(this.content, 'html-game-ui__info-title', title);
     this.addText(this.content, 'html-game-ui__info-status', status);
     this.addText(this.content, 'html-game-ui__info-description', description);
+  }
+
+  buildBestiaryCategories() {
+    this.cardGallery?.destroy();
+    this.cardGallery = null;
+    this.cardGalleryHost?.remove();
+    this.cardGalleryHost = null;
+    this.bestiaryCategories = element('div', 'html-game-ui__bestiary-categories');
+    const options = [
+      ['Monstros', 'monsters', 'html-game-ui__bestiary-monsters'],
+      ['Boss', 'bosses', 'html-game-ui__bestiary-bosses'],
+      ['Waifus', 'waifus', 'html-game-ui__bestiary-waifus']
+    ];
+    for (const [label, category, className] of options) {
+      const choice = imageButton(label, null, () => this.openBestiaryCategory(category), className);
+      this.bestiaryCategories.append(choice);
+    }
+    this.content.append(this.bestiaryCategories);
+    this.updateBackButton();
+  }
+
+  openBestiaryCategory(category) {
+    this.bestiaryMode = category;
+    this.bestiaryCategories?.remove();
+    this.bestiaryCategories = null;
+    this.cardGalleryHost = element('div', 'html-game-ui__card-gallery-host');
+    this.cardGalleryHost.id = 'bestiary-card-gallery';
+    this.content.append(this.cardGalleryHost);
+    if (category === 'waifus') {
+      this.cardGallery = new CardGallery(this.cardGalleryHost, {
+        entries: WAIFU_CATALOG.map(card => ({ ...card, category: 'waifu' })),
+        category: 'waifus',
+        layout: this.definition.grid
+      });
+    } else {
+      this.cardGallery = new CardGallery(this.cardGalleryHost, { category });
+    }
+    this.updateBackButton();
   }
 
   buildInventory() {
@@ -849,9 +890,16 @@ export default class HtmlPanel {
         this.updateBackButton();
         return;
       }
-      const next = this.cardGallery?.category === 'monsters' ? 'bosses' : 'monsters';
-      this.cardGallery?.setCategory(next);
-      this.updateBackButton();
+      if (this.bestiaryMode !== 'categories') {
+        this.cardGallery?.destroy();
+        this.cardGallery = null;
+        this.cardGalleryHost?.remove();
+        this.cardGalleryHost = null;
+        this.bestiaryMode = 'categories';
+        this.buildBestiaryCategories();
+        return;
+      }
+      this.owner.goBackPanel();
       return;
     }
     if (this.key === 'profile' && this.page > 0) {
@@ -872,11 +920,12 @@ export default class HtmlPanel {
     } else if (this.key === 'waifus') {
       label = this.cardGallery?.page === 'detail' ? 'Voltar à coleção de waifus' : 'Voltar ao menu';
     } else if (this.key === 'bestiary') {
-      if (this.cardGallery?.page === 'detail' || this.cardGallery?.category === 'bosses') {
-        label = this.cardGallery.page === 'detail' ? 'Voltar à galeria' : 'Voltar aos monstros';
+      if (this.bestiaryMode === 'categories') {
+        label = 'Voltar ao menu';
+      } else if (this.cardGallery?.page === 'detail') {
+        label = 'Voltar à categoria';
       } else {
-        label = 'Mostrar Boss';
-        direction = '›';
+        label = 'Voltar às categorias';
       }
     } else if (this.key === 'house' && this.houseMode !== 'slots') {
       label = 'Voltar aos espaços da Casa';

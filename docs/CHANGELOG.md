@@ -1,3 +1,12 @@
+## 2.23.0 — reorganiza o Bestiário e adiciona enciclopédia de waifus
+
+- Corrige o alinhamento das cartas do Bestiário: a grade centraliza os cards, preserva a proporção 2:3 e distribui os registros sem prender a primeira carta ao canto superior esquerdo.
+- Ao abrir Bestiário pelo menu, apresenta uma tela de categorias: Monstros, Boss e Waifus.
+- Monstros e Boss exibem seus respectivos catálogos; Waifus apresenta uma enciclopédia baseada no catálogo completo, independentemente das cartas já obtidas.
+- A navegação de retorno percorre detalhe → categoria → seleção de categorias → menu.
+- Não foram executados testes, conforme solicitado.
+- Versão MINOR: 2.22.15 → 2.23.0.
+
 ## 2.22.15 — mantém o ambiente da ilha continuamente
 
 - Separa o loop de ambiente regional das trilhas de combate, mantendo a floresta audível durante corrida, combate e abertura dos painéis.
