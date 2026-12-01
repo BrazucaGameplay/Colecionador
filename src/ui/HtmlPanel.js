@@ -62,6 +62,7 @@ export default class HtmlPanel {
     this.backButton = frame.backButton;
     this.content = frame.content;
     if (key === 'profile') this.buildProfile(skin);
+    else if (key === 'audio-settings') this.buildAudioSettings();
     else if (key === 'menu') this.buildMenu();
     else if (key === 'house') this.buildHouse();
     else this.buildInfo();
@@ -82,6 +83,8 @@ export default class HtmlPanel {
       grid.append(imageButton(label, UI.button400, () => this.owner.openPanel(key)));
     }
     this.content.append(grid);
+    const audio = imageButton('ÁUDIO', null, () => this.owner.openPanel('audio-settings'), 'html-game-ui__audio-settings-button');
+    this.content.append(audio);
     const monitor = imageButton('FPS', null, () => {
       const target = this.owner.scene.scene.get('Game')?.performanceMonitor;
       const enabled = !Boolean(target?.enabled);
@@ -91,6 +94,39 @@ export default class HtmlPanel {
     }, 'html-game-ui__fps-button');
     monitor.setAttribute('aria-pressed', 'false');
     this.content.append(monitor);
+  }
+
+
+  buildAudioSettings() {
+    const manager = this.game?.audioManager;
+    const settings = manager?.settings;
+    const values = settings?.getSnapshot?.() || { master: 0.8, music: 0.55, effects: 0.85, ui: 0.7, muted: false };
+    const container = element('div', 'html-game-ui__audio-settings');
+    const channels = [['master', 'VOLUME GERAL'], ['music', 'MÚSICA'], ['effects', 'EFEITOS SONOROS'], ['ui', 'INTERFACE']];
+    for (const [key, label] of channels) {
+      const row = element('label', 'html-game-ui__audio-row');
+      const heading = element('span', 'html-game-ui__audio-heading', label);
+      const value = element('span', 'html-game-ui__audio-value', Math.round(values[key] * 100) + '%');
+      const range = element('input', 'html-game-ui__audio-range');
+      range.type = 'range'; range.min = '0'; range.max = '100'; range.step = '5';
+      range.value = String(Math.round(values[key] * 100));
+      range.setAttribute('aria-label', label);
+      range.addEventListener('input', () => {
+        settings?.set(key, Number(range.value) / 100);
+        value.textContent = range.value + '%';
+      });
+      row.append(heading, value, range);
+      container.append(row);
+    }
+    const mute = imageButton(values.muted ? 'ATIVAR ÁUDIO' : 'SILENCIAR ÁUDIO', null, () => {
+      const next = !Boolean(settings?.get('muted'));
+      settings?.set('muted', next);
+      mute.querySelector('span').textContent = next ? 'ATIVAR ÁUDIO' : 'SILENCIAR ÁUDIO';
+      mute.setAttribute('aria-pressed', String(next));
+    }, 'html-game-ui__audio-mute');
+    mute.setAttribute('aria-pressed', String(Boolean(values.muted)));
+    container.append(mute);
+    this.content.append(container);
   }
 
   buildInfo() {
