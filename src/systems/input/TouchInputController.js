@@ -8,7 +8,7 @@ const DEFAULT_TAP_THRESHOLD = 12;
 export default class TouchInputController {
   constructor(scene, {
     camera, onTap, onPan, isUiPointer = () => false,
-    tapThreshold = DEFAULT_TAP_THRESHOLD, getMinZoom = () => 0.08,
+    tapThreshold = DEFAULT_TAP_THRESHOLD, getMinZoom = () => 0.18,
     maxZoom = 2.25, clampCamera = () => {},
     inputElement = scene?.sys?.game?.canvas?.parentElement || scene?.game?.canvas?.parentElement || scene?.inputElement
   } = {}) {
