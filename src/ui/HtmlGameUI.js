@@ -211,6 +211,9 @@ export default class HtmlGameUI {
     const skin = this.getSelectedSkin();
     const panel = new HtmlPanel(this, key, skin, { waifuSlot, page });
     this.activePanel = panel;
+    // Painéis modais ocupam a tela inteira: ocultar as habilidades da HUD
+    // evita que os ícones de combate apareçam sobre o perfil/menu.
+    this.combatControls.hidden = true;
     shade.append(panel.node);
     this.root.append(shade);
     // Every replacement is a modal ownership boundary: discard world pointers even when a panel was already open.
@@ -231,6 +234,7 @@ export default class HtmlGameUI {
     const hadActivePanel = Boolean(this.activePanel);
     this.activePanel?.destroy();
     this.activePanel = null;
+    this.combatControls.hidden = false;
     if (clearHistory) this.panelHistory.clear();
     this.root?.querySelector('.html-game-ui__shade')?.remove();
     if (hadActivePanel && notifyVisibility) this.onPanelVisibilityChange(false);
