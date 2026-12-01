@@ -613,3 +613,29 @@
   .html-game-ui__skill-button { width: 44px; height: 44px; }
   .html-game-ui__auto-attack { width: 48px; height: 48px; }
 }
+
+
+/* Audio settings: compact controls sized for portrait mobile panels. */
+.html-game-ui__panel--menu .html-game-ui__audio-settings-button {
+  position: absolute; right: 14%; bottom: 17%; width: 20%; height: 6%;
+  padding: 0 4px; border: 1px solid rgba(255,224,160,.82); border-radius: 999px;
+  background: linear-gradient(180deg, rgba(105,24,16,.94), rgba(48,7,9,.96));
+  box-shadow: inset 0 0 7px rgba(255,214,117,.24), 0 2px 5px rgba(0,0,0,.38);
+  color: #ffe5a8; font-size: clamp(9px, 2.3vw, 12px);
+}
+.html-game-ui__panel--audio-settings .html-game-ui__audio-settings {
+  position: absolute; inset: 22% 15% 19%; display: flex; flex-direction: column;
+  justify-content: center; gap: clamp(12px, 3vh, 22px);
+}
+.html-game-ui__audio-row {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 5px 10px;
+  color: #fff0d5; font-size: clamp(11px, 3vw, 15px); font-weight: 800;
+  text-shadow: 0 1px 3px #35100b;
+}
+.html-game-ui__audio-value { color: #ffe0a0; font-variant-numeric: tabular-nums; }
+.html-game-ui__audio-range { grid-column: 1 / -1; width: 100%; accent-color: #e9b95f; touch-action: pan-x; }
+.html-game-ui__audio-mute {
+  min-height: 42px; border: 1px solid rgba(255,224,160,.82); border-radius: 9px;
+  background: linear-gradient(180deg, #7b2919, #3b0b0b); color: #ffe5a8;
+  font-size: clamp(11px, 3vw, 14px);
+}
