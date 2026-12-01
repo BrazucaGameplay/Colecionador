@@ -1,7 +1,7 @@
 # Arquitetura do mundo por ilhas
 
 **Projeto:** Conquistador de Waifu's  
-**Status:** primeira etapa implementada: catálogo, carregamento isolado da ilha ativa e painel pela Árvore Ancestral. Viagem entre ilhas reais, transições visuais e persistência detalhada do conteúdo ainda pendentes  
+**Status:** duas ilhas cadastradas e carregadas isoladamente; Pântano das Brumas integrado com terreno alfa, spawn e portal de retorno. Decoração, monstros, áudio regional, conexões genéricas e validação Android ainda pendentes  
 **Data:** 01/12/2026  
 **Branch de referência:** main
 
@@ -118,9 +118,10 @@ Estado atualizado em 28/11/2026:
 - `WorldObjectManager` instancia as árvores; `WorldDepthManager` e `WorldCollisionManager` tratam profundidade e obstáculos.
 - `WorldNavigation` constrói a máscara caminhável a partir do alfa do terreno, pré-calcula a grade e usa cache persistente versionado em IndexedDB quando o hash do terreno pode ser obtido. `CameraController` e `GameSystemsBootstrap` coordenam câmera e sistemas de gameplay fora de `Game`.
 - `scripts/validate-tree-layout.mjs` valida posições no build e gera `island-01.validated.json`, que limita as árvores instanciadas às posições aprovadas.
-- A primeira ilha está cadastrada como `island-01` (Floresta dos Novatos). O catálogo apresenta destinos futuros indisponíveis em cinza.
+- `island-01` (Floresta dos Novatos) e `island-02` (Pântano das Brumas) estão cadastradas como destinos disponíveis. O catálogo mantém destinos futuros indisponíveis em cinza.
+- O Pântano das Brumas usa `public/assets/world/islands/island-02/terrain.webp`, 3072 × 3072 com canal alfa, sem decoração incorporada. Sua configuração declara spawn, navegação derivada do alfa e portal visual de retorno. Ainda não há vegetação, objetos, spawns de monstros ou áudio regional próprios.
 - A oca da Árvore Ancestral abre o painel de seleção. O carregador monta e libera os assets exclusivos da ilha ativa.
-- A infraestrutura de transição e persistência está preparada; como ainda não existe uma segunda ilha real disponível, a viagem entre destinos não foi validada.
+- A infraestrutura de transição e persistência está preparada e há duas configurações reais no catálogo. A troca usa o salvamento da posição, reinício da cena e liberação dos recursos da ilha anterior; validação de ponta a ponta no Android permanece pendente.
 - `WorldTransition` valida o destino, grava a ilha atual e reinicia a cena `Game`, que libera os recursos da ilha anterior no shutdown antes de carregar a configuração ativa. Ainda não há animação/fade de transição nem conexões de saída/entrada declaradas por IDs.
 - A persistência individual por ilha cobre a posição de retorno; o estado de monstros, baús e objetos coletados ainda não está modelado.
 
@@ -148,10 +149,9 @@ A implementação atual usa uma imagem WebP de terreno completo como base visual
 - Não criar conteúdo fictício para ilhas que ainda não existem.
 
 ### Fase C — primeira transição real
-- Criar uma segunda ilha de teste com assets aprovados.
-- Implementar uma saída (ponte ou portal) e ponto de chegada.
-- Descarregar a ilha anterior antes de carregar o conjunto completo da próxima.
-- Validar retorno, salvamento, limpeza de listeners e ausência de duplicação de entidades.
+- **Implementado parcialmente:** Pântano das Brumas cadastrado como segunda ilha, com terreno final, spawn e portal visual para retorno ao painel de destinos.
+- **Implementado:** o carregador descarrega os recursos da ilha anterior no shutdown antes de carregar o conjunto da próxima.
+- **Pendente:** adicionar decoração, entidades/spawns e áudio próprios; validar ida, retorno, salvamento, limpeza de listeners, memória e ausência de duplicação no Android.
 
 ### Fase D — expansão
 - Adicionar novas ilhas por dados e assets.
