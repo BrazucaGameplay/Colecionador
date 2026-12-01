@@ -28,7 +28,7 @@ test('ponto de aproximação da Árvore Ancestral fica dentro do alcance de inte
   assert.ok(distance < hub.activationRange);
 });
 
-test('portal do Pântano das Brumas possui ponto de retorno próximo ao spawn', async () => {
+test('portal do Pântano das Brumas fica na marcação amarela com aproximação caminhável', async () => {
   const { ISLAND_02_CONFIG } = await import('../src/world/islands/pantano-das-brumas/config.js');
   const hub = ISLAND_02_CONFIG.interactions.islandHub;
   assert.equal(ISLAND_02_CONFIG.assets.terrain.path, 'assets/world/islands/island-02/terrain.webp');
@@ -36,58 +36,50 @@ test('portal do Pântano das Brumas possui ponto de retorno próximo ao spawn', 
   assert.equal(ISLAND_02_CONFIG.assets.portal.key, 'island-02-stone-portal');
   assert.equal(ISLAND_02_CONFIG.world.width, 3072);
   assert.equal(ISLAND_02_CONFIG.world.height, 3072);
-  assert.equal(hub.x, 1330);
-  assert.equal(hub.y, 760, 'portal deve ficar junto à borda norte da ilha');
+  assert.equal(hub.x, 650);
+  assert.equal(hub.y, 1320, 'portal deve ficar na posição amarela marcada');
   assert.equal(hub.visualScale, 2.64, 'portal deve ter o dobro da escala anterior');
-  assert.equal(hub.approach.x, 1330);
-  assert.equal(hub.approach.y, 960);
+  assert.equal(hub.approach.x, 650);
+  assert.equal(hub.approach.y, 1520);
   assert.ok(hub.x > 0 && hub.x < ISLAND_02_CONFIG.world.width);
   assert.ok(hub.y > 0 && hub.y < ISLAND_02_CONFIG.world.height);
   assert.ok(Math.hypot(hub.approach.x - hub.x, hub.approach.y - hub.y) < hub.activationRange);
 });
 
-test('Pântano das Brumas registra e instancia os seis assets decorativos enviados', async () => {
+
+test('Pântano das Brumas carrega somente montanha e caverna como pontos naturais', async () => {
   const { ISLAND_02_CONFIG } = await import('../src/world/islands/pantano-das-brumas/config.js');
   const expected = [
-    ['island-02-watermill', 'assets/world/islands/island-02/casa_moinho_525.webp', 'swamp-watermill'],
-    ['island-02-wizard-tower', 'assets/world/islands/island-02/casa_torre_mago_525.webp', 'swamp-wizard-tower'],
-    ['island-02-forge', 'assets/world/islands/island-02/forja_525.webp', 'swamp-forge'],
     ['island-02-rock-mountain', 'assets/world/islands/island-02/montanha_pedras_525.webp', 'swamp-rock-mountain'],
-    ['island-02-moss-cave', 'assets/world/islands/island-02/caverna_musgo_525.webp', 'swamp-moss-cave'],
-    ['island-02-pots-fountain', 'assets/world/islands/island-02/fonte_potes_525.webp', 'swamp-pots-fountain']
+    ['island-02-moss-cave', 'assets/world/islands/island-02/caverna_musgo_525.webp', 'swamp-moss-cave']
   ];
-  assert.equal(ISLAND_02_CONFIG.assets.structures.length, expected.length);
-  assert.equal(ISLAND_02_CONFIG.structureLayout.length, expected.length);
+  assert.equal(ISLAND_02_CONFIG.assets.structures.length, 2);
+  assert.equal(ISLAND_02_CONFIG.structureLayout.length, 2);
   for (const [key, path, id] of expected) {
     assert.ok(ISLAND_02_CONFIG.assets.structures.some(asset => asset.key === key && asset.path === path));
     assert.ok(ISLAND_02_CONFIG.structureLayout.some(item => item.id === id && item.assetKey === key));
   }
-  assert.equal(new Set(ISLAND_02_CONFIG.structureLayout.map(item => item.id)).size, expected.length);
+  const activeKeys = ISLAND_02_CONFIG.assets.structures.map(asset => asset.key);
+  for (const removed of ['island-02-watermill', 'island-02-wizard-tower', 'island-02-forge', 'island-02-pots-fountain']) {
+    assert.ok(!activeKeys.includes(removed), 'construção removida do mapa: ' + removed);
+  }
 });
 
-test('escala das estruturas do Pântano segue os ajustes visuais solicitados', async () => {
+test('Pântano mantém as escalas naturais definidas para montanha e caverna', async () => {
   const { ISLAND_02_CONFIG } = await import('../src/world/islands/pantano-das-brumas/config.js');
   const byId = Object.fromEntries(ISLAND_02_CONFIG.structureLayout.map(item => [item.id, item]));
-  assert.equal(byId['swamp-moss-cave'].targetHeight, 425, 'caverna reduzida em 15%');
-  assert.equal(byId['swamp-forge'].targetHeight, 780, 'forja em dobro');
-  assert.equal(byId['swamp-wizard-tower'].targetHeight, 920, 'torre do mago em dobro');
-  assert.equal(byId['swamp-watermill'].targetHeight, 705, 'moinho aumentado em 50%');
-  assert.deepEqual(byId['swamp-moss-cave'].collision, { offsetY: -24, radiusX: 200, radiusY: 66 });
-  assert.deepEqual(byId['swamp-forge'].collision, { offsetY: -72, radiusX: 172, radiusY: 140 });
-  assert.deepEqual(byId['swamp-wizard-tower'].collision, { offsetY: -84, radiusX: 208, radiusY: 156 });
-  assert.deepEqual(byId['swamp-watermill'].collision, { offsetY: -69, radiusX: 225, radiusY: 141 });
-});
-
-test('Pântano posiciona estruturas nas marcações da referência e duplica a montanha', async () => {
-  const { ISLAND_02_CONFIG } = await import('../src/world/islands/pantano-das-brumas/config.js');
-  const byId = Object.fromEntries(ISLAND_02_CONFIG.structureLayout.map(item => [item.id, item]));
+  assert.equal(byId['swamp-moss-cave'].targetHeight, 425);
   assert.equal(byId['swamp-rock-mountain'].targetHeight, 1200);
-  assert.deepEqual([byId['swamp-wizard-tower'].x, byId['swamp-wizard-tower'].y], [1980, 760]);
-  assert.deepEqual([byId['swamp-watermill'].x, byId['swamp-watermill'].y], [1780, 900]);
+});
+
+test('Pântano posiciona montanha no antigo agrupamento de casas e portal na marcação amarela', async () => {
+  const { ISLAND_02_CONFIG } = await import('../src/world/islands/pantano-das-brumas/config.js');
+  const byId = Object.fromEntries(ISLAND_02_CONFIG.structureLayout.map(item => [item.id, item]));
+  assert.deepEqual([byId['swamp-rock-mountain'].x, byId['swamp-rock-mountain'].y], [2050, 1100]);
   assert.deepEqual([byId['swamp-moss-cave'].x, byId['swamp-moss-cave'].y], [690, 1810]);
-  assert.deepEqual([byId['swamp-forge'].x, byId['swamp-forge'].y], [2630, 2050]);
-  assert.deepEqual([byId['swamp-pots-fountain'].x, byId['swamp-pots-fountain'].y], [2820, 2200]);
   const hub = ISLAND_02_CONFIG.interactions.islandHub;
+  assert.deepEqual([hub.x, hub.y], [650, 1320]);
+  assert.deepEqual([hub.approach.x, hub.approach.y], [650, 1520]);
   assert.equal(hub.visualScale, 2.64);
-  assert.equal(hub.y, 760);
+  assert.ok(Math.hypot(hub.approach.x - hub.x, hub.approach.y - hub.y) < hub.activationRange);
 });

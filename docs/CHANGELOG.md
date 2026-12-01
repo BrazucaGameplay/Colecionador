@@ -1,3 +1,11 @@
+# 2.24.12 — Remove construções e reposiciona montanha e portal
+
+- Retira do mapa as casas e construções: moinho, torre do mago, forja e fonte de potes. Seus arquivos permanecem no repositório, mas deixam de ser carregados pela Ilha 2.
+- Mantém somente os pontos naturais montanha rochosa e caverna.
+- Move a montanha para a área vermelha da referência (2050, 1100), preservando altura visual de 1200.
+- Move o portal para a área amarela (650, 1320), com aproximação (650, 1520) dentro do alcance de interação.
+- Atualiza a versão regional para invalidar o cache do navegador.
+
 # 2.24.11 — Reposiciona estruturas e amplia portal do Pântano
 
 - Duplica novamente a escala do portal (1,32 → 2,64) e move seu ponto para próximo da borda norte da ilha, ajustando a aproximação.
