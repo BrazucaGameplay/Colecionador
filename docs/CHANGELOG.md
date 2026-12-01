@@ -1,3 +1,9 @@
+# 2.24.23 — Amplia estátua HQ do Pântano em 4x
+
+- Aumenta a altura-alvo da estátua HQ de 420 para 1680 (4x), mantendo a posição (1454, 1488) e o mesmo arquivo de imagem.
+- Incrementa a versão regional para invalidar o cache da configuração do Pântano.
+- Versão PATCH: 2.24.22 → 2.24.23.
+
 # 2.24.22 — Restaura o tamanho original da estátua de mago
 
 - Restaura a altura-alvo da estátua HQ de 840 para 420, mantendo a posição (1454, 1488) e a imagem `estatua_hq_1024x1536.webp`.
