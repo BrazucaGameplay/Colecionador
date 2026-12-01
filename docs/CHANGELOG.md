@@ -1,3 +1,9 @@
+# 2.24.25 — Reduz estátua HQ do Pântano em mais 20%
+
+- Reduz a altura-alvo da estátua de 1176 para 941 (aproximadamente 20%), mantendo a posição (1454, 1488) e o mesmo arquivo de imagem.
+- Incrementa a versão regional para invalidar o cache da configuração do Pântano.
+- Versão PATCH: 2.24.24 → 2.24.25.
+
 # 2.24.24 — Reduz estátua HQ do Pântano em 30%
 
 - Reduz a altura-alvo da estátua de 1680 para 1176 (30%), mantendo a posição (1454, 1488) e o mesmo arquivo de imagem.
