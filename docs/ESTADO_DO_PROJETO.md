@@ -4,7 +4,7 @@
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
 **Versão desta branch:** 2.24.22 (nova arte HQ da estátua de mago)  
-**Atualizado em:** 01/12/2026 — nova arte HQ da estátua de mago integrada (1024 × 1536); portal de pedra e layout preservados.
+**Atualizado em:** 01/12/2026 — altura-alvo original de 420 restaurada para a estátua HQ (1024 × 1536); posição e portal preservados.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
