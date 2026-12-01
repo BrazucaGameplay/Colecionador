@@ -1,3 +1,12 @@
+# 2.24.10 — Ajusta escala do portal e das estruturas do Pântano
+
+- Duplica a escala visual do portal de pedra (0,66 → 1,32).
+- Reduz a caverna musgosa em 15% (altura-alvo 500 → 425).
+- Duplica a torre do mago e a forja (460 → 920; 390 → 780).
+- Aumenta o moinho em 50% (470 → 705).
+- Ajusta proporcionalmente as áreas de colisão das quatro estruturas redimensionadas.
+- Atualiza a versão dos assets da ilha para invalidar o cache do navegador.
+
 # 2.24.9 — Integra estruturas e pontos de interesse do Pântano
 
 - Registra e carrega sob demanda seis assets WebP transparentes: moinho, torre do mago, forja, formação rochosa, caverna musgosa e fonte de potes.
