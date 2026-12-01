@@ -4,7 +4,7 @@
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
 **Versão desta branch:** 2.24.27 (tela de carregamento durante a troca de ilhas e correção de segurança do tar)  
-**Atualizado em:** 01/12/2026 — inclui atualização da dependência transitiva tar para 8.0.4 (GHSA-25mm-r35j-6hgm); o workflow de PR agora inclui testes Node e smoke tests responsivos do Chromium; a execução ainda precisa confirmar instalação, auditoria, testes, smoke tests e build.
+**Atualizado em:** 01/12/2026 — inclui atualização da dependência transitiva tar para 8.0.4 (GHSA-25mm-r35j-6hgm); o workflow de PR agora inclui testes Node e smoke tests responsivos do Chromium. Na primeira execução desta branch, npm ci e auditoria passaram; 265/270 testes passaram e cinco testes preexistentes defasados foram corrigidos no branch. A nova execução, os smoke tests, o build e a validação Android ainda estão pendentes.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
