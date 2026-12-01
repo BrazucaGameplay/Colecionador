@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão desta branch:** 2.24.27 (tela de carregamento durante a troca de ilhas e correção de segurança do tar)  
-**Atualizado em:** 01/12/2026 — inclui atualização da dependência transitiva tar para 8.0.4 (GHSA-25mm-r35j-6hgm); o workflow de PR agora inclui testes Node e smoke tests responsivos do Chromium. Na primeira execução desta branch, npm ci e auditoria passaram; 265/270 testes passaram e cinco testes preexistentes defasados foram corrigidos no branch. A nova execução, os smoke tests, o build e a validação Android ainda estão pendentes.
+**Versão desta branch:** 2.24.28 (renderização HiDPI global com limite de DPR 2)  
+**Atualizado em:** 01/12/2026 — o canvas usa a densidade física da tela (DPR limitado a 2), com câmeras e entrada por toque convertidas entre pixels lógicos e físicos. Testes e build não foram executados nesta alteração por solicitação do usuário; validação visual e de gestos no Android pendente.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -12,6 +12,7 @@
 
 - **Implementado:** RPG de ação 2D com Phaser 4, JavaScript ES Modules e Vite.
 - **Implementado:** aplicação web/PWA configurada para GitHub Pages.
+- **Implementado, aguardando validação no Android:** o canvas mantém o layout lógico em pixels CSS e renderiza o buffer em densidade física limitada a DPR 2, globalmente para todas as ilhas. Câmera do mundo, câmera do HUD, toque, arraste e pinça usam a conversão correspondente. Em DPR 2, o custo de preenchimento do canvas pode chegar a aproximadamente quatro vezes o número de pixels.
 - **Parcial:** Capacitor 8 está declarado e preparado para empacotamento Android.
 - **Validado pelo usuário no Android:** versão 2.19.8, incluindo a Casa após a correção da rolagem.  
 - **Pendente:** geração/validação de APK instalável e publicação na Google Play.
