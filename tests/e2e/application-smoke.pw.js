@@ -72,6 +72,6 @@ test('controles de combate usam dimensões compactas e o novo ícone de ataque',
   expect(controls.auto.width).toBeLessThanOrEqual(56);
   expect(controls.auto.height).toBe(controls.auto.width);
   expect(controls.auto.text).toBe('');
-  expect(controls.iconSrc).toContain('auto-attack-final.png');
+  expect(controls.iconSrc).toContain('auto-attack-slash.svg');
   expect(controls.iconLoaded).toBe(true);
 });
