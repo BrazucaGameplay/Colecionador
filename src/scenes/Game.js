@@ -250,7 +250,7 @@ export default class Game extends Phaser.Scene {
   }
 
   tryInteractWithIslandHub(worldX, worldY) {
-    const interaction = this.islandConfig?.interactions?.islandHub;
+    const interaction = this.layoutEditor?.getIslandHubInteraction?.() || this.islandConfig?.interactions?.islandHub;
     if (!interaction || !this.player?.alive || !Number.isFinite(worldX) || !Number.isFinite(worldY)) return false;
     const dx = worldX - interaction.x;
     const dy = worldY - interaction.y;
