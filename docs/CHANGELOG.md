@@ -1,8 +1,10 @@
-# 2.24.7 — Reposiciona e amplia o portal do Pântano
+# 2.24.8 — Corrige posição do portal dentro da ilha
 
-- Move o portal para a área superior central indicada na referência visual (1330, 420), com aproximação em (1330, 620).
-- Aumenta a escala visual de 0,55 para 0,66 (+20%), mantendo o asset final e o fluxo de interação existente.
-- Atualiza a versão PATCH e os testes de regressão da configuração regional.
+- Corrige a coordenada vertical do portal para (1330, 1000), dentro da faixa superior do terreno, após a captura Android mostrar a posição anterior no mar.
+- Ajusta a aproximação para (1330, 1200), mantendo alcance de interação de 360.
+- Preserva a escala 0,66 (+20%) e incrementa a versão do asset para invalidar o cache regional.
+- Atualiza a versão PATCH e a regressão de configuração.
+
 
 # 2.24.6 — Corrige dependência vulnerável de execução
 
