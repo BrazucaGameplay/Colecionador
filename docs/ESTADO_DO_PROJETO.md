@@ -18,13 +18,15 @@
 
 ## 2. Mundo e conteúdo
 
-- **Implementado:** uma ilha jogável de 4096 × 4096, com terreno, oceano, vegetação, objetos independentes, navegação e carregamento.
-- **Implementado:** carregamento do mundo, colisões, profundidade, zonas de spawn e gerenciamento de monstros.
-- **Implementado:** ilha inicial cadastrada como Floresta dos Novatos (`island-01`); painel de seleção acessado pela oca da Árvore Ancestral. Destinos futuros aparecem em cinza e não podem ser selecionados sem configuração disponível.
+- **Implementado:** duas ilhas selecionáveis: Floresta dos Novatos (`island-01`, 4096 × 4096) e Pântano das Brumas (`island-02`, 3072 × 3072). Cada uma possui configuração independente e somente a ilha ativa é carregada como terreno.
+- **Implementado:** o Pântano das Brumas usa o terreno WebP RGBA enviado, com máscara caminhável derivada do alfa, spawn próprio e portal visual de retorno que abre o mesmo painel de destinos. A arte original não foi redimensionada nem recomprimida.
+- **Parcial:** o Pântano está integrado para exploração, mas ainda não possui vegetação/objetos, zonas de monstros ou áudio regional próprios. O conteúdo desses sistemas não foi inventado.
+- **Implementado:** carregamento do mundo, colisões, profundidade, zonas de spawn e gerenciamento de monstros permanecem disponíveis conforme os dados declarados por ilha.
+- **Implementado:** o painel de seleção é acessado pela oca da Árvore Ancestral na ilha inicial e pelo portal no Pântano das Brumas. Destinos futuros continuam em cinza.
 - **Implementado:** terreno, vegetação, somente as espécies de monstros usadas nos spawns e áudio comum/regional necessário são carregados sob demanda e liberados no shutdown. Protagonista, UI e oceano permanecem compartilhados.
 - **Impacto esperado:** evita manter texturas de terrenos, vegetação, monstros e ambientes de ilhas inativas na memória; a ilha ativa continua exigindo a memória descomprimida de seus próprios assets. FPS não deve sofrer atualização adicional por ilha inativa, pois ela não instancia entidades nem executa IA. Medição de memória/FPS e validação de toque continuam pendentes no Android.
 - **Implementado:** save registra a ilha atual e a posição de retorno por ilha.
-- **Parcial:** `WorldTransition` valida o destino, salva a posição da ilha atual e reinicia a cena `Game`, que libera os recursos exclusivos no shutdown antes de reconstruir o mundo. Ainda faltam conexões de saída/entrada por IDs, pontos de chegada definidos, efeito visual de transição e uma segunda ilha real; a viagem completa, o toque no Android e a medição de memória/FPS permanecem pendentes.
+- **Parcial:** `WorldTransition` valida o destino, salva a posição da ilha atual e reinicia a cena `Game`, que libera os recursos exclusivos no shutdown antes de reconstruir o mundo. A ida e o retorno entre as duas ilhas estão configurados pelo painel; ainda faltam conexões genéricas por IDs e efeito visual de transição. A viagem completa, o toque no Android e a medição de memória/FPS permanecem pendentes.
 - **Parcial:** a persistência por ilha cobre a posição de retorno. O estado individual de conteúdo — por exemplo, monstros derrotados, baús e objetos coletados — ainda não foi implementado.
 
 ## 3. Gameplay
@@ -71,7 +73,7 @@
 - **Implementado e validado anteriormente em Android:** quatro animações da Skin 2, oito direções e 12 quadros por direção; essa validação de arte/animação não substitui a validação da nova integração da habilidade.
 - **Implementado:** escala da Skin 2 isolada por ID da skin; Skin 1 preserva sua escala-base sem os multiplicadores da Skin 2. Testes de regressão adicionados; validação visual final no Android ainda depende de aparelho.
 - **Implementado:** retratos WebP `perfilSkin1.webp` nas duas pastas de skin.
-- **Implementado:** assets do Slime em `public/assets/monsters`, carta final da Donzela Slime em `public/assets/cards/waifus/card_slime.webp`, com moldura incorporada, e cinco símbolos D/C/B/A/S em `public/assets/cards/waifus/frames`, além dos assets do mundo/UI em `public/assets`.
+- **Implementado:** terreno do Pântano das Brumas em `public/assets/world/islands/island-02/terrain.webp` (3072 × 3072, WebP com alfa); é carregado sob demanda e liberado ao sair da ilha. A área externa transparente alimenta a máscara caminhável.
 - **Implementado nesta versão:** nova carta final da Donzela Slime (`card_slime.webp`), já com a moldura fixa da raridade incorporada e referenciada pelo catálogo.
 - **Implementado:** somente os símbolos D/C/B/A/S são sobrepostos às cartas e representam a qualidade individual. A moldura de raridade faz parte do próprio arquivo de cada carta; não existe classificação ou camada de raridade no runtime.
 - **Atualizado nesta versão:** arquivo binário da nova carta final da Donzela Slime enviado pelo usuário; os símbolos de qualidade existentes foram preservados e o símbolo D foi renomeado para `simbolo_qualidade_D.webp`.
