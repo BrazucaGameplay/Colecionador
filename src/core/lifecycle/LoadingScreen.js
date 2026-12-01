@@ -65,7 +65,7 @@ export default class LoadingScreen {
     if (this.hint && !message) this.hint.textContent = value < 100 ? 'Carregando recursos do mundo' : 'Finalizando...';
   }
   showLoadError(message) {
-    if (this.message) this.message.textContent = 'Falha ao carregar a interface';
+    if (this.message) this.message.textContent = 'Falha ao preparar o jogo';
     if (this.hint) this.hint.textContent = (message || 'Verifique sua conexão e recarregue a página').slice(0, 140);
     if (this.root) this.root.setAttribute('data-loading-error', 'true');
     if (this.rotationTimer) { window.clearInterval(this.rotationTimer); this.rotationTimer = null; }
