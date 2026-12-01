@@ -21,11 +21,11 @@ export const ISLAND_02_CONFIG = Object.freeze({
       id: 'swamp-return-portal',
       type: 'portal',
       x: 1536,
-      y: 1600,
+      y: 2250,
       radiusX: 180,
       radiusY: 300,
       activationRange: 360,
-      approach: Object.freeze({ x: 1536, y: 1950 }),
+      approach: Object.freeze({ x: 1536, y: 2450 }),
       visualScale: 0.55
     })
   })
