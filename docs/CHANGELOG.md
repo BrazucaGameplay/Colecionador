@@ -3,6 +3,7 @@
 - Atualiza a dependência transitiva `tar` para 8.0.4 por override explícito, corrigindo GHSA-25mm-r35j-6hgm.
 - Atualiza package-lock.json e remove a dependência yallist que deixou de ser necessária pelo tar 8.
 - Ajusta o workflow de PR para executar testes Node e smoke tests responsivos do Chromium, além de instalação, auditoria e build.
+- Atualiza testes que estavam defasados em relação às coordenadas/estruturas atuais do Pântano e completa o mock de imagem do WorldObjectManager.
 - Mantém Capacitor 8; a atualização não força uma migração de versão principal do Capacitor.
 - Versão PATCH: 2.24.26 → 2.24.27.
 
