@@ -53,6 +53,7 @@ export default class GameSystemsBootstrap {
       getAttackers: () => monsterManager.getCombatEntries(),
       onPlayerAttack: (target, damage, now, penetration, interval) => {
         characterRenderer.playAction('combat', { durationMs: interval });
+        scene.audioManager?.playEffect('combat.sword');
         monsterManager.damage(target.id, damage, now, penetration);
       }
     });

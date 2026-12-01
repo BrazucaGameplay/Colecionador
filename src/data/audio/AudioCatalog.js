@@ -6,7 +6,8 @@
  * carregado: o catálogo começa vazio até receber assets aprovados.
  */
 export const AUDIO_ASSETS = Object.freeze([
-  { key: 'sfx-player-footsteps-forest', path: 'corrida_floresta_loop_mobile.ogg', type: 'audio' }
+  { key: 'sfx-player-footsteps-forest', path: 'corrida_floresta_loop_mobile.ogg', type: 'audio' },
+  { key: 'sfx-combat-sword', path: 'combate_espada_mobile.ogg', type: 'audio' }
 ]);
 
 export const MUSIC_TRACKS = Object.freeze({
@@ -18,5 +19,6 @@ export const MUSIC_TRACKS = Object.freeze({
 });
 
 export const SOUND_EFFECTS = Object.freeze({
-  'player.footsteps': { key: 'sfx-player-footsteps-forest', group: 'effects', volume: 0.7 }
+  'player.footsteps': { key: 'sfx-player-footsteps-forest', group: 'effects', volume: 0.7 },
+  'combat.sword': { key: 'sfx-combat-sword', group: 'effects', volume: 0.8 }
 });

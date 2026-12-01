@@ -1,3 +1,9 @@
+## 2.22.13 — adiciona efeito sonoro de ataque
+
+- Registra o áudio `combate_espada_mobile.ogg` no catálogo central.
+- Reproduz o efeito uma vez a cada ataque automático do jogador, respeitando o volume e o silenciamento do canal de efeitos.
+- Versão PATCH: 2.22.12 → 2.22.13.
+
 ## 2.22.12 — adiciona áudio de passos na floresta
 
 - Inclui o loop final otimizado para mobile em `public/assets/audio/corrida_floresta_loop_mobile.ogg`.

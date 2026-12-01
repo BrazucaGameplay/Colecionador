@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão desta branch:** 2.22.12 (áudio de passos integrado; zoom mínimo/inicial 0,18x)  
-**Atualizado em:** 01/12/2026 — loop de passos da floresta integrado ao movimento do jogador; publicação pendente.
+**Versão desta branch:** 2.22.13 (áudio de passos e efeito de ataque integrados; zoom mínimo/inicial 0,18x)  
+**Atualizado em:** 01/12/2026 — loop de passos e efeito sonoro de ataque integrados; publicação pendente.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
