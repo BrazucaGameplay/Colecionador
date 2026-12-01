@@ -1,3 +1,12 @@
+# 2.24.5 — Integra o portal de pedra do Pântano das Brumas
+
+- Substitui o portal provisório desenhado por elipses pelo asset `portal_pedra_525.webp`.
+- Carrega e libera a textura do portal no ciclo de vida da ilha, sem mantê-la carregada fora do Pântano.
+- Reposiciona o portal para a região central caminhável do mapa (1536, 1600), com ponto de aproximação (1536, 1950), fora da posição anterior próxima ao mar.
+- O toque no portal usa a interação regional existente: aproxima o jogador quando necessário e abre o painel de seleção de ilhas.
+- Valida a presença e o formato WebP do asset no prebuild e atualiza os testes da configuração da ilha.
+- Versão PATCH: 2.24.4 → 2.24.5.
+
 # 2.24.4 — Compartilha o ambiente regional entre ilhas
 
 - Registra o Pântano das Brumas (island-02) como região de áudio independente no catálogo.
