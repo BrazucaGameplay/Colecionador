@@ -1,7 +1,7 @@
 # Arquitetura do mundo por ilhas
 
 **Projeto:** Conquistador de Waifu's  
-**Status:** duas ilhas cadastradas e carregadas isoladamente; Pântano das Brumas integrado com terreno alfa, spawn e portal de retorno. Decoração, monstros, áudio regional, conexões genéricas e validação Android ainda pendentes  
+**Status:** duas ilhas cadastradas e carregadas isoladamente; Pântano das Brumas integrado com terreno alfa, spawn, portal e seis estruturas decorativas. Vegetação, monstros, áudio regional próprio, conexões genéricas e validação Android ainda pendentes  
 **Data:** 01/12/2026  
 **Branch de referência:** main
 
@@ -119,7 +119,7 @@ Estado atualizado em 28/11/2026:
 - `WorldNavigation` constrói a máscara caminhável a partir do alfa do terreno, pré-calcula a grade e usa cache persistente versionado em IndexedDB quando o hash do terreno pode ser obtido. `CameraController` e `GameSystemsBootstrap` coordenam câmera e sistemas de gameplay fora de `Game`.
 - `scripts/validate-tree-layout.mjs` valida posições no build e gera `island-01.validated.json`, que limita as árvores instanciadas às posições aprovadas.
 - `island-01` (Floresta dos Novatos) e `island-02` (Pântano das Brumas) estão cadastradas como destinos disponíveis. O catálogo mantém destinos futuros indisponíveis em cinza.
-- O Pântano das Brumas usa `public/assets/world/islands/island-02/terrain.webp`, 3072 × 3072 com canal alfa, e `portal_pedra_525.webp` como portal final. O portal fica na região superior central indicada na referência visual (1330, 420), escala 0,66 (+20%); o ponto de aproximação (1330, 620) mantém o jogador dentro do alcance de interação. O toque no portal usa `tryInteractWithIslandHub` e abre o painel de destinos. O asset é carregado/liberado pelo `IslandLoader`; o desenho provisório por elipses foi removido. Ainda não há vegetação, objetos, spawns de monstros próprios.
+- O Pântano das Brumas usa `public/assets/world/islands/island-02/terrain.webp`, 3072 × 3072 com canal alfa, e `portal_pedra_525.webp` como portal final. O portal está configurado na região superior da ilha (1330, 1000), escala 0,66 (+20%); o ponto de aproximação (1330, 1200) mantém o jogador dentro do alcance de interação. O toque no portal usa `tryInteractWithIslandHub` e abre o painel de destinos. O asset é carregado/liberado pelo `IslandLoader`; o desenho provisório por elipses foi removido. As seis estruturas independentes ficam declaradas em `src/world/map-layout/island-02.js` e usam os assets `casa_moinho_525.webp`, `casa_torre_mago_525.webp`, `forja_525.webp`, `montanha_pedras_525.webp`, `caverna_musgo_525.webp` e `fonte_potes_525.webp`. O `IslandLoader` carrega/libera essas texturas somente durante a ilha ativa e `WorldObjectManager` aplica profundidade Y e obstáculos na base. Vegetação e spawns de monstros próprios ainda pendentes.
 - A oca da Árvore Ancestral abre o painel de seleção. O carregador monta e libera os assets exclusivos da ilha ativa.
 - A infraestrutura de transição e persistência está preparada e há duas configurações reais no catálogo. A troca usa o salvamento da posição, reinício da cena e liberação dos recursos da ilha anterior; validação de ponta a ponta no Android permanece pendente.
 - `WorldTransition` valida o destino, grava a ilha atual e reinicia a cena `Game`, que libera os recursos da ilha anterior no shutdown antes de carregar a configuração ativa. Ainda não há animação/fade de transição nem conexões de saída/entrada declaradas por IDs.
