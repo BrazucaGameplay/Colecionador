@@ -1,3 +1,10 @@
+# 2.24.27 — Corrige vulnerabilidade transitiva do pacote tar (01/12/2026)
+
+- Atualiza a dependência transitiva `tar` para 8.0.0 por override explícito, corrigindo GHSA-25mm-r35j-6hgm.
+- Atualiza package-lock.json e remove a dependência yallist que deixou de ser necessária pelo tar 8.
+- Mantém Capacitor 8; a atualização não força uma migração de versão principal do Capacitor.
+- Versão PATCH: 2.24.26 → 2.24.27.
+
 # 2.24.26 — Tela de carregamento durante a troca de ilhas (01/12/2026)
 
 - A tela de carregamento existente reaparece antes do reinício da cena ao trocar de ilha.
