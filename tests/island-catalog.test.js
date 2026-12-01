@@ -37,10 +37,10 @@ test('portal do Pântano das Brumas possui ponto de retorno próximo ao spawn', 
   assert.equal(ISLAND_02_CONFIG.world.width, 3072);
   assert.equal(ISLAND_02_CONFIG.world.height, 3072);
   assert.equal(hub.x, 1330);
-  assert.equal(hub.y, 1000, 'portal deve ficar dentro da parte superior da ilha');
-  assert.equal(hub.visualScale, 1.32, 'portal deve ter o dobro do tamanho anterior');
+  assert.equal(hub.y, 760, 'portal deve ficar junto à borda norte da ilha');
+  assert.equal(hub.visualScale, 2.64, 'portal deve ter o dobro da escala anterior');
   assert.equal(hub.approach.x, 1330);
-  assert.equal(hub.approach.y, 1200);
+  assert.equal(hub.approach.y, 960);
   assert.ok(hub.x > 0 && hub.x < ISLAND_02_CONFIG.world.width);
   assert.ok(hub.y > 0 && hub.y < ISLAND_02_CONFIG.world.height);
   assert.ok(Math.hypot(hub.approach.x - hub.x, hub.approach.y - hub.y) < hub.activationRange);
@@ -76,4 +76,18 @@ test('escala das estruturas do Pântano segue os ajustes visuais solicitados', a
   assert.deepEqual(byId['swamp-forge'].collision, { offsetY: -72, radiusX: 172, radiusY: 140 });
   assert.deepEqual(byId['swamp-wizard-tower'].collision, { offsetY: -84, radiusX: 208, radiusY: 156 });
   assert.deepEqual(byId['swamp-watermill'].collision, { offsetY: -69, radiusX: 225, radiusY: 141 });
+});
+
+test('Pântano posiciona estruturas nas marcações da referência e duplica a montanha', async () => {
+  const { ISLAND_02_CONFIG } = await import('../src/world/islands/pantano-das-brumas/config.js');
+  const byId = Object.fromEntries(ISLAND_02_CONFIG.structureLayout.map(item => [item.id, item]));
+  assert.equal(byId['swamp-rock-mountain'].targetHeight, 1200);
+  assert.deepEqual([byId['swamp-wizard-tower'].x, byId['swamp-wizard-tower'].y], [1980, 760]);
+  assert.deepEqual([byId['swamp-watermill'].x, byId['swamp-watermill'].y], [1780, 900]);
+  assert.deepEqual([byId['swamp-moss-cave'].x, byId['swamp-moss-cave'].y], [690, 1810]);
+  assert.deepEqual([byId['swamp-forge'].x, byId['swamp-forge'].y], [2630, 2050]);
+  assert.deepEqual([byId['swamp-pots-fountain'].x, byId['swamp-pots-fountain'].y], [2820, 2200]);
+  const hub = ISLAND_02_CONFIG.interactions.islandHub;
+  assert.equal(hub.visualScale, 2.64);
+  assert.equal(hub.y, 760);
 });
