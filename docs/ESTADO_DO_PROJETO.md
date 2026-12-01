@@ -3,7 +3,7 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão desta branch:** 2.23.5 (habilidades ativas equipadas priorizadas automaticamente no início do combate)  
+**Versão desta branch:** 2.23.6 (habilidades ativas equipadas priorizadas automaticamente no início do combate; corrigida sintaxe para build)  
 **Atualizado em:** 01/12/2026 — alinhamento e navegação do Bestiário.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).

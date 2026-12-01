@@ -1,3 +1,9 @@
+## 2.23.6 — corrige build da prioridade de habilidades
+
+- Corrigida a posição do método de ativação automática dentro da classe `WaifuAbilitySystem`.
+- Mantida a prioridade das habilidades equipadas e prontas sobre o autoataque.
+- Versão PATCH: 2.23.5 → 2.23.6.
+
 ## 2.23.5 — prioriza habilidades automáticas ao iniciar combate
 
 - O resolvedor tenta usar uma habilidade ativa equipada e pronta antes do autoataque básico sempre que há um alvo válido selecionado pelo diretor de combate.
