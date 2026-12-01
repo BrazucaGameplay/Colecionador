@@ -250,7 +250,7 @@ test('editor de posição captura o arraste sem mover a câmera nem emitir desti
   const calls = [];
   const gestureOverride = {
     enabled: true,
-    handlePointerDown: point => calls.push(['down', point.id, point.x, point.y]),
+    handlePointerDown: point => { calls.push(['down', point.id, point.x, point.y]); return true; },
     handlePointerMove: point => calls.push(['move', point.id, point.x, point.y]),
     handlePointerUp: point => calls.push(['up', point.id, point.x, point.y])
   };
@@ -274,7 +274,7 @@ test('cancelamento do arraste no editor limpa a captura exclusiva', () => {
   let cancelled = 0;
   const gestureOverride = {
     enabled: true,
-    handlePointerDown: () => {},
+    handlePointerDown: () => true,
     handlePointerCancel: () => { cancelled += 1; }
   };
   const f = createController({ gestureOverride });

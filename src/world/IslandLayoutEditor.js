@@ -1,14 +1,17 @@
-const STORAGE_KEY = 'colecionador-layout-editor-island-02-v1';
+const STORAGE_KEY = 'colecionador-layout-editor-island-02-v2';
 
 const TARGETS = Object.freeze({
   mountain: Object.freeze({ id: 'swamp-rock-mountain', label: 'Montanha' }),
-  portal: Object.freeze({ id: 'portal', label: 'Portal' })
+  cave: Object.freeze({ id: 'swamp-moss-cave', label: 'Caverna' }),
+  stonePortal: Object.freeze({ id: 'portal', label: 'Portal de pedra' }),
+  demonicPortal: Object.freeze({ id: 'swamp-demonic-portal', label: 'Portal demoníaco' }),
+  dryTree: Object.freeze({ id: 'swamp-dry-tree', label: 'Árvore seca' }),
+  wizardStatue: Object.freeze({ id: 'swamp-wizard-statue', label: 'Estátua de mago' })
 });
 
 /**
- * Temporary touch editor for placing the Swamp landmarks on the real game map.
- * It stores a local draft only; final coordinates are copied into island config
- * after the user approves the composition.
+ * Editor temporário de composição do Pântano das Brumas.
+ * Os seis objetos são movidos somente na sessão e no rascunho local do aparelho.
  */
 export default class IslandLayoutEditor {
   constructor(scene) {
@@ -21,8 +24,12 @@ export default class IslandLayoutEditor {
     this.dragPointerId = null;
     this.dragOffset = { x: 0, y: 0 };
     this.targets = new Map([
-      ['mountain', scene.worldObjects?.find(object => object.getData?.('worldObjectId') === TARGETS.mountain.id)],
-      ['portal', scene.islandPortal]
+      ['mountain', this.findWorldObject(TARGETS.mountain.id)],
+      ['cave', this.findWorldObject(TARGETS.cave.id)],
+      ['stonePortal', scene.islandPortal],
+      ['demonicPortal', this.findWorldObject(TARGETS.demonicPortal.id)],
+      ['dryTree', this.findWorldObject(TARGETS.dryTree.id)],
+      ['wizardStatue', this.findWorldObject(TARGETS.wizardStatue.id)]
     ]);
     for (const [key, sprite] of this.targets) {
       if (!sprite) throw new Error('Objeto não encontrado para posicionamento: ' + key);
@@ -32,21 +39,27 @@ export default class IslandLayoutEditor {
     this.refreshReadout();
   }
 
+  findWorldObject(id) {
+    return this.scene.worldObjects?.find(object => object.getData?.('worldObjectId') === id) || null;
+  }
+
   get selected() {
     return this.targets.get(this.selectedKey);
+  }
+
+  applyPosition(key, position) {
+    const sprite = this.targets.get(key);
+    if (!sprite || !Number.isFinite(position?.x) || !Number.isFinite(position?.y)) return;
+    sprite.setPosition(position.x, position.y);
+    this.scene.depthManager?.apply(sprite, sprite.y, 'structure');
   }
 
   applyLocalDraft() {
     try {
       const draft = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || '{}');
-      for (const [key, sprite] of this.targets) {
-        const position = draft[key];
-        if (Number.isFinite(position?.x) && Number.isFinite(position?.y)) {
-          sprite.setPosition(position.x, position.y);
-        }
-      }
+      for (const key of this.targets.keys()) this.applyPosition(key, draft[key]);
     } catch {
-      // An invalid local draft is ignored; the committed island layout remains authoritative.
+      // Um rascunho inválido é ignorado; o layout publicado continua como referência.
     }
   }
 
@@ -57,15 +70,16 @@ export default class IslandLayoutEditor {
     this.root.setAttribute('aria-label', 'Editor temporário de posição da ilha');
     Object.assign(this.root.style, {
       position: 'absolute', zIndex: '15000', top: 'max(10px, env(safe-area-inset-top))',
-      left: '10px', right: '10px', display: 'grid', gap: '7px', padding: '9px',
+      left: '10px', right: '10px', maxHeight: '48vh', overflowY: 'auto',
+      display: 'grid', gap: '7px', padding: '9px',
       border: '1px solid rgba(245, 195, 105, .85)', borderRadius: '10px',
       background: 'rgba(10, 15, 27, .94)', color: '#fff',
       font: '600 13px/1.3 system-ui, sans-serif', pointerEvents: 'auto',
-      boxShadow: '0 3px 16px rgba(0,0,0,.55)'
+      boxShadow: '0 3px 16px rgba(0,0,0,.55)', touchAction: 'pan-y'
     });
 
     const heading = document.createElement('div');
-    heading.textContent = 'AJUSTE DA ILHA — arraste o objeto selecionado';
+    heading.textContent = 'AJUSTE DO PÂNTANO — selecione e arraste um objeto';
     heading.style.color = '#f6d28b';
     this.root.append(heading);
 
@@ -81,24 +95,24 @@ export default class IslandLayoutEditor {
       this.buttons.set(key, button);
       actions.append(button);
     }
-    const copyButton = this.createButton('Copiar posições', () => this.copyPositions());
-    actions.append(copyButton);
-    const closeButton = this.createButton('Fechar editor', () => this.close());
-    actions.append(closeButton);
+    actions.append(
+      this.createButton('Copiar posições', () => this.copyPositions()),
+      this.createButton('Fechar editor', () => this.close())
+    );
     this.root.append(actions);
 
     this.readout = document.createElement('textarea');
     this.readout.readOnly = true;
-    this.readout.setAttribute('aria-label', 'Coordenadas atuais da montanha e do portal');
+    this.readout.setAttribute('aria-label', 'Coordenadas atuais dos seis objetos');
     Object.assign(this.readout.style, {
-      width: '100%', minHeight: '64px', resize: 'none', padding: '7px',
+      width: '100%', minHeight: '126px', resize: 'none', padding: '7px',
       border: '1px solid rgba(255,255,255,.25)', borderRadius: '6px',
       background: '#111827', color: '#e5e7eb', font: '12px/1.45 ui-monospace, monospace'
     });
     this.root.append(this.readout);
 
     this.status = document.createElement('div');
-    this.status.textContent = 'Escolha Montanha ou Portal e arraste a arte no mapa.';
+    this.status.textContent = 'Escolha um dos seis objetos. Toque e arraste sua arte; arrastar o espaço vazio move a câmera.';
     this.status.style.color = '#d1d5db';
     this.root.append(this.status);
     parent.append(this.root);
@@ -147,26 +161,27 @@ export default class IslandLayoutEditor {
   }
 
   handlePointerDown(point) {
-    if (!this.enabled) return false;
-    if (this.dragPointerId !== null) return true;
+    if (!this.enabled || this.dragPointerId !== null) return false;
     const world = this.toWorldPoint(point);
     const bounds = this.selected.getBounds();
     const margin = 18;
     const inside = world.x >= bounds.left - margin && world.x <= bounds.right + margin &&
       world.y >= bounds.top - margin && world.y <= bounds.bottom + margin;
-    if (inside) {
-      this.dragPointerId = point.id;
-      this.dragOffset.x = this.selected.x - world.x;
-      this.dragOffset.y = this.selected.y - world.y;
-      this.status.textContent = 'Arrastando ' + TARGETS[this.selectedKey].label + '…';
-    }
+    if (!inside) return false;
+    this.dragPointerId = point.id;
+    this.dragOffset.x = this.selected.x - world.x;
+    this.dragOffset.y = this.selected.y - world.y;
+    this.status.textContent = 'Arrastando ' + TARGETS[this.selectedKey].label + '…';
     return true;
   }
 
   handlePointerMove(point) {
     if (!this.enabled || point.id !== this.dragPointerId) return;
     const world = this.toWorldPoint(point);
-    this.selected.setPosition(world.x + this.dragOffset.x, world.y + this.dragOffset.y);
+    this.applyPosition(this.selectedKey, {
+      x: world.x + this.dragOffset.x,
+      y: world.y + this.dragOffset.y
+    });
     this.refreshReadout();
   }
 
@@ -174,7 +189,7 @@ export default class IslandLayoutEditor {
     if (point.id !== this.dragPointerId) return;
     this.dragPointerId = null;
     this.saveLocalDraft();
-    this.status.textContent = 'Posição salva neste aparelho. Ajuste o outro objeto ou copie as coordenadas.';
+    this.status.textContent = 'Posição salva neste aparelho. Continue ajustando ou copie as seis posições.';
     this.refreshReadout();
   }
 
@@ -182,13 +197,35 @@ export default class IslandLayoutEditor {
     this.dragPointerId = null;
   }
 
-  getPositions() {
-    const mountain = this.targets.get('mountain');
-    const portal = this.targets.get('portal');
+  getIslandHubInteraction() {
+    const base = this.scene.islandConfig?.interactions?.islandHub;
+    const portal = this.targets.get('stonePortal');
+    if (!base || !portal) return base || null;
+    const dx = portal.x - base.x;
+    const dy = portal.y - base.y;
     return {
-      mountain: { x: Math.round(mountain.x), y: Math.round(mountain.y) },
-      portal: { x: Math.round(portal.x), y: Math.round(portal.y) }
+      ...base,
+      x: portal.x,
+      y: portal.y,
+      approach: {
+        x: base.approach.x + dx,
+        y: base.approach.y + dy
+      }
     };
+  }
+
+  getPositions() {
+    return Object.fromEntries([...this.targets].map(([key, sprite]) => [
+      key,
+      { x: Math.round(sprite.x), y: Math.round(sprite.y) }
+    ]));
+  }
+
+  formatPositions() {
+    const positions = this.getPositions();
+    return Object.entries(TARGETS).map(([key, target]) =>
+      target.label + ': X ' + positions[key].x + ' / Y ' + positions[key].y
+    ).join('\n');
   }
 
   saveLocalDraft() {
@@ -200,21 +237,15 @@ export default class IslandLayoutEditor {
   }
 
   refreshReadout() {
-    if (!this.readout) return;
-    const positions = this.getPositions();
-    this.readout.value =
-      'Montanha: X ' + positions.mountain.x + ' / Y ' + positions.mountain.y + '\n' +
-      'Portal: X ' + positions.portal.x + ' / Y ' + positions.portal.y;
+    if (this.readout) this.readout.value = this.formatPositions();
   }
 
   async copyPositions() {
-    const positions = this.getPositions();
-    const text = 'Montanha: x=' + positions.mountain.x + ', y=' + positions.mountain.y +
-      '\nPortal: x=' + positions.portal.x + ', y=' + positions.portal.y;
+    const text = this.formatPositions().replaceAll(' / ', ', ').replaceAll('X ', 'x=').replaceAll('Y ', 'y=');
     this.refreshReadout();
     try {
       await navigator.clipboard.writeText(text);
-      this.status.textContent = 'Coordenadas copiadas. Envie esse texto na conversa.';
+      this.status.textContent = 'As seis posições foram copiadas. Envie o texto nesta conversa.';
     } catch {
       this.readout.focus();
       this.readout.select();
