@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão desta branch:** 2.24.0 (catálogo de ilhas, Árvore Ancestral e carregamento isolado da ilha ativa)  
-**Atualizado em:** 01/12/2026 — alinhamento e navegação do Bestiário.
+**Versão desta branch:** 2.24.2 (primeira etapa da arquitetura por ilhas; documentação alinhada)  
+**Atualizado em:** 01/12/2026 — documentação da primeira etapa da arquitetura por ilhas.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -25,6 +25,8 @@
 - **Impacto esperado:** evita manter texturas de terrenos, vegetação, monstros e ambientes de ilhas inativas na memória; a ilha ativa continua exigindo a memória descomprimida de seus próprios assets. FPS não deve sofrer atualização adicional por ilha inativa, pois ela não instancia entidades nem executa IA. Medição de memória/FPS e validação de toque continuam pendentes no Android.
 - **Implementado:** save registra a ilha atual e a posição de retorno por ilha.
 - **Parcial:** infraestrutura de transição salva o estado e reconstrói a cena, mas ainda não há segunda ilha real para validar uma viagem completa; toque e desempenho precisam de validação no Android.
+- **Parcial:** `WorldTransition` valida a disponibilidade, salva o progresso e reinicia a cena `Game` para reconstruir o mundo de destino. Ainda não há conexões de saída/entrada declaradas por IDs, efeito visual de transição nem uma segunda ilha real; por isso, a viagem completa continua pendente.
+- **Parcial:** a persistência por ilha cobre a posição de retorno. O estado individual de conteúdo — por exemplo, monstros derrotados, baús e objetos coletados — ainda não foi implementado.
 
 ## 3. Gameplay
 
