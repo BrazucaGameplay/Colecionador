@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão desta branch:** 2.24.5 (portal final do Pântano das Brumas integrado ao painel de ilhas)  
-**Atualizado em:** 01/12/2026 — integração do portal de pedra do Pântano das Brumas.
+**Versão desta branch:** 2.24.6 (corrige dependência transitiva vulnerável cross-spawn)  
+**Atualizado em:** 01/12/2026 — correção da dependência cross-spawn; CI pendente.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
