@@ -28,7 +28,7 @@ test('ponto de aproximação da Árvore Ancestral fica dentro do alcance de inte
   assert.ok(distance < hub.activationRange);
 });
 
-test('portal do Pântano das Brumas possui ponto de retorno próximo ao spawn', async () => {
+test('portal do Pântano das Brumas fica na marcação amarela com aproximação caminhável', async () => {
   const { ISLAND_02_CONFIG } = await import('../src/world/islands/pantano-das-brumas/config.js');
   const hub = ISLAND_02_CONFIG.interactions.islandHub;
   assert.equal(ISLAND_02_CONFIG.assets.terrain.path, 'assets/world/islands/island-02/terrain.webp');
@@ -36,11 +36,11 @@ test('portal do Pântano das Brumas possui ponto de retorno próximo ao spawn', 
   assert.equal(ISLAND_02_CONFIG.assets.portal.key, 'island-02-stone-portal');
   assert.equal(ISLAND_02_CONFIG.world.width, 3072);
   assert.equal(ISLAND_02_CONFIG.world.height, 3072);
-  assert.equal(hub.x, 1330);
-  assert.equal(hub.y, 760, 'portal deve ficar junto à borda norte da ilha');
+  assert.equal(hub.x, 650);
+  assert.equal(hub.y, 1320, 'portal deve ficar na posição amarela marcada');
   assert.equal(hub.visualScale, 2.64, 'portal deve ter o dobro da escala anterior');
-  assert.equal(hub.approach.x, 1330);
-  assert.equal(hub.approach.y, 960);
+  assert.equal(hub.approach.x, 650);
+  assert.equal(hub.approach.y, 1520);
   assert.ok(hub.x > 0 && hub.x < ISLAND_02_CONFIG.world.width);
   assert.ok(hub.y > 0 && hub.y < ISLAND_02_CONFIG.world.height);
   assert.ok(Math.hypot(hub.approach.x - hub.x, hub.approach.y - hub.y) < hub.activationRange);
