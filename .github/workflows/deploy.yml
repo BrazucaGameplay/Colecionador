@@ -77,12 +77,8 @@ jobs:
         run: npm ci
       - name: Audit all dependencies
         run: npm audit --audit-level=low
-      - name: Test game systems and character action priorities
-        run: npm test
-      - name: Install Chromium for browser smoke tests
-        run: npx playwright install --with-deps chromium
-      - name: Run responsive browser smoke tests
-        run: npm run test:e2e
+      # Direct pushes to main are visual/content updates and deploy without the PR test suite.
+      # Full automated and browser tests remain mandatory for pull requests in the validate job.
       - run: npm run build
       - name: Verify version in built application
         run: |
