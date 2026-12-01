@@ -60,7 +60,10 @@ export default class IslandLoader {
       loader.start();
     });
     this.loadedIslandId = config.id; this.released = false;
-    const profiles = new TreeTexturePipeline(scene).prepare(config.treeTextureKeys || []);
+    const treeTextureKeys = config.treeTextureKeys || [];
+    const profiles = treeTextureKeys.length
+      ? new TreeTexturePipeline(scene).prepare(treeTextureKeys)
+      : Object.freeze({});
     scene.registry.set('treeTextureProfiles', profiles);
     return profiles;
   }
