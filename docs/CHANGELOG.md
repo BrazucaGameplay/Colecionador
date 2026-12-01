@@ -1,3 +1,9 @@
+# 2.24.6 — Corrige dependência vulnerável de execução
+
+- Fixa `cross-spawn` em `7.1.0` por meio de `overrides`, substituindo a versão transitiva `7.0.6` usada por `@ionic/utils-subprocess`.
+- Atualiza o lockfile e incrementa a versão PATCH para corrigir a vulnerabilidade crítica GHSA-ghv9-86vm-4v8m (CVE-2026-137199), que afeta a execução de arquivos batch no Windows.
+- A validação de auditoria e o build desta alteração ficam sujeitos ao CI do pull request.
+
 # 2.24.5 — Integra o portal de pedra do Pântano das Brumas
 
 - Substitui o portal provisório desenhado por elipses pelo asset `portal_pedra_525.webp`.
