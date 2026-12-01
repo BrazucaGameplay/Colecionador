@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão desta branch:** 2.24.13 (ajusta montanha dentro da borda e reposiciona/reduz portal)  
-**Atualizado em:** 01/12/2026 — montanha ajustada para permanecer dentro do terreno; portal movido à direita e reduzido em 30%.
+**Versão desta branch:** 2.24.14 (reduz portal e aproxima montanha da borda superior)  
+**Atualizado em:** 01/12/2026 — portal reduzido em mais 30%; montanha deslocada para a borda superior do terreno.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -19,8 +19,8 @@
 ## 2. Mundo e conteúdo
 
 - **Implementado:** duas ilhas selecionáveis: Floresta dos Novatos (`island-01`, 4096 × 4096) e Pântano das Brumas (`island-02`, 3072 × 3072). Cada uma possui configuração independente e somente a ilha ativa é carregada como terreno.
-- **Implementado:** o Pântano das Brumas usa o terreno WebP RGBA enviado, com máscara caminhável derivada do alfa, spawn próprio e o asset final `portal_pedra_525.webp`. O portal está configurado na marcação branca à direita (2480, 1700), com escala 1,848 (redução de 30%); a aproximação usa o ponto (2480, 1900) e abre o painel de seleção de ilhas. O portal provisório desenhado por formas foi removido. O asset é carregado e liberado junto com os demais recursos exclusivos da ilha.
-- **Implementado:** dois pontos naturais independentes no Pântano: montanha rochosa (altura-alvo 1200, posição 1850/1900, com âncora interna para manter a arte sobre a ilha) e caverna musgosa (425). Moinho, torre do mago, forja e fonte de potes foram retirados da configuração ativa e não são carregados.
+- **Implementado:** o Pântano das Brumas usa o terreno WebP RGBA enviado, com máscara caminhável derivada do alfa, spawn próprio e o asset final `portal_pedra_525.webp`. O portal está configurado na marcação branca à direita (2480, 1700), com escala 1,2936 (redução adicional de 30% sobre a escala anterior); a aproximação usa o ponto (2480, 1900) e abre o painel de seleção de ilhas. O portal provisório desenhado por formas foi removido. O asset é carregado e liberado junto com os demais recursos exclusivos da ilha.
+- **Implementado:** dois pontos naturais independentes no Pântano: montanha rochosa (altura-alvo 1200, posição 1850/1450, com âncora na base para aproximar a formação da borda superior) e caverna musgosa (425). Moinho, torre do mago, forja e fonte de potes foram retirados da configuração ativa e não são carregados.
 - **Parcial:** vegetação, zonas de monstros e áudio regional próprio do Pântano continuam pendentes.
 - **Implementado:** carregamento do mundo, colisões, profundidade, zonas de spawn e gerenciamento de monstros permanecem disponíveis conforme os dados declarados por ilha.
 - **Implementado:** o painel de seleção é acessado pela oca da Árvore Ancestral na ilha inicial e pelo portal no Pântano das Brumas. Destinos futuros continuam em cinza.
