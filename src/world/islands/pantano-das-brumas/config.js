@@ -5,7 +5,7 @@ export const ISLAND_02_CONFIG = Object.freeze({
   name: 'Pântano das Brumas',
   world: Object.freeze({ width: 3072, height: 3072 }),
   shape: Object.freeze({ centerX: 1536, centerY: 1536, coreRadius: 1050, baseRadius: 1480, inset: 24 }),
-  assetVersion: '20261201-island-02-v6-scale-adjustments',
+  assetVersion: '20261201-island-02-v7-layout-edge-portal',
   audioRegionId: 'island-02',
   assets: Object.freeze({
     terrain: Object.freeze({ key: 'island-02-terrain', path: 'assets/world/islands/island-02/terrain.webp' }),
@@ -32,12 +32,12 @@ export const ISLAND_02_CONFIG = Object.freeze({
       id: 'swamp-return-portal',
       type: 'portal',
       x: 1330,
-      y: 1000,
+      y: 760,
       radiusX: 180,
       radiusY: 300,
       activationRange: 360,
-      approach: Object.freeze({ x: 1330, y: 1200 }),
-      visualScale: 1.32
+      approach: Object.freeze({ x: 1330, y: 960 }),
+      visualScale: 2.64
     })
   })
 });
