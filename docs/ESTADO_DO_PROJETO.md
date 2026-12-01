@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão desta branch:** 2.22.10 (oculta ícones de habilidade durante painéis modais; zoom mínimo/inicial 0,18x)  
-**Atualizado em:** 01/12/2026 — corrigida sobreposição dos ícones de habilidade sobre painéis modais; controles são restaurados ao fechar o painel. Testes não executados; publicação pendente.
+**Versão desta branch:** 2.22.11 (fundação de áudio híbrido; zoom mínimo/inicial 0,18x)  
+**Atualizado em:** 01/12/2026 — fundação de áudio híbrido integrada à main; catálogo ainda sem arquivos sonoros finais. Publicação pendente.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -36,7 +36,14 @@
 - **Implementado:** Rosa como presente consumível; cada unidade concedida a uma waifu na Casa adiciona 1 ponto de intimidade à instância selecionada. Inventário lista somente itens possuídos; a lista mostra apenas o ícone e a quantidade, e a seleção abre descrição e botão de uso para escolher a waifu da Casa. A intimidade progride por presentes; não existe mecânica de interação.
 - **Planejado:** outros presentes, evolução adicional das waifus, definição/balanceamento dos efeitos passivos de cada carta, outras espécies e Boss.
 
-## 4. Arquitetura
+## 4. Áudio
+
+- **Implementado:** fundação central em `src/systems/audio/` com `AudioManager`, `AudioSettings` e `AudioUnlockController`; configurações independentes de volume geral, música, efeitos e interface são persistidas em `localStorage`.
+- **Implementado:** catálogo central em `src/data/audio/` e carregamento preparado no Preload. O modelo híbrido prioriza trilha de Boss, depois combate e, fora de combate, música da região.
+- **Implementado:** painel ÁUDIO acessível pelo Menu, com controles de volume e silenciamento.
+- **Pendente:** inserir arquivos finais em `public/assets/audio/` e registrar suas chaves no catálogo. Nenhuma música ou efeito sonoro foi incluído nesta fundação.
+
+## 5. Arquitetura
 
 - **Implementado:** Phaser 4.2.1, Vite 8.3.8, Node/npm conforme engines e lockfile, Capacitor 8.6.2.
 - **Implementado:** cenas Boot, Preload, Menu, Game e GameUI.
@@ -51,7 +58,7 @@
 - **Implementado:** uma constante `DEFAULT_CHARACTER_SKIN` define a aparência básica. O catálogo da Donzela Slime declara `kind: 'form'` e apenas `skinId`.
 - **Implementado:** monitoramento de exceções PostHog; autocapture, pageviews automáticos e gravação de sessões permanecem desativados.
 
-## 5. Assets
+## 6. Assets
 
 - **Implementado:** duas skins de protagonista em `public/assets/characters/sprites/skin_01` e `skin_2`, cada uma com atlas PNG/JSON para parado, corrida, combate e morte.
 - **Implementado:** Skin 1 preserva atlas legados com quadros de 128 × 128; Skin 2 usa atlas Grab3D de 4608 × 3072, com quadros de 384 × 384, oito direções e 12 quadros por direção. O carregador trata os formatos separadamente.
