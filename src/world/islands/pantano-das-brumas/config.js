@@ -5,7 +5,7 @@ export const ISLAND_02_CONFIG = Object.freeze({
   name: 'Pântano das Brumas',
   world: Object.freeze({ width: 3072, height: 3072 }),
   shape: Object.freeze({ centerX: 1536, centerY: 1536, coreRadius: 1050, baseRadius: 1480, inset: 24 }),
-  assetVersion: '20261201-island-02-v18-wizard-statue-4x',
+  assetVersion: '20261201-island-02-v19-wizard-statue-minus-30',
   audioRegionId: 'island-02',
   assets: Object.freeze({
     terrain: Object.freeze({ key: 'island-02-terrain', path: 'assets/world/islands/island-02/terrain.webp' }),
