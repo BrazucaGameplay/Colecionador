@@ -198,7 +198,7 @@ test('troca de skin durante uma ação contínua é imediata e preserva a ação
   assert.equal(renderer.pendingSkinId, null);
   assert.equal(renderer.currentAnimation, 'combat');
   assert.deepEqual(applied, [
-    ['off'], ['texture', 'skin01-combat'], ['scale', 2], ['play', 'skin01-combat-d0']
+    ['off'], ['texture', 'skin01-combat'], ['scale', 1.6], ['play', 'skin01-combat-d0']
   ]);
 });
 
@@ -243,7 +243,7 @@ test('renderer troca atlas durante dying sem interromper nem substituir a ação
 });
 
 
-test('combate da Skin 1 dobra a escala e calibração da Skin 2 permanece exclusiva', () => {
+test('combate da Skin 1 usa escala 1.6x e calibração da Skin 2 permanece exclusiva', () => {
   const renderer = Object.create(CharacterSpriteRenderer.prototype);
   renderer.baseScale = 1.35;
 
@@ -251,7 +251,7 @@ test('combate da Skin 1 dobra a escala e calibração da Skin 2 permanece exclus
   for (const animation of ['idle', 'running', 'dying']) {
     assert.equal(renderer.getAnimationScale(animation), 1.35, 'Skin 1 / ' + animation);
   }
-  assert.equal(renderer.getAnimationScale('combat'), 2.7, 'Skin 1 / combat');
+  assert.equal(renderer.getAnimationScale('combat'), 2.16, 'Skin 1 / combat');
 
   renderer.skinId = 'skin_2';
   assert.equal(renderer.getAnimationScale('idle'), 0.675);
@@ -284,7 +284,7 @@ test('update aplica escala de combate dobrada na Skin 1 e calibração da Skin 2
 
   const skin1 = createRenderer('skin_01');
   skin1.renderer.update();
-  assert.deepEqual(skin1.applied, [2.7]);
+  assert.deepEqual(skin1.applied, [2.16]);
 
   const skin2 = createRenderer('skin_2');
   skin2.renderer.update();
