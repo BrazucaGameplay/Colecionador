@@ -1,3 +1,17 @@
+# 2.24.2 — Alinha documentação da primeira etapa por ilhas
+
+- Atualiza o estado do projeto para refletir a versão efetiva da branch e separar a infraestrutura implementada das etapas ainda pendentes.
+- Documenta que a transição atual salva o progresso e reinicia a cena `Game`, mas ainda não possui conexões de entrada/saída por IDs nem efeito visual.
+- Registra que a persistência individual cobre a posição por ilha; estado de monstros, baús e objetos ainda não está implementado.
+- Sincroniza a documentação com a descrição do PR e incrementa a versão PATCH: 2.24.1 → 2.24.2.
+
+# 2.24.0 — Catálogo e acesso às ilhas
+
+- Registra a Floresta dos Novatos e o catálogo de destinos.
+- Abre o painel de viagem ao tocar na oca da Árvore Ancestral; destinos indisponíveis aparecem em cinza.
+- Move o carregamento de terreno, vegetação, monstros e áudio para o ciclo de vida da ilha ativa e libera esses recursos no encerramento.
+- Persiste a ilha atual e a posição individual por ilha; prepara a transição com validação de disponibilidade.
+
 ## 2.23.7 — ajusta as animações de combate e habilidade
 
 - Reduzida em 20% a escala visual da animação de combate da Skin 1: de 200% para 160% da escala-base. As demais animações e a Skin 2 permanecem inalteradas.

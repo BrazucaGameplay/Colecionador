@@ -119,7 +119,7 @@ test('menu abre painéis informativos e o toque fora ou o X fecha o overlay', ()
     assert.equal(findByClass(ui.activePanel.node, 'html-game-ui__info-title'), null, 'o título BESTIÁRIO não deve aparecer');
     assert.equal(findByClass(ui.activePanel.node, 'html-game-ui__card-tabs'), null, 'as caixas de categoria superiores devem ser removidas');
     assert.ok(ui.activePanel.node.className.includes('html-game-ui__panel--bestiary'));
-    assert.ok(findByClass(ui.activePanel.node, 'html-game-ui__panel-art').src.endsWith('/assets/ui/panels/Meta_3x3_1200x1200.webp'));
+    assert.ok(findByClass(ui.activePanel.node, 'html-game-ui__panel-art').src.endsWith('/assets/ui/panels/Painel_1440x2160.webp'));
 
     const globalBack = findByClass(ui.activePanel.node, 'html-game-ui__panel-back');
     const globalClose = findByClass(ui.activePanel.node, 'html-game-ui__close');
@@ -127,17 +127,27 @@ test('menu abre painéis informativos e o toque fora ou o X fecha o overlay', ()
     assert.ok(globalClose, 'o X global deve ficar no canto superior direito');
     assert.equal(findByClass(ui.activePanel.node, 'html-game-ui__card-category-arrow'), null);
     assert.equal(findByClass(ui.activePanel.node, 'html-game-ui__profile-controls'), null);
-    assert.equal(ui.activePanel.cardGallery.container.className, 'html-game-ui__card-gallery-host', 'o host de posicionamento não pode perder sua classe');
-    assert.ok(findByClass(ui.activePanel.cardGallery.container, 'html-game-ui__card-gallery'), 'a galeria deve ser filha do host posicionado');
-    assert.equal(globalBack.textContent, '›');
+
+    const monstersCategory = findByClass(ui.activePanel.node, 'html-game-ui__bestiary-monsters');
+    assert.ok(monstersCategory, 'o Bestiário apresenta a categoria de monstros');
+    monstersCategory.click();
+    assert.equal(ui.activePanel.cardGallery.category, 'monsters');
+    assert.equal(ui.activePanel.cardGallery.container.className, 'html-game-ui__card-gallery-host');
+    assert.ok(findByClass(ui.activePanel.cardGallery.container, 'html-game-ui__card-gallery'));
+    assert.equal(globalBack.getAttribute('aria-label'), 'Voltar às categorias');
     globalBack.click();
+    assert.equal(ui.activePanel.cardGallery, null, 'voltar retorna à seleção de categorias');
+
+    const bossesCategory = findByClass(ui.activePanel.node, 'html-game-ui__bestiary-bosses');
+    assert.ok(bossesCategory);
+    bossesCategory.click();
     assert.equal(ui.activePanel.cardGallery.category, 'bosses');
-    assert.equal(globalBack.textContent, '‹');
-    assert.equal(globalBack.getAttribute('aria-label'), 'Voltar aos monstros');
     assert.ok(findByClass(ui.activePanel.node, 'html-game-ui__card-empty'), 'Boss sem cadastro deve exibir estado vazio no painel');
     globalBack.click();
+
+    const monstersAgain = findByClass(ui.activePanel.node, 'html-game-ui__bestiary-monsters');
+    monstersAgain.click();
     assert.equal(ui.activePanel.cardGallery.category, 'monsters');
-    assert.equal(globalBack.textContent, '›');
 
     const cardTile = findByClass(ui.activePanel.node, 'html-game-ui__card-tile');
     assert.ok(cardTile, 'a carta registrada deve aparecer na grade');

@@ -16,7 +16,7 @@ const definitions = {
   },
   bestiary: {
     label: 'Bestiário',
-    className: 'html-game-ui__panel--vertical html-game-ui__panel--waifus',
+    className: 'html-game-ui__panel--vertical html-game-ui__panel--waifus html-game-ui__panel--bestiary',
     frameAsset: asset('assets/ui/panels/Painel_1440x2160.webp'),
     closeable: true,
     backable: true,
@@ -35,6 +35,12 @@ const definitions = {
     label: 'Inventário',
     className: 'html-game-ui__panel--square',
     frameAsset: asset('assets/ui/panels/painel_1200x1200.webp'),
+    closeable: true
+  },
+  islands: {
+    label: 'Viagem entre ilhas',
+    className: 'html-game-ui__panel--vertical html-game-ui__panel--islands',
+    frameAsset: asset('assets/ui/panels/Painel_1440x2160.webp'),
     closeable: true
   },
   'audio-settings': {

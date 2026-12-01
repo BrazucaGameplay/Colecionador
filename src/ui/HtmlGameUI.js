@@ -231,6 +231,7 @@ export default class HtmlGameUI {
   }
 
   closePanel({ clearHistory = true, notifyVisibility = true } = {}) {
+    if (!this.root) return;
     const hadActivePanel = Boolean(this.activePanel);
     this.activePanel?.destroy();
     this.activePanel = null;
@@ -241,6 +242,7 @@ export default class HtmlGameUI {
   }
 
   destroy() {
+    if (!this.root) return;
     this.closePanel();
     this.portraitButton?.remove();
     this.combatControls?.remove();

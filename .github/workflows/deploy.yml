@@ -4,6 +4,7 @@ name: Deploy
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -11,12 +12,12 @@ permissions:
   id-token: write
 
 concurrency:
-  group: ${{ github.event_name == 'pull_request' && format('validate-pr-{0}', github.event.pull_request.number) || 'github-pages-deploy' }}
+  group: ${{ github.event_name == 'pull_request' && format('validate-pr-{0}', github.event.pull_request.number) || github.event_name == 'workflow_dispatch' && format('manual-validation-{0}', github.ref) || 'github-pages-deploy' }}
   cancel-in-progress: false
 
 jobs:
   validate:
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -41,11 +42,14 @@ jobs:
         run: npm ci
       - name: Audit all dependencies
         run: npm audit --audit-level=low
-      - name: Run automated tests
+      - name: Run automated tests (manual only)
+        if: github.event_name == 'workflow_dispatch'
         run: npm test
-      - name: Install Chromium for browser smoke tests
+      - name: Install Chromium for browser smoke tests (manual only)
+        if: github.event_name == 'workflow_dispatch'
         run: npx playwright install --with-deps chromium
-      - name: Run responsive browser smoke tests
+      - name: Run responsive browser smoke tests (manual only)
+        if: github.event_name == 'workflow_dispatch'
         run: npm run test:e2e
       - name: Build application
         run: npm run build

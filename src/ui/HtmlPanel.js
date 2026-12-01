@@ -7,6 +7,7 @@ import { createWaifuCardArt } from '../rendering/cards/WaifuCardLayers.js';
 import { ITEM_CATALOG } from '../data/items/catalog.js';
 import { createElement as element, getAssetUrl as asset } from './dom.js';
 import { getPanelDefinition } from './core/PanelRegistry.js';
+import IslandSelectionPanel from './panels/IslandSelectionPanel.js';
 
 const WAIFU_CARD_ASSETS = Object.freeze(Object.fromEntries(WAIFU_CATALOG.map(card => [card.id, card.cardAsset])));
 const UI = Object.freeze({
@@ -64,6 +65,7 @@ export default class HtmlPanel {
     if (key === 'profile') this.buildProfile(skin);
     else if (key === 'audio-settings') this.buildAudioSettings();
     else if (key === 'menu') this.buildMenu();
+    else if (key === 'islands') this.buildIslandSelection();
     else if (key === 'house') this.buildHouse();
     else this.buildInfo();
     this.updateBackButton();
@@ -96,6 +98,15 @@ export default class HtmlPanel {
     this.content.append(monitor);
   }
 
+
+  buildIslandSelection() {
+    this.islandSelectionPanel = new IslandSelectionPanel(this.game, this.content, {
+      onSelect: islandId => {
+        if (islandId === this.game?.activeIslandId) { this.owner.closePanel(); return; }
+        this.game?.worldTransition?.travelTo(islandId);
+      }
+    });
+  }
 
   buildAudioSettings() {
     const manager = this.game?.audioManager;
@@ -1074,6 +1085,8 @@ export default class HtmlPanel {
   }
 
   destroy() {
+    this.islandSelectionPanel?.destroy();
+    this.islandSelectionPanel = null;
     this.cardGallery?.destroy();
     this.cardGallery = null;
     if (this.statRows) this.statRows.length = 0;

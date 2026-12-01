@@ -1,8 +1,8 @@
 # Arquitetura do mundo por ilhas
 
 **Projeto:** Conquistador de Waifu's  
-**Status:** Direção aprovada; implementação incremental pendente  
-**Data:** 28/11/2026  
+**Status:** primeira etapa implementada: catálogo, carregamento isolado da ilha ativa e painel pela Árvore Ancestral. Viagem entre ilhas reais, transições visuais e persistência detalhada do conteúdo ainda pendentes  
+**Data:** 01/12/2026  
 **Branch de referência:** main
 
 ## 1. Decisão de produto
@@ -118,7 +118,11 @@ Estado atualizado em 28/11/2026:
 - `WorldObjectManager` instancia as árvores; `WorldDepthManager` e `WorldCollisionManager` tratam profundidade e obstáculos.
 - `WorldNavigation` constrói a máscara caminhável a partir do alfa do terreno, pré-calcula a grade e usa cache persistente versionado em IndexedDB quando o hash do terreno pode ser obtido. `CameraController` e `GameSystemsBootstrap` coordenam câmera e sistemas de gameplay fora de `Game`.
 - `scripts/validate-tree-layout.mjs` valida posições no build e gera `island-01.validated.json`, que limita as árvores instanciadas às posições aprovadas.
-- O mundo ainda é uma única ilha; catálogo, conexões, pontes, portais e transições entre ilhas não estão implementados.
+- A primeira ilha está cadastrada como `island-01` (Floresta dos Novatos). O catálogo apresenta destinos futuros indisponíveis em cinza.
+- A oca da Árvore Ancestral abre o painel de seleção. O carregador monta e libera os assets exclusivos da ilha ativa.
+- A infraestrutura de transição e persistência está preparada; como ainda não existe uma segunda ilha real disponível, a viagem entre destinos não foi validada.
+- `WorldTransition` valida o destino, grava a ilha atual e reinicia a cena `Game`, que libera os recursos da ilha anterior no shutdown antes de carregar a configuração ativa. Ainda não há animação/fade de transição nem conexões de saída/entrada declaradas por IDs.
+- A persistência individual por ilha cobre a posição de retorno; o estado de monstros, baús e objetos coletados ainda não está modelado.
 
 A implementação atual usa uma imagem WebP de terreno completo como base visual, objetos ambientais independentes e navegação calculada/cacheada a partir da máscara alfa.
 
@@ -132,9 +136,15 @@ A implementação atual usa uma imagem WebP de terreno completo como base visual
 - Medir memória e desempenho em Android real.
 
 ### Fase B — preparar o contrato de ilha
-- Definir formato de configuração de ilha e IDs estáveis.
-- Separar metadados de ilha dos assets pesados.
-- Definir spawn, limites, navegação e conexões.
+- **Implementado:** `IslandCatalog` mantém metadados leves; `IslandLoader` carrega terreno, vegetação, sprites de monstros e áudio sob demanda.
+- **Implementado:** `WorldBootstrap` recebe configuração declarativa da ilha, sem importar diretamente o layout/spawns da ilha inicial.
+- **Implementado:** assets exclusivos são liberados no shutdown; protagonista, interface e oceano compartilhado permanecem globais.
+- **Implementado:** a oca da Árvore Ancestral abre o painel; destinos sem configuração aparecem desabilitados em cinza.
+- **Parcial:** `WorldTransition` valida o destino, salva o progresso e reinicia a cena `Game` para reconstruir o runtime; ainda faltam conexões por IDs, pontos de entrada/saída e efeito visual de transição. Uma segunda ilha real é necessária para validar a viagem completa.
+
+- **Implementado:** configuração declarativa básica com ID estável, assets, dimensões, spawn, zonas de monstros e interação local.
+- **Implementado:** metadados leves separados dos assets pesados, carregados sob demanda.
+- **Parcial:** limites e navegação são montados por ilha; conexões entre ilhas, pontos de entrada/saída e estado persistente detalhado ainda precisam ser definidos.
 - Não criar conteúdo fictício para ilhas que ainda não existem.
 
 ### Fase C — primeira transição real

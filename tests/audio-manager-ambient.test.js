@@ -66,7 +66,7 @@ test('ambiente respeita o volume do canal Música sem perder o loop', () => {
   assert.equal(ambient.isPaused, true);
   manager.settings.set('music', 0.55);
   assert.equal(ambient.isPlaying, true);
-  assert.equal(ambient.volume, 0.45 * 0.8 * 0.55);
+  assert.equal(ambient.volume, 0.495 * 0.8 * 0.55);
 
   manager.destroy();
 });

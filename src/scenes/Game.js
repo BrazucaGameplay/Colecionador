@@ -5,7 +5,9 @@ import { attachPlayerSpriteRegistry } from '../rendering/characters/CharacterSpr
 import SkinManager from '../rendering/characters/SkinManager.js';
 import MonsterManager from '../systems/monsters/MonsterManager.js';
 import { rollMonsterDrops } from '../systems/monsters/MonsterDropResolver.js';
-import { ISLAND_01_MONSTER_SPAWNS } from '../world/spawn-layout/island-01.js';
+import IslandLoader from '../world/islands/IslandLoader.js';
+import { getIslandDefinition } from '../world/islands/IslandCatalog.js';
+import WorldTransition from '../world/transitions/WorldTransition.js';
 import { SAVE_KEY } from '../core/config/index.js';
 import WorldBootstrap from '../world/WorldBootstrap.js';
 import CameraController from '../systems/camera/CameraController.js';
@@ -34,8 +36,6 @@ export default class Game extends Phaser.Scene {
     // Preload e Game são cenas distintas. Reanexar os dados registrados ao contexto desta cena.
     attachPlayerSpriteRegistry(this);
     this.saveManager = new SaveManager({ key: SAVE_KEY });
-    this.audioManager = new AudioManager(this);
-    this.audioManager.setRegion('island-01');
     this.saveScheduler = new DebouncedSaveScheduler(() => this.writeProgress(), { delay: 1000 });
     this._flushOnPageHide = () => this.flushProgress();
     this._flushOnVisibilityChange = () => {
@@ -47,6 +47,23 @@ export default class Game extends Phaser.Scene {
     document.addEventListener('pause', this._flushOnNativePause);
     this.game.events.on(Phaser.Core.Events.PAUSE, this._flushOnNativePause);
     this.savedProgress = this.saveManager.load();
+    const requestedIslandId = this.savedProgress.currentIslandId || this.registry.get('activeIslandId') || 'island-01';
+    this.islandConfig = getIslandDefinition(requestedIslandId) || getIslandDefinition('island-01');
+    this.activeIslandId = this.islandConfig.id;
+    this.islandLoader = new IslandLoader(this);
+    try {
+      await this.islandLoader.load(this.islandConfig);
+    } catch (error) {
+      this.islandLoader?.release();
+      this.islandLoader = null;
+      console.error('Não foi possível carregar a ilha ativa.', error);
+      window.dispatchEvent(new CustomEvent('colecionador:loading-error', { detail: { message: 'Falha ao carregar a ilha. Recarregue o jogo.' } }));
+      return;
+    }
+    if (this._shutdownRequested) return;
+    this.audioManager = new AudioManager(this);
+    this.audioManager.setRegion(this.islandConfig.audioRegionId || this.activeIslandId);
+    this.worldTransition = new WorldTransition(this);
     this.score = Math.max(0, Number(this.savedProgress.score) || 0);
     this.waifuCollection = Array.isArray(this.savedProgress.waifus) ? this.savedProgress.waifus : [];
     this.waifuHouse = new WaifuHouseManager({
@@ -76,9 +93,13 @@ export default class Game extends Phaser.Scene {
     this.waifuIntimacy = new WaifuIntimacyManager({ collection: this.waifuCollection, progress: this.savedProgress.waifuIntimacy, onChange: () => { this.waifuAbilities?.applyPassiveModifiers(); this.persistProgress(); } });
     this.itemInventory = new ItemInventoryManager({ items: this.savedProgress.inventoryItems, onChange: () => this.persistProgress() });
 
-    this.worldBootstrap = new WorldBootstrap(this);
-    const playerSpawn = await this.worldBootstrap.initialize();
+    this.worldBootstrap = new WorldBootstrap(this, { islandConfig: this.islandConfig });
+    const defaultSpawn = await this.worldBootstrap.initialize();
     if (this._shutdownRequested) return;
+    const savedPosition = this.savedProgress.islandPositions?.[this.activeIslandId];
+    const playerSpawn = savedPosition && Number.isFinite(savedPosition.x) && Number.isFinite(savedPosition.y)
+      ? (this.navigation.findNearestWalkablePoint(savedPosition.x, savedPosition.y) || defaultSpawn)
+      : defaultSpawn;
 
     // Logical player state remains independent of its visual renderer.
     this.player = new Player({ x: playerSpawn.x, y: playerSpawn.y, speed: 220, saveData: this.savedProgress.player });
@@ -116,7 +137,8 @@ export default class Game extends Phaser.Scene {
       navigation: this.navigation,
       player: this.player,
       depthManager: this.depthManager,
-      spawnZones: ISLAND_01_MONSTER_SPAWNS,
+      spawnZones: this.islandConfig.spawnZones,
+      definitions: this.islandLoader.monsterDefinitions,
       onKill: ({ monster, experience = 0 } = {}) => {
         this.score += 1;
         this.progression.award(this.player, experience);
@@ -223,6 +245,21 @@ export default class Game extends Phaser.Scene {
     window.dispatchEvent(new CustomEvent('colecionador:game-ready'));
   }
 
+  tryInteractWithIslandHub(worldX, worldY) {
+    const interaction = this.islandConfig?.interactions?.islandHub;
+    if (!interaction || !this.player?.alive || !Number.isFinite(worldX) || !Number.isFinite(worldY)) return false;
+    const dx = worldX - interaction.x;
+    const dy = worldY - interaction.y;
+    if ((dx * dx) / (interaction.radiusX ** 2) + (dy * dy) / (interaction.radiusY ** 2) > 1) return false;
+    if (Math.hypot(this.player.x - interaction.x, this.player.y - interaction.y) > interaction.activationRange) {
+      const approach = this.navigation?.findNearestWalkablePoint(interaction.approach.x, interaction.approach.y, 32);
+      if (approach) this.gameplayCommands?.enqueue({ type: 'move-player', x: approach.x, y: approach.y });
+      return true;
+    }
+    this.uiScene?.openPanel('islands');
+    return true;
+  }
+
   activateWaifuAbility(instanceId) {
     if (!this.player?.alive || !this.waifuAbilities) return { changed: false, reason: 'player-unavailable' };
     const now = this.time?.now ?? 0;
@@ -269,7 +306,17 @@ export default class Game extends Phaser.Scene {
 
   writeProgress() {
     if (!this.player || !this.saveManager) return false;
-    return this.saveManager.save({score:this.score,player:this.player.toSaveData(),waifus:this.waifuCollection || [],equippedWaifuIds:this.waifuEquipment?.toSaveData() || [],waifuHouseSlots:this.waifuHouse?.toSaveData() || Array(12).fill(null),waifuIntimacy:this.waifuIntimacy?.toSaveData() || {},inventoryItems:this.itemInventory?.toSaveData() || {},activeWaifuSkinIds:this.waifuAbilities?.getActiveSkinIds() || []});
+    const islandPositions = { ...(this.saveManager.data?.islandPositions || {}) };
+    islandPositions[this.activeIslandId || 'island-01'] = { x: this.player.x, y: this.player.y };
+    return this.saveManager.save({
+      score: this.score, player: this.player.toSaveData(), waifus: this.waifuCollection || [],
+      equippedWaifuIds: this.waifuEquipment?.toSaveData() || [],
+      waifuHouseSlots: this.waifuHouse?.toSaveData() || Array(12).fill(null),
+      waifuIntimacy: this.waifuIntimacy?.toSaveData() || {},
+      inventoryItems: this.itemInventory?.toSaveData() || {},
+      activeWaifuSkinIds: this.waifuAbilities?.getActiveSkinIds() || [],
+      currentIslandId: this.activeIslandId || 'island-01', islandPositions
+    });
   }
 
   flushProgress() {
@@ -337,6 +384,10 @@ export default class Game extends Phaser.Scene {
     this.characterRenderer?.destroy();
     this.worldBootstrap?.destroy();
     this.worldBootstrap = null;
+    this.islandLoader?.release();
+    this.islandLoader = null;
+    this.worldTransition = null;
+    this.islandConfig = null;
     this.characterRenderer = null;
     this.player = null;
     this.uiScene = null;

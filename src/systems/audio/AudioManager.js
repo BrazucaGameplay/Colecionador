@@ -37,9 +37,10 @@ export default class AudioManager {
     });
   }
 
-  static queueAssets(loader, baseUrl = import.meta.env?.BASE_URL ?? '/') {
+  static queueAssets(loader, baseUrl = import.meta.env?.BASE_URL ?? '/', assetKeys = null) {
+    const selectedKeys = assetKeys ? new Set(assetKeys) : null;
     for (const asset of AUDIO_ASSETS) {
-      if (!asset?.key || !asset?.path || !asset?.type) continue;
+      if (!asset?.key || !asset?.path || !asset?.type || (selectedKeys && !selectedKeys.has(asset.key))) continue;
       const url = baseUrl + 'assets/audio/' + asset.path;
       if (asset.type === 'audio') loader.audio(asset.key, url);
     }

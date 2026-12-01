@@ -4,7 +4,7 @@ import { applyGridLayout, resolveGridLayout } from '../src/ui/layout/GridLayout.
 import { getPanelDefinition, getRegisteredPanelKeys } from '../src/ui/core/PanelRegistry.js';
 
 test('registra todos os painéis HTML atualmente suportados', () => {
-  assert.deepEqual(getRegisteredPanelKeys(), ['profile', 'menu', 'bestiary', 'waifus', 'inventory', 'house']);
+  assert.deepEqual(getRegisteredPanelKeys(), ['profile', 'menu', 'bestiary', 'waifus', 'inventory', 'islands', 'audio-settings', 'house']);
 });
 
 test('cada painel registrado define moldura, classe e rótulo acessível', () => {
