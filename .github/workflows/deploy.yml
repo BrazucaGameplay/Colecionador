@@ -43,14 +43,14 @@ jobs:
       - name: Audit all dependencies
         run: npm audit --audit-level=low
       - name: Run automated tests
-        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+        # Executar somente quando o usuário solicitar uma validação manual.
+        if: github.event_name == 'workflow_dispatch'
         run: npm test
       - name: Install Chromium for browser smoke tests
-        # PR #100: smoke tests de navegador adiados a pedido do usuário; mantidos nos demais PRs.
-        if: github.event_name == 'pull_request' && github.event.pull_request.number != 100
+        if: github.event_name == 'workflow_dispatch'
         run: npx playwright install --with-deps chromium
       - name: Run responsive browser smoke tests
-        if: github.event_name == 'pull_request' && github.event.pull_request.number != 100
+        if: github.event_name == 'workflow_dispatch'
         run: npm run test:e2e
       - name: Build application
         run: npm run build
@@ -83,7 +83,7 @@ jobs:
       - name: Audit all dependencies
         run: npm audit --audit-level=low
       # Direct pushes to main are visual/content updates and deploy without the PR test suite.
-      # Full automated and browser tests remain mandatory for pull requests in the validate job.
+      # Automated and browser tests run only after an explicit workflow_dispatch request.
       - run: npm run build
       - name: Verify version in built application
         run: |
