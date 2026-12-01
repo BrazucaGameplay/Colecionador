@@ -32,7 +32,13 @@ test('portal do Pântano das Brumas possui ponto de retorno próximo ao spawn', 
   const { ISLAND_02_CONFIG } = await import('../src/world/islands/pantano-das-brumas/config.js');
   const hub = ISLAND_02_CONFIG.interactions.islandHub;
   assert.equal(ISLAND_02_CONFIG.assets.terrain.path, 'assets/world/islands/island-02/terrain.webp');
+  assert.equal(ISLAND_02_CONFIG.assets.portal.path, 'assets/world/islands/island-02/portal_pedra_525.webp');
+  assert.equal(ISLAND_02_CONFIG.assets.portal.key, 'island-02-stone-portal');
   assert.equal(ISLAND_02_CONFIG.world.width, 3072);
   assert.equal(ISLAND_02_CONFIG.world.height, 3072);
-  assert.ok(Math.hypot(hub.approach.x - ISLAND_02_CONFIG.spawn.x, hub.approach.y - ISLAND_02_CONFIG.spawn.y) < hub.activationRange);
+  assert.notEqual(hub.y, 2580, 'o portal não deve permanecer na posição anterior');
+  assert.ok(hub.x > 0 && hub.x < ISLAND_02_CONFIG.world.width);
+  assert.ok(hub.y > 0 && hub.y < ISLAND_02_CONFIG.world.height);
+  assert.ok(Math.hypot(hub.approach.x - hub.x, hub.approach.y - hub.y) < hub.activationRange);
+  assert.ok(Math.hypot(hub.approach.x - ISLAND_02_CONFIG.spawn.x, hub.approach.y - ISLAND_02_CONFIG.spawn.y) < 700);
 });
