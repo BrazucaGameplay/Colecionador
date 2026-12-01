@@ -1,4 +1,4 @@
-const CAMERA_ZOOM = Object.freeze({ min: 0.1, max: 0.6, default: 0.2 });
+const CAMERA_ZOOM = Object.freeze({ min: 0.2, max: 0.6, default: 0.2 });
 const CAMERA_FOLLOW_LERP = 0.06;
 const CAMERA_RETURN_SPEED = 2.0; // exponential smoothing rate per second
 
@@ -23,7 +23,7 @@ export default class CameraController {
     this.target = target;
     this.camera = scene.cameras.main;
     this.camera.setBounds(bounds.x, bounds.y, bounds.width, bounds.height);
-    // O mundo usa zoom fracionário (0.1x–0.6x) e arte pintada, não pixel art.
+    // O mundo usa zoom fracionário (0.2x–0.6x) e arte pintada, não pixel art.
     // O Phaser alerta que roundPixels pode gerar jitter com zoom não inteiro.
     this.camera.roundPixels = false;
     this.camera.setZoom(Math.max(this.getMinimumZoom(), CAMERA_ZOOM.default));
