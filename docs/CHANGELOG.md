@@ -1,3 +1,11 @@
+# 2.24.15 — Corrige posição do Pântano conforme imagem de referência
+
+- Reposiciona a âncora da base da montanha de (1850, 1450) para (1850, 1900), restaurando a composição da segunda imagem enviada pelo usuário.
+- Restaura a escala visual do portal de 1,2936 para 1,848, igual à composição de referência; mantém coordenadas, área de interação e ponto de aproximação.
+- Atualiza a versão regional para invalidar o cache do navegador.
+- Testes manuais não executados, conforme orientação permanente; CI executará validação automatizada e build.
+- Versão PATCH: 2.24.14 → 2.24.15.
+
 # 2.24.14 — Reduz portal e aproxima montanha da borda superior
 
 - Reduz a escala visual do portal em mais 30%: 1,848 → 1,2936, mantendo sua posição, área de interação e ponto de aproximação.
