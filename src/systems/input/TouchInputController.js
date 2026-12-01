@@ -37,13 +37,14 @@ export default class TouchInputController {
   handlePointerDown = event => {
     const p = this.getScreenPoint(event);
     if (!p || this.isUiPointer?.(p.x, p.y)) return;
-    if (this.gestureOverride?.enabled) {
-      this.gestureOverride.handlePointerDown?.(p);
+    if (this.gestureOverride?.enabled && this.gestureOverride.handlePointerDown?.(p)) {
       this.overriddenPointers.add(p.id);
       event.stopPropagation?.();
       try { this.inputElement.setPointerCapture?.(p.id); } catch { /* pointer already cancelled */ }
       return;
     }
+    // No editor, tocar fora do objeto selecionado continua permitindo pan/zoom,
+    // mas nunca transforma um toque no mapa em comando de movimento do jogador.
     this.onPointerDown(p);
     if (this.pointers.has(p.id)) {
       event.stopPropagation?.();
@@ -148,7 +149,7 @@ export default class TouchInputController {
   onPointerUp(p) {
     const point = this.pointers.get(p.id);
     if (!point) return;
-    const tap = this.pointers.size === 1 && !point.moved && this.gesture?.type === 'pending';
+    const tap = !this.gestureOverride?.enabled && this.pointers.size === 1 && !point.moved && this.gesture?.type === 'pending';
     if (tap) this.onTap?.(p.x, p.y);
     this.pointers.delete(p.id);
     if (this.pointers.size === 0) this.gesture = null;
