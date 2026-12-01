@@ -37,16 +37,16 @@ function createScene() {
   return { scene, mainCamera, hudCamera, listeners, removed };
 }
 
-test('inicializa zoom padrão 0.4x, limites 0.2x–0.6x e follow no sprite visual', () => {
+test('inicializa zoom padrão 0.18x, limites 0.18x–0.6x e follow no sprite visual', () => {
   const f = createScene();
   const controller = new CameraController(f.scene);
   const sprite = { id: 'rendered-player' };
   assert.equal(controller.initialize(sprite), f.mainCamera);
-  assert.equal(f.mainCamera.zoom, 0.4);
+  assert.equal(f.mainCamera.zoom, 0.18);
   assert.deepEqual(f.mainCamera.bounds, f.scene.oceanBounds);
   assert.equal(f.mainCamera.roundPixels, false);
   assert.deepEqual(f.mainCamera.follow, { target: sprite, roundPixels: false, lerpX: 0.06, lerpY: 0.06 });
-  assert.equal(controller.getMinimumZoom(), 0.2);
+  assert.equal(controller.getMinimumZoom(), 0.18);
   assert.equal(controller.getMaximumZoom(), 0.6);
   controller.destroy();
 });
@@ -78,6 +78,8 @@ test('follow só é reiniciado após pan manual e HUD acompanha resize', () => {
   assert.equal(f.hudCamera.roundPixels, true);
   assert.equal(f.mainCamera.follow.lerpX, 0.06);
   assert.equal(f.mainCamera.follow.lerpY, 0.06);
+  // Usa zoom de trabalho dentro dos limites do mundo fictício deste teste de interpolação.
+  f.mainCamera.setZoom(0.4);
   controller.handleManualPan();
   f.mainCamera.scrollX = 100;
   f.mainCamera.scrollY = 50;
