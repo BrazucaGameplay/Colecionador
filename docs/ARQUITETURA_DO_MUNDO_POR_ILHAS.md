@@ -141,7 +141,7 @@ A implementação atual usa uma imagem WebP de terreno completo como base visual
 - **Implementado:** `WorldBootstrap` recebe configuração declarativa da ilha, sem importar diretamente o layout/spawns da ilha inicial.
 - **Implementado:** assets exclusivos são liberados no shutdown; protagonista, interface e oceano compartilhado permanecem globais.
 - **Implementado:** a oca da Árvore Ancestral abre o painel; destinos sem configuração aparecem desabilitados em cinza.
-- **Parcial:** `WorldTransition` valida o destino, salva o progresso e reinicia a cena `Game` para reconstruir o runtime; ainda faltam conexões por IDs e pontos de entrada/saída genéricos. Uma segunda ilha real é necessária para validar a viagem completa.
+- **Parcial:** `WorldTransition` valida o destino, salva o progresso, exibe a tela de carregamento e reinicia a cena `Game` para reconstruir o runtime. Ainda faltam conexões por IDs e pontos de entrada/saída genéricos; a validação ponta a ponta no Android permanece pendente.
 
 - **Implementado:** configuração declarativa básica com ID estável, assets, dimensões, spawn, zonas de monstros e interação local.
 - **Implementado:** metadados leves separados dos assets pesados, carregados sob demanda.
