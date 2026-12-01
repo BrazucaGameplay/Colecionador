@@ -1,25 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
 <defs>
- <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".22" stop-color="#dce8f5"/><stop offset=".48" stop-color="#899db5"/><stop offset=".7" stop-color="#f7fbff"/><stop offset="1" stop-color="#71849d"/></linearGradient>
- <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff4c6"/><stop offset=".35" stop-color="#e7b653"/><stop offset=".7" stop-color="#9b5a20"/><stop offset="1" stop-color="#f5d17b"/></linearGradient>
- <linearGradient id="grip" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8b5136"/><stop offset=".5" stop-color="#3b211b"/><stop offset="1" stop-color="#a66a40"/></linearGradient>
- <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.2"/><feOffset dx="1" dy="2"/><feComponentTransfer><feFuncA type="linear" slope=".65"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <linearGradient id="blade" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#71839a"/><stop offset=".25" stop-color="#e8f0fa"/><stop offset=".52" stop-color="#ffffff"/><stop offset=".78" stop-color="#a9bbd0"/><stop offset="1" stop-color="#f8fbff"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff1b4"/><stop offset=".42" stop-color="#dca64d"/><stop offset="1" stop-color="#80501f"/></linearGradient>
+ <linearGradient id="leather" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8b5838"/><stop offset=".5" stop-color="#38251f"/><stop offset="1" stop-color="#a16b43"/></linearGradient>
+ <filter id="shadow" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur in="SourceAlpha" stdDeviation="2"/><feOffset dx="1" dy="2"/><feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
-<g filter="url(#shadow)" stroke="#4a2a18" stroke-linejoin="round" stroke-linecap="round">
- <!-- one complete sword: point and blade -->
- <path d="M48 76L94 13L113 5L106 25L57 86Z" fill="url(#steel)" stroke-width="2.8"/>
- <path d="M53 76L101 18L107 13L102 26L57 82Z" fill="none" stroke="#fff" stroke-width="2" opacity=".95"/>
- <path d="M55 78L106 25" fill="none" stroke="#52677f" stroke-width="1.5" opacity=".8"/>
- <!-- single crossguard, perpendicular to blade -->
- <path d="M38 65Q44 61 49 66L65 82Q69 87 64 92L59 97Q54 100 50 95L34 79Q29 74 33 69Z" fill="url(#gold)" stroke-width="3"/>
- <path d="M33 69L59 95" fill="none" stroke="#fff0b8" stroke-width="2" opacity=".9"/>
- <!-- grip -->
- <path d="M34 76L52 94L35 111L17 93Z" fill="url(#grip)" stroke-width="2.8"/>
- <path d="M31 82L46 97M25 88L40 103M20 94L35 109" fill="none" stroke="#d7aa72" stroke-width="2.2"/>
- <!-- pommel -->
- <path d="M14 91L23 82L34 93L25 104Z" fill="url(#gold)" stroke-width="2.8"/>
- <path d="M20 91L24 87L29 92L25 97Z" fill="#b52d43" stroke="#ffe3a0" stroke-width="1.5"/>
+<g filter="url(#shadow)" stroke="#49301f" stroke-linejoin="round" stroke-linecap="round">
+ <!-- single straight blade -->
+ <path d="M48 77L101 15L117 7L110 25L56 87Z" fill="url(#blade)" stroke-width="2.8"/>
+ <path d="M53 78L105 19L111 14L105 27L57 83Z" fill="none" stroke="#fff" stroke-width="2" opacity=".9"/>
+ <!-- simple, short crossguard -->
+ <path d="M35 62Q39 59 43 63L67 85Q71 89 67 93L63 97Q59 100 55 96L31 74Q27 70 31 66Z" fill="url(#gold)" stroke-width="3"/>
+ <path d="M34 66L64 94" fill="none" stroke="#fff0bf" stroke-width="2" opacity=".8"/>
+ <!-- plain leather grip -->
+ <path d="M33 73L54 94L39 109L18 88Z" fill="url(#leather)" stroke-width="2.8"/>
+ <path d="M30 79L48 97M25 84L43 102M21 89L38 106" fill="none" stroke="#c99b68" stroke-width="2"/>
+ <!-- simple rounded pommel: no jewel -->
+ <path d="M15 83Q19 78 24 83L34 93Q38 98 33 103L28 108Q23 112 18 107L8 97Q4 92 9 87Z" fill="url(#gold)" stroke-width="2.8"/>
+ <path d="M15 89L27 101" fill="none" stroke="#fff0b7" stroke-width="1.8"/>
 </g>
-<path d="M86 28L98 13" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".95"/>
-<path d="M108 39L113 46L121 49L113 52L108 60L105 52L97 49L105 46Z" fill="#fff0b5" opacity=".82"/>
 </svg>
