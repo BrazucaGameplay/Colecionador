@@ -19,7 +19,7 @@
 ## 2. Mundo e conteúdo
 
 - **Implementado:** duas ilhas selecionáveis: Floresta dos Novatos (`island-01`, 4096 × 4096) e Pântano das Brumas (`island-02`, 3072 × 3072). Cada uma possui configuração independente e somente a ilha ativa é carregada como terreno.
-- **Implementado:** o Pântano das Brumas usa o terreno WebP RGBA enviado, com máscara caminhável derivada do alfa, spawn próprio e o asset final `portal_pedra_525.webp`. O portal está configurado na região superior da ilha (1330, 1000), com escala 2,64, duas vezes a escala anterior, junto à borda norte; a aproximação usa o ponto (1330, 1200) e abre o painel de seleção de ilhas. O portal provisório desenhado por formas foi removido. O asset é carregado e liberado junto com os demais recursos exclusivos da ilha.
+- **Implementado:** o Pântano das Brumas usa o terreno WebP RGBA enviado, com máscara caminhável derivada do alfa, spawn próprio e o asset final `portal_pedra_525.webp`. O portal está configurado na área amarela da referência Android (650, 1320), com escala 2,64; a aproximação usa o ponto (650, 1520) e abre o painel de seleção de ilhas. O portal provisório desenhado por formas foi removido. O asset é carregado e liberado junto com os demais recursos exclusivos da ilha.
 - **Implementado:** dois pontos naturais independentes no Pântano: montanha rochosa (altura-alvo 1200, posição 2050/1100) e caverna musgosa (425). Moinho, torre do mago, forja e fonte de potes foram retirados da configuração ativa e não são carregados.
 - **Parcial:** vegetação, zonas de monstros e áudio regional próprio do Pântano continuam pendentes.
 - **Implementado:** carregamento do mundo, colisões, profundidade, zonas de spawn e gerenciamento de monstros permanecem disponíveis conforme os dados declarados por ilha.
