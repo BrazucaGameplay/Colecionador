@@ -36,11 +36,11 @@ test('portal do Pântano das Brumas fica na marcação amarela com aproximação
   assert.equal(ISLAND_02_CONFIG.assets.portal.key, 'island-02-stone-portal');
   assert.equal(ISLAND_02_CONFIG.world.width, 3072);
   assert.equal(ISLAND_02_CONFIG.world.height, 3072);
-  assert.equal(hub.x, 650);
-  assert.equal(hub.y, 1320, 'portal deve ficar na posição amarela marcada');
-  assert.equal(hub.visualScale, 2.64, 'portal deve ter o dobro da escala anterior');
-  assert.equal(hub.approach.x, 650);
-  assert.equal(hub.approach.y, 1520);
+  assert.equal(hub.x, 2480);
+  assert.equal(hub.y, 1700, 'portal deve ficar na marcação branca à direita');
+  assert.equal(hub.visualScale, 1.848, 'portal deve ser reduzido em 30%');
+  assert.equal(hub.approach.x, 2480);
+  assert.equal(hub.approach.y, 1900);
   assert.ok(hub.x > 0 && hub.x < ISLAND_02_CONFIG.world.width);
   assert.ok(hub.y > 0 && hub.y < ISLAND_02_CONFIG.world.height);
   assert.ok(Math.hypot(hub.approach.x - hub.x, hub.approach.y - hub.y) < hub.activationRange);
@@ -75,11 +75,11 @@ test('Pântano mantém as escalas naturais definidas para montanha e caverna', a
 test('Pântano posiciona montanha no antigo agrupamento de casas e portal na marcação amarela', async () => {
   const { ISLAND_02_CONFIG } = await import('../src/world/islands/pantano-das-brumas/config.js');
   const byId = Object.fromEntries(ISLAND_02_CONFIG.structureLayout.map(item => [item.id, item]));
-  assert.deepEqual([byId['swamp-rock-mountain'].x, byId['swamp-rock-mountain'].y], [2050, 1100]);
+  assert.deepEqual([byId['swamp-rock-mountain'].x, byId['swamp-rock-mountain'].y], [1850, 1900]);
   assert.deepEqual([byId['swamp-moss-cave'].x, byId['swamp-moss-cave'].y], [690, 1810]);
   const hub = ISLAND_02_CONFIG.interactions.islandHub;
-  assert.deepEqual([hub.x, hub.y], [650, 1320]);
-  assert.deepEqual([hub.approach.x, hub.approach.y], [650, 1520]);
-  assert.equal(hub.visualScale, 2.64);
+  assert.deepEqual([hub.x, hub.y], [2480, 1700]);
+  assert.deepEqual([hub.approach.x, hub.approach.y], [2480, 1900]);
+  assert.equal(hub.visualScale, 1.848);
   assert.ok(Math.hypot(hub.approach.x - hub.x, hub.approach.y - hub.y) < hub.activationRange);
 });
