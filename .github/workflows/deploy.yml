@@ -42,14 +42,14 @@ jobs:
         run: npm ci
       - name: Audit all dependencies
         run: npm audit --audit-level=low
-      - name: Run automated tests (manual only)
-        if: github.event_name == 'workflow_dispatch'
+      - name: Run automated tests
+        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
         run: npm test
-      - name: Install Chromium for browser smoke tests (manual only)
-        if: github.event_name == 'workflow_dispatch'
+      - name: Install Chromium for browser smoke tests
+        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
         run: npx playwright install --with-deps chromium
-      - name: Run responsive browser smoke tests (manual only)
-        if: github.event_name == 'workflow_dispatch'
+      - name: Run responsive browser smoke tests
+        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
         run: npm run test:e2e
       - name: Build application
         run: npm run build
