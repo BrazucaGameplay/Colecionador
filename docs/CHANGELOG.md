@@ -1,3 +1,9 @@
+## 2.22.12 — cria diretório para assets de áudio
+
+- Cria `public/assets/audio/` com arquivo `.gitkeep`, preservando o diretório no Git até a inclusão dos primeiros arquivos sonoros.
+- Nenhum áudio foi adicionado ou registrado no catálogo nesta alteração.
+- Versão PATCH: 2.22.11 → 2.22.12.
+
 ## 2.22.11 — fundação central de áudio híbrido
 
 - Adiciona AudioManager, AudioSettings e AudioUnlockController para centralizar reprodução, preferências e desbloqueio de áudio em navegadores móveis.
