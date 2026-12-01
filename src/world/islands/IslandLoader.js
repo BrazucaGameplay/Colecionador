@@ -38,6 +38,7 @@ export default class IslandLoader {
     };
     queueImage(config.assets.terrain.key, config.assets.terrain.path);
     if (config.assets.portal) queueImage(config.assets.portal.key, config.assets.portal.path);
+    for (const structure of config.assets.structures || []) queueImage(structure.key, structure.path);
     for (const tree of config.assets.trees) queueImage(tree.key, tree.path);
     const selection = resolveIslandAssetSelection(config);
     this.monsterDefinitions = selection.monsterDefinitions;

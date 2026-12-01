@@ -48,7 +48,8 @@ export default class WorldBootstrap {
     const validatedTreeIds = new Set(config.validatedTreeIds || config.treeLayout.map(item => item.id));
     const validatedTreeLayout = config.treeLayout.filter(definition => validatedTreeIds.has(definition.id))
       .map(definition => ({ ...definition, assetKey: config.treeKeyMap?.[definition.assetKey] || definition.assetKey }));
-    scene.worldObjects = scene.worldObjectManager.create(validatedTreeLayout);
+    const structureLayout = config.structureLayout || [];
+    scene.worldObjects = scene.worldObjectManager.create([...validatedTreeLayout, ...structureLayout]);
     // Troncos são estáticos: consolida a grade de bloqueio uma única vez após registrá-los.
     scene.navigation.rebuildBlockedGrid();
 

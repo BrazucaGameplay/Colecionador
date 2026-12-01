@@ -1,3 +1,10 @@
+# 2.24.9 — Integra estruturas e pontos de interesse do Pântano
+
+- Registra e carrega sob demanda seis assets WebP transparentes: moinho, torre do mago, forja, formação rochosa, caverna musgosa e fonte de potes.
+- Cria layout independente da ilha com profundidade vertical compartilhada e obstáculos compactos nas bases das estruturas.
+- Libera as texturas no ciclo de vida da ilha e amplia o prebuild para validar WebP, transparência, tamanho, IDs e posições.
+- Preserva o terreno, portal e assets originais enviados.
+
 # 2.24.8 — Corrige posição do portal dentro da ilha
 
 - Corrige a coordenada vertical do portal para (1330, 1000), dentro da faixa superior do terreno, após a captura Android mostrar a posição anterior no mar.
