@@ -39,6 +39,7 @@ export default class GameUI extends Phaser.Scene {
     this.scale.on('resize', this.handleResize, this);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, this.shutdown, this);
     this.refreshHud();
+    window.dispatchEvent(new CustomEvent('colecionador:game-ready'));
   }
 
   isUiPointer(x, y) {

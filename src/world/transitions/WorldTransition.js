@@ -16,6 +16,8 @@ export default class WorldTransition {
     if (!game.writeProgress?.() || !game.saveManager.save({ currentIslandId: islandId })) {
       this.transitioning = false; return false;
     }
+    game._islandTransitionPending = true;
+    game.showLoadingScreen?.('Preparando a próxima ilha...');
     game.registry.set('activeIslandId', islandId);
     game.scene.restart();
     return true;

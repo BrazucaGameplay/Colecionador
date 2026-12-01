@@ -32,6 +32,7 @@ export default class Game extends Phaser.Scene {
   async create() {
     this.initialized = false;
     this._shutdownRequested = false;
+    this._islandTransitionPending = false;
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, this.shutdown, this);
     // Preload e Game são cenas distintas. Reanexar os dados registrados ao contexto desta cena.
     attachPlayerSpriteRegistry(this);
@@ -52,7 +53,9 @@ export default class Game extends Phaser.Scene {
     this.activeIslandId = this.islandConfig.id;
     this.islandLoader = new IslandLoader(this);
     try {
-      await this.islandLoader.load(this.islandConfig);
+      await this.islandLoader.load(this.islandConfig, {
+        onProgress: (progress, message) => this.notifyLoadingProgress(progress, message)
+      });
     } catch (error) {
       this.islandLoader?.release();
       this.islandLoader = null;
@@ -94,7 +97,16 @@ export default class Game extends Phaser.Scene {
     this.itemInventory = new ItemInventoryManager({ items: this.savedProgress.inventoryItems, onChange: () => this.persistProgress() });
 
     this.worldBootstrap = new WorldBootstrap(this, { islandConfig: this.islandConfig });
-    const defaultSpawn = await this.worldBootstrap.initialize();
+    let defaultSpawn;
+    try {
+      defaultSpawn = await this.worldBootstrap.initialize({
+        onProgress: (progress, message) => this.notifyLoadingProgress(progress, message)
+      });
+    } catch (error) {
+      console.error('Não foi possível montar o mundo da ilha.', error);
+      window.dispatchEvent(new CustomEvent('colecionador:loading-error', { detail: { message: 'Falha ao preparar o mapa e suas estruturas. Recarregue o jogo.' } }));
+      return;
+    }
     if (this._shutdownRequested) return;
     const savedPosition = this.savedProgress.islandPositions?.[this.activeIslandId];
     const playerSpawn = savedPosition && Number.isFinite(savedPosition.x) && Number.isFinite(savedPosition.y)
@@ -242,7 +254,15 @@ export default class Game extends Phaser.Scene {
         }
       };
     }
-    window.dispatchEvent(new CustomEvent('colecionador:game-ready'));
+
+  }
+
+  showLoadingScreen(message = 'Carregando a próxima ilha...') {
+    window.dispatchEvent(new CustomEvent('colecionador:loading-show', { detail: { message } }));
+  }
+
+  notifyLoadingProgress(progress, message) {
+    window.dispatchEvent(new CustomEvent('colecionador:loading-progress', { detail: { progress, message } }));
   }
 
   tryInteractWithIslandHub(worldX, worldY) {
@@ -354,7 +374,7 @@ export default class Game extends Phaser.Scene {
     }
     this._shutdownRequested = true;
     this.initialized = false;
-    this.flushProgress();
+    if (!this._islandTransitionPending) this.flushProgress();
     this.audioManager?.destroy();
     this.audioManager = null;
     this.saveScheduler?.destroy();

@@ -36,25 +36,29 @@ test('portal do Pântano das Brumas fica na marcação amarela com aproximação
   assert.equal(ISLAND_02_CONFIG.assets.portal.key, 'island-02-stone-portal');
   assert.equal(ISLAND_02_CONFIG.world.width, 3072);
   assert.equal(ISLAND_02_CONFIG.world.height, 3072);
-  assert.equal(hub.x, 2480);
-  assert.equal(hub.y, 1700, 'portal deve ficar na marcação branca à direita');
-  assert.equal(hub.visualScale, 1.848, 'portal deve ser reduzido em 30%');
-  assert.equal(hub.approach.x, 2480);
-  assert.equal(hub.approach.y, 1900);
+  assert.equal(hub.x, 1672);
+  assert.equal(hub.y, 2372, 'portal deve ficar na posição definida no mapa do Pântano');
+  assert.equal(hub.visualScale, 1.1088, 'portal deve manter a escala visual atual');
+  assert.equal(hub.approach.x, 1672);
+  assert.equal(hub.approach.y, 2572);
   assert.ok(hub.x > 0 && hub.x < ISLAND_02_CONFIG.world.width);
   assert.ok(hub.y > 0 && hub.y < ISLAND_02_CONFIG.world.height);
   assert.ok(Math.hypot(hub.approach.x - hub.x, hub.approach.y - hub.y) < hub.activationRange);
 });
 
 
-test('Pântano das Brumas carrega somente montanha e caverna como pontos naturais', async () => {
+test('Pântano das Brumas registra os assets atuais de estruturas e seus pontos no layout', async () => {
   const { ISLAND_02_CONFIG } = await import('../src/world/islands/pantano-das-brumas/config.js');
   const expected = [
     ['island-02-rock-mountain', 'assets/world/islands/island-02/montanha_pedras_525.webp', 'swamp-rock-mountain'],
-    ['island-02-moss-cave', 'assets/world/islands/island-02/caverna_musgo_525.webp', 'swamp-moss-cave']
+    ['island-02-moss-cave', 'assets/world/islands/island-02/caverna_musgo_525.webp', 'swamp-moss-cave'],
+    ['island-02-demonic-portal', 'assets/world/islands/island-02/portal_cranio_525.webp', 'swamp-demonic-portal'],
+    ['island-02-dry-tree', 'assets/world/vegetation/arvore_seca_webp_384.webp', 'swamp-dry-tree'],
+    ['island-02-wizard-statue', 'assets/world/islands/island-02/estatua_hq_1024x1536.webp', 'swamp-wizard-statue']
   ];
-  assert.equal(ISLAND_02_CONFIG.assets.structures.length, 2);
-  assert.equal(ISLAND_02_CONFIG.structureLayout.length, 2);
+  assert.equal(ISLAND_02_CONFIG.assets.structures.length, 5);
+  assert.equal(ISLAND_02_CONFIG.structureLayout.length, 7);
+  assert.equal(ISLAND_02_CONFIG.structureLayout.filter(item => item.assetKey === 'island-02-dry-tree').length, 3);
   for (const [key, path, id] of expected) {
     assert.ok(ISLAND_02_CONFIG.assets.structures.some(asset => asset.key === key && asset.path === path));
     assert.ok(ISLAND_02_CONFIG.structureLayout.some(item => item.id === id && item.assetKey === key));
@@ -75,11 +79,11 @@ test('Pântano mantém as escalas naturais definidas para montanha e caverna', a
 test('Pântano posiciona montanha no antigo agrupamento de casas e portal na marcação amarela', async () => {
   const { ISLAND_02_CONFIG } = await import('../src/world/islands/pantano-das-brumas/config.js');
   const byId = Object.fromEntries(ISLAND_02_CONFIG.structureLayout.map(item => [item.id, item]));
-  assert.deepEqual([byId['swamp-rock-mountain'].x, byId['swamp-rock-mountain'].y], [1850, 1900]);
-  assert.deepEqual([byId['swamp-moss-cave'].x, byId['swamp-moss-cave'].y], [690, 1810]);
+  assert.deepEqual([byId['swamp-rock-mountain'].x, byId['swamp-rock-mountain'].y], [1616, 864]);
+  assert.deepEqual([byId['swamp-moss-cave'].x, byId['swamp-moss-cave'].y], [1960, 936]);
   const hub = ISLAND_02_CONFIG.interactions.islandHub;
-  assert.deepEqual([hub.x, hub.y], [2480, 1700]);
-  assert.deepEqual([hub.approach.x, hub.approach.y], [2480, 1900]);
-  assert.equal(hub.visualScale, 1.848);
+  assert.deepEqual([hub.x, hub.y], [1672, 2372]);
+  assert.deepEqual([hub.approach.x, hub.approach.y], [1672, 2572]);
+  assert.equal(hub.visualScale, 1.1088);
   assert.ok(Math.hypot(hub.approach.x - hub.x, hub.approach.y - hub.y) < hub.activationRange);
 });

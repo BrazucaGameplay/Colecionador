@@ -16,13 +16,15 @@ export default class LoadingScreen {
     this.imageIndex = -1;
     this.rotationTimer = null;
     this.onProgress = event => this.setProgress(event.detail?.progress ?? 0, event.detail?.message);
+    this.onShow = event => this.show(event.detail?.message);
     this.onReady = () => this.hide();
     this.onError = event => this.showLoadError(event.detail?.message);
+    window.addEventListener('colecionador:loading-show', this.onShow);
     window.addEventListener('colecionador:loading-progress', this.onProgress);
     window.addEventListener('colecionador:loading-error', this.onError);
-    window.addEventListener('colecionador:game-ready', this.onReady, { once: true });
+    window.addEventListener('colecionador:game-ready', this.onReady);
     this.showNextImage();
-    if (this.images.length > 1) this.rotationTimer = window.setInterval(() => this.showNextImage(), 2000);
+    this.startRotation();
   }
   showNextImage() {
     if (!this.images.length || !this.art) return;
@@ -42,6 +44,18 @@ export default class LoadingScreen {
     };
     probe.src = src;
   }
+  startRotation() {
+    if (this.images.length > 1 && this.rotationTimer === null) {
+      this.rotationTimer = window.setInterval(() => this.showNextImage(), 2000);
+    }
+  }
+  show(message = 'Carregando a ilha...') {
+    if (!this.root) return;
+    this.root.removeAttribute('data-loading-error');
+    this.root.classList.remove('is-hidden');
+    this.setProgress(0, message);
+    this.startRotation();
+  }
   showFallback() { this.art?.classList.remove('is-visible'); if (this.hint) this.hint.textContent = 'Preparando o mundo para sua aventura'; }
   setProgress(progress, message) {
     const value = Math.max(0, Math.min(100, Math.round(progress * 100)));
@@ -51,17 +65,15 @@ export default class LoadingScreen {
     if (this.hint && !message) this.hint.textContent = value < 100 ? 'Carregando recursos do mundo' : 'Finalizando...';
   }
   showLoadError(message) {
-    if (this.message) this.message.textContent = 'Falha ao carregar a interface';
+    if (this.message) this.message.textContent = 'Falha ao preparar o jogo';
     if (this.hint) this.hint.textContent = (message || 'Verifique sua conexão e recarregue a página').slice(0, 140);
     if (this.root) this.root.setAttribute('data-loading-error', 'true');
-    if (this.rotationTimer) window.clearInterval(this.rotationTimer);
+    if (this.rotationTimer) { window.clearInterval(this.rotationTimer); this.rotationTimer = null; }
   }
   hide() {
     if (!this.root) return;
     this.setProgress(1, 'Aventura pronta');
     this.root.classList.add('is-hidden');
-    if (this.rotationTimer) window.clearInterval(this.rotationTimer);
-    window.removeEventListener('colecionador:loading-progress', this.onProgress);
-    window.removeEventListener('colecionador:loading-error', this.onError);
+    if (this.rotationTimer) { window.clearInterval(this.rotationTimer); this.rotationTimer = null; }
   }
 }

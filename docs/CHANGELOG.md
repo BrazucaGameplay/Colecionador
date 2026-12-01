@@ -1,3 +1,21 @@
+# 2.24.27 — Corrige vulnerabilidade transitiva do pacote tar (01/12/2026)
+
+- Atualiza a dependência transitiva `tar` para 8.0.4 por override explícito, corrigindo GHSA-25mm-r35j-6hgm.
+- Atualiza package-lock.json e remove a dependência yallist que deixou de ser necessária pelo tar 8.
+- Ajusta o workflow de PR para executar testes Node e smoke tests responsivos do Chromium, além de instalação, auditoria e build.
+- Atualiza testes que estavam defasados em relação às coordenadas/estruturas atuais do Pântano e completa o mock de imagem do WorldObjectManager.
+- Mantém Capacitor 8; a atualização não força uma migração de versão principal do Capacitor.
+- Versão PATCH: 2.24.26 → 2.24.27.
+
+# 2.24.26 — Tela de carregamento durante a troca de ilhas (01/12/2026)
+
+- A tela de carregamento existente reaparece antes do reinício da cena ao trocar de ilha.
+- O progresso acompanha o carregamento de terreno, estruturas, árvores, recursos de monstros/áudio, máscara caminhável, colisões e montagem do mundo.
+- A tela só é ocultada quando a interface da nova ilha está pronta.
+- O shutdown da ilha anterior não sobrescreve o ID da ilha de destino salvo para a transição.
+- Adicionado teste de regressão para garantir que a tela seja acionada antes do reinício e que o destino permaneça salvo.
+- Versão PATCH: 2.24.25 → 2.24.26.
+
 # 2.24.25 — Reduz estátua HQ do Pântano em mais 20%
 
 - Reduz a altura-alvo da estátua de 1176 para 941 (aproximadamente 20%), mantendo a posição (1454, 1488) e o mesmo arquivo de imagem.

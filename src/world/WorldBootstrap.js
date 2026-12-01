@@ -23,7 +23,7 @@ export default class WorldBootstrap {
     this.initialized = false;
   }
 
-  async initialize() {
+  async initialize({ onProgress } = {}) {
     const scene = this.scene;
     if (this.initialized) throw new Error('WorldBootstrap já foi inicializado.');
 
@@ -33,10 +33,13 @@ export default class WorldBootstrap {
     scene.worldHeight = config.world.height || ISLAND_DIAMETER;
     scene.navigation = new WorldNavigation(scene.worldWidth, scene.worldHeight);
 
+    onProgress?.(0.71, 'Montando o terreno da ilha...');
     createOceanBackground(scene, config.shape || ISLAND_SHAPE);
     createGround(scene, config.assets.terrain.key);
     scene.islandPortal = createIslandPortal(scene, config);
+    onProgress?.(0.76, 'Preparando áreas caminháveis...');
     await createIslandWalkableMask(scene, config);
+    onProgress?.(0.87, 'Instalando árvores e estruturas...');
 
     scene.depthManager = new WorldDepthManager();
     scene.collisionManager = new WorldCollisionManager(scene.navigation);
@@ -52,7 +55,9 @@ export default class WorldBootstrap {
     scene.worldObjects = scene.worldObjectManager.create([...validatedTreeLayout, ...structureLayout]);
     // Troncos são estáticos: consolida a grade de bloqueio uma única vez após registrá-los.
     scene.navigation.rebuildBlockedGrid();
+    onProgress?.(0.96, 'Finalizando colisões e navegação...');
 
+    onProgress?.(0.99, 'Preparando ponto de entrada...');
     const spawn = scene.navigation.findNearestWalkablePoint(
       config.spawn?.x ?? scene.worldWidth / 2,
       config.spawn?.y ?? scene.worldHeight / 2

@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão desta branch:** 2.24.25 (estátua HQ reduzida em mais 20%)  
-**Atualizado em:** 01/12/2026 — altura-alvo da estátua HQ reduzida mais 20%, de 1176 para 941; posição e portal preservados.
+**Versão desta branch:** 2.24.27 (tela de carregamento durante a troca de ilhas e correção de segurança do tar)  
+**Atualizado em:** 01/12/2026 — inclui atualização da dependência transitiva tar para 8.0.4 (GHSA-25mm-r35j-6hgm); o workflow de PR agora inclui testes Node e smoke tests responsivos do Chromium. Na primeira execução desta branch, npm ci e auditoria passaram; 265/270 testes passaram e cinco testes preexistentes defasados foram corrigidos no branch. A nova execução, os smoke tests, o build e a validação Android ainda estão pendentes.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -28,7 +28,7 @@
 - **Implementado:** terreno, vegetação, somente as espécies de monstros usadas nos spawns e áudio comum/regional necessário são carregados sob demanda e liberados no shutdown. Protagonista, UI e oceano permanecem compartilhados.
 - **Impacto esperado:** evita manter texturas de terrenos, vegetação, monstros e ambientes de ilhas inativas na memória. O terreno 3072 × 3072 do Pântano ocupa aproximadamente 36 MiB quando decodificado como textura RGBA; as cinco estruturas visuais e o portal funcional acrescentam cinco texturas WebP de uso exclusivo da Ilha 2, além dos arquivos WebP e das estruturas temporárias da máscara de navegação. FPS não deve sofrer atualização adicional por ilha inativa, pois ela não instancia entidades nem executa IA. Medição de memória/FPS e validação de toque continuam pendentes no Android.
 - **Implementado:** save registra a ilha atual e a posição de retorno por ilha.
-- **Parcial:** `WorldTransition` valida o destino, salva a posição da ilha atual e reinicia a cena `Game`, que libera os recursos exclusivos no shutdown antes de reconstruir o mundo. A ida e o retorno entre as duas ilhas estão configurados pelo painel; ainda faltam conexões genéricas por IDs e efeito visual de transição. A viagem completa, o toque no Android e a medição de memória/FPS permanecem pendentes.
+- **Implementado:** `WorldTransition` valida o destino, salva a posição da ilha atual, exibe a tela de carregamento e reinicia a cena `Game`, que libera os recursos exclusivos da ilha anterior antes de carregar a configuração ativa. A ida e o retorno entre as duas ilhas estão configurados pelo painel. **Pendente:** validação ponta a ponta no Android e medição de memória/FPS.
 - **Parcial:** a persistência por ilha cobre a posição de retorno. O estado individual de conteúdo — por exemplo, monstros derrotados, baús e objetos coletados — ainda não foi implementado.
 
 ## 3. Gameplay
