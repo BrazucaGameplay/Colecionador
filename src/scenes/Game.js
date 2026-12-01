@@ -10,6 +10,7 @@ import { getIslandDefinition } from '../world/islands/IslandCatalog.js';
 import WorldTransition from '../world/transitions/WorldTransition.js';
 import { SAVE_KEY } from '../core/config/index.js';
 import WorldBootstrap from '../world/WorldBootstrap.js';
+import IslandLayoutEditor from '../world/IslandLayoutEditor.js';
 import CameraController from '../systems/camera/CameraController.js';
 import SaveManager from '../systems/persistence/SaveManager.js';
 import DebouncedSaveScheduler from '../systems/persistence/DebouncedSaveScheduler.js';
@@ -96,6 +97,9 @@ export default class Game extends Phaser.Scene {
     this.worldBootstrap = new WorldBootstrap(this, { islandConfig: this.islandConfig });
     const defaultSpawn = await this.worldBootstrap.initialize();
     if (this._shutdownRequested) return;
+    if (new URLSearchParams(window.location.search).get('layoutEditor') === '1' && this.activeIslandId === 'island-02') {
+      this.layoutEditor = new IslandLayoutEditor(this);
+    }
     const savedPosition = this.savedProgress.islandPositions?.[this.activeIslandId];
     const playerSpawn = savedPosition && Number.isFinite(savedPosition.x) && Number.isFinite(savedPosition.y)
       ? (this.navigation.findNearestWalkablePoint(savedPosition.x, savedPosition.y) || defaultSpawn)
@@ -365,6 +369,8 @@ export default class Game extends Phaser.Scene {
     this.game.events.off(Phaser.Core.Events.PAUSE, this._flushOnNativePause);
 
     if (this.scene.isActive('GameUI')) this.scene.stop('GameUI');
+    this.layoutEditor?.destroy();
+    this.layoutEditor = null;
     this.cameraController?.destroy();
     this.cameraController = null;
     this.camera = null;
