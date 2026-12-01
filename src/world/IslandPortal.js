@@ -1,21 +1,18 @@
 /**
- * Cria a representação visual do ponto de viagem da ilha, quando configurado.
- * O portal é um elemento leve da cena e é destruído junto com o WorldBootstrap.
+ * Renderiza o asset visual do portal regional.
+ * A interação usa a mesma definição islandHub e é tratada pelo fluxo de toque
+ * existente em Game.tryInteractWithIslandHub, que abre o painel de destinos.
  */
 export function createIslandPortal(scene, config) {
   const definition = config?.interactions?.islandHub;
-  if (definition?.type !== 'portal') return null;
+  const asset = config?.assets?.portal;
+  if (definition?.type !== 'portal' || !asset?.key) return null;
+  if (!scene.textures.exists(asset.key)) {
+    throw new Error('Textura do portal da ilha não foi carregada: ' + asset.key);
+  }
 
-  const width = Math.max(48, Number(definition.visualWidth) || 112);
-  const height = Math.max(72, Number(definition.visualHeight) || 164);
-  const container = scene.add.container(definition.x, definition.y).setDepth(definition.y * 100 + 10);
-  const aura = scene.add.ellipse(0, 0, width * 1.55, height * 1.3, 0x22d3ee, 0.12);
-  aura.setStrokeStyle(5, 0x67e8f9, 0.5);
-  const frame = scene.add.ellipse(0, 0, width, height, 0x0f172a, 0.94);
-  frame.setStrokeStyle(7, 0x5eead4, 0.95);
-  const core = scene.add.ellipse(0, 0, width * 0.66, height * 0.82, 0x164e63, 0.88);
-  core.setStrokeStyle(2, 0xa5f3fc, 0.9);
-  const light = scene.add.ellipse(0, 0, width * 0.28, height * 0.58, 0x67e8f9, 0.24);
-  container.add([aura, frame, core, light]);
-  return container;
+  return scene.add.image(definition.x, definition.y, asset.key)
+    .setOrigin(0.5, 1)
+    .setScale(Number(definition.visualScale) || 0.55)
+    .setDepth(definition.y * 100 + 10);
 }
