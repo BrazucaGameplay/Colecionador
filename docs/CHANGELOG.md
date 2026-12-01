@@ -5,7 +5,7 @@
 - Adapta a câmera do mundo e a câmera do HUD à escala física sem alterar a área lógica visível.
 - Converte os pontos de toque, arraste e pinça para coordenadas físicas antes das operações de câmera e navegação.
 - Aplicação global para todas as ilhas; nenhum terreno ou outro asset foi redimensionado ou recomprimido.
-- Testes e build não executados por solicitação do usuário; validação visual e de gestos no Android pendente.
+- Testes Node e smoke tests Chromium não executados por solicitação do usuário; `npm ci`, auditoria de dependências e build de produção passaram no CI do PR. Validação visual e de gestos no Android pendente.
 - Versão PATCH: 2.24.27 → 2.24.28.
 
 # 2.24.27 — Corrige vulnerabilidade transitiva do pacote tar (01/12/2026)

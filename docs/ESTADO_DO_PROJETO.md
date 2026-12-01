@@ -4,7 +4,7 @@
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
 **Versão desta branch:** 2.24.28 (renderização HiDPI global com limite de DPR 2)  
-**Atualizado em:** 01/12/2026 — o canvas usa a densidade física da tela (DPR limitado a 2), com câmeras e entrada por toque convertidas entre pixels lógicos e físicos. Testes e build não foram executados nesta alteração por solicitação do usuário; validação visual e de gestos no Android pendente.
+**Atualizado em:** 01/12/2026 — o canvas usa a densidade física da tela (DPR limitado a 2), com câmeras e entrada por toque convertidas entre pixels lógicos e físicos. Testes automatizados e smoke tests não foram executados por solicitação do usuário. No CI do PR atual, instalação, auditoria de dependências e build de produção passaram; validação visual e de gestos no Android pendente.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
