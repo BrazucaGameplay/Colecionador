@@ -45,3 +45,22 @@ test('portal do Pântano das Brumas possui ponto de retorno próximo ao spawn', 
   assert.ok(hub.y > 0 && hub.y < ISLAND_02_CONFIG.world.height);
   assert.ok(Math.hypot(hub.approach.x - hub.x, hub.approach.y - hub.y) < hub.activationRange);
 });
+
+test('Pântano das Brumas registra e instancia os seis assets decorativos enviados', async () => {
+  const { ISLAND_02_CONFIG } = await import('../src/world/islands/pantano-das-brumas/config.js');
+  const expected = [
+    ['island-02-watermill', 'assets/world/islands/island-02/casa_moinho_525.webp', 'swamp-watermill'],
+    ['island-02-wizard-tower', 'assets/world/islands/island-02/casa_torre_mago_525.webp', 'swamp-wizard-tower'],
+    ['island-02-forge', 'assets/world/islands/island-02/forja_525.webp', 'swamp-forge'],
+    ['island-02-rock-mountain', 'assets/world/islands/island-02/montanha_pedras_525.webp', 'swamp-rock-mountain'],
+    ['island-02-moss-cave', 'assets/world/islands/island-02/caverna_musgo_525.webp', 'swamp-moss-cave'],
+    ['island-02-pots-fountain', 'assets/world/islands/island-02/fonte_potes_525.webp', 'swamp-pots-fountain']
+  ];
+  assert.equal(ISLAND_02_CONFIG.assets.structures.length, expected.length);
+  assert.equal(ISLAND_02_CONFIG.structureLayout.length, expected.length);
+  for (const [key, path, id] of expected) {
+    assert.ok(ISLAND_02_CONFIG.assets.structures.some(asset => asset.key === key && asset.path === path));
+    assert.ok(ISLAND_02_CONFIG.structureLayout.some(item => item.id === id && item.assetKey === key));
+  }
+  assert.equal(new Set(ISLAND_02_CONFIG.structureLayout.map(item => item.id)).size, expected.length);
+});
