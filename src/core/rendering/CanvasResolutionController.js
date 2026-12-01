@@ -25,6 +25,9 @@ export default class CanvasResolutionController {
     }
     this.game = game;
     this.started = false;
+    this.inputManager = game.input || null;
+    this.originalTransformPointer = this.inputManager?.transformPointer || null;
+    this.transformedPointer = null;
   }
 
   start() {
@@ -32,6 +35,15 @@ export default class CanvasResolutionController {
     this.started = true;
     this.game.scale.on('resize', this.handleResize, this);
     this.game.events.once('destroy', this.destroy, this);
+    if (this.inputManager && this.originalTransformPointer) {
+      this.transformedPointer = (pointer, ...args) => {
+        this.originalTransformPointer.call(this.inputManager, pointer, ...args);
+        const ratio = getRenderPixelRatio();
+        pointer.position.x *= ratio;
+        pointer.position.y *= ratio;
+      };
+      this.inputManager.transformPointer = this.transformedPointer;
+    }
     globalThis.window?.addEventListener?.('resize', this.handleWindowResize, { passive: true });
     this.apply();
     return this;
@@ -68,8 +80,14 @@ export default class CanvasResolutionController {
     if (!this.game) return;
     this.game.scale.off('resize', this.handleResize, this);
     this.game.events.off('destroy', this.destroy, this);
+    if (this.inputManager?.transformPointer === this.transformedPointer) {
+      this.inputManager.transformPointer = this.originalTransformPointer;
+    }
     globalThis.window?.removeEventListener?.('resize', this.handleWindowResize);
     this.started = false;
+    this.inputManager = null;
+    this.originalTransformPointer = null;
+    this.transformedPointer = null;
     this.game = null;
   }
 }
