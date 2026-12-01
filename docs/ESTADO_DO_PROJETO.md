@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão desta branch:** 2.22.9 (zoom mínimo e inicial da câmera em 0,18x)  
-**Atualizado em:** 30/11/2026 — zoom mínimo e inicial ajustados para 0,18x; publicação acionada; testes não executados e validação Android pendente.
+**Versão desta branch:** 2.22.10 (oculta ícones de habilidade durante painéis modais; zoom mínimo/inicial 0,18x)  
+**Atualizado em:** 01/12/2026 — corrigida sobreposição dos ícones de habilidade sobre painéis modais; controles são restaurados ao fechar o painel. Testes não executados; publicação pendente.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
