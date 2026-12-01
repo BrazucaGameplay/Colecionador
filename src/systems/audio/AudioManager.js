@@ -55,9 +55,16 @@ export default class AudioManager {
   }
 
   getDesiredMusic() {
-    if (this.inBossFight) return MUSIC_TRACKS.boss;
-    if (this.inCombat) return MUSIC_TRACKS.combat;
-    return this.regionId ? MUSIC_TRACKS.regions[this.regionId] || null : null;
+    if (this.inBossFight) {
+      const track = MUSIC_TRACKS.boss;
+      return track ? { ...track, id: track.id || 'boss' } : null;
+    }
+    if (this.inCombat) {
+      const track = MUSIC_TRACKS.combat;
+      return track ? { ...track, id: track.id || 'combat' } : null;
+    }
+    const track = this.regionId ? MUSIC_TRACKS.regions[this.regionId] || null : null;
+    return track ? { ...track, id: track.id || this.regionId } : null;
   }
 
   syncMusic() {
@@ -65,6 +72,7 @@ export default class AudioManager {
     const id = track?.id || null;
     if (id === this.currentMusicId) return;
     this.stopMusic();
+    this.currentMusicId = id;
     if (!track?.key || !this.sound?.game?.cache?.audio?.exists(track.key)) return;
     const volume = this.settings.getEffectiveVolume('music', track.volume ?? 1);
     if (volume <= 0) { this.currentMusicId = id; return; }
