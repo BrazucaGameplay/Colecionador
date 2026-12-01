@@ -17,3 +17,11 @@ test('somente ilhas disponíveis possuem configuração carregável', () => {
   assert.equal(isIslandAvailable('island-01'), true);
   assert.equal(isIslandAvailable('future-islands'), false);
 });
+
+
+test('ponto de aproximação da Árvore Ancestral fica dentro do alcance de interação', async () => {
+  const { ISLAND_01_CONFIG } = await import('../src/world/islands/floresta-dos-novatos/config.js');
+  const hub = ISLAND_01_CONFIG.interactions.islandHub;
+  const distance = Math.hypot(hub.approach.x - hub.x, hub.approach.y - hub.y);
+  assert.ok(distance < hub.activationRange);
+});
