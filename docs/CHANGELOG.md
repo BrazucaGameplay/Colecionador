@@ -4,6 +4,7 @@
 - O progresso acompanha o carregamento de terreno, estruturas, árvores, recursos de monstros/áudio, máscara caminhável, colisões e montagem do mundo.
 - A tela só é ocultada quando a interface da nova ilha está pronta.
 - O shutdown da ilha anterior não sobrescreve o ID da ilha de destino salvo para a transição.
+- Atualiza a dependência transitiva `tar` de 7.5.23 para 7.5.24 após alerta de segurança identificado na auditoria do CI, mantendo a faixa compatível da Capacitor CLI.
 - Adicionado teste de regressão para garantir que a tela seja acionada antes do reinício e que o destino permaneça salvo.
 - Versão PATCH: 2.24.25 → 2.24.26.
 
