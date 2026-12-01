@@ -25,11 +25,14 @@ export default class AudioManager {
     this.inBossFight = false;
     this.currentMusicId = null;
     this.currentMusic = null;
+    this.currentAmbientId = null;
+    this.currentAmbient = null;
     this.currentLoopEffect = null;
     this.currentLoopEffectId = null;
     this.disposed = false;
     this.unsubscribeSettings = this.settings.subscribe(() => {
       this.applyMusicVolume();
+      this.applyAmbientVolume();
       this.applyLoopEffectVolume();
     });
   }
@@ -44,6 +47,7 @@ export default class AudioManager {
 
   setRegion(regionId) {
     this.regionId = typeof regionId === 'string' ? regionId : null;
+    this.syncAmbient();
     this.syncMusic();
   }
 
@@ -60,16 +64,13 @@ export default class AudioManager {
   }
 
   getDesiredMusic() {
-    if (this.inBossFight) {
-      const track = MUSIC_TRACKS.boss;
-      return track ? { ...track, id: track.id || 'boss' } : null;
+    if (this.inBossFight && MUSIC_TRACKS.boss) {
+      return { ...MUSIC_TRACKS.boss, id: MUSIC_TRACKS.boss.id || 'boss' };
     }
-    if (this.inCombat) {
-      const track = MUSIC_TRACKS.combat;
-      return track ? { ...track, id: track.id || 'combat' } : null;
+    if (this.inCombat && MUSIC_TRACKS.combat) {
+      return { ...MUSIC_TRACKS.combat, id: MUSIC_TRACKS.combat.id || 'combat' };
     }
-    const track = this.regionId ? MUSIC_TRACKS.regions[this.regionId] || null : null;
-    return track ? { ...track, id: track.id || this.regionId } : null;
+    return null;
   }
 
   syncMusic() {
@@ -84,6 +85,40 @@ export default class AudioManager {
     this.currentMusic = this.sound.add(track.key, { loop: track.loop !== false, volume });
     this.currentMusicId = id;
     this.currentMusic.play();
+  }
+
+  syncAmbient() {
+    const track = this.regionId ? MUSIC_TRACKS.regions[this.regionId] || null : null;
+    const id = track?.id || (track ? this.regionId : null);
+    if (id === this.currentAmbientId) return;
+    this.stopAmbient();
+    this.currentAmbientId = id;
+    if (!track?.key || !this.sound?.game?.cache?.audio?.exists(track.key)) return;
+    const volume = this.settings.getEffectiveVolume('music', track.volume ?? 1);
+    if (volume <= 0) return;
+    this.currentAmbient = this.sound.add(track.key, { loop: track.loop !== false, volume });
+    this.currentAmbientId = id;
+    this.currentAmbient.play();
+  }
+
+  applyAmbientVolume() {
+    if (!this.currentAmbient) return;
+    const track = this.regionId ? MUSIC_TRACKS.regions[this.regionId] || null : null;
+    const volume = track
+      ? this.settings.getEffectiveVolume('music', track.volume ?? 1)
+      : 0;
+    this.currentAmbient.setVolume(volume);
+    if (volume <= 0 && this.currentAmbient.isPlaying) this.currentAmbient.pause();
+    else if (volume > 0 && this.currentAmbient.isPaused) this.currentAmbient.resume();
+  }
+
+  stopAmbient() {
+    if (this.currentAmbient) {
+      this.currentAmbient.stop();
+      this.currentAmbient.destroy();
+    }
+    this.currentAmbient = null;
+    this.currentAmbientId = null;
   }
 
   setLoopEffect(id, active) {
@@ -157,6 +192,7 @@ export default class AudioManager {
   destroy() {
     if (this.disposed) return;
     this.disposed = true;
+    this.stopAmbient();
     this.stopMusic();
     this.stopLoopEffect();
     this.unsubscribeSettings?.();

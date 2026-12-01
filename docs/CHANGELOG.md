@@ -1,3 +1,10 @@
+## 2.22.15 — mantém o ambiente da ilha continuamente
+
+- Separa o loop de ambiente regional das trilhas de combate, mantendo a floresta audível durante corrida, combate e abertura dos painéis.
+- O ambiente continua respeitando o volume e o silenciamento do canal Música e é liberado no encerramento da cena.
+- Adiciona testes de regressão para continuidade do loop e controle de volume.
+- Versão PATCH: 2.22.14 → 2.22.15.
+
 ## 2.22.14 — integra ambiente sonoro da floresta
 
 - Registra `floresta_ambiente_loop_6s_mobile.ogg` no catálogo de áudio como ambiente regional da ilha-01.

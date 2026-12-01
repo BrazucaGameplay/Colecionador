@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão desta branch:** 2.22.14 (ambiente de floresta integrado à região ilha-01; zoom mínimo/inicial 0,18x)  
-**Atualizado em:** 30/11/2026 — ambiente de floresta integrado à região ilha-01.
+**Versão desta branch:** 2.22.15 (ambiente de floresta contínuo durante gameplay e painéis; zoom mínimo/inicial 0,18x)  
+**Atualizado em:** 01/12/2026 — ambiente de floresta contínuo durante gameplay e painéis.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -39,10 +39,10 @@
 ## 4. Áudio
 
 - **Implementado:** fundação central em `src/systems/audio/` com `AudioManager`, `AudioSettings` e `AudioUnlockController`; configurações independentes de volume geral, música, efeitos e interface são persistidas em `localStorage`.
-- **Implementado:** catálogo central em `src/data/audio/` e carregamento preparado no Preload. O modelo híbrido prioriza trilha de Boss, depois combate e, fora de combate, música da região.
+- **Implementado:** catálogo central em `src/data/audio/` e carregamento preparado no Preload. O ambiente regional roda em loop independente das trilhas de combate; trilhas de Boss e combate podem tocar em camada separada.
 - **Implementado:** painel ÁUDIO acessível pelo Menu, com controles de volume e silenciamento.
 - **Implementado:** efeito em loop `player.footsteps`, usando `corrida_floresta_loop_mobile.ogg`; toca enquanto o jogador se move e para ao interromper o movimento ou morrer. O volume segue o canal de efeitos.
-- **Implementado:** ambiente `floresta_ambiente_loop_6s_mobile.ogg` registrado como trilha regional de `island-01`; reproduz em loop fora de combate, com volume-base 45% no canal Música.
+- **Implementado:** ambiente `floresta_ambiente_loop_6s_mobile.ogg` registrado para `island-01`; reproduz continuamente em loop durante exploração, corrida, combate e enquanto os painéis HTML estão abertos, com volume-base 45% no canal Música. O loop é liberado no shutdown da cena.
 
 ## 5. Arquitetura
 
