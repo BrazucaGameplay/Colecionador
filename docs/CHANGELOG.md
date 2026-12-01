@@ -1,3 +1,11 @@
+# 2.24.14 — Reduz portal e aproxima montanha da borda superior
+
+- Reduz a escala visual do portal em mais 30%: 1,848 → 1,2936, mantendo sua posição, área de interação e ponto de aproximação.
+- Desloca a âncora da base da montanha de (1850, 1900) para (1850, 1450), aproximando toda a formação rochosa da borda superior sem alterar sua altura visual de 1200 nem a colisão relativa à base.
+- Incrementa a versão regional para invalidar o cache do navegador.
+- Testes manuais não executados, conforme solicitado; validação automatizada ficará a cargo do CI do pull request.
+- Versão PATCH: 2.24.13 → 2.24.14.
+
 # 2.24.13 — Ajusta montanha para caber no terreno e reposiciona portal
 
 - Move a montanha rochosa para a região superior direita, deslocando sua âncora para dentro do terreno (1850, 1900), preservando a altura visual de 1200. Como o asset usa âncora na base, o deslocamento da base para baixo/interno mantém o topo integralmente sobre a ilha.
