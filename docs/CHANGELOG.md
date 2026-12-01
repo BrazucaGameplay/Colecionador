@@ -1,3 +1,12 @@
+# 2.24.18 — Aplica layout final do Pântano das Brumas
+
+- Grava as seis posições aprovadas pelo usuário: montanha (1616, 864), caverna (1960, 936), portal de pedra (1672, 2372), portal demoníaco (464, 1369), árvore seca (669, 1188) e estátua de mago (1454, 1488).
+- Mantém as áreas de colisão da montanha e da caverna vinculadas às respectivas âncoras; atualiza o ponto de interação e a aproximação do portal de pedra para acompanhar sua nova posição.
+- Remove o editor temporário de posicionamento e sua ativação por parâmetro de URL após consolidar o layout.
+- Incrementa a versão regional para invalidar o cache dos assets do Pântano.
+- Validação Android real permanece pendente após publicação.
+- Versão PATCH: 2.24.17 → 2.24.18.
+
 # 2.24.17 — Adiciona três assets e editor para seis objetos do Pântano
 
 - Carrega portal demoníaco, árvore seca e estátua de mago a partir dos arquivos existentes no repositório.
