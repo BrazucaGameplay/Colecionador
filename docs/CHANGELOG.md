@@ -1,3 +1,10 @@
+## 2.22.12 — adiciona áudio de passos na floresta
+
+- Inclui o loop final otimizado para mobile em `public/assets/audio/corrida_floresta_loop_mobile.ogg`.
+- Registra o efeito no catálogo e reproduz em loop somente enquanto o personagem está se movimentando; interrompe ao parar ou morrer.
+- O volume respeita os controles de efeitos e o ciclo de vida da cena.
+- Versão PATCH: 2.22.11 → 2.22.12.
+
 ## 2.22.11 — fundação central de áudio híbrido
 
 - Adiciona AudioManager, AudioSettings e AudioUnlockController para centralizar reprodução, preferências e desbloqueio de áudio em navegadores móveis.

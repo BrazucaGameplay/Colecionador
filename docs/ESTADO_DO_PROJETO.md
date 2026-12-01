@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão desta branch:** 2.22.11 (fundação de áudio híbrido; zoom mínimo/inicial 0,18x)  
-**Atualizado em:** 01/12/2026 — fundação de áudio híbrido integrada à main; catálogo ainda sem arquivos sonoros finais. Publicação pendente.
+**Versão desta branch:** 2.22.12 (áudio de passos integrado; zoom mínimo/inicial 0,18x)  
+**Atualizado em:** 01/12/2026 — loop de passos da floresta integrado ao movimento do jogador; publicação pendente.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -41,7 +41,7 @@
 - **Implementado:** fundação central em `src/systems/audio/` com `AudioManager`, `AudioSettings` e `AudioUnlockController`; configurações independentes de volume geral, música, efeitos e interface são persistidas em `localStorage`.
 - **Implementado:** catálogo central em `src/data/audio/` e carregamento preparado no Preload. O modelo híbrido prioriza trilha de Boss, depois combate e, fora de combate, música da região.
 - **Implementado:** painel ÁUDIO acessível pelo Menu, com controles de volume e silenciamento.
-- **Pendente:** inserir arquivos finais em `public/assets/audio/` e registrar suas chaves no catálogo. Nenhuma música ou efeito sonoro foi incluído nesta fundação.
+- **Implementado:** efeito em loop `player.footsteps`, usando `corrida_floresta_loop_mobile.ogg`; toca enquanto o jogador se move e para ao interromper o movimento ou morrer. O volume segue o canal de efeitos.
 
 ## 5. Arquitetura
 

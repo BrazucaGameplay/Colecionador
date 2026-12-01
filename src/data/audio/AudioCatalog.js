@@ -5,7 +5,9 @@
  * key precisa ser único no cache do Phaser. Nenhum arquivo provisório é
  * carregado: o catálogo começa vazio até receber assets aprovados.
  */
-export const AUDIO_ASSETS = Object.freeze([]);
+export const AUDIO_ASSETS = Object.freeze([
+  { key: 'sfx-player-footsteps-forest', path: 'corrida_floresta_loop_mobile.ogg', type: 'audio' }
+]);
 
 export const MUSIC_TRACKS = Object.freeze({
   regions: Object.freeze({
@@ -16,5 +18,5 @@ export const MUSIC_TRACKS = Object.freeze({
 });
 
 export const SOUND_EFFECTS = Object.freeze({
-  // 'ui.confirm': { key: 'sfx-ui-confirm', group: 'ui' }
+  'player.footsteps': { key: 'sfx-player-footsteps-forest', group: 'effects', volume: 0.7 }
 });

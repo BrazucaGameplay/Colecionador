@@ -25,8 +25,13 @@ export default class AudioManager {
     this.inBossFight = false;
     this.currentMusicId = null;
     this.currentMusic = null;
+    this.currentLoopEffect = null;
+    this.currentLoopEffectId = null;
     this.disposed = false;
-    this.unsubscribeSettings = this.settings.subscribe(() => this.applyMusicVolume());
+    this.unsubscribeSettings = this.settings.subscribe(() => {
+      this.applyMusicVolume();
+      this.applyLoopEffectVolume();
+    });
   }
 
   static queueAssets(loader, baseUrl = import.meta.env?.BASE_URL ?? '/') {
@@ -81,6 +86,44 @@ export default class AudioManager {
     this.currentMusic.play();
   }
 
+  setLoopEffect(id, active) {
+    if (this.disposed) return false;
+    const effect = active ? SOUND_EFFECTS[id] : null;
+    if (!effect?.key || !this.sound?.game?.cache?.audio?.exists(effect.key)) {
+      this.stopLoopEffect();
+      return false;
+    }
+    if (this.currentLoopEffectId === id && this.currentLoopEffect?.isPlaying) return true;
+    this.stopLoopEffect();
+    const group = effect.group || 'effects';
+    const volume = this.settings.getEffectiveVolume(group, effect.volume ?? 1);
+    if (volume <= 0) return false;
+    this.currentLoopEffect = this.sound.add(effect.key, { loop: true, volume });
+    this.currentLoopEffectId = id;
+    this.currentLoopEffect.play();
+    return true;
+  }
+
+  applyLoopEffectVolume() {
+    if (!this.currentLoopEffect || !this.currentLoopEffectId) return;
+    const effect = SOUND_EFFECTS[this.currentLoopEffectId];
+    const volume = effect
+      ? this.settings.getEffectiveVolume(effect.group || 'effects', effect.volume ?? 1)
+      : 0;
+    this.currentLoopEffect.setVolume(volume);
+    if (volume <= 0 && this.currentLoopEffect.isPlaying) this.currentLoopEffect.pause();
+    else if (volume > 0 && this.currentLoopEffect.isPaused) this.currentLoopEffect.resume();
+  }
+
+  stopLoopEffect() {
+    if (this.currentLoopEffect) {
+      this.currentLoopEffect.stop();
+      this.currentLoopEffect.destroy();
+    }
+    this.currentLoopEffect = null;
+    this.currentLoopEffectId = null;
+  }
+
   playEffect(id, { volume = 1, detune = 0, rate = 1 } = {}) {
     if (this.disposed) return false;
     const effect = SOUND_EFFECTS[id];
@@ -115,6 +158,7 @@ export default class AudioManager {
     if (this.disposed) return;
     this.disposed = true;
     this.stopMusic();
+    this.stopLoopEffect();
     this.unsubscribeSettings?.();
     this.unsubscribeSettings = null;
     this.unlockController?.destroy();

@@ -290,6 +290,7 @@ export default class Game extends Phaser.Scene {
     const combatTarget = this.combatDirector?.target;
     const bossEncounter = Boolean(combatTarget?.isBoss || combatTarget?.definition?.isBoss || combatTarget?.definition?.type === 'boss');
     this.audioManager?.setCombat(this.player?.isInCombat(this.time.now) === true, { boss: bossEncounter });
+    this.audioManager?.setLoopEffect('player.footsteps', this.player?.alive === true && this.player?.moving === true);
     this.cameraController?.update(delta);
     if (!this.movementEngine?.destination) this.destinationMarker?.setVisible(false);
     this.performanceMonitor?.update(delta, performance.now() - updateStartedAt, this.monsterManager?.metrics);
