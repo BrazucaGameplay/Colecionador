@@ -343,3 +343,32 @@
     min-height: 44px;
   }
 }
+
+
+/* Bestiário: centraliza as cartas disponíveis na área útil da moldura vertical. */
+.html-game-ui__panel--bestiary .html-game-ui__card-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 116px), 116px));
+  grid-auto-rows: max-content;
+  justify-content: center;
+  align-content: start;
+  justify-items: center;
+  padding: 8px;
+  gap: clamp(10px, 1.5dvh, 14px);
+}
+.html-game-ui__panel--bestiary .html-game-ui__card-tile {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 2 / 3;
+  justify-content: center;
+  padding: 4px;
+}
+.html-game-ui__panel--bestiary .html-game-ui__card-tile > .html-game-ui__waifu-card-art,
+.html-game-ui__panel--bestiary .html-game-ui__card-image {
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  aspect-ratio: 2 / 3;
+  object-fit: contain;
+}

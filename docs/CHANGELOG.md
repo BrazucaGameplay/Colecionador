@@ -1,3 +1,11 @@
+## 2.23.2 — centraliza cartas do Bestiário e remove botão voltar
+
+- Centraliza as cartas horizontalmente na área útil do painel vertical, usando colunas que se ajustam à quantidade de cartas disponíveis.
+- Preserva o alinhamento e a composição 2:3 da galeria compartilhada com as outras interfaces de cartas.
+- Remove o botão Voltar do Bestiário; a navegação interna permanece acessível pelas categorias e o painel pode ser fechado pelo botão X.
+- Testes não executados, conforme solicitado.
+- Versão PATCH: 2.23.1 → 2.23.2.
+
 ## 2.23.1 — padroniza painel do Bestiário e ajusta áudio ambiente
 
 - Substitui a moldura quadrada do Bestiário pela mesma moldura vertical usada nas interfaces de cartas de waifus.
