@@ -45,7 +45,7 @@ test('HUD mostra três habilidades equipadas e autoataque apenas como indicador'
     assert.equal(autoAttack.getAttribute('role'), 'img');
     const autoAttackIcon = findByClass(ui.combatControls, 'html-game-ui__auto-attack-glyph');
     assert.equal(autoAttackIcon.tagName, 'IMG');
-    assert.ok(autoAttackIcon.src.endsWith('/assets/ui/abilities/auto-attack-sword.svg'));
+    assert.ok(autoAttackIcon.src.endsWith('/assets/ui/abilities/auto-attack-final.png'));
     assert.equal(autoAttack.textContent, '', 'autoataque não apresenta números nem letras');
     assert.doesNotMatch(readHtmlGameUICss(), /html-game-ui__auto-attack-cooldown/);
     assert.match(readHtmlGameUICss(), /html-game-ui-auto-attack-pulse/);
@@ -512,6 +512,9 @@ test('Bestiário não mostra moldura externa nem nome duplicado abaixo da carta'
     const scene = { scale: { width: 960, height: 540 }, scene: { get: () => null } };
     const ui = new HtmlGameUI(scene);
     ui.openPanel('bestiary');
+    const monstersCategory = findByClass(ui.activePanel.node, 'html-game-ui__bestiary-monsters');
+    assert.ok(monstersCategory, 'o Bestiário começa pela seleção de categorias');
+    monstersCategory.click();
     const gallery = ui.activePanel.cardGallery;
     const tile = findByClass(gallery.gallery, 'html-game-ui__card-tile');
     assert.ok(tile);
