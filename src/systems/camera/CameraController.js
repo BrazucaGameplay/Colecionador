@@ -97,6 +97,8 @@ export default class CameraController {
     this.camera.ignore(excludedLayer);
     this.uiCamera.ignore(scene.children.list.filter(child => child !== excludedLayer));
     scene.scale.on('resize', this.resize, this);
+    // Reaplica a viewport física caso a tela tenha sido redimensionada durante o carregamento da ilha.
+    this.resize({ width: scene.scale.width, height: scene.scale.height });
     return this.uiCamera;
   }
 
