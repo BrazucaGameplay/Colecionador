@@ -70,3 +70,31 @@ test('ambiente respeita o volume do canal Música sem perder o loop', () => {
 
   manager.destroy();
 });
+
+
+test('Pântano das Brumas usa uma região independente com o ambiente compartilhado', async () => {
+  const { ISLAND_02_CONFIG } = await import('../src/world/islands/pantano-das-brumas/config.js');
+  const { MUSIC_TRACKS } = await import('../src/data/audio/AudioCatalog.js');
+  const sound = createSoundManager();
+  const manager = new AudioManager({ sound });
+
+  assert.equal(ISLAND_02_CONFIG.audioRegionId, 'island-02');
+  assert.notEqual(MUSIC_TRACKS.regions['island-02'], MUSIC_TRACKS.regions['island-01']);
+  assert.equal(MUSIC_TRACKS.regions['island-02'].key, MUSIC_TRACKS.regions['island-01'].key);
+  assert.equal(MUSIC_TRACKS.regions['island-02'].volume, MUSIC_TRACKS.regions['island-01'].volume);
+
+  manager.setRegion('island-02');
+  const ambient = manager.currentAmbient;
+  assert.ok(ambient, 'o ambiente deve iniciar ao entrar no Pântano');
+  assert.equal(ambient.key, 'ambience-forest-island-01');
+  assert.equal(ambient.config.loop, true);
+  assert.equal(ambient.isPlaying, true);
+
+  manager.setRegion('island-01');
+  assert.equal(ambient.destroyed, true, 'a instância anterior deve ser liberada na troca de região');
+  assert.ok(manager.currentAmbient, 'a região da Floresta deve continuar funcionando');
+  assert.equal(manager.currentAmbient.key, 'ambience-forest-island-01');
+  assert.equal(manager.currentAmbient.isPlaying, true);
+
+  manager.destroy();
+});
