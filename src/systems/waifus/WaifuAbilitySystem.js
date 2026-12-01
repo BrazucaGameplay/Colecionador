@@ -119,15 +119,32 @@ export default class WaifuAbilitySystem {
       };
     });
   }
-  /** Usa automaticamente a primeira habilidade equipada que esteja pronta quando há um alvo de combate. */
+  activateAbility(instanceId, target, now = 0) {
+    if (this.destroyed || !this.equipment) return { changed: false, reason: 'unavailable' };
+    if (!target?.alive) return { changed: false, reason: 'no-target' };
+    if (this.canToggle() !== true) return { changed: false, reason: 'player-unavailable' };
+    const card = this.equipment.getEquipped().find(item => item.instanceId === instanceId);
+    if (!card) return { changed: false, reason: 'not-equipped' };
+    const ability = this.buildActiveAbility(card);
+    if (!ability) return { changed: false, reason: 'no-active-ability' };
+    const readyAt = this.nextActivationAt.get(instanceId) || 0;
+    if (now < readyAt) return { changed: false, reason: 'cooldown', remainingMs: readyAt - now };
+    const launched = this.onProjectile({ card, ability, target, now });
+    if (launched === false) return { changed: false, reason: 'activation-rejected' };
+    this.nextActivationAt.set(instanceId, now + ability.cooldownMs);
+    return { changed: true, abilityId: ability.id, cardInstanceId: instanceId, targetId: target.id, cooldownMs: ability.cooldownMs };
+  }
+  destroy() {
+    this.destroyed = true; this.nextActivationAt.clear(); this.activeSkinIds.clear(); this.equipment = null;
+    this.onProjectile = null; this.onSkinChange = null; this.onStateChange = null; this.onPassiveChange = null; this.canToggle = null; this.getIntimacyLevel = null;
+  }
+}  /** Usa automaticamente a primeira habilidade equipada e pronta quando há um alvo de combate. */
   activateNextReadyAbility(target, now = 0) {
     if (this.destroyed || !this.equipment || !target?.alive || this.canToggle() !== true) {
       return { changed: false, reason: 'unavailable' };
     }
     for (const slot of this.getActiveAbilitySlots(now)) {
-      if (!slot || slot.remainingMs > 0 || this.equipment.getEquipped().find(card => card.instanceId === slot.instanceId)?.activeAbility === false) continue;
-      if (this.buildActiveAbility(this.equipment.getEquipped().find(card => card.instanceId === slot.instanceId))?.energyCost > 0 &&
-          this.buildActiveAbility(this.equipment.getEquipped().find(card => card.instanceId === slot.instanceId)).energyCost > (Number(this.equipment.player?.energy) || 0)) continue;
+      if (!slot || slot.remainingMs > 0) continue;
       const result = this.activateAbility(slot.instanceId, target, now);
       if (result.changed) return result;
     }
