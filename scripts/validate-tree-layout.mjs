@@ -6,13 +6,23 @@ const shapePath = 'src/world/IslandShape.js';
 const terrainPath = 'public/assets/world/terrain/ilha_terreno.webp';
 const swampTerrainPath = 'public/assets/world/islands/island-02/terrain.webp';
 const swampPortalPath = 'public/assets/world/islands/island-02/portal_pedra_525.webp';
+const swampStructurePaths = [
+  'public/assets/world/islands/island-02/casa_moinho_525.webp',
+  'public/assets/world/islands/island-02/casa_torre_mago_525.webp',
+  'public/assets/world/islands/island-02/forja_525.webp',
+  'public/assets/world/islands/island-02/montanha_pedras_525.webp',
+  'public/assets/world/islands/island-02/caverna_musgo_525.webp',
+  'public/assets/world/islands/island-02/fonte_potes_525.webp'
+];
+const { ISLAND_02_LAYOUT } = await import('../src/world/map-layout/island-02.js');
 const outputPath = 'src/world/map-layout/island-01.validated.json';
-const [layout, shape, terrain, swampTerrain, swampPortal] = await Promise.all([
+const [layout, shape, terrain, swampTerrain, swampPortal, ...swampStructures] = await Promise.all([
   readFile(layoutPath, 'utf8'),
   readFile(shapePath, 'utf8'),
   readFile(terrainPath),
   readFile(swampTerrainPath),
-  readFile(swampPortalPath)
+  readFile(swampPortalPath),
+  ...swampStructurePaths.map(path => readFile(path))
 ]);
 
 function readWebPInfo(buffer) {
@@ -50,6 +60,23 @@ if (swampPortal.toString('ascii', 0, 4) !== 'RIFF' || swampPortal.toString('asci
   throw new Error('O portal de pedra do Pântano precisa ser um WebP válido.');
 }
 if (swampPortal.byteLength === 0) throw new Error('O asset do portal do Pântano está vazio.');
+if (swampStructures.length !== ISLAND_02_LAYOUT.length) {
+  throw new Error('Cada estrutura declarada no layout do Pântano precisa ter um asset validado.');
+}
+for (let index = 0; index < swampStructures.length; index++) {
+  const asset = swampStructures[index];
+  const info = readWebPInfo(asset);
+  if (!info.alpha) throw new Error('Estrutura do Pântano sem canal alfa: ' + swampStructurePaths[index]);
+  if (asset.byteLength > 8 * 1024 * 1024) throw new Error('Estrutura do Pântano excede 8 MiB: ' + swampStructurePaths[index]);
+}
+const structureIds = new Set();
+for (const item of ISLAND_02_LAYOUT) {
+  if (structureIds.has(item.id)) throw new Error('ID de estrutura duplicado no Pântano: ' + item.id);
+  structureIds.add(item.id);
+  if (!Number.isFinite(item.x) || !Number.isFinite(item.y) || item.x < 0 || item.x > 3072 || item.y < 0 || item.y > 3072) {
+    throw new Error('Estrutura fora do mundo do Pântano: ' + item.id);
+  }
+}
 if (swampInfo.width !== 3072 || swampInfo.height !== 3072) {
   throw new Error('O terreno do Pântano deve medir 3072 × 3072; encontrado ' + swampInfo.width + ' × ' + swampInfo.height + '.');
 }
@@ -106,4 +133,4 @@ const manifest = {
   layoutSha256: createHash('sha256').update(layout).digest('hex')
 };
 await writeFile(outputPath, JSON.stringify(manifest, null, 2) + '\n');
-console.log('Layout de árvores validado no build: ' + treeIds.length + ' posições; Pântano validado: ' + swampInfo.width + ' × ' + swampInfo.height + ', alfa=' + swampInfo.alpha + ', terreno=' + (swampTerrain.byteLength / 1024 / 1024).toFixed(2) + ' MiB, portal WebP=' + (swampPortal.byteLength / 1024).toFixed(1) + ' KiB; hashes do terreno e do layout registrados.');
+console.log('Layout de árvores validado no build: ' + treeIds.length + ' posições; Pântano validado: ' + swampInfo.width + ' × ' + swampInfo.height + ', alfa=' + swampInfo.alpha + ', terreno=' + (swampTerrain.byteLength / 1024 / 1024).toFixed(2) + ' MiB, portal WebP=' + (swampPortal.byteLength / 1024).toFixed(1) + ' KiB; estruturas=' + swampStructures.length + '; hashes do terreno e do layout registrados.');
