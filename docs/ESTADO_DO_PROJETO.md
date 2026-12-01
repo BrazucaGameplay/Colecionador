@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão desta branch:** 2.22.15 (ambiente de floresta contínuo durante gameplay e painéis; zoom mínimo/inicial 0,18x)  
-**Atualizado em:** 01/12/2026 — ambiente de floresta contínuo durante gameplay e painéis.
+**Versão desta branch:** 2.23.1 (Bestiário padronizado com a interface vertical de cartas; ambiente de floresta em 49,5%)  
+**Atualizado em:** 01/12/2026 — ajuste do Bestiário e volume ambiente.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -31,7 +31,7 @@
 - **Implementado:** Casa com doze espaços disponíveis desde o início; cada posição referencia uma instância individual da coleção, permite cópias distintas da mesma waifu, substituição e reorganização, sem duplicar ou remover a carta da coleção.
 - **Implementado:** cada carta usa arte final com moldura fixa incorporada, qualidade individual por aquisição e inscrição visual na faixa bronze com nome e nível de intimidade; a qualidade S da Slime exibe “Rainha Slime”. O nível é lido do progresso individual da instância na Casa. Os atributos exibem valores-base e bônus de intimidade, aplicados ao combate e às passivas equipadas. Cada carta também possui uma habilidade ativa manual, até cinco passivas e uma skin. Donzela Slime concede Gosma Azul (10 de dano, custo de 10 de energia e recarga de 10 segundos), passivas Vitalidade Gelatinosa (+100 vida máxima) e Defesa Natural (+5 defesa), e Skin 2 alternável. A habilidade não dispara nem inicia recarga sem energia suficiente.
 - **Implementado:** Skin 1 como aparência padrão; Skin 2 como forma derivada do estado ativo da habilidade. Desequipar a carta encerra a forma após a Skin 1 ser aplicada.
-- **Parcial:** bestiário apresenta conteúdo Slime, mas descoberta e histórico persistente de encontros ainda não estão completos.
+- **Implementado:** Bestiário com categorias Monstros, Boss e Waifus; galeria reutiliza o layout vertical compartilhado das interfaces de cartas e preserva a proporção 2:3. A enciclopédia de waifus consulta o catálogo completo. **Parcial:** descoberta e histórico persistente de encontros ainda não estão completos.
 - **Implementado:** agregação e aplicação de passivas flat/percentuais, com escalonamento opcional por nível; Donzela Slime concede +100 de vida máxima e +5 de defesa enquanto equipada.
 - **Implementado:** Rosa como presente consumível; cada unidade concedida a uma waifu na Casa adiciona 1 ponto de intimidade à instância selecionada. Inventário lista somente itens possuídos; a lista mostra apenas o ícone e a quantidade, e a seleção abre descrição e botão de uso para escolher a waifu da Casa. A intimidade progride por presentes; não existe mecânica de interação.
 - **Planejado:** outros presentes, evolução adicional das waifus, definição/balanceamento dos efeitos passivos de cada carta, outras espécies e Boss.
@@ -42,7 +42,7 @@
 - **Implementado:** catálogo central em `src/data/audio/` e carregamento preparado no Preload. O ambiente regional roda em loop independente das trilhas de combate; trilhas de Boss e combate podem tocar em camada separada.
 - **Implementado:** painel ÁUDIO acessível pelo Menu, com controles de volume e silenciamento.
 - **Implementado:** efeito em loop `player.footsteps`, usando `corrida_floresta_loop_mobile.ogg`; toca enquanto o jogador se move e para ao interromper o movimento ou morrer. O volume segue o canal de efeitos.
-- **Implementado:** ambiente `floresta_ambiente_loop_6s_mobile.ogg` registrado para `island-01`; reproduz continuamente em loop durante exploração, corrida, combate e enquanto os painéis HTML estão abertos, com volume-base 45% no canal Música. O loop é liberado no shutdown da cena.
+- **Implementado:** ambiente `floresta_ambiente_loop_6s_mobile.ogg` registrado para `island-01`; reproduz continuamente em loop durante exploração, corrida, combate e enquanto os painéis HTML estão abertos, com volume-base 49,5% no canal Música. O loop é liberado no shutdown da cena.
 
 ## 5. Arquitetura
 

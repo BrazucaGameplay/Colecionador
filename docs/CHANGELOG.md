@@ -1,3 +1,12 @@
+## 2.23.1 — padroniza painel do Bestiário e ajusta áudio ambiente
+
+- Substitui a moldura quadrada do Bestiário pela mesma moldura vertical usada nas interfaces de cartas de waifus.
+- Reutiliza o mesmo layout e alinhamento da galeria de cartas, mantendo a composição responsiva e a proporção original 2:3; remove regras específicas que divergiam do layout compartilhado.
+- Mantém a tela de categorias Monstros, Boss e Waifus dentro do painel vertical.
+- Aumenta em 10% o volume-base do ambiente da ilha, de 45% para 49,5%, sem alterar os controles do usuário.
+- Testes não executados, conforme solicitado.
+- Versão PATCH: 2.23.0 → 2.23.1.
+
 ## 2.23.0 — reorganiza o Bestiário e adiciona enciclopédia de waifus
 
 - Corrige o alinhamento das cartas do Bestiário: a grade centraliza os cards, preserva a proporção 2:3 e distribui os registros sem prender a primeira carta ao canto superior esquerdo.

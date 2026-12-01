@@ -13,7 +13,7 @@ export const AUDIO_ASSETS = Object.freeze([
 
 export const MUSIC_TRACKS = Object.freeze({
   regions: Object.freeze({
-    'island-01': { key: 'ambience-forest-island-01', volume: 0.45, loop: true }
+    'island-01': { key: 'ambience-forest-island-01', volume: 0.495, loop: true }
   }),
   combat: null,
   boss: null
