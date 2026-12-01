@@ -13,7 +13,7 @@ class NativePointerTarget {
   emit(name, p) { this.listeners.get(name)?.callback({ pointerId: p.id, clientX: p.x, clientY: p.y, target: p.target, preventDefault() {} }); }
 }
 
-function createController({ isUiPointer = () => false } = {}) {
+function createController({ isUiPointer = () => false, gestureOverride = null } = {}) {
   const input = new NativePointerTarget();
   const scene = { scale: { width: 960, height: 540 }, inputElement: input };
   const camera = {
@@ -29,6 +29,7 @@ function createController({ isUiPointer = () => false } = {}) {
   const controller = new TouchInputController(scene, {
     camera,
     isUiPointer,
+    gestureOverride,
     getMinZoom: () => 0.2,
     maxZoom: 0.6,
     onTap: (...args) => taps.push(args),
@@ -241,5 +242,46 @@ test('pointercancel descarta todos os dedos e permite iniciar uma nova pinça', 
   f.input.emit('pointerdown', { id: 2, x: 200, y: 100 });
   f.input.emit('pointermove', { id: 2, x: 250, y: 100 });
   assert.equal(f.camera.zoom, 0.6);
+  f.controller.destroy();
+});
+
+
+test('editor de posição captura o arraste sem mover a câmera nem emitir destino', () => {
+  const calls = [];
+  const gestureOverride = {
+    enabled: true,
+    handlePointerDown: point => calls.push(['down', point.id, point.x, point.y]),
+    handlePointerMove: point => calls.push(['move', point.id, point.x, point.y]),
+    handlePointerUp: point => calls.push(['up', point.id, point.x, point.y])
+  };
+  const f = createController({ gestureOverride });
+  f.input.emit('pointerdown', { id: 7, x: 150, y: 120 });
+  f.input.emit('pointermove', { id: 7, x: 210, y: 170 });
+  f.input.emit('pointerup', { id: 7, x: 210, y: 170 });
+  assert.deepEqual(calls, [
+    ['down', 7, 150, 120],
+    ['move', 7, 210, 170],
+    ['up', 7, 210, 170]
+  ]);
+  assert.deepEqual(f.taps, []);
+  assert.equal(f.pans, 0);
+  assert.equal(f.camera.stopped, 0);
+  assert.equal(f.controller.overriddenPointers.size, 0);
+  f.controller.destroy();
+});
+
+test('cancelamento do arraste no editor limpa a captura exclusiva', () => {
+  let cancelled = 0;
+  const gestureOverride = {
+    enabled: true,
+    handlePointerDown: () => {},
+    handlePointerCancel: () => { cancelled += 1; }
+  };
+  const f = createController({ gestureOverride });
+  f.input.emit('pointerdown', { id: 9, x: 150, y: 120 });
+  assert.equal(f.controller.overriddenPointers.has(9), true);
+  f.input.emit('pointercancel', { id: 9, x: 150, y: 120 });
+  assert.equal(cancelled, 1);
+  assert.equal(f.controller.overriddenPointers.size, 0);
   f.controller.destroy();
 });

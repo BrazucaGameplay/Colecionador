@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão desta branch:** 2.24.15 (restaura posição da montanha e escala do portal conforme imagem de referência)  
-**Atualizado em:** 01/12/2026 — montanha e portal reposicionados visualmente para corresponder à segunda imagem de referência enviada pelo usuário.
+**Versão desta branch:** 2.24.16 (adiciona editor temporário de posicionamento do Pântano)  
+**Atualizado em:** 01/12/2026 — editor temporário permite posicionar montanha e portal por toque e copiar coordenadas.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -20,6 +20,7 @@
 
 - **Implementado:** duas ilhas selecionáveis: Floresta dos Novatos (`island-01`, 4096 × 4096) e Pântano das Brumas (`island-02`, 3072 × 3072). Cada uma possui configuração independente e somente a ilha ativa é carregada como terreno.
 - **Implementado:** o Pântano das Brumas usa o terreno WebP RGBA enviado, com máscara caminhável derivada do alfa, spawn próprio e o asset final `portal_pedra_525.webp`. O portal está configurado na marcação branca à direita (2480, 1700), com escala 1,848 (escala da composição de referência); a aproximação usa o ponto (2480, 1900) e abre o painel de seleção de ilhas. O portal provisório desenhado por formas foi removido. O asset é carregado e liberado junto com os demais recursos exclusivos da ilha.
+- **Implementado:** editor temporário de posição da Ilha 2, ativado por `?layoutEditor=1` com o Pântano carregado. Permite selecionar Montanha/Portal, arrastar por toque, visualizar/copiar coordenadas e manter um rascunho no armazenamento local do aparelho. O rascunho não altera o layout publicado; as coordenadas finais ainda dependem da atualização da configuração.
 - **Implementado:** dois pontos naturais independentes no Pântano: montanha rochosa (altura-alvo 1200, posição 1850/1900, com âncora na base conforme composição de referência) e caverna musgosa (425). Moinho, torre do mago, forja e fonte de potes foram retirados da configuração ativa e não são carregados.
 - **Parcial:** vegetação, zonas de monstros e áudio regional próprio do Pântano continuam pendentes.
 - **Implementado:** carregamento do mundo, colisões, profundidade, zonas de spawn e gerenciamento de monstros permanecem disponíveis conforme os dados declarados por ilha.

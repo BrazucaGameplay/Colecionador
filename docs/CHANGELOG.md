@@ -1,3 +1,12 @@
+# 2.24.16 — Adiciona editor temporário de posição da Ilha 2
+
+- Adiciona modo de edição acessível por ?layoutEditor=1 quando o Pântano das Brumas estiver carregado.
+- Permite selecionar Montanha ou Portal e arrastar o objeto diretamente no mapa por toque, sem deslocar a câmera ou emitir comandos de movimento.
+- Exibe e permite copiar as coordenadas X/Y; salva o rascunho somente no armazenamento local do aparelho para sobreviver à atualização da página.
+- O rascunho não altera a configuração publicada nem o save do jogador; as posições finais serão gravadas na configuração da ilha após o usuário enviar as coordenadas aprovadas.
+- Inclui regressões automatizadas para a captura exclusiva de gestos do editor.
+- Versão PATCH: 2.24.15 → 2.24.16.
+
 # 2.24.15 — Corrige posição do Pântano conforme imagem de referência
 
 - Reposiciona a âncora da base da montanha de (1850, 1450) para (1850, 1900), restaurando a composição da segunda imagem enviada pelo usuário.

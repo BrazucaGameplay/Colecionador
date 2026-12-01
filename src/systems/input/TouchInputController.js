@@ -9,7 +9,7 @@ export default class TouchInputController {
   constructor(scene, {
     camera, onTap, onPan, isUiPointer = () => false,
     tapThreshold = DEFAULT_TAP_THRESHOLD, getMinZoom = () => 0.18,
-    maxZoom = 2.25, clampCamera = () => {},
+    maxZoom = 2.25, clampCamera = () => {}, gestureOverride = null,
     inputElement = scene?.sys?.game?.canvas?.parentElement || scene?.game?.canvas?.parentElement || scene?.inputElement
   } = {}) {
     if (!scene || !inputElement?.addEventListener || !inputElement?.removeEventListener) {
@@ -19,6 +19,7 @@ export default class TouchInputController {
     this.isUiPointer = isUiPointer; this.tapThreshold = tapThreshold;
     this.getMinZoom = getMinZoom; this.maxZoom = maxZoom; this.clampCamera = clampCamera;
     this.inputElement = inputElement; this.pointers = new Map(); this.gesture = null;
+    this.gestureOverride = gestureOverride; this.overriddenPointers = new Set();
     this.inputElement.addEventListener('pointerdown', this.handlePointerDown, true);
     this.inputElement.addEventListener('pointermove', this.handlePointerMove, true);
     this.inputElement.addEventListener('pointerup', this.handlePointerUp, true);
@@ -36,6 +37,13 @@ export default class TouchInputController {
   handlePointerDown = event => {
     const p = this.getScreenPoint(event);
     if (!p || this.isUiPointer?.(p.x, p.y)) return;
+    if (this.gestureOverride?.enabled) {
+      this.gestureOverride.handlePointerDown?.(p);
+      this.overriddenPointers.add(p.id);
+      event.stopPropagation?.();
+      try { this.inputElement.setPointerCapture?.(p.id); } catch { /* pointer already cancelled */ }
+      return;
+    }
     this.onPointerDown(p);
     if (this.pointers.has(p.id)) {
       event.stopPropagation?.();
@@ -44,18 +52,38 @@ export default class TouchInputController {
   };
   handlePointerMove = event => {
     const p = this.getScreenPoint(event);
-    if (!p || !this.pointers.has(p.id)) return;
+    if (!p) return;
+    if (this.overriddenPointers.has(p.id)) {
+      event.stopPropagation?.();
+      this.gestureOverride?.handlePointerMove?.(p);
+      return;
+    }
+    if (!this.pointers.has(p.id)) return;
     event.stopPropagation?.();
     this.onPointerMove(p);
   };
   handlePointerUp = event => {
     const p = this.getScreenPoint(event);
-    if (!p || !this.pointers.has(p.id)) return;
+    if (!p) return;
+    if (this.overriddenPointers.has(p.id)) {
+      event.stopPropagation?.();
+      this.gestureOverride?.handlePointerUp?.(p);
+      this.overriddenPointers.delete(p.id);
+      try { if (this.inputElement.hasPointerCapture?.(p.id)) this.inputElement.releasePointerCapture(p.id); } catch { /* capture already released */ }
+      return;
+    }
+    if (!this.pointers.has(p.id)) return;
     event.stopPropagation?.();
     this.onPointerUp(p);
     try { if (this.inputElement.hasPointerCapture?.(p.id)) this.inputElement.releasePointerCapture(p.id); } catch { /* capture already released */ }
   };
   handlePointerCancel = event => {
+    if (this.overriddenPointers.has(event.pointerId)) {
+      event.stopPropagation?.();
+      this.gestureOverride?.handlePointerCancel?.();
+      this.overriddenPointers.delete(event.pointerId);
+      return;
+    }
     if (!this.pointers.has(event.pointerId)) return;
     event.stopPropagation?.();
     this.cancelActiveGesture();
@@ -109,7 +137,9 @@ export default class TouchInputController {
   }
   setInputBlocked(blocked) { if (blocked) this.cancelActiveGesture(); return Boolean(blocked); }
   cancelActiveGesture() {
-    const had = this.pointers.size > 0 || this.gesture !== null;
+    const had = this.pointers.size > 0 || this.gesture !== null || this.overriddenPointers.size > 0;
+    if (this.overriddenPointers.size) this.gestureOverride?.handlePointerCancel?.();
+    this.overriddenPointers.clear();
     for (const id of this.pointers.keys()) {
       try { if (this.inputElement?.hasPointerCapture?.(id)) this.inputElement.releasePointerCapture(id); } catch { /* capture already released */ }
     }
@@ -138,5 +168,6 @@ export default class TouchInputController {
     this.inputElement.removeEventListener('pointercancel', this.handlePointerCancel, true);
     this.scene = null; this.camera = null; this.inputElement = null;
     this.onTap = null; this.onPan = null; this.isUiPointer = null; this.getMinZoom = null; this.clampCamera = null;
+    this.gestureOverride = null; this.overriddenPointers.clear();
   }
 }
