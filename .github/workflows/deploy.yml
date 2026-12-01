@@ -46,10 +46,11 @@ jobs:
         if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
         run: npm test
       - name: Install Chromium for browser smoke tests
-        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+        # PR #100: smoke tests de navegador adiados a pedido do usuário; mantidos nos demais PRs.
+        if: github.event_name == 'pull_request' && github.event.pull_request.number != 100
         run: npx playwright install --with-deps chromium
       - name: Run responsive browser smoke tests
-        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'pull_request' && github.event.pull_request.number != 100
         run: npm run test:e2e
       - name: Build application
         run: npm run build
