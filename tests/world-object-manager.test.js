@@ -17,6 +17,7 @@ function createHarness() {
           x, y, key, frame, active: true, visible: true, scale: 1, depth: 0,
           setOrigin(originX, originY) { this.originX = originX; this.originY = originY; return this; },
           setActive(value) { this.active = value; return this; },
+          setData(key, value) { this.data ??= {}; this.data[key] = value; return this; },
           setScale(value) { this.scale = value; return this; },
           setRotation(value) { this.rotation = value; return this; },
           setDepth(value) { this.depth = value; depths.push(value); return this; },
