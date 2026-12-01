@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão desta branch:** 2.24.26 (tela de carregamento durante a troca de ilhas)  
-**Atualizado em:** 01/12/2026 — a tela de carregamento permanece ativa durante o carregamento dos assets, montagem do terreno, máscara caminhável, árvores, estruturas, colisões e interface da ilha de destino.
+**Versão desta branch:** 2.24.27 (tela de carregamento durante a troca de ilhas e correção de segurança do tar)  
+**Atualizado em:** 01/12/2026 — inclui atualização da dependência transitiva tar para 8.0.0 (GHSA-25mm-r35j-6hgm); a validação de CI ainda precisa confirmar instalação, auditoria, testes e build.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
