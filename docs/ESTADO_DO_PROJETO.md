@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão desta branch:** 2.24.8 (corrige posição do portal dentro da ilha)  
-**Atualizado em:** 01/12/2026 — portal do Pântano corrigido para (1330, 1000), escala 0,66.
+**Versão desta branch:** 2.24.9 (integra seis estruturas decorativas ao Pântano das Brumas)  
+**Atualizado em:** 01/12/2026 — seis estruturas independentes integradas ao Pântano das Brumas.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
