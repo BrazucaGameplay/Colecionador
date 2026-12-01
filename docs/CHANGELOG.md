@@ -1,3 +1,9 @@
+## 2.23.7 — ajusta as animações de combate e habilidade
+
+- Reduzida em 20% a escala visual da animação de combate da Skin 1: de 200% para 160% da escala-base. As demais animações e a Skin 2 permanecem inalteradas.
+- Aumentado em 100% o tamanho visual do projétil da habilidade Gosma Azul ao ser lançado pelo jogador: raio de 7 para 14 unidades.
+- Versão PATCH: 2.23.6 → 2.23.7.
+
 ## 2.23.6 — corrige build da prioridade de habilidades
 
 - Corrigida a posição do método de ativação automática dentro da classe `WaifuAbilitySystem`.

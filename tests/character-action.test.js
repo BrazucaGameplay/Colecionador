@@ -100,11 +100,11 @@ test('motor suspenso não move atores e aceita destino após retomar', () => {
 });
 
 
-test('skin 1 dobra a escala visível apenas durante a animação de combate', () => {
+test('skin 1 reduz a escala da animação de combate em 20% sem alterar locomoção', () => {
   const renderer = Object.create(CharacterSpriteRenderer.prototype);
   renderer.baseScale = 1.35;
   renderer.skinId = 'skin_01';
-  assert.equal(renderer.getAnimationScale('combat'), 2.7);
+  assert.equal(renderer.getAnimationScale('combat'), 1.35 * 1.6);
   assert.equal(renderer.getAnimationScale('idle'), 1.35);
   assert.equal(renderer.getAnimationScale('running'), 1.35);
   assert.equal(renderer.getAnimationScale('dying'), 1.35);
