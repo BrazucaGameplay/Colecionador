@@ -1,3 +1,12 @@
+## 2.22.11 — fundação central de áudio híbrido
+
+- Adiciona AudioManager, AudioSettings e AudioUnlockController para centralizar reprodução, preferências e desbloqueio de áudio em navegadores móveis.
+- Define catálogo e grupos de áudio para música regional, combate, Boss, efeitos e interface; o catálogo fica vazio até receber arquivos finais aprovados.
+- Prepara a troca de trilha por região/combate/Boss e conecta o estado de combate do jogador.
+- Adiciona painel ÁUDIO no menu, com volumes geral, música, efeitos e interface, além de silenciamento persistente.
+- Nenhum arquivo sonoro provisório foi incluído; a fundação está pronta para receber os assets finais.
+- Versão PATCH: 2.22.10 → 2.22.11.
+
 ## 2.22.10 — oculta habilidades durante painéis modais
 
 - Oculta os controles de habilidades da HUD enquanto qualquer painel modal estiver aberto, evitando que ícones de combate apareçam sobre o Perfil e outros painéis.
