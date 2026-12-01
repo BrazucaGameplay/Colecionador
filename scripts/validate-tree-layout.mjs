@@ -5,12 +5,14 @@ const layoutPath = 'src/world/map-layout/island-01.js';
 const shapePath = 'src/world/IslandShape.js';
 const terrainPath = 'public/assets/world/terrain/ilha_terreno.webp';
 const swampTerrainPath = 'public/assets/world/islands/island-02/terrain.webp';
+const swampPortalPath = 'public/assets/world/islands/island-02/portal_pedra_525.webp';
 const outputPath = 'src/world/map-layout/island-01.validated.json';
-const [layout, shape, terrain, swampTerrain] = await Promise.all([
+const [layout, shape, terrain, swampTerrain, swampPortal] = await Promise.all([
   readFile(layoutPath, 'utf8'),
   readFile(shapePath, 'utf8'),
   readFile(terrainPath),
-  readFile(swampTerrainPath)
+  readFile(swampTerrainPath),
+  readFile(swampPortalPath)
 ]);
 
 function readWebPInfo(buffer) {
@@ -44,6 +46,10 @@ function readWebPInfo(buffer) {
 }
 
 const swampInfo = readWebPInfo(swampTerrain);
+if (swampPortal.toString('ascii', 0, 4) !== 'RIFF' || swampPortal.toString('ascii', 8, 12) !== 'WEBP') {
+  throw new Error('O portal de pedra do Pântano precisa ser um WebP válido.');
+}
+if (swampPortal.byteLength === 0) throw new Error('O asset do portal do Pântano está vazio.');
 if (swampInfo.width !== 3072 || swampInfo.height !== 3072) {
   throw new Error('O terreno do Pântano deve medir 3072 × 3072; encontrado ' + swampInfo.width + ' × ' + swampInfo.height + '.');
 }
@@ -100,4 +106,4 @@ const manifest = {
   layoutSha256: createHash('sha256').update(layout).digest('hex')
 };
 await writeFile(outputPath, JSON.stringify(manifest, null, 2) + '\n');
-console.log('Layout de árvores validado no build: ' + treeIds.length + ' posições; Pântano validado: ' + swampInfo.width + ' × ' + swampInfo.height + ', alfa=' + swampInfo.alpha + ', ' + (swampTerrain.byteLength / 1024 / 1024).toFixed(2) + ' MiB; hashes do terreno e do layout registrados.');
+console.log('Layout de árvores validado no build: ' + treeIds.length + ' posições; Pântano validado: ' + swampInfo.width + ' × ' + swampInfo.height + ', alfa=' + swampInfo.alpha + ', terreno=' + (swampTerrain.byteLength / 1024 / 1024).toFixed(2) + ' MiB, portal WebP=' + (swampPortal.byteLength / 1024).toFixed(1) + ' KiB; hashes do terreno e do layout registrados.');
