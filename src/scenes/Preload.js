@@ -3,6 +3,7 @@ import { queuePlayerSpriteAssets, registerPlayerSpriteAnimations } from '../rend
 import { queueMonsterAssets } from '../rendering/monsters/MonsterAssetLoader.js';
 import TreeTexturePipeline from '../rendering/world/TreeTexturePipeline.js';
 import { preloadHtmlUiAssets } from '../core/lifecycle/HtmlUiAssetPreloader.js';
+import AudioManager from '../systems/audio/AudioManager.js';
 
 const WORLD_ASSETS=[
  ['ocean-pattern','assets/world/terrain/ocean-pattern-seamless-512.webp'],
@@ -21,7 +22,7 @@ export default class Preload extends Phaser.Scene{
   this.load.once(Phaser.Loader.Events.COMPLETE,()=>{this.registry.set('assetLoadPercent',80);this.registry.set('assetLoadDurationMs',performance.now()-started);notifyLoading(.8,'Carregando imagens da interface...');});
   this.load.on('loaderror',file=>{console.error('Falha ao carregar asset final:',file.key,file.src);notifyLoading(this.load.progress*.8,'Verificando recursos...');});
   for(const [key,url] of WORLD_ASSETS)this.load.image(key,import.meta.env.BASE_URL+url+'?v=20261126-ocean-seamless-512-v36');
-  queuePlayerSpriteAssets(this.load);queueMonsterAssets(this.load);
+  queuePlayerSpriteAssets(this.load);queueMonsterAssets(this.load);AudioManager.queueAssets(this.load);
  }
  async create(){
   this.registry.set('htmlUiAssetsReady',false);
