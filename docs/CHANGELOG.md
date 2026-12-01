@@ -1,3 +1,9 @@
+# 2.24.7 — Reposiciona e amplia o portal do Pântano
+
+- Move o portal para a área superior central indicada na referência visual (1330, 420), com aproximação em (1330, 620).
+- Aumenta a escala visual de 0,55 para 0,66 (+20%), mantendo o asset final e o fluxo de interação existente.
+- Atualiza a versão PATCH e os testes de regressão da configuração regional.
+
 # 2.24.6 — Corrige dependência vulnerável de execução
 
 - Fixa `cross-spawn` em `7.1.0` por meio de `overrides`, substituindo a versão transitiva `7.0.6` usada por `@ionic/utils-subprocess`.
