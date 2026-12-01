@@ -8,7 +8,7 @@ export function createIslandPortal(scene, config) {
 
   const width = Math.max(48, Number(definition.visualWidth) || 112);
   const height = Math.max(72, Number(definition.visualHeight) || 164);
-  const container = scene.add.container(definition.x, definition.y).setDepth(900);
+  const container = scene.add.container(definition.x, definition.y).setDepth(definition.y * 100 + 10);
   const aura = scene.add.ellipse(0, 0, width * 1.55, height * 1.3, 0x22d3ee, 0.12);
   aura.setStrokeStyle(5, 0x67e8f9, 0.5);
   const frame = scene.add.ellipse(0, 0, width, height, 0x0f172a, 0.94);
