@@ -34,6 +34,20 @@ export const ISLAND_02_LAYOUT = Object.freeze([
     targetHeight: 384
   },
   {
+    id: 'swamp-dry-tree-east',
+    assetKey: 'island-02-dry-tree',
+    x: 2450,
+    y: 1550,
+    targetHeight: 384
+  },
+  {
+    id: 'swamp-dry-tree-southwest',
+    assetKey: 'island-02-dry-tree',
+    x: 1040,
+    y: 2130,
+    targetHeight: 384
+  },
+  {
     id: 'swamp-wizard-statue',
     assetKey: 'island-02-wizard-statue',
     x: 1454,
