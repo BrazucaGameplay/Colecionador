@@ -1,3 +1,9 @@
+## 2.22.10 — oculta habilidades durante painéis modais
+
+- Oculta os controles de habilidades da HUD enquanto qualquer painel modal estiver aberto, evitando que ícones de combate apareçam sobre o Perfil e outros painéis.
+- Restaura os controles ao fechar o painel.
+- Versão PATCH: 2.22.9 → 2.22.10.
+
 ## 2.22.9 — ajusta zoom mínimo e inicial da câmera
 
 - Define o zoom mínimo em 0,18x e o zoom inicial em 0,18x; mantém o zoom máximo em 0,60x.
