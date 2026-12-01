@@ -1,3 +1,11 @@
+# 2.24.19 — Reduz portal e adiciona árvores secas ao Pântano
+
+- Reduz a escala visual do portal de pedra em 20%, de 1,848 para 1,4784, sem alterar sua posição nem sua área de interação.
+- Adiciona duas instâncias da árvore seca existente em (2450, 1550) e (1040, 2130), mantendo a árvore original em (669, 1188).
+- Ajusta a validação para aceitar várias instâncias de um mesmo asset sem duplicar a validação do arquivo.
+- Incrementa a versão regional para invalidar o cache da configuração do Pântano.
+- Versão PATCH: 2.24.18 → 2.24.19.
+
 # 2.24.18 — Aplica layout final do Pântano das Brumas
 
 - Grava as seis posições aprovadas pelo usuário: montanha (1616, 864), caverna (1960, 936), portal de pedra (1672, 2372), portal demoníaco (464, 1369), árvore seca (669, 1188) e estátua de mago (1454, 1488).

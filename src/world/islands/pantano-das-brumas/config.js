@@ -5,7 +5,7 @@ export const ISLAND_02_CONFIG = Object.freeze({
   name: 'Pântano das Brumas',
   world: Object.freeze({ width: 3072, height: 3072 }),
   shape: Object.freeze({ centerX: 1536, centerY: 1536, coreRadius: 1050, baseRadius: 1480, inset: 24 }),
-  assetVersion: '20261201-island-02-v13-final-layout',
+  assetVersion: '20261201-island-02-v14-portal-small-three-dry-trees',
   audioRegionId: 'island-02',
   assets: Object.freeze({
     terrain: Object.freeze({ key: 'island-02-terrain', path: 'assets/world/islands/island-02/terrain.webp' }),
@@ -36,7 +36,7 @@ export const ISLAND_02_CONFIG = Object.freeze({
       radiusY: 300,
       activationRange: 360,
       approach: Object.freeze({ x: 1672, y: 2572 }),
-      visualScale: 1.848
+      visualScale: 1.4784
     })
   })
 });

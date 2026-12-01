@@ -59,8 +59,9 @@ if (swampPortal.toString('ascii', 0, 4) !== 'RIFF' || swampPortal.toString('asci
   throw new Error('O portal de pedra do Pântano precisa ser um WebP válido.');
 }
 if (swampPortal.byteLength === 0) throw new Error('O asset do portal do Pântano está vazio.');
-if (swampStructures.length !== ISLAND_02_LAYOUT.length) {
-  throw new Error('Cada estrutura declarada no layout do Pântano precisa ter um asset validado.');
+const uniqueSwampAssetCount = new Set(ISLAND_02_LAYOUT.map(item => item.assetKey)).size;
+if (swampStructures.length !== uniqueSwampAssetCount) {
+  throw new Error('Cada asset único usado pelas estruturas do Pântano precisa ter um arquivo validado.');
 }
 for (let index = 0; index < swampStructures.length; index++) {
   const asset = swampStructures[index];
