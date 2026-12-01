@@ -1,3 +1,10 @@
+# 2.24.20 — Reduz portal e amplia estátua de mago no Pântano
+
+- Reduz a escala visual atual do portal de pedra em mais 25%, de 1,4784 para 1,1088, mantendo posição, área de interação e ponto de aproximação.
+- Duplica a altura-alvo da estátua de mago de 420 para 840, preservando sua posição (1454, 1488).
+- Incrementa a versão regional para invalidar o cache da configuração do Pântano.
+- Versão PATCH: 2.24.19 → 2.24.20.
+
 # 2.24.19 — Reduz portal e adiciona árvores secas ao Pântano
 
 - Reduz a escala visual do portal de pedra em 20%, de 1,848 para 1,4784, sem alterar sua posição nem sua área de interação.
