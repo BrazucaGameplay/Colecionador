@@ -8,7 +8,7 @@ export const ISLAND_02_LAYOUT = Object.freeze([
     id: 'swamp-rock-mountain',
     assetKey: 'island-02-rock-mountain',
     x: 1850,
-    y: 1450,
+    y: 1900,
     targetHeight: 1200,
     collision: Object.freeze({ offsetY: -84, radiusX: 350, radiusY: 184 })
   },
