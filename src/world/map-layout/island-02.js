@@ -52,6 +52,6 @@ export const ISLAND_02_LAYOUT = Object.freeze([
     assetKey: 'island-02-wizard-statue',
     x: 1454,
     y: 1488,
-    targetHeight: 840
+    targetHeight: 420
   }
 ]);

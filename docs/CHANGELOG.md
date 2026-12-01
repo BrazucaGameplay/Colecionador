@@ -1,3 +1,9 @@
+# 2.24.22 — Restaura o tamanho original da estátua de mago
+
+- Restaura a altura-alvo da estátua HQ de 840 para 420, mantendo a posição (1454, 1488) e a imagem `estatua_hq_1024x1536.webp`.
+- Incrementa a versão regional para invalidar o cache da configuração do Pântano.
+- Versão PATCH: 2.24.21 → 2.24.22.
+
 # 2.24.21 — Substitui a arte da estátua de mago por versão HQ
 
 - Usa `estatua_hq_1024x1536.webp` (1024 × 1536) no Pântano das Brumas, mantendo a altura-alvo 840 e a posição (1454, 1488).
