@@ -17,32 +17,32 @@ export const ISLAND_02_LAYOUT = Object.freeze([
     assetKey: 'island-02-wizard-tower',
     x: 2290,
     y: 1240,
-    targetHeight: 460,
-    collision: Object.freeze({ offsetY: -42, radiusX: 104, radiusY: 78 })
+    targetHeight: 920,
+    collision: Object.freeze({ offsetY: -84, radiusX: 208, radiusY: 156 })
   },
   {
     id: 'swamp-watermill',
     assetKey: 'island-02-watermill',
     x: 690,
     y: 1810,
-    targetHeight: 470,
-    collision: Object.freeze({ offsetY: -46, radiusX: 150, radiusY: 94 })
+    targetHeight: 705,
+    collision: Object.freeze({ offsetY: -69, radiusX: 225, radiusY: 141 })
   },
   {
     id: 'swamp-moss-cave',
     assetKey: 'island-02-moss-cave',
     x: 2370,
     y: 1900,
-    targetHeight: 500,
-    collision: Object.freeze({ offsetY: -28, radiusX: 235, radiusY: 78 })
+    targetHeight: 425,
+    collision: Object.freeze({ offsetY: -24, radiusX: 200, radiusY: 66 })
   },
   {
     id: 'swamp-forge',
     assetKey: 'island-02-forge',
     x: 1050,
     y: 2320,
-    targetHeight: 390,
-    collision: Object.freeze({ offsetY: -36, radiusX: 86, radiusY: 70 })
+    targetHeight: 780,
+    collision: Object.freeze({ offsetY: -72, radiusX: 172, radiusY: 140 })
   },
   {
     id: 'swamp-pots-fountain',
