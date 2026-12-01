@@ -1,3 +1,10 @@
+# 2.24.13 — Ajusta montanha para caber no terreno e reposiciona portal
+
+- Move a montanha rochosa para a região superior direita, deslocando sua âncora para dentro do terreno (1850, 1900), preservando a altura visual de 1200. Como o asset usa âncora na base, o deslocamento da base para baixo/interno mantém o topo integralmente sobre a ilha.
+- Move o portal para a marcação branca à direita (2480, 1700), com aproximação caminhável (2480, 1900).
+- Reduz o portal em 30%: escala 2,64 → 1,848.
+- Atualiza a versão regional para invalidar o cache do navegador.
+
 # 2.24.12 — Remove construções e reposiciona montanha e portal
 
 - Retira do mapa as casas e construções: moinho, torre do mago, forja e fonte de potes. Seus arquivos permanecem no repositório, mas deixam de ser carregados pela Ilha 2.
