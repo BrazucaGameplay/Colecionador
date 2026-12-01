@@ -1,3 +1,9 @@
+## 2.22.9 — ajusta zoom mínimo e inicial da câmera
+
+- Define o zoom mínimo em 0,18x e o zoom inicial em 0,18x; mantém o zoom máximo em 0,60x.
+- Mantém o limite mínimo sincronizado no controlador de gestos por pinça, inclusive no valor padrão de segurança.
+- Versão PATCH: 2.22.8 → 2.22.9.
+
 ## 2.22.0 — HUD de combate e habilidades manuais
 
 - Adiciona três espaços verticais na lateral esquerda da HUD, alinhados aos três slots de cartas equipadas.
