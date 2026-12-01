@@ -36,6 +36,12 @@ const definitions = {
     frameAsset: asset('assets/ui/panels/painel_1200x1200.webp'),
     closeable: true
   },
+  'audio-settings': {
+    label: 'Configurações de áudio',
+    className: 'html-game-ui__panel--square html-game-ui__panel--audio-settings',
+    frameAsset: asset('assets/ui/panels/painel_1200x1200.webp'),
+    closeable: true
+  },
   house: {
     label: 'Casa',
     className: 'html-game-ui__panel--vertical html-game-ui__panel--waifus',
