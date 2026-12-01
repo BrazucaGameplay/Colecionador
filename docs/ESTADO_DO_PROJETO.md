@@ -24,8 +24,7 @@
 - **Implementado:** terreno, vegetação, somente as espécies de monstros usadas nos spawns e áudio comum/regional necessário são carregados sob demanda e liberados no shutdown. Protagonista, UI e oceano permanecem compartilhados.
 - **Impacto esperado:** evita manter texturas de terrenos, vegetação, monstros e ambientes de ilhas inativas na memória; a ilha ativa continua exigindo a memória descomprimida de seus próprios assets. FPS não deve sofrer atualização adicional por ilha inativa, pois ela não instancia entidades nem executa IA. Medição de memória/FPS e validação de toque continuam pendentes no Android.
 - **Implementado:** save registra a ilha atual e a posição de retorno por ilha.
-- **Parcial:** infraestrutura de transição salva o estado e reconstrói a cena, mas ainda não há segunda ilha real para validar uma viagem completa; toque e desempenho precisam de validação no Android.
-- **Parcial:** `WorldTransition` valida a disponibilidade, salva o progresso e reinicia a cena `Game` para reconstruir o mundo de destino. Ainda não há conexões de saída/entrada declaradas por IDs, efeito visual de transição nem uma segunda ilha real; por isso, a viagem completa continua pendente.
+- **Parcial:** `WorldTransition` valida o destino, salva a posição da ilha atual e reinicia a cena `Game`, que libera os recursos exclusivos no shutdown antes de reconstruir o mundo. Ainda faltam conexões de saída/entrada por IDs, pontos de chegada definidos, efeito visual de transição e uma segunda ilha real; a viagem completa, o toque no Android e a medição de memória/FPS permanecem pendentes.
 - **Parcial:** a persistência por ilha cobre a posição de retorno. O estado individual de conteúdo — por exemplo, monstros derrotados, baús e objetos coletados — ainda não foi implementado.
 
 ## 3. Gameplay
