@@ -3,14 +3,19 @@ import { AUDIO_SETTING_DEFAULTS } from '../../data/audio/AudioGroups.js';
 const STORAGE_KEY = 'colecionador-audio-settings-v1';
 const CHANNELS = ['master', 'music', 'effects', 'ui'];
 
+function getDefaultStorage() {
+  try { return globalThis.localStorage ?? null; }
+  catch (error) { return null; }
+}
+
 function normalize(value) {
   const number = Number(value);
   return Number.isFinite(number) ? Math.max(0, Math.min(1, number)) : 0;
 }
 
 export default class AudioSettings {
-  constructor({ storage = globalThis.localStorage, key = STORAGE_KEY } = {}) {
-    this.storage = storage;
+  constructor({ storage = null, key = STORAGE_KEY } = {}) {
+    this.storage = storage ?? getDefaultStorage();
     this.key = key;
     this.listeners = new Set();
     this.values = this.load();
