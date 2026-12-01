@@ -1,3 +1,12 @@
+## 2.23.5 — prioriza habilidades automáticas ao iniciar combate
+
+- O resolvedor tenta usar uma habilidade ativa equipada e pronta antes do autoataque básico sempre que há um alvo válido selecionado pelo diretor de combate.
+- A prioridade respeita a ordem dos slots equipados, recarga e disponibilidade de energia; quando nenhuma habilidade pode ser usada, o autoataque segue normalmente.
+- Ao lançar uma habilidade, o autoataque básico é adiado naquele ciclo para evitar sobreposição de ações.
+- A habilidade automática inicia o estado de combate e a animação de ataque.
+- Adicionado teste de regressão para prioridade da habilidade sobre o autoataque.
+- Versão PATCH: 2.23.4 → 2.23.5.
+
 ## 2.23.4 — define identidade e raridade fixa das waifus no Bestiário
 
 - Separa a apresentação da enciclopédia da apresentação das cartas adquiridas.

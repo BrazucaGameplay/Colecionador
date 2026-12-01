@@ -118,3 +118,20 @@ test('resolvedor mantém a intenção de maior prioridade', () => {
   intents.submit('player', { kind: 'manual', x: 20, y: 20 });
   assert.equal(intents.resolve('player').kind, 'manual');
 });
+
+
+test('habilidade automática tem prioridade e adia o autoataque no mesmo ciclo', () => {
+  const f = setup();
+  f.target.x = 100;
+  const order = [];
+  f.resolver.onPlayerAbility = () => { order.push('ability'); return true; };
+  f.resolver.onPlayerAttack = () => order.push('basic-attack');
+  f.director.update(0);
+  f.resolver.setTarget(f.director.targetId);
+  f.resolver.update(0);
+  assert.deepEqual(order, ['ability']);
+  assert.equal(f.player.isInCombat(0), true);
+  f.resolver.onPlayerAbility = () => false;
+  f.resolver.update(1);
+  assert.deepEqual(order, ['ability', 'basic-attack']);
+});

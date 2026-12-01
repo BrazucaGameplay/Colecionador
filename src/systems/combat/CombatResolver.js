@@ -1,8 +1,8 @@
 import { PLAYER_ATTACK_RANGE_WORLD_UNITS } from '../../core/config/index.js';
 
 export default class CombatResolver {
-  constructor({ player, getTargets, getAttackers, onPlayerAttack = () => {}, attackRange = PLAYER_ATTACK_RANGE_WORLD_UNITS } = {}) {
-    this.player = player; this.getTargets = getTargets; this.getAttackers = getAttackers; this.onPlayerAttack = onPlayerAttack;
+  constructor({ player, getTargets, getAttackers, onPlayerAttack = () => {}, onPlayerAbility = () => false, attackRange = PLAYER_ATTACK_RANGE_WORLD_UNITS } = {}) {
+    this.player = player; this.getTargets = getTargets; this.getAttackers = getAttackers; this.onPlayerAttack = onPlayerAttack; this.onPlayerAbility = onPlayerAbility;
     this.attackRangeSquared = attackRange * attackRange; this.nextPlayerAttackAt = 0; this.lastPlayerAttackInterval = 0; this.destroyed = false;
   }
   update(now) {
@@ -12,8 +12,11 @@ export default class CombatResolver {
       if (candidate?.id === this.targetId) { target = candidate; break; }
     }
     if (target?.alive) {
+      // Habilidades equipadas têm prioridade sobre o autoataque básico.
+      const abilityUsed = this.onPlayerAbility(target, now) === true;
+      if (abilityUsed) this.player.markCombat(now);
       const dx = target.x - this.player.x, dy = target.y - this.player.y;
-      if (dx * dx + dy * dy <= this.attackRangeSquared && now >= this.nextPlayerAttackAt) {
+      if (!abilityUsed && dx * dx + dy * dy <= this.attackRangeSquared && now >= this.nextPlayerAttackAt) {
         const aps = Math.max(0.1, Number(this.player.stats?.attackSpeed) || 1);
         const interval = 1000 / aps; this.lastPlayerAttackInterval = interval; this.nextPlayerAttackAt = now + interval;
         this.player.markCombat(now);
@@ -40,5 +43,5 @@ export default class CombatResolver {
     return { remainingMs, durationMs, progress: durationMs > 0 ? 1 - remainingMs / durationMs : 1, ready: remainingMs <= 0 };
   }
   setTarget(id) { this.targetId = id; }
-  destroy() { this.destroyed = true; this.player = null; this.getTargets = null; this.getAttackers = null; this.onPlayerAttack = null; }
+  destroy() { this.destroyed = true; this.player = null; this.getTargets = null; this.getAttackers = null; this.onPlayerAttack = null; this.onPlayerAbility = null; }
 }

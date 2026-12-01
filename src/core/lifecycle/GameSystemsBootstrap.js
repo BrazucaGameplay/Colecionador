@@ -51,6 +51,12 @@ export default class GameSystemsBootstrap {
       player,
       getTargets: () => monsterManager.getAliveEntities(),
       getAttackers: () => monsterManager.getCombatEntries(),
+      onPlayerAbility: (target, now) => {
+        const result = waifuAbilities?.activateNextReadyAbility?.(target, now);
+        if (!result?.changed) return false;
+        characterRenderer.playAction('combat', { durationMs: 450 });
+        return true;
+      },
       onPlayerAttack: (target, damage, now, penetration, interval) => {
         characterRenderer.playAction('combat', { durationMs: interval });
         scene.audioManager?.playEffect('combat.sword');

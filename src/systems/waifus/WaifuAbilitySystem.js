@@ -119,6 +119,20 @@ export default class WaifuAbilitySystem {
       };
     });
   }
+  /** Usa automaticamente a primeira habilidade equipada que esteja pronta quando há um alvo de combate. */
+  activateNextReadyAbility(target, now = 0) {
+    if (this.destroyed || !this.equipment || !target?.alive || this.canToggle() !== true) {
+      return { changed: false, reason: 'unavailable' };
+    }
+    for (const slot of this.getActiveAbilitySlots(now)) {
+      if (!slot || slot.remainingMs > 0 || this.equipment.getEquipped().find(card => card.instanceId === slot.instanceId)?.activeAbility === false) continue;
+      if (this.buildActiveAbility(this.equipment.getEquipped().find(card => card.instanceId === slot.instanceId))?.energyCost > 0 &&
+          this.buildActiveAbility(this.equipment.getEquipped().find(card => card.instanceId === slot.instanceId)).energyCost > (Number(this.equipment.player?.energy) || 0)) continue;
+      const result = this.activateAbility(slot.instanceId, target, now);
+      if (result.changed) return result;
+    }
+    return { changed: false, reason: 'no-ready-ability' };
+  }
   activateAbility(instanceId, target, now = 0) {
     if (this.destroyed || !this.equipment) return { changed: false, reason: 'unavailable' };
     if (!target?.alive) return { changed: false, reason: 'no-target' };
