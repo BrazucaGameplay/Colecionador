@@ -11,7 +11,7 @@ const swampStructurePaths = [
   'public/assets/world/islands/island-02/caverna_musgo_525.webp',
   'public/assets/world/islands/island-02/portal_cranio_525.webp',
   'public/assets/world/vegetation/arvore_seca_webp_384.webp',
-  'public/assets/world/islands/island-02/estatua_mago_525.webp'
+  'public/assets/world/islands/island-02/estatua_hq_1024x1536.webp'
 ];
 const { ISLAND_02_LAYOUT } = await import('../src/world/map-layout/island-02.js');
 const outputPath = 'src/world/map-layout/island-01.validated.json';

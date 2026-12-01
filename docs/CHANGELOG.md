@@ -1,3 +1,10 @@
+# 2.24.21 — Substitui a arte da estátua de mago por versão HQ
+
+- Usa `estatua_hq_1024x1536.webp` (1024 × 1536) no Pântano das Brumas, mantendo a altura-alvo 840 e a posição (1454, 1488).
+- Remove `estatua_mago_525.webp`, agora sem referências no runtime nem nos validadores.
+- Incrementa a versão regional para invalidar o cache da configuração do Pântano.
+- Versão PATCH: 2.24.20 → 2.24.21.
+
 # 2.24.20 — Reduz portal e amplia estátua de mago no Pântano
 
 - Reduz a escala visual atual do portal de pedra em mais 25%, de 1,4784 para 1,1088, mantendo posição, área de interação e ponto de aproximação.
