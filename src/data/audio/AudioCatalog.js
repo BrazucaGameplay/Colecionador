@@ -7,12 +7,13 @@
  */
 export const AUDIO_ASSETS = Object.freeze([
   { key: 'sfx-player-footsteps-forest', path: 'corrida_floresta_loop_mobile.ogg', type: 'audio' },
-  { key: 'sfx-combat-sword', path: 'combate_espada_mobile.ogg', type: 'audio' }
+  { key: 'sfx-combat-sword', path: 'combate_espada_mobile.ogg', type: 'audio' },
+  { key: 'ambience-forest-island-01', path: 'floresta_ambiente_loop_6s_mobile.ogg', type: 'audio' }
 ]);
 
 export const MUSIC_TRACKS = Object.freeze({
   regions: Object.freeze({
-    // 'island-01': { key: 'music-island-01', group: 'music' }
+    'island-01': { key: 'ambience-forest-island-01', volume: 0.45, loop: true }
   }),
   combat: null,
   boss: null
