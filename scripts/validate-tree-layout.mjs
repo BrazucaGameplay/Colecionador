@@ -7,12 +7,8 @@ const terrainPath = 'public/assets/world/terrain/ilha_terreno.webp';
 const swampTerrainPath = 'public/assets/world/islands/island-02/terrain.webp';
 const swampPortalPath = 'public/assets/world/islands/island-02/portal_pedra_525.webp';
 const swampStructurePaths = [
-  'public/assets/world/islands/island-02/casa_moinho_525.webp',
-  'public/assets/world/islands/island-02/casa_torre_mago_525.webp',
-  'public/assets/world/islands/island-02/forja_525.webp',
   'public/assets/world/islands/island-02/montanha_pedras_525.webp',
-  'public/assets/world/islands/island-02/caverna_musgo_525.webp',
-  'public/assets/world/islands/island-02/fonte_potes_525.webp'
+  'public/assets/world/islands/island-02/caverna_musgo_525.webp'
 ];
 const { ISLAND_02_LAYOUT } = await import('../src/world/map-layout/island-02.js');
 const outputPath = 'src/world/map-layout/island-01.validated.json';
