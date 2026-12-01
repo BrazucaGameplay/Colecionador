@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão desta branch:** 2.24.2 (primeira etapa da arquitetura por ilhas; documentação alinhada)  
-**Atualizado em:** 01/12/2026 — documentação da primeira etapa da arquitetura por ilhas.
+**Versão desta branch:** 2.24.3 (segunda ilha integrada ao catálogo e ao carregamento isolado)  
+**Atualizado em:** 01/12/2026 — integração inicial do Pântano das Brumas.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
