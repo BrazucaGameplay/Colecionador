@@ -5,7 +5,7 @@ export const ISLAND_02_CONFIG = Object.freeze({
   name: 'Pântano das Brumas',
   world: Object.freeze({ width: 3072, height: 3072 }),
   shape: Object.freeze({ centerX: 1536, centerY: 1536, coreRadius: 1050, baseRadius: 1480, inset: 24 }),
-  assetVersion: '20261201-island-02-v15-portal-smaller-wizard-statue-larger',
+  assetVersion: '20261201-island-02-v16-hq-wizard-statue',
   audioRegionId: 'island-02',
   assets: Object.freeze({
     terrain: Object.freeze({ key: 'island-02-terrain', path: 'assets/world/islands/island-02/terrain.webp' }),
@@ -16,7 +16,7 @@ export const ISLAND_02_CONFIG = Object.freeze({
       Object.freeze({ key: 'island-02-moss-cave', path: 'assets/world/islands/island-02/caverna_musgo_525.webp' }),
       Object.freeze({ key: 'island-02-demonic-portal', path: 'assets/world/islands/island-02/portal_cranio_525.webp' }),
       Object.freeze({ key: 'island-02-dry-tree', path: 'assets/world/vegetation/arvore_seca_webp_384.webp' }),
-      Object.freeze({ key: 'island-02-wizard-statue', path: 'assets/world/islands/island-02/estatua_mago_525.webp' })
+      Object.freeze({ key: 'island-02-wizard-statue', path: 'assets/world/islands/island-02/estatua_hq_1024x1536.webp' })
     ])
   }),
   treeKeyMap: Object.freeze({}),
