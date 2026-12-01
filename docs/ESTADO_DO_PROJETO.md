@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão desta branch:** 2.24.25 (estátua HQ reduzida em mais 20%)  
-**Atualizado em:** 01/12/2026 — altura-alvo da estátua HQ reduzida mais 20%, de 1176 para 941; posição e portal preservados.
+**Versão desta branch:** 2.24.26 (tela de carregamento durante a troca de ilhas)  
+**Atualizado em:** 01/12/2026 — a tela de carregamento permanece ativa durante o carregamento dos assets, montagem do terreno, máscara caminhável, árvores, estruturas, colisões e interface da ilha de destino.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
