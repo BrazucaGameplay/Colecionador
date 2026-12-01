@@ -1,3 +1,13 @@
+# 2.24.17 — Adiciona três assets e editor para seis objetos do Pântano
+
+- Carrega portal demoníaco, árvore seca e estátua de mago a partir dos arquivos existentes no repositório.
+- Mantém montanha, caverna e portal de pedra funcional, totalizando seis objetos selecionáveis no editor.
+- Permite arrastar os objetos, mover a câmera ao arrastar áreas vazias e manter o toque no mapa sem emitir movimento do jogador enquanto o editor estiver ativo.
+- A posição temporária do portal de pedra acompanha também a área de interação e o ponto de aproximação.
+- Salva rascunho local com chave versionada e copia as seis coordenadas; nenhuma posição definitiva é gravada até aprovação.
+- Testes manuais não executados, conforme orientação; CI valida dependências, build e integridade da publicação.
+- Versão PATCH: 2.24.16 → 2.24.17.
+
 # 2.24.16 — Adiciona editor temporário de posição da Ilha 2
 
 - Adiciona modo de edição acessível por ?layoutEditor=1 quando o Pântano das Brumas estiver carregado.
