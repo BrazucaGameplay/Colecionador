@@ -1,3 +1,11 @@
+# 2.24.11 — Reposiciona estruturas e amplia portal do Pântano
+
+- Duplica novamente a escala do portal (1,32 → 2,64) e move seu ponto para próximo da borda norte da ilha, ajustando a aproximação.
+- Duplica a montanha rochosa (altura-alvo 600 → 1200) e amplia proporcionalmente sua colisão.
+- Move torre e moinho para a marcação vermelha superior; move forja e fonte de potes para a marcação vermelha na lateral direita.
+- Move a caverna musgosa para a marcação amarela à esquerda.
+- Atualiza a versão dos assets para invalidar o cache regional.
+
 # 2.24.10 — Ajusta escala do portal e das estruturas do Pântano
 
 - Duplica a escala visual do portal de pedra (0,66 → 1,32).
