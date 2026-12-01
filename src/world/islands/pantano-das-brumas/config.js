@@ -4,6 +4,7 @@ export const ISLAND_02_CONFIG = Object.freeze({
   world: Object.freeze({ width: 3072, height: 3072 }),
   shape: Object.freeze({ centerX: 1536, centerY: 1536, coreRadius: 1050, baseRadius: 1480, inset: 24 }),
   assetVersion: '20261201-island-02-v1',
+  audioRegionId: 'island-02',
   assets: Object.freeze({
     terrain: Object.freeze({ key: 'island-02-terrain', path: 'assets/world/islands/island-02/terrain.webp' }),
     trees: Object.freeze([])
