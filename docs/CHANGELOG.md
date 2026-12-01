@@ -1,3 +1,10 @@
+# 2.24.3 — Integra o Pântano das Brumas
+
+- Adiciona a segunda ilha selecionável, com terreno WebP RGBA de 3072 × 3072 carregado sob demanda.
+- Configura spawn próprio, navegação pela transparência do terreno e portal visual para retornar ao painel de destinos.
+- Mantém a liberação dos recursos da ilha anterior no ciclo de encerramento; vegetação, objetos, monstros e áudio regionais do Pântano permanecem pendentes.
+- Atualiza a versão PATCH: 2.24.2 → 2.24.3.
+
 # 2.24.2 — Alinha documentação da primeira etapa por ilhas
 
 - Atualiza o estado do projeto para refletir a versão efetiva da branch e separar a infraestrutura implementada das etapas ainda pendentes.
