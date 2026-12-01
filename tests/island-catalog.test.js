@@ -40,5 +40,6 @@ test('portal do Pântano das Brumas possui ponto de retorno próximo ao spawn', 
   assert.ok(hub.x > 0 && hub.x < ISLAND_02_CONFIG.world.width);
   assert.ok(hub.y > 0 && hub.y < ISLAND_02_CONFIG.world.height);
   assert.ok(Math.hypot(hub.approach.x - hub.x, hub.approach.y - hub.y) < hub.activationRange);
-  assert.ok(Math.hypot(hub.approach.x - ISLAND_02_CONFIG.spawn.x, hub.approach.y - ISLAND_02_CONFIG.spawn.y) < 700);
+  assert.ok(Math.hypot(hub.approach.x - hub.x, hub.approach.y - hub.y) < hub.activationRange);
+  assert.ok(Math.hypot(hub.x - ISLAND_02_CONFIG.spawn.x, hub.y - ISLAND_02_CONFIG.spawn.y) < hub.activationRange, 'o portal deve poder abrir o painel a partir do spawn');
 });
