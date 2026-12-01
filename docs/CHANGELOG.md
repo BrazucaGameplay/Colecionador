@@ -1,3 +1,11 @@
+## 2.23.3 — corrige seletor de alinhamento e restaura Voltar
+
+- Corrige a causa do desalinhamento: o Bestiário usa a classe visual compartilhada de Waifus, então as regras anteriores restritas à classe `panel--bestiary` não eram aplicadas.
+- Aplica a grade centralizada diretamente ao painel identificado por `data-panel-key="bestiary"`, com largura consistente, linhas automáticas e cartas 2:3. Uma única carta também fica centralizada.
+- Restaura o botão Voltar no Bestiário para retornar entre detalhe, categoria e seleção de categorias.
+- Testes não executados, conforme solicitado.
+- Versão PATCH: 2.23.2 → 2.23.3.
+
 ## 2.23.2 — centraliza cartas do Bestiário e remove botão voltar
 
 - Centraliza as cartas horizontalmente na área útil do painel vertical, usando colunas que se ajustam à quantidade de cartas disponíveis.

@@ -372,3 +372,36 @@
   aspect-ratio: 2 / 3;
   object-fit: contain;
 }
+
+
+/* Bestiário usa painel vertical com classe compartilhada; alinhar pela chave real do painel. */
+[data-panel-key="bestiary"] .html-game-ui__card-grid {
+  grid-template-columns: repeat(auto-fit, minmax(116px, 116px));
+  grid-template-rows: none;
+  grid-auto-rows: max-content;
+  justify-content: center;
+  align-content: start;
+  align-items: start;
+  justify-items: center;
+  padding: 8px;
+  gap: clamp(10px, 1.5dvh, 14px);
+}
+[data-panel-key="bestiary"] .html-game-ui__card-tile {
+  width: 116px;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 2 / 3;
+  justify-content: center;
+  padding: 4px;
+}
+[data-panel-key="bestiary"] .html-game-ui__card-tile > .html-game-ui__waifu-card-art,
+[data-panel-key="bestiary"] .html-game-ui__card-image {
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: none;
+  aspect-ratio: 2 / 3;
+  object-fit: contain;
+  object-position: center;
+}
