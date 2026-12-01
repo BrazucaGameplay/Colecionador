@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão desta branch:** 2.24.19 (portal reduzido e três árvores secas no Pântano)  
-**Atualizado em:** 01/12/2026 — portal de pedra 20% menor; três árvores secas posicionadas; editor temporário removido.
+**Versão desta branch:** 2.24.20 (portal reduzido e estátua de mago ampliada no Pântano)  
+**Atualizado em:** 01/12/2026 — portal de pedra reduzido em mais 25%; estátua de mago com altura-alvo duplicada; três árvores secas posicionadas; editor temporário removido.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -19,9 +19,9 @@
 ## 2. Mundo e conteúdo
 
 - **Implementado:** duas ilhas selecionáveis: Floresta dos Novatos (`island-01`, 4096 × 4096) e Pântano das Brumas (`island-02`, 3072 × 3072). Cada uma possui configuração independente e somente a ilha ativa é carregada como terreno.
-- **Implementado:** o Pântano das Brumas usa o terreno WebP RGBA enviado, com máscara caminhável derivada do alfa, spawn próprio e o asset final `portal_pedra_525.webp`. O portal está configurado em (1672, 2372), com escala visual 1,4784 (redução de 20% sobre 1,848); a aproximação usa o ponto (1672, 2572) e abre o painel de seleção de ilhas. O portal provisório desenhado por formas foi removido. O asset é carregado e liberado junto com os demais recursos exclusivos da ilha.
+- **Implementado:** o Pântano das Brumas usa o terreno WebP RGBA enviado, com máscara caminhável derivada do alfa, spawn próprio e o asset final `portal_pedra_525.webp`. O portal está configurado em (1672, 2372), com escala visual 1,1088 (redução adicional de 25% sobre 1,4784); a aproximação usa o ponto (1672, 2572) e abre o painel de seleção de ilhas. O portal provisório desenhado por formas foi removido. O asset é carregado e liberado junto com os demais recursos exclusivos da ilha.
 - **Implementado:** layout final do Pântano das Brumas com montanha (1616, 864), caverna (1960, 936), portal de pedra funcional (1672, 2372), portal demoníaco (464, 1369), árvore seca (669, 1188) e estátua de mago (1454, 1488). As colisões da montanha e da caverna acompanham suas âncoras; a interação e a aproximação do portal de pedra acompanham a nova posição. O editor temporário foi removido após a aprovação das coordenadas.
-- **Implementado:** sete estruturas visuais estáticas no Pântano: montanha rochosa (altura-alvo 1200, posição 1616/864), caverna musgosa (425, 1960/936), portal demoníaco (500, 464/1369), três árvores secas (384, em 669/1188, 2450/1550 e 1040/2130) e estátua de mago (420, 1454/1488). O portal de pedra funcional é renderizado separadamente em 1672/2372, com escala visual 1,4784. Moinho, torre do mago, forja e fonte de potes continuam fora da configuração ativa.
+- **Implementado:** sete estruturas visuais estáticas no Pântano: montanha rochosa (altura-alvo 1200, posição 1616/864), caverna musgosa (425, 1960/936), portal demoníaco (500, 464/1369), três árvores secas (384, em 669/1188, 2450/1550 e 1040/2130) e estátua de mago (840, 1454/1488). O portal de pedra funcional é renderizado separadamente em 1672/2372, com escala visual 1,1088. Moinho, torre do mago, forja e fonte de potes continuam fora da configuração ativa.
 - **Parcial:** vegetação, zonas de monstros e áudio regional próprio do Pântano continuam pendentes.
 - **Implementado:** carregamento do mundo, colisões, profundidade, zonas de spawn e gerenciamento de monstros permanecem disponíveis conforme os dados declarados por ilha.
 - **Implementado:** o painel de seleção é acessado pela oca da Árvore Ancestral na ilha inicial e pelo portal no Pântano das Brumas. Destinos futuros continuam em cinza.
