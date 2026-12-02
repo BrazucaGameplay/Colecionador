@@ -13,7 +13,7 @@ export const MONSTER_DROP_TABLES = Object.freeze({
       id: 'slime-maiden-card',
       kind: 'waifu-card',
       waifuId: 'slime-maiden',
-      name: 'Donzela Slime',
+      name: 'Slime',
       chance: 0.20,
       qualityWeights: Object.freeze([
         Object.freeze({ quality: 'S', weight: 1 }),
