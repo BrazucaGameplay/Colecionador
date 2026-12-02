@@ -3,10 +3,16 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão desta branch:** 2.30.6 (Renomeia a pasta de sprites do Sentinela Caído)  
-**Atualizado em:** 02/12/2026 — organização do diretório de sprites do Boss Sentinela Caído.
+**Versão desta branch:** 2.30.7 (Padroniza raridade e qualidade das cartas)  
+**Atualizado em:** 02/12/2026 — classificação única de raridade/qualidade e molduras das cartas de monstros.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
+
+## Classificação das cartas
+
+- **Implementado no catálogo:** raridades Comum, Incomum, Raro, Épico e Lendário; qualidades de waifu Plebeia, Nobre, Dama, Princesa e Rainha. Raridade é fixa por carta; qualidade é sorteada por aquisição. D/C/B/A/S permanecem somente como identificadores internos legados das qualidades.
+- **Implementado:** Slime e Orc da Clava estão como Comum; Azrathia como Épico; Hécathria como Lendário; Donzela Slime como waifu Comum.
+- **Implementado:** cartas de monstros exibem moldura CSS conforme raridade: Bronze/Comum, Prata/Incomum, Ouro/Raro, Esmeralda/Épico e Diamante/Lendário. Boss mantém sua apresentação sem essa moldura; waifus mantêm moldura incorporada à arte final.
 
 ## 1. Produto e plataforma
 
