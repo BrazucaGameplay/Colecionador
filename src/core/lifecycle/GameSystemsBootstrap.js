@@ -9,6 +9,7 @@ import GameplaySimulation from '../../systems/gameplay/GameplaySimulation.js';
 import CombatDirector from '../../systems/combat/CombatDirector.js';
 import CombatResolver from '../../systems/combat/CombatResolver.js';
 import MonsterAIController from '../../systems/monsters/MonsterAIController.js';
+import BossAbilitySystem from '../../systems/bosses/BossAbilitySystem.js';
 import ActorRendererSync from '../../systems/gameplay/ActorRendererSync.js';
 
 /** Monta e encerra a simulação de gameplay e seus adaptadores de cena. */
@@ -71,6 +72,7 @@ export default class GameSystemsBootstrap {
       player, manager: monsterManager, movement: scene.movementEngine, intents: scene.movementIntents
     });
     scene.bossAI = bossManager ? new MonsterAIController({ player, manager: bossManager, movement: scene.movementEngine, intents: scene.movementIntents }) : null;
+    scene.bossAbilities = bossManager ? new BossAbilitySystem(scene, { manager: bossManager, player, movement: scene.movementEngine }) : null;
     scene.actorRendererSync = new ActorRendererSync({ player, playerRenderer: characterRenderer, monsterManager, bossManager });
     scene.gameplaySimulation = new GameplaySimulation({
       commands: scene.gameplayCommands,
@@ -79,6 +81,7 @@ export default class GameSystemsBootstrap {
       combatResolver: scene.combatResolver,
       monsterAI: scene.monsterAI,
       bossAI: scene.bossAI,
+      bossAbilities: scene.bossAbilities,
       bossManager,
       player,
       monsterManager,
@@ -128,7 +131,7 @@ export default class GameSystemsBootstrap {
     scene.touchInput?.destroy(); scene.touchInput = null;
     scene.gameplaySimulation?.destroy(); scene.gameplaySimulation = null;
     scene.combatResolver = null; scene.combatDirector = null;
-    scene.monsterAI = null; scene.bossAI = null; scene.actorRendererSync = null;
+    scene.monsterAI = null; scene.bossAI = null; scene.bossAbilities = null; scene.actorRendererSync = null;
     scene.movementEngine = null; scene.movementIntents = null; scene.gameplayCommands = null;
     scene.navigationService?.destroy(); scene.navigationService = null;
     scene.destinationMarker?.destroy(); scene.destinationMarker = null;

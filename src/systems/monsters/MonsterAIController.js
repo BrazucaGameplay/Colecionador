@@ -21,6 +21,7 @@ export default class MonsterAIController {
     for (const entry of this.manager.entries.values()) {
       const monster = entry.entity;
       if (!monster?.alive) { this.intents.clear(monster?.id); this.movement.unregisterActor(monster?.id); this.registered.delete(monster?.id); continue; }
+      if (monster.isCasting) { this.intents.clear(monster.id); this.movement.unregisterActor(monster.id); this.registered.delete(monster.id); monster.setMoving(false); continue; }
       const mode = this.getBehaviorMode(this.player, monster);
       if (mode !== entry.mode) this.manager.setEntryMode(entry, mode, now);
       if (mode === 'pursuit') {

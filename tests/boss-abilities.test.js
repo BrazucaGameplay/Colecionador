@@ -1,0 +1,58 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import Player from '../src/entities/Player.js';
+import Monster from '../src/entities/Monster.js';
+import BossAbilitySystem from '../src/systems/bosses/BossAbilitySystem.js';
+import MovementIntentResolver from '../src/systems/gameplay/MovementIntentResolver.js';
+import NavigationService from '../src/systems/movement/NavigationService.js';
+import MovementEngine from '../src/systems/movement/MovementEngine.js';
+import CombatResolver from '../src/systems/combat/CombatResolver.js';
+import { getBossDefinition } from '../src/data/bosses/index.js';
+function createScene() {
+  const circles = [];
+  return { circles, add: { circle(x, y, radius) {
+    const circle = { x, y, radius, destroyed: false, setStrokeStyle() { return this; }, setDepth() { return this; },
+      setPosition(nx, ny) { this.x = nx; this.y = ny; return this; }, destroy() { this.destroyed = true; } };
+    circles.push(circle); return circle;
+  } } };
+}
+test('Ogro carrega Impacto Sísmico parado, sinaliza a área e atordoa por 3 segundos', () => {
+  const scene = createScene(), player = new Player({ x: 100, y: 0 });
+  const boss = new Monster({ id: 'boss-ogre-test', speciesId: 'ogre', x: 0, y: 0, definition: getBossDefinition('ogre'), spawnZoneId: 'test' });
+  const manager = { entries: new Map([[boss.id, { entity: boss }]]) };
+  const movement = { unregistered: [], unregisterActor(id) { this.unregistered.push(id); } };
+  const abilities = new BossAbilitySystem(scene, { manager, player, movement });
+  abilities.update(0); assert.equal(boss.isCasting, true); assert.equal(scene.circles[0].radius, 225);
+  assert.deepEqual(movement.unregistered, [boss.id]);
+  abilities.update(1999); assert.equal(player.isStunned(1999), false);
+  abilities.update(2000); assert.equal(boss.isCasting, false);
+  assert.equal(player.isStunned(2000), true); assert.equal(player.isStunned(4999), true);
+  assert.equal(player.isStunned(5000), false); assert.equal(scene.circles[0].destroyed, true);
+  abilities.destroy();
+});
+test('Impacto Sísmico não atordoa quem sai do raio durante a preparação', () => {
+  const scene = createScene(), player = new Player({ x: 100, y: 0 });
+  const boss = new Monster({ id: 'boss-ogre-test', speciesId: 'ogre', x: 0, y: 0, definition: getBossDefinition('ogre'), spawnZoneId: 'test' });
+  const abilities = new BossAbilitySystem(scene, { manager: { entries: new Map([[boss.id, { entity: boss }]]) }, player, movement: { unregisterActor() {} } });
+  abilities.update(0); player.setPosition(226, 0); abilities.update(2000);
+  assert.equal(player.isStunned(2000), false); abilities.destroy();
+});
+test('Fúria aumenta a velocidade de ataque somente abaixo de 40% da vida', () => {
+  const boss = new Monster({ id: 'boss-ogre-test', speciesId: 'ogre', x: 0, y: 0, definition: getBossDefinition('ogre'), spawnZoneId: 'test' });
+  boss.health = 160; assert.equal(boss.effectiveAttackSpeed, 1);
+  boss.health = 159; assert.equal(boss.effectiveAttackSpeed, 1.5);
+  boss.restore(); assert.equal(boss.effectiveAttackSpeed, 1);
+});
+test('stun bloqueia movimento e ataque do jogador durante sua duração', () => {
+  const player = new Player({ x: 0, y: 0 }), intents = new MovementIntentResolver();
+  const world = { findNearestWalkablePoint: (x, y) => ({ x, y }), findPath: (_a, _b, x, y) => [{ x, y }], isAreaWalkable: () => true };
+  const movement = new MovementEngine({ navigation: new NavigationService(world), intents });
+  movement.registerActor(player, { id: 'player', radius: 10 }); movement.setManualDestination(100, 0);
+  player.applyStun(0, 3000); movement.update(100, 1000);
+  assert.equal(player.x, 0); assert.equal(player.moving, false);
+  const target = { id: 'enemy', x: 50, y: 0, alive: true };
+  const combat = new CombatResolver({ player, getTargets: () => [target], getAttackers: () => [], onPlayerAttack: () => assert.fail('jogador atordoado não deve atacar') });
+  combat.setTarget(target.id); combat.update(1000);
+  assert.equal(player.isStunned(2999), true); assert.equal(player.isStunned(3000), false);
+  combat.destroy(); movement.destroy();
+});

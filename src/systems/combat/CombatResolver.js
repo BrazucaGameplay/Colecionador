@@ -11,7 +11,7 @@ export default class CombatResolver {
     for (const candidate of this.getTargets?.() || []) {
       if (candidate?.id === this.targetId) { target = candidate; break; }
     }
-    if (target?.alive) {
+    if (target?.alive && !this.player.isStunned?.(now)) {
       // Habilidades equipadas têm prioridade sobre o autoataque básico.
       const abilityUsed = this.onPlayerAbility(target, now) === true;
       if (abilityUsed) this.player.markCombat(now);
@@ -26,11 +26,11 @@ export default class CombatResolver {
     }
     for (const entry of this.getAttackers?.() || []) {
       const monster = entry?.entity;
-      if (!monster?.alive || entry.mode !== 'combat') continue;
+      if (!monster?.alive || monster.isCasting || entry.mode !== 'combat') continue;
       const dx = this.player.x - monster.x, dy = this.player.y - monster.y;
       if (dx * dx + dy * dy > this.attackRangeSquared || now < (monster.nextMonsterAttackAt || 0)) continue;
       monster.setFacing?.(dx, dy);
-      const interval = 1000 / Math.max(0.1, Number(monster.stats?.attackSpeed) || 1);
+      const interval = 1000 / Math.max(0.1, Number(monster.effectiveAttackSpeed ?? monster.stats?.attackSpeed) || 1);
       monster.nextMonsterAttackAt = now + interval;
       monster.markCombat(now);
       this.player.takeDamage(Math.max(1, Math.floor(Number(monster.stats?.attack) || 1)), now, monster.stats?.penetration || 0);

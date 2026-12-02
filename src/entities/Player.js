@@ -35,6 +35,7 @@ export default class Player {
     this.health = Math.min(this.maxHealth, safe(initial.health, this.maxHealth));
     this.energy = Math.min(this.maxEnergy, safe(initial.energy, this.maxEnergy));
     this.alive = this.health > 0;
+    this.stunnedUntil = 0;
     this.moving = false;
     this.inCombatUntil = 0;
     this.facing = { x: 0, y: 1 };
@@ -71,6 +72,8 @@ export default class Player {
   setPosition(x, y) { this.x = x; this.y = y; }
   setFacing(x, y) { const length = Math.hypot(x, y); if (length > 0.0001) this.facing = { x: x / length, y: y / length }; }
   setMoving(value) { this.moving = this.alive && Boolean(value); }
+  applyStun(now = 0, durationMs = 0) { if (!this.alive) return false; this.stunnedUntil = Math.max(this.stunnedUntil, Number(now) + Math.max(0, Number(durationMs) || 0)); this.moving = false; return true; }
+  isStunned(now = 0) { return this.alive && Number(now) < this.stunnedUntil; }
   markCombat(now, duration = 5000) { this.inCombatUntil = Math.max(this.inCombatUntil, Number(now) + duration); }
   isInCombat(now) { return Number(now) < this.inCombatUntil; }
 

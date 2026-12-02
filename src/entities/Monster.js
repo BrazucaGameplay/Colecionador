@@ -40,6 +40,14 @@ export default class Monster {
     this.moving = false;
     this.facing = { x: 0, y: 1 };
     this.state = 'alive';
+    this.isBoss = definition.category === 'boss';
+    this.isCasting = false;
+  }
+
+  get effectiveAttackSpeed() {
+    const enrage = this.definition.enrage;
+    const enraged = this.isBoss && enrage && this.health / Math.max(1, this.maxHealth) < enrage.healthThreshold;
+    return this.stats.attackSpeed * (enraged ? enrage.attackSpeedMultiplier : 1);
   }
 
   get alive() {
@@ -125,6 +133,7 @@ export default class Monster {
     this.energy = this.maxEnergy;
     this.inCombatUntil = 0;
     this.state = 'alive';
+    this.isCasting = false;
     this.moving = false;
     this.facing = { x: 0, y: 1 };
   }
