@@ -1,6 +1,6 @@
 import MenuButton from '../components/MenuButton.js';
 import StatusBars from './StatusBars.js';
-import { getCanvasLogicalSize, getCanvasPixelRatio } from '../../core/rendering/CanvasResolutionController.js';
+import { getCanvasLogicalSize } from '../../core/rendering/CanvasResolutionController.js';
 
 export default class PlayerHUD {
   constructor(scene, { onMenu = () => {} } = {}) {
@@ -26,11 +26,8 @@ export default class PlayerHUD {
   }
 
   containsScreenPoint(x, y) {
-    const ratio = getCanvasPixelRatio(this.scene?.game);
-    const logicalX = x / ratio;
-    const logicalY = y / ratio;
-    return this.menuButton?.containsScreenPoint(logicalX, logicalY) ||
-      this.statusBars?.containsScreenPoint(logicalX, logicalY) || false;
+    return this.menuButton?.containsScreenPoint(x, y) ||
+      this.statusBars?.containsScreenPoint(x, y) || false;
   }
 
   destroy() {

@@ -1,3 +1,13 @@
+# 2.24.31 — Unifica as coordenadas lógicas de câmera, HUD e entrada (02/12/2026)
+
+- Centraliza o redimensionamento do buffer físico em `CanvasResolutionController`; as cenas recebem um único evento com dimensões lógicas e proporção física.
+- `CameraController` expõe uma interface lógica em pixels CSS para viewport, zoom, scroll e conversão de coordenadas; a tradução para o viewport físico do Phaser fica isolada nessa fronteira.
+- Remove conversões DPR duplicadas da pinça, arraste, toque no mapa e hit testing DOM da HUD.
+- Câmeras de HUD usam origem no canto superior esquerdo e zoom ancorado nessa origem, eliminando offsets manuais de scroll.
+- Mantém o limite de renderização DPR 2 e os assets originais; custo de preenchimento do canvas permanece proporcional à resolução física.
+- Testes e build não executados por solicitação do usuário; validação visual, gestos e desempenho no Android pendentes.
+- Versão PATCH: 2.24.30 → 2.24.31.
+
 # 2.24.30 — Corrige a origem da câmera da HUD em HiDPI (02/12/2026)
 
 - Corrige a transformação da câmera da cena GameUI: o zoom físico do canvas agora compensa o deslocamento em torno do centro da viewport, mantendo a origem lógica no canto superior esquerdo.

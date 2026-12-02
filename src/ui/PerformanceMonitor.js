@@ -15,7 +15,7 @@ export default class PerformanceMonitor {
         lineSpacing: 2, color: '#f8fafc', stroke: '#07111f', strokeThickness: 1, resolution: 2
       }).setScrollFactor(0).setOrigin(0, 0);
     this.layer.add([this.panel, this.text]);
-    scene.scale.on('resize', this.resize, this);
+    scene.game.events.on('canvasresolutionchange', this.resize, this);
     this.resize({ width: scene.scale.width, height });
   }
 
@@ -65,7 +65,7 @@ export default class PerformanceMonitor {
   }
 
   destroy() {
-    this.scene.scale.off('resize', this.resize, this);
+    this.scene.game.events.off('canvasresolutionchange', this.resize, this);
     this.layer?.destroy();
     this.layer = null;
     this.panel = null;

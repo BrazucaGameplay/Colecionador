@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão desta branch:** 2.24.30 (correção da origem da câmera da HUD em HiDPI)  
-**Atualizado em:** 02/12/2026 — corrigida a compensação de scroll da câmera da HUD: o zoom DPR agora preserva a origem lógica no canto superior esquerdo. A barra deve ficar centralizada e o botão MENU visível; build/deploy e validação Android pendentes.
+**Versão desta branch:** 2.24.31 (unificação das coordenadas lógicas de câmera, HUD e entrada)  
+**Atualizado em:** 02/12/2026 — câmera do mundo e entrada passam a compartilhar um adaptador lógico em pixels CSS; câmeras de HUD usam origem superior esquerda; redimensionamento e resolução física são coordenados pelo CanvasResolutionController. Testes não executados por solicitação; build/deploy e validação Android pendentes.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -12,7 +12,7 @@
 
 - **Implementado:** RPG de ação 2D com Phaser 4, JavaScript ES Modules e Vite.
 - **Implementado:** aplicação web/PWA configurada para GitHub Pages.
-- **Implementado, aguardando validação final no Android:** o canvas mantém o layout lógico em pixels CSS e renderiza o buffer em densidade física limitada a DPR 2, globalmente para todas as ilhas. Câmera do mundo, câmera do HUD, toque, arraste e pinça usam a conversão correspondente. A câmera da HUD é sincronizada após o redimensionamento do buffer, e seus elementos usam o tamanho CSS real do canvas. Em DPR 2, o custo de preenchimento do canvas pode chegar a aproximadamente quatro vezes o número de pixels.
+- **Implementado, aguardando validação final no Android:** o canvas mantém o buffer físico limitado a DPR 2, enquanto gameplay, HUD e gestos usam coordenadas lógicas em pixels CSS. `CameraController` concentra a tradução entre o viewport físico exigido pelo renderizador Phaser e a API lógica entregue à entrada; a câmera de tela ancora o zoom no canto superior esquerdo, sem compensação manual de scroll. `CanvasResolutionController` é o único proprietário dos eventos de redimensionamento e publica dimensões lógicas e proporção física para as cenas. Em DPR 2, o custo de preenchimento do canvas pode chegar a aproximadamente quatro vezes o número de pixels.
 - **Parcial:** Capacitor 8 está declarado e preparado para empacotamento Android.
 - **Validado pelo usuário no Android:** versão 2.19.8, incluindo a Casa após a correção da rolagem.  
 - **Pendente:** geração/validação de APK instalável e publicação na Google Play.
@@ -58,7 +58,7 @@
 
 - **Implementado:** Phaser 4.2.1, Vite 8.3.8, Node/npm conforme engines e lockfile, Capacitor 8.6.2.
 - **Implementado:** cenas Boot, Preload, Menu, Game e GameUI.
-- **Implementado:** sistemas separados para mundo, navegação, câmera, input, progressão, monstros, itens/inventário, waifus, persistência e renderização.
+- **Implementado:** sistemas separados para mundo, navegação, câmera, input, progressão, monstros, itens/inventário, waifus, persistência e renderização. `CameraController` expõe dimensões, zoom, scroll e conversão de ponto em coordenadas lógicas; a tradução para o viewport físico do Phaser fica isolada nessa fronteira. O redimensionamento físico é centralizado em `CanvasResolutionController`.
 - **Implementado na branch `refactor/gameplay-simulation-architecture`:** `GameplaySimulation`, `GameplayCommandQueue`, `MovementIntentResolver`, `NavigationService`, `MovementEngine`, `CombatDirector`, `CombatResolver`, `MonsterAIController` e `ActorRendererSync` substituem a movimentação e o combate anteriores. O jogador não usa mais um corpo Arcade como fonte de posição; a posição lógica é a fonte única. CI aprovado; validação Android pendente.
 - **Implementado:** `WaifuHouseManager` mantém doze referências `instanceId`, valida propriedade e unicidade, reconcilia referências inválidas e notifica a persistência. ItemInventoryManager valida IDs do catálogo, empilha quantidades e persiste itens; WaifuIntimacyManager.addIntimacy() aplica pontos à instância individual. A interface HTML possui registro central de painéis e estrutura reutilizável de moldura; a Casa usa uma grade CSS própria, isolada das regras da galeria genérica.
 - **Implementado:** `WaifuAbilitySystem` coordena habilidades ativas manuais, agrega passivas e calcula/aplica a skin somente após `syncAppearance()`; `SkinManager` valida/aplica a seleção; `CharacterSpriteRenderer` troca atlas preservando a ação corrente.
