@@ -4,6 +4,7 @@ import CombatEventBus from '../src/systems/combat/CombatEventBus.js';
 import CombatEventPipeline, { COMBAT_EVENTS } from '../src/systems/combat/CombatEventPipeline.js';
 import EffectScheduler from '../src/systems/abilities/EffectScheduler.js';
 import EffectRuntime from '../src/systems/abilities/EffectRuntime.js';
+import CombatResolver from '../src/systems/combat/CombatResolver.js';
 
 test('CombatEventBus permite cancelar inscrição e encerra listeners', () => {
   const bus = new CombatEventBus();
@@ -73,4 +74,43 @@ test('EffectRuntime mantém status por entidade e limita acúmulos', () => {
   runtime.destroy();
   scheduler.destroy();
   pipeline.destroy();
+});
+
+test('CombatResolver publica o dano recebido pelo jogador no pipeline', () => {
+  const pipeline = new CombatEventPipeline();
+  const player = {
+    alive: true, x: 0, y: 0, health: 100,
+    isStunned: () => false,
+    markCombat() {},
+    takeDamage(amount, _now, _penetration) {
+      this.health -= amount;
+      return { applied: amount, health: this.health, dead: this.health <= 0 };
+    }
+  };
+  const monster = {
+    id: 'attacker', alive: true, x: 1, y: 0, stats: { attack: 7, penetration: 0 },
+    nextMonsterAttackAt: 0, markCombat() {}, setFacing() {}
+  };
+  let applied = 0;
+  pipeline.on(COMBAT_EVENTS.DAMAGE_APPLIED, event => { applied = event.applied; });
+  const resolver = new CombatResolver({
+    player, getTargets: () => [], getAttackers: () => [{ entity: monster, mode: 'combat' }],
+    eventPipeline: pipeline
+  });
+  resolver.update(100);
+  assert.equal(applied, 7);
+  assert.equal(player.health, 93);
+  resolver.destroy();
+  pipeline.destroy();
+});
+
+test('EffectRuntime restaura vida sem ultrapassar o máximo', () => {
+  const runtime = new EffectRuntime({});
+  const player = {
+    alive: true, health: 90, maxHealth: 100,
+    restoreHealth(amount) { this.health = Math.min(this.maxHealth, this.health + amount); }
+  };
+  assert.equal(runtime.restoreHealth(player, 25), 10);
+  assert.equal(player.health, 100);
+  runtime.destroy();
 });
