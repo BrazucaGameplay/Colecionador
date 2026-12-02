@@ -24,6 +24,24 @@ import ItemInventoryManager from '../systems/items/ItemInventoryManager.js';
 import { getItemDefinition } from '../data/items/catalog.js';
 import AudioManager from '../systems/audio/AudioManager.js';
 
+const HECATHRIA_QUALITY_WEIGHTS = Object.freeze([
+  Object.freeze({ quality: 'S', weight: 1 }),
+  Object.freeze({ quality: 'A', weight: 2 }),
+  Object.freeze({ quality: 'B', weight: 3 }),
+  Object.freeze({ quality: 'C', weight: 4 }),
+  Object.freeze({ quality: 'D', weight: 90 })
+]);
+
+function rollHecathriaQuality(random = Math.random) {
+  const ticket = Math.max(0, Math.min(0.999999999, Number(random()))) * 100;
+  let cumulative = 0;
+  for (const entry of HECATHRIA_QUALITY_WEIGHTS) {
+    cumulative += entry.weight;
+    if (ticket < cumulative) return entry.quality;
+  }
+  return 'D';
+}
+
 // Teste de escala: ilha circular com 4096 px de diâmetro.
 
 export default class Game extends Phaser.Scene {
@@ -71,6 +89,12 @@ export default class Game extends Phaser.Scene {
     this.worldTransition = new WorldTransition(this);
     this.score = Math.max(0, Number(this.savedProgress.score) || 0);
     this.waifuCollection = Array.isArray(this.savedProgress.waifus) ? this.savedProgress.waifus : [];
+    const savedStatueOffering = this.savedProgress.statueOffering || {};
+    const offeredCount = Math.max(0, Math.min(20, Math.floor(Number(savedStatueOffering.offeredCount) || 0)));
+    this.statueOffering = {
+      offeredCount,
+      completed: savedStatueOffering.completed === true || offeredCount >= 20
+    };
     this.waifuHouse = new WaifuHouseManager({
       collection: this.waifuCollection,
       slots: this.savedProgress.waifuHouseSlots,
@@ -329,17 +353,28 @@ export default class Game extends Phaser.Scene {
 
   getStatueExchangeState() {
     const availableCards = (this.waifuCollection || []).filter(card => card?.instanceId && card?.waifuId).length;
-    return { requiredCards: 20, availableCards,
-      canExchange: this.activeIslandId === 'island-02' && availableCards >= 20 && !this._statueExchangePending,
-      pending: this._statueExchangePending === true };
+    const offeredCount = Math.max(0, Math.min(20, Number(this.statueOffering?.offeredCount) || 0));
+    const completed = this.statueOffering?.completed === true || offeredCount >= 20;
+    return {
+      requiredCards: 20,
+      offeredCount,
+      remainingCards: 20 - offeredCount,
+      availableCards,
+      completed,
+      canAdd: this.activeIslandId === 'island-02' && !completed && !this._statueExchangePending && availableCards > 0,
+      pending: this._statueExchangePending === true
+    };
   }
 
-  exchangeCardsForHecathria(selectedInstanceIds) {
+  offerCardsToStatue(selectedInstanceIds) {
+    const state = this.getStatueExchangeState();
     if (this.activeIslandId !== 'island-02' || !this.player?.alive) return { changed: false, reason: 'unavailable' };
     if (this._statueExchangePending) return { changed: false, reason: 'pending' };
+    if (state.completed) return { changed: false, reason: 'completed' };
     if (!Array.isArray(this.waifuCollection)) return { changed: false, reason: 'insufficient-cards' };
-    if (!Array.isArray(selectedInstanceIds) || selectedInstanceIds.length !== 20
-      || new Set(selectedInstanceIds).size !== 20
+    if (!Array.isArray(selectedInstanceIds) || selectedInstanceIds.length < 1
+      || selectedInstanceIds.length > state.remainingCards
+      || new Set(selectedInstanceIds).size !== selectedInstanceIds.length
       || selectedInstanceIds.some(id => typeof id !== 'string' || !id)) {
       return { changed: false, reason: 'invalid-selection' };
     }
@@ -349,26 +384,40 @@ export default class Game extends Phaser.Scene {
     const consumed = selectedInstanceIds.map(id => cardsById.get(id));
     if (consumed.some(card => !card)) return { changed: false, reason: 'invalid-selection' };
     if (!this.saveManager || !this.saveScheduler) return { changed: false, reason: 'save-unavailable' };
+
     this._statueExchangePending = true;
     const previousCollection = this.waifuCollection.slice();
     const previousHouseSlots = this.waifuHouse?.toSaveData() || Array(12).fill(null);
     const previousEquippedIds = this.waifuEquipment?.toSaveData() || [];
+    const previousOffering = { ...this.statueOffering };
     const selected = new Set(selectedInstanceIds);
     for (let index = this.waifuCollection.length - 1; index >= 0; index -= 1) {
       if (selected.has(this.waifuCollection[index]?.instanceId)) this.waifuCollection.splice(index, 1);
     }
-    const acquisition = Object.freeze({
-      waifuId: 'hecathria', name: 'Hécathria', quality: 'D', level: 1,
-      obtainedAt: Date.now(), sourceInteractionId: 'swamp-wizard-statue',
-      instanceId: 'waifu-' + crypto.randomUUID()
-    });
-    this.waifuCollection.push(acquisition);
+
+    const offeredCount = previousOffering.offeredCount + consumed.length;
+    this.statueOffering = { offeredCount, completed: offeredCount >= 20 };
+    let acquisition = null;
+    if (this.statueOffering.completed) {
+      acquisition = Object.freeze({
+        waifuId: 'hecathria',
+        name: 'Hécathria',
+        quality: rollHecathriaQuality(),
+        level: 1,
+        obtainedAt: Date.now(),
+        sourceInteractionId: 'swamp-wizard-statue',
+        instanceId: 'waifu-' + crypto.randomUUID()
+      });
+      this.waifuCollection.push(acquisition);
+    }
+
     this.waifuHouse?.setCollection(this.waifuCollection);
     this.waifuEquipment?.setCollection(this.waifuCollection);
     this.persistProgress();
     const saved = this.flushProgress();
     if (!saved) {
       this.waifuCollection.splice(0, this.waifuCollection.length, ...previousCollection);
+      this.statueOffering = previousOffering;
       if (this.waifuHouse) { this.waifuHouse.collection = this.waifuCollection; this.waifuHouse.slots = previousHouseSlots; }
       if (this.waifuEquipment) { this.waifuEquipment.collection = this.waifuCollection; this.waifuEquipment.equippedIds = previousEquippedIds; }
       this.waifuAbilities?.reconcileEquipment();
@@ -377,9 +426,8 @@ export default class Game extends Phaser.Scene {
       return { changed: false, reason: 'save-failed' };
     }
     this._statueExchangePending = false;
-    return { changed: true, acquisition, consumedCount: consumed.length };
+    return { changed: true, offeredCount, remainingCards: 20 - offeredCount, completed: this.statueOffering.completed, acquisition, consumedCount: consumed.length };
   }
-
 
   activateWaifuAbility(instanceId) {
     if (!this.player?.alive || !this.waifuAbilities) return { changed: false, reason: 'player-unavailable' };
@@ -486,6 +534,7 @@ export default class Game extends Phaser.Scene {
       waifuHouseSlots: this.waifuHouse?.toSaveData() || Array(12).fill(null),
       waifuIntimacy: this.waifuIntimacy?.toSaveData() || {},
       inventoryItems: this.itemInventory?.toSaveData() || {},
+      statueOffering: this.statueOffering || { offeredCount: 0, completed: false },
       activeWaifuSkinIds: this.waifuAbilities?.getActiveSkinIds() || [],
       currentIslandId: this.activeIslandId || 'island-01', islandPositions
     });

@@ -1,3 +1,11 @@
+# 2.28.0 — Adiciona oferenda progressiva para quebrar o selo da estátua (02/12/2026)
+
+- Simplifica a tela principal: Hécathria em destaque, descrição da oferenda, recompensa com qualidade aleatória e progresso do selo.
+- O botão Adicionar Cartas abre a Jaula; é possível selecionar várias instâncias e prepará-las sem consumi-las.
+- Somente Confirmar Oferenda consome as cartas selecionadas; cada confirmação pode doar uma parte do total e o progresso é salvo entre sessões.
+- Ao completar 20 cartas oferecidas, a estátua concede Hécathria com qualidade aleatória usando os pesos existentes: S 1%, A 2%, B 3%, C 4%, D 90%.
+- Versão MINOR: 2.27.1 → 2.28.0.
+
 # 2.27.0 — Adiciona troca de cartas na estátua da Ilha 2 (02/12/2026)
 
 - Torna a estátua do mago do Pântano das Brumas interativa, usando a aproximação e o toque já empregados pelo portal.
