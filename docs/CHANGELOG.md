@@ -1,3 +1,8 @@
+## 2.32.7 — Ajusta duração e centro do Decreto da Ruína
+
+- A animação visual permanece ativa durante os 4 segundos de duração das marcas e reinicia em loop até o término.
+- O campo visual e a área de aplicação das marcas passam a ser centrados na posição da protagonista.
+
 ## 2.32.6 — Integra a animação do Decreto da Ruína
 
 - Carrega os 15 quadros PNG enviados e reproduz a animação Sanguine Ritual Vortex uma vez no ponto de aplicação da habilidade, dimensionada pelo raio configurado.
