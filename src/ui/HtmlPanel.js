@@ -326,7 +326,7 @@ export default class HtmlPanel {
         quantity: stack.quantity,
         quality: stack.quality,
         intimacyLevel: stack.intimacyLevel,
-        name: stack.name || definition.name
+        name: definition.name
       } : null;
     }).filter(Boolean);
     this.cardGallery.setEntries(cards);
