@@ -1,3 +1,12 @@
+## 2.30.8 — Simplifica inscrições e ajusta Bestiário (02/12/2026)
+
+- As inscrições das cartas de waifus passam a exibir somente o nome; removidos os textos de raridade e nível de intimidade da faixa.
+- Na Jaula, a qualidade individual aparece antes do nome: Plebeia, Nobre, Dama, Princesa ou Rainha.
+- Cartas de monstros recebem faixa de inscrição com somente o nome, sem texto de raridade.
+- Donzela Slime continua na coleção e na progressão, mas deixa de aparecer na categoria Waifus do Bestiário.
+- A apresentação do nível de intimidade será definida em uma alteração posterior.
+- Versão PATCH: 2.30.7 → 2.30.8.
+
 # 2.30.7 — Padroniza raridade, qualidade e molduras de cartas (02/12/2026)
 
 - Consolida as raridades em Comum, Incomum, Raro, Épico e Lendário.
