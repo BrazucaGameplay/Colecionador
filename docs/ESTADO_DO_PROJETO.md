@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão desta branch:** 2.30.13 (Adiciona Ogra ao Bestiário e ao drop do Ogro)  
-**Atualizado em:** 02/12/2026 — Ogra cadastrada como waifu de raridade fixa Incomum, exibida no Bestiário e adicionada ao drop do Ogro.
+**Versão desta branch:** 2.30.14 (Corrige a corrida e aumenta o Ogro)  
+**Atualizado em:** 02/12/2026 — Corrigida a ordem dos quadros da corrida do Ogro nas quatro direções e aumentada sua escala visual em 50%.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
