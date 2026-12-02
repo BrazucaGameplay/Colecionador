@@ -22,24 +22,6 @@
   background: transparent; color: #fff0d5; font: inherit;
 }
 .html-game-ui__card-image { display: block; width: 100%; height: auto; max-height: 150px; aspect-ratio: 2 / 3; object-fit: contain; object-position: center; }
-/* Moldura semântica da raridade dos monstros: bronze, prata, ouro, esmeralda e diamante. */
-.html-game-ui__monster-card-art {
-  position: relative; display: flex; align-items: center; justify-content: center;
-  width: 100%; min-width: 0; min-height: 0; aspect-ratio: 2 / 3;
-  box-sizing: border-box; padding: 0; overflow: hidden;
-  border: 0; border-radius: 0;
-  background: transparent; box-shadow: none;
-}
-.html-game-ui__monster-card-art > img { display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; max-width: 100%; max-height: 100%; object-fit: contain; object-position: center; }
-.html-game-ui__monster-card-inscription {
-  position: absolute; z-index: 2; left: 0; right: 0; bottom: 0;
-  display: block; box-sizing: border-box; max-width: 100%; padding: 3px 2px;
-  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  background: linear-gradient(transparent, rgba(25, 8, 9, .92) 24%);
-  color: #FFF0D8; font-family: "Almendra", Georgia, serif;
-  font-size: clamp(8px, 2.5cqw, 14px); font-weight: 700; line-height: 1.2;
-  text-align: center; text-shadow: 0 1px 2px rgba(38,12,8,.95);
-}
 .html-game-ui__card-name { font-size: clamp(9px, 2.3vw, 11px); text-align: center; }
 .html-game-ui__card-empty { grid-column: 1 / -1; margin: 18px 4px; text-align: center; color: #f2ddc4; font-size: 12px; }
 .html-game-ui__card-detail { height: 100%; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; }
