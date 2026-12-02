@@ -1,3 +1,9 @@
+## 2.32.9 — Adiciona o ícone do Decreto da Ruína
+
+- Cria o ícone vetorial SVG do Decreto da Ruína e o vincula à habilidade ativa de Hécathria.
+- Estende o validador de assets para conferir dimensões de ícones SVG, mantendo os limites de tamanho existentes.
+- Versão PATCH: 2.32.8 → 2.32.9.
+
 ## 2.32.8 — Faz o Decreto da Ruína acompanhar a protagonista
 
 - O círculo visual acompanha a posição da protagonista durante toda a duração da habilidade, mantendo-a no centro.
