@@ -3,11 +3,17 @@ import assert from 'node:assert/strict';
 import Player from '../src/entities/Player.js';
 import Monster from '../src/entities/Monster.js';
 import BossAbilitySystem from '../src/systems/bosses/BossAbilitySystem.js';
+import EffectScheduler from '../src/systems/abilities/EffectScheduler.js';
+import EffectRuntime from '../src/systems/abilities/EffectRuntime.js';
+import CombatEventPipeline from '../src/systems/combat/CombatEventPipeline.js';
 import MovementIntentResolver from '../src/systems/gameplay/MovementIntentResolver.js';
 import NavigationService from '../src/systems/movement/NavigationService.js';
 import MovementEngine from '../src/systems/movement/MovementEngine.js';
 import CombatResolver from '../src/systems/combat/CombatResolver.js';
 import { getBossDefinition } from '../src/data/bosses/index.js';
+function createEffectRuntime() {
+  return new EffectRuntime({ pipeline: new CombatEventPipeline(), scheduler: new EffectScheduler() });
+}
 function createScene() {
   const circles = [];
   return { circles, add: { circle(x, y, radius) {
@@ -21,7 +27,8 @@ test('Sentinela Caído sinaliza Impacto Sísmico em vermelho, fica parado e ator
   const boss = new Monster({ id: 'boss-sentinela-caido-test', speciesId: 'sentinela-caido', x: 0, y: 0, definition: getBossDefinition('sentinela-caido'), spawnZoneId: 'test' });
   const manager = { entries: new Map([[boss.id, { entity: boss }]]) };
   const movement = { unregistered: [], unregisterActor(id) { this.unregistered.push(id); } };
-  const abilities = new BossAbilitySystem(scene, { manager, player, movement });
+  const effectRuntime = createEffectRuntime();
+  const abilities = new BossAbilitySystem(scene, { manager, player, movement, effectRuntime });
   abilities.update(0); assert.equal(boss.isCasting, true); assert.equal(scene.circles[0].radius, 225);
   assert.equal(scene.circles[0].fillColor, 0xef4444); assert.equal(scene.circles[0].strokeStyle.color, 0xdc2626);
   assert.deepEqual(movement.unregistered, [boss.id]);
@@ -29,14 +36,15 @@ test('Sentinela Caído sinaliza Impacto Sísmico em vermelho, fica parado e ator
   abilities.update(2000); assert.equal(boss.isCasting, false);
   assert.equal(player.isStunned(2000), true); assert.equal(player.isStunned(4999), true);
   assert.equal(player.isStunned(5000), false); assert.equal(scene.circles[0].destroyed, true);
-  abilities.destroy();
+  abilities.destroy(); effectRuntime.destroy();
 });
 test('Impacto Sísmico não atordoa quem sai do raio durante a preparação', () => {
   const scene = createScene(), player = new Player({ x: 100, y: 0 });
   const boss = new Monster({ id: 'boss-sentinela-caido-test', speciesId: 'sentinela-caido', x: 0, y: 0, definition: getBossDefinition('sentinela-caido'), spawnZoneId: 'test' });
-  const abilities = new BossAbilitySystem(scene, { manager: { entries: new Map([[boss.id, { entity: boss }]]) }, player, movement: { unregisterActor() {} } });
+  const effectRuntime = createEffectRuntime();
+  const abilities = new BossAbilitySystem(scene, { manager: { entries: new Map([[boss.id, { entity: boss }]]) }, player, movement: { unregisterActor() {} }, effectRuntime });
   abilities.update(0); player.setPosition(226, 0); abilities.update(2000);
-  assert.equal(player.isStunned(2000), false); abilities.destroy();
+  assert.equal(player.isStunned(2000), false); abilities.destroy(); effectRuntime.destroy();
 });
 test('Fúria aumenta a velocidade de ataque somente abaixo de 40% da vida', () => {
   const boss = new Monster({ id: 'boss-sentinela-caido-test', speciesId: 'sentinela-caido', x: 0, y: 0, definition: getBossDefinition('sentinela-caido'), spawnZoneId: 'test' });
