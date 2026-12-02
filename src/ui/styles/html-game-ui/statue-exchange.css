@@ -9,7 +9,8 @@
   position: absolute;
   inset: 0;
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto auto auto auto auto auto auto;
+  grid-template-rows: auto auto auto auto auto auto auto auto auto;
+  align-content: center;
   align-items: center;
   justify-items: center;
   gap: clamp(6px, 1.1dvh, 11px);
@@ -32,8 +33,8 @@
 }
 .html-game-ui__statue-exchange-reward > .html-game-ui__waifu-card-art {
   display: block;
-  height: min(100%, 42dvh);
-  width: auto;
+  width: clamp(48px, 15vw, 66px);
+  height: auto;
   aspect-ratio: 2 / 3;
 }
 .html-game-ui__statue-exchange-description,
@@ -174,7 +175,7 @@
 }
 @media (max-height: 680px) {
   .html-game-ui__panel--statue-exchange .html-game-ui__statue-exchange { inset: 10% 9% 13%; }
-  .html-game-ui__statue-exchange-reward > .html-game-ui__waifu-card-art { height: min(100%, 34dvh); }
+  .html-game-ui__statue-exchange-reward > .html-game-ui__waifu-card-art { width: 54px; }
   .html-game-ui__statue-exchange-gallery .html-game-ui__card-grid {
     grid-template-columns: repeat(auto-fit, minmax(78px, 78px));
   }
