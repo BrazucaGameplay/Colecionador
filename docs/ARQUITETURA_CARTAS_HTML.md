@@ -8,13 +8,18 @@ Cartas ilustradas de monstros comuns, Boss e waifus usam o mesmo grupo de aprese
 ## Integridade visual obrigatória
 - Exibir o arquivo oficial sem alterar pixels.
 - Preservar os arquivos originais e não editar seus pixels. O CSS pode dimensionar a composição visual sem alterar os assets.
-- Monstros e Boss exibem a imagem inteira (`contain`). Para waifus, o arquivo oficial contém a carta completa em proporção 2:3, incluindo a moldura fixa da raridade. A imagem é exibida integralmente com `object-fit: contain`; somente o símbolo de qualidade D/C/B/A/S é sobreposto.
+- Monstros exibem a imagem inteira (`contain`) dentro de uma moldura CSS escolhida pela raridade: Comum/Bronze, Incomum/Prata, Raro/Ouro, Épico/Esmeralda e Lendário/Diamante. Boss mantém a arte sem essa camada. Para waifus, o arquivo oficial contém a carta completa em proporção 2:3, incluindo a moldura fixa da raridade; somente o símbolo de qualidade é sobreposto.
 - Não usar crop de capa, máscara que esconda a arte ou texto sobreposto. A face frontal ampliada não pode desenhar borda, fundo, arredondamento ou sombra retangular externos à arte/moldura.
-- Waifus: usar a imagem final integral, sem adicionar moldura, borda ou camada de raridade; sobrepor somente o símbolo D/C/B/A/S da qualidade no canto superior esquerdo. Monstros e Boss continuam sem camadas adicionais.
+- Waifus: usar a imagem final integral, sem adicionar moldura, borda ou camada de raridade; sobrepor somente o símbolo da qualidade no canto superior esquerdo. Monstros recebem moldura CSS pela raridade; Boss não recebe essa moldura.
 - 2:3 é a proporção visual padrão das cartas ilustradas; não converter arquivo original para forçar essa proporção.
 - Visualização ampliada respeita a proporção e a tela, sem cortar.
 - Falha de carregamento deve ser reportada, nunca substituída silenciosamente por arte fictícia.
 - Não criar ajustadores de imagem para compensar arquivos de origem inconsistentes. Padronizar o asset na origem quando a composição for a causa; manter o componente e o encaixe compartilhados.
+
+## Classificação oficial
+- **Raridade:** Comum, Incomum, Raro, Épico, Lendário.
+- **Qualidade das waifus:** Plebeia, Nobre, Dama, Princesa, Rainha. Os códigos internos D/C/B/A/S permanecem apenas como IDs legados dos símbolos e pesos de aquisição; não são nomes de rank.
+- A raridade é fixa por definição de carta; a qualidade é individual por aquisição e não substitui a raridade.
 
 ## Caminhos finais
 ```text
