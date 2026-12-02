@@ -2,7 +2,7 @@
  * Tabelas de drop de waifus por origem. As chaves usam "boss:<id>" ou
  * "monster:<id>" para impedir colisões entre espécies e Bosses.
  */
-const AZRATHIA_QUALITY_WEIGHTS = Object.freeze([
+const WAIFU_QUALITY_WEIGHTS = Object.freeze([
   Object.freeze({ quality: 'S', weight: 1 }),
   Object.freeze({ quality: 'A', weight: 2 }),
   Object.freeze({ quality: 'B', weight: 3 }),
@@ -18,7 +18,15 @@ export const WAIFU_DROP_TABLES = Object.freeze({
       waifuId: 'azrathia',
       name: 'Azrathia',
       chance: 0.20,
-      qualityWeights: AZRATHIA_QUALITY_WEIGHTS
+      qualityWeights: WAIFU_QUALITY_WEIGHTS
+    }),
+    Object.freeze({
+      id: 'ogre-ogra-card',
+      kind: 'waifu-card',
+      waifuId: 'ogra',
+      name: 'Ogra',
+      chance: 0.20,
+      qualityWeights: WAIFU_QUALITY_WEIGHTS
     })
   ])
 });

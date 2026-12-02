@@ -8,6 +8,13 @@ export const WAIFU_CATALOG = Object.freeze([
     cardAsset: 'assets/cards/waifus/Hécathria.webp'
   }),
   Object.freeze({
+    id: 'ogra',
+    name: 'Ogra',
+    displaySpeciesName: 'Ogra',
+    rarity: 'Incomum',
+    cardAsset: 'assets/cards/waifus/ogra.webp'
+  }),
+  Object.freeze({
     id: 'azrathia', name: 'Azrathia', displaySpeciesName: 'Azrathia',
     rarity: 'Épico', role: 'Tank',
     cardAsset: 'assets/cards/waifus/azrathia.webp',
