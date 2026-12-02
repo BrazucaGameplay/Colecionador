@@ -1,5 +1,6 @@
 import { getBestiaryCatalog } from '../../data/bestiary/index.js';
 import { createWaifuCardArt } from '../../rendering/cards/WaifuCardLayers.js';
+import { getCardRarity } from '../../data/cards/classification.js';
 import { applyGridLayout } from '../layout/GridLayout.js';
 
 const BASE = import.meta.env?.BASE_URL ?? '/';
@@ -23,6 +24,18 @@ function button(label, className, onClick) {
   value.setAttribute('aria-label', label);
   if (onClick) value.addEventListener('click', onClick);
   return value;
+}
+function createMonsterCardArt(entry, imageClass, alt) {
+  const rarity = getCardRarity(entry?.rarity);
+  const wrapper = node('span', 'html-game-ui__monster-card-art');
+  wrapper.dataset.rarity = rarity.id;
+  wrapper.style.setProperty('--monster-rarity-frame', rarity.frameColor);
+  const image = node('img', imageClass);
+  image.src = asset(entry.cardAsset);
+  image.alt = alt;
+  image.draggable = false;
+  wrapper.append(image);
+  return { node: wrapper, image, rarity };
 }
 function passiveValue(passive) {
   const effect = passive?.effect;
@@ -139,6 +152,10 @@ export default class CardGallery {
         const art = createWaifuCardArt({ card: entry, alt: 'Carta de ' + entry.name, presentation: this.waifuPresentation });
         image = art.image;
         card.append(art.node);
+      } else if (entry.category === 'monster') {
+        const art = createMonsterCardArt(entry, 'html-game-ui__card-image', 'Carta de ' + entry.name);
+        image = art.image;
+        card.append(art.node);
       } else {
         image = node('img', 'html-game-ui__card-image');
         image.src = asset(entry.cardAsset);
@@ -216,6 +233,10 @@ export default class CardGallery {
       const art = createWaifuCardArt({ card: entry, imageClass: 'html-game-ui__card-expanded', alt: 'Arte original de ' + entry.name, presentation: this.waifuPresentation });
       image = art.image;
       front.append(art.node);
+    } else if (entry.category === 'monster') {
+      const art = createMonsterCardArt(entry, 'html-game-ui__card-expanded', 'Carta original de ' + entry.name);
+      image = art.image;
+      front.append(art.node);
     } else {
       image = node('img', 'html-game-ui__card-expanded');
       image.src = asset(entry.cardAsset);
@@ -264,6 +285,11 @@ export default class CardGallery {
       }
       if (entry.quantity > 1) back.append(node('span', 'html-game-ui__card-back-quantity', 'Quantidade na coleção: ' + entry.quantity));
     } else {
+      if (entry.category === 'monster') {
+        const rarity = getCardRarity(entry.rarity);
+        back.append(node('span', 'html-game-ui__card-back-section-title', 'RARIDADE'));
+        back.append(node('span', 'html-game-ui__card-back-item', rarity.name));
+      }
       if (entry.description) back.append(node('p', 'html-game-ui__card-description', entry.description));
       if (entry.category === 'boss') {
         const abilities = entry.definition?.abilities || [];
