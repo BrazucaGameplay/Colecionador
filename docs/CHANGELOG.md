@@ -1,3 +1,9 @@
+# 2.24.40 — Aumenta a vida do Ogro para testes (01/12/2026)
+
+- Define a vida máxima do Ogro em 400 pontos, mantendo os demais atributos inalterados.
+- Atualiza o teste para confirmar que a entidade nasce com 400/400 de vida.
+- Versão PATCH: 2.24.39 → 2.24.40.
+
 # 2.24.39 — Amplia o Ogro e reduz o respawn (02/12/2026)
 
 - Aumenta a escala de renderização do Ogro para 4× (68×68 → 272×272 pixels), incluindo a sombra proporcional.

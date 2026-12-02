@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { BOSS_DEFINITIONS, getBossDefinition } from '../src/data/bosses/index.js';
+import Monster from '../src/entities/Monster.js';
 import {
   BOSS_ENCOUNTERS,
   createBossEncounterCatalog,
@@ -17,7 +18,11 @@ test('Ogro é uma definição independente de ilha e usa os nove atributos compa
     'attack', 'attackSpeed', 'defense', 'energyRegen', 'healthRegen',
     'maxEnergy', 'maxHealth', 'movementSpeed', 'penetration'
   ].sort());
-  assert.ok(Object.values(ogre.stats).every(value => value === 1));
+  assert.equal(ogre.stats.maxHealth, 400);
+  assert.ok(Object.entries(ogre.stats).filter(([key]) => key !== 'maxHealth').every(([, value]) => value === 1));
+  const entity = new Monster({ id: 'boss-test', speciesId: ogre.id, x: 0, y: 0, definition: ogre, spawnZoneId: 'test' });
+  assert.equal(entity.maxHealth, 400);
+  assert.equal(entity.health, 400);
   assert.equal(ogre.animation.directions, 4);
   assert.equal(ogre.animation.states.idle.kind, 'static-image');
   assert.equal(ogre.animation.states.run.kind, 'spritesheet');
