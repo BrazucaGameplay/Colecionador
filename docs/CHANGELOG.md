@@ -1,3 +1,9 @@
+# 2.28.2 — Corrige rolagem da Jaula da oferenda no Android (02/12/2026)
+
+- Torna a grade de cartas rolável verticalmente por toque, com contenção de overscroll e rolagem nativa no mobile.
+- Remove qualquer linha implícita da grade para que todas as cartas contribuam corretamente para a altura rolável.
+- Versão PATCH: 2.28.1 → 2.28.2.
+
 # 2.28.1 — Ajusta a interface de oferenda da estátua (02/12/2026)
 
 - Remove a confirmação redundante da tela principal; a confirmação fica somente na Jaula, junto à seleção.
