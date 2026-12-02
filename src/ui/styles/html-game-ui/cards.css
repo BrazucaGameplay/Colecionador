@@ -210,9 +210,6 @@
   max-height: 100%;
   object-fit: contain;
 }
-:is(.html-game-ui__panel--bestiary, .html-game-ui__panel--waifus) .html-game-ui__card-face--front > .html-game-ui__monster-card-art {
-  width: auto; height: 100%; max-width: 100%; max-height: 100%; aspect-ratio: 2 / 3;
-}
 :is(.html-game-ui__panel--bestiary, .html-game-ui__panel--waifus) .html-game-ui__card-back-subtitle {
   color: #e8c68d;
   font-size: clamp(10px, 2.6vw, 13px);
