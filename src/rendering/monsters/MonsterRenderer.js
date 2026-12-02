@@ -135,6 +135,7 @@ export default class MonsterRenderer {
     }
     this.currentState = state;
     this.currentDirection = direction;
+    this.currentPack = requested;
     this.sprite.setVisible(this.inView);
     this.shadow?.setVisible(this.inView && this.shadowEnabled && state !== 'death');
 
