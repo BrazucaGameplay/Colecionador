@@ -235,6 +235,28 @@ export default class CardGallery {
       if (entry.quantity > 1) back.append(node('span', 'html-game-ui__card-back-quantity', 'Quantidade na coleção: ' + entry.quantity));
     } else {
       if (entry.category === 'boss' && entry.description) back.append(node('p', 'html-game-ui__card-description', entry.description));
+      if (entry.category === 'boss') {
+        const abilities = entry.definition?.abilities || [];
+        if (abilities.length) {
+          back.append(node('span', 'html-game-ui__card-back-section-title', 'HABILIDADES'));
+          const list = node('div', 'html-game-ui__card-back-list');
+          for (const ability of abilities) {
+            const item = node('div', 'html-game-ui__card-back-item');
+            item.append(node('strong', '', ability.name || ability.id));
+            item.append(node('span', '', ability.description || 'Descrição não cadastrada.'));
+            list.append(item);
+          }
+          back.append(list);
+        }
+        const enrage = entry.definition?.enrage;
+        if (enrage) {
+          back.append(node('span', 'html-game-ui__card-back-section-title', 'PASSIVA'));
+          const item = node('div', 'html-game-ui__card-back-item');
+          item.append(node('strong', '', enrage.name || 'Fúria'));
+          item.append(node('span', '', enrage.description || 'Descrição não cadastrada.'));
+          back.append(item);
+        }
+      }
       const stats = entry.definition?.stats;
       const list = node('dl', 'html-game-ui__card-stats');
       for (const [key, label] of Object.entries(STAT_LABELS)) {
