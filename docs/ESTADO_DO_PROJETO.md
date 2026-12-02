@@ -3,7 +3,7 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão desta branch:** 2.24.36 (Ogro ativo na caverna da Ilha 2)  
+**Versão desta branch:** 2.24.37 (Ogro ativo na caverna da Ilha 2)  
 **Atualizado em:** 02/12/2026 — Ogro configurado como encontro ativo junto à Caverna de Musgo na Ilha 2, com respawn de 120 segundos e sprites direcionais integrados. Validação visual e de combate no Android pendente.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).

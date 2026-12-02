@@ -29,6 +29,7 @@ export default class CombatResolver {
       if (!monster?.alive || entry.mode !== 'combat') continue;
       const dx = this.player.x - monster.x, dy = this.player.y - monster.y;
       if (dx * dx + dy * dy > this.attackRangeSquared || now < (monster.nextMonsterAttackAt || 0)) continue;
+      monster.setFacing?.(dx, dy);
       const interval = 1000 / Math.max(0.1, Number(monster.stats?.attackSpeed) || 1);
       monster.nextMonsterAttackAt = now + interval;
       monster.markCombat(now);

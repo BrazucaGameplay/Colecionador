@@ -39,7 +39,7 @@ export default class BossRenderer {
     if (this.destroyed || !this.sprite) return false;
     if ((state === 'idle' || state === 'walking') && this.currentState === 'attack' && now < this.actionUntil) return false;
     const direction = getDirection(this.boss);
-    if (state === 'idle' || state === 'death') {
+    if (state === 'idle' || state === 'death' || state === 'hit') {
       this.sprite.anims.stop();
       this.sprite.setTexture((this.definition.assets.idle[direction] || this.definition.assets.idle.south).key);
       this.currentState = 'idle'; this.actionUntil = 0;

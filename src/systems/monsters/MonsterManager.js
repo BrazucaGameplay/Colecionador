@@ -166,7 +166,7 @@ export default class MonsterManager {
     if (!entry || !entry.entity.alive || entry.mode === 'dormant') return { applied: 0, dead: false };
     const result = entry.entity.takeDamage(amount, penetration, now);
     if (!result.dead) {
-      entry.renderer.play('attack', now);
+      entry.renderer.play(entry.entity.isBoss ? 'hit' : 'attack', now);
       return result;
     }
     // Mantém na coleção ativa até o fim da janela de morte para que a entrada

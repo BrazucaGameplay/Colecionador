@@ -1,3 +1,9 @@
+# 2.24.37 — Orienta o Ogro ao jogador durante o ataque (02/12/2026)
+
+- Faz o Ogro virar para a posição do jogador antes de executar a animação de combate.
+- Ao receber dano, o Ogro usa a pose estática em vez de disparar indevidamente sua própria animação de ataque.
+- Versão PATCH: 2.24.36 → 2.24.37.
+
 # 2.24.36 — Ajusta a ativação e perseguição do Ogro (02/12/2026)
 
 - Ativa a IA ao entrar no raio de 750 unidades (10 m), reaproveitando a faixa de perseguição já usada pelos monstros; fora dela, o Ogro permanece sem simulação individual.
