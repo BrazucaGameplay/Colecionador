@@ -1,0 +1,82 @@
+name: Inspecionar catálogo VFX do ZIP
+
+on:
+  push:
+    branches:
+      - inspect/ogra-vfx-catalog
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Criar catálogo visual sem extrair os arquivos do ZIP
+        run: |
+          python -m pip install --quiet pillow
+          python - <<'PY'
+          from zipfile import ZipFile
+          from pathlib import Path
+          from io import BytesIO
+          from PIL import Image, ImageOps, ImageDraw
+          import math
+
+          archive = Path("art-source/vfx/elie-studio-FREE-VFX-GIFT-COLLECTION.zip")
+          out = Path("/tmp/ogra-vfx-inspection")
+          out.mkdir(parents=True, exist_ok=True)
+          extensions = {".png", ".gif", ".webp", ".jpg", ".jpeg"}
+          entries = []
+          nested = []
+          with ZipFile(archive) as z:
+              for info in z.infolist():
+                  if info.is_dir():
+                      continue
+                  suffix = Path(info.filename).suffix.lower()
+                  if suffix in extensions:
+                      entries.append(info)
+                  elif suffix == ".zip":
+                      nested.append(info.filename)
+
+              lines = [f"Arquivo: {archive.name}", f"Imagens: {len(entries)}", f"ZIPs internos: {len(nested)}", ""]
+              page_size = 80
+              for page, start in enumerate(range(0, len(entries), page_size), 1):
+                  batch = entries[start:start + page_size]
+                  cols, cell_w, cell_h = 5, 220, 205
+                  rows = math.ceil(len(batch) / cols)
+                  sheet = Image.new("RGB", (cols * cell_w, rows * cell_h), "#20232a")
+                  draw = ImageDraw.Draw(sheet)
+                  for i, info in enumerate(batch):
+                      try:
+                          raw = z.read(info)
+                          im = Image.open(BytesIO(raw))
+                          im.seek(0)
+                          im = im.convert("RGBA")
+                          thumb = ImageOps.contain(im, (cell_w - 16, cell_h - 48))
+                          x = (i % cols) * cell_w + (cell_w - thumb.width) // 2
+                          y = (i // cols) * cell_h + 5 + (cell_h - 48 - thumb.height) // 2
+                          sheet.paste(thumb, (x, y), thumb)
+                          label = info.filename.replace("\\", "/")
+                          draw.text(((i % cols) * cell_w + 6, (i // cols) * cell_h + cell_h - 39),
+                                    label[:34], fill="white")
+                          draw.text(((i % cols) * cell_w + 6, (i // cols) * cell_h + cell_h - 22),
+                                    f"{im.width}x{im.height} | {len(raw)//1024} KB | {suffix if False else Path(info.filename).suffix.lower()}",
+                                    fill="#b8c2d1")
+                          lines.append(f"{info.filename}\t{im.width}x{im.height}\t{len(raw)} bytes")
+                      except Exception as e:
+                          lines.append(f"ERRO\t{info.filename}\t{e}")
+                  sheet.save(out / f"contact-sheet-{page:03}.jpg", quality=88)
+              lines += ["", "ARQUIVOS ZIP INTERNOS:"] + nested
+          (out / "manifest.txt").write_text("\n".join(lines), encoding="utf-8")
+          print("\n".join(lines[:20]))
+          print(f"Contact sheets geradas: {len(list(out.glob('contact-sheet-*.jpg')))}")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ogra-vfx-inspection
+          path: /tmp/ogra-vfx-inspection/
+          retention-days: 1
