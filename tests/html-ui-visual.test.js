@@ -496,7 +496,7 @@ test('coleção waifu usa o painel 1440x2160 e preserva a proporção 2:3 das ca
 test('frente da carta não desenha moldura retangular externa à arte', () => {
   const css = readHtmlGameUICss();
   const selector = ':is(.html-game-ui__panel--bestiary, .html-game-ui__panel--waifus) .html-game-ui__card-face--front';
-  const index = css.lastIndexOf(selector);
+  const index = css.indexOf(selector);
   const blockStart = css.indexOf('{', index);
   const blockEnd = css.indexOf('}', blockStart);
   const face = index >= 0 && blockStart >= 0 && blockEnd >= 0 ? css.slice(blockStart + 1, blockEnd) : '';
@@ -528,6 +528,28 @@ test('Bestiário não mostra moldura externa nem nome duplicado abaixo da carta'
     assert.match(flip.getAttribute('aria-label'), /Mostrar verso da carta de Slime/);
     ui.destroy();
   } finally { dom.restore(); }
+});
+
+test('cartas e botões não desenham molduras retangulares externas', () => {
+  const css = readHtmlGameUICss();
+  const rule = selector => {
+    const index = css.lastIndexOf(selector);
+    const start = css.indexOf('{', index);
+    const end = css.indexOf('}', start);
+    return index >= 0 && start >= 0 && end >= 0 ? css.slice(start + 1, end) : '';
+  };
+  const monsterArt = rule('.html-game-ui__monster-card-art');
+  const cardTile = rule('.html-game-ui__card-tile');
+  const categoryButton = rule('.html-game-ui__panel--waifus .html-game-ui__bestiary-categories .html-game-ui__button');
+  const statueButton = rule('.html-game-ui__statue-exchange-button');
+  for (const [name, declarations] of [['arte do monstro', monsterArt], ['carta', cardTile], ['botão de categoria', categoryButton], ['botão da estátua', statueButton]]) {
+    assert.ok(declarations, name + ' precisa ter uma regra de estilo');
+    assert.match(declarations, /border:\s*0/);
+    assert.match(declarations, /background:\s*transparent/);
+  }
+  assert.match(monsterArt, /box-shadow:\s*none/);
+  assert.match(cardTile, /border-radius:\s*0/);
+  assert.match(statueButton, /box-shadow:\s*none/);
 });
 
 test('tile do bestiário não recebe moldura retangular externa', () => {

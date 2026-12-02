@@ -3,24 +3,24 @@
 .html-game-ui__house-heading { display:flex; justify-content:space-between; align-items:center; gap:8px; min-height:22px; color:#F5D58A; font-family:"Almendra",Georgia,serif; font-size:clamp(12px,2.8vw,16px); font-weight:700; letter-spacing:.08em; }
 .html-game-ui__house-count { font-family:"Cormorant Garamond",Georgia,serif; font-size:14px; }
 .html-game-ui__house-grid { flex:1 1 auto; min-height:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); grid-template-rows:repeat(2,minmax(0,1fr)); gap:7px; }
-.html-game-ui__house-slot { min-width:0; min-height:0; display:flex; align-items:center; gap:5px; padding:4px; overflow:hidden; border:1px solid rgba(167,122,61,.52); border-radius:7px; background:linear-gradient(145deg,rgba(67,25,17,.88),rgba(25,8,9,.92)); box-shadow:inset 0 1px 5px rgba(255,218,157,.08),0 2px 5px rgba(0,0,0,.3); }
-.html-game-ui__house-slot.is-empty { border-style:dashed; background:rgba(25,8,9,.46); }
+.html-game-ui__house-slot { min-width:0; min-height:0; display:flex; align-items:center; gap:5px; padding:4px; overflow:hidden; border:0; border-radius:0; background:transparent; box-shadow:none; }
+.html-game-ui__house-slot.is-empty { border:0; background:transparent; }
 .html-game-ui__house-card-art { flex:0 0 34%; width:34%; max-height:100%; aspect-ratio:2/3; }
 .html-game-ui__house-slot-details { min-width:0; flex:1 1 auto; display:flex; flex-direction:column; gap:2px; }
 .html-game-ui__house-card-name { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#FFF0C9; font-size:clamp(9px,1.35vw,12px); font-weight:700; }
 .html-game-ui__house-card-quality { color:#E8DCC8; font-size:clamp(8px,1.15vw,10px); }
 .html-game-ui__house-slot-actions { display:flex; flex-wrap:wrap; gap:2px; }
-.html-game-ui__house-action,.html-game-ui__house-cancel { min-height:20px; padding:2px 4px; border:1px solid rgba(220,177,105,.55); border-radius:4px; background:rgba(87,34,19,.9); color:#FFE7B4; font-size:clamp(8px,1vw,10px); line-height:1; }
-.html-game-ui__house-add { width:100%; height:100%; border:1px dashed rgba(220,177,105,.7); border-radius:5px; background:rgba(87,34,19,.24); color:#F5D58A; font-size:clamp(9px,1.4vw,12px); }
+.html-game-ui__house-action,.html-game-ui__house-cancel { min-height:20px; padding:2px 4px; border:0; border-radius:0; background:transparent; color:#FFE7B4; font-size:clamp(8px,1vw,10px); line-height:1; }
+.html-game-ui__house-add { width:100%; height:100%; border:0; border-radius:0; background:transparent; color:#F5D58A; font-size:clamp(9px,1.4vw,12px); }
 .html-game-ui__house-help { margin:0; color:#E8DCC8; font-size:clamp(11px,2.5vw,14px); line-height:1.25; }
 .html-game-ui__house-chooser-grid { flex:1 1 auto; min-height:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(100px,1fr)); grid-auto-rows:minmax(72px,auto); gap:7px; overflow-y:auto; overscroll-behavior:contain; touch-action:pan-y; }
-.html-game-ui__house-chooser-card { min-width:0; display:flex; align-items:center; gap:7px; padding:5px; border:1px solid rgba(167,122,61,.52); border-radius:6px; background:rgba(35,10,10,.82); text-align:left; }
+.html-game-ui__house-chooser-card { min-width:0; display:flex; align-items:center; gap:7px; padding:5px; border:0; border-radius:0; background:transparent; text-align:left; }
 .html-game-ui__house-chooser-card > :first-child { flex:0 0 38px; width:38px; aspect-ratio:2/3; }
 .html-game-ui__house-chooser-details { min-width:0; display:flex; flex-direction:column; gap:3px; font-size:12px; }
 .html-game-ui__house-chooser-details strong { color:#F5D58A; overflow-wrap:anywhere; }
 .html-game-ui__house-chooser-details span { color:#E8DCC8; }
 .html-game-ui__house-move-grid { flex:1 1 auto; min-height:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); grid-template-rows:repeat(2,minmax(0,1fr)); gap:6px; }
-.html-game-ui__house-move-target { border:1px solid rgba(167,122,61,.52); border-radius:5px; background:rgba(35,10,10,.82); color:#F5D58A; font-size:clamp(9px,1.5vw,12px); }
+.html-game-ui__house-move-target { border:0; border-radius:0; background:transparent; color:#F5D58A; font-size:clamp(9px,1.5vw,12px); }
 .html-game-ui__house-move-target:disabled { opacity:.35; }
 .html-game-ui__house-cancel { align-self:center; min-width:110px; min-height:27px; }
 @media (max-width:520px) {
@@ -340,10 +340,10 @@
   min-width: 0;
   min-height: 42px;
   padding: 7px 5px;
-  border: 1px solid rgba(231,190,113,.82);
-  border-radius: 7px;
-  background: linear-gradient(180deg, rgba(117,47,25,.96), rgba(57,17,15,.98));
-  box-shadow: inset 0 1px 3px rgba(255,229,174,.25), 0 2px 5px rgba(0,0,0,.42);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
   color: #FFE7B4;
   font-family: "Almendra", Georgia, serif;
   font-size: clamp(11px, 2.8vw, 15px);
@@ -354,8 +354,8 @@
   text-shadow: 0 1px 2px rgba(35,12,7,.85), 0 0 4px rgba(35,12,7,.55);
 }
 .html-game-ui__panel--waifus .html-game-ui__house-action:active {
-  background: linear-gradient(180deg, rgba(151,76,37,.98), rgba(77,25,17,.98));
-  border-color: rgba(255,225,160,.95);
+  background: transparent;
+  border: 0;
 }
 .html-game-ui__panel--waifus .html-game-ui__house-cancel {
   font-family: "Almendra", Georgia, serif;
@@ -392,10 +392,10 @@
   min-height: 44px;
   height: 100%;
   padding: 7px 5px;
-  border: 1px solid rgba(231,190,113,.82);
-  border-radius: 7px;
-  background: linear-gradient(180deg, rgba(117,47,25,.96), rgba(57,17,15,.98));
-  box-shadow: inset 0 1px 3px rgba(255,229,174,.25), 0 2px 5px rgba(0,0,0,.42);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
   color: #FFE7B4;
   font-family: "Almendra", Georgia, serif;
   font-size: clamp(11px, 2.8vw, 15px);
@@ -481,8 +481,7 @@
   object-fit: contain;
 }
 .html-game-ui__panel--waifus .html-game-ui__house-slot:focus-visible {
-  outline: 2px solid rgba(255,225,160,.9);
-  outline-offset: 2px;
+  outline: none;
 }
 .html-game-ui__panel--waifus .html-game-ui__house-chooser-grid {
   position: relative;

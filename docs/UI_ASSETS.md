@@ -21,7 +21,7 @@ Registro ativo: `src/ui/core/PanelRegistry.js`.
 Os símbolos D/C/B/A/S representam exclusivamente a qualidade individual das waifus: Plebeia, Nobre, Dama, Princesa e Rainha. Qualidade não é raridade.
 
 ## Raridade e molduras
-A classificação única de raridade é Comum, Incomum, Raro, Épico e Lendário. Nas cartas de monstros, a moldura visual é aplicada pelo runtime conforme a raridade: Bronze = Comum; Prata = Incomum; Ouro = Raro; Esmeralda = Épico; Diamante = Lendário. As molduras são CSS, não substituem nem modificam os arquivos originais. Boss mantém a apresentação atual, sem herdar automaticamente a moldura de monstro.
+A classificação única de raridade é Comum, Incomum, Raro, Épico e Lendário. Nas cartas de monstros, a raridade permanece no catálogo, mas o runtime não desenha molduras CSS ou caixas externas. A arte é exibida integralmente; qualquer moldura visual deve estar incorporada ao arquivo original. Boss também não recebe moldura CSS.
 
 Nas cartas de waifus, a moldura de raridade continua incorporada à arte final; o runtime sobrepõe somente o símbolo de qualidade.
 

@@ -29,7 +29,6 @@ function createMonsterCardArt(entry, imageClass, alt) {
   const rarity = getCardRarity(entry?.rarity);
   const wrapper = node('span', 'html-game-ui__monster-card-art');
   wrapper.dataset.rarity = rarity.id;
-  wrapper.style.setProperty('--monster-rarity-frame', rarity.frameColor);
   const image = node('img', imageClass);
   image.src = asset(entry.cardAsset);
   image.alt = alt;

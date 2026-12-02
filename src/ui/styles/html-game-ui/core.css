@@ -175,10 +175,10 @@
   width: 20%;
   height: 6%;
   padding: 0 4px;
-  border: 1px solid rgba(255,224,160,.82);
-  border-radius: 999px;
-  background: linear-gradient(180deg, rgba(105,24,16,.94), rgba(48,7,9,.96));
-  box-shadow: inset 0 0 7px rgba(255,214,117,.24), 0 2px 5px rgba(0,0,0,.38);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
   color: #ffe5a8;
   font-size: clamp(9px, 2.3vw, 12px);
   font-weight: 800;
@@ -186,8 +186,8 @@
   text-shadow: 0 1px 2px #35100b;
 }
 .html-game-ui__panel--menu .html-game-ui__fps-button[aria-pressed="true"] {
-  border-color: #fff0bd;
-  box-shadow: inset 0 0 9px rgba(255,214,117,.4), 0 0 6px rgba(255,196,91,.3);
+  border: 0;
+  box-shadow: none;
 }
 .html-game-ui__info-title {
   position: absolute; top: 23%; left: 15%; right: 15%;
@@ -618,9 +618,8 @@
 /* Audio settings: compact controls sized for portrait mobile panels. */
 .html-game-ui__panel--menu .html-game-ui__audio-settings-button {
   position: absolute; right: 14%; bottom: 17%; width: 20%; height: 6%;
-  padding: 0 4px; border: 1px solid rgba(255,224,160,.82); border-radius: 999px;
-  background: linear-gradient(180deg, rgba(105,24,16,.94), rgba(48,7,9,.96));
-  box-shadow: inset 0 0 7px rgba(255,214,117,.24), 0 2px 5px rgba(0,0,0,.38);
+  padding: 0 4px; border: 0; border-radius: 0;
+  background: transparent; box-shadow: none;
   color: #ffe5a8; font-size: clamp(9px, 2.3vw, 12px);
 }
 .html-game-ui__panel--audio-settings .html-game-ui__audio-settings {
