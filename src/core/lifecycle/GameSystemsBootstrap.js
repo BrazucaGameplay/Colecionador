@@ -142,6 +142,8 @@ export default class GameSystemsBootstrap {
     scene.performanceMonitor?.destroy(); scene.performanceMonitor = null;
     scene.touchInput?.destroy(); scene.touchInput = null;
     scene.gameplaySimulation?.destroy(); scene.gameplaySimulation = null;
+    scene.monsterManager?.setCombatEventPipeline?.(null);
+    scene.bossManager?.setCombatEventPipeline?.(null);
     scene.effectRuntime?.destroy(); scene.effectRuntime = null;
     scene.effectScheduler?.destroy(); scene.effectScheduler = null;
     scene.combatEventPipeline?.destroy(); scene.combatEventPipeline = null;
