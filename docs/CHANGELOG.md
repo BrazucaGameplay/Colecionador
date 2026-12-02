@@ -1,3 +1,10 @@
+## 2.30.20 — Corrige a orientação das animações do Orc da Ilha 1 (02/12/2026)
+
+- Corrige o mapeamento das linhas dos quatro spritesheets do Orc para a ordem visual real: sul/frente, oeste/perfil à esquerda, leste/perfil à direita e norte/costas.
+- Mantém o mapeamento centralizado na configuração compartilhada das animações, sem inverter vetores no renderer ou alterar os PNGs.
+- Atualiza a documentação dos spritesheets e o estado atual do projeto.
+- Versão PATCH: 2.30.19 → 2.30.20.
+
 ## 2.30.19 — Corrige a orientação direcional do Sentinela Caído (02/12/2026)
 
 - Restaura o mapeamento direto entre o vetor de movimento da IA e os sprites nomeados norte, sul, leste e oeste.

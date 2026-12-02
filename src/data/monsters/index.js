@@ -9,7 +9,7 @@ const slimeAnimations = Object.freeze({
 });
 
 // Os quatro spritesheets do Orc usam 8 quadros por direção e 4 linhas.
-// Ordem visual das linhas: costas/norte, perfil leste, perfil oeste, frente/sul.
+// Ordem visual das linhas: frente/sul, perfil oeste, perfil leste, costas/norte.
 const orcSheet = (id, file, frameRate, loop, durationMs = 0) => Object.freeze({
   id,
   key: 'monster-orc-' + id,
@@ -20,7 +20,7 @@ const orcSheet = (id, file, frameRate, loop, durationMs = 0) => Object.freeze({
   frameRate,
   loop,
   durationMs,
-  directionRows: Object.freeze({ north: 0, east: 1, west: 2, south: 3 })
+  directionRows: Object.freeze({ south: 0, west: 1, east: 2, north: 3 })
 });
 const orcAnimations = Object.freeze({
   idle: orcSheet('alert', 'alert_sheet.png', 6, true),
