@@ -1,3 +1,12 @@
+# 2.30.7 — Padroniza raridade, qualidade e molduras de cartas (02/12/2026)
+
+- Consolida as raridades em Comum, Incomum, Raro, Épico e Lendário.
+- Consolida as qualidades das waifus em Plebeia, Nobre, Dama, Princesa e Rainha; D/C/B/A/S permanecem como identificadores internos legados.
+- Define raridade para as cartas cadastradas: Slime e Orc da Clava Comum; Azrathia Épico; Hécathria Lendário; Donzela Slime Comum.
+- Aplica molduras CSS às cartas de monstros: Bronze/Comum, Prata/Incomum, Ouro/Raro, Esmeralda/Épico e Diamante/Lendário. Boss permanece sem essa camada e waifus mantêm moldura incorporada à arte.
+- Atualiza contratos técnicos, guia de assets, estado do projeto e agente.md.
+- Versão PATCH: 2.30.6 → 2.30.7.
+
 # 2.30.6 — Renomeia a pasta de sprites do Sentinela Caído (02/12/2026)
 
 - Renomeia `public/assets/bosses/ogre/` para `public/assets/bosses/sentinela-caido/`.
