@@ -1,3 +1,11 @@
+## 2.30.12 — Corrige o alinhamento e a rolagem da Jaula (02/12/2026)
+
+- Corrige a causa do corte da primeira fileira: a grade usava `align-content: center` mesmo quando o conteúdo excedia a área rolável, criando overflow negativo inacessível no topo.
+- Alinha as linhas da coleção ao início do conteúdo (`align-content: start`), mantendo as linhas dimensionadas pelo conteúdo.
+- Preserva a rolagem vertical nativa e adiciona contenção do overscroll e declaração explícita de gesto vertical por toque.
+- Adiciona teste Playwright com várias cartas para medir a primeira fileira no topo e a última carta no fim da rolagem.
+- Versão PATCH: 2.30.11 → 2.30.12.
+
 ## 2.30.11 — Reutiliza inscrição interna das cartas de waifu nos monstros (02/12/2026)
 
 - Remove a inscrição CSS exclusiva dos monstros.
