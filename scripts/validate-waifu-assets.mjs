@@ -39,3 +39,27 @@ for (const waifu of WAIFU_CATALOG) {
   }
 }
 console.log('Cartas WebP do catálogo de waifus válidas (proporção 2:3).');
+
+
+function iconDimensions(buffer, label) {
+  if (buffer.toString('ascii', 0, 4) === 'RIFF' && buffer.toString('ascii', 8, 12) === 'WEBP') {
+    return dimensions(buffer, label);
+  }
+  const pngSignature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
+  if (buffer.subarray(0, 8).equals(pngSignature) && buffer.length >= 24) {
+    return { width: buffer.readUInt32BE(16), height: buffer.readUInt32BE(20) };
+  }
+  throw new Error('Ícone de habilidade precisa ser PNG ou WebP válido: ' + label);
+}
+
+for (const waifu of WAIFU_CATALOG) {
+  const iconAsset = waifu.activeAbility?.iconAsset;
+  if (!iconAsset) continue;
+  const path = 'public/' + iconAsset;
+  const buffer = await readFile(path);
+  if (buffer.length > 512 * 1024) throw new Error('Ícone de habilidade excede 512 KiB: ' + path);
+  const info = iconDimensions(buffer, path);
+  if (info.width < 64 || info.height < 64 || info.width > 1024 || info.height > 1024) {
+    throw new Error('Ícone de habilidade deve ter dimensões entre 64 e 1024 px: ' + path);
+  }
+}

@@ -322,7 +322,9 @@ export default class Game extends Phaser.Scene {
   launchWaifuProjectile({ ability, target }) {
     if (!target?.alive || !this.add || !this.tweens || !this.player) return false;
     const energyCost = Math.max(0, Number(ability.energyCost) || 0);
+    if (ability.kind === 'area-stun' && !(Number(ability.radius) > 0)) return false;
     if (energyCost > 0 && !this.player.spendEnergy(energyCost)) return false;
+    if (ability.kind === 'area-stun') return this.launchWaifuAreaStun({ ability, target });
     const projectile = this.add.circle(this.player.x, this.player.y - 18, 14, 0x63d9ed, 1)
       .setStrokeStyle(2, 0xe7fbff, 1).setDepth(1200);
     const travelMs = Math.max(120, Math.hypot(target.x - this.player.x, target.y - this.player.y) / Math.max(1, ability.projectileSpeed) * 1000);
@@ -330,6 +332,55 @@ export default class Game extends Phaser.Scene {
       projectile.destroy();
       if (target.alive) { const manager = target.isBoss ? this.bossManager : this.monsterManager; manager?.damage(target.id, ability.damage * this.player.stats.skillPower, this.time.now, 0); }
     } });
+    return true;
+  }
+
+  launchWaifuAreaStun({ ability, target }) {
+    const radius = Math.max(0, Number(ability.radius) || 0);
+    if (!target?.alive || radius <= 0 || !this.player?.alive || !this.tweens || !this.add) return false;
+    const castMs = Math.max(0, Number(ability.castMs) || 0);
+    const parts = [
+      this.add.circle(0, 0, radius, 0x59cce4, 0.14),
+      this.add.circle(0, 0, radius, 0x000000, 0).setStrokeStyle(7, 0xb9f5ff, 0.98),
+      this.add.circle(0, 0, radius * 0.72, 0x000000, 0).setStrokeStyle(3, 0xe8c77b, 0.9)
+    ];
+    const cracks = this.add.graphics();
+    cracks.lineStyle(4, 0xe7faff, 0.92);
+    for (let index = 0; index < 14; index++) {
+      const angle = Math.PI * 2 * index / 14;
+      const bend = angle + (index % 2 ? 0.11 : -0.11);
+      cracks.beginPath();
+      cracks.moveTo(Math.cos(angle) * radius * 0.12, Math.sin(angle) * radius * 0.12);
+      cracks.lineTo(Math.cos(bend) * radius * 0.46, Math.sin(bend) * radius * 0.46);
+      cracks.lineTo(Math.cos(angle) * radius * (0.78 + (index % 3) * 0.045), Math.sin(angle) * radius * (0.78 + (index % 3) * 0.045));
+      cracks.strokePath();
+    }
+    parts.push(cracks);
+    const wave = this.add.container(target.x, target.y, parts).setDepth(1200).setScale(0.08).setAlpha(0.96);
+    this.tweens.add({
+      targets: wave, scaleX: 1, scaleY: 1, alpha: 0.82, duration: castMs, ease: 'Cubic.Out',
+      onComplete: () => {
+        wave.destroy();
+        const now = this.time.now;
+        const damage = Math.max(0, Number(ability.damage) || 0) * (Number(this.player?.stats?.skillPower) || 1);
+        const stunMs = Math.max(0, Number(ability.stunMs) || 0);
+        const radiusSquared = radius * radius;
+        const affected = new Set();
+        for (const manager of [this.monsterManager, this.bossManager]) {
+          for (const entity of manager?.getAliveEntities?.() || []) {
+            if (!entity?.alive || affected.has(entity.id)) continue;
+            const dx = entity.x - target.x, dy = entity.y - target.y;
+            if (dx * dx + dy * dy > radiusSquared) continue;
+            affected.add(entity.id);
+            manager.damage(entity.id, damage, now, this.player?.stats?.penetration || 0);
+            if (entity.alive) entity.applyStun?.(now, stunMs);
+          }
+        }
+        const impact = this.add.circle(target.x, target.y, Math.max(24, radius * 0.18), 0xe7fbff, 0.7)
+          .setStrokeStyle(5, 0x75dff2, 0.95).setDepth(1201);
+        this.tweens.add({ targets: impact, scale: 2.4, alpha: 0, duration: 260, ease: 'Cubic.Out', onComplete: () => impact.destroy() });
+      }
+    });
     return true;
   }
 

@@ -34,6 +34,7 @@ export default class Monster {
     this.maxEnergy = this.stats.maxEnergy;
     this.energy = this.maxEnergy;
     this.inCombatUntil = 0;
+    this.stunnedUntil = 0;
     this.nextMonsterAttackAt = 0;
     this.speed = Math.max(0, Number(definition.speed) || 0) * this.stats.movementSpeed;
     this.defense = this.stats.defense;
@@ -73,6 +74,17 @@ export default class Monster {
 
   setMoving(moving) {
     this.moving = this.alive && Boolean(moving);
+  }
+
+  applyStun(now = 0, durationMs = 0) {
+    if (!this.alive) return false;
+    this.stunnedUntil = Math.max(this.stunnedUntil, Number(now) + Math.max(0, Number(durationMs) || 0));
+    this.setMoving(false);
+    return true;
+  }
+
+  isStunned(now = 0) {
+    return this.alive && Number(now) < this.stunnedUntil;
   }
 
   markCombat(now, duration = 5000) {
@@ -132,6 +144,7 @@ export default class Monster {
     this.health = this.maxHealth;
     this.energy = this.maxEnergy;
     this.inCombatUntil = 0;
+    this.stunnedUntil = 0;
     this.state = 'alive';
     this.isCasting = false;
     this.moving = false;

@@ -3,7 +3,28 @@ export const WAIFU_CATALOG = Object.freeze([
   Object.freeze({
     id: 'azrathia', name: 'Azrathia', displaySpeciesName: 'Azrathia',
     rarity: 'Épico', role: 'Tank',
-    cardAsset: 'assets/cards/waifus/azrathia.webp'
+    cardAsset: 'assets/cards/waifus/azrathia.webp',
+    activeAbility: Object.freeze({
+      id: 'azrathia-seismic-rupture',
+      name: 'Ruptura Sísmica',
+      description: 'Dano: 28 | Área: 3 m | Atordoamento: 1,5 s | Recarga: 12 s | Energia: 25',
+      flavorDescription: 'Canaliza a força do Sentinela Caído no solo, liberando uma onda sísmica que fere e atordoa os inimigos próximos.',
+      kind: 'area-stun',
+      iconAsset: 'assets/ui/abilities/azrathia-seismic-impact.webp',
+      damage: 28, intimacyDamagePerLevel: 2, radius: 225, castMs: 650,
+      stunMs: 1500, cooldownMs: 12000, energyCost: 25
+    }),
+    passiveAbilities: Object.freeze([
+      Object.freeze({ id: 'azrathia-sentinel-armor', name: 'Couraça do Sentinela',
+        description: 'Defesa: +8', flavorDescription: 'A resistência do antigo guardião reforça a defesa de quem equipa Azrathia.',
+        effect: Object.freeze({ stat: 'defense', mode: 'flat', value: 8, intimacyPerLevel: 0.5 }) }),
+      Object.freeze({ id: 'azrathia-ancient-fury', name: 'Fúria Ancestral',
+        description: 'Velocidade de ataque: +15%', flavorDescription: 'A fúria do Sentinela acelera os ataques do jogador.',
+        effect: Object.freeze({ stat: 'attackSpeed', mode: 'percent', value: 15, intimacyPerLevel: 1 }) }),
+      Object.freeze({ id: 'azrathia-colossal-resilience', name: 'Resistência Colossal',
+        description: 'Vida máxima: +100', flavorDescription: 'A robustez colossal do Sentinela amplia a vida máxima do jogador.',
+        effect: Object.freeze({ stat: 'maxHealth', mode: 'flat', value: 100, intimacyPerLevel: 5 }) })
+    ])
   }),
   Object.freeze({
     id: 'slime-maiden',

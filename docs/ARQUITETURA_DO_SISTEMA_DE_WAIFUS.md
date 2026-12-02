@@ -30,14 +30,14 @@ passiveAbilities: Object.freeze([
 - Atributos-base e pontos distribuídos permanecem separados dos modificadores; bônus não são gravados como atributos permanentes e desaparecem ao desequipar.
 - A validação rejeita mais de cinco passivas, IDs duplicados e efeitos com atributos/modos/valores inválidos.
 
-Não cadastrar passivas fictícias: cada carta recebe somente os efeitos aprovados. A Donzela Slime possui Vitalidade Gelatinosa (+100 vida máxima) e Defesa Natural (+5 defesa).
+Não cadastrar passivas fictícias: cada carta recebe somente os efeitos aprovados. A Donzela Slime possui Vitalidade Gelatinosa (+100 vida máxima) e Defesa Natural (+5 defesa). Azrathia concede Couraça do Sentinela (+8 defesa, +0,5 por nível de intimidade), Fúria Ancestral (+15% velocidade de ataque, +1% por nível de intimidade) e Resistência Colossal (+100 vida máxima, +5 por nível de intimidade).
 
 ## Habilidade ativa manual
-`activeAbility` é acionada pelo jogador no botão correspondente à carta equipada, por `WaifuAbilitySystem.activateAbility()`. Cada uma das três posições de equipamento alimenta o slot de habilidade correspondente na HUD. Gosma Azul causa 10 de dano, consome 10 de energia por disparo e possui recarga de 10 segundos por instância equipada. Se o jogador não tiver energia suficiente, o projétil não é lançado e a recarga não começa. O autoataque permanece automático e independente; sua recarga é apenas exibida por um indicador não interativo. A descrição da habilidade exibe somente `Dano: 10 | Recarga: 10 s | Energia: 10`. As descrições das passivas mostram somente os atributos e valores (`Vida máxima: +100` e `Defesa: +5`). Uma carta sem habilidade deixa o campo ausente.
+`activeAbility` é acionada pelo jogador no botão correspondente à carta equipada, por `WaifuAbilitySystem.activateAbility()`. Cada uma das três posições de equipamento alimenta o slot de habilidade correspondente na HUD. Gosma Azul causa 10 de dano, consome 10 de energia por disparo e possui recarga de 10 segundos por instância equipada. Se o jogador não tiver energia suficiente, o projétil não é lançado e a recarga não começa. O autoataque permanece automático e independente; sua recarga é apenas exibida por um indicador não interativo. A descrição da habilidade exibe somente seus parâmetros de combate. Gosma Azul exibe `Dano: 10 | Recarga: 10 s | Energia: 10`. Ruptura Sísmica exibe `Dano: 28 | Área: 3 m | Atordoamento: 1,5 s | Recarga: 12 s | Energia: 25`; seu efeito usa raio de 225 unidades, uma onda de choque visual e aplica dano/atordoamento em monstros e Bosses vivos dentro da área. As descrições das passivas mostram somente os atributos e valores. Uma carta sem habilidade deixa o campo ausente.
 
 ## Skin
 `skin` é um vínculo de aparência separado da habilidade de combate. O sistema valida que a carta que concede a skin continua equipada, aplica via `SkinManager` e só confirma/persiste a alternância depois do sucesso do renderer. Ao desequipar a carta, a aparência padrão é restaurada. O estado é salvo em `activeWaifuSkinIds`; saves antigos em `activeWaifuAbilityIds` são lidos como migração compatível.
-A Donzela Slime mantém Skin 2 no campo `skin`, com ID `slime-skin-transformation`. Gosma Azul permanece independente. Suas passivas são +100 de vida máxima e +5 de defesa.
+A Donzela Slime mantém Skin 2 no campo `skin`, com ID `slime-skin-transformation`. Gosma Azul permanece independente. Suas passivas são +100 de vida máxima e +5 de defesa. Azrathia concede Ruptura Sísmica e as três passivas derivadas do Sentinela Caído; o ícone WebP é validado no prebuild.
 
 ## Aplicação das passivas
 `aggregatePassiveAbilities()` agrega os efeitos das cartas equipadas e `Player.setWaifuPassiveModifiers()` aplica-os sobre atributos efetivos. `Player.baseStats` mantém os atributos permanentes do save; `Player.stats` contém valores efetivos usados por combate, movimento e regeneração. Equipar/desequipar recalcula os modificadores sem contaminar a progressão permanente.
@@ -74,6 +74,7 @@ Na interface, **Jaula** é o nome do painel de coleção; **Casa** é o painel s
 
 ## Estado atual e limites
 - Donzela Slime: uma habilidade ativa manual (Gosma Azul: 10 dano, 10 energia, 10 s de recarga), duas passivas (+100 vida máxima e +5 defesa) e uma skin (Skin 2).
+- Azrathia: Ruptura Sísmica (28 dano, área de 3 m, atordoamento de 1,5 s, 25 energia e 12 s de recarga), Couraça do Sentinela (+8 defesa), Fúria Ancestral (+15% velocidade de ataque) e Resistência Colossal (+100 vida máxima). A habilidade escala +2 de dano por nível de intimidade; as passivas escalam conforme seus campos `intimacyPerLevel`.
 - Nenhum bônus passivo fictício ou alteração de balanceamento foi adicionado.
 - Outras cartas serão preenchidas no catálogo quando seus efeitos forem definidos.
 - Presentes, evolução de nível e balanceamento das passivas permanecem pendentes.

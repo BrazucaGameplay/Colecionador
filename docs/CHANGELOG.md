@@ -1,3 +1,12 @@
+# 2.26.0 — Integra as quatro habilidades de Azrathia (02/12/2026)
+
+- Adiciona Ruptura Sísmica: onda de choque em área de 3 m, 28 de dano, atordoamento de 1,5 s, 25 de energia e recarga de 12 s; dano escala +2 por nível de intimidade.
+- Adiciona Couraça do Sentinela (+8 defesa), Fúria Ancestral (+15% velocidade de ataque) e Resistência Colossal (+100 vida máxima), com escalonamento por intimidade.
+- Integra o atordoamento ao movimento e combate de monstros e Bosses, incluindo interrupção da preparação de habilidade do Boss.
+- Adiciona ícone WebP quadrado de Ruptura Sísmica e efeito visual expansivo com rachaduras no solo; o prebuild valida os ícones de habilidades.
+- O Bestiário usa o catálogo existente para exibir a habilidade ativa e as três passivas.
+- Versão MINOR: 2.25.6 → 2.26.0.
+
 # 2.25.6 — Classifica Azrathia como Tank de raridade Épica (02/12/2026)
 
 - Define a raridade fixa de Azrathia como Épico (É) e sua função como Tank.
