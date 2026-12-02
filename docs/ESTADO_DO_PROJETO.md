@@ -12,7 +12,7 @@
 
 - **Implementado no catálogo:** raridades Comum, Incomum, Raro, Épico e Lendário; qualidades de waifu Plebeia, Nobre, Dama, Princesa e Rainha. Raridade é fixa por carta; qualidade é sorteada por aquisição. D/C/B/A/S permanecem somente como identificadores internos legados das qualidades.
 - **Implementado:** Slime e Orc da Clava estão como Comum; Azrathia como Épico; Hécathria como Lendário; Donzela Slime como waifu Comum.
-- **Implementado:** cartas de monstros exibem moldura CSS conforme raridade: Bronze/Comum, Prata/Incomum, Ouro/Raro, Esmeralda/Épico e Diamante/Lendário. A faixa de inscrição exibe somente o nome do monstro. Boss mantém sua apresentação sem essa moldura; waifus mantêm moldura incorporada à arte final.
+- **Implementado:** cartas de monstros e Boss são exibidas sem molduras CSS ou caixas retangulares externas. A raridade permanece definida no catálogo; as artes são exibidas integralmente. Waifus mantêm a moldura incorporada à arte final.
 
 ## 1. Produto e plataforma
 
@@ -95,7 +95,7 @@
 - **Integrado:** sprites finais do Ogro em `public/assets/bosses/sentinela-caido/`: repouso estático 68×68 (uma pose compartilhada), renderizado em escala 4×, corrida com 8 quadros e combate com 16 quadros, ambos em quatro direções. O encontro está ativo a leste da Caverna de Musgo (Ilha 2), com uma instância e respawn de 10 segundos, persistido entre saídas da ilha e recargas do jogo. O Boss ativa IA ao entrar no raio de 750 unidades (10 m), persegue com a animação de corrida e usa ataque básico ao alcançar o jogador; vida máxima configurada em 400; os demais oito atributos continuam em 1. Validação visual/funcional no Android pendente.
 - **Implementado:** terreno do Pântano das Brumas em `public/assets/world/islands/island-02/terrain.webp` (3072 × 3072, WebP com alfa); é carregado sob demanda e liberado ao sair da ilha. A área externa transparente alimenta a máscara caminhável.
 - **Implementado nesta versão:** nova carta final da Donzela Slime (`card_slime.png`), já com a moldura fixa da raridade incorporada e referenciada pelo catálogo.
-- **Implementado:** os símbolos D/C/B/A/S representam exclusivamente a qualidade individual das waifus. Cartas de monstros recebem moldura CSS conforme a raridade; a moldura das waifus continua incorporada à arte final. Raridade e qualidade são dados separados no catálogo.
+- **Implementado:** os símbolos D/C/B/A/S representam exclusivamente a qualidade individual das waifus. Cartas de monstros não recebem moldura CSS adicional; raridade e qualidade permanecem como dados separados no catálogo. A moldura das waifus continua incorporada à arte final.
 - **Atualizado nesta versão:** arquivo binário da nova carta final da Donzela Slime enviado pelo usuário; os símbolos de qualidade existentes foram preservados e o símbolo D foi renomeado para `simbolo_qualidade_D.webp`.
 
 ## 6. Interface e experiência mobile
