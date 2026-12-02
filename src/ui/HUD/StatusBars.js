@@ -1,3 +1,5 @@
+import { getCanvasLogicalSize } from '../../core/rendering/CanvasResolutionController.js';
+
 /** Uploaded double-bar frame with live HP and energy overlays. */
 export default class StatusBars {
   constructor(scene) {
@@ -17,10 +19,9 @@ export default class StatusBars {
     this.energyRatio = 1;
   }
 
-  layout() {
+  layout(viewport = null) {
     if (!this.scene || !this.frame) return;
-    const screenWidth = this.scene.scale.width;
-    const screenHeight = this.scene.scale.height;
+    const { width: screenWidth, height: screenHeight } = viewport || getCanvasLogicalSize(this.scene.game);
     // Painel deliberadamente compacto: cerca de 58% da largura da tela,
     // preservando a proporção nativa de 600x201.
     this.displayWidth = Math.min(220, screenWidth * 0.58);
