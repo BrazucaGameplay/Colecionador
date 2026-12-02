@@ -20,17 +20,17 @@ Este é o **único documento normativo para o agente de IA**: regras de trabalho
 
 ## 2. Git, integração e publicação
 
-- Conferir branch, HEAD, alterações existentes e estado da main antes de começar.
-- Implementar a tarefa inteira antes de registrar a alteração. Agrupar arquivos relacionados em um único commit; não fragmentar uma mesma correção em vários commits.
-- Para correções pequenas e isoladas, trabalhar diretamente na main e fazer um único commit. Mudanças amplas, estruturais ou de risco elevado podem usar branch e PR.
-- Quando usar PR, não deixar uma PR pronta parada: após revisão/aprovação e verificações necessárias da alteração, integrar sem aguardar CI como condição obrigatória.
-- CI (GitHub Actions de testes/verificações) é informativo e não bloqueia merge, integração ou publicação. Não desativar workflows por padrão; permitir que executem e registrar falhas relevantes, sem transformar o status do CI em barreira automática.
-- Executar antes da integração somente as verificações automáticas necessárias e proporcionais ao escopo. Corrigir falhas que indiquem defeito real na alteração; não repetir suítes completas sem necessidade.
-- A publicação oficial continua saindo da main. Após integrar, aguardar o workflow de deploy do GitHub Actions e confirmar que terminou com sucesso para o SHA exato integrado.
-- Não declarar publicado se o deploy do commit correto não estiver confirmado. Se o deploy falhar, investigar e corrigir sem deixar a tarefa simplesmente parada.
-- Nunca fazer push forçado na main, reescrever histórico ou apagar assets/publicações sem necessidade demonstrada.
+- Trabalhar exclusivamente e diretamente na branch `main`. Não criar branches de tarefa, não abrir PRs e não propor esse fluxo como padrão.
+- O comando concluído pelo usuário é a autorização para executar a tarefa solicitada diretamente na `main`; não pedir uma segunda autorização para fazer as alterações descritas.
+- Antes de editar, conferir branch, HEAD, arquivos envolvidos e alterações existentes na `main`. Preservar mudanças alheias ao escopo; se houver conflito ou risco de sobrescrita, parar e informar.
+- Implementar a tarefa inteira e agrupar os arquivos relacionados em um único commit. Não fragmentar uma mesma correção em vários commits.
+- Não executar testes automatizados, suítes, validadores, auditorias ou build manual/local como parte do fluxo normal. Não criar ou modificar testes para acompanhar correções, salvo pedido explícito do usuário.
+- Não alterar nem desativar workflows para contornar etapas. O GitHub Actions pode executar automaticamente o workflow já configurado para publicar a `main`; isso não autoriza o agente a iniciar testes ou builds manuais adicionais.
+- A publicação oficial continua saindo da `main`. Após o commit, acompanhar o workflow automático de deploy e confirmar se ele concluiu para o SHA exato.
+- Se o workflow automático falhar, informar a falha e sua evidência. Não executar tentativas artificiais, commits vazios ou alterações fora do escopo para forçar publicação.
+- Nunca fazer push forçado na main, reescrever histórico ou apagar assets/publicações.
 - Mensagens de commit em português, no imperativo, descrevendo o comportamento alterado.
-- Não iniciar uma segunda tarefa enquanto a publicação da tarefa anterior ainda estiver pendente quando o usuário tiver pedido execução sequencial.
+- Não iniciar uma segunda tarefa enquanto a publicação da tarefa anterior estiver pendente.
 
 ## 3. Versionamento
 
@@ -43,7 +43,7 @@ Este é o **único documento normativo para o agente de IA**: regras de trabalho
 
 **Stack verificada no repositório:** Phaser 4.2.1, Vite 8.3.8, JavaScript ES Modules, Capacitor 8.6.2, npm 11.20.0. O arquivo `.nvmrc` fixa Node 26.13.1; `package.json` declara compatibilidade a partir de Node 22.12.0.
 
-Comandos disponíveis:
+Comandos disponíveis no projeto (referência técnica; não fazem parte do fluxo normal de execução do agente):
 
 ```bash
 npm ci
@@ -56,10 +56,10 @@ npm run android:sync
 npm run android:open
 ```
 
-- Usar `npm ci` para instalação reproduzível.
-- Executar testes, validadores de assets e build proporcionais ao escopo; incluir auditoria quando exigida pelo workflow ou quando houver alteração de dependências.
+- Não executar testes automatizados, validadores, auditorias ou build manual/local por iniciativa própria. Só fazê-lo se o usuário pedir explicitamente.
+- O workflow automático já configurado pode executar o build necessário à publicação. Acompanhar o resultado desse workflow, sem iniciar execuções paralelas.
 - Os comandos Android dependem de ambiente Android SDK/Studio. Não alegar que APK foi compilado ou validado se isso não ocorreu.
-- O desenvolvimento do usuário ocorre em Android; preferir GitHub Actions e ferramentas remotas quando forem suficientes, sem exigir ambiente desktop local como etapa desnecessária.
+- O desenvolvimento do usuário ocorre em Android; não exigir ambiente desktop local como etapa desnecessária.
 
 ## 5. Dados, saves e persistência
 
@@ -129,17 +129,14 @@ Antes de corrigir:
 - Reutilizar seletivamente apenas as imagens necessárias. Não migrar integralmente o repositório antigo nem copiar seu código, scripts, cenas, sistemas, mapas, terrenos, tiles, sprites de gameplay, Boss ou assets ambientais sem autorização explícita.
 - Preservar os arquivos originais no repositório de referência. Versionar neste projeto somente cópias finais efetivamente utilizadas.
 
-## 11. Testes e critérios de validação
+## 11. Testes e verificações
 
-- Validar a camada afetada e suas integrações: domínio, sistemas, UI/navegador, mundo/assets, persistência, build/distribuição e Android real conforme o escopo.
-- Executar somente os testes, validadores e builds necessários para a alteração; ampliar quando o impacto for transversal ou houver risco concreto.
-- A suíte usa Node, Happy DOM e Playwright; não presumir que testes Happy DOM ou Playwright cubram todos os painéis, gameplay ou WebView Android.
-- Não ampliar o DOM artesanal existente; novos testes de DOM devem usar Happy DOM. Playwright deve testar comportamento observável em navegador real.
-- Para layout, medir retângulos e comportamento visual no navegador, não apenas procurar strings no código.
-- Para cada bug corrigido, adicionar teste de regressão que reproduza o comportamento anterior, quando viável na camada automatizada adequada.
-- Não enfraquecer testes válidos nem alterar workflow apenas para obter status verde. CI é informativo e não é requisito para integrar ou publicar.
-- Uma suíte verde comprova somente os cenários cobertos. Nomear testes executados e lacunas reais.
-- Android real é necessário para declarar aprovada uma experiência que dependa de WebView, gestos, desempenho, instalação ou ciclo de vida nativo. Se não testado, registrar como pendente, sem bloquear a publicação web quando o escopo permitir.
+- Por padrão, o agente não executa testes automatizados, suítes, validadores, auditorias ou build manual/local. Essa restrição existe para manter o fluxo solicitado pelo usuário simples e evitar etapas extras.
+- Só executar qualquer teste ou verificação manual se o usuário pedir explicitamente.
+- O workflow automático de publicação pode executar as etapas que já fazem parte de sua configuração. Não alterar esse workflow para remover etapas nem para produzir um status artificial.
+- Não afirmar que a alteração foi testada, validada ou aprovada quando essas ações não foram executadas.
+- Acompanhar apenas o resultado do deploy automático para o SHA exato e informar claramente sucesso, falha ou ausência de confirmação.
+- Se o usuário validar no Android, registrar o resultado informado por ele; não alegar validação Android feita pelo agente.
 
 ## 12. Segurança e privacidade
 
@@ -163,11 +160,11 @@ Antes de corrigir:
 - Relatar falhas, limitações e incertezas sem ocultá-las.
 - Encerrar cada tarefa em até cinco itens: (1) arquivos e comportamento alterados; (2) versão e commit; (3) validações executadas e resultados; (4) estado da publicação; (5) o que falta conferir no Android.
 - Estados permitidos:
-  - **Pronto para publicar:** commitado e verificações necessárias ao escopo aprovadas.
+  - **Commitado; publicação pendente:** alteração gravada diretamente na `main`, aguardando workflow automático.
   - **Publicado e confirmado:** workflow de deploy do SHA atual concluído e publicação confirmada.
-  - **Bloqueado/não confirmado:** falha real de implementação ou deploy, ou etapa essencial ainda não verificada; declarar a causa.
-- CI não é condição de bloqueio. Um workflow antigo não comprova o deploy de uma alteração nova; confirmar o SHA exato publicado.
-- Após cada tarefa, aguardar o deploy do commit correto e informar o hash curto. Dizer objetivamente o que o usuário deve conferir no Android; não alegar validação Android feita pelo agente se ela não ocorreu.
+  - **Bloqueado/não confirmado:** falha real de gravação ou deploy, ou ausência de evidência suficiente; declarar a causa.
+- Não usar aprovação de CI ou testes como condição para gravar alterações na `main` ou para publicar. Um workflow antigo não comprova o deploy de uma alteração nova; confirmar o SHA exato publicado.
+- Após cada tarefa, acompanhar o deploy do commit correto e informar o hash curto. Não solicitar autorização adicional para executar o comando já concluído pelo usuário; não alegar validação Android feita pelo agente se ela não ocorreu.
 - Recap integral do jogo somente quando solicitado ou em marcos importantes; nas demais tarefas, atualizar apenas seções afetadas do estado atual.
 
 - Recap integral do jogo somente quando solicitado ou em marcos importantes; nas demais tarefas, atualizar apenas seções afetadas do estado atual.
