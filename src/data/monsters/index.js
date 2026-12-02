@@ -31,7 +31,7 @@ const orcAnimations = Object.freeze({
 
 export const MONSTER_DEFINITIONS = Object.freeze({
   slime: Object.freeze({
-    id: 'slime', name: 'Slime', maxHealth: 1, speed: 60, defense: 1,
+    id: 'slime', name: 'Slime', rarity: 'Comum', maxHealth: 1, speed: 60, defense: 1,
     stats: Object.freeze({
       attack: 1, defense: 1, penetration: 1, attackSpeed: 1,
       movementSpeed: 1, maxHealth: 1, maxEnergy: 1,
@@ -50,6 +50,7 @@ export const MONSTER_DEFINITIONS = Object.freeze({
   orc: Object.freeze({
     id: 'orc',
     name: 'Orc da Clava',
+    rarity: 'Comum',
     category: 'monster',
     spawnable: true,
     maxHealth: 35,
