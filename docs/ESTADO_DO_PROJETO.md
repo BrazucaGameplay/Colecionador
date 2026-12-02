@@ -3,7 +3,7 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão desta branch:** 2.28.2 (Ajustes visuais e confirmação da oferenda na Jaula)  
+**Versão desta branch:** 2.29.0 (Cadastro do Orc da Clava e spawn configurado na Ilha 1)  
 **Atualizado em:** 02/12/2026 — oferenda progressiva e recompensa de qualidade aleatória na estátua da Ilha 2.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
@@ -25,6 +25,7 @@
 - **Implementado:** sete estruturas visuais estáticas no Pântano: montanha rochosa (altura-alvo 1200, posição 1616/864), caverna musgosa (425, 1960/936), portal demoníaco (500, 464/1369), três árvores secas (384, em 669/1188, 2450/1550 e 1040/2130) e estátua de mago com arte HQ `estatua_hq_1024x1536.webp` (941, 1454/1488). O portal de pedra funcional é renderizado separadamente em 1672/2372, com escala visual 1,1088. Moinho, torre do mago, forja e fonte de potes continuam fora da configuração ativa.
 - **Parcial:** vegetação, zonas de monstros e áudio regional próprio do Pântano continuam pendentes.
 - **Implementado:** carregamento do mundo, colisões, profundidade, zonas de spawn e gerenciamento de monstros permanecem disponíveis conforme os dados declarados por ilha.
+- **Parcial:** Orc da Clava cadastrado com atributos provisórios e zona adicional na Floresta dos Novatos (`island-01`), limitada a 20 vivos, com intervalo de spawn/respawn de 1000 ms (igual ao Slime). A população configurada é de até 100 Slimes + 20 Orcs. Os spritesheets de origem aguardam envio em `public/assets/monsters/orc/`; a integração das animações direcionais ainda não foi feita e `spawnable` permanece `false` para evitar inimigos invisíveis. Atributos provisórios: 35 HP, ataque 8, defesa 1, velocidade-base 65, velocidade de movimento 0,85, ataque por segundo 0,8 e 45 XP.
 - **Experimento visual ativo:** mipmaps pausados somente nas três texturas de árvores da Floresta dos Novatos (`treeMipmapsEnabled: false`); a preparação POT, as margens estendidas e o pipeline continuam intactos. O Pântano e qualquer ilha sem essa opção preservam o comportamento anterior. A decisão de manter ou reativar mipmaps depende da comparação visual no Android.
 - **Implementado:** o painel de seleção é acessado pela oca da Árvore Ancestral na ilha inicial e pelo portal no Pântano das Brumas. Destinos futuros continuam em cinza.
 - **Implementado:** terreno, vegetação, somente as espécies de monstros usadas nos spawns e áudio comum/regional necessário são carregados sob demanda e liberados no shutdown. Protagonista, UI e oceano permanecem compartilhados.
