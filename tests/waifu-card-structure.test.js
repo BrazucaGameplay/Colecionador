@@ -83,7 +83,7 @@ test('a carta final ocupa a caixa inteira e não recebe moldura adicional', () =
 test('Donzela Slime usa o retrato atualizado presente no bundle', () => {
   const slime = WAIFU_CATALOG.find(item => item.id === 'slime-maiden');
   assert.equal(slime.cardAsset, 'assets/cards/waifus/card_slime.png');
-  assert.equal(Object.hasOwn(slime, 'rarity'), false, 'a raridade fica incorporada à arte, não nos dados do jogo');
+  assert.equal(slime.rarity, 'Comum', 'a raridade fixa da waifu fica registrada no catálogo');
   assert.equal(existsSync(new URL('../public/' + slime.cardAsset, import.meta.url)), true);
 });
 
