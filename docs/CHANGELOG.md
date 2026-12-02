@@ -1,3 +1,11 @@
+## 2.30.15 — Corrige a orientação das animações do Sentinela Caído (02/12/2026)
+
+- Corrige o mapeamento entre o vetor de movimento da IA e os sprites direcionais: cada movimento seleciona o lado correspondente nos arquivos de arte.
+- Restaura a ordem original dos quadros nas animações de corrida; a inversão temporal anterior não corrigia a orientação visual.
+- Aplica o mapeamento às animações direcionais de repouso, corrida e combate.
+- Adiciona regressões para as quatro direções e para a sequência original dos quadros.
+- Versão PATCH: 2.30.14 → 2.30.15.
+
 ## 2.30.14 — Corrige a corrida e aumenta o Ogro (02/12/2026)
 
 - Reproduz os oito quadros da corrida em ordem inversa nas quatro direções, corrigindo o ciclo de movimento que fazia o Ogro parecer correr para trás.

@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão desta branch:** 2.30.14 (Corrige a corrida e aumenta o Ogro)  
-**Atualizado em:** 02/12/2026 — Corrigida a ordem dos quadros da corrida do Ogro nas quatro direções e aumentada sua escala visual em 50%.
+**Versão desta branch:** 2.30.15 (Corrige a orientação das animações do Sentinela Caído)  
+**Atualizado em:** 02/12/2026 — Corrigido o mapeamento entre direção do movimento e sprites de repouso, corrida e combate; restaurada a sequência original dos quadros.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
