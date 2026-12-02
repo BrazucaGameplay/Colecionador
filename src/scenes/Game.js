@@ -513,7 +513,15 @@ export default class Game extends Phaser.Scene {
             if (dx * dx + dy * dy > radiusSquared) continue;
             affected.add(entity.id);
             manager.damage(entity.id, damage, now, this.player?.stats?.penetration || 0);
-            if (entity.alive) entity.applyStun?.(now, stunMs);
+            if (entity.alive && stunMs > 0) {
+              entity.applyStun?.(now, stunMs);
+              this.effectRuntime?.applyStatus(entity, {
+                id: 'stun',
+                durationMs: stunMs,
+                now,
+                metadata: { sourceAbilityId: ability.id }
+              });
+            }
           }
         }
         const impact = this.add.circle(target.x, target.y, Math.max(24, radius * 0.18), 0xe7fbff, 0.7)
