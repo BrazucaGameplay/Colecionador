@@ -29,15 +29,15 @@ export default class EffectScheduler {
   update(now = 0) {
     if (this.destroyed || !this.effects.size) return;
     for (const [id, effect] of this.effects) {
+      if (effect.onTick && now >= effect.nextTickAt && effect.nextTickAt <= effect.endsAt) {
+        const lastDueTick = Math.min(now, effect.endsAt);
+        const elapsedTicks = Math.floor((lastDueTick - effect.nextTickAt) / effect.intervalMs) + 1;
+        effect.nextTickAt += elapsedTicks * effect.intervalMs;
+        effect.onTick(effect, elapsedTicks, now);
+      }
       if (now >= effect.endsAt) {
         this.effects.delete(id);
         effect.onExpire?.(effect, 'expired');
-        continue;
-      }
-      if (effect.onTick && now >= effect.nextTickAt) {
-        const elapsedTicks = Math.floor((now - effect.nextTickAt) / effect.intervalMs) + 1;
-        effect.nextTickAt += elapsedTicks * effect.intervalMs;
-        effect.onTick(effect, elapsedTicks, now);
       }
     }
   }
