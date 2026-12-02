@@ -37,7 +37,8 @@ export default class MonsterManager {
     this.navigation = navigation;
     this.player = player;
     this.definitions = definitions;
-    this.onKill = onKill;\n    this.combatEventPipeline = null;
+    this.onKill = onKill;
+    this.combatEventPipeline = null;
     this.entries = new Map();
     this.factory = new factoryClass(scene, { depthManager });
     this.destroyed = false;
@@ -161,10 +162,15 @@ export default class MonsterManager {
   }
 
 
-  setCombatEventPipeline(pipeline) { this.combatEventPipeline = pipeline || null; }\n\n  damage(id, amount = 1, now = this.scene.time.now, penetration = 0) {
+  setCombatEventPipeline(pipeline) { this.combatEventPipeline = pipeline || null; }
+
+  damage(id, amount = 1, now = this.scene.time.now, penetration = 0) {
     const entry = this.entries.get(id);
     if (!entry || !entry.entity.alive || entry.mode === 'dormant') return { applied: 0, dead: false };
-    const apply = (value, defensePenetration) => entry.entity.takeDamage(value, defensePenetration, now);\n    const result = this.combatEventPipeline\n      ? this.combatEventPipeline.applyDamage({ source: this.player, target: entry.entity, amount, penetration, now, apply })\n      : apply(amount, penetration);
+    const apply = (value, defensePenetration) => entry.entity.takeDamage(value, defensePenetration, now);
+    const result = this.combatEventPipeline
+      ? this.combatEventPipeline.applyDamage({ source: this.player, target: entry.entity, amount, penetration, now, apply })
+      : apply(amount, penetration);
     if (!result.dead) {
       entry.renderer.play(entry.entity.isBoss ? 'hit' : 'idle', now);
       return result;
@@ -260,6 +266,7 @@ export default class MonsterManager {
     this.navigation = null;
     this.player = null;
     this.definitions = null;
-    this.onKill = null;\n    this.combatEventPipeline = null;
+    this.onKill = null;
+    this.combatEventPipeline = null;
   }
 }
