@@ -36,12 +36,12 @@ test('Sentinela Caído mantém escala 6× em repouso, corrida e combate', () => 
   renderer.destroy();
 });
 
-test('sprites direcionais usam o lado oposto ao vetor de movimento da IA', () => {
+test('sprites direcionais acompanham o vetor de movimento da IA', () => {
   const cases = [
-    [{ x: 0, y: -1 }, 'south'],
-    [{ x: 0, y: 1 }, 'north'],
-    [{ x: 1, y: 0 }, 'west'],
-    [{ x: -1, y: 0 }, 'east']
+    [{ x: 0, y: -1 }, 'north'],
+    [{ x: 0, y: 1 }, 'south'],
+    [{ x: 1, y: 0 }, 'east'],
+    [{ x: -1, y: 0 }, 'west']
   ];
   for (const [facing, expectedDirection] of cases) {
     const sprite = {

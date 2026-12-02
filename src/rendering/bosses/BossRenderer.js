@@ -1,9 +1,7 @@
 function getDirection(actor) {
   const x = Number(actor.facing?.x) || 0, y = Number(actor.facing?.y) || 0;
-  // Os sprites direcionais do Sentinela Caído estão nomeados pelo lado oposto
-  // ao vetor de movimento recebido da IA.
-  if (Math.abs(x) > Math.abs(y)) return x >= 0 ? 'west' : 'east';
-  return y < 0 ? 'south' : 'north';
+  if (Math.abs(x) > Math.abs(y)) return x >= 0 ? 'east' : 'west';
+  return y < 0 ? 'north' : 'south';
 }
 
 const HEALTH_BAR_WIDTH = 220;
