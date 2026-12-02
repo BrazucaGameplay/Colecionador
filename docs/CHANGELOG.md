@@ -1,3 +1,11 @@
+# 2.25.5 — Adiciona Azrathia ao Bestiário e ao drop do Boss (02/12/2026)
+
+- Cadastra Azrathia no catálogo de waifus e na categoria Waifus do Bestiário, usando a arte existente `azrathia.webp`.
+- Configura Azrathia como drop exclusivo do Sentinela Caído: 20% de chance, com os mesmos pesos de qualidade da Donzela Slime (S 1%, A 2%, B 3%, C 4%, D 90%).
+- A carta adquirida entra na coleção e registra o Boss de origem; nenhuma descrição, habilidade, passiva ou skin foi adicionada.
+- Inclui validação de formato e proporção 2:3 para as cartas cadastradas.
+- Versão PATCH: 2.25.4 → 2.25.5.
+
 # 2.25.4 — Amplia a HUD do Boss para leitura à distância (02/12/2026)
 
 - Aumenta o nome do Boss para 32 px, com contorno mais espesso.

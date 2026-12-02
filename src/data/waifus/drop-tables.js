@@ -1,11 +1,28 @@
 /**
- * Tabelas de drop de waifus.
- *
- * A única origem permitida de uma waifu é o drop de um monstro.
- * Não adicionar fontes de missão, loja, compra, login ou recompensa avulsa.
- *
- * As chances permanecem sem configuração até serem definidas e balanceadas.
- * Cada entrada futura deve referenciar IDs existentes no catálogo de monstros
- * e no WAIFU_CATALOG. Não usar probabilidades presumidas.
+ * Tabelas de drop de waifus por origem. As chaves usam "boss:<id>" ou
+ * "monster:<id>" para impedir colisões entre espécies e Bosses.
  */
-export const WAIFU_DROP_TABLES = Object.freeze({});
+const AZRATHIA_QUALITY_WEIGHTS = Object.freeze([
+  Object.freeze({ quality: 'S', weight: 1 }),
+  Object.freeze({ quality: 'A', weight: 2 }),
+  Object.freeze({ quality: 'B', weight: 3 }),
+  Object.freeze({ quality: 'C', weight: 4 }),
+  Object.freeze({ quality: 'D', weight: 90 })
+]);
+
+export const WAIFU_DROP_TABLES = Object.freeze({
+  'boss:ogre': Object.freeze([
+    Object.freeze({
+      id: 'ogre-azrathia-card',
+      kind: 'waifu-card',
+      waifuId: 'azrathia',
+      name: 'Azrathia',
+      chance: 0.20,
+      qualityWeights: AZRATHIA_QUALITY_WEIGHTS
+    })
+  ])
+});
+
+export function getWaifuDropTable(sourceKey) {
+  return WAIFU_DROP_TABLES[sourceKey] || Object.freeze([]);
+}

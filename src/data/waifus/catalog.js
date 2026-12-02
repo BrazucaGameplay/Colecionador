@@ -1,6 +1,10 @@
 /** Catálogo único de cartas. Cada carta concede no máximo uma habilidade automática, cinco passivas e uma skin. */
 export const WAIFU_CATALOG = Object.freeze([
   Object.freeze({
+    id: 'azrathia', name: 'Azrathia', displaySpeciesName: 'Azrathia',
+    cardAsset: 'assets/cards/waifus/azrathia.webp'
+  }),
+  Object.freeze({
     id: 'slime-maiden',
     name: 'Donzela Slime',
     displaySpeciesName: 'Slime',

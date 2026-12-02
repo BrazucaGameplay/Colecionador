@@ -5,6 +5,7 @@ import { attachPlayerSpriteRegistry } from '../rendering/characters/CharacterSpr
 import SkinManager from '../rendering/characters/SkinManager.js';
 import MonsterManager from '../systems/monsters/MonsterManager.js';
 import BossManager from '../systems/bosses/BossManager.js';
+import { rollBossDrops } from '../systems/bosses/BossDropResolver.js';
 import { rollMonsterDrops } from '../systems/monsters/MonsterDropResolver.js';
 import IslandLoader from '../world/islands/IslandLoader.js';
 import { getIslandDefinition } from '../world/islands/IslandCatalog.js';
@@ -182,7 +183,31 @@ export default class Game extends Phaser.Scene {
     });
 
     const bossEncounter = this.islandLoader.bossEncounters?.[0] || null;
-    this.bossManager = bossEncounter ? new BossManager(this, { navigation: this.navigation, player: this.player, depthManager: this.depthManager, encounter: bossEncounter, definition: this.islandLoader.bossDefinitions[bossEncounter.bossId] }) : null;
+    this.bossManager = bossEncounter ? new BossManager(this, {
+      navigation: this.navigation,
+      player: this.player,
+      depthManager: this.depthManager,
+      encounter: bossEncounter,
+      definition: this.islandLoader.bossDefinitions[bossEncounter.bossId],
+      onKill: ({ monster } = {}) => {
+        for (const drop of rollBossDrops(monster?.definition?.id)) {
+          if (drop.kind !== 'waifu-card') continue;
+          const acquisition = Object.freeze({
+            waifuId: drop.waifuId,
+            name: drop.name,
+            quality: drop.quality,
+            level: 1,
+            obtainedAt: Date.now(),
+            sourceBossId: monster.definition.id,
+            instanceId: `waifu-${crypto.randomUUID()}`
+          });
+          this.waifuCollection.push(acquisition);
+          this.waifuEquipment?.setCollection(this.waifuCollection);
+          this.waifuHouse?.setCollection(this.waifuCollection);
+        }
+        this.persistProgress();
+      }
+    }) : null;
 
     this.cameraController = new CameraController(this);
     this.camera = this.cameraController.initialize(this.characterRenderer.sprite);
