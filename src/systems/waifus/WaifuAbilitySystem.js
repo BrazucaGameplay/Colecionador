@@ -114,7 +114,7 @@ export default class WaifuAbilitySystem {
       return {
         instanceId: card.instanceId, cardName: card.name || getWaifuDefinition(card.waifuId)?.name || 'Waifu',
         icon: ability.iconAsset || '',
-        abilityId: ability.id, name: ability.name, energyCost: ability.energyCost || 0,
+        abilityId: ability.id, name: ability.name, kind: ability.kind, energyCost: ability.energyCost || 0,
         cooldownMs: ability.cooldownMs || 0, remainingMs: Math.max(0, readyAt - now)
       };
     });
@@ -125,7 +125,7 @@ export default class WaifuAbilitySystem {
       return { changed: false, reason: 'unavailable' };
     }
     for (const slot of this.getActiveAbilitySlots(now)) {
-      if (!slot || slot.remainingMs > 0) continue;
+      if (!slot || slot.remainingMs > 0 || slot.kind === 'heal-over-time') continue;
       const result = this.activateAbility(slot.instanceId, target, now);
       if (result.changed) return result;
     }
@@ -133,12 +133,12 @@ export default class WaifuAbilitySystem {
   }
   activateAbility(instanceId, target, now = 0) {
     if (this.destroyed || !this.equipment) return { changed: false, reason: 'unavailable' };
-    if (!target?.alive) return { changed: false, reason: 'no-target' };
     if (this.canToggle() !== true) return { changed: false, reason: 'player-unavailable' };
     const card = this.equipment.getEquipped().find(item => item.instanceId === instanceId);
     if (!card) return { changed: false, reason: 'not-equipped' };
     const ability = this.buildActiveAbility(card);
     if (!ability) return { changed: false, reason: 'no-active-ability' };
+    if (ability.kind !== 'heal-over-time' && !target?.alive) return { changed: false, reason: 'no-target' };
     const readyAt = this.nextActivationAt.get(instanceId) || 0;
     if (now < readyAt) return { changed: false, reason: 'cooldown', remainingMs: readyAt - now };
     const launched = this.onProjectile({ card, ability, target, now });

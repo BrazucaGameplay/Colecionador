@@ -12,7 +12,24 @@ export const WAIFU_CATALOG = Object.freeze([
     name: 'Ogra',
     displaySpeciesName: 'Ogra',
     rarity: 'Incomum',
-    cardAsset: 'assets/cards/waifus/ogra.webp'
+    cardAsset: 'assets/cards/waifus/ogra.webp',
+    activeAbility: Object.freeze({
+      id: 'ogra-regeneracao-ogrina',
+      name: 'Regeneração Ogrina',
+      description: 'Cura: 10 de vida/s | Duração: 3 s | Recarga: 15 s',
+      flavorDescription: 'A vitalidade da Ogra restaura a vida do protagonista continuamente por três segundos.',
+      kind: 'heal-over-time',
+      healPerSecond: 10, tickIntervalMs: 1000, durationMs: 3000, cooldownMs: 15000,
+      energyCost: 0
+    }),
+    passiveAbilities: Object.freeze([
+      Object.freeze({ id: 'ogra-regeneracao-brutal', name: 'Regeneração Brutal',
+        description: 'Regeneração de vida: +1,5/s', flavorDescription: 'A constituição resistente da Ogra acelera a recuperação de vida fora de combate.',
+        effect: Object.freeze({ stat: 'healthRegen', mode: 'flat', value: 1.5 }) }),
+      Object.freeze({ id: 'ogra-vitalidade-colossal', name: 'Vitalidade Colossal',
+        description: 'Vida máxima: +150', flavorDescription: 'A força vital da Ogra amplia a vida máxima do protagonista.',
+        effect: Object.freeze({ stat: 'maxHealth', mode: 'flat', value: 150 }) })
+    ])
   }),
   Object.freeze({
     id: 'azrathia', name: 'Azrathia', displaySpeciesName: 'Azrathia',

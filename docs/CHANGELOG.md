@@ -1,3 +1,11 @@
+## 2.31.0 — Adiciona as habilidades da Ogra (02/12/2026)
+
+- Adiciona Regeneração Ogrina: cura 10 pontos de vida por segundo durante 3 segundos (30 no total), sem custo de energia e com recarga de 15 segundos.
+- A ativa é manual, pode ser usada sem alvo e não é acionada automaticamente pelo sistema de autoataque.
+- Adiciona Regeneração Brutal (+1,5 regeneração de vida por segundo) e Vitalidade Colossal (+150 vida máxima), aplicadas enquanto a carta está equipada.
+- Integra a cura gradual ao ciclo de eventos da cena e mantém o limite de vida máxima do protagonista.
+- Versão MINOR: 2.30.20 → 2.31.0.
+
 ## 2.30.20 — Corrige a orientação das animações do Orc da Ilha 1 (02/12/2026)
 
 - Corrige o mapeamento das linhas dos quatro spritesheets do Orc para a ordem visual real: sul/frente, oeste/perfil à esquerda, leste/perfil à direita e norte/costas.

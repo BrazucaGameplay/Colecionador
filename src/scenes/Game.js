@@ -442,7 +442,20 @@ export default class Game extends Phaser.Scene {
   }
 
   launchWaifuProjectile({ ability, target }) {
-    if (!target?.alive || !this.add || !this.tweens || !this.player) return false;
+    if (!this.add || !this.tweens || !this.player) return false;
+    if (ability.kind === 'heal-over-time') {
+      const healPerSecond = Math.max(0, Number(ability.healPerSecond) || 0);
+      const tickIntervalMs = Math.max(1, Number(ability.tickIntervalMs) || 1000);
+      const durationMs = Math.max(0, Number(ability.durationMs) || 0);
+      const ticks = Math.floor(durationMs / tickIntervalMs);
+      if (!this.time?.addEvent || healPerSecond <= 0 || ticks <= 0) return false;
+      const event = this.time.addEvent({ delay: tickIntervalMs, repeat: ticks - 1, callback: () => {
+        if (!this.player?.alive) { event.remove(false); return; }
+        this.player.restoreHealth(healPerSecond * tickIntervalMs / 1000);
+      } });
+      return Boolean(event);
+    }
+    if (!target?.alive) return false;
     const energyCost = Math.max(0, Number(ability.energyCost) || 0);
     if (ability.kind === 'area-stun' && !(Number(ability.radius) > 0)) return false;
     if (energyCost > 0 && !this.player.spendEnergy(energyCost)) return false;

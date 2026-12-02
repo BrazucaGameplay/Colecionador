@@ -142,7 +142,7 @@ export default class HtmlGameUI {
       entry.cooldown.hidden = !slot || remaining <= 0;
       entry.cooldown.textContent = '';
       entry.cooldown.style.setProperty('--cooldown-progress', String(cooldownProgress));
-      const canUse = Boolean(slot && player?.alive && player.energy >= slot.energyCost && target?.alive && remaining <= 0);
+      const canUse = Boolean(slot && player?.alive && player.energy >= slot.energyCost && (slot.kind === 'heal-over-time' || target?.alive) && remaining <= 0);
       button.disabled = !canUse;
       button.setAttribute('aria-label', slot
         ? slot.name + ' — ' + slot.cardName + (remaining > 0 ? ', recarga ' + Math.ceil(remaining / 1000) + ' segundos' : ', ' + (canUse ? 'pronta' : 'indisponível'))
