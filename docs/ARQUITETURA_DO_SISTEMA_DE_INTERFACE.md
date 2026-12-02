@@ -25,6 +25,8 @@
 | `GridLayout.js` | Normalização de largura mínima, máximo de colunas e espaçamento |
 | `CardGallery.js` | Grade, detalhe, verso e navegação de cartas |
 | `WaifuCardLayers.js` | Exibição da carta final integral e sobreposição do símbolo de qualidade |
+| `data/cards/classification.js` | Vocabulário oficial e mapeamento de raridade para molduras |
+| `CardGallery.js` | Moldura CSS de raridade nas cartas de monstros; Boss não herda essa moldura |
 | `html-game-ui.css` | Geometria responsiva, áreas úteis, estilos e comportamento visual |
 
 O `HtmlGameUI` já exerce o papel de gerenciador da camada HTML. Não criar um segundo UI Manager em paralelo.
