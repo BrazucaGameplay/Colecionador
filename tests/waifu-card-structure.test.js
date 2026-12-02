@@ -8,7 +8,7 @@ import { aggregatePassiveAbilities, default as WaifuAbilitySystem } from '../src
 import { getIntimacyScaledValue } from '../src/data/waifus/catalog.js';
 import Player from '../src/entities/Player.js';
 
-test('Donzela Slime segue o contrato de uma habilidade, até cinco passivas e uma skin', () => {
+test('Slime segue o contrato de uma habilidade, até cinco passivas e uma skin', () => {
   const slime = WAIFU_CATALOG.find(item => item.id === 'slime-maiden');
   assert.equal(validateWaifuDefinition(slime), true);
   assert.equal(slime.passiveAbilities.length, 2);
@@ -80,9 +80,10 @@ test('a carta final ocupa a caixa inteira e não recebe moldura adicional', () =
   assert.doesNotMatch(layer, /waifu-card-frame|waifu-card-rarity/);
 });
 
-test('Donzela Slime usa o retrato atualizado presente no bundle', () => {
+test('Slime usa a arte WebP oficial presente no bundle', () => {
   const slime = WAIFU_CATALOG.find(item => item.id === 'slime-maiden');
-  assert.equal(slime.cardAsset, 'assets/cards/waifus/card_slime.png');
+  assert.equal(slime.name, 'Slime');
+  assert.equal(slime.cardAsset, 'assets/cards/waifus/card_slime.webp');
   assert.equal(slime.rarity, 'Comum', 'a raridade fixa da waifu fica registrada no catálogo');
   assert.equal(existsSync(new URL('../public/' + slime.cardAsset, import.meta.url)), true);
 });
@@ -100,7 +101,8 @@ test('a arte waifu recebe somente o nome na inscrição da própria carta', () =
   assert.match(source, /displaySpeciesName/);
   assert.doesNotMatch(source, /Intimidade Nv\./);
   assert.doesNotMatch(source, /RARIDADE:/);
-  assert.equal(slime.showInBestiary, false);
+  assert.equal(slime.name, 'Slime');
+  assert.equal(Object.hasOwn(slime, 'showInBestiary'), false);
   assert.ok(css.includes('.html-game-ui__waifu-card-inscription {'));
   assert.ok(css.includes('position: absolute; z-index: 2; left: 8%; right: 8%; bottom: 2.2%; height: 13.2%;'));
 });
