@@ -1,46 +1,32 @@
-/**
- * Definição reutilizável do Boss Ogro.
- * Não contém posição, ilha, estado de encontro nem caminhos de assets.
- */
+const idle = Object.freeze({ key: 'boss-ogre-idle', path: 'assets/bosses/ogre/idle/parado.png' });
+const directionalAssets = (state, files) => Object.freeze(Object.fromEntries(
+  Object.entries(files).map(([direction, file]) => [direction, Object.freeze({
+    key: 'boss-ogre-' + state + '-' + direction,
+    path: 'assets/bosses/ogre/' + state + '/' + file
+  })])
+));
 const freezeStats = Object.freeze({
-  attack: 1,
-  defense: 1,
-  penetration: 1,
-  attackSpeed: 1,
-  movementSpeed: 1,
-  maxHealth: 1,
-  maxEnergy: 1,
-  healthRegen: 1,
-  energyRegen: 1
+  attack: 1, defense: 1, penetration: 1, attackSpeed: 1,
+  movementSpeed: 1, maxHealth: 1, maxEnergy: 1, healthRegen: 1, energyRegen: 1
 });
-
 export const OGRE_BOSS = Object.freeze({
-  id: 'ogre',
-  category: 'boss',
-  name: 'Ogro',
-  unique: true,
-  stats: freezeStats,
-  behavior: Object.freeze({
-    kind: 'basic-melee',
-    attacks: Object.freeze(['basic-attack'])
-  }),
-  activity: Object.freeze({
-    activation: 'within-combat-radius',
-    aiEnabledOutsideCombatRadius: false
-  }),
+  id: 'ogre', category: 'boss', name: 'Ogro', unique: true, speed: 60,
+  stats: freezeStats, collision: Object.freeze({ radius: 24 }), deathDurationMs: 650,
+  behavior: Object.freeze({ kind: 'basic-melee', attacks: Object.freeze(['basic-attack']) }),
+  activity: Object.freeze({ activation: 'within-combat-radius', aiEnabledOutsideCombatRadius: false }),
   animation: Object.freeze({
-    directions: 4,
-    directionNames: Object.freeze(['north', 'south', 'east', 'west']),
+    directions: 4, directionNames: Object.freeze(['north', 'south', 'east', 'west']),
+    frameSize: Object.freeze({ width: 68, height: 68 }),
     states: Object.freeze({
-      idle: Object.freeze({ kind: 'static-image', directional: true }),
-      run: Object.freeze({ kind: 'spritesheet', directional: true }),
-      combat: Object.freeze({ kind: 'spritesheet', directional: true })
+      idle: Object.freeze({ kind: 'static-image', directional: false }),
+      run: Object.freeze({ kind: 'spritesheet', directional: true, frames: 8, frameRate: 12 }),
+      combat: Object.freeze({ kind: 'spritesheet', directional: true, frames: 16, frameRate: 16 })
     })
   }),
   assets: Object.freeze({
-    idle: Object.freeze({ north: null, south: null, east: null, west: null }),
-    run: Object.freeze({ north: null, south: null, east: null, west: null }),
-    combat: Object.freeze({ north: null, south: null, east: null, west: null }),
+    idle: Object.freeze({ north: idle, south: idle, east: idle, west: idle }),
+    run: directionalAssets('run', { north: 'correndo_norte.png', south: 'correndo_sul.png', east: 'correndo_leste.png', west: 'correndo_oeste.png' }),
+    combat: directionalAssets('combat', { north: 'combate_norte.png', south: 'combate_sul.png', east: 'combate_leste.png', west: 'combate_oeste.png' }),
     card: null
   })
 });

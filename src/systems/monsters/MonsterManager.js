@@ -29,7 +29,7 @@ export function getMonsterBehaviorMode(player, monster) {
 
 export default class MonsterManager {
   constructor(scene, { navigation, player, depthManager, spawnZones,
-    definitions = MONSTER_DEFINITIONS, onKill = () => {} } = {}) {
+    definitions = MONSTER_DEFINITIONS, onKill = () => {}, factoryClass = MonsterFactory } = {}) {
     if (!scene || !navigation || !player || !Array.isArray(spawnZones)) {
       throw new TypeError('MonsterManager exige Scene, navegação, jogador e zonas.');
     }
@@ -39,7 +39,7 @@ export default class MonsterManager {
     this.definitions = definitions;
     this.onKill = onKill;
     this.entries = new Map();
-    this.factory = new MonsterFactory(scene, { depthManager });
+    this.factory = new factoryClass(scene, { depthManager });
     this.destroyed = false;
 
     // Coleções estáveis: consultas de combate não alocam arrays/sets por frame.

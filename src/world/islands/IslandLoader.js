@@ -1,6 +1,9 @@
 import TreeTexturePipeline from '../../rendering/world/TreeTexturePipeline.js';
 import AudioManager from '../../systems/audio/AudioManager.js';
 import { MONSTER_DEFINITIONS } from '../../data/monsters/index.js';
+import { BOSS_DEFINITIONS } from '../../data/bosses/index.js';
+import { getBossEncountersForIsland } from '../boss-encounters/index.js';
+import { queueBossAssets } from '../../rendering/bosses/BossAssetLoader.js';
 import { AUDIO_ASSETS, MUSIC_TRACKS, SOUND_EFFECTS } from '../../data/audio/AudioCatalog.js';
 
 export function resolveIslandAssetSelection(config) {
@@ -26,7 +29,7 @@ export default class IslandLoader {
   constructor(scene) {
     if (!scene?.load || !scene?.textures) throw new TypeError('IslandLoader precisa de uma cena Phaser.');
     this.scene = scene; this.textureKeys = new Set(); this.audioKeys = new Set();
-    this.loadedIslandId = null; this.released = false;
+    this.loadedIslandId = null; this.released = false; this.bossDefinitions = null; this.bossEncounters = null;
   }
   async load(config, { onProgress } = {}) {
     if (this.loadedIslandId) throw new Error('IslandLoader já possui uma ilha carregada.');
@@ -46,6 +49,10 @@ export default class IslandLoader {
     this.monsterDefinitions = selection.monsterDefinitions;
     const { queueMonsterAssets } = await import('../../rendering/monsters/MonsterAssetLoader.js');
     queueMonsterAssets(loader, selection.monsterDefinitions);
+    this.bossEncounters = getBossEncountersForIsland(config.id, { enabledOnly: true });
+    const bossIds = new Set(this.bossEncounters.map(encounter => encounter.bossId));
+    this.bossDefinitions = Object.fromEntries(Object.entries(BOSS_DEFINITIONS).filter(([id]) => bossIds.has(id)));
+    for (const key of queueBossAssets(loader, this.bossDefinitions)) this.textureKeys.add(key);
     for (const definition of Object.values(selection.monsterDefinitions)) {
       if (!definition.visual?.enabled) continue;
       for (const pack of Object.values(definition.visual.animations || {})) if (pack.key) this.textureKeys.add(pack.key);
@@ -84,7 +91,7 @@ export default class IslandLoader {
       for (const key of this.audioKeys) scene.cache?.audio?.remove?.(key);
       scene.registry?.set('treeTextureProfiles', null);
     }
-    this.textureKeys.clear(); this.audioKeys.clear(); this.loadedIslandId = null; this.monsterDefinitions = null;
+    this.textureKeys.clear(); this.audioKeys.clear(); this.loadedIslandId = null; this.monsterDefinitions = null; this.bossDefinitions = null; this.bossEncounters = null;
     this.released = true; this.scene = null; return true;
   }
 }

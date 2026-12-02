@@ -4,6 +4,7 @@ import CharacterSpriteRenderer from '../rendering/characters/CharacterSpriteRend
 import { attachPlayerSpriteRegistry } from '../rendering/characters/CharacterSpriteAssetLoader.js';
 import SkinManager from '../rendering/characters/SkinManager.js';
 import MonsterManager from '../systems/monsters/MonsterManager.js';
+import BossManager from '../systems/bosses/BossManager.js';
 import { rollMonsterDrops } from '../systems/monsters/MonsterDropResolver.js';
 import IslandLoader from '../world/islands/IslandLoader.js';
 import { getIslandDefinition } from '../world/islands/IslandCatalog.js';
@@ -180,6 +181,9 @@ export default class Game extends Phaser.Scene {
       }
     });
 
+    const bossEncounter = this.islandLoader.bossEncounters?.[0] || null;
+    this.bossManager = bossEncounter ? new BossManager(this, { navigation: this.navigation, player: this.player, depthManager: this.depthManager, encounter: bossEncounter, definition: this.islandLoader.bossDefinitions[bossEncounter.bossId] }) : null;
+
     this.cameraController = new CameraController(this);
     this.camera = this.cameraController.initialize(this.characterRenderer.sprite);
 
@@ -190,6 +194,7 @@ export default class Game extends Phaser.Scene {
       camera: this.camera,
       cameraController: this.cameraController,
       monsterManager: this.monsterManager,
+      bossManager: this.bossManager,
       showLevelUpNotice: level => this.showLevelUpNotice(level),
       waifuAbilities: this.waifuAbilities
     });
@@ -298,7 +303,7 @@ export default class Game extends Phaser.Scene {
     const travelMs = Math.max(120, Math.hypot(target.x - this.player.x, target.y - this.player.y) / Math.max(1, ability.projectileSpeed) * 1000);
     this.tweens.add({ targets: projectile, x: target.x, y: target.y, duration: travelMs, ease: 'Linear', onComplete: () => {
       projectile.destroy();
-      if (target.alive) this.monsterManager?.damage(target.id, ability.damage * this.player.stats.skillPower, this.time.now, 0);
+      if (target.alive) { const manager = target.isBoss ? this.bossManager : this.monsterManager; manager?.damage(target.id, ability.damage * this.player.stats.skillPower, this.time.now, 0); }
     } });
     return true;
   }
@@ -355,7 +360,7 @@ export default class Game extends Phaser.Scene {
     this.movementEngine?.setPaused(!this.player?.alive);
     this.gameplaySimulation?.advance(delta, this.time.now, this.camera);
     const combatTarget = this.combatDirector?.target;
-    const bossEncounter = Boolean(combatTarget?.isBoss || combatTarget?.definition?.isBoss || combatTarget?.definition?.type === 'boss');
+    const bossEncounter = Boolean(combatTarget?.isBoss || combatTarget?.definition?.category === 'boss');
     this.audioManager?.setCombat(this.player?.isInCombat(this.time.now) === true, { boss: bossEncounter });
     this.audioManager?.setLoopEffect('player.footsteps', this.player?.alive === true && this.player?.moving === true);
     this.cameraController?.update(delta);
@@ -400,6 +405,7 @@ export default class Game extends Phaser.Scene {
     this.skinManager = null;
     this.savedProgress = null;
     this.uiCamera = null;
+    this.bossManager?.destroy(); this.bossManager = null;
     this.monsterManager?.destroy();
     this.characterRenderer?.destroy();
     this.worldBootstrap?.destroy();

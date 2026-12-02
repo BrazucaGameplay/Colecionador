@@ -29,15 +29,17 @@ test('Ogro é uma definição independente de ilha e usa os nove atributos compa
   assert.equal(Object.keys(BOSS_DEFINITIONS).length, 1);
 });
 
-test('encontro referencia a definição por ID e não ativa spawn sem assets e posição aprovados', () => {
+test('encontro do Ogro é ativo junto à caverna da Ilha 2 e respawna em 2 minutos', () => {
   const encounter = getBossEncounter('island-02-cave-ogre');
   assert.ok(encounter);
   assert.equal(encounter.boss, getBossDefinition('ogre'));
   assert.equal(encounter.encounter.islandId, 'island-02');
   assert.equal(encounter.encounter.locationId, 'swamp-moss-cave');
-  assert.equal(encounter.encounter.enabled, false);
-  assert.equal(encounter.encounter.spawnPoint, null);
-  assert.deepEqual(getBossEncountersForIsland('island-02', { enabledOnly: true }), []);
+  assert.equal(encounter.encounter.enabled, true);
+  assert.deepEqual(encounter.encounter.spawnPoint, { x: 2220, y: 936 });
+  assert.equal(encounter.encounter.respawnMs, 120000);
+  assert.equal(encounter.encounter.maxAlive, 1);
+  assert.deepEqual(getBossEncountersForIsland('island-02', { enabledOnly: true }).map(item => item.id), ['island-02-cave-ogre']);
   assert.equal(BOSS_ENCOUNTERS.length, 1);
 });
 

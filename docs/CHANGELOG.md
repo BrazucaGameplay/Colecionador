@@ -1,3 +1,11 @@
+# 2.24.35 — Integra o Ogro como Boss da Caverna de Musgo (02/12/2026)
+
+- Liga os sprites finais do Ogro: repouso estático, corrida e combate em quatro direções; o repouso usa a única pose enviada nas quatro direções.
+- Ativa um encontro único junto à Caverna de Musgo na Ilha 2, com respawn de 120 segundos após a derrota.
+- Reutiliza a simulação de movimento, seleção de alvo e combate sem misturar a definição do Boss com o catálogo de monstros; IA do Ogro só ativa no raio de combate e usa ataque básico.
+- Adiciona validação de dimensões, quadros e transparência dos PNGs ao prebuild. Validação visual e de combate no Android pendente.
+- Versão PATCH: 2.24.34 → 2.24.35.
+
 # 2.24.34 — Prepara diretórios dos sprites do Boss Ogro (01/12/2026)
 
 - Cria `public/assets/bosses/ogre/` com subpastas `idle/`, `run/` e `combat/`, mantidas no Git por arquivos `.gitkeep`.

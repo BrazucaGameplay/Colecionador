@@ -1,7 +1,7 @@
 import { getMonsterBehaviorMode } from './MonsterManager.js';
 export default class MonsterAIController {
-  constructor({ player, manager, movement, intents } = {}) {
-    this.player = player; this.manager = manager; this.movement = movement; this.intents = intents;
+  constructor({ player, manager, movement, intents, getBehaviorMode = getMonsterBehaviorMode } = {}) {
+    this.player = player; this.manager = manager; this.movement = movement; this.intents = intents; this.getBehaviorMode = getBehaviorMode;
     this.nextDecisionAt = 0; this.decisionIntervalMs = 100; this.registered = new Set();
   }
   update(now) {
@@ -21,10 +21,10 @@ export default class MonsterAIController {
     for (const entry of this.manager.entries.values()) {
       const monster = entry.entity;
       if (!monster?.alive) { this.intents.clear(monster?.id); this.movement.unregisterActor(monster?.id); this.registered.delete(monster?.id); continue; }
-      const mode = getMonsterBehaviorMode(this.player, monster);
+      const mode = this.getBehaviorMode(this.player, monster);
       if (mode !== entry.mode) this.manager.setEntryMode(entry, mode, now);
       if (mode === 'pursuit') {
-        if (!this.movement.actors.has(monster.id)) this.movement.registerActor(monster, { id: monster.id, radius: monster.definition.collision?.radius || 12, zone: entry.zone });
+        if (!this.movement.actors.has(monster.id)) this.movement.registerActor(monster, { id: monster.id, radius: monster.definition.collision?.radius || 12, zone: monster.isBoss ? null : entry.zone });
         this.registered.add(monster.id);
         this.intents.submit(monster.id, { kind: 'ai', x: this.player.x, y: this.player.y, priority: 30, maxNodes: 6000 });
       } else {
@@ -37,6 +37,6 @@ export default class MonsterAIController {
   destroy() {
     for (const id of this.registered) this.movement?.unregisterActor(id);
     this.registered.clear();
-    this.player = null; this.manager = null; this.movement = null; this.intents = null;
+    this.player = null; this.manager = null; this.movement = null; this.intents = null; this.getBehaviorMode = null;
   }
 }

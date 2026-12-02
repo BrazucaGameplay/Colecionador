@@ -1,12 +1,9 @@
 # Sprites do Boss Ogro
 
-Coloque os arquivos finais nas subpastas abaixo. Não altere os nomes dos arquivos.
+Arquivos finais recebidos e referenciados pelo catálogo:
 
-- `idle/`: imagens estáticas `north.png`, `south.png`, `east.png`, `west.png`.
-- `run/`: spritesheets `north.png`, `south.png`, `east.png`, `west.png`.
-- `combat/`: spritesheets `north.png`, `south.png`, `east.png`, `west.png`.
+- `idle/parado.png`: imagem estática 68 × 68, reutilizada como pose de repouso nas quatro direções (o upload contém uma única pose).
+- `run/correndo_norte.png`, `correndo_sul.png`, `correndo_leste.png`, `correndo_oeste.png`: spritesheets horizontais, 8 quadros de 68 × 68.
+- `combat/combate_norte.png`, `combate_sul.png`, `combate_leste.png`, `combate_oeste.png`: spritesheets horizontais, 16 quadros de 68 × 68.
 
-Direções: north = norte, south = sul, east = leste, west = oeste.
-Cada spritesheet deve conter somente os frames da direção indicada, com dimensões e alinhamento consistentes entre estados.
-
-Os arquivos `.gitkeep` nas subpastas existem apenas para manter a estrutura no Git. Substitua-os/adicionem os PNGs finais sem editar ou converter as artes automaticamente.
+O Ogro usa as direções cardinais; não há arte de morte ou carta de bestiário neste envio.

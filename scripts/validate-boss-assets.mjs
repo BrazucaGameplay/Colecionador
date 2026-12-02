@@ -1,0 +1,25 @@
+import { readFile } from 'node:fs/promises';
+import { OGRE_BOSS } from '../src/data/bosses/ogre.js';
+function pngInfo(buffer, label) {
+  if (buffer.toString('hex', 0, 8) !== '89504e470d0a1a0a') throw new Error('PNG inválido: ' + label);
+  const width = buffer.readUInt32BE(16), height = buffer.readUInt32BE(20), colorType = buffer[25];
+  let hasTransparency = colorType === 4 || colorType === 6, offset = 8;
+  while (offset + 12 <= buffer.length) {
+    const length = buffer.readUInt32BE(offset), type = buffer.toString('ascii', offset + 4, offset + 8);
+    if (type === 'tRNS') hasTransparency = true;
+    offset += 12 + length; if (type === 'IEND') break;
+  }
+  if (!hasTransparency) throw new Error('Asset precisa de transparência alfa: ' + label);
+  return { width, height };
+}
+const base = 'public/';
+const idlePath = base + OGRE_BOSS.assets.idle.south.path;
+const idle = pngInfo(await readFile(idlePath), idlePath);
+if (idle.width !== 68 || idle.height !== 68) throw new Error('Idle do Ogro deve ser 68 × 68.');
+for (const [state, frames] of [['run', 8], ['combat', 16]]) {
+  for (const [direction, asset] of Object.entries(OGRE_BOSS.assets[state])) {
+    const path = base + asset.path, info = pngInfo(await readFile(path), path);
+    if (info.height !== 68 || info.width !== frames * 68) throw new Error(state + '/' + direction + ' deve medir ' + (frames * 68) + ' × 68; encontrado ' + info.width + ' × ' + info.height);
+  }
+}
+console.log('Sprites do Ogro válidos: idle 68×68, corrida 8 quadros e combate 16 quadros em quatro direções.');

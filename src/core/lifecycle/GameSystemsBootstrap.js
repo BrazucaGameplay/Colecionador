@@ -10,6 +10,7 @@ import CombatDirector from '../../systems/combat/CombatDirector.js';
 import CombatResolver from '../../systems/combat/CombatResolver.js';
 import MonsterAIController from '../../systems/monsters/MonsterAIController.js';
 import ActorRendererSync from '../../systems/gameplay/ActorRendererSync.js';
+import { PLAYER_ATTACK_RANGE_WORLD_UNITS } from '../../core/config/index.js';
 
 /** Monta e encerra a simulação de gameplay e seus adaptadores de cena. */
 export default class GameSystemsBootstrap {
@@ -20,7 +21,7 @@ export default class GameSystemsBootstrap {
   }
 
   initialize({
-    player, characterRenderer, camera, cameraController, monsterManager,
+    player, characterRenderer, camera, cameraController, monsterManager, bossManager = null,
     showLevelUpNotice = () => {}, waifuAbilities = null
   } = {}) {
     const scene = this.scene;
@@ -43,14 +44,17 @@ export default class GameSystemsBootstrap {
       navigation: scene.navigationService, intents: scene.movementIntents
     });
     scene.movementEngine.registerActor(player, { id: 'player', radius: 10 });
+    const targetBuffer = [], attackerBuffer = [];
+    const collectTargets = () => { targetBuffer.length = 0; for (const target of monsterManager.getAliveEntities()) targetBuffer.push(target); for (const target of bossManager?.getAliveEntities?.() || []) targetBuffer.push(target); return targetBuffer; };
+    const collectAttackers = () => { attackerBuffer.length = 0; for (const entry of monsterManager.getCombatEntries()) attackerBuffer.push(entry); for (const entry of bossManager?.getCombatEntries?.() || []) attackerBuffer.push(entry); return attackerBuffer; };
     scene.combatDirector = new CombatDirector({
       player, movement: scene.movementEngine, intents: scene.movementIntents,
-      getTargets: () => monsterManager.getAliveEntities()
+      getTargets: () => collectTargets()
     });
     scene.combatResolver = new CombatResolver({
       player,
-      getTargets: () => monsterManager.getAliveEntities(),
-      getAttackers: () => monsterManager.getCombatEntries(),
+      getTargets: () => collectTargets(),
+      getAttackers: () => collectAttackers(),
       onPlayerAbility: (target, now) => {
         const result = waifuAbilities?.activateNextReadyAbility?.(target, now);
         if (!result?.changed) return false;
@@ -60,21 +64,25 @@ export default class GameSystemsBootstrap {
       onPlayerAttack: (target, damage, now, penetration, interval) => {
         characterRenderer.playAction('combat', { durationMs: interval });
         scene.audioManager?.playEffect('combat.sword');
-        monsterManager.damage(target.id, damage, now, penetration);
+        const manager = target.isBoss ? bossManager : monsterManager;
+        manager?.damage(target.id, damage, now, penetration);
       }
     });
     scene.monsterAI = new MonsterAIController({
       player, manager: monsterManager, movement: scene.movementEngine, intents: scene.movementIntents
     });
-    scene.actorRendererSync = new ActorRendererSync({
-      player, playerRenderer: characterRenderer, monsterManager
-    });
+    scene.bossAI = bossManager ? new MonsterAIController({ player, manager: bossManager, movement: scene.movementEngine, intents: scene.movementIntents,
+      getBehaviorMode: (currentPlayer, boss) => { const dx = boss.x - currentPlayer.x, dy = boss.y - currentPlayer.y; return dx * dx + dy * dy <= PLAYER_ATTACK_RANGE_WORLD_UNITS ** 2 ? 'combat' : 'dormant'; }
+    }) : null;
+    scene.actorRendererSync = new ActorRendererSync({ player, playerRenderer: characterRenderer, monsterManager, bossManager });
     scene.gameplaySimulation = new GameplaySimulation({
       commands: scene.gameplayCommands,
       movement: scene.movementEngine,
       combatDirector: scene.combatDirector,
       combatResolver: scene.combatResolver,
       monsterAI: scene.monsterAI,
+      bossAI: scene.bossAI,
+      bossManager,
       player,
       monsterManager,
       rendererSync: scene.actorRendererSync,
@@ -123,7 +131,7 @@ export default class GameSystemsBootstrap {
     scene.touchInput?.destroy(); scene.touchInput = null;
     scene.gameplaySimulation?.destroy(); scene.gameplaySimulation = null;
     scene.combatResolver = null; scene.combatDirector = null;
-    scene.monsterAI = null; scene.actorRendererSync = null;
+    scene.monsterAI = null; scene.bossAI = null; scene.actorRendererSync = null;
     scene.movementEngine = null; scene.movementIntents = null; scene.gameplayCommands = null;
     scene.navigationService?.destroy(); scene.navigationService = null;
     scene.destinationMarker?.destroy(); scene.destinationMarker = null;

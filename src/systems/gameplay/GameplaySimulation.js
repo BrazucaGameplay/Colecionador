@@ -2,9 +2,9 @@ const FIXED_STEP_MS = 1000 / 60;
 const MAX_FRAME_DELTA_MS = 100;
 const MAX_STEPS_PER_FRAME = 6;
 export default class GameplaySimulation {
-  constructor({ commands, movement, combatDirector, combatResolver, monsterAI, player, monsterManager, rendererSync, commandHandlers = {} } = {}) {
+  constructor({ commands, movement, combatDirector, combatResolver, monsterAI, bossAI = null, player, monsterManager, bossManager = null, rendererSync, commandHandlers = {} } = {}) {
     this.commands = commands; this.movement = movement; this.combatDirector = combatDirector; this.combatResolver = combatResolver;
-    this.monsterAI = monsterAI; this.player = player; this.monsterManager = monsterManager; this.rendererSync = rendererSync;
+    this.monsterAI = monsterAI; this.bossAI = bossAI; this.player = player; this.monsterManager = monsterManager; this.bossManager = bossManager; this.rendererSync = rendererSync;
     this.commandHandlers = commandHandlers; this.accumulator = 0; this.destroyed = false; this.lastSteps = 0;
   }
   advance(delta, now, camera) {
@@ -22,19 +22,21 @@ export default class GameplaySimulation {
   step(delta, now, camera) {
     this.commands.drain(command => this.commandHandlers[command.type]?.(command));
     this.monsterAI.update(now);
+    this.bossAI?.update(now);
     this.combatDirector.update(now);
     this.combatResolver.setTarget(this.combatDirector.targetId);
     this.movement.update(delta);
     this.combatResolver.update(now);
     this.player.update(delta, now);
     this.monsterManager.update(now, delta);
+    this.bossManager?.update(now, delta);
     this.rendererSync.update(delta, now, camera);
   }
   destroy() {
     if (this.destroyed) return;
-    this.destroyed = true; this.commands?.destroy(); this.monsterAI?.destroy(); this.combatDirector?.destroy();
+    this.destroyed = true; this.commands?.destroy(); this.monsterAI?.destroy(); this.bossAI?.destroy(); this.combatDirector?.destroy();
     this.combatResolver?.destroy(); this.movement?.destroy(); this.rendererSync?.destroy();
-    this.commands = null; this.monsterAI = null; this.combatDirector = null; this.combatResolver = null;
-    this.movement = null; this.rendererSync = null; this.player = null; this.monsterManager = null; this.commandHandlers = null;
+    this.commands = null; this.monsterAI = null; this.bossAI = null; this.combatDirector = null; this.combatResolver = null;
+    this.movement = null; this.rendererSync = null; this.player = null; this.monsterManager = null; this.bossManager = null; this.commandHandlers = null;
   }
 }

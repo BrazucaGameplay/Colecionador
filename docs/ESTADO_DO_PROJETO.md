@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão desta branch:** 2.24.34 (estrutura de diretórios dos sprites do Boss Ogro)  
-**Atualizado em:** 01/12/2026 — diretórios de assets do Ogro criados em `public/assets/bosses/ogre/`; aguardando sprites finais. Câmera, HUD e entrada lógica permanecem validadas pelo usuário no Android.
+**Versão desta branch:** 2.24.35 (Ogro ativo na caverna da Ilha 2)  
+**Atualizado em:** 02/12/2026 — Ogro configurado como encontro ativo junto à Caverna de Musgo na Ilha 2, com respawn de 120 segundos e sprites direcionais integrados. Validação visual e de combate no Android pendente.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -77,7 +77,7 @@
 - **Implementado e validado anteriormente em Android:** quatro animações da Skin 2, oito direções e 12 quadros por direção; essa validação de arte/animação não substitui a validação da nova integração da habilidade.
 - **Implementado:** escala da Skin 2 isolada por ID da skin; Skin 1 preserva sua escala-base sem os multiplicadores da Skin 2. Testes de regressão adicionados; validação visual final no Android ainda depende de aparelho.
 - **Implementado:** retratos WebP `perfilSkin1.webp` nas duas pastas de skin.
-- **Estrutura preparada:** `public/assets/bosses/ogre/idle/`, `run/` e `combat/` criadas com `.gitkeep`; `README.md` documenta os nomes north/south/east/west. Os PNGs finais ainda não foram enviados e os caminhos não estão ativos no catálogo.
+- **Integrado:** sprites finais do Ogro em `public/assets/bosses/ogre/`: repouso estático 68×68 (uma pose compartilhada), corrida com 8 quadros e combate com 16 quadros, ambos em quatro direções. O encontro está ativo a leste da Caverna de Musgo (Ilha 2), com uma instância e respawn de 120 segundos. O Boss só ativa IA dentro do raio de combate; usa ataque básico e os nove atributos continuam em 1. Validação visual/funcional no Android pendente.
 - **Implementado:** terreno do Pântano das Brumas em `public/assets/world/islands/island-02/terrain.webp` (3072 × 3072, WebP com alfa); é carregado sob demanda e liberado ao sair da ilha. A área externa transparente alimenta a máscara caminhável.
 - **Implementado nesta versão:** nova carta final da Donzela Slime (`card_slime.webp`), já com a moldura fixa da raridade incorporada e referenciada pelo catálogo.
 - **Implementado:** somente os símbolos D/C/B/A/S são sobrepostos às cartas e representam a qualidade individual. A moldura de raridade faz parte do próprio arquivo de cada carta; não existe classificação ou camada de raridade no runtime.

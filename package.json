@@ -1,6 +1,6 @@
 {
   "name": "colecionador",
-  "version": "2.24.34",
+  "version": "2.24.35",
   "private": true,
   "type": "module",
   "packageManager": "npm@11.20.0",
@@ -16,7 +16,7 @@
     "android:sync": "npm run build && npx cap sync android",
     "test": "node --test",
     "test:e2e": "playwright test",
-    "prebuild": "node scripts/validate-tree-layout.mjs",
+    "prebuild": "node scripts/validate-tree-layout.mjs && node scripts/validate-boss-assets.mjs",
     "predev": "node scripts/validate-tree-layout.mjs"
   },
   "dependencies": {
