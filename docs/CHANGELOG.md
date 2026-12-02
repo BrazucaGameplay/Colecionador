@@ -1,3 +1,9 @@
+## 2.32.8 — Faz o Decreto da Ruína acompanhar a protagonista
+
+- O círculo visual acompanha a posição da protagonista durante toda a duração da habilidade, mantendo-a no centro.
+- Aumenta o raio do campo e da marcação de inimigos de 220 para 400 unidades.
+- Versão PATCH: 2.32.7 → 2.32.8.
+
 ## 2.32.7 — Ajusta duração e centro do Decreto da Ruína
 
 - A animação visual permanece ativa durante os 4 segundos de duração das marcas e reinicia em loop até o término.
