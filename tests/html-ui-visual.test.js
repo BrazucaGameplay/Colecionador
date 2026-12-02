@@ -292,7 +292,7 @@ test('painel Jaula exibe apenas cartas adquiridas sem nomes ou retângulos exter
     assert.equal(panel.cardGallery.page, 'gallery');
     const image = findByClass(panel.cardGallery.gallery, 'html-game-ui__card-image');
     assert.ok(image);
-    assert.ok(image.src.endsWith('/assets/cards/waifus/card_slime.png'));
+    assert.ok(image.src.endsWith('/assets/cards/waifus/card_slime.webp'));
     assert.equal(findByClass(panel.cardGallery.gallery, 'html-game-ui__waifu-card-frame'), null, 'a raridade já está na imagem e não recebe outra moldura');
     assert.equal(findByClass(panel.cardGallery.gallery, 'html-game-ui__card-name'), null, 'nome não é exibido na coleção');
     assert.ok(findByClass(panel.cardGallery.gallery, 'html-game-ui__waifu-card-quality-symbol'), 'selo da qualidade D é aplicado');
