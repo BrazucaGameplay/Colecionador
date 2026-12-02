@@ -49,7 +49,7 @@ export const MONSTER_DEFINITIONS = Object.freeze({
   // Valores provisórios de balanceamento; podem ser ajustados após validação no Android.
   orc: Object.freeze({
     id: 'orc',
-    name: 'Orc da Clava',
+    name: 'Orc',
     rarity: 'Comum',
     category: 'monster',
     spawnable: true,
