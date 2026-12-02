@@ -1,3 +1,12 @@
+# 2.29.0 — Cadastra Orc da Clava e prepara spawn na Ilha 1 (02/12/2026)
+
+- Adiciona a espécie `orc` / Orc da Clava com atributos provisórios e sem drops definidos.
+- Configura uma população adicional de até 20 Orcs na Floresta dos Novatos, independente do limite de 100 Slimes.
+- Define intervalo de spawn e respawn de 1000 ms, igual ao Slime.
+- Cria `public/assets/monsters/orc/` e documenta os quatro spritesheets de origem esperados (alerta, corrida, ataque com clava e morte).
+- Mantém o spawn bloqueado até a integração das imagens ao renderer, evitando entidades invisíveis.
+- Versão MINOR: 2.28.2 → 2.29.0.
+
 # 2.28.2 — Corrige rolagem da Jaula da oferenda no Android (02/12/2026)
 
 - Torna a grade de cartas rolável verticalmente por toque, com contenção de overscroll e rolagem nativa no mobile.
