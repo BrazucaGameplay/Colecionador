@@ -54,9 +54,9 @@ function iconDimensions(buffer, label) {
     return { width: buffer.readUInt32BE(16), height: buffer.readUInt32BE(20) };
   }
   const svg = buffer.toString('utf8');
-  if (/<svg\\b/i.test(svg)) {
-    const width = Number(svg.match(/\\bwidth=["'](\\d+(?:\\.\\d+)?)/i)?.[1]);
-    const height = Number(svg.match(/\\bheight=["'](\\d+(?:\\.\\d+)?)/i)?.[1]);
+  if (/<svg\b/i.test(svg)) {
+    const width = Number(svg.match(/\bwidth=["'](\d+(?:\.\d+)?)/i)?.[1]);
+    const height = Number(svg.match(/\bheight=["'](\d+(?:\.\d+)?)/i)?.[1]);
     if (Number.isFinite(width) && Number.isFinite(height)) return { width, height };
   }
   throw new Error('Ícone de habilidade precisa ser PNG, WebP ou SVG válido: ' + label);
