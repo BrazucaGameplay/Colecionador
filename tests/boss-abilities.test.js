@@ -11,18 +11,19 @@ import { getBossDefinition } from '../src/data/bosses/index.js';
 function createScene() {
   const circles = [];
   return { circles, add: { circle(x, y, radius) {
-    const circle = { x, y, radius, destroyed: false, setStrokeStyle() { return this; }, setDepth() { return this; },
+    const circle = { x, y, radius, fillColor: arguments[3], fillAlpha: arguments[4], destroyed: false, setStrokeStyle(lineWidth, color, alpha) { this.strokeStyle = { lineWidth, color, alpha }; return this; }, setDepth() { return this; },
       setPosition(nx, ny) { this.x = nx; this.y = ny; return this; }, destroy() { this.destroyed = true; } };
     circles.push(circle); return circle;
   } } };
 }
-test('Ogro carrega Impacto Sísmico parado, sinaliza a área e atordoa por 3 segundos', () => {
+test('Ogro sinaliza Impacto Sísmico em vermelho, fica parado e atordoa por 3 segundos', () => {
   const scene = createScene(), player = new Player({ x: 100, y: 0 });
   const boss = new Monster({ id: 'boss-ogre-test', speciesId: 'ogre', x: 0, y: 0, definition: getBossDefinition('ogre'), spawnZoneId: 'test' });
   const manager = { entries: new Map([[boss.id, { entity: boss }]]) };
   const movement = { unregistered: [], unregisterActor(id) { this.unregistered.push(id); } };
   const abilities = new BossAbilitySystem(scene, { manager, player, movement });
   abilities.update(0); assert.equal(boss.isCasting, true); assert.equal(scene.circles[0].radius, 225);
+  assert.equal(scene.circles[0].fillColor, 0xef4444); assert.equal(scene.circles[0].strokeStyle.color, 0xdc2626);
   assert.deepEqual(movement.unregistered, [boss.id]);
   abilities.update(1999); assert.equal(player.isStunned(1999), false);
   abilities.update(2000); assert.equal(boss.isCasting, false);
