@@ -8,8 +8,10 @@ test('bestiário separa catálogo de espécies comuns e catálogo de Boss único
   assert.ok(Array.isArray(catalog.monsters));
   assert.ok(Array.isArray(catalog.bosses));
   assert.ok(catalog.monsters.some(entry => entry.id === 'slime' && entry.category === 'monster'));
-  assert.deepEqual(catalog.bosses, []);
-  assert.deepEqual(BOSS_DEFINITIONS, {});
+  assert.equal(catalog.bosses.length, 1);
+  assert.equal(catalog.bosses[0].id, 'ogre');
+  assert.equal(catalog.bosses[0].category, 'boss');
+  assert.equal(BOSS_DEFINITIONS.ogre, getBossDefinition('ogre'));
   assert.equal(getBossDefinition('not-registered'), null);
 });
 
@@ -17,9 +19,9 @@ test('consulta do bestiário retorna uma entrada por definição, não por inst�
   const monsters = getBestiaryEntries('monsters');
   const all = getBestiaryEntries('all');
   assert.equal(monsters.filter(entry => entry.id === 'slime').length, 1);
-  assert.equal(all.length, monsters.length);
+  assert.equal(all.length, monsters.length + 1);
   assert.equal(getBestiaryEntries('unknown').length, 0);
-  assert.equal(getBestiaryEntries('bosses').length, 0);
+  assert.equal(getBestiaryEntries('bosses').length, 1);
 });
 
 
@@ -28,5 +30,6 @@ test('Slime é a primeira carta conectada; imagens arquivadas não viram registr
   assert.equal(catalog.monsters.length, 1);
   assert.equal(catalog.monsters[0].id, 'slime');
   assert.equal(catalog.monsters[0].cardAsset, 'assets/cards/monsters/slime/card.jpg');
-  assert.deepEqual(catalog.bosses, []);
+  assert.equal(catalog.bosses.length, 1);
+  assert.equal(catalog.bosses[0].cardAsset, null);
 });

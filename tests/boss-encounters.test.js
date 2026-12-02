@@ -1,0 +1,66 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { BOSS_DEFINITIONS, getBossDefinition } from '../src/data/bosses/index.js';
+import {
+  BOSS_ENCOUNTERS,
+  createBossEncounterCatalog,
+  getBossEncounter,
+  getBossEncountersForIsland
+} from '../src/world/boss-encounters/index.js';
+
+test('Ogro é uma definição independente de ilha e usa os nove atributos compartilhados', () => {
+  const ogre = getBossDefinition('ogre');
+  assert.ok(ogre);
+  assert.equal(ogre.id, 'ogre');
+  assert.equal(ogre.unique, true);
+  assert.deepEqual(Object.keys(ogre.stats).sort(), [
+    'attack', 'attackSpeed', 'defense', 'energyRegen', 'healthRegen',
+    'maxEnergy', 'maxHealth', 'movementSpeed', 'penetration'
+  ].sort());
+  assert.ok(Object.values(ogre.stats).every(value => value === 1));
+  assert.equal(ogre.animation.directions, 4);
+  assert.equal(ogre.animation.states.idle.kind, 'static-image');
+  assert.equal(ogre.animation.states.run.kind, 'spritesheet');
+  assert.equal(ogre.animation.states.combat.kind, 'spritesheet');
+  assert.equal(ogre.activity.aiEnabledOutsideCombatRadius, false);
+  assert.deepEqual(Object.keys(ogre.assets.run), ['north', 'south', 'east', 'west']);
+  assert.ok(Object.values(ogre.assets.run).every(asset => asset === null));
+  assert.equal(getBossDefinition('missing'), null);
+  assert.equal(Object.keys(BOSS_DEFINITIONS).length, 1);
+});
+
+test('encontro referencia a definição por ID e não ativa spawn sem assets e posição aprovados', () => {
+  const encounter = getBossEncounter('island-02-cave-ogre');
+  assert.ok(encounter);
+  assert.equal(encounter.boss, getBossDefinition('ogre'));
+  assert.equal(encounter.encounter.islandId, 'island-02');
+  assert.equal(encounter.encounter.locationId, 'swamp-moss-cave');
+  assert.equal(encounter.encounter.enabled, false);
+  assert.equal(encounter.encounter.spawnPoint, null);
+  assert.deepEqual(getBossEncountersForIsland('island-02', { enabledOnly: true }), []);
+  assert.equal(BOSS_ENCOUNTERS.length, 1);
+});
+
+test('o mesmo Boss pode ser referenciado por encontros diferentes sem duplicar sua definição', () => {
+  const encounters = createBossEncounterCatalog([
+    { id: 'island-02-cave-ogre', bossId: 'ogre', islandId: 'island-02', locationId: 'swamp-moss-cave', enabled: false, spawnPoint: null },
+    { id: 'dungeon-ogre-01', bossId: 'ogre', islandId: 'dungeon-01', locationId: 'final-room', enabled: false, spawnPoint: null }
+  ]);
+  assert.equal(encounters.length, 2);
+  assert.equal(encounters[0].bossId, encounters[1].bossId);
+  assert.equal(getBossDefinition(encounters[0].bossId), getBossDefinition(encounters[1].bossId));
+});
+
+test('catálogo rejeita IDs de encontro duplicados, Boss ausente e coordenadas inválidas', () => {
+  const duplicate = [
+    { id: 'same', bossId: 'ogre', islandId: 'island-02', locationId: 'a', spawnPoint: null },
+    { id: 'same', bossId: 'ogre', islandId: 'island-03', locationId: 'b', spawnPoint: null }
+  ];
+  assert.throws(() => createBossEncounterCatalog(duplicate), /duplicado/);
+  assert.throws(() => createBossEncounterCatalog([
+    { id: 'bad-boss', bossId: 'missing', islandId: 'island-02', locationId: 'a', spawnPoint: null }
+  ]), /Boss não registrado/);
+  assert.throws(() => createBossEncounterCatalog([
+    { id: 'bad-point', bossId: 'ogre', islandId: 'island-02', locationId: 'a', spawnPoint: { x: NaN, y: 1 } }
+  ]), /Ponto de spawn inválido/);
+});

@@ -1100,3 +1100,11 @@
 
 ## 2.13.44 — mapeamento explícito das direções Grab3D (28/11/2026)
 
+
+
+## 2.24.33 — Estrutura reutilizável de Boss
+- Separada a definição global do Ogro das aparições específicas por ilha/local.
+- Criado catálogo de encontros com validação de IDs e referências; uma mesma definição pode ser reutilizada em vários encontros.
+- Registrado o primeiro encontro planejado na caverna da Ilha 2, desabilitado até aprovação do spawn e assets finais.
+- Atualizado o contrato visual do Boss para quatro direções, com repouso estático e corrida/combate animados.
+- Incluídos testes para atributos, reutilização, referências e validação de encontros.

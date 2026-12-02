@@ -1,9 +1,12 @@
+import { OGRE_BOSS } from './ogre.js';
+
 /**
- * Catálogo de entidades Boss únicas.
- * Registrar apenas conteúdo real aprovado; não criar definições fictícias.
- * Contrato: docs/ARQUITETURA_MONSTROS_E_BOSSES.md
+ * Catálogo de definições reutilizáveis de Boss.
+ * Locais e aparições pertencem a src/world/boss-encounters.
  */
-export const BOSS_DEFINITIONS = Object.freeze({});
+export const BOSS_DEFINITIONS = Object.freeze({
+  [OGRE_BOSS.id]: OGRE_BOSS
+});
 
 export function getBossDefinition(id) {
   return BOSS_DEFINITIONS[id] || null;
