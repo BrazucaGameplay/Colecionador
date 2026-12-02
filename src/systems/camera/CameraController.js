@@ -30,8 +30,8 @@ export default class CameraController {
     this.applyRenderViewport(this.camera, scene.scale.width, scene.scale.height);
     this.camera.roundPixels = false;
     this.camera.setZoom(CAMERA_ZOOM.default * this.pixelRatio);
-    this.clampToWorld();
     this.followPlayer();
+    this.clampToWorld();
     scene.game.events.on('canvasresolutionchange', this.handleCanvasResolutionChange);
     return this.camera;
   }
@@ -112,14 +112,18 @@ export default class CameraController {
     if (!this.camera || !bounds) return;
     const visibleWidth = this.inputCamera.width / this.inputCamera.zoom;
     const visibleHeight = this.inputCamera.height / this.inputCamera.zoom;
-    const maxScrollX = bounds.x + bounds.width - visibleWidth;
-    const maxScrollY = bounds.y + bounds.height - visibleHeight;
-    this.inputCamera.scrollX = maxScrollX < bounds.x
-      ? bounds.x + (bounds.width - visibleWidth) / 2
-      : Math.max(bounds.x, Math.min(this.inputCamera.scrollX, maxScrollX));
-    this.inputCamera.scrollY = maxScrollY < bounds.y
-      ? bounds.y + (bounds.height - visibleHeight) / 2
-      : Math.max(bounds.y, Math.min(this.inputCamera.scrollY, maxScrollY));
+    // Phaser's scroll is centered around the viewport origin. Convert world
+    // edges into that scroll space instead of clamping scroll to world.x/y.
+    const minScrollX = bounds.x + (visibleWidth - this.inputCamera.width) / 2;
+    const maxScrollX = bounds.x + bounds.width - (visibleWidth + this.inputCamera.width) / 2;
+    const minScrollY = bounds.y + (visibleHeight - this.inputCamera.height) / 2;
+    const maxScrollY = bounds.y + bounds.height - (visibleHeight + this.inputCamera.height) / 2;
+    this.inputCamera.scrollX = maxScrollX < minScrollX
+      ? bounds.x + bounds.width / 2 - this.inputCamera.width / 2
+      : Math.max(minScrollX, Math.min(this.inputCamera.scrollX, maxScrollX));
+    this.inputCamera.scrollY = maxScrollY < minScrollY
+      ? bounds.y + bounds.height / 2 - this.inputCamera.height / 2
+      : Math.max(minScrollY, Math.min(this.inputCamera.scrollY, maxScrollY));
   }
 
   createHudCamera(excludedLayer) {
