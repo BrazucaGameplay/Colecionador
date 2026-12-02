@@ -75,6 +75,23 @@ export default class StatueExchangePanel {
     this.root.append(this.mainView, this.jailView);
     this.host.append(this.root);
     this.refresh();
+    const state = this.game?.getStatueExchangeState?.();
+    if (state?.completed) {
+      const reward = this.game?.waifuCollection?.find(card => card?.sourceInteractionId === 'swamp-wizard-statue' && card?.waifuId === 'hecathria');
+      if (reward) this.showRewardQuality(reward.quality);
+    }
+  }
+
+  showRewardQuality(quality) {
+    if (!quality) return;
+    this.reward.removeChild(this.rewardCard.node);
+    this.rewardCard = createWaifuCardArt({
+      card: { ...getWaifuDefinition('hecathria'), quality, intimacyLevel: 1 },
+      alt: 'Hécathria · qualidade ' + quality,
+      presentation: 'collection'
+    });
+    this.reward.append(this.rewardCard.node);
+    this.rewardText.textContent = 'Recompensa recebida: Hécathria · Qualidade ' + quality;
   }
 
   getCollectionEntries(excludedIds = new Set()) {
@@ -138,9 +155,12 @@ export default class StatueExchangePanel {
     const state = this.game?.getStatueExchangeState?.();
     if (!state || this.jailSelectedIds.size < 1) return;
     const room = Math.max(0, state.remainingCards - this.stagedIds.size);
+    let added = 0;
     for (const id of this.jailSelectedIds) {
-      if (this.stagedIds.size >= this.stagedIds.size + room) break;
+      if (added >= room) break;
+      if (this.stagedIds.has(id)) continue;
       this.stagedIds.add(id);
+      added += 1;
     }
     this.closeJail();
   }
@@ -155,14 +175,7 @@ export default class StatueExchangePanel {
       this.stagedIds.clear();
       if (result.completed && result.acquisition) {
         this.status.textContent = 'O selo foi quebrado! Hécathria foi libertada com qualidade ' + result.acquisition.quality + '.';
-        this.reward.removeChild(this.rewardCard.node);
-        this.rewardCard = createWaifuCardArt({
-          card: { ...getWaifuDefinition('hecathria'), quality: result.acquisition.quality, intimacyLevel: 1 },
-          alt: 'Hécathria · qualidade ' + result.acquisition.quality,
-          presentation: 'collection'
-        });
-        this.reward.append(this.rewardCard.node);
-        this.rewardText.textContent = 'Recompensa recebida: Hécathria · Qualidade ' + result.acquisition.quality;
+        this.showRewardQuality(result.acquisition.quality);
       } else {
         this.status.textContent = 'Oferenda aceita. As cartas foram entregues e o progresso foi salvo.';
       }
