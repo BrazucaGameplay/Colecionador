@@ -1,3 +1,11 @@
+# 2.24.32 — Pausa experimental de mipmaps nas árvores da ilha inicial (02/12/2026)
+
+- Desativa temporariamente o uso de mipmaps nas três texturas de árvores da Floresta dos Novatos, usando filtro linear durante a criação dessas texturas.
+- Mantém o TreeTexturePipeline, preparação POT, extensão de bordas e opção reversível; mipmaps continuam habilitados por padrão nas ilhas sem configuração explícita.
+- O filtro global anterior do renderer é restaurado imediatamente após a preparação.
+- Adiciona cobertura de regressão para o modo pausado; testes não executados por solicitação do usuário. Build e deploy serão verificados pelo CI; resultado visual depende da validação Android.
+- Versão PATCH: 2.24.31 → 2.24.32.
+
 # 2.24.31 — Unifica as coordenadas lógicas de câmera, HUD e entrada (02/12/2026)
 
 - Centraliza o redimensionamento do buffer físico em `CanvasResolutionController`; as cenas recebem um único evento com dimensões lógicas e proporção física.

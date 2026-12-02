@@ -60,6 +60,38 @@ test('árvores usam mipmaps com seleção do nível mais próximo e restauram o 
   }
 });
 
+test('permite pausar mipmaps somente nas texturas da ilha configurada', () => {
+  const previousDocument = globalThis.document;
+  let filterDuringCreation = 'unset';
+  globalThis.document = {
+    createElement() {
+      return { width: 0, height: 0, getContext() { return { clearRect() {}, drawImage() {} }; } };
+    }
+  };
+  const renderer = {
+    gl: { LINEAR: 9729, LINEAR_MIPMAP_LINEAR: 9987, LINEAR_MIPMAP_NEAREST: 9985 },
+    mipmapFilter: 'LINEAR_MIPMAP_LINEAR'
+  };
+  const scene = {
+    game: { renderer },
+    textures: {
+      get() { return { getSourceImage: () => ({ width: 256, height: 256 }) }; },
+      remove() {},
+      addCanvas() { filterDuringCreation = renderer.mipmapFilter; return { add() {} }; }
+    }
+  };
+  try {
+    const profiles = new TreeTexturePipeline(scene).prepare(['tree'], { mipmapsEnabled: false });
+    assert.equal(filterDuringCreation, 9729, 'usa filtro linear durante a criação para pausar mipmaps');
+    assert.equal(renderer.mipmapFilter, 'LINEAR_MIPMAP_LINEAR', 'restaura o filtro global');
+    assert.equal(profiles.tree.mipmapsEnabled, false);
+    assert.equal(profiles.tree.minificationFilter, 'LINEAR');
+  } finally {
+    if (previousDocument === undefined) delete globalThis.document;
+    else globalThis.document = previousDocument;
+  }
+});
+
 test('fallback sem WebGL mantém filtro linear sem mipmaps', () => {
   const previousDocument = globalThis.document;
   globalThis.document = {

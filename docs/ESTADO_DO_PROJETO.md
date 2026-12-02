@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão desta branch:** 2.24.31 (unificação das coordenadas lógicas de câmera, HUD e entrada)  
-**Atualizado em:** 02/12/2026 — câmera do mundo e entrada passam a compartilhar um adaptador lógico em pixels CSS; câmeras de HUD usam origem superior esquerda; redimensionamento e resolução física são coordenados pelo CanvasResolutionController. Testes não executados por solicitação; build/deploy e validação Android pendentes.
+**Versão desta branch:** 2.24.32 (pausa experimental de mipmaps nas árvores da Floresta dos Novatos)  
+**Atualizado em:** 02/12/2026 — mipmaps temporariamente desativados somente nas três texturas de árvores da Floresta dos Novatos; pipeline mantido e reversível por configuração. Câmera, HUD e entrada lógica permanecem validadas pelo usuário no Android.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -25,6 +25,7 @@
 - **Implementado:** sete estruturas visuais estáticas no Pântano: montanha rochosa (altura-alvo 1200, posição 1616/864), caverna musgosa (425, 1960/936), portal demoníaco (500, 464/1369), três árvores secas (384, em 669/1188, 2450/1550 e 1040/2130) e estátua de mago com arte HQ `estatua_hq_1024x1536.webp` (941, 1454/1488). O portal de pedra funcional é renderizado separadamente em 1672/2372, com escala visual 1,1088. Moinho, torre do mago, forja e fonte de potes continuam fora da configuração ativa.
 - **Parcial:** vegetação, zonas de monstros e áudio regional próprio do Pântano continuam pendentes.
 - **Implementado:** carregamento do mundo, colisões, profundidade, zonas de spawn e gerenciamento de monstros permanecem disponíveis conforme os dados declarados por ilha.
+- **Experimento visual ativo:** mipmaps pausados somente nas três texturas de árvores da Floresta dos Novatos (`treeMipmapsEnabled: false`); a preparação POT, as margens estendidas e o pipeline continuam intactos. O Pântano e qualquer ilha sem essa opção preservam o comportamento anterior. A decisão de manter ou reativar mipmaps depende da comparação visual no Android.
 - **Implementado:** o painel de seleção é acessado pela oca da Árvore Ancestral na ilha inicial e pelo portal no Pântano das Brumas. Destinos futuros continuam em cinza.
 - **Implementado:** terreno, vegetação, somente as espécies de monstros usadas nos spawns e áudio comum/regional necessário são carregados sob demanda e liberados no shutdown. Protagonista, UI e oceano permanecem compartilhados.
 - **Impacto esperado:** evita manter texturas de terrenos, vegetação, monstros e ambientes de ilhas inativas na memória. O terreno 3072 × 3072 do Pântano ocupa aproximadamente 36 MiB quando decodificado como textura RGBA; as cinco estruturas visuais e o portal funcional acrescentam cinco texturas WebP de uso exclusivo da Ilha 2, além dos arquivos WebP e das estruturas temporárias da máscara de navegação. FPS não deve sofrer atualização adicional por ilha inativa, pois ela não instancia entidades nem executa IA. Medição de memória/FPS e validação de toque continuam pendentes no Android.

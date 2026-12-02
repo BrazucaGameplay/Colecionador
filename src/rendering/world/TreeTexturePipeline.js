@@ -24,14 +24,16 @@ function drawWithExtendedEdges(context,source,p){
 }
 export default class TreeTexturePipeline{
  constructor(scene){if(!scene?.textures?.get||!scene?.textures?.addCanvas)throw new TypeError('TreeTexturePipeline precisa do TextureManager do Phaser.');this.scene=scene;}
- prepare(keys){
+ prepare(keys,{mipmapsEnabled=true}={}){
   if(!Array.isArray(keys)||!keys.length)throw new TypeError('Informe as texturas de árvores.');
   const profiles={},renderer=this.scene.game?.renderer||this.scene.sys?.game?.renderer;
-  const previous=renderer?.mipmapFilter, mipmapFilter=renderer?.gl?.LINEAR_MIPMAP_NEAREST;
+  const gl=renderer?.gl,previous=renderer?.mipmapFilter;
+  const supportsMipmaps=Boolean(gl&&Number.isFinite(gl.LINEAR_MIPMAP_NEAREST));
+  const useMipmaps=Boolean(mipmapsEnabled&&supportsMipmaps);
   try{
-   // Usa mipmaps com seleção do nível mais próximo: mantém antialiasing
-   // dentro do nível, sem interpolar dois níveis e suavizar detalhes finos.
-   if(renderer?.gl && Number.isFinite(mipmapFilter))renderer.mipmapFilter=mipmapFilter;
+   // O filtro linear pausa a geração/seleção de mipmaps apenas durante
+   // a criação destas texturas; o filtro global anterior é restaurado no finally.
+   if(gl&&Number.isFinite(gl.LINEAR))renderer.mipmapFilter=useMipmaps?gl.LINEAR_MIPMAP_NEAREST:gl.LINEAR;
    for(const key of keys){
     const original=this.scene.textures.get(key),source=original?.getSourceImage?.();
     if(!source?.width||!source?.height)throw new Error('Textura de árvore indisponível: '+key);
@@ -43,7 +45,7 @@ export default class TreeTexturePipeline{
     const texture=this.scene.textures.addCanvas(key,canvas);
     if(!texture)throw new Error('Não foi possível registrar a textura preparada: '+key);
     texture.add(TREE_FRAME,0,p.x,p.y,p.frameWidth,p.frameHeight);
-    profiles[key]=Object.freeze({sourceWidth:source.width,sourceHeight:source.height,canvasWidth:p.canvasWidth,canvasHeight:p.canvasHeight,frameWidth:p.frameWidth,frameHeight:p.frameHeight,mipmapsEnabled:Boolean(renderer?.gl && Number.isFinite(mipmapFilter)),minificationFilter:renderer?.gl && Number.isFinite(mipmapFilter)?'LINEAR_MIPMAP_NEAREST':'LINEAR'});
+    profiles[key]=Object.freeze({sourceWidth:source.width,sourceHeight:source.height,canvasWidth:p.canvasWidth,canvasHeight:p.canvasHeight,frameWidth:p.frameWidth,frameHeight:p.frameHeight,mipmapsEnabled:useMipmaps,minificationFilter:useMipmaps?'LINEAR_MIPMAP_NEAREST':'LINEAR'});
    }
   }finally{if(renderer)renderer.mipmapFilter=previous;}
   return Object.freeze(profiles);
