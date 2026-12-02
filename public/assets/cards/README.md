@@ -11,6 +11,6 @@ Usar exclusivamente os arquivos originais existentes e os caminhos registrados n
 ## Slime
 
 - Monstro Slime: `monsters/slime/slime.jpg`.
-- Donzela Slime: `waifus/card_slime.png`.
+- Slime: `waifus/card_slime.webp`.
 
 São duas cartas diferentes: uma representa o monstro e a outra a waifu. Não manter cópias delas em outros diretórios.
