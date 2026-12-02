@@ -6,10 +6,10 @@
 A carta é a única fonte de habilidades, passivas e skin. Não existe catálogo independente de habilidades nem equipamento separado de skills. Toda definição fica em `src/data/waifus/catalog.js`.
 
 ## Raridade fixa e função de combate
-Cada definição de waifu pode declarar `rarity` (raridade fixa da espécie) e `role` (função de combate), independentes da qualidade sorteada por aquisição. Azrathia está definida como `Épico` (É) e `Tank`. Esses metadados são exibidos no Bestiário; não concedem atributos, habilidades ou passivas automaticamente.
+Cada definição de waifu declara `rarity` (raridade fixa da carta) e pode declarar `role` (função de combate), independentes da qualidade sorteada por aquisição. A escala oficial é Comum, Incomum, Raro, Épico e Lendário. Hécathria é Lendário, Azrathia é Épico e Donzela Slime é Comum. Esses metadados são exibidos no Bestiário; não concedem atributos, habilidades ou passivas automaticamente.
 
 ## Identidade visual e qualidade individual
-O catálogo declara `displaySpeciesName` separadamente da qualidade individual sorteada em cada aquisição. A inscrição da arte combina o título oficial da qualidade (D Plebeia, C Nobre, B Dama, A Princesa, S Rainha) com o nome da espécie. Exemplos: S + Slime = “Rainha Slime”; B + Slime = “Dama Slime”. O título não é fixado no catálogo da espécie e é recalculado por instância.
+A escala oficial de qualidade é Plebeia, Nobre, Dama, Princesa e Rainha. Os códigos internos D/C/B/A/S continuam identificando, nesta ordem, as cinco qualidades e seus símbolos, mas não são nomes de rank. O catálogo declara `displaySpeciesName` separadamente da qualidade individual sorteada em cada aquisição. A inscrição combina o título oficial da qualidade com o nome da espécie. Exemplos: qualidade Rainha + Slime = “Rainha Slime”; qualidade Dama + Slime = “Dama Slime”. A qualidade é recalculada por instância e não altera a raridade fixa.
 
 ## Contrato único de cada carta
 - `activeAbility`: zero ou uma habilidade de combate por carta. Concede uma habilidade manual de combate, com tipo, parâmetros, dano, custo de energia e cooldown, acionada pelo slot da carta equipada.
