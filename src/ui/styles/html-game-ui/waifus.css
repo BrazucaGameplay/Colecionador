@@ -466,7 +466,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1cqw;
+  gap: 0;
   text-align: center;
 }
 .html-game-ui__waifu-card-art[data-presentation="encyclopedia"] .html-game-ui__waifu-card-inscription-name {
@@ -474,13 +474,5 @@
   font-size: clamp(8px, 5cqw, 20px);
   line-height: 1.05;
   font-weight: 700;
-  text-shadow: 0 1px 2px #32130d;
-}
-.html-game-ui__waifu-card-art[data-presentation="encyclopedia"] .html-game-ui__waifu-card-inscription-rarity {
-  color: #f2d7a4;
-  font-family: Georgia, serif;
-  font-size: clamp(6px, 3.2cqw, 12px);
-  line-height: 1.05;
-  letter-spacing: .06em;
   text-shadow: 0 1px 2px #32130d;
 }
