@@ -8,6 +8,7 @@ import { ITEM_CATALOG } from '../data/items/catalog.js';
 import { createElement as element, getAssetUrl as asset } from './dom.js';
 import { getPanelDefinition } from './core/PanelRegistry.js';
 import IslandSelectionPanel from './panels/IslandSelectionPanel.js';
+import StatueExchangePanel from './panels/StatueExchangePanel.js';
 
 const WAIFU_CARD_ASSETS = Object.freeze(Object.fromEntries(WAIFU_CATALOG.map(card => [card.id, card.cardAsset])));
 const UI = Object.freeze({
@@ -67,6 +68,7 @@ export default class HtmlPanel {
     else if (key === 'menu') this.buildMenu();
     else if (key === 'islands') this.buildIslandSelection();
     else if (key === 'house') this.buildHouse();
+    else if (key === 'statue-exchange') this.buildStatueExchange();
     else this.buildInfo();
     this.updateBackButton();
     if (key === 'profile') this.bindProfileSwipe();
@@ -106,6 +108,10 @@ export default class HtmlPanel {
         this.game?.worldTransition?.travelTo(islandId);
       }
     });
+  }
+
+  buildStatueExchange() {
+    this.statueExchangePanel = new StatueExchangePanel(this.game, this.content);
   }
 
   buildAudioSettings() {
@@ -1041,6 +1047,10 @@ export default class HtmlPanel {
 
   refresh() {
     if (!this.node?.isConnected && !this.node?.parentNode) return;
+    if (this.key === 'statue-exchange') {
+      this.statueExchangePanel?.refresh();
+      return;
+    }
     if (this.key === 'house') {
       if (this.houseMode === 'slots') {
         const count = this.houseHost?.querySelector('.html-game-ui__house-count');
@@ -1087,6 +1097,8 @@ export default class HtmlPanel {
   destroy() {
     this.islandSelectionPanel?.destroy();
     this.islandSelectionPanel = null;
+    this.statueExchangePanel?.destroy();
+    this.statueExchangePanel = null;
     this.cardGallery?.destroy();
     this.cardGallery = null;
     if (this.statRows) this.statRows.length = 0;

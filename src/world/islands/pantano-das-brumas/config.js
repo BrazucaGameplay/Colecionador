@@ -37,6 +37,14 @@ export const ISLAND_02_CONFIG = Object.freeze({
       activationRange: 360,
       approach: Object.freeze({ x: 1672, y: 2572 }),
       visualScale: 1.1088
+    }),
+    statueExchange: Object.freeze({
+      id: 'swamp-wizard-statue',
+      x: 1454,
+      y: 1488,
+      hitArea: Object.freeze({ offsetY: -470, radiusX: 340, radiusY: 480 }),
+      activationRange: 360,
+      approach: Object.freeze({ x: 1454, y: 1550 })
     })
   })
 });

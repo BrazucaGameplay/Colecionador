@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão desta branch:** 2.26.0 (Habilidades de Azrathia integradas ao combate e ao Bestiário)  
-**Atualizado em:** 02/12/2026 — HUD do Boss ampliada para leitura à distância. Validação visual no Android pendente.
+**Versão desta branch:** 2.27.0 (Troca de cartas na estátua do Pântano das Brumas)  
+**Atualizado em:** 02/12/2026 — troca de 20 cartas quaisquer por Hécathria na estátua da Ilha 2. Validação no Android pendente.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -34,6 +34,9 @@
 - **Parcial:** a persistência por ilha cobre a posição de retorno. O estado individual de conteúdo — por exemplo, monstros derrotados, baús e objetos coletados — ainda não foi implementado.
 
 ## 3. Gameplay
+
+- **Implementado:** a estátua do mago na Ilha 2 abre o painel de troca ao tocar na sua área de interação e se aproximar. A troca consome 20 instâncias quaisquer da coleção e concede Hécathria com qualidade inicial D; os sistemas de Casa/equipamento são reconciliados e a gravação é imediata. A confirmação é bloqueada durante a operação e após o sucesso na mesma abertura do painel; a troca pode ser repetida reabrindo o painel quando houver outras 20 cartas.
+
 
 - **Implementado:** entrada por toque/destino, arraste de câmera e zoom por pinça; não há joystick virtual.
 - **Implementado na branch `refactor/gameplay-simulation-architecture`:** simulação central de passo fixo, motor de movimento compartilhado, navegação A*, direção/resolução de combate e IA de monstros. CI aprovado com 249 testes automatizados, 4 testes Chromium e build de produção; validação Android pendente após publicação.
@@ -75,7 +78,7 @@
 
 ## 6. Assets
 
-- **Implementado:** cartas de waifu cadastradas no catálogo: Donzela Slime (`card_slime.webp`) e Azrathia (`azrathia.webp`). Azrathia possui raridade fixa Épico (É), função Tank mantida temporariamente, ícone da habilidade ativa `azrathia-seismic-impact.webp`, uma habilidade ativa e três passivas derivadas do Sentinela Caído; a descrição geral da personagem e a skin ainda não foram cadastradas.
+- **Implementado:** cartas de waifu cadastradas no catálogo: Donzela Slime (`card_slime.webp`), Azrathia (`azrathia.webp`) e Hécathria (`Hécathria.webp`), esta última obtida inicialmente pela troca de 20 cartas quaisquer na estátua da Ilha 2; Hécathria ainda não possui habilidade ativa, passivas ou skin. Azrathia possui raridade fixa Épico (É), função Tank mantida temporariamente, ícone da habilidade ativa `azrathia-seismic-impact.webp`, uma habilidade ativa e três passivas derivadas do Sentinela Caído; a descrição geral da personagem e a skin ainda não foram cadastradas.
 - **Implementado:** duas skins de protagonista em `public/assets/characters/sprites/skin_01` e `skin_2`, cada uma com atlas PNG/JSON para parado, corrida, combate e morte.
 - **Implementado:** Skin 1 preserva atlas legados com quadros de 128 × 128; Skin 2 usa atlas Grab3D de 4608 × 3072, com quadros de 384 × 384, oito direções e 12 quadros por direção. O carregador trata os formatos separadamente.
 - **Implementado e validado anteriormente em Android:** quatro animações da Skin 2, oito direções e 12 quadros por direção; essa validação de arte/animação não substitui a validação da nova integração da habilidade.
@@ -104,6 +107,7 @@
 - **Implementado:** painel Casa apresenta doze posições responsivas em três colunas, seleção de instâncias individuais, adição, retirada, substituição e movimentação/troca entre posições. Reutiliza a moldura vertical `Painel_1440x2160.webp`, a área útil visual e as arte final e símbolos de qualidade da Jaula, mas mantém grade CSS própria e independente da galeria. Cada célula preserva proporção 2:3 e os cards ficam diretamente sobre a área interna, sem retângulos individuais de fundo/borda. A rolagem vertical é nativa, delimitada ao conteúdo, com `overscroll-behavior-y: contain`, `overflow-anchor: none`, `touch-action: pan-y` e inércia para toque.
 - **Implementado:** `src/ui/core/PanelRegistry.js` é a fonte única de configuração para os seis painéis atualmente registrados: Perfil, Menu, Bestiário, Jaula, Inventário e Casa.
 - **Implementado:** `src/ui/frames/PanelFrame.js` gera a estrutura visual compartilhada (arte da moldura, fechar, voltar e área de conteúdo). O conteúdo e as regras de domínio permanecem nos painéis existentes.
+- **Implementado:** o painel `statue-exchange` reutiliza a moldura vertical e `createWaifuCardArt`; `StatueExchangePanel.js` e `statue-exchange.css` mantêm a apresentação da troca separada do gerenciador geral de interface.
 - **Implementado:** `src/ui/layout/GridLayout.js` normaliza largura mínima, quantidade máxima de colunas e espaçamento; `CardGallery` aplica as regras à galeria compartilhada.
 - **Implementado:** CSS Grid e container queries ajustam a coleção de três para duas/uma coluna quando a área interna é estreita. O arranjo de cartas não exige coordenadas individuais. No Bestiário, a grade centraliza as cartas e mantém a proporção 2:3; a seleção inicial oferece Monstros, Boss e Waifus.
 - **Auditado:** removidos estilos da antiga galeria de waifus, do contador antigo e de uma classe de painel da Casa não atribuída; eliminados offsets antigos do Perfil que eram neutralizados pelo layout atual. Overrides ativos de tipografia, cores e espaçamento foram preservados.

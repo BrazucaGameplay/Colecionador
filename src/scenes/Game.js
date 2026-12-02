@@ -309,6 +309,74 @@ export default class Game extends Phaser.Scene {
     this.uiScene?.openPanel('islands');
     return true;
   }
+  tryInteractWithStatueExchange(worldX, worldY) {
+    const interaction = this.activeIslandId === 'island-02' ? this.islandConfig?.interactions?.statueExchange : null;
+    if (!interaction || !this.player?.alive || !Number.isFinite(worldX) || !Number.isFinite(worldY)) return false;
+    const hitX = interaction.x + (Number(interaction.hitArea?.offsetX) || 0);
+    const hitY = interaction.y + (Number(interaction.hitArea?.offsetY) || 0);
+    const dx = worldX - hitX, dy = worldY - hitY;
+    const radiusX = Number(interaction.hitArea?.radiusX) || 0;
+    const radiusY = Number(interaction.hitArea?.radiusY) || radiusX;
+    if (!(radiusX > 0) || !(radiusY > 0) || (dx * dx) / (radiusX ** 2) + (dy * dy) / (radiusY ** 2) > 1) return false;
+    if (Math.hypot(this.player.x - interaction.x, this.player.y - interaction.y) > interaction.activationRange) {
+      const approach = this.navigation?.findNearestWalkablePoint(interaction.approach.x, interaction.approach.y, 32);
+      if (approach) this.gameplayCommands?.enqueue({ type: 'move-player', x: approach.x, y: approach.y });
+      return true;
+    }
+    this.uiScene?.openPanel('statue-exchange');
+    return true;
+  }
+
+  getStatueExchangeState() {
+    const availableCards = (this.waifuCollection || []).filter(card => card?.instanceId && card?.waifuId).length;
+    return { requiredCards: 20, availableCards,
+      canExchange: this.activeIslandId === 'island-02' && availableCards >= 20 && !this._statueExchangePending,
+      pending: this._statueExchangePending === true };
+  }
+
+  exchangeCardsForHecathria() {
+    if (this.activeIslandId !== 'island-02' || !this.player?.alive) return { changed: false, reason: 'unavailable' };
+    if (this._statueExchangePending) return { changed: false, reason: 'pending' };
+    if (!Array.isArray(this.waifuCollection) || this.getStatueExchangeState().availableCards < 20) return { changed: false, reason: 'insufficient-cards' };
+    if (!this.saveManager || !this.saveScheduler) return { changed: false, reason: 'save-unavailable' };
+    this._statueExchangePending = true;
+    const previousCollection = this.waifuCollection.slice();
+    const previousHouseSlots = this.waifuHouse?.toSaveData() || Array(12).fill(null);
+    const previousEquippedIds = this.waifuEquipment?.toSaveData() || [];
+    const consumed = [];
+    for (let index = 0; index < this.waifuCollection.length && consumed.length < 20;) {
+      const card = this.waifuCollection[index];
+      if (card?.instanceId && card?.waifuId) consumed.push(this.waifuCollection.splice(index, 1)[0]);
+      else index += 1;
+    }
+    if (consumed.length !== 20) {
+      this.waifuCollection.splice(0, this.waifuCollection.length, ...previousCollection);
+      this._statueExchangePending = false;
+      return { changed: false, reason: 'insufficient-cards' };
+    }
+    const acquisition = Object.freeze({
+      waifuId: 'hecathria', name: 'Hécathria', quality: 'D', level: 1,
+      obtainedAt: Date.now(), sourceInteractionId: 'swamp-wizard-statue',
+      instanceId: 'waifu-' + crypto.randomUUID()
+    });
+    this.waifuCollection.push(acquisition);
+    this.waifuHouse?.setCollection(this.waifuCollection);
+    this.waifuEquipment?.setCollection(this.waifuCollection);
+    this.persistProgress();
+    const saved = this.flushProgress();
+    if (!saved) {
+      this.waifuCollection.splice(0, this.waifuCollection.length, ...previousCollection);
+      if (this.waifuHouse) { this.waifuHouse.collection = this.waifuCollection; this.waifuHouse.slots = previousHouseSlots; }
+      if (this.waifuEquipment) { this.waifuEquipment.collection = this.waifuCollection; this.waifuEquipment.equippedIds = previousEquippedIds; }
+      this.waifuAbilities?.reconcileEquipment();
+      this.waifuAbilities?.applyPassiveModifiers();
+      this._statueExchangePending = false;
+      return { changed: false, reason: 'save-failed' };
+    }
+    this._statueExchangePending = false;
+    return { changed: true, acquisition, consumedCount: consumed.length };
+  }
+
 
   activateWaifuAbility(instanceId) {
     if (!this.player?.alive || !this.waifuAbilities) return { changed: false, reason: 'player-unavailable' };

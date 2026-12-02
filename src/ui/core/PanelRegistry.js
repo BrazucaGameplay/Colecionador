@@ -57,6 +57,13 @@ const definitions = {
     backable: true,
     contentInsets: '15% 10% 16%',
     grid: { minColumnWidth: 68, maxColumns: 3, gap: 10 }
+  },
+  'statue-exchange': {
+    label: 'Troca da estátua',
+    className: 'html-game-ui__panel--vertical html-game-ui__panel--statue-exchange',
+    frameAsset: asset('assets/ui/panels/Painel_1440x2160.webp'),
+    closeable: true,
+    contentInsets: '15% 10% 16%'
   }
 };
 

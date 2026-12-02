@@ -1,0 +1,30 @@
+.html-game-ui__panel--statue-exchange .html-game-ui__statue-exchange {
+  position: absolute; inset: 15% 10% 16%; display: flex; flex-direction: column;
+  align-items: center; justify-content: space-between; gap: 8px; min-width: 0; min-height: 0;
+  overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; text-align: center;
+}
+.html-game-ui__statue-exchange-title {
+  flex: 0 0 auto; margin: 0; color: #F5D58A;
+  font: 700 clamp(16px, 4.2vw, 22px) "Almendra", Georgia, serif;
+  text-shadow: 0 2px 3px rgba(35,12,7,.9);
+}
+.html-game-ui__statue-exchange-reward { flex: 1 1 auto; display: grid; place-items: center; min-height: 0; width: 100%; }
+.html-game-ui__statue-exchange-card { display: block; flex: 0 0 auto; width: clamp(104px, 38%, 154px); aspect-ratio: 2 / 3; }
+.html-game-ui__statue-exchange-card > .html-game-ui__card-image { display: block; width: 100%; height: 100%; object-fit: contain; }
+.html-game-ui__statue-exchange-requirement,
+.html-game-ui__statue-exchange-count,
+.html-game-ui__statue-exchange-status { flex: 0 0 auto; margin: 0; color: #F4E5D0; font-size: clamp(12px, 3vw, 15px); line-height: 1.35; }
+.html-game-ui__statue-exchange-count { color: #F5D58A; font-weight: 800; font-variant-numeric: tabular-nums; }
+.html-game-ui__statue-exchange-confirm {
+  flex: 0 0 auto; width: min(100%, 260px); min-height: 48px; padding: 8px 12px;
+  border: 1px solid rgba(231,190,113,.9); border-radius: 8px;
+  background: linear-gradient(180deg, rgba(117,47,25,.98), rgba(57,17,15,.99));
+  box-shadow: inset 0 1px 3px rgba(255,229,174,.25), 0 2px 5px rgba(0,0,0,.42);
+  color: #FFE7B4; font: 700 clamp(12px, 3vw, 15px) "Almendra", Georgia, serif;
+  text-shadow: 0 1px 2px rgba(35,12,7,.85); touch-action: manipulation;
+}
+.html-game-ui__statue-exchange-confirm:disabled { opacity: .45; }
+@media (max-height: 680px) {
+  .html-game-ui__statue-exchange-card { width: clamp(82px, 30%, 116px); }
+  .html-game-ui__panel--statue-exchange .html-game-ui__statue-exchange { gap: 5px; }
+}
