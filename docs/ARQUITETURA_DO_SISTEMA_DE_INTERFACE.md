@@ -1,6 +1,6 @@
 # Arquitetura do sistema de interface
 
-**Versão de referência:** 2.19.12  
+**Versão de referência:** 2.27.0  
 **Implementação ativa:** HTML/CSS integrado à cena Phaser `GameUI`.
 
 ## 1. Princípios
@@ -52,6 +52,13 @@ Painel desconhecido deve falhar explicitamente antes de substituir o painel atua
 6. Atualizar este documento, `UI_ASSETS.md` e o estado atual quando houver mudança de contrato; registrar marcos históricos no changelog somente quando fizer parte do escopo de documentação.
 
 Não criar uma nova moldura DOM ou um sistema de grade por painel.
+
+### Painel Troca da Estátua
+
+- `src/ui/panels/StatueExchangePanel.js` concentra a apresentação e o estado visual da troca na estátua da Ilha 2.
+- O painel é registrado em `PanelRegistry.js` e reutiliza `PanelFrame` com a moldura vertical existente.
+- `statue-exchange.css` mantém os estilos específicos isolados. A carta Hécathria é renderizada por `createWaifuCardArt`, preservando a proporção 2:3.
+- O painel exibe a recompensa, a exigência de 20 cartas quaisquer e a quantidade disponível na coleção. A confirmação fica desabilitada enquanto o requisito não for atendido.
 
 ## 4. Contrato de cartas e molduras
 

@@ -1,3 +1,11 @@
+# 2.27.0 — Adiciona troca de cartas na estátua da Ilha 2 (02/12/2026)
+
+- Torna a estátua do mago do Pântano das Brumas interativa, usando a aproximação e o toque já empregados pelo portal.
+- Adiciona Hécathria ao catálogo usando o arquivo de carta já existente na main.
+- Cria painel próprio que exibe Hécathria, exige 20 cartas quaisquer da coleção e mostra a quantidade disponível.
+- A confirmação remove 20 instâncias, concede Hécathria com qualidade inicial D, atualiza Casa/equipamento e grava a operação imediatamente; uma confirmação por abertura do painel evita troca duplicada por toque repetido.
+- Versão MINOR: 2.26.0 → 2.27.0.
+
 # 2.26.0 — Integra as quatro habilidades de Azrathia (02/12/2026)
 
 - Adiciona Ruptura Sísmica: onda de choque em área de 3 m, 28 de dano, atordoamento de 1,5 s, 25 de energia e recarga de 12 s; dano escala +2 por nível de intimidade.

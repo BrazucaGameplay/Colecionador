@@ -1,5 +1,11 @@
 /** Catálogo único de cartas. Cada carta concede no máximo uma habilidade automática, cinco passivas e uma skin. */
-export const WAIFU_CATALOG = Object.freeze([
+export const WAIFU_CATALOG = Object.freeze([ 
+  Object.freeze({
+    id: 'hecathria',
+    name: 'Hécathria',
+    displaySpeciesName: 'Hécathria',
+    cardAsset: 'assets/cards/waifus/Hécathria.webp'
+  }),
   Object.freeze({
     id: 'azrathia', name: 'Azrathia', displaySpeciesName: 'Azrathia',
     rarity: 'Épico', role: 'Tank',

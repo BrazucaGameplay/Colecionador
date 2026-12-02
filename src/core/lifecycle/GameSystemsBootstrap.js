@@ -111,6 +111,7 @@ export default class GameSystemsBootstrap {
       onTap: (screenX, screenY) => {
         const point = cameraController.getWorldPoint(screenX, screenY);
         if (scene.tryInteractWithIslandHub?.(point.x, point.y)) return;
+        if (scene.tryInteractWithStatueExchange?.(point.x, point.y)) return;
         scene.gameplayCommands.enqueue({ type: 'move-player', x: point.x, y: point.y });
       }
     });
