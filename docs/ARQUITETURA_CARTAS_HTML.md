@@ -55,9 +55,11 @@ O procedimento oficial, em cinco etapas, está centralizado em [PROCESSO_ADICION
 ## Estado e entrega
 As cartas oficiais continuam organizadas em pastas individuais e preservadas sem conversão. O componente compartilhado consome os catálogos de monstros/Boss e o catálogo de waifus, filtrando a coleção do jogador para mostrar somente cartas adquiridas. O verso das waifus deriva diretamente dos dados do catálogo. O componente compartilhado usa a definição cadastrada como fonte de dados e não faz varredura automática de arquivos.
 
-## Classificação visual das waifus
+## Classificação visual das cartas
 
-A qualidade D/C/B/A/S é sorteada por aquisição e seleciona somente o símbolo correspondente em `public/assets/cards/waifus/frames/`. A raridade é fixa por personagem e está incorporada à moldura da imagem final criada e enviada pelo usuário; não existe camada, enum, metadado ou cálculo de raridade no runtime. O componente compartilhado exibe a imagem integral e aplica somente o símbolo de qualidade quando `category === 'waifu'`; bestiário de monstros/Boss permanece inalterado.
+Raridade fixa: Comum, Incomum, Raro, Épico e Lendário. Nas cartas de monstros, a moldura CSS do componente compartilhado acompanha a raridade: Bronze, Prata, Ouro, Esmeralda e Diamante, respectivamente; a arte original não é editada. Boss não recebe essa camada. Nas waifus, a moldura da raridade continua incorporada ao arquivo final.
+
+Qualidade individual das waifus: Plebeia, Nobre, Dama, Princesa e Rainha. A qualidade é sorteada por aquisição e seleciona somente o símbolo correspondente em `public/assets/cards/waifus/frames/`. D/C/B/A/S são IDs internos legados dos símbolos, não nomes de rank. O componente compartilhado exibe a imagem integral e aplica somente o símbolo de qualidade quando `category === 'waifu'`.
 
 ## Painel da coleção de waifus
 A coleção usa painel exclusivo `public/assets/ui/panels/painel_colecao_waifus.svg`, com grade de três colunas e duas linhas, área útil horizontal limitada a 78% da largura do painel para manter as cartas dentro da moldura decorativa. Cada carta é uma imagem final integral com sua moldura fixa incorporada. A composição CSS dimensiona a imagem completa na caixa 2:3; o símbolo de qualidade ocupa uma camada superior. Não há moldura HTML adicional. A face frontal ampliada é transparente e não adiciona um retângulo externo. O contador é texto simples abaixo da carta, com fonte herdada da interface; nunca fica sobre a imagem.
