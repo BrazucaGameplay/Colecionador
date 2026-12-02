@@ -223,57 +223,57 @@
 - Adiciona teste de regressão para as cores do indicador de área.
 - Versão PATCH: 2.25.0 → 2.25.1.
 
-# 2.25.0 — Adiciona habilidades ao Ogro (01/12/2026)
+# 2.25.0 — Adiciona habilidades ao Sentinela Caído (01/12/2026)
 
-- Adiciona Impacto Sísmico: o Ogro fica imóvel por 2 segundos, sinaliza uma área circular de 3 metros (225 unidades), atordoa por 3 segundos os alvos que permanecerem dentro dela e respeita recarga de 8 segundos.
-- Abaixo de 40% de vida, o Ogro recebe +50% de velocidade de ataque; o efeito é calculado em runtime sem alterar os atributos-base imutáveis e é removido ao restaurar a vida.
+- Adiciona Impacto Sísmico: o Sentinela Caído fica imóvel por 2 segundos, sinaliza uma área circular de 3 metros (225 unidades), atordoa por 3 segundos os alvos que permanecerem dentro dela e respeita recarga de 8 segundos.
+- Abaixo de 40% de vida, o Sentinela Caído recebe +50% de velocidade de ataque; o efeito é calculado em runtime sem alterar os atributos-base imutáveis e é removido ao restaurar a vida.
 - Integra o sistema de habilidades ao ciclo fixo de gameplay, inclui limpeza do telegraph e suporte a stun no movimento/combate do jogador.
 - Adiciona testes de regressão para preparação, área, duração do stun, limiar de fúria e bloqueio de movimento/ataque.
 - Versão MINOR: 2.24.40 → 2.25.0.
 
-# 2.24.40 — Aumenta a vida do Ogro para testes (01/12/2026)
+# 2.24.40 — Aumenta a vida do Sentinela Caído para testes (01/12/2026)
 
-- Define a vida máxima do Ogro em 400 pontos, mantendo os demais atributos inalterados.
+- Define a vida máxima do Sentinela Caído em 400 pontos, mantendo os demais atributos inalterados.
 - Atualiza o teste para confirmar que a entidade nasce com 400/400 de vida.
 - Versão PATCH: 2.24.39 → 2.24.40.
 
-# 2.24.39 — Amplia o Ogro e reduz o respawn (02/12/2026)
+# 2.24.39 — Amplia o Sentinela Caído e reduz o respawn (02/12/2026)
 
-- Aumenta a escala de renderização do Ogro para 4× (68×68 → 272×272 pixels), incluindo a sombra proporcional.
+- Aumenta a escala de renderização do Sentinela Caído para 4× (68×68 → 272×272 pixels), incluindo a sombra proporcional.
 - Reduz o respawn do encontro da Caverna de Musgo na Ilha 2 de 120 para 10 segundos; o contador continua persistido entre sessões.
 - Atualiza o teste de regressão do tempo de respawn.
 - Versão PATCH: 2.24.38 → 2.24.39.
 
-# 2.24.38 — Preserva o tempo de respawn do Ogro entre sessões (02/12/2026)
+# 2.24.38 — Preserva o tempo de respawn do Sentinela Caído entre sessões (02/12/2026)
 
-- Registra o instante de respawn no armazenamento local do dispositivo; ao retornar à Ilha 2, o Ogro só reaparece quando os 120 segundos tiverem passado, mesmo após sair da ilha ou recarregar o jogo.
-- Atualiza a direção das animações de corrida e combate conforme o Ogro muda de orientação.
+- Registra o instante de respawn no armazenamento local do dispositivo; ao retornar à Ilha 2, o Sentinela Caído só reaparece quando os 120 segundos tiverem passado, mesmo após sair da ilha ou recarregar o jogo.
+- Atualiza a direção das animações de corrida e combate conforme o Sentinela Caído muda de orientação.
 - Versão PATCH: 2.24.37 → 2.24.38.
 
-# 2.24.37 — Orienta o Ogro ao jogador durante o ataque (02/12/2026)
+# 2.24.37 — Orienta o Sentinela Caído ao jogador durante o ataque (02/12/2026)
 
-- Faz o Ogro virar para a posição do jogador antes de executar a animação de combate.
-- Ao receber dano, o Ogro usa a pose estática em vez de disparar indevidamente sua própria animação de ataque.
+- Faz o Sentinela Caído virar para a posição do jogador antes de executar a animação de combate.
+- Ao receber dano, o Sentinela Caído usa a pose estática em vez de disparar indevidamente sua própria animação de ataque.
 - Versão PATCH: 2.24.36 → 2.24.37.
 
-# 2.24.36 — Ajusta a ativação e perseguição do Ogro (02/12/2026)
+# 2.24.36 — Ajusta a ativação e perseguição do Sentinela Caído (02/12/2026)
 
-- Ativa a IA ao entrar no raio de 750 unidades (10 m), reaproveitando a faixa de perseguição já usada pelos monstros; fora dela, o Ogro permanece sem simulação individual.
-- Permite que o Ogro persiga o jogador e use os sprites de corrida antes de entrar no alcance de ataque.
+- Ativa a IA ao entrar no raio de 750 unidades (10 m), reaproveitando a faixa de perseguição já usada pelos monstros; fora dela, o Sentinela Caído permanece sem simulação individual.
+- Permite que o Sentinela Caído persiga o jogador e use os sprites de corrida antes de entrar no alcance de ataque.
 - Corrige os testes do catálogo para validar os caminhos reais enviados.
 - Versão PATCH: 2.24.35 → 2.24.36.
 
-# 2.24.35 — Integra o Ogro como Boss da Caverna de Musgo (02/12/2026)
+# 2.24.35 — Integra o Sentinela Caído como Boss da Caverna de Musgo (02/12/2026)
 
-- Liga os sprites finais do Ogro: repouso estático, corrida e combate em quatro direções; o repouso usa a única pose enviada nas quatro direções.
+- Liga os sprites finais do Sentinela Caído: repouso estático, corrida e combate em quatro direções; o repouso usa a única pose enviada nas quatro direções.
 - Ativa um encontro único junto à Caverna de Musgo na Ilha 2, com respawn de 120 segundos após a derrota.
-- Reutiliza a simulação de movimento, seleção de alvo e combate sem misturar a definição do Boss com o catálogo de monstros; IA do Ogro só ativa no raio de combate e usa ataque básico.
+- Reutiliza a simulação de movimento, seleção de alvo e combate sem misturar a definição do Boss com o catálogo de monstros; IA do Sentinela Caído só ativa no raio de combate e usa ataque básico.
 - Adiciona validação de dimensões, quadros e transparência dos PNGs ao prebuild. Validação visual e de combate no Android pendente.
 - Versão PATCH: 2.24.34 → 2.24.35.
 
-# 2.24.34 — Prepara diretórios dos sprites do Boss Ogro (01/12/2026)
+# 2.24.34 — Prepara diretórios dos sprites do Boss Sentinela Caído (01/12/2026)
 
-- Cria `public/assets/bosses/ogre/` com subpastas `idle/`, `run/` e `combat/`, mantidas no Git por arquivos `.gitkeep`.
+- Cria `public/assets/bosses/sentinela-caido/` com subpastas `idle/`, `run/` e `combat/`, mantidas no Git por arquivos `.gitkeep`.
 - Documenta os nomes esperados para as quatro direções em cada estado; nenhum sprite final foi incluído ou alterado.
 - Versão PATCH: 2.24.33 → 2.24.34.
 

@@ -11,7 +11,7 @@ import {
 
 test('Sentinela Caído é uma definição independente de ilha e usa os nove atributos compartilhados', () => {
   const sentinela-caido = getBossDefinition('sentinela-caido');
-  assert.ok(sentinela-caido);
+  assert.ok(sentinela);
   assert.equal(sentinela-caido.id, 'sentinela-caido');
   assert.equal(sentinela-caido.unique, true);
   assert.deepEqual(Object.keys(sentinela-caido.stats).sort(), [
@@ -20,7 +20,7 @@ test('Sentinela Caído é uma definição independente de ilha e usa os nove atr
   ].sort());
   assert.equal(sentinela-caido.stats.maxHealth, 400);
   assert.ok(Object.entries(sentinela-caido.stats).filter(([key]) => key !== 'maxHealth').every(([, value]) => value === 1));
-  const entity = new Monster({ id: 'boss-test', speciesId: sentinela-caido.id, x: 0, y: 0, definition: sentinela-caido, spawnZoneId: 'test' });
+  const entity = new Monster({ id: 'boss-test', speciesId: sentinela-caido.id, x: 0, y: 0, definition: sentinela, spawnZoneId: 'test' });
   assert.equal(entity.maxHealth, 400);
   assert.equal(entity.health, 400);
   assert.equal(sentinela-caido.animation.directions, 4);

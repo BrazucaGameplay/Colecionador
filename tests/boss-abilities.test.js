@@ -16,7 +16,7 @@ function createScene() {
     circles.push(circle); return circle;
   } } };
 }
-test('Ogro sinaliza Impacto Sísmico em vermelho, fica parado e atordoa por 3 segundos', () => {
+test('Sentinela Caído sinaliza Impacto Sísmico em vermelho, fica parado e atordoa por 3 segundos', () => {
   const scene = createScene(), player = new Player({ x: 100, y: 0 });
   const boss = new Monster({ id: 'boss-sentinela-caido-test', speciesId: 'sentinela-caido', x: 0, y: 0, definition: getBossDefinition('sentinela-caido'), spawnZoneId: 'test' });
   const manager = { entries: new Map([[boss.id, { entity: boss }]]) };
