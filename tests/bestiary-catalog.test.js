@@ -10,9 +10,9 @@ test('bestiário separa catálogo de espécies comuns e catálogo de Boss único
   assert.ok(catalog.monsters.some(entry => entry.id === 'slime' && entry.category === 'monster' && entry.rarity === 'Comum'));
   assert.ok(catalog.monsters.every(entry => ['Comum', 'Incomum', 'Raro', 'Épico', 'Lendário'].includes(entry.rarity)));
   assert.equal(catalog.bosses.length, 1);
-  assert.equal(catalog.bosses[0].id, 'ogre');
+  assert.equal(catalog.bosses[0].id, 'sentinela-caido');
   assert.equal(catalog.bosses[0].category, 'boss');
-  assert.equal(BOSS_DEFINITIONS.ogre, getBossDefinition('ogre'));
+  assert.equal(BOSS_DEFINITIONS['sentinela-caido'], getBossDefinition('sentinela-caido'));
   assert.equal(getBossDefinition('not-registered'), null);
 });
 
@@ -35,5 +35,5 @@ test('Slime é a primeira carta conectada; imagens arquivadas não viram registr
   assert.equal(catalog.bosses[0].name, 'Sentinela Caído');
   assert.match(catalog.bosses[0].description, /Impacto Sísmico/);
   assert.equal(catalog.bosses[0].cardAsset, 'assets/cards/bosses/sentinela_caido.jpg');
-  assert.equal(catalog.bosses[0].definition.name, 'Ogro');
+  assert.equal(catalog.bosses[0].definition.name, 'Sentinela Caído');
 });

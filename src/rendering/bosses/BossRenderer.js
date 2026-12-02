@@ -37,7 +37,7 @@ export default class BossRenderer {
     this.lastY = boss.y;
 
     const idle = definition.assets.idle.south;
-    if (!this.scene.textures.exists(idle.key)) throw new Error('Sprite idle do Ogro não carregado: ' + idle.path);
+    if (!this.scene.textures.exists(idle.key)) throw new Error('Sprite idle do Sentinela Caído não carregado: ' + idle.path);
     if (!this.sprite) this.sprite = this.scene.add.sprite(boss.x, boss.y, idle.key);
     else this.sprite.setTexture(idle.key).setPosition(boss.x, boss.y).setVisible(true);
     this.sprite.setOrigin(0.5, 0.92).setScale(6);

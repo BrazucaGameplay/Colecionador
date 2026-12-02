@@ -1,6 +1,6 @@
-import { OGRE_BOSS } from '../../data/bosses/ogre.js';
+import { SENTINELA_CAIDO_BOSS } from '../../data/bosses/sentinela-caido.js';
 const BASE = import.meta.env.BASE_URL;
-export function queueBossAssets(loader, definitions = { ogre: OGRE_BOSS }) {
+export function queueBossAssets(loader, definitions = { 'sentinela-caido': SENTINELA_CAIDO_BOSS }) {
   const queued = new Set();
   for (const definition of Object.values(definitions)) {
     for (const asset of Object.values(definition.assets?.idle || {})) {

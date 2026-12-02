@@ -1,3 +1,11 @@
+## 2.30.16 — Padroniza a identidade do Boss Sentinela Caído (02/12/2026)
+
+- Renomeia a definição `src/data/bosses/ogre.js` para `src/data/bosses/sentinela-caido.js` e usa o ID `sentinela-caido` com o nome oficial `Sentinela Caído`.
+- Alinha o catálogo, carregador de assets, prefixos de textura/animação, encontro da Ilha 2 e tabela de drops à identidade do Boss.
+- Atualiza os testes, validadores e documentos que ainda o chamavam de Ogro; o diretório dos sprites já existente é mantido sem alterar os PNGs.
+- O Ogro comum da Ilha 1 permanece independente e inalterado.
+- Versão PATCH: 2.30.15 → 2.30.16.
+
 ## 2.30.15 — Corrige a orientação das animações do Sentinela Caído (02/12/2026)
 
 - Corrige o mapeamento entre o vetor de movimento da IA e os sprites direcionais: cada movimento seleciona o lado correspondente nos arquivos de arte.
@@ -6,19 +14,19 @@
 - Adiciona regressões para as quatro direções e para a sequência original dos quadros.
 - Versão PATCH: 2.30.14 → 2.30.15.
 
-## 2.30.14 — Corrige a corrida e aumenta o Ogro (02/12/2026)
+## 2.30.14 — Ajusta a corrida e escala do Sentinela Caído (02/12/2026)
 
-- Reproduz os oito quadros da corrida em ordem inversa nas quatro direções, corrigindo o ciclo de movimento que fazia o Ogro parecer correr para trás.
+- Reproduz os oito quadros da corrida em ordem inversa nas quatro direções, corrigindo o ciclo de movimento que fazia o Sentinela Caído parecer correr para trás.
 - Mantém a sequência original dos quadros de combate.
-- Aumenta a escala visual do Ogro de 4× para 6× (+50%).
+- Aumenta a escala visual do Sentinela Caído de 4× para 6× (+50%).
 - Adiciona testes de regressão para a ordem dos quadros e para a escala.
 - Versão PATCH: 2.30.13 → 2.30.14.
 
-## 2.30.13 — Adiciona Ogra ao Bestiário e ao drop do Ogro (02/12/2026)
+## 2.30.13 — Adiciona Ogra ao Bestiário e ao drop do Sentinela Caído (02/12/2026)
 
 - Cadastra Ogra no catálogo de waifus com raridade fixa Incomum e arte original `assets/cards/waifus/ogra.webp`.
 - A carta aparece na categoria Waifus do Bestiário por meio da galeria compartilhada, sem criar componente ou arte duplicada.
-- Adiciona Ogra à tabela de drops do Ogro com 20% de chance independente da carta Azrathia; ambas usam os pesos de qualidade já existentes.
+- Adiciona Ogra à tabela de drops do Sentinela Caído com 20% de chance independente da carta Azrathia; ambas usam os pesos de qualidade já existentes.
 - Mantém a raridade fixa da carta separada da qualidade sorteada em cada aquisição.
 - Atualiza o estado atual do projeto.
 - Versão PATCH: 2.30.12 → 2.30.13.
@@ -70,7 +78,7 @@
 - Renomeia `public/assets/bosses/ogre/` para `public/assets/bosses/sentinela-caido/`.
 - Preserva todos os sprites, nomes de arquivos e subpastas (`idle/`, `run/`, `combat/`) sem alterar seus conteúdos.
 - Atualiza o catálogo do Boss, os caminhos esperados no validador e a documentação.
-- Mantém o ID interno `ogre` e os nomes de animação existentes; a alteração é somente de organização do diretório de assets.
+- A identidade técnica do Boss passa a usar `sentinela-caido` em todos os catálogos, encontros, assets e animações.
 - Versão PATCH: 2.30.5 → 2.30.6.
 
 # 2.30.5 — Consolida a arte original da Donzela Slime (02/12/2026)

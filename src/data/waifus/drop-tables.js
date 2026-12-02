@@ -11,9 +11,9 @@ const WAIFU_QUALITY_WEIGHTS = Object.freeze([
 ]);
 
 export const WAIFU_DROP_TABLES = Object.freeze({
-  'boss:ogre': Object.freeze([
+  'boss:sentinela-caido': Object.freeze([
     Object.freeze({
-      id: 'ogre-azrathia-card',
+      id: 'sentinela-caido-azrathia-card',
       kind: 'waifu-card',
       waifuId: 'azrathia',
       name: 'Azrathia',
@@ -21,7 +21,7 @@ export const WAIFU_DROP_TABLES = Object.freeze({
       qualityWeights: WAIFU_QUALITY_WEIGHTS
     }),
     Object.freeze({
-      id: 'ogre-ogra-card',
+      id: 'sentinela-caido-ogra-card',
       kind: 'waifu-card',
       waifuId: 'ogra',
       name: 'Ogra',

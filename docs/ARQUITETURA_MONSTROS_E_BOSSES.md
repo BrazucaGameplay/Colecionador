@@ -64,7 +64,7 @@ Não alterar estes valores ao adicionar espécies sem decisão de balanceamento 
 - A arquitetura suporta IA avançada e habilidades para Bosses que precisarem delas; esses recursos não são obrigatórios para toda definição.
 - Parâmetros de atividade podem incluir percepção, engajamento, alcance de habilidade, retorno/abandono, cadência de decisão e limites de arena.
 - Quando houver habilidades, cada uma deve definir custo de energia, cooldown, alcance, alvo, aviso/telegraph, execução e recuperação.
-- O Ogro registrado nesta etapa usa somente ataque básico (AA), sem habilidades especiais; sua IA só será ativada dentro do raio de combate.
+- O Sentinela Caído, Boss da Ilha 2, possui Impacto Sísmico e Fúria conforme sua definição; sua IA só é ativada dentro do raio de combate.
 - Respeitar navegação, colisão, ciclo de vida e limpeza de recursos.
 - IA avançada não roda fora da área de atividade configurada.
 
@@ -81,7 +81,7 @@ A definição do Boss é global e independente do local. Cada aparição é uma 
 - O ponto de spawn e a ativação são dados do encontro; nunca devem ser gravados na definição global do Boss.
 - Assets ficam em `public/assets/bosses/<boss-id>/` e são compartilhados por todas as aparições.
 
-O primeiro registro é o Ogro, com nove atributos definidos em 1, ataque básico, quatro direções e assets direcionais separados: quatro imagens estáticas de repouso, spritesheets de corrida e spritesheets de combate. Os caminhos de assets permanecem vazios até a entrega dos arquivos finais. O encontro da caverna da Ilha 2 está cadastrado, mas desabilitado até a aprovação do ponto exato de spawn e dos assets.
+O Boss registrado é o Sentinela Caído (`sentinela-caido`), com nove atributos compartilhados, quatro direções e assets direcionais em `public/assets/bosses/sentinela-caido/`: repouso estático, corrida e combate. Seu encontro ativo fica junto à Caverna de Musgo, na Ilha 2.
 
 ## 5. Bestiário e cartas
 
@@ -195,7 +195,7 @@ Exemplos são contratos, não conteúdo jogável. Zeros/nulls não são valores 
 
 **Regra visual atual:** o Slime é uma bola azul simples e não requer animação direcional. A animação será definida individualmente por espécie; conteúdo sem animação usa sprite estático. Não presumir que todos os monstros terão atlas animado.
 
-**Estrutura preparada nesta versão:** definição reutilizável do Ogro no catálogo de Boss; catálogo de aparições por local/ilha; primeiro encontro planejado na caverna da Ilha 2, ainda desabilitado por falta de ponto de spawn aprovado e assets finais; bestiário projeta a definição uma única vez.
+**Estado atual:** definição reutilizável do Sentinela Caído (`sentinela-caido`) no catálogo de Boss; encontro ativo junto à Caverna de Musgo, na Ilha 2; bestiário projeta a definição uma única vez.
 
 **Já implementado nesta versão:** resolução isolada de drops por espécie; rolagem única de carta e qualidade condicional; aquisição persistida no save. O Slime tem 20% de chance de carta Donzela Slime, com qualidades S 1%, A 2%, B 3%, C 4%, D 90%.
 

@@ -18,7 +18,7 @@ function createScene() {
 }
 test('Ogro sinaliza Impacto Sísmico em vermelho, fica parado e atordoa por 3 segundos', () => {
   const scene = createScene(), player = new Player({ x: 100, y: 0 });
-  const boss = new Monster({ id: 'boss-ogre-test', speciesId: 'ogre', x: 0, y: 0, definition: getBossDefinition('ogre'), spawnZoneId: 'test' });
+  const boss = new Monster({ id: 'boss-sentinela-caido-test', speciesId: 'sentinela-caido', x: 0, y: 0, definition: getBossDefinition('sentinela-caido'), spawnZoneId: 'test' });
   const manager = { entries: new Map([[boss.id, { entity: boss }]]) };
   const movement = { unregistered: [], unregisterActor(id) { this.unregistered.push(id); } };
   const abilities = new BossAbilitySystem(scene, { manager, player, movement });
@@ -33,13 +33,13 @@ test('Ogro sinaliza Impacto Sísmico em vermelho, fica parado e atordoa por 3 se
 });
 test('Impacto Sísmico não atordoa quem sai do raio durante a preparação', () => {
   const scene = createScene(), player = new Player({ x: 100, y: 0 });
-  const boss = new Monster({ id: 'boss-ogre-test', speciesId: 'ogre', x: 0, y: 0, definition: getBossDefinition('ogre'), spawnZoneId: 'test' });
+  const boss = new Monster({ id: 'boss-sentinela-caido-test', speciesId: 'sentinela-caido', x: 0, y: 0, definition: getBossDefinition('sentinela-caido'), spawnZoneId: 'test' });
   const abilities = new BossAbilitySystem(scene, { manager: { entries: new Map([[boss.id, { entity: boss }]]) }, player, movement: { unregisterActor() {} } });
   abilities.update(0); player.setPosition(226, 0); abilities.update(2000);
   assert.equal(player.isStunned(2000), false); abilities.destroy();
 });
 test('Fúria aumenta a velocidade de ataque somente abaixo de 40% da vida', () => {
-  const boss = new Monster({ id: 'boss-ogre-test', speciesId: 'ogre', x: 0, y: 0, definition: getBossDefinition('ogre'), spawnZoneId: 'test' });
+  const boss = new Monster({ id: 'boss-sentinela-caido-test', speciesId: 'sentinela-caido', x: 0, y: 0, definition: getBossDefinition('sentinela-caido'), spawnZoneId: 'test' });
   boss.health = 160; assert.equal(boss.effectiveAttackSpeed, 1);
   boss.health = 159; assert.equal(boss.effectiveAttackSpeed, 1.5);
   boss.restore(); assert.equal(boss.effectiveAttackSpeed, 1);

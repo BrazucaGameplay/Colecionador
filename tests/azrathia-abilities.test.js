@@ -41,15 +41,15 @@ test('Ruptura Sísmica aparece no slot equipado e respeita o contrato de habilid
   assert.equal(slot.name, 'Ruptura Sísmica');
   assert.equal(slot.icon, 'assets/ui/abilities/azrathia-seismic-impact.webp');
   assert.equal(slot.energyCost, 25);
-  assert.equal(abilities.activateAbility(card.instanceId, { id: 'ogre', alive: true }, 0).changed, true);
+  assert.equal(abilities.activateAbility(card.instanceId, { id: 'sentinela-caido', alive: true }, 0).changed, true);
   assert.equal(launched[0].ability.kind, 'area-stun');
-  assert.equal(abilities.activateAbility(card.instanceId, { id: 'ogre', alive: true }, 1000).reason, 'cooldown');
+  assert.equal(abilities.activateAbility(card.instanceId, { id: 'sentinela-caido', alive: true }, 1000).reason, 'cooldown');
 });
 
 test('atordoamento impede movimento e termina no prazo configurado', () => {
   const monster = new Monster({
-    id: 'ogre-test', speciesId: 'ogre', x: 0, y: 0,
-    definition: { id: 'ogre', category: 'boss', stats: { maxHealth: 400 } },
+    id: 'sentinela-caido-test', speciesId: 'sentinela-caido', x: 0, y: 0,
+    definition: { id: 'sentinela-caido', category: 'boss', stats: { maxHealth: 400 } },
     spawnZoneId: 'test-zone'
   });
   monster.setMoving(true);

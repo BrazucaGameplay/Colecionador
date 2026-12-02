@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import BossRenderer from '../src/rendering/bosses/BossRenderer.js';
-import { OGRE_BOSS } from '../src/data/bosses/ogre.js';
+import { SENTINELA_CAIDO_BOSS } from '../src/data/bosses/sentinela-caido.js';
 
-test('Ogro mantém escala 6× em repouso, corrida e combate', () => {
+test('Sentinela Caído mantém escala 6× em repouso, corrida e combate', () => {
   const sprite = {
     scale: 0,
     anims: { stop() {}, play() {}, isPlaying: true },
@@ -26,7 +26,7 @@ test('Ogro mantém escala 6× em repouso, corrida e combate', () => {
     add: { sprite: () => sprite, text: () => label, graphics: () => graphics }
   };
   const boss = { x: 100, y: 200, health: 400, maxHealth: 400, facing: { x: 0, y: 1 } };
-  const renderer = new BossRenderer(scene, boss, OGRE_BOSS);
+  const renderer = new BossRenderer(scene, boss, SENTINELA_CAIDO_BOSS);
 
   assert.equal(sprite.scale, 6);
   assert.equal(renderer.play('walking'), true);
@@ -61,9 +61,9 @@ test('sprites direcionais usam o lado oposto ao vetor de movimento da IA', () =>
       add: { sprite: () => sprite, text: () => label, graphics: () => graphics }
     };
     const boss = { x: 0, y: 0, health: 400, maxHealth: 400, facing };
-    const renderer = new BossRenderer(scene, boss, OGRE_BOSS);
+    const renderer = new BossRenderer(scene, boss, SENTINELA_CAIDO_BOSS);
     assert.equal(renderer.play('walking'), true);
-    assert.equal(sprite.textureKey, `boss-ogre-run-${expectedDirection}`);
+    assert.equal(sprite.textureKey, `boss-sentinela-caido-run-${expectedDirection}`);
     renderer.destroy();
   }
 });

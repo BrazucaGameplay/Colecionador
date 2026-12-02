@@ -1,8 +1,8 @@
 import { BOSS_DEFINITIONS, getBossDefinition } from '../../data/bosses/index.js';
-import { ISLAND_02_CAVE_OGRE_ENCOUNTER } from './island-02-cave.js';
+import { ISLAND_02_CAVE_SENTINELA_CAIDO_ENCOUNTER } from './island-02-cave-sentinela-caido.js';
 
 export const BOSS_ENCOUNTERS = Object.freeze([
-  ISLAND_02_CAVE_OGRE_ENCOUNTER
+  ISLAND_02_CAVE_SENTINELA_CAIDO_ENCOUNTER
 ]);
 
 /**

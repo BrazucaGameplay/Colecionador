@@ -1,7 +1,7 @@
-const idle = Object.freeze({ key: 'boss-ogre-idle', path: 'assets/bosses/sentinela-caido/idle/parado.png' });
+const idle = Object.freeze({ key: 'boss-sentinela-caido-idle', path: 'assets/bosses/sentinela-caido/idle/parado.png' });
 const directionalAssets = (state, files) => Object.freeze(Object.fromEntries(
   Object.entries(files).map(([direction, file]) => [direction, Object.freeze({
-    key: 'boss-ogre-' + state + '-' + direction,
+    key: 'boss-sentinela-caido-' + state + '-' + direction,
     path: 'assets/bosses/sentinela-caido/' + state + '/' + file
   })])
 ));
@@ -9,8 +9,8 @@ const freezeStats = Object.freeze({
   attack: 1, defense: 1, penetration: 1, attackSpeed: 1,
   movementSpeed: 1, maxHealth: 400, maxEnergy: 1, healthRegen: 1, energyRegen: 1
 });
-export const OGRE_BOSS = Object.freeze({
-  id: 'ogre', category: 'boss', name: 'Ogro', unique: true, speed: 60,
+export const SENTINELA_CAIDO_BOSS = Object.freeze({
+  id: 'sentinela-caido', category: 'boss', name: 'Sentinela Caído', unique: true, speed: 60,
   bestiary: Object.freeze({
     name: 'Sentinela Caído',
     description: 'Antigo guardião da Caverna de Musgo, no Pântano das Brumas. Seu Impacto Sísmico atordoa quem permanece em sua área de ataque; quando enfraquecido, entra em fúria.',

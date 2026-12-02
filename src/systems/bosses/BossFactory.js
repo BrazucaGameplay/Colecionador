@@ -6,7 +6,7 @@ export default class BossFactory extends MonsterFactory {
   registerAnimations() {
     for (const [state, frames, frameRate, repeat] of [['run', 8, 12, -1], ['combat', 16, 16, 0]]) {
       for (const direction of ['north', 'south', 'east', 'west']) {
-        const key = 'boss-ogre-' + state + '-' + direction;
+        const key = 'boss-sentinela-caido-' + state + '-' + direction;
         if (this.scene.anims.exists(key + '-animation')) continue;
         this.scene.anims.create({
           key: key + '-animation',

@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão desta branch:** 2.30.15 (Corrige a orientação das animações do Sentinela Caído)  
-**Atualizado em:** 02/12/2026 — Corrigido o mapeamento entre direção do movimento e sprites de repouso, corrida e combate; restaurada a sequência original dos quadros.
+**Versão desta branch:** 2.30.16 (Padroniza a identidade do Boss Sentinela Caído)  
+**Atualizado em:** 02/12/2026 — Padronizados o ID, arquivo de definição, encontro, chaves de animação, drops e documentação do Boss Sentinela Caído.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -58,7 +58,7 @@
 - **Implementado:** Ruptura Sísmica, habilidade ativa de Azrathia, cria uma onda de choque circular de 3 m, causa 28 de dano, atordoa inimigos por 1,5 s, consome 25 energia e recarrega em 12 s. O dano aumenta +2 por nível de intimidade; o efeito visual é uma expansão sísmica com rachaduras no solo. O atordoamento interrompe movimento, ataques e preparação de habilidades de monstros/Bosses.
 - **Implementado:** Rosa como presente consumível; cada unidade concedida a uma waifu na Casa adiciona 1 ponto de intimidade à instância selecionada. Inventário lista somente itens possuídos; a lista mostra apenas o ícone e a quantidade, e a seleção abre descrição e botão de uso para escolher a waifu da Casa. A intimidade progride por presentes; não existe mecânica de interação.
 - **Implementado:** drop de Azrathia e Ogra pelo Sentinela Caído, cada uma com chance independente de 20% e os pesos de qualidade Rainha 1%, Princesa 2%, Dama 3%, Nobre 4% e Plebeia 90%; cada aquisição registra o ID do Boss de origem.
-- **Implementado:** Ogro Boss na Ilha 2 com Impacto Sísmico (raio 3 m, preparação de 2 s, stun de 3 s e recarga de 8 s), indicador circular vermelho, e Fúria (+50% de velocidade de ataque abaixo de 40% de vida). No mapa, o renderer apresenta o nome Sentinela Caído em fonte de 32 px e uma barra de HP de 220 × 18 unidades logo abaixo, com contorno reforçado; a escala ampliada prioriza a leitura em enquadramentos distantes e ambos acompanham o Boss, atualizam a vida e somem junto com a entidade fora da câmera. Durante o stun do protagonista, o renderer mantém a animação Parado; não há animação exclusiva de atordoamento nos assets/catálogo atuais. Validação visual no Android desta HUD pendente.
+- **Implementado:** Boss Sentinela Caído na Ilha 2 com Impacto Sísmico (raio 3 m, preparação de 2 s, stun de 3 s e recarga de 8 s), indicador circular vermelho, e Fúria (+50% de velocidade de ataque abaixo de 40% de vida). No mapa, o renderer apresenta o nome Sentinela Caído em fonte de 32 px e uma barra de HP de 220 × 18 unidades logo abaixo, com contorno reforçado; a escala ampliada prioriza a leitura em enquadramentos distantes e ambos acompanham o Boss, atualizam a vida e somem junto com a entidade fora da câmera. Durante o stun do protagonista, o renderer mantém a animação Parado; não há animação exclusiva de atordoamento nos assets/catálogo atuais. Validação visual no Android desta HUD pendente.
 - **Planejado:** outros presentes, evolução adicional das waifus, definição/balanceamento dos efeitos passivos de cada carta e outras espécies.
 
 ## 4. Áudio
@@ -92,7 +92,7 @@
 - **Implementado e validado anteriormente em Android:** quatro animações da Skin 2, oito direções e 12 quadros por direção; essa validação de arte/animação não substitui a validação da nova integração da habilidade.
 - **Implementado:** escala da Skin 2 isolada por ID da skin; Skin 1 preserva sua escala-base sem os multiplicadores da Skin 2. Testes de regressão adicionados; validação visual final no Android ainda depende de aparelho.
 - **Implementado:** retratos WebP `perfilSkin1.webp` nas duas pastas de skin.
-- **Integrado:** sprites finais do Ogro em `public/assets/bosses/sentinela-caido/`: repouso estático 68×68 (uma pose compartilhada), renderizado em escala 4×, corrida com 8 quadros e combate com 16 quadros, ambos em quatro direções. O encontro está ativo a leste da Caverna de Musgo (Ilha 2), com uma instância e respawn de 10 segundos, persistido entre saídas da ilha e recargas do jogo. O Boss ativa IA ao entrar no raio de 750 unidades (10 m), persegue com a animação de corrida e usa ataque básico ao alcançar o jogador; vida máxima configurada em 400; os demais oito atributos continuam em 1. Validação visual/funcional no Android pendente.
+- **Integrado:** sprites finais do Sentinela Caído em `public/assets/bosses/sentinela-caido/`: repouso estático 68×68 (uma pose compartilhada), renderizado em escala 4×, corrida com 8 quadros e combate com 16 quadros, ambos em quatro direções. O encontro está ativo a leste da Caverna de Musgo (Ilha 2), com uma instância e respawn de 10 segundos, persistido entre saídas da ilha e recargas do jogo. O Boss ativa IA ao entrar no raio de 750 unidades (10 m), persegue com a animação de corrida e usa ataque básico ao alcançar o jogador; vida máxima configurada em 400; os demais oito atributos continuam em 1. Validação visual/funcional no Android pendente.
 - **Implementado:** terreno do Pântano das Brumas em `public/assets/world/islands/island-02/terrain.webp` (3072 × 3072, WebP com alfa); é carregado sob demanda e liberado ao sair da ilha. A área externa transparente alimenta a máscara caminhável.
 - **Implementado nesta versão:** nova carta final da Donzela Slime (`card_slime.png`), já com a moldura fixa da raridade incorporada e referenciada pelo catálogo.
 - **Implementado:** os símbolos D/C/B/A/S representam exclusivamente a qualidade individual das waifus. Cartas de monstros não recebem moldura CSS adicional; raridade e qualidade permanecem como dados separados no catálogo. A moldura das waifus continua incorporada à arte final.
@@ -214,8 +214,8 @@
 
 ## Bosses — estrutura de reutilização (2.24.33)
 
-- O catálogo global registra a definição do Ogro separada de suas aparições.
+- O catálogo global registra a definição do Sentinela Caído separada de suas aparições.
 - O primeiro encontro está associado à caverna do Pântano das Brumas por IDs estáveis; permanece desabilitado até aprovação do ponto de spawn e entrega dos assets finais.
 - Uma mesma definição `bossId` pode ser referenciada por vários `encounterId`, inclusive em ilhas e dungeons diferentes. Estado de derrota/respawn pertence a cada encontro.
-- Contrato visual aprovado para o Ogro: quatro direções; repouso estático; corrida e combate animados. IA desligada fora do raio de combate.
+- Contrato visual aprovado para o Sentinela Caído: quatro direções; repouso estático; corrida e combate animados. IA desligada fora do raio de combate.
 - A estrutura de dados e seus testes estão implementados; entidade Phaser, IA, combate, spawn, renderização e validação Android ainda não estão implementados.
