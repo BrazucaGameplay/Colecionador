@@ -35,6 +35,7 @@ function createMonsterCardArt(entry, imageClass, alt) {
   image.alt = alt;
   image.draggable = false;
   wrapper.append(image);
+  wrapper.append(node('span', 'html-game-ui__monster-card-inscription', entry.name || 'Monstro'));
   return { node: wrapper, image, rarity };
 }
 function passiveValue(passive) {
