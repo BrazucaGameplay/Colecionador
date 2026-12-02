@@ -13,6 +13,9 @@ function pngInfo(buffer, label) {
   return { width, height };
 }
 const base = 'public/';
+const cardPath = base + OGRE_BOSS.bestiary.cardAsset;
+const card = await readFile(cardPath);
+if (card[0] !== 0xff || card[1] !== 0xd8 || card[2] !== 0xff) throw new Error('Carta do Sentinela Caído precisa ser um JPEG válido: ' + cardPath);
 const idlePath = base + OGRE_BOSS.assets.idle.south.path;
 const idle = pngInfo(await readFile(idlePath), idlePath);
 if (idle.width !== 68 || idle.height !== 68) throw new Error('Idle do Ogro deve ser 68 × 68.');
@@ -22,4 +25,4 @@ for (const [state, frames] of [['run', 8], ['combat', 16]]) {
     if (info.height !== 68 || info.width !== frames * 68) throw new Error(state + '/' + direction + ' deve medir ' + (frames * 68) + ' × 68; encontrado ' + info.width + ' × ' + info.height);
   }
 }
-console.log('Sprites do Ogro válidos: idle 68×68, corrida 8 quadros e combate 16 quadros em quatro direções.');
+console.log('Carta JPEG do Sentinela Caído e sprites do Ogro válidos.');

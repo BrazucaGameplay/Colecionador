@@ -405,3 +405,7 @@
   object-fit: contain;
   object-position: center;
 }
+
+/* Descrição no verso da carta de Boss. */
+.html-game-ui__card-description { width: 100%; max-height: 27%; overflow-y: auto; margin: 0; color: #f2ddc4; font-size: clamp(9px, 2.1vw, 11px); line-height: 1.25; text-align: center; scrollbar-width: thin; }
+[data-panel-key="bestiary"] .html-game-ui__card-face--back .html-game-ui__card-stats { max-height: 55%; }

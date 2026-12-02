@@ -1,3 +1,10 @@
+# 2.25.2 — Adiciona a carta do Sentinela Caído ao Bestiário (02/12/2026)
+
+- Conecta a arte `sentinela_caido.jpg` ao Boss da Ilha 2, com nome e descrição próprios no Bestiário.
+- O verso da carta exibe a descrição e mantém os atributos cadastrados; a frente usa a mesma mecânica de virar das cartas de monstros.
+- Estende o validador de assets para confirmar a presença e a assinatura JPEG da carta.
+- Versão PATCH: 2.25.1 → 2.25.2.
+
 # 2.25.1 — Ajusta a sinalização do Impacto Sísmico (01/12/2026)
 
 - Altera o círculo de preparação do Impacto Sísmico para vermelho, com preenchimento translúcido e contorno vermelho mais intenso.
