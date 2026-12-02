@@ -1,3 +1,10 @@
+# 2.25.3 — Exibe habilidades do Boss e sua vida no mapa (02/12/2026)
+
+- O verso da carta do Sentinela Caído passa a detalhar Impacto Sísmico e Fúria usando os parâmetros já implementados no combate.
+- O mapa passa a exibir o nome do Boss e uma barra de HP logo abaixo, acompanhando movimento, vida e visibilidade da entidade.
+- Preserva dano, preparação, raio, duração do atordoamento, recarga e limiar/bônus de Fúria.
+- Versão PATCH: 2.25.2 → 2.25.3.
+
 # 2.25.2 — Adiciona a carta do Sentinela Caído ao Bestiário (02/12/2026)
 
 - Conecta a arte `sentinela_caido.jpg` ao Boss da Ilha 2, com nome e descrição próprios no Bestiário.
