@@ -1,3 +1,12 @@
+# 2.30.5 — Consolida a arte original da Donzela Slime (02/12/2026)
+
+- Define `public/assets/cards/waifus/card_slime.png` como a única arte oficial da Donzela Slime.
+- Atualiza catálogo, validação e referências estruturais/visuais para carregar diretamente o PNG original enviado pelo usuário.
+- Remove a versão alternativa `card_slime.webp`; nenhuma conversão ou recompressão da arte original é mantida.
+- Mantém Azrathia, Hécathria e os símbolos de qualidade, que são assets distintos.
+- Remove dos documentos ativos os modelos genéricos de nome/extensão para cartas de waifus e esclarece que não se deve gerar ou duplicar a arte.
+- Versão PATCH: 2.30.4 → 2.30.5.
+
 # 2.30.4 — Consolida a carta oficial do monstro Slime (02/12/2026)
 
 - Define `public/assets/cards/monsters/slime/slime.jpg` como a única carta do monstro Slime.

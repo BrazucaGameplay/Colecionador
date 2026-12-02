@@ -1,14 +1,16 @@
-# Assets finais de cartas
+# Assets oficiais de cartas
 
-Monstros comuns, Boss e waifus usam o mesmo contrato de apresentação HTML, com dados de domínio separados.
+Este diretório contém as artes estáticas oficiais de monstros, Boss e waifus. Os catálogos do jogo são a fonte dos caminhos exatos de cada imagem.
 
-- Monstro: `monsters/<species-id>/card.<ext>`
-- Boss: `bosses/<boss-id>/card.<ext>`
-- Waifu: `waifus/<waifu-id>/card.<ext>`
+- Monstros: `monsters/`
+- Boss: `bosses/`
+- Waifus: `waifus/`
 
-Colocar o arquivo original final, sem alteração, em `card.<ext>`. Preservar pixels, resolução intrínseca e proporção. Não cortar, esticar, filtrar, recomprimir, adicionar borda, nome ou texto. O HTML usa enquadramento proporcional integral (contain); o painel se adapta à arte. 2:3 é o padrão visual, mas não se altera o original para forçar essa proporção. Formato preferencial PNG.
+Usar exclusivamente os arquivos originais existentes e os caminhos registrados nos catálogos. Não criar arquivos-modelo, não gerar variantes, não converter nem alterar pixels das artes enviadas. Cada carta é única; a interface preserva a imagem integral e adapta somente sua apresentação.
 
-A origem principal das cartas de waifus permanece no repositório separado. Este diretório recebe cópia final apenas quando necessária para distribuição neste jogo.
+## Slime
 
-## Carta do Slime
-Caminho oficial do monstro Slime: `public/assets/cards/monsters/slime/slime.jpg` (1024 × 1536 px). Esse é o único arquivo de carta do monstro Slime; não manter cópias alternativas em outras pastas.
+- Monstro Slime: `monsters/slime/slime.jpg`.
+- Donzela Slime: `waifus/card_slime.png`.
+
+São duas cartas diferentes: uma representa o monstro e a outra a waifu. Não manter cópias delas em outros diretórios.

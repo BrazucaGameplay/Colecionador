@@ -1,13 +1,13 @@
 # Cartas de waifus
 
-As cartas finais distribuídas neste repositório ficam neste diretório. O catálogo em `src/data/waifus/catalog.js` é a fonte única dos caminhos.
+Este é o diretório único das cartas oficiais de waifus distribuídas pelo jogo. O catálogo em `src/data/waifus/catalog.js` registra o caminho exato de cada arte.
 
 ## Arte cadastrada
 
-- Donzela Slime — `card_slime.webp` (arquivo ativo, com moldura fixa incorporada).
-- Azrathia — `azrathia.webp` (arquivo ativo, com moldura fixa incorporada).
-- Hécathria — `Hécathria.webp` (arquivo existente integrado ao catálogo para a troca da estátua da Ilha 2).
+- Donzela Slime — `card_slime.png` (arquivo original oficial, com moldura fixa incorporada).
+- Azrathia — `azrathia.webp`.
+- Hécathria — `Hécathria.webp`.
 
-O arquivo `carta_slime.webp` é legado e não deve ser usado pelo código. Ao adicionar outra waifu, registrar o caminho exato em `cardAsset` no catálogo. A imagem final deve preservar sua proporção e sua moldura fixa; o runtime sobrepõe somente o símbolo de qualidade D/C/B/A/S.
+A carta da Donzela Slime é única: usar somente `card_slime.png`. Não criar, converter, recomprimir, recortar, redimensionar ou manter cópias alternativas dessa carta em outros diretórios. A imagem original já está pronta e deve ser preservada integralmente.
 
-Preservar os arquivos originais; não recortar, esticar ou recomprimir as cartas finais.
+O runtime sobrepõe somente o símbolo de qualidade D/C/B/A/S. Os símbolos ficam em `frames/` e não são cartas alternativas.

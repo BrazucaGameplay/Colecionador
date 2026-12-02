@@ -2,8 +2,12 @@ import { readFile } from 'node:fs/promises';
 import { WAIFU_CATALOG } from '../src/data/waifus/catalog.js';
 
 function dimensions(buffer, label) {
+  const pngSignature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
+  if (buffer.subarray(0, 8).equals(pngSignature) && buffer.length >= 24) {
+    return { width: buffer.readUInt32BE(16), height: buffer.readUInt32BE(20) };
+  }
   if (buffer.toString('ascii', 0, 4) !== 'RIFF' || buffer.toString('ascii', 8, 12) !== 'WEBP') {
-    throw new Error('Carta de waifu precisa ser um WebP válido: ' + label);
+    throw new Error('Carta de waifu precisa ser o PNG original ou um WebP válido: ' + label);
   }
   let offset = 12;
   while (offset + 8 <= buffer.length) {

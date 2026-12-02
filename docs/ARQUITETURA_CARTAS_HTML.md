@@ -19,12 +19,14 @@ Cartas ilustradas de monstros comuns, Boss e waifus usam o mesmo grupo de aprese
 ## Caminhos finais
 ```text
 public/assets/cards/
-  monsters/<species-id>/card.<ext>
-  bosses/<boss-id>/card.<ext>
-  waifus/<card-file>.<ext>
+  monsters/
+  bosses/
+  waifus/card_slime.png
+  waifus/azrathia.webp
+  waifus/Hécathria.webp
   waifus/frames/simbolo_qualidade_<codigo>.webp
 ```
-IDs estáveis, minúsculos, sem espaços/acentos. Spritesheets de gameplay não pertencem a esse diretório. A origem principal das cartas de waifus permanece no repositório separado; este repositório recebe cópia final somente quando necessária para o bundle.
+Os catálogos registram os caminhos exatos das artes oficiais. Não há modelo de nome/extensão a preencher nem geração de novas cartas: usar o arquivo original já pronto. Spritesheets de gameplay não pertencem a esse diretório.
 
 ## Navegação aprovada
 1. Galeria em grade responsiva com três colunas e pelo menos duas linhas visíveis em telas mobile; uma carta por definição cadastrada. Não há abas superiores: o botão global circular do rodapé alterna entre Monstros e Boss, com direção contextual. O host de posicionamento é um elemento separado do componente interno da galeria e nunca deve perder sua classe estrutural.

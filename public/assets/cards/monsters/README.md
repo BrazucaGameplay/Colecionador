@@ -1,8 +1,7 @@
 # Cartas de monstros
 
-Uma pasta por ID estável de espécie. Cada pasta contém a carta estática oficial em `<species-id>/card.<ext>`. Slime: `slime/slime.jpg`. As 11 cartas fornecidas estão organizadas, uma por pasta.
+Este diretório contém as cartas estáticas oficiais dos monstros, organizadas por ID estável de espécie. Os caminhos exatos são definidos no catálogo de monstros. Não criar arquivos-modelo nem alterar as artes originais.
 
-Não misturar cartas com spritesheets de gameplay, que continuam em `public/assets/monsters/`.
-
+A carta oficial do monstro Slime é `slime/slime.jpg`. Os spritesheets de gameplay permanecem em `public/assets/monsters/`.
 
 Orc da Clava: `orc/orc.jpg` é a carta oficial usada pelo Bestiário. `orc/card.jpg` foi preservada como arquivo antigo e não é referenciada pelo catálogo.

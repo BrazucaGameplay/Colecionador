@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão desta branch:** 2.30.4 (Consolida a carta oficial do Slime)  
-**Atualizado em:** 02/12/2026 — consolidação do asset oficial da carta do monstro Slime.
+**Versão desta branch:** 2.30.5 (Consolida a arte original da Donzela Slime)  
+**Atualizado em:** 02/12/2026 — consolidação do arquivo original da carta da Donzela Slime.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -80,7 +80,7 @@
 
 ## 6. Assets
 
-- **Implementado:** cartas de waifu cadastradas no catálogo: Donzela Slime (`card_slime.webp`), Azrathia (`azrathia.webp`) e Hécathria (`Hécathria.webp`), esta última obtida inicialmente pela troca de 20 cartas quaisquer na estátua da Ilha 2; Hécathria ainda não possui habilidade ativa, passivas ou skin. Azrathia possui raridade fixa Épico (É), função Tank mantida temporariamente, ícone da habilidade ativa `azrathia-seismic-impact.webp`, uma habilidade ativa e três passivas derivadas do Sentinela Caído; a descrição geral da personagem e a skin ainda não foram cadastradas.
+- **Implementado:** cartas de waifu cadastradas no catálogo: Donzela Slime (`card_slime.png`), Azrathia (`azrathia.webp`) e Hécathria (`Hécathria.webp`), esta última obtida inicialmente pela troca de 20 cartas quaisquer na estátua da Ilha 2; Hécathria ainda não possui habilidade ativa, passivas ou skin. Azrathia possui raridade fixa Épico (É), função Tank mantida temporariamente, ícone da habilidade ativa `azrathia-seismic-impact.webp`, uma habilidade ativa e três passivas derivadas do Sentinela Caído; a descrição geral da personagem e a skin ainda não foram cadastradas.
 - **Implementado:** duas skins de protagonista em `public/assets/characters/sprites/skin_01` e `skin_2`, cada uma com atlas PNG/JSON para parado, corrida, combate e morte.
 - **Implementado:** Skin 1 preserva atlas legados com quadros de 128 × 128; Skin 2 usa atlas Grab3D de 4608 × 3072, com quadros de 384 × 384, oito direções e 12 quadros por direção. O carregador trata os formatos separadamente.
 - **Implementado e validado anteriormente em Android:** quatro animações da Skin 2, oito direções e 12 quadros por direção; essa validação de arte/animação não substitui a validação da nova integração da habilidade.
@@ -88,7 +88,7 @@
 - **Implementado:** retratos WebP `perfilSkin1.webp` nas duas pastas de skin.
 - **Integrado:** sprites finais do Ogro em `public/assets/bosses/ogre/`: repouso estático 68×68 (uma pose compartilhada), renderizado em escala 4×, corrida com 8 quadros e combate com 16 quadros, ambos em quatro direções. O encontro está ativo a leste da Caverna de Musgo (Ilha 2), com uma instância e respawn de 10 segundos, persistido entre saídas da ilha e recargas do jogo. O Boss ativa IA ao entrar no raio de 750 unidades (10 m), persegue com a animação de corrida e usa ataque básico ao alcançar o jogador; vida máxima configurada em 400; os demais oito atributos continuam em 1. Validação visual/funcional no Android pendente.
 - **Implementado:** terreno do Pântano das Brumas em `public/assets/world/islands/island-02/terrain.webp` (3072 × 3072, WebP com alfa); é carregado sob demanda e liberado ao sair da ilha. A área externa transparente alimenta a máscara caminhável.
-- **Implementado nesta versão:** nova carta final da Donzela Slime (`card_slime.webp`), já com a moldura fixa da raridade incorporada e referenciada pelo catálogo.
+- **Implementado nesta versão:** nova carta final da Donzela Slime (`card_slime.png`), já com a moldura fixa da raridade incorporada e referenciada pelo catálogo.
 - **Implementado:** somente os símbolos D/C/B/A/S são sobrepostos às cartas e representam a qualidade individual. A moldura de raridade faz parte do próprio arquivo de cada carta; não existe classificação ou camada de raridade no runtime.
 - **Atualizado nesta versão:** arquivo binário da nova carta final da Donzela Slime enviado pelo usuário; os símbolos de qualidade existentes foram preservados e o símbolo D foi renomeado para `simbolo_qualidade_D.webp`.
 
