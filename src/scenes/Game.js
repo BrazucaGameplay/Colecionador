@@ -85,6 +85,12 @@ export default class Game extends Phaser.Scene {
       return;
     }
     if (this._shutdownRequested) return;
+    this.anims.create({
+      key: 'hecathria-decree-vfx',
+      frames: Array.from({ length: 15 }, (_, index) => ({ key: 'hecathria-decree-vfx-' + String(index).padStart(3, '0') })),
+      frameRate: 24,
+      repeat: 0
+    });
     this.audioManager = new AudioManager(this);
     this.audioManager.setRegion(this.islandConfig.audioRegionId || this.activeIslandId);
     this.worldTransition = new WorldTransition(this);
@@ -533,12 +539,11 @@ export default class Game extends Phaser.Scene {
     const durationMs = Math.max(1, Number(ability.markDurationMs) || 4000);
     const maxMarks = Math.max(1, Math.floor(Number(ability.maxMarks) || 5));
     const damagePerMark = Math.max(0, Number(ability.damagePerMark) || 0.2);
-    const ring = this.add.circle(target.x, target.y, radius, 0x000000, 0)
-      .setStrokeStyle(6, 0xa64bcb, 0.95).setDepth(1200).setAlpha(0.9);
-    this.tweens.add({
-      targets: ring, scale: 1.12, alpha: 0, duration: 420, ease: 'Cubic.Out',
-      onComplete: () => ring.destroy()
-    });
+    const vfx = this.add.sprite(target.x, target.y, 'hecathria-decree-vfx-000')
+      .setDepth(1200)
+      .setDisplaySize(radius * 2, radius * 2);
+    vfx.once(Phaser.Animations.Events.ANIMATION_COMPLETE, () => vfx.destroy());
+    vfx.play('hecathria-decree-vfx');
 
     const marked = new Set();
     for (const manager of [this.monsterManager, this.bossManager]) {
@@ -702,6 +707,7 @@ export default class Game extends Phaser.Scene {
     this.game.events.off(Phaser.Core.Events.PAUSE, this._flushOnNativePause);
 
     if (this.scene.isActive('GameUI')) this.scene.stop('GameUI');
+    this.anims?.remove('hecathria-decree-vfx');
     this.cameraController?.destroy();
     this.cameraController = null;
     this.camera = null;
