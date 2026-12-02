@@ -1,3 +1,5 @@
+import { getRenderPixelRatio, toRenderPixels } from '../../core/rendering/CanvasResolutionController.js';
+
 const CAMERA_ZOOM = Object.freeze({ min: 0.18, max: 0.6, default: 0.18 });
 const CAMERA_FOLLOW_LERP = 0.06;
 const CAMERA_RETURN_SPEED = 2.0; // exponential smoothing rate per second
@@ -12,6 +14,9 @@ export default class CameraController {
     this.target = null;
     this.followActive = false;
     this.manualFollow = false;
+    this.pixelRatio = getRenderPixelRatio();
+    this.viewportWidth = 0;
+    this.viewportHeight = 0;
   }
 
   initialize(target) {
@@ -21,12 +26,16 @@ export default class CameraController {
     const bounds = scene.oceanBounds;
     if (!bounds) throw new Error('Os limites do oceano precisam existir antes da câmera.');
     this.target = target;
+    this.pixelRatio = getRenderPixelRatio();
     this.camera = scene.cameras.main;
+    this.camera.setViewport(0, 0, toRenderPixels(scene.scale.width), toRenderPixels(scene.scale.height));
+    this.viewportWidth = this.camera.width;
+    this.viewportHeight = this.camera.height;
     this.camera.setBounds(bounds.x, bounds.y, bounds.width, bounds.height);
     // O mundo usa zoom fracionário (0.18x–0.6x) e arte pintada, não pixel art.
     // O Phaser alerta que roundPixels pode gerar jitter com zoom não inteiro.
     this.camera.roundPixels = false;
-    this.camera.setZoom(Math.max(this.getMinimumZoom(), CAMERA_ZOOM.default));
+    this.camera.setZoom(Math.max(this.getMinimumZoom(), CAMERA_ZOOM.default) * this.pixelRatio);
     this.clampToWorld();
     this.followPlayer();
     return this.camera;
@@ -71,27 +80,39 @@ export default class CameraController {
     const bounds = this.scene?.oceanBounds;
     const camera = this.camera;
     if (!camera || !bounds) return;
-    const visibleWidth = camera.width / camera.zoom;
-    const visibleHeight = camera.height / camera.zoom;
+    const ratio = this.pixelRatio || 1;
+    const logicalWidth = camera.width / ratio;
+    const logicalHeight = camera.height / ratio;
+    const logicalZoom = camera.zoom / ratio;
+    const physicalOffsetX = (camera.width - logicalWidth) / 2;
+    const physicalOffsetY = (camera.height - logicalHeight) / 2;
+    const logicalScrollX = camera.scrollX + physicalOffsetX;
+    const logicalScrollY = camera.scrollY + physicalOffsetY;
+    const visibleWidth = logicalWidth / logicalZoom;
+    const visibleHeight = logicalHeight / logicalZoom;
     const maxScrollX = bounds.x + bounds.width - visibleWidth;
     const maxScrollY = bounds.y + bounds.height - visibleHeight;
-    camera.scrollX = maxScrollX < bounds.x
+    const clampedScrollX = maxScrollX < bounds.x
       ? bounds.x + (bounds.width - visibleWidth) / 2
-      : Math.max(bounds.x, Math.min(camera.scrollX, maxScrollX));
-    camera.scrollY = maxScrollY < bounds.y
+      : Math.max(bounds.x, Math.min(logicalScrollX, maxScrollX));
+    const clampedScrollY = maxScrollY < bounds.y
       ? bounds.y + (bounds.height - visibleHeight) / 2
-      : Math.max(bounds.y, Math.min(camera.scrollY, maxScrollY));
+      : Math.max(bounds.y, Math.min(logicalScrollY, maxScrollY));
+    camera.scrollX = clampedScrollX - physicalOffsetX;
+    camera.scrollY = clampedScrollY - physicalOffsetY;
   }
 
   createHudCamera(excludedLayer) {
     if (!this.camera || this.uiCamera) throw new Error('Câmera principal ausente ou HUD já criada.');
     const scene = this.scene;
-    this.uiCamera = scene.cameras.add(0, 0, scene.scale.width, scene.scale.height, false);
-    this.uiCamera.setZoom(1).setScroll(0, 0);
+    this.uiCamera = scene.cameras.add(0, 0, toRenderPixels(scene.scale.width), toRenderPixels(scene.scale.height), false);
+    this.uiCamera.setZoom(this.pixelRatio).setScroll(0, 0);
     this.uiCamera.roundPixels = true;
     this.camera.ignore(excludedLayer);
     this.uiCamera.ignore(scene.children.list.filter(child => child !== excludedLayer));
     scene.scale.on('resize', this.resize, this);
+    // Reaplica a viewport física caso a tela tenha sido redimensionada durante o carregamento da ilha.
+    this.resize({ width: scene.scale.width, height: scene.scale.height });
     return this.uiCamera;
   }
 
@@ -100,12 +121,22 @@ export default class CameraController {
     const scene = this.scene;
     const width = gameSize?.width || scene.scale.width;
     const height = gameSize?.height || scene.scale.height;
-    this.camera.setViewport(0, 0, width, height);
-    this.uiCamera.setViewport(0, 0, width, height);
+    const previousCenterX = this.camera.scrollX + this.viewportWidth / 2;
+    const previousCenterY = this.camera.scrollY + this.viewportHeight / 2;
+    const nextPixelRatio = getRenderPixelRatio();
+    const logicalZoom = this.camera.zoom / this.pixelRatio;
+    this.pixelRatio = nextPixelRatio;
+    this.camera.setViewport(0, 0, toRenderPixels(width), toRenderPixels(height));
+    this.camera.scrollX = previousCenterX - this.camera.width / 2;
+    this.camera.scrollY = previousCenterY - this.camera.height / 2;
+    this.viewportWidth = this.camera.width;
+    this.viewportHeight = this.camera.height;
+    this.uiCamera.setViewport(0, 0, toRenderPixels(width), toRenderPixels(height));
+    this.uiCamera.setZoom(nextPixelRatio);
     scene.worldBootstrap.updateOceanBounds(width, height);
     const bounds = scene.oceanBounds;
     this.camera.setBounds(bounds.x, bounds.y, bounds.width, bounds.height);
-    if (this.camera.zoom < this.getMinimumZoom()) this.camera.setZoom(this.getMinimumZoom());
+    this.camera.setZoom(Math.max(this.getMinimumZoom(), logicalZoom) * nextPixelRatio);
     this.clampToWorld();
   }
 

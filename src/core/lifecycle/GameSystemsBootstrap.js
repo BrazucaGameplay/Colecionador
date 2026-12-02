@@ -1,3 +1,4 @@
+import { getRenderPixelRatio } from '../rendering/CanvasResolutionController.js';
 import ProgressionSystem from '../../systems/progression/ProgressionSystem.js';
 import PerformanceMonitor from '../../ui/PerformanceMonitor.js';
 import TouchInputController from '../../systems/input/TouchInputController.js';
@@ -101,7 +102,8 @@ export default class GameSystemsBootstrap {
         scene.performanceMonitor?.containsScreenPoint(x, y) || false,
       onPan: () => cameraController.handleManualPan(),
       onTap: (screenX, screenY) => {
-        const point = camera.getWorldPoint(screenX, screenY);
+        const pixelRatio = getRenderPixelRatio();
+        const point = camera.getWorldPoint(screenX * pixelRatio, screenY * pixelRatio);
         if (scene.tryInteractWithIslandHub?.(point.x, point.y)) return;
         scene.gameplayCommands.enqueue({ type: 'move-player', x: point.x, y: point.y });
       }

@@ -2,6 +2,7 @@ import * as Phaser from 'phaser';
 import { initErrorMonitoring } from './monitoring/posthog.js';
 import { GAME_WIDTH, GAME_HEIGHT } from './core/config/index.js';
 import LoadingScreen from './core/lifecycle/LoadingScreen.js';
+import CanvasResolutionController from './core/rendering/CanvasResolutionController.js';
 import Boot from './scenes/Boot.js';
 import Preload from './scenes/Preload.js';
 import Game from './scenes/Game.js';
@@ -38,4 +39,7 @@ const config = {
   scene: [Boot, Preload, Game, GameUI]
 };
 
-new Phaser.Game(config);
+const game = new Phaser.Game(config);
+game.events.once(Phaser.Core.Events.READY, () => {
+  game.canvasResolutionController = new CanvasResolutionController(game).start();
+});
