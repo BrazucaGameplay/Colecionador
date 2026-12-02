@@ -10,29 +10,29 @@ import {
 } from '../src/world/boss-encounters/index.js';
 
 test('Sentinela Caído é uma definição independente de ilha e usa os nove atributos compartilhados', () => {
-  const sentinela-caido = getBossDefinition('sentinela-caido');
+  const sentinela = getBossDefinition('sentinela-caido');
   assert.ok(sentinela);
-  assert.equal(sentinela-caido.id, 'sentinela-caido');
-  assert.equal(sentinela-caido.unique, true);
-  assert.deepEqual(Object.keys(sentinela-caido.stats).sort(), [
+  assert.equal(sentinela.id, 'sentinela-caido');
+  assert.equal(sentinela.unique, true);
+  assert.deepEqual(Object.keys(sentinela.stats).sort(), [
     'attack', 'attackSpeed', 'defense', 'energyRegen', 'healthRegen',
     'maxEnergy', 'maxHealth', 'movementSpeed', 'penetration'
   ].sort());
-  assert.equal(sentinela-caido.stats.maxHealth, 400);
-  assert.ok(Object.entries(sentinela-caido.stats).filter(([key]) => key !== 'maxHealth').every(([, value]) => value === 1));
-  const entity = new Monster({ id: 'boss-test', speciesId: sentinela-caido.id, x: 0, y: 0, definition: sentinela, spawnZoneId: 'test' });
+  assert.equal(sentinela.stats.maxHealth, 400);
+  assert.ok(Object.entries(sentinela.stats).filter(([key]) => key !== 'maxHealth').every(([, value]) => value === 1));
+  const entity = new Monster({ id: 'boss-test', speciesId: sentinela.id, x: 0, y: 0, definition: sentinela, spawnZoneId: 'test' });
   assert.equal(entity.maxHealth, 400);
   assert.equal(entity.health, 400);
-  assert.equal(sentinela-caido.animation.directions, 4);
-  assert.equal(sentinela-caido.animation.states.idle.kind, 'static-image');
-  assert.equal(sentinela-caido.animation.states.run.kind, 'spritesheet');
-  assert.equal(sentinela-caido.animation.states.combat.kind, 'spritesheet');
-  assert.equal(sentinela-caido.activity.aiEnabledOutsideCombatRadius, false);
-  assert.deepEqual(Object.keys(sentinela-caido.assets.run), ['north', 'south', 'east', 'west']);
-  assert.equal(sentinela-caido.assets.idle.south.path, 'assets/bosses/sentinela-caido/idle/parado.png');
-  assert.equal(sentinela-caido.assets.run.north.path, 'assets/bosses/sentinela-caido/run/correndo_norte.png');
-  assert.equal(sentinela-caido.assets.combat.west.path, 'assets/bosses/sentinela-caido/combat/combate_oeste.png');
-  assert.equal(sentinela-caido.activity.combatRadius, 750);
+  assert.equal(sentinela.animation.directions, 4);
+  assert.equal(sentinela.animation.states.idle.kind, 'static-image');
+  assert.equal(sentinela.animation.states.run.kind, 'spritesheet');
+  assert.equal(sentinela.animation.states.combat.kind, 'spritesheet');
+  assert.equal(sentinela.activity.aiEnabledOutsideCombatRadius, false);
+  assert.deepEqual(Object.keys(sentinela.assets.run), ['north', 'south', 'east', 'west']);
+  assert.equal(sentinela.assets.idle.south.path, 'assets/bosses/sentinela-caido/idle/parado.png');
+  assert.equal(sentinela.assets.run.north.path, 'assets/bosses/sentinela-caido/run/correndo_norte.png');
+  assert.equal(sentinela.assets.combat.west.path, 'assets/bosses/sentinela-caido/combat/combate_oeste.png');
+  assert.equal(sentinela.activity.combatRadius, 750);
   assert.equal(getBossDefinition('missing'), null);
   assert.equal(Object.keys(BOSS_DEFINITIONS).length, 1);
 });
