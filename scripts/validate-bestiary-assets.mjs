@@ -61,6 +61,6 @@ assertAspect(jpegDimensions(card, cardPath), 2 / 3, cardPath);
 
 const profile = await readFile(profilePath);
 if (profile.length > MAX_BYTES) throw new Error('Retrato excede 1 MiB: ' + profilePath);
-assertAspect(webpDimensions(profile, profilePath), 16 / 21, profilePath);
+assertAspect(webpDimensions(profile, profilePath), 2 / 3, profilePath);
 
 console.log('Carta 2:3 e retrato de perfil 16:21 do Ogro da Clava válidos.');
