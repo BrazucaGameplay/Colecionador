@@ -1,3 +1,9 @@
+## 2.32.3 — Preserva a duração de atordoamentos sobrepostos
+
+- Corrige o registro do status para que a expiração acompanhe a maior duração efetiva quando um novo atordoamento é aplicado antes do anterior terminar.
+- Adiciona teste de regressão para sobreposição e expiração do status.
+- Versão PATCH: 2.32.2 → 2.32.3.
+
 ## 2.32.2 — Conclui a integração da arquitetura de efeitos de combate
 
 - Centraliza no EffectRuntime o início e a expiração de efeitos temporários, incluindo eventos de ciclo de vida e efeitos periódicos.
