@@ -21,7 +21,8 @@ export default class GameplaySimulation {
   }
   step(delta, now, camera) {
     this.commands.drain(command => this.commandHandlers[command.type]?.(command));
-    this.effectScheduler?.update(now);\n    this.monsterAI.update(now);
+    this.effectScheduler?.update(now);
+    this.monsterAI.update(now);
     this.bossAbilities?.update(now);
     this.bossAI?.update(now);
     this.combatDirector.update(now);
