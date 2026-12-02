@@ -1,3 +1,11 @@
+## 2.32.2 — Conclui a integração da arquitetura de efeitos de combate
+
+- Centraliza no EffectRuntime o início e a expiração de efeitos temporários, incluindo eventos de ciclo de vida e efeitos periódicos.
+- Regeneração Ogrina usa a API periódica do runtime; Ruptura Sísmica e Impacto Sísmico do Sentinela Caído registram atordoamento pela mesma API de status.
+- EffectRuntime passa a ser o único adaptador de status de atordoamento para o contrato de movimento/IA (applyStun); o pipeline continua sendo a fronteira única de dano para jogador, monstros e Bosses.
+- Adiciona regressões para status, efeitos periódicos e integração do atordoamento do Boss, sem alterar valores de habilidades.
+- Versão PATCH: 2.32.1 → 2.32.2.
+
 ## 2.32.1 — Integra status temporário de atordoamento ao runtime
 
 - Ruptura Sísmica registra o atordoamento dos alvos no `EffectRuntime`/`EffectScheduler`, mantendo o contrato de bloqueio da IA e a duração já definida no catálogo.
