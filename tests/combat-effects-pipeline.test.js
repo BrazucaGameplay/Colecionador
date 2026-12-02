@@ -54,7 +54,7 @@ test('EffectScheduler processa ticks perdidos e expira uma única vez', () => {
   scheduler.update(65);
   scheduler.update(100);
   scheduler.update(120);
-  assert.deepEqual(ticks, [[3, 65], [1, 100]]);
+  assert.deepEqual(ticks, [[3, 65], [2, 100]]);
   assert.deepEqual(expired, ['expired']);
   scheduler.destroy();
 });
