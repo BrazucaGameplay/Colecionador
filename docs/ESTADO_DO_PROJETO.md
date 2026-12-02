@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão desta branch:** 2.32.5 (Caminho de VFX de Hécathria preparado)  
-**Atualizado em:** 02/12/2026 — Preparado o diretório do efeito visual do Decreto da Ruína.
+**Versão desta branch:** 2.32.6 (Animação do Decreto da Ruína integrada)  
+**Atualizado em:** 02/12/2026 — Integrada a animação do Decreto da Ruína.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
