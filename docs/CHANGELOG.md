@@ -1,3 +1,9 @@
+# 2.24.34 — Prepara diretórios dos sprites do Boss Ogro (01/12/2026)
+
+- Cria `public/assets/bosses/ogre/` com subpastas `idle/`, `run/` e `combat/`, mantidas no Git por arquivos `.gitkeep`.
+- Documenta os nomes esperados para as quatro direções em cada estado; nenhum sprite final foi incluído ou alterado.
+- Versão PATCH: 2.24.33 → 2.24.34.
+
 # 2.24.32 — Pausa experimental de mipmaps nas árvores da ilha inicial (02/12/2026)
 
 - Desativa temporariamente o uso de mipmaps nas três texturas de árvores da Floresta dos Novatos, usando filtro linear durante a criação dessas texturas.
