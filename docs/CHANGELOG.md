@@ -1,3 +1,10 @@
+## 2.32.11 — Integra o ícone e o efeito visual da Regeneração Ogrina
+
+- Adiciona o ícone SVG próprio à habilidade ativa da Ogra.
+- Integra os 16 quadros PNG RGBA do efeito Dawnlight Sanctuary Ally Healing, extraídos do pacote VFX versionado na `main`; a animação dourada discreta é exibida sobre a protagonista ao ativar a cura periódica.
+- Mantém os parâmetros de cura existentes: 10 de vida/s durante 3 s, sem custo de energia e recarga de 15 s.
+- Versão PATCH: 2.32.10 → 2.32.11.
+
 ## 2.32.9 — Adiciona o ícone do Decreto da Ruína
 
 - Cria o ícone vetorial SVG do Decreto da Ruína e o vincula à habilidade ativa de Hécathria.

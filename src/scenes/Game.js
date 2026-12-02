@@ -97,6 +97,12 @@ export default class Game extends Phaser.Scene {
       frameRate: 15,
       repeat: 0
     });
+    this.anims.create({
+      key: 'ogra-healing-vfx',
+      frames: Array.from({ length: 16 }, (_, index) => ({ key: 'ogra-healing-vfx-' + String(index).padStart(3, '0') })),
+      frameRate: 8,
+      repeat: 0
+    });
     this.audioManager = new AudioManager(this);
     this.audioManager.setRegion(this.islandConfig.audioRegionId || this.activeIslandId);
     this.worldTransition = new WorldTransition(this);
@@ -456,7 +462,7 @@ export default class Game extends Phaser.Scene {
   }
 
   launchWaifuProjectile({ ability, target }) {
-    if (!this.add || !this.tweens || !this.player) return false;
+    if (!this.add || !this.player) return false;
     if (ability.kind === 'heal-over-time') {
       const healPerSecond = Math.max(0, Number(ability.healPerSecond) || 0);
       const tickIntervalMs = Math.max(1, Number(ability.tickIntervalMs) || 1000);
@@ -474,9 +480,15 @@ export default class Game extends Phaser.Scene {
           this.effectRuntime?.restoreHealth(player, healPerSecond * tickIntervalMs / 1000 * elapsedTicks);
         }
       });
+      const healingEffect = this.add.sprite(this.player.x, this.player.y, 'ogra-healing-vfx-000')
+        .setDisplaySize(96, 96)
+        .setDepth(1200)
+        .setAlpha(0.86);
+      healingEffect.once('animationcomplete', () => healingEffect.destroy());
+      healingEffect.play('ogra-healing-vfx');
       return true;
     }
-    if (!target?.alive) return false;
+    if (!this.tweens || !target?.alive) return false;
     const energyCost = Math.max(0, Number(ability.energyCost) || 0);
     if (ability.kind === 'area-stun' && !(Number(ability.radius) > 0)) return false;
     if (ability.kind === 'area-mark' && !(Number(ability.radius) > 0)) return false;

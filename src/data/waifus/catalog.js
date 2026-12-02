@@ -53,6 +53,7 @@ export const WAIFU_CATALOG = Object.freeze([
     activeAbility: Object.freeze({
       id: 'ogra-regeneracao-ogrina',
       name: 'Regeneração Ogrina',
+      iconAsset: 'assets/ui/abilities/ogra-regeneration.svg',
       description: 'Cura: 10 de vida/s | Duração: 3 s | Recarga: 15 s',
       flavorDescription: 'A vitalidade da Ogra restaura a vida do protagonista continuamente por três segundos.',
       kind: 'heal-over-time',
