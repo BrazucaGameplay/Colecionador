@@ -26,7 +26,7 @@ Cartas ilustradas de monstros comuns, Boss e waifus usam o mesmo grupo de aprese
 public/assets/cards/
   monsters/
   bosses/
-  waifus/card_slime.png
+  waifus/card_slime.webp
   waifus/azrathia.webp
   waifus/Hécathria.webp
   waifus/frames/simbolo_qualidade_<codigo>.webp
@@ -59,7 +59,7 @@ As cartas oficiais continuam organizadas em pastas individuais e preservadas sem
 
 Raridade fixa: Comum, Incomum, Raro, Épico e Lendário. Nas cartas de monstros, a moldura CSS do componente compartilhado acompanha a raridade: Bronze, Prata, Ouro, Esmeralda e Diamante, respectivamente; a arte original não é editada. Boss não recebe essa camada. Nas waifus, a moldura da raridade continua incorporada ao arquivo final.
 
-Qualidade individual das waifus: Plebeia, Nobre, Dama, Princesa e Rainha. A qualidade é sorteada por aquisição e seleciona somente o símbolo correspondente em `public/assets/cards/waifus/frames/`. D/C/B/A/S são IDs internos legados dos símbolos, não nomes de rank. Na Jaula, o nome inscrito é precedido pelo título da qualidade. As inscrições das cartas exibem somente o nome; raridade e nível de intimidade não são impressos na faixa. A Donzela Slime continua disponível na coleção, mas é excluída da categoria Waifus do Bestiário.
+Qualidade individual das waifus: Plebeia, Nobre, Dama, Princesa e Rainha. A qualidade é sorteada por aquisição e seleciona somente o símbolo correspondente em `public/assets/cards/waifus/frames/`. D/C/B/A/S são IDs internos legados dos símbolos, não nomes de rank. Na Jaula, o nome inscrito é precedido pelo título da qualidade. As inscrições das cartas exibem somente o nome; raridade e nível de intimidade não são impressos na faixa. A carta Slime permanece disponível na coleção e na categoria Waifus do Bestiário.
 
 ## Painel da coleção de waifus
 A coleção usa painel exclusivo `public/assets/ui/panels/painel_colecao_waifus.svg`, com grade de três colunas e duas linhas, área útil horizontal limitada a 78% da largura do painel para manter as cartas dentro da moldura decorativa. Cada carta é uma imagem final integral com sua moldura fixa incorporada. A composição CSS dimensiona a imagem completa na caixa 2:3; o símbolo de qualidade ocupa uma camada superior. Não há moldura HTML adicional. A face frontal ampliada é transparente e não adiciona um retângulo externo. O contador é texto simples abaixo da carta, com fonte herdada da interface; nunca fica sobre a imagem.
