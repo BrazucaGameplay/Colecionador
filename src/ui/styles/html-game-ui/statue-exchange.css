@@ -97,6 +97,8 @@
   min-height: 0;
   overflow: hidden;
   pointer-events: auto;
+  touch-action: pan-y;
+  overscroll-behavior-y: contain;
 }
 .html-game-ui__statue-exchange-gallery > .html-game-ui__card-gallery {
   position: relative;
@@ -106,6 +108,7 @@
   min-height: 0;
   display: block;
   overflow: hidden;
+  touch-action: pan-y;
 }
 .html-game-ui__statue-exchange-gallery .html-game-ui__card-grid {
   position: absolute;
@@ -115,12 +118,17 @@
   box-sizing: border-box;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(92px, 92px));
+  grid-template-rows: none;
   grid-auto-rows: max-content;
   justify-content: center;
   align-content: start;
+  align-items: start;
   gap: 9px;
   overflow-x: hidden;
-  overflow-y: auto;
+  overflow-y: scroll;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
   padding: 6px;
   scrollbar-width: thin;
 }
@@ -131,7 +139,7 @@
   min-height: 0;
   aspect-ratio: 2 / 3;
   padding: 3px;
-  touch-action: manipulation;
+  touch-action: pan-y;
 }
 .html-game-ui__statue-exchange-gallery .html-game-ui__card-tile > .html-game-ui__waifu-card-art {
   width: 100%;
