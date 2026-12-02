@@ -33,7 +33,11 @@ export default class CombatResolver {
       const interval = 1000 / Math.max(0.1, Number(monster.effectiveAttackSpeed ?? monster.stats?.attackSpeed) || 1);
       monster.nextMonsterAttackAt = now + interval;
       monster.markCombat(now);
-      const incomingDamage = Math.max(1, Math.floor(Number(monster.stats?.attack) || 1));\n      const penetration = monster.stats?.penetration || 0;\n      const apply = (amount, defensePenetration) => this.player.takeDamage(amount, now, defensePenetration);\n      if (this.eventPipeline) this.eventPipeline.applyDamage({ source: monster, target: this.player, amount: incomingDamage, penetration, now, apply });\n      else apply(incomingDamage, penetration);
+      const incomingDamage = Math.max(1, Math.floor(Number(monster.stats?.attack) || 1));
+      const penetration = monster.stats?.penetration || 0;
+      const apply = (amount, defensePenetration) => this.player.takeDamage(amount, now, defensePenetration);
+      if (this.eventPipeline) this.eventPipeline.applyDamage({ source: monster, target: this.player, amount: incomingDamage, penetration, now, apply });
+      else apply(incomingDamage, penetration);
       this.player.markCombat(now);
       entry.renderer?.play?.('attack', now);
     }
