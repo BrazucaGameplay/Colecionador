@@ -10,7 +10,7 @@ export default class BossRenderer {
   }
   reset(boss, definition) {
     this.boss = boss; this.definition = definition; this.currentState = null;
-    this.actionUntil = 0; this.inView = true; this.shadowEnabled = false;
+    this.actionUntil = 0; this.inView = true; this.shadowEnabled = false; this.currentDirection = null;
     this.lastX = boss.x; this.lastY = boss.y;
     const idle = definition.assets.idle.south;
     if (!this.scene.textures.exists(idle.key)) throw new Error('Sprite idle do Ogro não carregado: ' + idle.path);
@@ -39,6 +39,7 @@ export default class BossRenderer {
     if (this.destroyed || !this.sprite) return false;
     if ((state === 'idle' || state === 'walking') && this.currentState === 'attack' && now < this.actionUntil) return false;
     const direction = getDirection(this.boss);
+    this.currentDirection = direction;
     if (state === 'idle' || state === 'death' || state === 'hit') {
       this.sprite.anims.stop();
       this.sprite.setTexture((this.definition.assets.idle[direction] || this.definition.assets.idle.south).key);
@@ -62,6 +63,10 @@ export default class BossRenderer {
     if (this.sprite) this.depthManager?.apply(this.sprite, y, 'actor');
   }
   update(now = 0) {
+    const direction = getDirection(this.boss);
+    if (direction !== this.currentDirection && (this.currentState === 'walking' || this.currentState === 'attack')) {
+      this.play(this.currentState, now);
+    }
     if (this.currentState === 'attack' && now >= this.actionUntil && !this.sprite?.anims?.isPlaying) {
       this.currentState = null; return true;
     }
@@ -70,7 +75,7 @@ export default class BossRenderer {
   release() {
     if (this.destroyed) return;
     this.sprite?.anims?.stop(); this.sprite?.setVisible(false); this.shadow?.setVisible(false);
-    this.currentState = null; this.actionUntil = 0; this.inView = false; this.shadowEnabled = false;
+    this.currentState = null; this.actionUntil = 0; this.inView = false; this.shadowEnabled = false; this.currentDirection = null;
     this.boss = null; this.definition = null;
   }
   destroy() {

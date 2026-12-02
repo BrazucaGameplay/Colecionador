@@ -1,3 +1,9 @@
+# 2.24.38 — Preserva o tempo de respawn do Ogro entre sessões (02/12/2026)
+
+- Registra o instante de respawn no armazenamento local do dispositivo; ao retornar à Ilha 2, o Ogro só reaparece quando os 120 segundos tiverem passado, mesmo após sair da ilha ou recarregar o jogo.
+- Atualiza a direção das animações de corrida e combate conforme o Ogro muda de orientação.
+- Versão PATCH: 2.24.37 → 2.24.38.
+
 # 2.24.37 — Orienta o Ogro ao jogador durante o ataque (02/12/2026)
 
 - Faz o Ogro virar para a posição do jogador antes de executar a animação de combate.
