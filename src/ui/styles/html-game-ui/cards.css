@@ -5,32 +5,30 @@
 .html-game-ui__card-tabs { display: flex; justify-content: center; gap: 8px; flex: 0 0 auto; }
 .html-game-ui__card-tab {
   min-width: 34%; min-height: 30px; padding: 4px 10px;
-  border: 1px solid rgba(255,211,140,.55); border-radius: 7px;
-  color: #f8e4c6; background: rgba(45,5,7,.72);
+  border: 0; border-radius: 0;
+  color: #f8e4c6; background: transparent;
   font: inherit; font-size: clamp(9px, 2.4vw, 12px); letter-spacing: .08em;
 }
-.html-game-ui__card-tab.is-active { color: #ffe0a0; border-color: #e7b85f; background: rgba(105,35,13,.82); }
+.html-game-ui__card-tab.is-active { color: #ffe0a0; }
 .html-game-ui__card-grid {
   flex: 1 1 auto; min-height: 0; overflow-y: auto;
   display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--card-grid-min-column, 92px), 1fr));
   align-content: start; justify-items: center; gap: var(--card-grid-gap, 10px); padding: 4px;
 }
 .html-game-ui__card-tile {
-  width: min(100%, 116px); min-width: 0; padding: 5px;
-  display: flex; flex-direction: column; align-items: center; gap: 5px;
-  border: 1px solid rgba(255,211,140,.42); border-radius: 7px;
-  background: rgba(35,8,10,.72); color: #fff0d5; font: inherit;
+  width: min(100%, 116px); min-width: 0; padding: 0;
+  display: flex; flex-direction: column; align-items: center; gap: 0;
+  border: 0; border-radius: 0;
+  background: transparent; color: #fff0d5; font: inherit;
 }
 .html-game-ui__card-image { display: block; width: 100%; height: auto; max-height: 150px; aspect-ratio: 2 / 3; object-fit: contain; object-position: center; }
 /* Moldura semântica da raridade dos monstros: bronze, prata, ouro, esmeralda e diamante. */
 .html-game-ui__monster-card-art {
   position: relative; display: flex; align-items: center; justify-content: center;
   width: 100%; min-width: 0; min-height: 0; aspect-ratio: 2 / 3;
-  box-sizing: border-box; padding: 3px; overflow: hidden;
-  border: clamp(3px, .8vw, 6px) solid var(--monster-rarity-frame, #CD7F32);
-  border-radius: 7px;
-  background: linear-gradient(145deg, color-mix(in srgb, var(--monster-rarity-frame) 28%, #171016), #171016 45%, color-mix(in srgb, var(--monster-rarity-frame) 20%, #171016));
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.38), 0 0 8px color-mix(in srgb, var(--monster-rarity-frame) 45%, transparent);
+  box-sizing: border-box; padding: 0; overflow: hidden;
+  border: 0; border-radius: 0;
+  background: transparent; box-shadow: none;
 }
 .html-game-ui__monster-card-art > img { display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; max-width: 100%; max-height: 100%; object-fit: contain; object-position: center; }
 .html-game-ui__monster-card-inscription {
@@ -42,11 +40,6 @@
   font-size: clamp(8px, 2.5cqw, 14px); font-weight: 700; line-height: 1.2;
   text-align: center; text-shadow: 0 1px 2px rgba(38,12,8,.95);
 }
-.html-game-ui__monster-card-art[data-rarity="comum"] { --monster-rarity-frame: #CD7F32; }
-.html-game-ui__monster-card-art[data-rarity="incomum"] { --monster-rarity-frame: #C0C0C0; }
-.html-game-ui__monster-card-art[data-rarity="raro"] { --monster-rarity-frame: #D4AF37; }
-.html-game-ui__monster-card-art[data-rarity="epico"] { --monster-rarity-frame: #50C878; }
-.html-game-ui__monster-card-art[data-rarity="lendario"] { --monster-rarity-frame: #B9D7F5; }
 .html-game-ui__card-name { font-size: clamp(9px, 2.3vw, 11px); text-align: center; }
 .html-game-ui__card-empty { grid-column: 1 / -1; margin: 18px 4px; text-align: center; color: #f2ddc4; font-size: 12px; }
 .html-game-ui__card-detail { height: 100%; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; }
@@ -122,12 +115,12 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: clamp(3px, .6dvh, 7px);
-  padding: clamp(3px, .7vw, 7px);
-  overflow: hidden;
-  border: 1px solid rgba(255,211,140,.48);
-  border-radius: 8px;
-  background: rgba(35,8,10,.72);
+  gap: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   color: #fff0d5;
   font: inherit;
   touch-action: manipulation;
@@ -349,10 +342,10 @@
 }
 .html-game-ui__panel--waifus .html-game-ui__bestiary-categories .html-game-ui__button {
   min-height: 54px;
-  border: 2px solid rgba(255, 211, 140, .82);
-  border-radius: 12px;
-  background: linear-gradient(180deg, rgba(130, 28, 12, .94), rgba(49, 5, 8, .96));
-  box-shadow: inset 0 0 12px rgba(255, 215, 130, .22), 0 3px 8px rgba(0,0,0,.42);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
   color: #ffe8b8;
   font-family: Georgia, serif;
   font-size: clamp(17px, 4.2vw, 22px);
@@ -360,7 +353,7 @@
   text-shadow: 0 2px 3px #35100b;
 }
 .html-game-ui__panel--waifus .html-game-ui__bestiary-categories .html-game-ui__button:active {
-  background: linear-gradient(180deg, rgba(165, 54, 19, .98), rgba(78, 12, 8, .98));
+  background: transparent;
 }
 @media (max-height: 620px) {
   .html-game-ui__panel--waifus .html-game-ui__bestiary-categories {
@@ -420,7 +413,7 @@
   min-height: 0;
   aspect-ratio: 2 / 3;
   justify-content: center;
-  padding: 4px;
+  padding: 0;
 }
 [data-panel-key="bestiary"] .html-game-ui__card-tile > .html-game-ui__waifu-card-art,
 [data-panel-key="bestiary"] .html-game-ui__card-image {
