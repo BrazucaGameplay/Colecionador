@@ -448,12 +448,17 @@ export default class Game extends Phaser.Scene {
       const tickIntervalMs = Math.max(1, Number(ability.tickIntervalMs) || 1000);
       const durationMs = Math.max(0, Number(ability.durationMs) || 0);
       const ticks = Math.floor(durationMs / tickIntervalMs);
-      if (!this.time?.addEvent || healPerSecond <= 0 || ticks <= 0) return false;
-      const event = this.time.addEvent({ delay: tickIntervalMs, repeat: ticks - 1, callback: () => {
-        if (!this.player?.alive) { event.remove(false); return; }
-        this.player.restoreHealth(healPerSecond * tickIntervalMs / 1000);
-      } });
-      return Boolean(event);
+      if (!this.effectScheduler || !this.effectRuntime || healPerSecond <= 0 || ticks <= 0) return false;
+      this.effectScheduler.schedule({
+        now: this.time?.now || 0,
+        durationMs,
+        intervalMs: tickIntervalMs,
+        onTick: (_effect, elapsedTicks) => {
+          if (!this.player?.alive) return;
+          this.effectRuntime.restoreHealth(this.player, healPerSecond * tickIntervalMs / 1000 * elapsedTicks);
+        }
+      });
+      return true;
     }
     if (!target?.alive) return false;
     const energyCost = Math.max(0, Number(ability.energyCost) || 0);
