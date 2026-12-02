@@ -7,7 +7,8 @@ test('bestiário separa catálogo de espécies comuns e catálogo de Boss único
   const catalog = getBestiaryCatalog();
   assert.ok(Array.isArray(catalog.monsters));
   assert.ok(Array.isArray(catalog.bosses));
-  assert.ok(catalog.monsters.some(entry => entry.id === 'slime' && entry.category === 'monster'));
+  assert.ok(catalog.monsters.some(entry => entry.id === 'slime' && entry.category === 'monster' && entry.rarity === 'Comum'));
+  assert.ok(catalog.monsters.every(entry => ['Comum', 'Incomum', 'Raro', 'Épico', 'Lendário'].includes(entry.rarity)));
   assert.equal(catalog.bosses.length, 1);
   assert.equal(catalog.bosses[0].id, 'ogre');
   assert.equal(catalog.bosses[0].category, 'boss');
