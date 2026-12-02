@@ -53,7 +53,13 @@ function iconDimensions(buffer, label) {
   if (buffer.subarray(0, 8).equals(pngSignature) && buffer.length >= 24) {
     return { width: buffer.readUInt32BE(16), height: buffer.readUInt32BE(20) };
   }
-  throw new Error('Ícone de habilidade precisa ser PNG ou WebP válido: ' + label);
+  const svg = buffer.toString('utf8');
+  if (/<svg\\b/i.test(svg)) {
+    const width = Number(svg.match(/\\bwidth=["'](\\d+(?:\\.\\d+)?)/i)?.[1]);
+    const height = Number(svg.match(/\\bheight=["'](\\d+(?:\\.\\d+)?)/i)?.[1]);
+    if (Number.isFinite(width) && Number.isFinite(height)) return { width, height };
+  }
+  throw new Error('Ícone de habilidade precisa ser PNG, WebP ou SVG válido: ' + label);
 }
 
 for (const waifu of WAIFU_CATALOG) {
