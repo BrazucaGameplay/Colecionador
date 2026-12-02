@@ -1,3 +1,8 @@
+## 2.32.1 — Integra status temporário de atordoamento ao runtime
+
+- Ruptura Sísmica registra o atordoamento dos alvos no `EffectRuntime`/`EffectScheduler`, mantendo o contrato de bloqueio da IA e a duração já definida no catálogo.
+- Mantém o dano da habilidade no fluxo existente de `MonsterManager` e `CombatEventPipeline`; não altera números, recarga, custo de energia ou área.
+
 ## 2.31.1 — Corrige a ativação da cura da Ogra (02/12/2026)
 
 - Permite concluir a ativação manual de Regeneração Ogrina sem alvo, registrando o alvo como nulo em vez de acessar uma referência inexistente.
