@@ -13,6 +13,8 @@ export const OGRE_BOSS = Object.freeze({
   id: 'ogre', category: 'boss', name: 'Ogro', unique: true, speed: 60,
   stats: freezeStats, collision: Object.freeze({ radius: 24 }), deathDurationMs: 650,
   behavior: Object.freeze({ kind: 'basic-melee', attacks: Object.freeze(['basic-attack']) }),
+  abilities: Object.freeze([Object.freeze({ id: 'seismic-stun', kind: 'area-stun', range: 225, radius: 225, castMs: 2000, stunMs: 3000, cooldownMs: 8000 })]),
+  enrage: Object.freeze({ healthThreshold: 0.4, attackSpeedMultiplier: 1.5 }),
   activity: Object.freeze({ activation: 'within-combat-radius', combatRadius: 750, aiEnabledOutsideCombatRadius: false }),
   animation: Object.freeze({
     directions: 4, directionNames: Object.freeze(['north', 'south', 'east', 'west']),

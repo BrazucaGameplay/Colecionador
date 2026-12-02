@@ -1,3 +1,11 @@
+# 2.25.0 — Adiciona habilidades ao Ogro (01/12/2026)
+
+- Adiciona Impacto Sísmico: o Ogro fica imóvel por 2 segundos, sinaliza uma área circular de 3 metros (225 unidades), atordoa por 3 segundos os alvos que permanecerem dentro dela e respeita recarga de 8 segundos.
+- Abaixo de 40% de vida, o Ogro recebe +50% de velocidade de ataque; o efeito é calculado em runtime sem alterar os atributos-base imutáveis e é removido ao restaurar a vida.
+- Integra o sistema de habilidades ao ciclo fixo de gameplay, inclui limpeza do telegraph e suporte a stun no movimento/combate do jogador.
+- Adiciona testes de regressão para preparação, área, duração do stun, limiar de fúria e bloqueio de movimento/ataque.
+- Versão MINOR: 2.24.40 → 2.25.0.
+
 # 2.24.40 — Aumenta a vida do Ogro para testes (01/12/2026)
 
 - Define a vida máxima do Ogro em 400 pontos, mantendo os demais atributos inalterados.

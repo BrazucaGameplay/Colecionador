@@ -48,13 +48,14 @@ export default class MovementEngine {
   get destination() { return this.states.get(this.playerId)?.destination || null; }
   get route() { return this.states.get(this.playerId)?.route || []; }
   setPaused(value) { this.paused = Boolean(value); if (this.paused) this.clearManualDestination(); }
-  update(deltaMs) {
+  update(deltaMs, now = 0) {
     if (this.paused) return;
     const elapsed = Math.min(MAX_STEP_MS, Math.max(0, Number(deltaMs) || 0));
     for (const [id, record] of this.actors) {
       const { actor, radius, zone } = record;
       const state = this.states.get(id);
       const intent = this.intents.resolve(id);
+      if (actor?.isStunned?.(now)) { actor.setMoving(false); continue; }
       if (!actor?.alive || !intent) {
         actor?.setMoving(false);
         if (state && !state.manual) { state.route.length = 0; state.destination = null; state.intentKey = ''; }
