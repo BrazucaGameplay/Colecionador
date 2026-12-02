@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão desta branch:** 2.24.28 (renderização HiDPI global com limite de DPR 2)  
-**Atualizado em:** 01/12/2026 — o canvas usa a densidade física da tela (DPR limitado a 2), com câmeras e entrada por toque convertidas entre pixels lógicos e físicos. Testes automatizados e smoke tests não foram executados por solicitação do usuário. No CI do PR atual, instalação, auditoria de dependências e build de produção passaram; validação visual e de gestos no Android pendente.
+**Versão desta branch:** 2.24.29 (correção de posicionamento da HUD em telas móveis)  
+**Atualizado em:** 02/12/2026 — a câmera da HUD é sincronizada após o redimensionamento HiDPI do canvas; a barra de vida/energia usa as dimensões CSS reais do canvas e fica centralizada na borda inferior, com o menu no canto superior esquerdo. Build e publicação pendentes no CI; validação final no Android pendente.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -12,7 +12,7 @@
 
 - **Implementado:** RPG de ação 2D com Phaser 4, JavaScript ES Modules e Vite.
 - **Implementado:** aplicação web/PWA configurada para GitHub Pages.
-- **Implementado, aguardando validação no Android:** o canvas mantém o layout lógico em pixels CSS e renderiza o buffer em densidade física limitada a DPR 2, globalmente para todas as ilhas. Câmera do mundo, câmera do HUD, toque, arraste e pinça usam a conversão correspondente. Em DPR 2, o custo de preenchimento do canvas pode chegar a aproximadamente quatro vezes o número de pixels.
+- **Implementado, aguardando validação final no Android:** o canvas mantém o layout lógico em pixels CSS e renderiza o buffer em densidade física limitada a DPR 2, globalmente para todas as ilhas. Câmera do mundo, câmera do HUD, toque, arraste e pinça usam a conversão correspondente. A câmera da HUD é sincronizada após o redimensionamento do buffer, e seus elementos usam o tamanho CSS real do canvas. Em DPR 2, o custo de preenchimento do canvas pode chegar a aproximadamente quatro vezes o número de pixels.
 - **Parcial:** Capacitor 8 está declarado e preparado para empacotamento Android.
 - **Validado pelo usuário no Android:** versão 2.19.8, incluindo a Casa após a correção da rolagem.  
 - **Pendente:** geração/validação de APK instalável e publicação na Google Play.

@@ -9,6 +9,26 @@ export function getRenderPixelRatio() {
   );
 }
 
+/** Returns the canvas's real CSS viewport, independent of Phaser scene scale snapshots. */
+export function getCanvasLogicalSize(game) {
+  const rect = game?.canvas?.getBoundingClientRect?.();
+  const width = Number(rect?.width);
+  const height = Number(rect?.height);
+  return {
+    width: width > 0 ? width : Number(game?.scale?.width) || 1,
+    height: height > 0 ? height : Number(game?.scale?.height) || 1
+  };
+}
+
+/** Returns the physical-pixel ratio actually used by the canvas backing store. */
+export function getCanvasPixelRatio(game) {
+  const logicalSize = getCanvasLogicalSize(game);
+  const ratioX = Number(game?.canvas?.width) / logicalSize.width;
+  const ratioY = Number(game?.canvas?.height) / logicalSize.height;
+  const ratios = [ratioX, ratioY].filter(value => Number.isFinite(value) && value > 0);
+  return ratios.length ? Math.min(...ratios) : getRenderPixelRatio();
+}
+
 /** Converts a logical CSS-pixel dimension to the canvas backing-store size. */
 export function toRenderPixels(logicalPixels) {
   return Math.max(1, Math.round(Number(logicalPixels) * getRenderPixelRatio()));
@@ -73,6 +93,15 @@ export default class CanvasResolutionController {
     if (game.renderer.width !== pixelWidth || game.renderer.height !== pixelHeight) {
       game.renderer.resize(pixelWidth, pixelHeight);
     }
+    // The HUD scene may have initialized its camera before this controller
+    // resized the backing store. Notify it after the physical dimensions settle.
+    game.events.emit('canvasresolutionchange', {
+      width,
+      height,
+      pixelWidth,
+      pixelHeight,
+      pixelRatio: getRenderPixelRatio()
+    });
     return true;
   }
 

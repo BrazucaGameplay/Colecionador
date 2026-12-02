@@ -2,7 +2,7 @@ import '../ui/styles/html-game-ui.css';
 import * as Phaser from 'phaser';
 import PlayerHUD from '../ui/HUD/PlayerHUD.js';
 import HtmlGameUI from '../ui/HtmlGameUI.js';
-import { getRenderPixelRatio, toRenderPixels } from '../core/rendering/CanvasResolutionController.js';
+import { getCanvasLogicalSize, getCanvasPixelRatio } from '../core/rendering/CanvasResolutionController.js';
 
 const UI_ASSETS = [
   ['ui-button-menu', 'buttons/botao_menu_400x100_transparente.webp'],
@@ -38,6 +38,7 @@ export default class GameUI extends Phaser.Scene {
       onMenu: () => this.htmlUI?.activePanel?.key === 'menu' ? this.htmlUI.closePanel() : this.htmlUI.openPanel('menu')
     });
     this.scale.on('resize', this.handleResize, this);
+    this.game.events.on('canvasresolutionchange', this.handleResize, this);
     this.handleResize();
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, this.shutdown, this);
     this.refreshHud();
@@ -64,12 +65,16 @@ export default class GameUI extends Phaser.Scene {
   }
 
   handleResize() {
-    const ratio = getRenderPixelRatio();
-    this.cameras.main.setViewport(0, 0, toRenderPixels(this.scale.width), toRenderPixels(this.scale.height));
+    const canvas = this.game.canvas;
+    const { width, height } = getCanvasLogicalSize(this.game);
+    const ratio = getCanvasPixelRatio(this.game);
+    // A câmera da HUD acompanha o buffer real do canvas, não uma dimensão
+    // lógica potencialmente desatualizada do ScaleManager da cena.
+    this.cameras.main.setViewport(0, 0, canvas.width, canvas.height);
     this.cameras.main.setZoom(ratio).setScroll(0, 0);
     this.cameras.main.roundPixels = true;
     this.htmlUI?.layout();
-    this.hud?.layout();
+    this.hud?.layout({ width, height });
   }
 
   update(time, delta = 16.67) {
@@ -81,6 +86,7 @@ export default class GameUI extends Phaser.Scene {
 
   shutdown() {
     this.scale.off('resize', this.handleResize, this);
+    this.game.events.off('canvasresolutionchange', this.handleResize, this);
     this.htmlUI?.destroy();
     this.htmlUI = null;
     this.hud?.destroy();

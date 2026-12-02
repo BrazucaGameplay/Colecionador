@@ -1,3 +1,12 @@
+# 2.24.29 — Corrige o posicionamento da HUD no Android (02/12/2026)
+
+- Corrige a causa do enquadramento incorreto: a câmera da HUD agora é atualizada depois que o controlador HiDPI redimensiona o buffer do canvas, inclusive na inicialização.
+- Usa as dimensões reais do canvas e sua proporção física/lógica para posicionar a barra de vida/energia centralizada junto à borda inferior.
+- Mantém o botão de menu visível no canto superior esquerdo e converte os pontos de toque da HUD para coordenadas lógicas.
+- Não altera câmera do mundo, zoom, controles de combate, assets ou regras de gameplay.
+- Testes automatizados e smoke tests não executados por solicitação do usuário; build e validação de publicação pendentes no CI. Validação final no Android pendente.
+- Versão PATCH: 2.24.28 → 2.24.29.
+
 # 2.24.28 — Melhora a nitidez do mundo em telas HiDPI (01/12/2026)
 
 - Renderiza o canvas em densidade física da tela, limitada a DPR 2, mantendo o tamanho lógico do jogo em pixels CSS.
