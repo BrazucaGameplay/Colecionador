@@ -71,7 +71,12 @@ export default class GameUI extends Phaser.Scene {
     // A câmera da HUD acompanha o buffer real do canvas, não uma dimensão
     // lógica potencialmente desatualizada do ScaleManager da cena.
     this.cameras.main.setViewport(0, 0, canvas.width, canvas.height);
-    this.cameras.main.setZoom(ratio).setScroll(0, 0);
+    // Com zoom HiDPI, o Phaser amplia em torno do centro da viewport.
+    // Compensa o scroll para manter a origem lógica (0, 0) no canto superior esquerdo;
+    // sem isso, todos os elementos da HUD são deslocados para fora da tela.
+    const cameraOffsetX = canvas.width * (1 - 1 / ratio) / 2;
+    const cameraOffsetY = canvas.height * (1 - 1 / ratio) / 2;
+    this.cameras.main.setZoom(ratio).setScroll(-cameraOffsetX, -cameraOffsetY);
     this.cameras.main.roundPixels = true;
     this.htmlUI?.layout();
     this.hud?.layout({ width, height });

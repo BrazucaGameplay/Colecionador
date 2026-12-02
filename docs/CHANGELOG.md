@@ -1,3 +1,11 @@
+# 2.24.30 — Corrige a origem da câmera da HUD em HiDPI (02/12/2026)
+
+- Corrige a transformação da câmera da cena GameUI: o zoom físico do canvas agora compensa o deslocamento em torno do centro da viewport, mantendo a origem lógica no canto superior esquerdo.
+- A barra de vida/energia volta a ficar centralizada e totalmente visível; o botão MENU retorna à posição superior esquerda e mantém a área de toque alinhada.
+- Causa identificada na captura Android da 2.24.29: a câmera usava zoom DPR com scroll zero, deslocando os objetos de HUD para fora da viewport.
+- Testes automatizados e smoke tests não executados conforme preferência do usuário; build e deploy serão verificados no CI. Validação final no Android pendente.
+- Versão PATCH: 2.24.29 → 2.24.30.
+
 # 2.24.29 — Corrige o posicionamento da HUD no Android (02/12/2026)
 
 - Corrige a causa do enquadramento incorreto: a câmera da HUD agora é atualizada depois que o controlador HiDPI redimensiona o buffer do canvas, inclusive na inicialização.
