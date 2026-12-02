@@ -1,3 +1,9 @@
+## 2.32.5 — Prepara o diretório do VFX de Hécathria
+
+- Cria o caminho `public/assets/effects/waifus/hecathria/decreto-da-ruina/` com instruções para colocar os 15 quadros PNG do efeito.
+- Registra que o asset está reservado para integração; a animação ainda não é carregada nem reproduzida no jogo.
+- Versão PATCH: 2.32.4 → 2.32.5.
+
 ## 2.32.4 — Integra as habilidades de Hécathria
 
 - Adiciona Decreto da Ruína: marca inimigos em raio 220 por 4 s; golpes da protagonista acumulam até cinco marcas por alvo; ao expirar, cada marca causa 20% do ataque. Recarga de 20 s e custo de 30 energia.
