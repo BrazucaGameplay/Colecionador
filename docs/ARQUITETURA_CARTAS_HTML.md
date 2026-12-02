@@ -30,7 +30,7 @@ IDs estáveis, minúsculos, sem espaços/acentos. Spritesheets de gameplay não 
 1. Galeria em grade responsiva com três colunas e pelo menos duas linhas visíveis em telas mobile; uma carta por definição cadastrada. Não há abas superiores: o botão global circular do rodapé alterna entre Monstros e Boss, com direção contextual. O host de posicionamento é um elemento separado do componente interno da galeria e nunca deve perder sua classe estrutural.
 2. O painel do bestiário usa a moldura vertical já existente para disponibilizar área útil maior. A grade e o painel se adaptam ao viewport, nunca o arquivo da carta.
 3. Toque/clique abre a carta selecionada dentro do mesmo painel. Na carta ampliada, arrastar para a esquerda revela o verso e arrastar para a direita retorna à frente; setas laterais indicam o gesto. Toque simples e teclado também alternam os lados. Não existe uma etapa separada por botão “Ver status”.
-4. O verso apresenta somente dados reais. Monstros e Boss usam os status registrados em suas definições. Waifus mostram descrição, até cinco passivas (nome e valor do efeito, sem repetir o mesmo valor), habilidade ativa e skin do catálogo. Não inventar valores.
+4. O verso apresenta somente dados reais. Monstros e Boss usam os status registrados em suas definições. Waifus mostram função de combate quando cadastrada, descrição, até cinco passivas (nome e valor do efeito, sem repetir o mesmo valor), habilidade ativa e skin do catálogo. A raridade fixa aparece na identificação da carta no Bestiário. Não inventar valores.
 5. O botão global do rodapé restaura a grade quando uma carta está aberta; na grade, alterna categorias. O X global fecha o painel. Não renderizar controles locais duplicados.
 
 ## Implementação
