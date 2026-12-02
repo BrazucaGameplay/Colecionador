@@ -410,16 +410,3 @@
 .html-game-ui__card-description { width: 100%; max-height: 27%; overflow-y: auto; margin: 0; color: #f2ddc4; font-size: clamp(9px, 2.1vw, 11px); line-height: 1.25; text-align: center; scrollbar-width: thin; }
 [data-panel-key="bestiary"] .html-game-ui__card-face--back .html-game-ui__card-stats { max-height: 55%; }
 
-
-/* Retrato de perfil opcional no verso das entradas do Bestiário. */
-.html-game-ui__card-profile-portrait {
-  display: block;
-  flex: 0 0 auto;
-  width: auto;
-  height: clamp(42px, 15%, 62px);
-  max-width: 38%;
-  object-fit: contain;
-  object-position: center;
-  border: 1px solid rgba(245, 213, 138, .42);
-  border-radius: 4px;
-}
