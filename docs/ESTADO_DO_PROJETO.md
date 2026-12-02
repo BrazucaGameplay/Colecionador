@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão desta branch:** 2.30.3 (Organiza os assets de carta do Orc)  
-**Atualizado em:** 02/12/2026 — renomeação e organização dos assets de carta do Orc da Clava.
+**Versão desta branch:** 2.30.4 (Consolida a carta oficial do Slime)  
+**Atualizado em:** 02/12/2026 — consolidação do asset oficial da carta do monstro Slime.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -41,7 +41,7 @@
 
 - **Implementado:** entrada por toque/destino, arraste de câmera e zoom por pinça; não há joystick virtual.
 - **Implementado na branch `refactor/gameplay-simulation-architecture`:** simulação central de passo fixo, motor de movimento compartilhado, navegação A*, direção/resolução de combate e IA de monstros. CI aprovado com 249 testes automatizados, 4 testes Chromium e build de produção; validação Android pendente após publicação.
-- **Implementado:** Slime como espécie registrada e primeira entrada do bestiário; drop da carta Donzela Slime (20%) e drop independente da Rosa (30%), com coleção e inventário persistentes. A arte da Donzela Slime já incorpora a moldura fixa da personagem; cada aquisição sorteia somente qualidade D/C/B/A/S.
+- **Implementado:** Slime como espécie registrada e primeira entrada do bestiário, usando exclusivamente `assets/cards/monsters/slime/slime.jpg`; drop da carta Donzela Slime (20%) e drop independente da Rosa (30%), com coleção e inventário persistentes. A arte da Donzela Slime já incorpora a moldura fixa da personagem; cada aquisição sorteia somente qualidade D/C/B/A/S.
 - **Implementado:** Orc da Clava cadastrado na categoria Monstros do Bestiário usando `assets/cards/monsters/orc/orc.jpg`. A arte veio de `ogro.jpg`, renomeada para `orc.jpg`; a pasta também foi renomeada de `ogre` para `orc`. O arquivo `ogro_clava.webp` foi removido conforme solicitado. A carta está vinculada à definição de Orc já existente, preservando spawn, atributos e comportamento de combate.
 - **Implementado:** equipamento de até três cartas, sem duplicar espécie nos espaços.
 - **Implementado:** Casa com doze espaços disponíveis desde o início; cada posição referencia uma instância individual da coleção, permite cópias distintas da mesma waifu, substituição e reorganização, sem duplicar ou remover a carta da coleção.

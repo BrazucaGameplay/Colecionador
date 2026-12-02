@@ -1,3 +1,12 @@
+# 2.30.4 — Consolida a carta oficial do monstro Slime (02/12/2026)
+
+- Define `public/assets/cards/monsters/slime/slime.jpg` como a única carta do monstro Slime.
+- Atualiza o catálogo do Bestiário e a referência do teste de catálogo para o novo caminho.
+- Exclui a cópia antiga `monsters/slime/card.jpg` e a cópia duplicada `waifus/slime.jpg` (mesmo conteúdo binário de `monsters/slime/slime.jpg`).
+- Preserva os assets `card_slime.webp` e `card_slime.png`, que pertencem à carta distinta da Donzela Slime, não à carta do monstro.
+- Atualiza a documentação e o validador para conferir o JPG oficial 1024 × 1536 (2:3).
+- Versão PATCH: 2.30.3 → 2.30.4.
+
 # 2.30.3 — Organiza os assets de carta do Orc da Clava (02/12/2026)
 
 - Renomeia a pasta de cartas `ogre/` para `orc/`.

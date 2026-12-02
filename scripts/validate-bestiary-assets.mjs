@@ -1,6 +1,9 @@
 import { readFile } from 'node:fs/promises';
 
-const cardPath = 'public/assets/cards/monsters/orc/orc.jpg';
+const cardPaths = [
+  { path: 'public/assets/cards/monsters/orc/orc.jpg', label: 'Orc' },
+  { path: 'public/assets/cards/monsters/slime/slime.jpg', label: 'Slime' }
+];
 const MAX_BYTES = 1024 * 1024;
 
 function jpegDimensions(buffer, label) {
@@ -22,10 +25,12 @@ function jpegDimensions(buffer, label) {
   throw new Error('Não foi possível ler as dimensões JPEG: ' + label);
 }
 
-const card = await readFile(cardPath);
-if (card.length > MAX_BYTES) throw new Error('Carta excede 1 MiB: ' + cardPath);
-const dimensions = jpegDimensions(card, cardPath);
-if (Math.abs(dimensions.width / dimensions.height - 2 / 3) > 0.015) {
-  throw new Error('Carta do Orc deve respeitar proporção 2:3; encontrado ' + dimensions.width + ' × ' + dimensions.height);
+for (const item of cardPaths) {
+  const card = await readFile(item.path);
+  if (card.length > MAX_BYTES) throw new Error('Carta excede 1 MiB: ' + item.path);
+  const dimensions = jpegDimensions(card, item.path);
+  if (Math.abs(dimensions.width / dimensions.height - 2 / 3) > 0.015) {
+    throw new Error('Carta do ' + item.label + ' deve respeitar proporção 2:3; encontrado ' + dimensions.width + ' × ' + dimensions.height);
+  }
+  console.log('Carta JPG do ' + item.label + ' válida: ' + dimensions.width + ' × ' + dimensions.height + '.');
 }
-console.log('Carta JPG do Orc da Clava válida: ' + dimensions.width + ' × ' + dimensions.height + '.');

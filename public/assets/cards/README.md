@@ -11,4 +11,4 @@ Colocar o arquivo original final, sem alteração, em `card.<ext>`. Preservar pi
 A origem principal das cartas de waifus permanece no repositório separado. Este diretório recebe cópia final apenas quando necessária para distribuição neste jogo.
 
 ## Carta do Slime
-Caminho: `public/assets/cards/monsters/slime/card.<ext>`. A referência enviada em 27/11/2026 tem 1024 × 1536 px. O usuário forneceu 11 cartas JPG, organizadas em pastas individuais; nenhum arquivo foi convertido ou alterado.
+Caminho oficial do monstro Slime: `public/assets/cards/monsters/slime/slime.jpg` (1024 × 1536 px). Esse é o único arquivo de carta do monstro Slime; não manter cópias alternativas em outras pastas.

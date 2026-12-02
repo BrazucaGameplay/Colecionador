@@ -1,7 +1,6 @@
 # Carta oficial do Slime
 
-**Arquivo esperado:** `card.jpg`  
-**Caminho completo:** `public/assets/cards/monsters/slime/card.jpg`  
-**Arquivo recebido:** JPG original, movido para a pasta desta espécie sem recompressão ou alteração.
+**Arquivo oficial:** `slime.jpg`  
+**Caminho completo:** `public/assets/cards/monsters/slime/slime.jpg`
 
-Coloque aqui o arquivo original final, sem recorte, redimensionamento, filtros, recompressão ou qualquer alteração. O bestiário HTML deve se adaptar à imagem. Esta pasta é exclusiva da carta estática, não de sprites de animação.
+Este é o único asset de carta do monstro Slime. O arquivo original é preservado sem recorte, redimensionamento, filtros ou recompressão. Esta pasta é exclusiva da carta estática; sprites de animação permanecem em `public/assets/monsters/slime/`.
