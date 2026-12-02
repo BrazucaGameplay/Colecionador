@@ -7,7 +7,10 @@ import MovementIntentResolver from '../../systems/gameplay/MovementIntentResolve
 import GameplayCommandQueue from '../../systems/gameplay/GameplayCommandQueue.js';
 import GameplaySimulation from '../../systems/gameplay/GameplaySimulation.js';
 import CombatDirector from '../../systems/combat/CombatDirector.js';
-import CombatResolver from '../../systems/combat/CombatResolver.js';\nimport CombatEventPipeline from '../../systems/combat/CombatEventPipeline.js';\nimport EffectScheduler from '../../systems/abilities/EffectScheduler.js';\nimport EffectRuntime from '../../systems/abilities/EffectRuntime.js';
+import CombatResolver from '../../systems/combat/CombatResolver.js';
+import CombatEventPipeline from '../../systems/combat/CombatEventPipeline.js';
+import EffectScheduler from '../../systems/abilities/EffectScheduler.js';
+import EffectRuntime from '../../systems/abilities/EffectRuntime.js';
 import MonsterAIController from '../../systems/monsters/MonsterAIController.js';
 import BossAbilitySystem from '../../systems/bosses/BossAbilitySystem.js';
 import ActorRendererSync from '../../systems/gameplay/ActorRendererSync.js';
@@ -47,14 +50,20 @@ export default class GameSystemsBootstrap {
     const targetBuffer = [], attackerBuffer = [];
     const collectTargets = () => { targetBuffer.length = 0; for (const target of monsterManager.getAliveEntities()) targetBuffer.push(target); for (const target of bossManager?.getAliveEntities?.() || []) targetBuffer.push(target); return targetBuffer; };
     const collectAttackers = () => { attackerBuffer.length = 0; for (const entry of monsterManager.getCombatEntries()) attackerBuffer.push(entry); for (const entry of bossManager?.getCombatEntries?.() || []) attackerBuffer.push(entry); return attackerBuffer; };
-    scene.combatEventPipeline = new CombatEventPipeline();\n    scene.effectScheduler = new EffectScheduler();\n    scene.effectRuntime = new EffectRuntime({ pipeline: scene.combatEventPipeline, scheduler: scene.effectScheduler });\n    monsterManager.setCombatEventPipeline?.(scene.combatEventPipeline);\n    bossManager?.setCombatEventPipeline?.(scene.combatEventPipeline);\n    scene.combatDirector = new CombatDirector({
+    scene.combatEventPipeline = new CombatEventPipeline();
+    scene.effectScheduler = new EffectScheduler();
+    scene.effectRuntime = new EffectRuntime({ pipeline: scene.combatEventPipeline, scheduler: scene.effectScheduler });
+    monsterManager.setCombatEventPipeline?.(scene.combatEventPipeline);
+    bossManager?.setCombatEventPipeline?.(scene.combatEventPipeline);
+    scene.combatDirector = new CombatDirector({
       player, movement: scene.movementEngine, intents: scene.movementIntents,
       getTargets: () => collectTargets()
     });
     scene.combatResolver = new CombatResolver({
       player,
       getTargets: () => collectTargets(),
-      getAttackers: () => collectAttackers(),\n      eventPipeline: scene.combatEventPipeline,
+      getAttackers: () => collectAttackers(),
+      eventPipeline: scene.combatEventPipeline,
       onPlayerAbility: (target, now) => {
         const result = waifuAbilities?.activateNextReadyAbility?.(target, now);
         if (!result?.changed) return false;
@@ -81,7 +90,8 @@ export default class GameSystemsBootstrap {
       combatResolver: scene.combatResolver,
       monsterAI: scene.monsterAI,
       bossAI: scene.bossAI,
-      bossAbilities: scene.bossAbilities,\n      effectScheduler: scene.effectScheduler,
+      bossAbilities: scene.bossAbilities,
+      effectScheduler: scene.effectScheduler,
       bossManager,
       player,
       monsterManager,
@@ -119,7 +129,8 @@ export default class GameSystemsBootstrap {
     this.initialized = true;
     return {
       progression: scene.progression, movementEngine: scene.movementEngine, combatDirector: scene.combatDirector,
-      combatResolver: scene.combatResolver, combatEventPipeline: scene.combatEventPipeline,\n      effectRuntime: scene.effectRuntime, effectScheduler: scene.effectScheduler, monsterAI: scene.monsterAI,
+      combatResolver: scene.combatResolver, combatEventPipeline: scene.combatEventPipeline,
+      effectRuntime: scene.effectRuntime, effectScheduler: scene.effectScheduler, monsterAI: scene.monsterAI,
       gameplaySimulation: scene.gameplaySimulation, touchInput: scene.touchInput,
       performanceMonitor: scene.performanceMonitor, destinationMarker: scene.destinationMarker
     };
@@ -130,7 +141,10 @@ export default class GameSystemsBootstrap {
     if (!scene) return;
     scene.performanceMonitor?.destroy(); scene.performanceMonitor = null;
     scene.touchInput?.destroy(); scene.touchInput = null;
-    scene.gameplaySimulation?.destroy(); scene.gameplaySimulation = null;\n    scene.effectRuntime?.destroy(); scene.effectRuntime = null;\n    scene.effectScheduler?.destroy(); scene.effectScheduler = null;\n    scene.combatEventPipeline?.destroy(); scene.combatEventPipeline = null;
+    scene.gameplaySimulation?.destroy(); scene.gameplaySimulation = null;
+    scene.effectRuntime?.destroy(); scene.effectRuntime = null;
+    scene.effectScheduler?.destroy(); scene.effectScheduler = null;
+    scene.combatEventPipeline?.destroy(); scene.combatEventPipeline = null;
     scene.combatResolver = null; scene.combatDirector = null;
     scene.monsterAI = null; scene.bossAI = null; scene.bossAbilities = null; scene.actorRendererSync = null;
     scene.movementEngine = null; scene.movementIntents = null; scene.gameplayCommands = null;
