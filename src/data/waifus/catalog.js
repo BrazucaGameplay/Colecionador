@@ -4,6 +4,7 @@ export const WAIFU_CATALOG = Object.freeze([
     id: 'hecathria',
     name: 'Hécathria',
     displaySpeciesName: 'Hécathria',
+    rarity: 'Lendário',
     cardAsset: 'assets/cards/waifus/Hécathria.webp'
   }),
   Object.freeze({
