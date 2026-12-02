@@ -16,6 +16,10 @@ export default class Preload extends Phaser.Scene{
    const index=String(frame).padStart(3,'0');
    this.load.image('hecathria-decree-vfx-'+index,import.meta.env.BASE_URL+'assets/effects/waifus/hecathria/decreto-da-ruina/frame_'+index+'.png');
   }
+  for(let frame=0;frame<12;frame++){
+   const index=String(frame).padStart(3,'0');
+   this.load.image('azrathia-seismic-fist-impact-'+index,import.meta.env.BASE_URL+'assets/effects/waifus/azrathia/seismic-fist-impact/frame_'+index+'.png?v=2.32.10');
+  }
   queuePlayerSpriteAssets(this.load);
  }
  async create(){

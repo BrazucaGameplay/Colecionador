@@ -91,6 +91,12 @@ export default class Game extends Phaser.Scene {
       frameRate: 15 / 4,
       repeat: -1
     });
+    this.anims.create({
+      key: 'azrathia-seismic-fist-impact',
+      frames: Array.from({ length: 12 }, (_, index) => ({ key: 'azrathia-seismic-fist-impact-' + String(index).padStart(3, '0') })),
+      frameRate: 15,
+      repeat: 0
+    });
     this.audioManager = new AudioManager(this);
     this.audioManager.setRegion(this.islandConfig.audioRegionId || this.activeIslandId);
     this.worldTransition = new WorldTransition(this);
@@ -579,53 +585,34 @@ export default class Game extends Phaser.Scene {
 
   launchWaifuAreaStun({ ability, target }) {
     const radius = Math.max(0, Number(ability.radius) || 0);
-    if (!target?.alive || radius <= 0 || !this.player?.alive || !this.tweens || !this.add) return false;
+    if (!target?.alive || radius <= 0 || !this.player?.alive || !this.add || !this.time) return false;
     const castMs = Math.max(0, Number(ability.castMs) || 0);
-    const parts = [
-      this.add.circle(0, 0, radius, 0x59cce4, 0.14),
-      this.add.circle(0, 0, radius, 0x000000, 0).setStrokeStyle(7, 0xb9f5ff, 0.98),
-      this.add.circle(0, 0, radius * 0.72, 0x000000, 0).setStrokeStyle(3, 0xe8c77b, 0.9)
-    ];
-    const cracks = this.add.graphics();
-    cracks.lineStyle(4, 0xe7faff, 0.92);
-    for (let index = 0; index < 14; index++) {
-      const angle = Math.PI * 2 * index / 14;
-      const bend = angle + (index % 2 ? 0.11 : -0.11);
-      cracks.beginPath();
-      cracks.moveTo(Math.cos(angle) * radius * 0.12, Math.sin(angle) * radius * 0.12);
-      cracks.lineTo(Math.cos(bend) * radius * 0.46, Math.sin(bend) * radius * 0.46);
-      cracks.lineTo(Math.cos(angle) * radius * (0.78 + (index % 3) * 0.045), Math.sin(angle) * radius * (0.78 + (index % 3) * 0.045));
-      cracks.strokePath();
-    }
-    parts.push(cracks);
-    const wave = this.add.container(target.x, target.y, parts).setDepth(1200).setScale(0.08).setAlpha(0.96);
-    this.tweens.add({
-      targets: wave, scaleX: 1, scaleY: 1, alpha: 0.82, duration: castMs, ease: 'Cubic.Out',
-      onComplete: () => {
-        wave.destroy();
-        const now = this.time.now;
-        const damage = Math.max(0, Number(ability.damage) || 0) * (Number(this.player?.stats?.skillPower) || 1);
-        const stunMs = Math.max(0, Number(ability.stunMs) || 0);
-        const radiusSquared = radius * radius;
-        const affected = new Set();
-        for (const manager of [this.monsterManager, this.bossManager]) {
-          for (const entity of manager?.getAliveEntities?.() || []) {
-            if (!entity?.alive || affected.has(entity.id)) continue;
-            const dx = entity.x - target.x, dy = entity.y - target.y;
-            if (dx * dx + dy * dy > radiusSquared) continue;
-            affected.add(entity.id);
-            manager.damage(entity.id, damage, now, this.player?.stats?.penetration || 0);
-            if (entity.alive && stunMs > 0) {
-              this.effectRuntime?.applyStatus(entity, {
-                id: 'stun', durationMs: stunMs, now,
-                metadata: { sourceAbilityId: ability.id }
-              });
-            }
+    const impact = this.add.sprite(target.x, target.y, 'azrathia-seismic-fist-impact-000')
+      .setDepth(1200)
+      .setDisplaySize(radius * 2, radius * 2);
+    impact.once('animationcomplete', () => impact.destroy());
+    impact.play('azrathia-seismic-fist-impact');
+
+    this.time.delayedCall(castMs, () => {
+      const now = this.time.now;
+      const damage = Math.max(0, Number(ability.damage) || 0) * (Number(this.player?.stats?.skillPower) || 1);
+      const stunMs = Math.max(0, Number(ability.stunMs) || 0);
+      const radiusSquared = radius * radius;
+      const affected = new Set();
+      for (const manager of [this.monsterManager, this.bossManager]) {
+        for (const entity of manager?.getAliveEntities?.() || []) {
+          if (!entity?.alive || affected.has(entity.id)) continue;
+          const dx = entity.x - target.x, dy = entity.y - target.y;
+          if (dx * dx + dy * dy > radiusSquared) continue;
+          affected.add(entity.id);
+          manager.damage(entity.id, damage, now, this.player?.stats?.penetration || 0);
+          if (entity.alive && stunMs > 0) {
+            this.effectRuntime?.applyStatus(entity, {
+              id: 'stun', durationMs: stunMs, now,
+              metadata: { sourceAbilityId: ability.id }
+            });
           }
         }
-        const impact = this.add.circle(target.x, target.y, Math.max(24, radius * 0.18), 0xe7fbff, 0.7)
-          .setStrokeStyle(5, 0x75dff2, 0.95).setDepth(1201);
-        this.tweens.add({ targets: impact, scale: 2.4, alpha: 0, duration: 260, ease: 'Cubic.Out', onComplete: () => impact.destroy() });
       }
     });
     return true;
