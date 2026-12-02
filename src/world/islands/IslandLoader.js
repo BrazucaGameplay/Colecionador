@@ -70,7 +70,7 @@ export default class IslandLoader {
     this.loadedIslandId = config.id; this.released = false;
     const treeTextureKeys = config.treeTextureKeys || [];
     const profiles = treeTextureKeys.length
-      ? new TreeTexturePipeline(scene).prepare(treeTextureKeys)
+      ? new TreeTexturePipeline(scene).prepare(treeTextureKeys,{mipmapsEnabled:config.treeMipmapsEnabled!==false})
       : Object.freeze({});
     scene.registry.set('treeTextureProfiles', profiles);
     reportProgress(0.69, 'Texturas da ilha preparadas');
