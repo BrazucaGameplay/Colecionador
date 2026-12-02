@@ -544,8 +544,11 @@ export default class Game extends Phaser.Scene {
     const vfx = this.add.sprite(centerX, centerY, 'hecathria-decree-vfx-000')
       .setDepth(1200)
       .setDisplaySize(radius * 2, radius * 2);
-    this.time.delayedCall(durationMs, () => {
+    this._hecathriaDecreeVfx = vfx;
+    this._hecathriaDecreeVfxTimer = this.time.delayedCall(durationMs, () => {
       if (vfx.active) vfx.destroy();
+      if (this._hecathriaDecreeVfx === vfx) this._hecathriaDecreeVfx = null;
+      this._hecathriaDecreeVfxTimer = null;
     });
     vfx.play('hecathria-decree-vfx');
 
@@ -680,6 +683,9 @@ export default class Game extends Phaser.Scene {
     }
     this.movementEngine?.setPaused(!this.player?.alive);
     this.gameplaySimulation?.advance(delta, this.time.now, this.camera);
+    if (this._hecathriaDecreeVfx?.active && this.player) {
+      this._hecathriaDecreeVfx.setPosition(this.player.x, this.player.y);
+    }
     const combatTarget = this.combatDirector?.target;
     const bossEncounter = Boolean(combatTarget?.isBoss || combatTarget?.definition?.category === 'boss');
     this.audioManager?.setCombat(this.player?.isInCombat(this.time.now) === true, { boss: bossEncounter });
@@ -711,6 +717,10 @@ export default class Game extends Phaser.Scene {
     this.game.events.off(Phaser.Core.Events.PAUSE, this._flushOnNativePause);
 
     if (this.scene.isActive('GameUI')) this.scene.stop('GameUI');
+    this._hecathriaDecreeVfxTimer?.remove(false);
+    this._hecathriaDecreeVfxTimer = null;
+    this._hecathriaDecreeVfx?.destroy();
+    this._hecathriaDecreeVfx = null;
     this.anims?.remove('hecathria-decree-vfx');
     this.cameraController?.destroy();
     this.cameraController = null;
