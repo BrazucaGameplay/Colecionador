@@ -7,6 +7,7 @@ function toEntry(definition, category) {
     category,
     name: definition.bestiary?.name ?? definition.name,
     description: definition.bestiary?.description ?? null,
+    rarity: category === 'monster' ? (definition.rarity || 'Comum') : null,
     cardAsset: definition.bestiary?.cardAsset ?? null,
     definition
   });
