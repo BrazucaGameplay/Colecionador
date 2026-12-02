@@ -540,10 +540,6 @@
 .html-game-ui__waifu-card-art[data-quality="B"] .html-game-ui__waifu-card-inscription-name { color: #78C7F2; }
 .html-game-ui__waifu-card-art[data-quality="A"] .html-game-ui__waifu-card-inscription-name { color: #C9A0F4; }
 .html-game-ui__waifu-card-art[data-quality="S"] .html-game-ui__waifu-card-inscription-name { color: #F4CF70; }
-.html-game-ui__waifu-card-inscription-level {
-  display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(6px, 3.2cqw, 13px); line-height: 1.05;
-}
 
 
 /* Inventário: só itens possuídos aparecem; detalhes são abertos por seleção. */
