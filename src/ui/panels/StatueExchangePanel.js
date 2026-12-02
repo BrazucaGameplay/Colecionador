@@ -76,6 +76,7 @@ export default class StatueExchangePanel {
         name: acquisition.name || definition.name,
         category: 'waifu',
         quality: acquisition.quality || 'D',
+        rarityLabel: definition.rarity || 'Comum',
         intimacyLevel: this.game?.waifuIntimacy?.getProgress(acquisition.instanceId)?.level || 1
       }];
     });
