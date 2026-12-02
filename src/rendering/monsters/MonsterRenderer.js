@@ -38,6 +38,7 @@ export default class MonsterRenderer {
     this.definition = definition;
     this.currentState = null;
     this.currentDirection = null;
+    this.currentPack = null;
     this.actionUntil = 0;
     this.inView = true;
     this.shadowEnabled = false;
