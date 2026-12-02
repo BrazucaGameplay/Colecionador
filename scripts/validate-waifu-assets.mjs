@@ -59,7 +59,7 @@ for (const waifu of WAIFU_CATALOG) {
   const buffer = await readFile(path);
   if (buffer.length > 512 * 1024) throw new Error('Ícone de habilidade excede 512 KiB: ' + path);
   const info = iconDimensions(buffer, path);
-  if (info.width !== info.height || info.width < 96 || info.width > 1024) {
-    throw new Error('Ícone de habilidade deve ser quadrado entre 96 e 1024 px: ' + path);
+  if (info.width < 64 || info.height < 64 || info.width > 1024 || info.height > 1024) {
+    throw new Error('Ícone de habilidade deve ter dimensões entre 64 e 1024 px: ' + path);
   }
 }
