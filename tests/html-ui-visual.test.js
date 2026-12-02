@@ -382,6 +382,7 @@ test('Jaula começa no topo do conteúdo e mantém rolagem vertical por toque', 
   assert.match(grid, /overscroll-behavior-y:\s*contain/);
   assert.match(grid, /touch-action:\s*pan-y/);
 });
+
 test('layout do equipamento usa frame 2:3 independente dos botões e das ações', () => {
   const source = readHtmlGameUICss();
   const css = source.slice(source.lastIndexOf('/* Equipamento do Perfil:'));
