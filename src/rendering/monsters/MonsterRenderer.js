@@ -157,7 +157,7 @@ export default class MonsterRenderer {
 
   update(now = 0) {
     if (this.currentState === 'attack' &&
-        (now >= this.actionUntil || !this.sprite?.anims?.isPlaying)) {
+        (now >= this.actionUntil || (this.currentPack?.frameWidth && !this.sprite?.anims?.isPlaying))) {
       this.currentState = null;
       this.actionUntil = 0;
       return true;
