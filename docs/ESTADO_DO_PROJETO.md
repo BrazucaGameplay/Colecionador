@@ -3,7 +3,7 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão desta branch:** 2.28.0 (Oferenda progressiva para quebrar o selo da estátua)  
+**Versão desta branch:** 2.28.1 (Ajustes visuais e confirmação da oferenda na Jaula)  
 **Atualizado em:** 02/12/2026 — oferenda progressiva e recompensa de qualidade aleatória na estátua da Ilha 2.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
@@ -35,7 +35,7 @@
 
 ## 3. Gameplay
 
-- **Implementado:** a estátua do mago na Ilha 2 abre a oferenda ao tocar na área de interação e se aproximar. A tela principal mantém Hécathria em destaque e informa a mecânica/recompensa; o botão Adicionar Cartas abre a Jaula para selecionar uma ou várias instâncias. As cartas só são consumidas em Confirmar Oferenda. O progresso parcial (0–20) é persistido entre sessões; cada confirmação incrementa o selo e, ao completar 20 cartas, concede Hécathria com qualidade aleatória usando os pesos existentes (S 1%, A 2%, B 3%, C 4%, D 90%). Casa/equipamento são reconciliados e a gravação é imediata, com rollback em falha.
+- **Implementado:** a estátua do mago na Ilha 2 abre a oferenda ao tocar na área de interação e se aproximar. A tela principal mantém Hécathria em destaque, agora em tamanho maior e com raridade Lendário; exibe mecânica/recompensa, progresso e botão Adicionar Cartas. A confirmação ocorre dentro da Jaula após selecionar uma ou várias instâncias; a tela principal não possui botão de confirmação. O progresso parcial (0–20) é persistido entre sessões; cada confirmação incrementa o selo e, ao completar 20 cartas, concede Hécathria com qualidade aleatória usando os pesos existentes (S 1%, A 2%, B 3%, C 4%, D 90%). Casa/equipamento são reconciliados e a gravação é imediata, com rollback em falha.
 
 
 - **Implementado:** entrada por toque/destino, arraste de câmera e zoom por pinça; não há joystick virtual.
