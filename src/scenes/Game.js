@@ -88,8 +88,8 @@ export default class Game extends Phaser.Scene {
     this.anims.create({
       key: 'hecathria-decree-vfx',
       frames: Array.from({ length: 15 }, (_, index) => ({ key: 'hecathria-decree-vfx-' + String(index).padStart(3, '0') })),
-      frameRate: 24,
-      repeat: 0
+      frameRate: 15 / 4,
+      repeat: -1
     });
     this.audioManager = new AudioManager(this);
     this.audioManager.setRegion(this.islandConfig.audioRegionId || this.activeIslandId);
@@ -539,17 +539,21 @@ export default class Game extends Phaser.Scene {
     const durationMs = Math.max(1, Number(ability.markDurationMs) || 4000);
     const maxMarks = Math.max(1, Math.floor(Number(ability.maxMarks) || 5));
     const damagePerMark = Math.max(0, Number(ability.damagePerMark) || 0.2);
-    const vfx = this.add.sprite(target.x, target.y, 'hecathria-decree-vfx-000')
+    const centerX = this.player.x;
+    const centerY = this.player.y;
+    const vfx = this.add.sprite(centerX, centerY, 'hecathria-decree-vfx-000')
       .setDepth(1200)
       .setDisplaySize(radius * 2, radius * 2);
-    vfx.once(Phaser.Animations.Events.ANIMATION_COMPLETE, () => vfx.destroy());
+    this.time.delayedCall(durationMs, () => {
+      if (vfx.active) vfx.destroy();
+    });
     vfx.play('hecathria-decree-vfx');
 
     const marked = new Set();
     for (const manager of [this.monsterManager, this.bossManager]) {
       for (const entity of manager?.getAliveEntities?.() || []) {
         if (!entity?.alive || marked.has(entity.id)) continue;
-        const dx = entity.x - target.x, dy = entity.y - target.y;
+        const dx = entity.x - centerX, dy = entity.y - centerY;
         if (dx * dx + dy * dy > radiusSquared) continue;
         marked.add(entity.id);
         this.effectRuntime.applyStatus(entity, {
