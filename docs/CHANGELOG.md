@@ -1,3 +1,11 @@
+# 2.30.1 — Cadastra Ogro da Clava no Bestiário (02/12/2026)
+
+- Adiciona Ogro da Clava à categoria Monstros sem habilitar spawn ou alterar o gameplay.
+- Usa `assets/cards/monsters/ogre/card.jpg` na galeria e `assets/cards/monsters/ogre/ogro_clava.webp` como retrato de perfil no verso da carta.
+- Exibe a descrição no verso e mantém os status não cadastrados sem inventar valores de combate.
+- Adiciona validação de formato, dimensões, proporção e peso dos dois assets no prebuild.
+- Versão PATCH: 2.30.0 → 2.30.1.
+
 # 2.30.0 — Integra spritesheets direcionais do Orc da Clava (02/12/2026)
 
 - Integra os quatro arquivos PNG enviados: alerta, corrida, ataque e morte.

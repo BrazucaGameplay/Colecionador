@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão desta branch:** 2.30.0 (Integração das animações direcionais do Orc da Clava)  
-**Atualizado em:** 02/12/2026 — integração dos spritesheets direcionais do Orc da Clava na Ilha 1.
+**Versão desta branch:** 2.30.1 (Cadastro do Ogro da Clava no Bestiário)  
+**Atualizado em:** 02/12/2026 — cadastro do Ogro da Clava no Bestiário com carta e retrato de perfil.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -42,6 +42,7 @@
 - **Implementado:** entrada por toque/destino, arraste de câmera e zoom por pinça; não há joystick virtual.
 - **Implementado na branch `refactor/gameplay-simulation-architecture`:** simulação central de passo fixo, motor de movimento compartilhado, navegação A*, direção/resolução de combate e IA de monstros. CI aprovado com 249 testes automatizados, 4 testes Chromium e build de produção; validação Android pendente após publicação.
 - **Implementado:** Slime como espécie registrada e primeira entrada do bestiário; drop da carta Donzela Slime (20%) e drop independente da Rosa (30%), com coleção e inventário persistentes. A arte da Donzela Slime já incorpora a moldura fixa da personagem; cada aquisição sorteia somente qualidade D/C/B/A/S.
+- **Implementado:** Ogro da Clava cadastrado na categoria Monstros do Bestiário, com descrição, carta `assets/cards/monsters/ogre/card.jpg` e retrato de perfil `assets/cards/monsters/ogre/ogro_clava.webp` exibido no verso. A entrada é enciclopédica (`spawnable: false`): não cria spawn, atributos de combate nem altera o Boss Sentinela Caído.
 - **Implementado:** equipamento de até três cartas, sem duplicar espécie nos espaços.
 - **Implementado:** Casa com doze espaços disponíveis desde o início; cada posição referencia uma instância individual da coleção, permite cópias distintas da mesma waifu, substituição e reorganização, sem duplicar ou remover a carta da coleção.
 - **Implementado:** cada carta usa arte final com moldura fixa incorporada, qualidade individual por aquisição e inscrição visual na faixa bronze com nome e nível de intimidade; a qualidade S da Slime exibe “Rainha Slime”. O nível é lido do progresso individual da instância na Casa. Os atributos exibem valores-base e bônus de intimidade, aplicados ao combate e às passivas equipadas. Cada carta também possui uma habilidade ativa, até cinco passivas e uma skin. As habilidades ativas equipadas são acionadas automaticamente com prioridade sobre o autoataque ao selecionar um alvo de combate, respeitando recarga e energia; os botões da HUD continuam permitindo acionamento manual. O projétil visual da Gosma Azul usa raio de 14 unidades. Donzela Slime concede Gosma Azul (10 de dano, custo de 10 de energia e recarga de 10 segundos), passivas Vitalidade Gelatinosa (+100 vida máxima) e Defesa Natural (+5 defesa), e Skin 2 alternável. A habilidade não dispara nem inicia recarga sem energia suficiente.
