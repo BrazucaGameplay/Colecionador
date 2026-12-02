@@ -1,3 +1,10 @@
+## 2.32.4 — Integra as habilidades de Hécathria
+
+- Adiciona Decreto da Ruína: marca inimigos em raio 220 por 4 s; golpes da protagonista acumulam até cinco marcas por alvo; ao expirar, cada marca causa 20% do ataque. Recarga de 20 s e custo de 30 energia.
+- Adiciona Pacto Infernal (converte 8% do dano recebido em energia, limitado a 8 por golpe), Marca da Condenação (+12% de dano contra alvos marcados) e Herança Abissal (+4% de dano por eliminação, até 20%, durante 6 s; novas eliminações renovam a duração).
+- Integra os efeitos ao CombatEventPipeline e ao EffectRuntime, preservando a expiração pelo relógio da simulação e removendo listeners no shutdown.
+- Versão PATCH: 2.32.3 → 2.32.4.
+
 ## 2.32.3 — Preserva a duração de atordoamentos sobrepostos
 
 - Corrige o registro do status para que a expiração acompanhe a maior duração efetiva quando um novo atordoamento é aplicado antes do anterior terminar.

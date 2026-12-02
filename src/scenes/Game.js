@@ -23,6 +23,7 @@ import WaifuIntimacyManager from '../systems/waifus/WaifuIntimacyManager.js';
 import ItemInventoryManager from '../systems/items/ItemInventoryManager.js';
 import { getItemDefinition } from '../data/items/catalog.js';
 import AudioManager from '../systems/audio/AudioManager.js';
+import { COMBAT_EVENTS } from '../systems/combat/CombatEventPipeline.js';
 
 const HECATHRIA_QUALITY_WEIGHTS = Object.freeze([
   Object.freeze({ quality: 'S', weight: 1 }),
@@ -247,6 +248,7 @@ export default class Game extends Phaser.Scene {
       showLevelUpNotice: level => this.showLevelUpNotice(level),
       waifuAbilities: this.waifuAbilities
     });
+    this.bindHecathriaCombatEffects();
 
     // Game permanece ativo enquanto a interface é exibida em cena própria.
     this.scene.launch('GameUI');
@@ -465,8 +467,10 @@ export default class Game extends Phaser.Scene {
     if (!target?.alive) return false;
     const energyCost = Math.max(0, Number(ability.energyCost) || 0);
     if (ability.kind === 'area-stun' && !(Number(ability.radius) > 0)) return false;
+    if (ability.kind === 'area-mark' && !(Number(ability.radius) > 0)) return false;
     if (energyCost > 0 && !this.player.spendEnergy(energyCost)) return false;
     if (ability.kind === 'area-stun') return this.launchWaifuAreaStun({ ability, target });
+    if (ability.kind === 'area-mark') return this.launchHecathriaDecree({ ability, target });
     const projectile = this.add.circle(this.player.x, this.player.y - 18, 14, 0x63d9ed, 1)
       .setStrokeStyle(2, 0xe7fbff, 1).setDepth(1200);
     const travelMs = Math.max(120, Math.hypot(target.x - this.player.x, target.y - this.player.y) / Math.max(1, ability.projectileSpeed) * 1000);
@@ -474,6 +478,90 @@ export default class Game extends Phaser.Scene {
       projectile.destroy();
       if (target.alive) { const manager = target.isBoss ? this.bossManager : this.monsterManager; manager?.damage(target.id, ability.damage * this.player.stats.skillPower, this.time.now, 0); }
     } });
+    return true;
+  }
+
+  isHecathriaEquipped() {
+    return this.waifuEquipment?.getEquipped?.().some(card => card.waifuId === 'hecathria') === true;
+  }
+
+  bindHecathriaCombatEffects() {
+    const pipeline = this.combatEventPipeline;
+    if (!pipeline || this._hecathriaCombatUnsubscribers) return;
+    const unsubscribe = [];
+
+    unsubscribe.push(pipeline.on(COMBAT_EVENTS.BEFORE_DAMAGE, event => {
+      if (!this.isHecathriaEquipped() || event.source !== this.player) return;
+      const marked = event.target?.statusEffects?.has('hecathria-doom-mark') === true;
+      const inheritance = this.player?.statusEffects?.get('hecathria-abyssal-inheritance');
+      const stacks = Math.max(0, Math.min(5, Number(inheritance?.metadata?.stacks) || 0));
+      const bonus = (marked ? 0.12 : 0) + stacks * 0.04;
+      if (bonus > 0) event.amount *= 1 + bonus;
+    }));
+
+    unsubscribe.push(pipeline.on(COMBAT_EVENTS.DAMAGE_APPLIED, event => {
+      if (!this.isHecathriaEquipped()) return;
+      if (event.target === this.player && event.source !== this.player) {
+        this.effectRuntime?.restoreEnergy(this.player, Math.min(8, Math.max(0, event.applied) * 0.08));
+        return;
+      }
+      if (event.source !== this.player || !event.target?.alive) return;
+      const mark = event.target.statusEffects?.get('hecathria-doom-mark');
+      if (mark?.metadata) mark.metadata.stacks = Math.min(5, (Number(mark.metadata.stacks) || 0) + 1);
+    }));
+
+    unsubscribe.push(pipeline.on(COMBAT_EVENTS.ACTOR_KILLED, event => {
+      if (!this.isHecathriaEquipped() || event.source !== this.player || !this.effectRuntime) return;
+      const previous = this.player?.statusEffects?.get('hecathria-abyssal-inheritance');
+      const stacks = Math.min(5, (Number(previous?.metadata?.stacks) || 0) + 1);
+      this.effectRuntime.applyStatus(this.player, {
+        id: 'hecathria-abyssal-inheritance',
+        durationMs: 6000,
+        now: event.now,
+        metadata: { stacks }
+      });
+    }));
+
+    this._hecathriaCombatUnsubscribers = unsubscribe;
+  }
+
+  launchHecathriaDecree({ ability, target }) {
+    const radius = Math.max(0, Number(ability.radius) || 0);
+    if (!target?.alive || radius <= 0 || !this.player?.alive || !this.effectRuntime) return false;
+    const now = this.time?.now || 0;
+    const radiusSquared = radius * radius;
+    const durationMs = Math.max(1, Number(ability.markDurationMs) || 4000);
+    const maxMarks = Math.max(1, Math.floor(Number(ability.maxMarks) || 5));
+    const damagePerMark = Math.max(0, Number(ability.damagePerMark) || 0.2);
+    const ring = this.add.circle(target.x, target.y, radius, 0x000000, 0)
+      .setStrokeStyle(6, 0xa64bcb, 0.95).setDepth(1200).setAlpha(0.9);
+    this.tweens.add({
+      targets: ring, scale: 1.12, alpha: 0, duration: 420, ease: 'Cubic.Out',
+      onComplete: () => ring.destroy()
+    });
+
+    const marked = new Set();
+    for (const manager of [this.monsterManager, this.bossManager]) {
+      for (const entity of manager?.getAliveEntities?.() || []) {
+        if (!entity?.alive || marked.has(entity.id)) continue;
+        const dx = entity.x - target.x, dy = entity.y - target.y;
+        if (dx * dx + dy * dy > radiusSquared) continue;
+        marked.add(entity.id);
+        this.effectRuntime.applyStatus(entity, {
+          id: 'hecathria-doom-mark',
+          durationMs,
+          now,
+          metadata: { stacks: 0, maxMarks, sourceAbilityId: ability.id },
+          onExpire: (victim, status, reason) => {
+            const stacks = Math.min(maxMarks, Math.max(0, Number(status.metadata?.stacks) || 0));
+            if (reason !== 'expired' || stacks <= 0 || !victim?.alive) return;
+            const manager = victim.isBoss ? this.bossManager : this.monsterManager;
+            const attack = Math.max(0, Number(this.player?.stats?.attack) || 0);
+            manager?.damage(victim.id, attack * damagePerMark * stacks, status.endsAt, this.player?.stats?.penetration || 0);
+          }
+        });
+      }
+    }
     return true;
   }
 
@@ -617,6 +705,8 @@ export default class Game extends Phaser.Scene {
     this.cameraController?.destroy();
     this.cameraController = null;
     this.camera = null;
+    for (const unsubscribe of this._hecathriaCombatUnsubscribers || []) unsubscribe();
+    this._hecathriaCombatUnsubscribers = null;
     this.gameSystemsBootstrap?.destroy();
     this.waifuAbilities?.destroy(); this.waifuAbilities = null;
     this.waifuEquipment?.destroy(); this.waifuEquipment = null;

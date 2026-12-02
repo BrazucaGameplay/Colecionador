@@ -5,7 +5,43 @@ export const WAIFU_CATALOG = Object.freeze([
     name: 'Hécathria',
     displaySpeciesName: 'Hécathria',
     rarity: 'Lendário',
-    cardAsset: 'assets/cards/waifus/Hécathria.webp'
+    cardAsset: 'assets/cards/waifus/Hécathria.webp',
+    activeAbility: Object.freeze({
+      id: 'hecathria-decreto-da-ruina',
+      name: 'Decreto da Ruína',
+      description: 'Área: 220 | Marcas: até 5 | Duração: 4 s | Explosão: 20% do ataque por marca | Recarga: 20 s | Energia: 30',
+      flavorDescription: 'Marca os inimigos próximos. Cada golpe da protagonista acumula uma marca; quando o efeito termina, as marcas explodem.',
+      kind: 'area-mark',
+      radius: 220,
+      markDurationMs: 4000,
+      maxMarks: 5,
+      damagePerMark: 0.2,
+      cooldownMs: 20000,
+      energyCost: 30
+    }),
+    passiveAbilities: Object.freeze([
+      Object.freeze({
+        id: 'hecathria-pacto-infernal',
+        name: 'Pacto Infernal',
+        description: 'Conversão de dano recebido em energia: 8% | Limite: 8 de energia por golpe',
+        flavorDescription: 'Converte parte do dano recebido em energia, limitada a oito pontos por golpe.',
+        effect: Object.freeze({ stat: 'energyRegen', mode: 'flat', value: 0 })
+      }),
+      Object.freeze({
+        id: 'hecathria-marca-da-condenacao',
+        name: 'Marca da Condenação',
+        description: 'Dano contra inimigos marcados: +12%',
+        flavorDescription: 'A protagonista causa mais dano aos inimigos sob o Decreto da Ruína.',
+        effect: Object.freeze({ stat: 'attack', mode: 'percent', value: 0 })
+      }),
+      Object.freeze({
+        id: 'hecathria-heranca-abissal',
+        name: 'Herança Abissal',
+        description: 'Dano: +4% por eliminação | Máximo: +20% | Duração: 6 s',
+        flavorDescription: 'Cada inimigo eliminado amplia temporariamente o dano da protagonista; novas eliminações renovam a duração.',
+        effect: Object.freeze({ stat: 'attack', mode: 'percent', value: 0 })
+      })
+    ])
   }),
   Object.freeze({
     id: 'ogra',

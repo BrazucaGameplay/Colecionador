@@ -57,11 +57,11 @@ export default class EffectRuntime {
     if (id === 'stun') target.applyStun?.(now, effectiveDuration);
     const scheduleId = this.scheduler.schedule({
       now, durationMs: effectiveDuration, metadata: status,
-      onExpire: () => {
+      onExpire: (_scheduled, reason) => {
         if (target.statusEffects?.get(id) !== status) return;
         target.statusEffects.delete(id);
-        onExpire?.(target, status);
-        this.pipeline?.emit(COMBAT_EVENTS.EFFECT_ENDED, { target, effect: status, now: status.endsAt });
+        onExpire?.(target, status, reason);
+        this.pipeline?.emit(COMBAT_EVENTS.EFFECT_ENDED, { target, effect: status, now: status.endsAt, reason });
       }
     });
     status.scheduleId = scheduleId;
