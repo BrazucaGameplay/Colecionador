@@ -1,8 +1,8 @@
 import { PLAYER_ATTACK_RANGE_WORLD_UNITS } from '../../core/config/index.js';
 
 export default class CombatResolver {
-  constructor({ player, getTargets, getAttackers, onPlayerAttack = () => {}, onPlayerAbility = () => false, attackRange = PLAYER_ATTACK_RANGE_WORLD_UNITS } = {}) {
-    this.player = player; this.getTargets = getTargets; this.getAttackers = getAttackers; this.onPlayerAttack = onPlayerAttack; this.onPlayerAbility = onPlayerAbility;
+  constructor({ player, getTargets, getAttackers, onPlayerAttack = () => {}, onPlayerAbility = () => false, eventPipeline = null, attackRange = PLAYER_ATTACK_RANGE_WORLD_UNITS } = {}) {
+    this.player = player; this.getTargets = getTargets; this.getAttackers = getAttackers; this.onPlayerAttack = onPlayerAttack; this.onPlayerAbility = onPlayerAbility; this.eventPipeline = eventPipeline;
     this.attackRangeSquared = attackRange * attackRange; this.nextPlayerAttackAt = 0; this.lastPlayerAttackInterval = 0; this.destroyed = false;
   }
   update(now) {
@@ -33,7 +33,7 @@ export default class CombatResolver {
       const interval = 1000 / Math.max(0.1, Number(monster.effectiveAttackSpeed ?? monster.stats?.attackSpeed) || 1);
       monster.nextMonsterAttackAt = now + interval;
       monster.markCombat(now);
-      this.player.takeDamage(Math.max(1, Math.floor(Number(monster.stats?.attack) || 1)), now, monster.stats?.penetration || 0);
+      const incomingDamage = Math.max(1, Math.floor(Number(monster.stats?.attack) || 1));\n      const penetration = monster.stats?.penetration || 0;\n      const apply = (amount, defensePenetration) => this.player.takeDamage(amount, now, defensePenetration);\n      if (this.eventPipeline) this.eventPipeline.applyDamage({ source: monster, target: this.player, amount: incomingDamage, penetration, now, apply });\n      else apply(incomingDamage, penetration);
       this.player.markCombat(now);
       entry.renderer?.play?.('attack', now);
     }
@@ -44,5 +44,5 @@ export default class CombatResolver {
     return { remainingMs, durationMs, progress: durationMs > 0 ? 1 - remainingMs / durationMs : 1, ready: remainingMs <= 0 };
   }
   setTarget(id) { this.targetId = id; }
-  destroy() { this.destroyed = true; this.player = null; this.getTargets = null; this.getAttackers = null; this.onPlayerAttack = null; this.onPlayerAbility = null; }
+  destroy() { this.destroyed = true; this.player = null; this.getTargets = null; this.getAttackers = null; this.onPlayerAttack = null; this.onPlayerAbility = null; this.eventPipeline = null; }
 }
