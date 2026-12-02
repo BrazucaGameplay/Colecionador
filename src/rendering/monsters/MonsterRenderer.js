@@ -175,6 +175,7 @@ export default class MonsterRenderer {
     this.sprite?.anims?.stop();
     this.currentState = null;
     this.currentDirection = null;
+    this.currentPack = null;
     this.actionUntil = 0;
     this.inView = false;
     this.shadowEnabled = false;
