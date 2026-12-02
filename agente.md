@@ -83,7 +83,7 @@ Antes de corrigir:
 ## 7. Assets e conteúdo visual
 
 - Retratos do Perfil: canvas 1200 × 1575 (16:21), WebP com alfa, personagem centralizado e composição pronta no arquivo.
-- Cartas de waifu: arte final vertical 2:3 com moldura de raridade incorporada; somente o símbolo de qualidade é sobreposto. Monstros recebem moldura CSS pela raridade oficial (Bronze/Comum, Prata/Incomum, Ouro/Raro, Esmeralda/Épico, Diamante/Lendário). Boss não herda essa moldura.
+- Cartas de waifu: arte final vertical 2:3 com moldura de raridade incorporada; somente o símbolo de qualidade é sobreposto. Não adicionar molduras CSS, bordas, fundos ou sombras retangulares externas a nenhuma carta ou botão. Cartas de monstros preservam a arte integral; raridade continua sendo dado do catálogo. Botões retangulares ficam sem caixa visual externa. Molduras circulares próprias de controles não são retângulos e permanecem.
 - Não converter, redimensionar, recomprimir, recortar ou editar a arte original enviada pelo usuário sem pedido explícito. Arquivo original deve ser preservado; derivados ficam em arquivos separados.
 - Conferir existência, caminho, capitalização e inclusão no build de cada asset referenciado. GitHub Pages diferencia maiúsculas de minúsculas.
 - Nomes novos em minúsculas, sem espaços nem acentos.
