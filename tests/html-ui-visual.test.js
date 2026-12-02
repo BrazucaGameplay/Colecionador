@@ -496,7 +496,7 @@ test('coleção waifu usa o painel 1440x2160 e preserva a proporção 2:3 das ca
 test('frente da carta não desenha moldura retangular externa à arte', () => {
   const css = readHtmlGameUICss();
   const selector = ':is(.html-game-ui__panel--bestiary, .html-game-ui__panel--waifus) .html-game-ui__card-face--front';
-  const index = css.lastIndexOf(selector);
+  const index = css.indexOf(selector);
   const blockStart = css.indexOf('{', index);
   const blockEnd = css.indexOf('}', blockStart);
   const face = index >= 0 && blockStart >= 0 && blockEnd >= 0 ? css.slice(blockStart + 1, blockEnd) : '';
