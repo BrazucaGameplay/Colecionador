@@ -10,7 +10,10 @@ export default class BossFactory extends MonsterFactory {
         if (this.scene.anims.exists(key + '-animation')) continue;
         this.scene.anims.create({
           key: key + '-animation',
-          frames: this.scene.anims.generateFrameNumbers(key, { start: 0, end: frames - 1 }),
+          frames: (() => {
+            const sequence = this.scene.anims.generateFrameNumbers(key, { start: 0, end: frames - 1 });
+            return state === 'run' ? sequence.reverse() : sequence;
+          })(),
           frameRate, repeat
         });
       }
