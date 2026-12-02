@@ -1,0 +1,76 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import CombatEventBus from '../src/systems/combat/CombatEventBus.js';
+import CombatEventPipeline, { COMBAT_EVENTS } from '../src/systems/combat/CombatEventPipeline.js';
+import EffectScheduler from '../src/systems/abilities/EffectScheduler.js';
+import EffectRuntime from '../src/systems/abilities/EffectRuntime.js';
+
+test('CombatEventBus permite cancelar inscrição e encerra listeners', () => {
+  const bus = new CombatEventBus();
+  let calls = 0;
+  const off = bus.on('hit', () => calls++);
+  bus.emit('hit', {});
+  off();
+  bus.emit('hit', {});
+  assert.equal(calls, 1);
+  bus.destroy();
+  assert.equal(bus.destroyed, true);
+});
+
+test('pipeline publica dano aplicado e morte em ordem, preservando o resultado do domínio', () => {
+  const pipeline = new CombatEventPipeline();
+  const target = { alive: true };
+  const events = [];
+  pipeline.on(COMBAT_EVENTS.BEFORE_DAMAGE, event => { event.amount += 2; });
+  pipeline.on(COMBAT_EVENTS.DAMAGE_APPLIED, event => events.push(['damage', event.applied]));
+  pipeline.on(COMBAT_EVENTS.ACTOR_KILLED, () => events.push(['death']));
+  const result = pipeline.applyDamage({
+    target, amount: 3, now: 10,
+    apply: amount => { target.alive = false; return { applied: amount, dead: true }; }
+  });
+  assert.deepEqual(result, { applied: 5, dead: true });
+  assert.deepEqual(events, [['damage', 5], ['death']]);
+});
+
+test('pipeline permite cancelar dano antes de alterar o alvo', () => {
+  const pipeline = new CombatEventPipeline();
+  const target = { alive: true };
+  pipeline.on(COMBAT_EVENTS.BEFORE_DAMAGE, event => { event.cancelled = true; });
+  let applied = false;
+  const result = pipeline.applyDamage({ target, amount: 10, apply: () => { applied = true; } });
+  assert.equal(result.cancelled, true);
+  assert.equal(applied, false);
+});
+
+test('EffectScheduler processa ticks perdidos e expira uma única vez', () => {
+  const scheduler = new EffectScheduler();
+  const ticks = [];
+  const expired = [];
+  scheduler.schedule({
+    now: 0, durationMs: 100, intervalMs: 20,
+    onTick: (_effect, count, now) => ticks.push([count, now]),
+    onExpire: (_effect, reason) => expired.push(reason)
+  });
+  scheduler.update(65);
+  scheduler.update(100);
+  scheduler.update(120);
+  assert.deepEqual(ticks, [[3, 65]]);
+  assert.deepEqual(expired, ['expired']);
+  scheduler.destroy();
+});
+
+test('EffectRuntime mantém status por entidade e limita acúmulos', () => {
+  const pipeline = new CombatEventPipeline();
+  const scheduler = new EffectScheduler();
+  const runtime = new EffectRuntime({ pipeline, scheduler });
+  const target = { alive: true };
+  const status = runtime.applyStatus(target, { id: 'ruin-mark', durationMs: 50, now: 0 });
+  assert.equal(target.statusEffects.get('ruin-mark'), status);
+  assert.equal(runtime.addStack(target, 'ruin', 3, 4), 3);
+  assert.equal(runtime.addStack(target, 'ruin', 3, 4), 4);
+  scheduler.update(50);
+  assert.equal(target.statusEffects.has('ruin-mark'), false);
+  runtime.destroy();
+  scheduler.destroy();
+  pipeline.destroy();
+});
