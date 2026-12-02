@@ -10,7 +10,6 @@ export default class StatueExchangePanel {
     this.game = game;
     this.host = host;
     this.pending = false;
-    this.stagedIds = new Set();
     this.jailSelectedIds = new Set();
 
     const definition = getWaifuDefinition('hecathria');
@@ -21,7 +20,7 @@ export default class StatueExchangePanel {
     this.title = element('h2', 'html-game-ui__statue-exchange-title', 'QUEBRE O SELO DA ESTÁTUA');
     this.reward = element('div', 'html-game-ui__statue-exchange-reward');
     this.rewardCard = createWaifuCardArt({
-      card: { ...definition, rarityLabel: 'Qualidade aleatória' },
+      card: { ...definition, rarityLabel: 'Lendário' },
       alt: 'Carta de Hécathria',
       presentation: 'encyclopedia'
     });
@@ -32,7 +31,6 @@ export default class StatueExchangePanel {
     this.rewardText = element('p', 'html-game-ui__statue-exchange-reward-text',
       'Recompensa: Hécathria · Qualidade aleatória');
     this.progress = element('p', 'html-game-ui__statue-exchange-progress');
-    this.staged = element('p', 'html-game-ui__statue-exchange-staged');
 
     this.addButton = element('button', 'html-game-ui__statue-exchange-button', 'ADICIONAR CARTAS');
     this.addButton.type = 'button';
@@ -43,19 +41,11 @@ export default class StatueExchangePanel {
       this.openJail();
     });
 
-    this.confirmButton = element('button', 'html-game-ui__statue-exchange-button is-primary', 'CONFIRMAR OFERENDA');
-    this.confirmButton.type = 'button';
-    this.confirmButton.addEventListener('click', event => {
-      event.preventDefault();
-      event.stopPropagation();
-      this.confirmOffering();
-    });
-
     this.status = element('p', 'html-game-ui__statue-exchange-status',
-      'As cartas só serão consumidas depois de confirmar a oferenda.');
+      'Selecione suas cartas e confirme a oferenda na Jaula.');
 
     this.mainView.append(this.title, this.reward, this.description, this.rewardText,
-      this.progress, this.staged, this.addButton, this.confirmButton, this.status);
+      this.progress, this.addButton, this.status);
 
     this.jailView = element('section', 'html-game-ui__statue-exchange-jail');
     this.jailView.hidden = true;
@@ -66,10 +56,10 @@ export default class StatueExchangePanel {
     this.cancelButton = element('button', 'html-game-ui__statue-exchange-button', 'VOLTAR');
     this.cancelButton.type = 'button';
     this.cancelButton.addEventListener('click', () => this.closeJail());
-    this.addSelectedButton = element('button', 'html-game-ui__statue-exchange-button is-primary', 'ADICIONAR SELECIONADAS');
-    this.addSelectedButton.type = 'button';
-    this.addSelectedButton.addEventListener('click', () => this.addSelectedCards());
-    this.jailActions.append(this.cancelButton, this.addSelectedButton);
+    this.confirmJailButton = element('button', 'html-game-ui__statue-exchange-button is-primary', 'CONFIRMAR OFERENDA');
+    this.confirmJailButton.type = 'button';
+    this.confirmJailButton.addEventListener('click', () => this.confirmOffering());
+    this.jailActions.append(this.cancelButton, this.confirmJailButton);
     this.jailView.append(this.jailTitle, this.jailCount, this.galleryHost, this.jailActions);
 
     this.root.append(this.mainView, this.jailView);
@@ -86,7 +76,7 @@ export default class StatueExchangePanel {
     if (!quality) return;
     this.reward.removeChild(this.rewardCard.node);
     this.rewardCard = createWaifuCardArt({
-      card: { ...getWaifuDefinition('hecathria'), quality, intimacyLevel: 1 },
+      card: { ...getWaifuDefinition('hecathria'), quality, rarityLabel: 'Lendário', intimacyLevel: 1 },
       alt: 'Hécathria · qualidade ' + quality,
       presentation: 'collection'
     });
@@ -114,18 +104,18 @@ export default class StatueExchangePanel {
 
   openJail() {
     const state = this.game?.getStatueExchangeState?.();
-    if (!state || state.completed || state.remainingCards <= this.stagedIds.size) return;
+    if (!state || state.completed) return;
     this.jailSelectedIds.clear();
     this.jailView.hidden = false;
     this.mainView.hidden = true;
     this.gallery?.destroy();
     this.gallery = new CardGallery(this.galleryHost, {
-      entries: this.getCollectionEntries(this.stagedIds),
+      entries: this.getCollectionEntries(),
       category: 'waifus',
       layout: { minColumnWidth: 68, maxColumns: 3, gap: 10 },
       waifuPresentation: 'collection',
       selectionMode: true,
-      selectionLimit: state.remainingCards - this.stagedIds.size,
+      selectionLimit: state.remainingCards,
       onSelectionChange: ids => {
         this.jailSelectedIds = new Set(ids);
         this.refreshJailCount();
@@ -136,9 +126,8 @@ export default class StatueExchangePanel {
 
   refreshJailCount() {
     const state = this.game?.getStatueExchangeState?.() || { remainingCards: 0 };
-    const maximum = Math.max(0, state.remainingCards - this.stagedIds.size);
-    this.jailCount.textContent = 'Selecionadas: ' + this.jailSelectedIds.size + ' · Ainda pode escolher: ' + maximum;
-    this.addSelectedButton.disabled = this.jailSelectedIds.size < 1;
+    this.jailCount.textContent = 'Selecionadas: ' + this.jailSelectedIds.size + ' · Progresso atual: ' + state.offeredCount + ' / ' + state.requiredCards;
+    this.confirmJailButton.disabled = this.pending || this.jailSelectedIds.size < 1;
   }
 
   closeJail() {
@@ -151,28 +140,15 @@ export default class StatueExchangePanel {
     this.refresh();
   }
 
-  addSelectedCards() {
-    const state = this.game?.getStatueExchangeState?.();
-    if (!state || this.jailSelectedIds.size < 1) return;
-    const room = Math.max(0, state.remainingCards - this.stagedIds.size);
-    let added = 0;
-    for (const id of this.jailSelectedIds) {
-      if (added >= room) break;
-      if (this.stagedIds.has(id)) continue;
-      this.stagedIds.add(id);
-      added += 1;
-    }
-    this.closeJail();
-  }
-
   confirmOffering() {
-    if (this.pending || this.stagedIds.size < 1 || this.confirmButton.disabled) return;
+    if (this.pending || this.jailSelectedIds.size < 1 || this.confirmJailButton.disabled) return;
     this.pending = true;
-    this.refresh();
-    const result = this.game?.offerCardsToStatue?.([...this.stagedIds]);
+    this.refreshJailCount();
+    const result = this.game?.offerCardsToStatue?.([...this.jailSelectedIds]);
     this.pending = false;
     if (result?.changed) {
-      this.stagedIds.clear();
+      this.jailSelectedIds.clear();
+      this.closeJail();
       if (result.completed && result.acquisition) {
         this.status.textContent = 'O selo foi quebrado! Hécathria foi libertada com qualidade ' + result.acquisition.quality + '.';
         this.showRewardQuality(result.acquisition.quality);
@@ -186,7 +162,9 @@ export default class StatueExchangePanel {
     } else {
       this.status.textContent = 'A oferenda não está disponível no momento.';
     }
+    this.pending = false;
     this.refresh();
+    if (!this.jailView.hidden) this.refreshJailCount();
   }
 
   refresh() {
@@ -196,17 +174,9 @@ export default class StatueExchangePanel {
       availableCards: 0, completed: false
     };
     this.progress.textContent = 'Selo: ' + state.offeredCount + ' / ' + state.requiredCards;
-    this.staged.textContent = this.stagedIds.size > 0
-      ? 'Preparadas para confirmar: ' + this.stagedIds.size
-      : 'Nenhuma carta adicionada.';
-    this.addButton.disabled = this.pending || state.completed
-      || state.remainingCards <= this.stagedIds.size
-      || state.availableCards <= this.stagedIds.size;
-    this.confirmButton.disabled = this.pending || state.completed || this.stagedIds.size < 1;
-    this.confirmButton.textContent = this.pending ? 'PROCESSANDO...' : 'CONFIRMAR OFERENDA';
+    this.addButton.disabled = this.pending || state.completed || state.remainingCards <= 0 || state.availableCards <= 0;
     if (state.completed) {
       this.addButton.disabled = true;
-      this.confirmButton.disabled = true;
       if (!this.status.textContent.includes('Hécathria')) this.status.textContent = 'O selo já foi quebrado. Hécathria está na sua coleção.';
     }
   }
@@ -219,7 +189,6 @@ export default class StatueExchangePanel {
     this.host = null;
     this.game = null;
     this.rewardCard = null;
-    this.stagedIds.clear();
     this.jailSelectedIds.clear();
   }
 }
