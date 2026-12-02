@@ -23,7 +23,8 @@
   grid-template-columns: repeat(var(--card-grid-max-columns, 3), minmax(0, 1fr));
   grid-template-rows: repeat(2, max-content);
   grid-auto-rows: max-content;
-  align-content: center;
+  /* Conteúdo maior que a janela precisa começar no topo; center cria overflow negativo inacessível. */
+  align-content: start;
   align-items: start;
   justify-items: stretch;
   column-gap: var(--card-grid-gap, clamp(5px, 1.2vw, 10px));
@@ -31,6 +32,8 @@
   padding: 0;
   overflow-x: hidden;
   overflow-y: auto;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
 }
 .html-game-ui__panel--waifus .html-game-ui__card-tile {
   width: 100%; height: auto; min-width: 0; min-height: 0;

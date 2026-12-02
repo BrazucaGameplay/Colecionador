@@ -257,6 +257,9 @@ export default class Game extends Phaser.Scene {
       const scene = this;
       const trackedCombatEntries = new Map();
       window.__colecionadorE2E = {
+        openPanel(key) {
+          scene.uiScene?.openPanel(key);
+        },
         startCombat(distance = 240) {
           let entry = [...scene.monsterManager.entries.values()].find(item => item.entity.alive);
           for (let attempt = 0; !entry && attempt < 8; attempt++) {

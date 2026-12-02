@@ -373,6 +373,16 @@ test('galeria de waifus compartilha a grade responsiva de três colunas do Besti
   assert.match(grid,/overflow-y:\s*auto/);
 });
 
+test('Jaula começa no topo do conteúdo e mantém rolagem vertical por toque', () => {
+  const source = readHtmlGameUICss();
+  const grid = source.match(/\.html-game-ui__panel--waifus \.html-game-ui__card-grid\s*\{([^}]*)\}/s)?.[1] || '';
+  assert.match(grid, /align-content:\s*start/);
+  assert.doesNotMatch(grid, /align-content:\s*center/);
+  assert.match(grid, /overflow-y:\s*auto/);
+  assert.match(grid, /overscroll-behavior-y:\s*contain/);
+  assert.match(grid, /touch-action:\s*pan-y/);
+});
+
 test('layout do equipamento usa frame 2:3 independente dos botões e das ações', () => {
   const source = readHtmlGameUICss();
   const css = source.slice(source.lastIndexOf('/* Equipamento do Perfil:'));
