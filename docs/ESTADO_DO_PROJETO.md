@@ -3,7 +3,7 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão desta branch:** 2.28.1 (Ajustes visuais e confirmação da oferenda na Jaula)  
+**Versão desta branch:** 2.28.2 (Ajustes visuais e confirmação da oferenda na Jaula)  
 **Atualizado em:** 02/12/2026 — oferenda progressiva e recompensa de qualidade aleatória na estátua da Ilha 2.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
