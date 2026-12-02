@@ -3,7 +3,7 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** BrazucaGameplay/Colecionador  
 **Branch de destino:** main  
-**Atualizado:** 30/11/2026
+**Atualizado:** 02/12/2026
 
 Este é o **único documento normativo para o agente de IA**: regras de trabalho, decisões operacionais e comandos. Nenhum outro documento do repositório cria um fluxo de trabalho paralelo. Os documentos de arquitetura, assets e estado continuam como referências técnicas e descritivas; não substituem nem contradizem estas regras.
 
@@ -83,7 +83,7 @@ Antes de corrigir:
 ## 7. Assets e conteúdo visual
 
 - Retratos do Perfil: canvas 1200 × 1575 (16:21), WebP com alfa, personagem centralizado e composição pronta no arquivo.
-- Cartas de waifu: arte final vertical 2:3 com moldura incorporada; somente o símbolo de qualidade D/C/B/A/S é sobreposto. Monstros e Boss não recebem essas camadas.
+- Cartas de waifu: arte final vertical 2:3 com moldura de raridade incorporada; somente o símbolo de qualidade é sobreposto. Monstros recebem moldura CSS pela raridade oficial (Bronze/Comum, Prata/Incomum, Ouro/Raro, Esmeralda/Épico, Diamante/Lendário). Boss não herda essa moldura.
 - Não converter, redimensionar, recomprimir, recortar ou editar a arte original enviada pelo usuário sem pedido explícito. Arquivo original deve ser preservado; derivados ficam em arquivos separados.
 - Conferir existência, caminho, capitalização e inclusão no build de cada asset referenciado. GitHub Pages diferencia maiúsculas de minúsculas.
 - Nomes novos em minúsculas, sem espaços nem acentos.
@@ -109,6 +109,8 @@ Antes de corrigir:
 ## 9. Catálogos e conteúdo de jogo
 
 - Conteúdo novo entra nos catálogos de dados existentes, com IDs únicos, assets reais e validadores; evitar código específico por carta ou espécie.
+- Classificação única: raridade Comum, Incomum, Raro, Épico, Lendário; qualidade de waifu Plebeia, Nobre, Dama, Princesa, Rainha. Raridade é atributo fixo da carta; qualidade é individual por aquisição. Códigos D/C/B/A/S são IDs internos legados, não nomes de rank.
+- Toda definição de monstro deve declarar raridade; quando ainda não houver classificação específica aprovada, usar Comum como padrão provisório e registrar a pendência.
 - Não inventar atributos, drops, balanceamento, efeitos ou valores de passivas. Usar dados aprovados e existentes.
 - Nova waifu: cadastrar no catálogo; usar arte final 2:3 enviada/aprovada; definir habilidade automática, passivas e skin quando aplicável; validar; testar drop, equipamento e Casa; atualizar somente a seção afetada do estado atual.
 - Nova espécie de monstro: adicionar a carta original em `public/assets/cards/monsters/<species-id>/`; registrar ID estável em `src/data/monsters/index.js`; apontar `bestiary.cardAsset` para arquivo existente; preencher as nove chaves de status compartilhadas (`attack`, `defense`, `penetration`, `attackSpeed`, `movementSpeed`, `maxHealth`, `maxEnergy`, `healthRegen`, `energyRegen`) somente com valores definidos; cadastrar comportamento, atividade, combate, experiência e drops quando aprovados; adicionar testes de dados, asset e comportamento; executar testes/build e conferir apresentação sem deformar a carta.
