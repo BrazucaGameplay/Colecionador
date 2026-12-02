@@ -1,3 +1,11 @@
+## 2.30.11 — Reutiliza inscrição interna das cartas de waifu nos monstros (02/12/2026)
+
+- Remove a inscrição CSS exclusiva dos monstros.
+- Renderiza o nome na mesma área interna e com a mesma estrutura de inscrição já usada pelas cartas de waifu; sem faixa, fundo ou rótulo adicional.
+- Altera o nome de exibição do monstro Orc da Clava para somente Orc.
+- Adiciona regressão visual para conferir os nomes Slime e Orc dentro das próprias cartas.
+- Versão PATCH: 2.30.10 → 2.30.11.
+
 ## 2.30.9 — Corrige nome da carta Slime e restaura Bestiário (02/12/2026)
 
 - A carta que antes aparecia como “Donzela Slime” passa a exibir somente “Slime” nas apresentações das cartas e na recompensa de drop; na Jaula, a qualidade continua antes do nome.

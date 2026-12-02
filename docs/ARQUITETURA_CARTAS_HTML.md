@@ -11,6 +11,7 @@ Cartas ilustradas de monstros comuns, Boss e waifus usam o mesmo grupo de aprese
 - Monstros e Boss exibem a imagem integral, sem borda, fundo, sombra ou moldura CSS externa. A raridade continua definida nos dados; molduras visuais devem estar incorporadas ao próprio asset. Para waifus, o arquivo oficial contém a carta completa em proporção 2:3, incluindo a moldura fixa da raridade; somente o símbolo de qualidade é sobreposto.
 - Não usar crop de capa, máscara que esconda a arte ou texto sobreposto. A face frontal ampliada não pode desenhar borda, fundo, arredondamento ou sombra retangular externos à arte/moldura.
 - Waifus: usar a imagem final integral, sem adicionar moldura, borda ou camada de raridade; sobrepor somente o símbolo da qualidade no canto superior esquerdo. Monstros e Boss também são exibidos sem molduras CSS ou caixas externas; não desenhar retângulos adicionais ao redor de cartas.
+- O nome do monstro usa a mesma inscrição interna da carta de waifu (`html-game-ui__waifu-card-inscription` e `html-game-ui__waifu-card-inscription-name`), posicionada na faixa já existente da própria arte. Não criar faixa, fundo, legenda ou texto abaixo da carta.
 - 2:3 é a proporção visual padrão das cartas ilustradas; não converter arquivo original para forçar essa proporção.
 - Visualização ampliada respeita a proporção e a tela, sem cortar.
 - Falha de carregamento deve ser reportada, nunca substituída silenciosamente por arte fictícia.
