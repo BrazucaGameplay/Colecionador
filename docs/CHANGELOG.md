@@ -1,3 +1,12 @@
+# 2.30.3 — Organiza os assets de carta do Orc da Clava (02/12/2026)
+
+- Renomeia a pasta de cartas `ogre/` para `orc/`.
+- Renomeia `ogro.jpg` para `orc.jpg` e usa esse arquivo como carta do Orc da Clava no Bestiário.
+- Remove `ogro_clava.webp`, conforme solicitado; preserva `card.jpg` sem referenciá-lo.
+- Consolida a entrada do Bestiário na definição existente de Orc, sem duplicar espécie nem alterar spawn, atributos ou combate.
+- Atualiza a validação do asset para JPEG 1280 × 1920 (2:3).
+- Versão PATCH: 2.30.2 → 2.30.3.
+
 # 2.30.2 — Corrige arte principal do Ogro da Clava (02/12/2026)
 
 - Usa `ogro_clava.webp` como imagem principal da carta na grade e no detalhe do Bestiário.

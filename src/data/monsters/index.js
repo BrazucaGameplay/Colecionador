@@ -46,18 +46,6 @@ export const MONSTER_DEFINITIONS = Object.freeze({
     })
   }),
 
-  // Entrada exclusiva do Bestiário; não participa do spawn nem altera o gameplay.
-  ogre: Object.freeze({
-    id: 'ogre',
-    name: 'Ogro da Clava',
-    category: 'monster',
-    spawnable: false,
-    bestiary: Object.freeze({
-      description: 'Um brutamontes das regiões selvagens que empunha uma clava pesada. Sua força física representa uma ameaça para aventureiros que se aproximam demais.',
-      cardAsset: 'assets/cards/monsters/ogre/ogro_clava.webp'
-    })
-  }),
-
   // Valores provisórios de balanceamento; podem ser ajustados após validação no Android.
   orc: Object.freeze({
     id: 'orc',
@@ -80,6 +68,10 @@ export const MONSTER_DEFINITIONS = Object.freeze({
     }),
     experience: 45,
     drops: getMonsterDropTable('orc'),
+    bestiary: Object.freeze({
+      description: 'Um guerreiro orc das regiões selvagens que empunha uma clava pesada. Sua força física representa uma ameaça para aventureiros que se aproximam demais.',
+      cardAsset: 'assets/cards/monsters/orc/orc.jpg'
+    }),
     collision: Object.freeze({ radius: 22 }),
     deathDurationMs: 1000,
     visual: Object.freeze({
