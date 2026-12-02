@@ -3,7 +3,7 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão desta branch:** 2.32.0 (Infraestrutura inicial de eventos e efeitos de combate)  
+**Versão desta branch:** 2.32.2 (Arquitetura integrada de eventos e efeitos de combate)  
 **Atualizado em:** 02/12/2026 — Adicionadas as habilidades ativa e passivas da Ogra.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
