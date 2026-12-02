@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão desta branch:** 2.30.7 (Padroniza raridade e qualidade das cartas)  
-**Atualizado em:** 02/12/2026 — classificação única de raridade/qualidade e molduras das cartas de monstros.
+**Versão desta branch:** 2.30.8 (Simplifica inscrições e ajusta Bestiário)  
+**Atualizado em:** 02/12/2026 — inscrições com apenas o nome, qualidade prefixada na Jaula e remoção da Donzela Slime do Bestiário.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -12,7 +12,7 @@
 
 - **Implementado no catálogo:** raridades Comum, Incomum, Raro, Épico e Lendário; qualidades de waifu Plebeia, Nobre, Dama, Princesa e Rainha. Raridade é fixa por carta; qualidade é sorteada por aquisição. D/C/B/A/S permanecem somente como identificadores internos legados das qualidades.
 - **Implementado:** Slime e Orc da Clava estão como Comum; Azrathia como Épico; Hécathria como Lendário; Donzela Slime como waifu Comum.
-- **Implementado:** cartas de monstros exibem moldura CSS conforme raridade: Bronze/Comum, Prata/Incomum, Ouro/Raro, Esmeralda/Épico e Diamante/Lendário. Boss mantém sua apresentação sem essa moldura; waifus mantêm moldura incorporada à arte final.
+- **Implementado:** cartas de monstros exibem moldura CSS conforme raridade: Bronze/Comum, Prata/Incomum, Ouro/Raro, Esmeralda/Épico e Diamante/Lendário. A faixa de inscrição exibe somente o nome do monstro. Boss mantém sua apresentação sem essa moldura; waifus mantêm moldura incorporada à arte final.
 
 ## 1. Produto e plataforma
 
@@ -102,7 +102,7 @@
 
 - **Implementado:** HUD Phaser e interface HTML/CSS para Perfil, menu, coleção, bestiário e equipamento. A HUD de combate inclui três botões de habilidade vinculados aos slots equipados, agora com dimensões compactas e área de toque mínima de 44 px; o autoataque usa ícone de espada de RPG com animação, sem números ou letras; as habilidades mostram a recarga por um aro dourado que avança continuamente, sem contagem numérica. `PanelRegistry.js` centraliza moldura, rótulo acessível, classes e área útil; `PanelFrame.js` cria a estrutura comum; `GridLayout.js` normaliza as regras da grade compartilhada. As cartas de waifu exibem a arte final com moldura incorporada e somente o símbolo de qualidade na coleção, detalhe, seleção de equipamento, Casa e Perfil; monstros/Boss permanecem sem essas camadas. A grade da coleção mostra apenas as cartas, sem nomes ou retângulos externos, no painel `Painel_1440x2160.webp` (1440 × 2160, proporção 2:3), exibido integralmente sem modo de mistura. A área da grade usa inset 15% 10% 16%, três colunas e duas linhas; cada carta é dimensionada pela largura e preserva a proporção 2:3. Contadores de 22 px ficam abaixo de cada carta em texto simples com tipografia herdada. Os botões mantêm o nome apenas no atributo acessível `aria-label`. Jaula e Bestiário usam o mesmo componente de galeria e detalhe.
 - **Implementado:** Perfil com páginas Personagem, Status e Equipamento de Cartas; seleção de carta adquirida pelo Bestiário. O Bestiário possui tela inicial com categorias Monstros, Boss e Waifus; a carta do Sentinela Caído está conectada ao Boss já ativo na Ilha 2, com descrição no verso e gesto compartilhado de virar a carta. A enciclopédia de Waifus lista o catálogo completo, independentemente das aquisições.
-- **Implementado nesta atualização:** nome na faixa de inscrição das cartas com tipografia maior (Almendra, `clamp(8px, 5cqw, 20px)`) e cor vinculada à qualidade individual sorteada; nível de intimidade mantém sua hierarquia secundária. Validação visual Android pendente. Na Jaula, as cartas adquiridas abrem ampliadas e revelam o verso por arraste horizontal, com setas indicativas e descrição/passivas/habilidade/skin; cada passiva apresenta seu nome e efeito uma única vez.
+- **Implementado:** as faixas de inscrição das cartas exibem somente o nome. Na Jaula, a qualidade da instância aparece antes do nome (Plebeia, Nobre, Dama, Princesa ou Rainha); o nível de intimidade não é mais impresso na carta. A Donzela Slime permanece na coleção, mas não aparece na categoria Waifus do Bestiário. A apresentação do nível de intimidade será definida em uma alteração posterior.
 - **Implementado na 2.22.2:** botões da HUD com moldura circular metálica, ícones específicos por habilidade e indicador de recarga em aro; Gosma Azul usa ícone vetorial próprio em vez do retrato da carta. Autoataque exibe somente o ícone vetorial de espadas com animação CSS, sem números ou letras; a recarga permanece no aro circular. Validação visual Android pendente.
 - **Implementado:** no Perfil → Equipamento de Cartas, os três espaços ficam posicionados acima e sem título redundante; cada carta equipada exibe, em uma área própria abaixo da arte, somente os nomes e valores da habilidade automática e das passivas cadastradas; Gosma Azul mostra dano, recarga e custo de energia, sem texto explicativo. O botão da Transformação Slime permanece abaixo desse bloco, exibindo somente `LIGADO` ou `DESLIGADO`; não existe atalho de transformação na HUD.
 - **Implementado:** o botão mantém o mesmo elemento e listener durante as atualizações periódicas da HUD; texto curto (`LIGADO`/`DESLIGADO`), estado acessível e bloqueio por morte são atualizados sem desmontá-lo.
