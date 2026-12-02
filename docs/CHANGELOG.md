@@ -1,3 +1,10 @@
+# 2.30.2 — Corrige arte principal do Ogro da Clava (02/12/2026)
+
+- Usa `ogro_clava.webp` como imagem principal da carta na grade e no detalhe do Bestiário.
+- Mantém `card.jpg` sem uso, sem apagar nem modificar os arquivos enviados.
+- Remove o retrato duplicado do verso e valida diretamente o WebP original em proporção 2:3.
+- Versão PATCH: 2.30.1 → 2.30.2.
+
 # 2.30.1 — Cadastra Ogro da Clava no Bestiário (02/12/2026)
 
 - Adiciona Ogro da Clava à categoria Monstros sem habilitar spawn ou alterar o gameplay.
