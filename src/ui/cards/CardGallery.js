@@ -35,7 +35,7 @@ function passiveValue(passive) {
 
 /** Galeria visual compartilhada; catálogo e regras de domínio permanecem externos. */
 export default class CardGallery {
-  constructor(container, { catalog = getBestiaryCatalog(), entries = null, category = 'monsters', layout = null, waifuPresentation = 'collection' } = {}) {
+  constructor(container, { catalog = getBestiaryCatalog(), entries = null, category = 'monsters', layout = null, waifuPresentation = 'collection', selectionMode = false, selectedIds = [], selectionLimit = 20, onSelectionChange = null } = {}) {
     this.container = container;
     this.gallery = node('div', 'html-game-ui__card-gallery');
     this.container.replaceChildren(this.gallery);
@@ -44,6 +44,10 @@ export default class CardGallery {
     this.category = category;
     this.gridLayout = layout;
     this.waifuPresentation = waifuPresentation;
+    this.selectionMode = selectionMode === true;
+    this.selectedIds = new Set(selectedIds);
+    this.selectionLimit = selectionLimit;
+    this.onSelectionChange = onSelectionChange;
     this.selected = null;
     this.flipped = false;
     this.page = 'gallery';
@@ -102,13 +106,34 @@ export default class CardGallery {
       grid.append(node('p', 'html-game-ui__card-empty', message));
     }
     for (const entry of visible) {
-      const card = button('', 'html-game-ui__card-tile', () => {
+      const initiallySelected = this.selectedIds.has(entry.id);
+      const card = button('', 'html-game-ui__card-tile' + (initiallySelected ? ' is-selected' : ''), () => {
+        if (this.selectionMode) {
+          const next = new Set(this.selectedIds);
+          if (next.has(entry.id)) next.delete(entry.id);
+          else if (next.size < this.selectionLimit) next.add(entry.id);
+          else {
+            this.onSelectionChange?.([...next], { limitReached: true });
+            return;
+          }
+          this.selectedIds = next;
+          card.classList.toggle('is-selected', next.has(entry.id));
+          card.setAttribute('aria-pressed', String(next.has(entry.id)));
+          const marker = card.querySelector('.html-game-ui__card-selection-mark');
+          if (marker) marker.textContent = next.has(entry.id) ? '✓' : '';
+          this.onSelectionChange?.([...next], { limitReached: false });
+          return;
+        }
         this.selected = entry;
         this.flipped = false;
         this.page = 'detail';
         this.render();
       });
       card.setAttribute('aria-label', 'Carta de ' + entry.name);
+      if (this.selectionMode) {
+        card.setAttribute('aria-pressed', String(initiallySelected));
+        card.append(node('span', 'html-game-ui__card-selection-mark', initiallySelected ? '✓' : ''));
+      }
       let image;
       if (entry.category === 'waifu') {
         const art = createWaifuCardArt({ card: entry, alt: 'Carta de ' + entry.name, presentation: this.waifuPresentation });

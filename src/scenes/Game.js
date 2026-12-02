@@ -334,25 +334,28 @@ export default class Game extends Phaser.Scene {
       pending: this._statueExchangePending === true };
   }
 
-  exchangeCardsForHecathria() {
+  exchangeCardsForHecathria(selectedInstanceIds) {
     if (this.activeIslandId !== 'island-02' || !this.player?.alive) return { changed: false, reason: 'unavailable' };
     if (this._statueExchangePending) return { changed: false, reason: 'pending' };
-    if (!Array.isArray(this.waifuCollection) || this.getStatueExchangeState().availableCards < 20) return { changed: false, reason: 'insufficient-cards' };
+    if (!Array.isArray(this.waifuCollection)) return { changed: false, reason: 'insufficient-cards' };
+    if (!Array.isArray(selectedInstanceIds) || selectedInstanceIds.length !== 20
+      || new Set(selectedInstanceIds).size !== 20
+      || selectedInstanceIds.some(id => typeof id !== 'string' || !id)) {
+      return { changed: false, reason: 'invalid-selection' };
+    }
+    const validCards = this.waifuCollection.filter(card => card?.instanceId && card?.waifuId);
+    const cardsById = new Map(validCards.map(card => [card.instanceId, card]));
+    if (cardsById.size !== validCards.length) return { changed: false, reason: 'invalid-selection' };
+    const consumed = selectedInstanceIds.map(id => cardsById.get(id));
+    if (consumed.some(card => !card)) return { changed: false, reason: 'invalid-selection' };
     if (!this.saveManager || !this.saveScheduler) return { changed: false, reason: 'save-unavailable' };
     this._statueExchangePending = true;
     const previousCollection = this.waifuCollection.slice();
     const previousHouseSlots = this.waifuHouse?.toSaveData() || Array(12).fill(null);
     const previousEquippedIds = this.waifuEquipment?.toSaveData() || [];
-    const consumed = [];
-    for (let index = 0; index < this.waifuCollection.length && consumed.length < 20;) {
-      const card = this.waifuCollection[index];
-      if (card?.instanceId && card?.waifuId) consumed.push(this.waifuCollection.splice(index, 1)[0]);
-      else index += 1;
-    }
-    if (consumed.length !== 20) {
-      this.waifuCollection.splice(0, this.waifuCollection.length, ...previousCollection);
-      this._statueExchangePending = false;
-      return { changed: false, reason: 'insufficient-cards' };
+    const selected = new Set(selectedInstanceIds);
+    for (let index = this.waifuCollection.length - 1; index >= 0; index -= 1) {
+      if (selected.has(this.waifuCollection[index]?.instanceId)) this.waifuCollection.splice(index, 1);
     }
     const acquisition = Object.freeze({
       waifuId: 'hecathria', name: 'Hécathria', quality: 'D', level: 1,
