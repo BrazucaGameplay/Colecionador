@@ -144,7 +144,7 @@ export default class WaifuAbilitySystem {
     const launched = this.onProjectile({ card, ability, target, now });
     if (launched === false) return { changed: false, reason: 'activation-rejected' };
     this.nextActivationAt.set(instanceId, now + ability.cooldownMs);
-    return { changed: true, abilityId: ability.id, cardInstanceId: instanceId, targetId: target.id, cooldownMs: ability.cooldownMs };
+    return { changed: true, abilityId: ability.id, cardInstanceId: instanceId, targetId: target?.id ?? null, cooldownMs: ability.cooldownMs };
   }
   destroy() {
     this.destroyed = true; this.nextActivationAt.clear(); this.activeSkinIds.clear(); this.equipment = null;

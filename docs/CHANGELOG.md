@@ -1,3 +1,8 @@
+## 2.31.1 — Corrige a ativação da cura da Ogra (02/12/2026)
+
+- Permite concluir a ativação manual de Regeneração Ogrina sem alvo, registrando o alvo como nulo em vez de acessar uma referência inexistente.
+- Versão PATCH: 2.31.0 → 2.31.1.
+
 ## 2.31.0 — Adiciona as habilidades da Ogra (02/12/2026)
 
 - Adiciona Regeneração Ogrina: cura 10 pontos de vida por segundo durante 3 segundos (30 no total), sem custo de energia e com recarga de 15 segundos.
