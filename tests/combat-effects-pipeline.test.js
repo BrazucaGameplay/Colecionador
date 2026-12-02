@@ -64,13 +64,14 @@ test('EffectRuntime mantém status por entidade e limita acúmulos', () => {
   const pipeline = new CombatEventPipeline();
   const scheduler = new EffectScheduler();
   const runtime = new EffectRuntime({ pipeline, scheduler });
-  const target = { alive: true };
-  const status = runtime.applyStatus(target, { id: 'ruin-mark', durationMs: 50, now: 0 });
-  assert.equal(target.statusEffects.get('ruin-mark'), status);
+  const target = { alive: true, applyStun(now, durationMs) { this.stunnedUntil = now + durationMs; } };
+  const status = runtime.applyStatus(target, { id: 'stun', durationMs: 50, now: 0 });
+  assert.equal(target.stunnedUntil, 50);
+  assert.equal(target.statusEffects.get('stun'), status);
   assert.equal(runtime.addStack(target, 'ruin', 3, 4), 3);
   assert.equal(runtime.addStack(target, 'ruin', 3, 4), 4);
   scheduler.update(50);
-  assert.equal(target.statusEffects.has('ruin-mark'), false);
+  assert.equal(target.statusEffects.has('stun'), false);
   runtime.destroy();
   scheduler.destroy();
   pipeline.destroy();
@@ -113,4 +114,30 @@ test('EffectRuntime restaura vida sem ultrapassar o máximo', () => {
   assert.equal(runtime.restoreHealth(player, 25), 10);
   assert.equal(player.health, 100);
   runtime.destroy();
+});
+
+
+test('EffectRuntime centraliza atordoamento e efeitos periódicos no scheduler', () => {
+  const pipeline = new CombatEventPipeline();
+  const scheduler = new EffectScheduler();
+  const runtime = new EffectRuntime({ pipeline, scheduler });
+  const target = {
+    alive: true, health: 10, stunnedUntil: 0,
+    applyStun(now, durationMs) { this.stunnedUntil = Math.max(this.stunnedUntil, now + durationMs); },
+    restoreHealth(amount) { this.health += amount; }
+  };
+  const events = [];
+  pipeline.on(COMBAT_EVENTS.EFFECT_STARTED, event => events.push(['start', event.effect.id]));
+  pipeline.on(COMBAT_EVENTS.EFFECT_ENDED, event => events.push(['end', event.effect.id]));
+  runtime.applyStatus(target, { id: 'stun', durationMs: 100, now: 0 });
+  runtime.applyPeriodic({
+    target, id: 'regen', durationMs: 200, intervalMs: 100, now: 0,
+    onTick: (actor, count) => runtime.restoreHealth(actor, count * 5)
+  });
+  scheduler.update(100);
+  scheduler.update(200);
+  assert.equal(target.stunnedUntil, 100);
+  assert.equal(target.health, 20);
+  assert.deepEqual(events, [['start', 'stun'], ['start', 'regen'], ['end', 'stun'], ['end', 'regen']]);
+  runtime.destroy(); scheduler.destroy(); pipeline.destroy();
 });
