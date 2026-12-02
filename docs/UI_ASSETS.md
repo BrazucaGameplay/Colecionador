@@ -18,7 +18,12 @@ Registro ativo: `src/ui/core/PanelRegistry.js`.
 - A — `simbolo_qualidade_A.webp`
 - S — `simbolo_qualidade_S.webp`
 
-Os símbolos são a única camada adicional da carta e representam exclusivamente a qualidade individual. A raridade já vem incorporada à moldura do arquivo final enviado pelo usuário; o runtime não possui molduras por qualidade nem estruturas de raridade.
+Os símbolos D/C/B/A/S representam exclusivamente a qualidade individual das waifus: Plebeia, Nobre, Dama, Princesa e Rainha. Qualidade não é raridade.
+
+## Raridade e molduras
+A classificação única de raridade é Comum, Incomum, Raro, Épico e Lendário. Nas cartas de monstros, a moldura visual é aplicada pelo runtime conforme a raridade: Bronze = Comum; Prata = Incomum; Ouro = Raro; Esmeralda = Épico; Diamante = Lendário. As molduras são CSS, não substituem nem modificam os arquivos originais. Boss mantém a apresentação atual, sem herdar automaticamente a moldura de monstro.
+
+Nas cartas de waifus, a moldura de raridade continua incorporada à arte final; o runtime sobrepõe somente o símbolo de qualidade.
 
 ## Geometria
 
