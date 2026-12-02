@@ -12,6 +12,7 @@ export const WAIFU_CATALOG = Object.freeze([
       description: 'Área: 400 | Marcas: até 5 | Duração: 4 s | Explosão: 20% do ataque por marca | Recarga: 20 s | Energia: 30',
       flavorDescription: 'Cria um campo centrado na protagonista e marca os inimigos ao redor. Cada golpe acumula uma marca; quando os 4 s terminam, as marcas explodem.',
       kind: 'area-mark',
+      iconAsset: 'assets/ui/abilities/hecathria-decree-of-ruin.svg',
       radius: 400,
       markDurationMs: 4000,
       maxMarks: 5,
