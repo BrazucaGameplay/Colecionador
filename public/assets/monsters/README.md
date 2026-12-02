@@ -6,10 +6,6 @@ Os atlas finais de monstros serão colocados em pastas por espécie:
 - `slime/slime-walk.png` + `slime/slime-walk.json`
 - `slime/slime-attack.png` + `slime/slime-attack.json`
 - `slime/slime-death.png` + `slime/slime-death.json`
-- `orc/orc_alert.png` (idle/alert)
-- `orc/orc_running.png` (walking)
-- `orc/orc_club_attack.png` (attack)
-- `orc/orc_dying.png` (death)
 
 Os caminhos são relativos a `public/assets/monsters/`.
 
