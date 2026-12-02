@@ -208,6 +208,12 @@ export default class CardGallery {
     back.append(node('span', 'html-game-ui__card-back-subtitle', entry.category === 'waifu' || entry.category === 'boss' ? 'DESCRIÇÃO' : 'STATUS'));
 
     if (entry.category === 'waifu') {
+      if (entry.role) {
+        back.append(node('span', 'html-game-ui__card-back-section-title', 'FUNÇÃO'));
+        const role = node('div', 'html-game-ui__card-back-item');
+        role.append(node('strong', '', entry.role));
+        back.append(role);
+      }
       back.append(node('p', 'html-game-ui__card-description', entry.description || 'Descrição ainda não cadastrada.'));
       if (entry.passiveAbilities?.length) {
         back.append(node('span', 'html-game-ui__card-back-section-title', 'PASSIVAS'));

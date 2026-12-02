@@ -1,3 +1,10 @@
+# 2.25.6 — Classifica Azrathia como Tank de raridade Épica (02/12/2026)
+
+- Define a raridade fixa de Azrathia como Épico (É) e sua função como Tank.
+- O Bestiário apresenta Épico na identificação da carta e Tank no verso, sem adicionar descrição, habilidades, passivas ou atributos.
+- Mantém inalterados o drop exclusivo do Sentinela Caído (20%) e os pesos de qualidade individual D/C/B/A/S.
+- Versão PATCH: 2.25.5 → 2.25.6.
+
 # 2.25.5 — Adiciona Azrathia ao Bestiário e ao drop do Boss (02/12/2026)
 
 - Cadastra Azrathia no catálogo de waifus e na categoria Waifus do Bestiário, usando a arte existente `azrathia.webp`.
