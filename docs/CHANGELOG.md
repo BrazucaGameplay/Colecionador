@@ -1,3 +1,11 @@
+## 2.30.14 — Corrige a corrida e aumenta o Ogro (02/12/2026)
+
+- Reproduz os oito quadros da corrida em ordem inversa nas quatro direções, corrigindo o ciclo de movimento que fazia o Ogro parecer correr para trás.
+- Mantém a sequência original dos quadros de combate.
+- Aumenta a escala visual do Ogro de 4× para 6× (+50%).
+- Adiciona testes de regressão para a ordem dos quadros e para a escala.
+- Versão PATCH: 2.30.13 → 2.30.14.
+
 ## 2.30.13 — Adiciona Ogra ao Bestiário e ao drop do Ogro (02/12/2026)
 
 - Cadastra Ogra no catálogo de waifus com raridade fixa Incomum e arte original `assets/cards/waifus/ogra.webp`.
