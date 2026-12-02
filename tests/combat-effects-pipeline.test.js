@@ -117,6 +117,25 @@ test('EffectRuntime restaura vida sem ultrapassar o máximo', () => {
 });
 
 
+test('EffectRuntime preserva a maior duração em atordoamentos sobrepostos', () => {
+  const pipeline = new CombatEventPipeline();
+  const scheduler = new EffectScheduler();
+  const runtime = new EffectRuntime({ pipeline, scheduler });
+  const target = {
+    alive: true, stunnedUntil: 0,
+    applyStun(now, durationMs) { this.stunnedUntil = Math.max(this.stunnedUntil, now + durationMs); }
+  };
+  runtime.applyStatus(target, { id: 'stun', durationMs: 3000, now: 0 });
+  const refreshed = runtime.applyStatus(target, { id: 'stun', durationMs: 1000, now: 1000 });
+  assert.equal(refreshed.endsAt, 3000);
+  scheduler.update(2000);
+  assert.equal(target.statusEffects.get('stun'), refreshed);
+  assert.equal(target.stunnedUntil, 3000);
+  scheduler.update(3000);
+  assert.equal(target.statusEffects.has('stun'), false);
+  runtime.destroy(); scheduler.destroy(); pipeline.destroy();
+});
+
 test('EffectRuntime centraliza atordoamento e efeitos periódicos no scheduler', () => {
   const pipeline = new CombatEventPipeline();
   const scheduler = new EffectScheduler();
