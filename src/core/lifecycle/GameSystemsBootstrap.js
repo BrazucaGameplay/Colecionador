@@ -10,7 +10,6 @@ import CombatDirector from '../../systems/combat/CombatDirector.js';
 import CombatResolver from '../../systems/combat/CombatResolver.js';
 import MonsterAIController from '../../systems/monsters/MonsterAIController.js';
 import ActorRendererSync from '../../systems/gameplay/ActorRendererSync.js';
-import { PLAYER_ATTACK_RANGE_WORLD_UNITS } from '../../core/config/index.js';
 
 /** Monta e encerra a simulação de gameplay e seus adaptadores de cena. */
 export default class GameSystemsBootstrap {
@@ -71,9 +70,7 @@ export default class GameSystemsBootstrap {
     scene.monsterAI = new MonsterAIController({
       player, manager: monsterManager, movement: scene.movementEngine, intents: scene.movementIntents
     });
-    scene.bossAI = bossManager ? new MonsterAIController({ player, manager: bossManager, movement: scene.movementEngine, intents: scene.movementIntents,
-      getBehaviorMode: (currentPlayer, boss) => { const dx = boss.x - currentPlayer.x, dy = boss.y - currentPlayer.y; return dx * dx + dy * dy <= PLAYER_ATTACK_RANGE_WORLD_UNITS ** 2 ? 'combat' : 'dormant'; }
-    }) : null;
+    scene.bossAI = bossManager ? new MonsterAIController({ player, manager: bossManager, movement: scene.movementEngine, intents: scene.movementIntents }) : null;
     scene.actorRendererSync = new ActorRendererSync({ player, playerRenderer: characterRenderer, monsterManager, bossManager });
     scene.gameplaySimulation = new GameplaySimulation({
       commands: scene.gameplayCommands,

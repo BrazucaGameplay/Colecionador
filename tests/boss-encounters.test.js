@@ -24,7 +24,10 @@ test('Ogro é uma definição independente de ilha e usa os nove atributos compa
   assert.equal(ogre.animation.states.combat.kind, 'spritesheet');
   assert.equal(ogre.activity.aiEnabledOutsideCombatRadius, false);
   assert.deepEqual(Object.keys(ogre.assets.run), ['north', 'south', 'east', 'west']);
-  assert.ok(Object.values(ogre.assets.run).every(asset => asset === null));
+  assert.equal(ogre.assets.idle.south.path, 'assets/bosses/ogre/idle/parado.png');
+  assert.equal(ogre.assets.run.north.path, 'assets/bosses/ogre/run/correndo_norte.png');
+  assert.equal(ogre.assets.combat.west.path, 'assets/bosses/ogre/combat/combate_oeste.png');
+  assert.equal(ogre.activity.combatRadius, 750);
   assert.equal(getBossDefinition('missing'), null);
   assert.equal(Object.keys(BOSS_DEFINITIONS).length, 1);
 });

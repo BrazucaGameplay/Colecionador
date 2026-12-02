@@ -1,3 +1,10 @@
+# 2.24.36 — Ajusta a ativação e perseguição do Ogro (02/12/2026)
+
+- Ativa a IA ao entrar no raio de 750 unidades (10 m), reaproveitando a faixa de perseguição já usada pelos monstros; fora dela, o Ogro permanece sem simulação individual.
+- Permite que o Ogro persiga o jogador e use os sprites de corrida antes de entrar no alcance de ataque.
+- Corrige os testes do catálogo para validar os caminhos reais enviados.
+- Versão PATCH: 2.24.35 → 2.24.36.
+
 # 2.24.35 — Integra o Ogro como Boss da Caverna de Musgo (02/12/2026)
 
 - Liga os sprites finais do Ogro: repouso estático, corrida e combate em quatro direções; o repouso usa a única pose enviada nas quatro direções.
