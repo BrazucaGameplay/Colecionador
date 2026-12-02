@@ -28,12 +28,30 @@ export default class EffectRuntime {
     return target.energy - before;
   }
 
+  applyPeriodic({ target, id, durationMs, intervalMs, now = 0, onTick, onExpire = null, metadata = null } = {}) {
+    if (!target || !id || !this.scheduler || typeof onTick !== 'function') return null;
+    const effect = { id, target, startedAt: now, endsAt: now + Math.max(0, Number(durationMs) || 0), metadata };
+    this.pipeline?.emit(COMBAT_EVENTS.EFFECT_STARTED, { target, effect, now });
+    return this.scheduler.schedule({
+      now, durationMs, intervalMs, metadata: effect,
+      onTick: (_scheduled, elapsedTicks, tickNow) => {
+        if (target.alive === false) return;
+        onTick(target, elapsedTicks, tickNow, effect);
+      },
+      onExpire: (_scheduled, reason) => {
+        onExpire?.(target, effect, reason);
+        this.pipeline?.emit(COMBAT_EVENTS.EFFECT_ENDED, { target, effect, now: effect.endsAt, reason });
+      }
+    });
+  }
+
   applyStatus(target, { id, durationMs, now = 0, onExpire = null, metadata = null } = {}) {
     if (!target || !id || !this.scheduler) return null;
     target.statusEffects ||= new Map();
     const previous = target.statusEffects.get(id);
     if (previous?.scheduleId) this.scheduler.cancel(previous.scheduleId, 'replaced');
     const status = { id, startedAt: now, endsAt: now + Math.max(0, Number(durationMs) || 0), metadata };
+    if (id === 'stun') target.applyStun?.(now, durationMs);
     const scheduleId = this.scheduler.schedule({
       now, durationMs, metadata: status,
       onExpire: () => {
