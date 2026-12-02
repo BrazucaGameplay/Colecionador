@@ -231,15 +231,6 @@ export default class CardGallery {
     const back = node('div', 'html-game-ui__card-face html-game-ui__card-face--back');
     back.append(node('span', 'html-game-ui__card-detail-title', entry.name));
     back.append(node('span', 'html-game-ui__card-back-subtitle', entry.description ? 'DESCRIÇÃO' : 'STATUS'));
-    if (entry.profileAsset) {
-      const portrait = node('img', 'html-game-ui__card-profile-portrait');
-      portrait.src = asset(entry.profileAsset);
-      portrait.alt = 'Retrato de perfil de ' + entry.name;
-      portrait.draggable = false;
-      portrait.addEventListener('error', () => portrait.remove(), { once: true });
-      back.append(portrait);
-    }
-
     if (entry.category === 'waifu') {
       if (entry.role) {
         back.append(node('span', 'html-game-ui__card-back-section-title', 'FUNÇÃO'));
