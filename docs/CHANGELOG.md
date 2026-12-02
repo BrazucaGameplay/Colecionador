@@ -1,3 +1,10 @@
+# 2.24.39 — Amplia o Ogro e reduz o respawn (02/12/2026)
+
+- Aumenta a escala de renderização do Ogro para 4× (68×68 → 272×272 pixels), incluindo a sombra proporcional.
+- Reduz o respawn do encontro da Caverna de Musgo na Ilha 2 de 120 para 10 segundos; o contador continua persistido entre sessões.
+- Atualiza o teste de regressão do tempo de respawn.
+- Versão PATCH: 2.24.38 → 2.24.39.
+
 # 2.24.38 — Preserva o tempo de respawn do Ogro entre sessões (02/12/2026)
 
 - Registra o instante de respawn no armazenamento local do dispositivo; ao retornar à Ilha 2, o Ogro só reaparece quando os 120 segundos tiverem passado, mesmo após sair da ilha ou recarregar o jogo.

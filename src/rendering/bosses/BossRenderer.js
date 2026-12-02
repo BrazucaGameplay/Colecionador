@@ -16,7 +16,7 @@ export default class BossRenderer {
     if (!this.scene.textures.exists(idle.key)) throw new Error('Sprite idle do Ogro não carregado: ' + idle.path);
     if (!this.sprite) this.sprite = this.scene.add.sprite(boss.x, boss.y, idle.key);
     else this.sprite.setTexture(idle.key).setPosition(boss.x, boss.y).setVisible(true);
-    this.sprite.setOrigin(0.5, 0.92).setScale(1);
+    this.sprite.setOrigin(0.5, 0.92).setScale(4);
     this.depthManager?.apply(this.sprite, boss.y, 'actor');
     if (this.shadow) this.shadow.setPosition(boss.x, boss.y - 2).setVisible(false);
     this.play('idle', 0); return this;
@@ -30,7 +30,7 @@ export default class BossRenderer {
     if (this.destroyed || !this.scene) return;
     this.shadowEnabled = Boolean(enabled);
     if (this.shadowEnabled && !this.shadow) {
-      this.shadow = this.scene.add.ellipse(this.boss.x, this.boss.y - 2, 34, 12, 0x101522, 0.28);
+      this.shadow = this.scene.add.ellipse(this.boss.x, this.boss.y - 8, 136, 48, 0x101522, 0.28);
       this.depthManager?.apply(this.shadow, this.boss.y, 'shadow');
     }
     this.shadow?.setVisible(this.inView && this.shadowEnabled);
