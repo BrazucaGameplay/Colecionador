@@ -12,7 +12,7 @@ function clearRespawnAt(key) {
   try { globalThis.localStorage?.removeItem(key); } catch {}
 }
 export default class BossManager extends MonsterManager {
-  constructor(scene, { navigation, player, depthManager, encounter, definition } = {}) {
+  constructor(scene, { navigation, player, depthManager, encounter, definition, onKill = () => {} } = {}) {
     if (!encounter?.enabled || !encounter.spawnPoint || !definition) throw new TypeError('BossManager exige encontro ativo, ponto de spawn e definição.');
     const spawnPoint = navigation.findNearestWalkablePoint(encounter.spawnPoint.x, encounter.spawnPoint.y, 96);
     if (!spawnPoint) throw new Error('Não existe ponto caminhável próximo à Caverna de Musgo para o Ogro.');
@@ -30,7 +30,7 @@ export default class BossManager extends MonsterManager {
     super(scene, {
       navigation, player, depthManager, spawnZones: [zone],
       definitions: { [definition.id]: definition }, factoryClass: BossFactory,
-      onKill: () => persistDeath()
+      onKill: event => { persistDeath(); onKill(event); }
     });
     this.encounter = encounter;
     this.respawnStorageKey = storageKey;
