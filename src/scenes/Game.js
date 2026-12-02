@@ -449,13 +449,15 @@ export default class Game extends Phaser.Scene {
       const durationMs = Math.max(0, Number(ability.durationMs) || 0);
       const ticks = Math.floor(durationMs / tickIntervalMs);
       if (!this.effectScheduler || !this.effectRuntime || healPerSecond <= 0 || ticks <= 0) return false;
-      this.effectScheduler.schedule({
+      this.effectRuntime.applyPeriodic({
+        target: this.player,
+        id: ability.id,
         now: this.time?.now || 0,
         durationMs,
         intervalMs: tickIntervalMs,
-        onTick: (_effect, elapsedTicks) => {
-          if (!this.player?.alive) return;
-          this.effectRuntime.restoreHealth(this.player, healPerSecond * tickIntervalMs / 1000 * elapsedTicks);
+        metadata: { sourceAbilityId: ability.id },
+        onTick: (player, elapsedTicks) => {
+          this.effectRuntime?.restoreHealth(player, healPerSecond * tickIntervalMs / 1000 * elapsedTicks);
         }
       });
       return true;
@@ -514,11 +516,8 @@ export default class Game extends Phaser.Scene {
             affected.add(entity.id);
             manager.damage(entity.id, damage, now, this.player?.stats?.penetration || 0);
             if (entity.alive && stunMs > 0) {
-              entity.applyStun?.(now, stunMs);
               this.effectRuntime?.applyStatus(entity, {
-                id: 'stun',
-                durationMs: stunMs,
-                now,
+                id: 'stun', durationMs: stunMs, now,
                 metadata: { sourceAbilityId: ability.id }
               });
             }
