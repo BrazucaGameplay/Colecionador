@@ -1,16 +1,16 @@
-# Orc da Clava — spritesheets
+# Orc da Clava — spritesheets integrados
 
-Coloque aqui os quatro arquivos PNG originais, sem redimensionar, recomprimir ou remover a transparência:
+Os quatro spritesheets finais já estão no diretório e são carregados diretamente pelo renderer:
 
-| Nome do arquivo | Uso no jogo |
-|---|---|
-| `orc_alert.png` | Parado / alerta |
-| `orc_running.png` | Corrida |
-| `orc_club_attack.png` | Ataque com clava |
-| `orc_dying.png` | Morte |
+| Arquivo | Estado | FPS | Repetição |
+|---|---|---:|---|
+| `alert_sheet.png` | Parado / alerta | 6 | Loop |
+| `running_sheet.png` | Corrida | 12 | Loop |
+| `sword_slash_sheet.png` | Ataque | 12 | Uma vez |
+| `dying_sheet.png` | Morte | 8 | Uma vez |
 
-**Formato esperado de cada imagem:** 3072 × 1536 px, grade 8 × 4, quadros de 384 × 384 px, RGBA com transparência.
+**Formato verificado:** 3072 × 1536 px em cada arquivo, grade 8 × 4, quadros de 384 × 384 px.
 
-Os arquivos enviados são spritesheets de origem. A integração ao renderer (direções, sequência de quadros, FPS e pivôs) será feita após o envio. Até lá, o spawn está bloqueado para não colocar inimigos invisíveis na ilha.
+O renderer interpreta as linhas na ordem norte, leste, oeste e sul. Cada linha contém 8 quadros sequenciais. As animações usam o mesmo pivô de personagem do projeto e são orientadas pelo vetor de direção do monstro.
 
-Caminho no repositório: `public/assets/monsters/orc/`.
+Caminho: `public/assets/monsters/orc/`.
