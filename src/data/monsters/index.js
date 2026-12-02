@@ -8,6 +8,27 @@ const slimeAnimations = Object.freeze({
   death: animation('death', 'slime_morte_frame_02.webp', false)
 });
 
+// Os quatro spritesheets do Orc usam 8 quadros por direção e 4 linhas.
+// Ordem visual das linhas: costas/norte, perfil leste, perfil oeste, frente/sul.
+const orcSheet = (id, file, frameRate, loop, durationMs = 0) => Object.freeze({
+  id,
+  key: 'monster-orc-' + id,
+  path: 'assets/monsters/orc/' + file,
+  frameWidth: 384,
+  frameHeight: 384,
+  frameCount: 8,
+  frameRate,
+  loop,
+  durationMs,
+  directionRows: Object.freeze({ north: 0, east: 1, west: 2, south: 3 })
+});
+const orcAnimations = Object.freeze({
+  idle: orcSheet('alert', 'alert_sheet.png', 6, true),
+  walking: orcSheet('running', 'running_sheet.png', 12, true),
+  attack: orcSheet('sword-slash', 'sword_slash_sheet.png', 12, false, 667),
+  death: orcSheet('dying', 'dying_sheet.png', 8, false, 1000)
+});
+
 export const MONSTER_DEFINITIONS = Object.freeze({
   slime: Object.freeze({
     id: 'slime', name: 'Slime', maxHealth: 1, speed: 60, defense: 1,
@@ -25,13 +46,12 @@ export const MONSTER_DEFINITIONS = Object.freeze({
     })
   }),
 
-  // Valores provisórios de balanceamento. O spawn permanece bloqueado até
-  // os spritesheets 8x4 serem adicionados e integrados ao renderer.
+  // Valores provisórios de balanceamento; podem ser ajustados após validação no Android.
   orc: Object.freeze({
     id: 'orc',
     name: 'Orc da Clava',
     category: 'monster',
-    spawnable: false,
+    spawnable: true,
     maxHealth: 35,
     speed: 65,
     defense: 1,
@@ -49,14 +69,15 @@ export const MONSTER_DEFINITIONS = Object.freeze({
     experience: 45,
     drops: getMonsterDropTable('orc'),
     collision: Object.freeze({ radius: 22 }),
-    deathDurationMs: 850,
+    deathDurationMs: 1000,
     visual: Object.freeze({
-      enabled: false,
+      enabled: true,
       scale: 0.72,
       shadowScale: 1.7,
       originX: 0.5,
       originY: 0.92,
-      animations: Object.freeze({})
+      attackDurationMs: 667,
+      animations: orcAnimations
     })
   })
 });

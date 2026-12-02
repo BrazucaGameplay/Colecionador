@@ -1,3 +1,13 @@
+# 2.30.0 — Integra spritesheets direcionais do Orc da Clava (02/12/2026)
+
+- Integra os quatro arquivos PNG enviados: alerta, corrida, ataque e morte.
+- Confere dimensões 3072 × 1536 px em cada spritesheet, com 8 quadros por linha e 4 direções de 384 × 384 px.
+- Carrega os spritesheets como animações Phaser e registra loops direcionais de idle/corrida e animações de ataque/morte de execução única.
+- Faz o renderer acompanhar a direção do movimento e do ataque do Orc.
+- Habilita o spawn do Orc na Ilha 1, mantendo o limite de 20 além dos 100 Slimes e respawn de 1000 ms.
+- Mantém atributos provisórios e corrige a animação de dano para não exibir o ataque do Orc quando ele recebe um golpe.
+- Versão MINOR: 2.29.0 → 2.30.0.
+
 # 2.29.0 — Cadastra Orc da Clava e prepara spawn na Ilha 1 (02/12/2026)
 
 - Adiciona a espécie `orc` / Orc da Clava com atributos provisórios e sem drops definidos.

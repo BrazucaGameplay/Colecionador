@@ -1,4 +1,10 @@
-/** Renderer de baixo custo para monstros: Image estática e mudanças por estado. */
+function getDirection(actor) {
+  const x = Number(actor.facing?.x) || 0;
+  const y = Number(actor.facing?.y) || 0;
+  if (Math.abs(x) > Math.abs(y)) return x >= 0 ? 'east' : 'west';
+  return y < 0 ? 'north' : 'south';
+}
+
 export function fitMonsterFrameScale(frameWidth, frameHeight, targetWidth, targetHeight) {
   if (![frameWidth, frameHeight, targetWidth, targetHeight].every(value => Number.isFinite(value) && value > 0)) return 1;
   return Math.min(targetWidth / frameWidth, targetHeight / frameHeight);
@@ -31,6 +37,8 @@ export default class MonsterRenderer {
     this.monster = monster;
     this.definition = definition;
     this.currentState = null;
+    this.currentDirection = null;
+    this.currentPack = null;
     this.actionUntil = 0;
     this.inView = true;
     this.shadowEnabled = false;
@@ -40,8 +48,11 @@ export default class MonsterRenderer {
     const idle = visual?.enabled ? visual.animations?.idle : null;
 
     if (idle && this.scene.textures.exists(idle.key)) {
-      if (!this.sprite) this.sprite = this.scene.add.image(monster.x, monster.y, idle.key);
-      else this.sprite.setTexture(idle.key).setPosition(monster.x, monster.y).setVisible(true);
+      if (!this.sprite) this.sprite = this.scene.add.sprite(monster.x, monster.y, idle.key);
+      else {
+        this.sprite.anims?.stop();
+        this.sprite.setTexture(idle.key).setPosition(monster.x, monster.y).setVisible(true);
+      }
       this.sprite.setOrigin(visual.originX ?? 0.5, visual.originY ?? 0.92);
       const frame = this.sprite.frame;
       const baseScale = Number.isFinite(visual.scale) ? visual.scale : 1;
@@ -75,9 +86,8 @@ export default class MonsterRenderer {
     const next = Boolean(visible);
     if (this.inView === next) return;
     this.inView = next;
-    const renderVisible = next;
-    this.sprite?.setVisible(renderVisible);
-    this.shadow?.setVisible(renderVisible && this.shadowEnabled);
+    this.sprite?.setVisible(next);
+    this.shadow?.setVisible(next && this.shadowEnabled);
   }
 
   setShadowEnabled(enabled) {
@@ -102,21 +112,36 @@ export default class MonsterRenderer {
     if (this.destroyed || !this.sprite) return false;
     if ((state === 'idle' || state === 'walking') &&
         this.currentState === 'attack' && now < this.actionUntil) return false;
+
     const animations = this.definition.visual?.animations || {};
     const requested = animations[state] || animations.idle;
-    if (!requested || !this.scene.textures.exists(requested.key)) {
-      return false;
-    }
-    const changed = this.currentState !== state || this.sprite.texture?.key !== requested.key;
+    if (!requested || !this.scene.textures.exists(requested.key)) return false;
+
+    const direction = getDirection(this.monster);
+    const directionalKey = requested.frameWidth
+      ? requested.key + '-' + direction
+      : null;
+    const changed = this.currentState !== state ||
+      this.sprite.texture?.key !== requested.key ||
+      (directionalKey && this.currentDirection !== direction);
+
     if (!changed) return true;
+
+    this.sprite.anims?.stop();
     this.sprite.setTexture(requested.key);
     this.applyFrameScale();
+    if (directionalKey && this.scene.anims.exists(directionalKey)) {
+      this.sprite.anims.play(directionalKey, true);
+    }
     this.currentState = state;
-    const visible = this.inView;
-    this.sprite.setVisible(visible);
-    this.shadow?.setVisible(visible && this.shadowEnabled);
-    if (state === 'attack') this.actionUntil = now + (Number(this.definition.visual?.attackDurationMs) || 350);
-    if (state === 'death') this.actionUntil = Number.POSITIVE_INFINITY;
+    this.currentDirection = direction;
+    this.currentPack = requested;
+    this.sprite.setVisible(this.inView);
+    this.shadow?.setVisible(this.inView && this.shadowEnabled && state !== 'death');
+
+    if (state === 'attack') this.actionUntil = now + (Number(requested.durationMs) || Number(this.definition.visual?.attackDurationMs) || 350);
+    else if (state === 'death') this.actionUntil = now + (Number(requested.durationMs) || Number(this.definition.deathDurationMs) || 600);
+    else this.actionUntil = 0;
     return true;
   }
 
@@ -131,16 +156,26 @@ export default class MonsterRenderer {
   }
 
   update(now = 0) {
-    if (this.currentState === 'attack' && now >= this.actionUntil) {
+    if (this.currentState === 'attack' &&
+        (now >= this.actionUntil || (this.currentPack?.frameWidth && !this.sprite?.anims?.isPlaying))) {
       this.currentState = null;
+      this.currentPack = null;
+      this.actionUntil = 0;
       return true;
+    }
+    if (this.currentState === 'walking' || this.currentState === 'idle' || this.currentState === 'attack') {
+      const direction = getDirection(this.monster);
+      if (direction !== this.currentDirection) this.play(this.currentState, now);
     }
     return false;
   }
 
   release() {
     if (this.destroyed) return;
+    this.sprite?.anims?.stop();
     this.currentState = null;
+    this.currentDirection = null;
+    this.currentPack = null;
     this.actionUntil = 0;
     this.inView = false;
     this.shadowEnabled = false;

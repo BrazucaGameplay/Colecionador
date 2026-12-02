@@ -47,7 +47,7 @@ export default class IslandLoader {
     for (const tree of config.assets.trees) queueImage(tree.key, tree.path);
     const selection = resolveIslandAssetSelection(config);
     this.monsterDefinitions = selection.monsterDefinitions;
-    const { queueMonsterAssets } = await import('../../rendering/monsters/MonsterAssetLoader.js');
+    const { queueMonsterAssets, registerMonsterAnimations } = await import('../../rendering/monsters/MonsterAssetLoader.js');
     queueMonsterAssets(loader, selection.monsterDefinitions);
     this.bossEncounters = getBossEncountersForIsland(config.id, { enabledOnly: true });
     const bossIds = new Set(this.bossEncounters.map(encounter => encounter.bossId));
@@ -73,6 +73,7 @@ export default class IslandLoader {
       loader.once('complete', onComplete);
       loader.start();
     });
+    registerMonsterAnimations(scene, selection.monsterDefinitions);
     reportProgress(0.66, 'Preparando texturas e recursos da ilha...');
     this.loadedIslandId = config.id; this.released = false;
     const treeTextureKeys = config.treeTextureKeys || [];
