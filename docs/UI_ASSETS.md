@@ -32,6 +32,6 @@ Cada carta waifu usa caixa única 2:3 dimensionada pela largura do contexto. A i
 
 ## Cartas de waifus
 
-- Donzela Slime — carta final oficial: `public/assets/cards/waifus/card_slime.png` (moldura fixa já incorporada).
-- `card_slime.png` é a única arte da Donzela Slime. O catálogo `src/data/waifus/catalog.js` aponta diretamente para esse original; não manter cópias em outros diretórios.
+- Slime — carta final oficial: `public/assets/cards/waifus/card_slime.webp` (moldura fixa já incorporada).
+- `card_slime.webp` é a arte oficial da carta Slime. O catálogo `src/data/waifus/catalog.js` aponta diretamente para esse original; não manter cópias em outros diretórios.
 - Não existem molduras selecionadas pela qualidade. O catálogo referencia o arquivo final de cada carta, e o runtime aplica somente o símbolo de qualidade.
