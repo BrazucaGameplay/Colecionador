@@ -18,12 +18,17 @@ Este é o **único documento normativo para o agente de IA**: regras de trabalho
 - Não refatorar, renomear ou excluir arquivos fora do escopo, salvo quando a limpeza tiver sido solicitada ou a remoção for necessária e comprovada.
 - Nunca afirmar teste, build, auditoria, integração, validação Android ou publicação sem evidência do commit correspondente.
 
-## 2. Git e publicação
+## 2. Git, integração e publicação
 
 - Conferir branch, HEAD, alterações existentes e estado da main antes de começar.
-- Usar uma branch por tarefa e abrir PR para main. Agrupar mudanças relacionadas no mesmo PR.
-- Integrar somente com CI da PR verde e sem conflitos. A publicação oficial sai da main.
-- Não fazer push forçado na main, reescrever histórico ou apagar assets/publicações sem necessidade demonstrada.
+- Implementar a tarefa inteira antes de registrar a alteração. Agrupar arquivos relacionados em um único commit; não fragmentar uma mesma correção em vários commits.
+- Para correções pequenas e isoladas, trabalhar diretamente na main e fazer um único commit. Mudanças amplas, estruturais ou de risco elevado podem usar branch e PR.
+- Quando usar PR, não deixar uma PR pronta parada: após revisão/aprovação e verificações necessárias da alteração, integrar sem aguardar CI como condição obrigatória.
+- CI (GitHub Actions de testes/verificações) é informativo e não bloqueia merge, integração ou publicação. Não desativar workflows por padrão; permitir que executem e registrar falhas relevantes, sem transformar o status do CI em barreira automática.
+- Executar antes da integração somente as verificações automáticas necessárias e proporcionais ao escopo. Corrigir falhas que indiquem defeito real na alteração; não repetir suítes completas sem necessidade.
+- A publicação oficial continua saindo da main. Após integrar, aguardar o workflow de deploy do GitHub Actions e confirmar que terminou com sucesso para o SHA exato integrado.
+- Não declarar publicado se o deploy do commit correto não estiver confirmado. Se o deploy falhar, investigar e corrigir sem deixar a tarefa simplesmente parada.
+- Nunca fazer push forçado na main, reescrever histórico ou apagar assets/publicações sem necessidade demonstrada.
 - Mensagens de commit em português, no imperativo, descrevendo o comportamento alterado.
 - Não iniciar uma segunda tarefa enquanto a publicação da tarefa anterior ainda estiver pendente quando o usuário tiver pedido execução sequencial.
 
@@ -126,14 +131,15 @@ Antes de corrigir:
 
 ## 11. Testes e critérios de validação
 
-- Os testes não se limitam à interface. Validar a camada afetada e suas integrações: domínio, sistemas, UI/navegador, mundo/assets, persistência, build/distribuição e Android real conforme o escopo.
+- Validar a camada afetada e suas integrações: domínio, sistemas, UI/navegador, mundo/assets, persistência, build/distribuição e Android real conforme o escopo.
+- Executar somente os testes, validadores e builds necessários para a alteração; ampliar quando o impacto for transversal ou houver risco concreto.
 - A suíte usa Node, Happy DOM e Playwright; não presumir que testes Happy DOM ou Playwright cubram todos os painéis, gameplay ou WebView Android.
 - Não ampliar o DOM artesanal existente; novos testes de DOM devem usar Happy DOM. Playwright deve testar comportamento observável em navegador real.
 - Para layout, medir retângulos e comportamento visual no navegador, não apenas procurar strings no código.
-- Para cada bug corrigido, adicionar teste de regressão que reproduza o comportamento anterior.
-- Não enfraquecer testes nem alterar workflow apenas para obter CI verde. Testar a mudança e dependências afetadas; ampliar para fluxos transversais quando necessário.
-- Suíte verde comprova somente os cenários cobertos. Nomear testes executados e lacunas.
-- Android real é obrigatório para declarar aprovada uma experiência que dependa de WebView, gestos, desempenho, instalação ou ciclo de vida nativo. Se não testado, registrar como pendente.
+- Para cada bug corrigido, adicionar teste de regressão que reproduza o comportamento anterior, quando viável na camada automatizada adequada.
+- Não enfraquecer testes válidos nem alterar workflow apenas para obter status verde. CI é informativo e não é requisito para integrar ou publicar.
+- Uma suíte verde comprova somente os cenários cobertos. Nomear testes executados e lacunas reais.
+- Android real é necessário para declarar aprovada uma experiência que dependa de WebView, gestos, desempenho, instalação ou ciclo de vida nativo. Se não testado, registrar como pendente, sem bloquear a publicação web quando o escopo permitir.
 
 ## 12. Segurança e privacidade
 
@@ -155,10 +161,13 @@ Antes de corrigir:
 
 - Responder em português, diretamente e de forma legível em tela de celular.
 - Relatar falhas, limitações e incertezas sem ocultá-las.
-- Encerrar cada tarefa em até cinco itens: (1) arquivos e comportamento alterados; (2) versão e commit/PR; (3) validações e resultados; (4) estado de publicação; (5) pendências reais, inclusive Android.
+- Encerrar cada tarefa em até cinco itens: (1) arquivos e comportamento alterados; (2) versão e commit; (3) validações executadas e resultados; (4) estado da publicação; (5) o que falta conferir no Android.
 - Estados permitidos:
-  - **Pronto para publicar:** commitado, versão incrementada, build e verificações relevantes aprovados.
-  - **Publicado e confirmado:** workflow de publicação do SHA atual concluído e artefato publicado confirmado.
-  - **Bloqueado/não confirmado:** falha, execução pendente ou etapa não verificada, com causa declarada.
-- Workflow antigo não valida alteração nova. Confirmar SHA exato antes de declarar sucesso.
+  - **Pronto para publicar:** commitado e verificações necessárias ao escopo aprovadas.
+  - **Publicado e confirmado:** workflow de deploy do SHA atual concluído e publicação confirmada.
+  - **Bloqueado/não confirmado:** falha real de implementação ou deploy, ou etapa essencial ainda não verificada; declarar a causa.
+- CI não é condição de bloqueio. Um workflow antigo não comprova o deploy de uma alteração nova; confirmar o SHA exato publicado.
+- Após cada tarefa, aguardar o deploy do commit correto e informar o hash curto. Dizer objetivamente o que o usuário deve conferir no Android; não alegar validação Android feita pelo agente se ela não ocorreu.
+- Recap integral do jogo somente quando solicitado ou em marcos importantes; nas demais tarefas, atualizar apenas seções afetadas do estado atual.
+
 - Recap integral do jogo somente quando solicitado ou em marcos importantes; nas demais tarefas, atualizar apenas seções afetadas do estado atual.
