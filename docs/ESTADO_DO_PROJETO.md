@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão desta branch:** 2.24.29 (correção de posicionamento da HUD em telas móveis)  
-**Atualizado em:** 02/12/2026 — a câmera da HUD é sincronizada após o redimensionamento HiDPI do canvas; a barra de vida/energia usa as dimensões CSS reais do canvas e fica centralizada na borda inferior, com o menu no canto superior esquerdo. Build e publicação pendentes no CI; validação final no Android pendente.
+**Versão desta branch:** 2.24.30 (correção da origem da câmera da HUD em HiDPI)  
+**Atualizado em:** 02/12/2026 — corrigida a compensação de scroll da câmera da HUD: o zoom DPR agora preserva a origem lógica no canto superior esquerdo. A barra deve ficar centralizada e o botão MENU visível; build/deploy e validação Android pendentes.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
