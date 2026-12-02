@@ -38,7 +38,7 @@ export default class BossRenderer {
     if (!this.scene.textures.exists(idle.key)) throw new Error('Sprite idle do Ogro não carregado: ' + idle.path);
     if (!this.sprite) this.sprite = this.scene.add.sprite(boss.x, boss.y, idle.key);
     else this.sprite.setTexture(idle.key).setPosition(boss.x, boss.y).setVisible(true);
-    this.sprite.setOrigin(0.5, 0.92).setScale(4);
+    this.sprite.setOrigin(0.5, 0.92).setScale(6);
     this.depthManager?.apply(this.sprite, boss.y, 'actor');
 
     const bossName = definition.bestiary?.name || definition.name;
