@@ -64,9 +64,10 @@ Não criar uma nova moldura DOM ou um sistema de grade por painel.
 
 ## 4. Contrato de cartas e molduras
 
-- A imagem da waifu é o asset final completo, com sua moldura fixa de raridade incorporada à própria arte.
-- `WaifuCardLayers.js` não desenha moldura adicional: somente sobrepõe o símbolo D/C/B/A/S da qualidade individual.
-- A raridade não existe como dado ou estrutura visual no runtime; ela é definida no arquivo de imagem.
+- Raridade é um dado fixo de cada definição: Comum, Incomum, Raro, Épico ou Lendário.
+- Cartas de monstros recebem moldura CSS por raridade: Bronze, Prata, Ouro, Esmeralda e Diamante, respectivamente. O asset original permanece intacto. Boss não herda essa moldura.
+- Cartas de waifu mantêm a moldura de raridade incorporada à arte final. `WaifuCardLayers.js` sobrepõe somente o símbolo da qualidade individual.
+- Qualidade é sorteada por aquisição e usa os nomes Plebeia, Nobre, Dama, Princesa e Rainha. D/C/B/A/S são somente identificadores internos dos símbolos/pesos legados.
 - A galeria compartilhada recebe os dados prontos e não altera coleção, drops, equipamento ou progressão.
 - A grade compartilhada deve preservar o aspecto 2:3 das cartas e permitir rolagem quando houver mais itens que o espaço visível. A Casa é exceção deliberada: mantém grade independente para não herdar posicionamento absoluto e dimensionamento da galeria.
 
