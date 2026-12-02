@@ -8,9 +8,9 @@ Cartas ilustradas de monstros comuns, Boss e waifus usam o mesmo grupo de aprese
 ## Integridade visual obrigatória
 - Exibir o arquivo oficial sem alterar pixels.
 - Preservar os arquivos originais e não editar seus pixels. O CSS pode dimensionar a composição visual sem alterar os assets.
-- Monstros exibem a imagem inteira (`contain`) dentro de uma moldura CSS escolhida pela raridade: Comum/Bronze, Incomum/Prata, Raro/Ouro, Épico/Esmeralda e Lendário/Diamante. Boss mantém a arte sem essa camada. Para waifus, o arquivo oficial contém a carta completa em proporção 2:3, incluindo a moldura fixa da raridade; somente o símbolo de qualidade é sobreposto.
+- Monstros e Boss exibem a imagem integral, sem borda, fundo, sombra ou moldura CSS externa. A raridade continua definida nos dados; molduras visuais devem estar incorporadas ao próprio asset. Para waifus, o arquivo oficial contém a carta completa em proporção 2:3, incluindo a moldura fixa da raridade; somente o símbolo de qualidade é sobreposto.
 - Não usar crop de capa, máscara que esconda a arte ou texto sobreposto. A face frontal ampliada não pode desenhar borda, fundo, arredondamento ou sombra retangular externos à arte/moldura.
-- Waifus: usar a imagem final integral, sem adicionar moldura, borda ou camada de raridade; sobrepor somente o símbolo da qualidade no canto superior esquerdo. Monstros recebem moldura CSS pela raridade; Boss não recebe essa moldura.
+- Waifus: usar a imagem final integral, sem adicionar moldura, borda ou camada de raridade; sobrepor somente o símbolo da qualidade no canto superior esquerdo. Monstros e Boss também são exibidos sem molduras CSS ou caixas externas; não desenhar retângulos adicionais ao redor de cartas.
 - 2:3 é a proporção visual padrão das cartas ilustradas; não converter arquivo original para forçar essa proporção.
 - Visualização ampliada respeita a proporção e a tela, sem cortar.
 - Falha de carregamento deve ser reportada, nunca substituída silenciosamente por arte fictícia.
@@ -57,7 +57,7 @@ As cartas oficiais continuam organizadas em pastas individuais e preservadas sem
 
 ## Classificação visual das cartas
 
-Raridade fixa: Comum, Incomum, Raro, Épico e Lendário. Nas cartas de monstros, a moldura CSS do componente compartilhado acompanha a raridade: Bronze, Prata, Ouro, Esmeralda e Diamante, respectivamente; a arte original não é editada. Boss não recebe essa camada. Nas waifus, a moldura da raridade continua incorporada ao arquivo final.
+Raridade fixa: Comum, Incomum, Raro, Épico e Lendário. A raridade permanece no catálogo; nenhuma moldura CSS ou caixa retangular externa é adicionada às cartas de monstros ou Boss. As artes são exibidas integralmente e qualquer moldura visual deve fazer parte do próprio arquivo final. Nas waifus, a moldura da raridade continua incorporada ao arquivo final.
 
 Qualidade individual das waifus: Plebeia, Nobre, Dama, Princesa e Rainha. A qualidade é sorteada por aquisição e seleciona somente o símbolo correspondente em `public/assets/cards/waifus/frames/`. D/C/B/A/S são IDs internos legados dos símbolos, não nomes de rank. Na Jaula, o nome inscrito é precedido pelo título da qualidade. As inscrições das cartas exibem somente o nome; raridade e nível de intimidade não são impressos na faixa. A carta Slime permanece disponível na coleção e na categoria Waifus do Bestiário.
 
