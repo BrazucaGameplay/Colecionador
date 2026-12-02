@@ -81,7 +81,7 @@ export default class GameSystemsBootstrap {
       player, manager: monsterManager, movement: scene.movementEngine, intents: scene.movementIntents
     });
     scene.bossAI = bossManager ? new MonsterAIController({ player, manager: bossManager, movement: scene.movementEngine, intents: scene.movementIntents }) : null;
-    scene.bossAbilities = bossManager ? new BossAbilitySystem(scene, { manager: bossManager, player, movement: scene.movementEngine }) : null;
+    scene.bossAbilities = bossManager ? new BossAbilitySystem(scene, { manager: bossManager, player, movement: scene.movementEngine, effectRuntime: scene.effectRuntime }) : null;
     scene.actorRendererSync = new ActorRendererSync({ player, playerRenderer: characterRenderer, monsterManager, bossManager });
     scene.gameplaySimulation = new GameplaySimulation({
       commands: scene.gameplayCommands,
