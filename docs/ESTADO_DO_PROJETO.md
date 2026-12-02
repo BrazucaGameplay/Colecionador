@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão desta branch:** 2.27.1 (Seleção de cartas na troca da estátua)  
-**Atualizado em:** 02/12/2026 — seleção manual das 20 cartas na troca da estátua; versão 2.27.0 validada pelo usuário no Android.
+**Versão desta branch:** 2.28.0 (Oferenda progressiva para quebrar o selo da estátua)  
+**Atualizado em:** 02/12/2026 — oferenda progressiva e recompensa de qualidade aleatória na estátua da Ilha 2.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -14,7 +14,7 @@
 - **Implementado:** aplicação web/PWA configurada para GitHub Pages.
 - **Implementado, aguardando validação final no Android:** o canvas mantém o buffer físico limitado a DPR 2, enquanto gameplay, HUD e gestos usam coordenadas lógicas em pixels CSS. `CameraController` concentra a tradução entre o viewport físico exigido pelo renderizador Phaser e a API lógica entregue à entrada; a câmera de tela ancora o zoom no canto superior esquerdo, sem compensação manual de scroll. `CanvasResolutionController` é o único proprietário dos eventos de redimensionamento e publica dimensões lógicas e proporção física para as cenas. Em DPR 2, o custo de preenchimento do canvas pode chegar a aproximadamente quatro vezes o número de pixels.
 - **Parcial:** Capacitor 8 está declarado e preparado para empacotamento Android.
-- **Validado pelo usuário no Android:** versão 2.27.0, incluindo a troca da estátua da Ilha 2 (02/12/2026).  
+- **Validado pelo usuário no Android:** versão 2.27.0, incluindo a interação da estátua da Ilha 2 (02/12/2026).  
 - **Pendente:** geração/validação de APK instalável e publicação na Google Play.
 
 ## 2. Mundo e conteúdo
@@ -35,7 +35,7 @@
 
 ## 3. Gameplay
 
-- **Implementado:** a estátua do mago na Ilha 2 abre o painel de troca ao tocar na sua área de interação e se aproximar. A interface usa a galeria de cartas do Bestiário, permite selecionar individualmente 20 instâncias da coleção e concede Hécathria com qualidade inicial D; somente as instâncias selecionadas são consumidas, os sistemas de Casa/equipamento são reconciliados e a gravação é imediata. A confirmação é bloqueada durante a operação e após o sucesso na mesma abertura do painel; a troca pode ser repetida reabrindo o painel quando houver outras 20 cartas.
+- **Implementado:** a estátua do mago na Ilha 2 abre a oferenda ao tocar na área de interação e se aproximar. A tela principal mantém Hécathria em destaque e informa a mecânica/recompensa; o botão Adicionar Cartas abre a Jaula para selecionar uma ou várias instâncias. As cartas só são consumidas em Confirmar Oferenda. O progresso parcial (0–20) é persistido entre sessões; cada confirmação incrementa o selo e, ao completar 20 cartas, concede Hécathria com qualidade aleatória usando os pesos existentes (S 1%, A 2%, B 3%, C 4%, D 90%). Casa/equipamento são reconciliados e a gravação é imediata, com rollback em falha.
 
 
 - **Implementado:** entrada por toque/destino, arraste de câmera e zoom por pinça; não há joystick virtual.
