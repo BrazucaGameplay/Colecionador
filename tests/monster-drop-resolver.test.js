@@ -14,7 +14,7 @@ test('cada espécie possui tabela própria e espécie sem cadastro não herda dr
   assert.deepEqual(getMonsterDropTable('wolf'), []);
 });
 
-test('Slime tem 20% de chance de conceder a carta Donzela Slime', () => {
+test('Slime tem 20% de chance de conceder a carta Slime', () => {
   const drop = rollMonsterDrops('slime', { random: sequence(0.199999, 0.999999) });
   assert.equal(drop.length, 1);
   assert.deepEqual(
