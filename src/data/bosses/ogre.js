@@ -1,8 +1,8 @@
-const idle = Object.freeze({ key: 'boss-ogre-idle', path: 'assets/bosses/ogre/idle/parado.png' });
+const idle = Object.freeze({ key: 'boss-ogre-idle', path: 'assets/bosses/sentinela-caido/idle/parado.png' });
 const directionalAssets = (state, files) => Object.freeze(Object.fromEntries(
   Object.entries(files).map(([direction, file]) => [direction, Object.freeze({
     key: 'boss-ogre-' + state + '-' + direction,
-    path: 'assets/bosses/ogre/' + state + '/' + file
+    path: 'assets/bosses/sentinela-caido/' + state + '/' + file
   })])
 ));
 const freezeStats = Object.freeze({

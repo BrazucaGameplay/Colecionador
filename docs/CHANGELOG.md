@@ -1,3 +1,11 @@
+# 2.30.6 — Renomeia a pasta de sprites do Sentinela Caído (02/12/2026)
+
+- Renomeia `public/assets/bosses/ogre/` para `public/assets/bosses/sentinela-caido/`.
+- Preserva todos os sprites, nomes de arquivos e subpastas (`idle/`, `run/`, `combat/`) sem alterar seus conteúdos.
+- Atualiza o catálogo do Boss, os caminhos esperados no validador e a documentação.
+- Mantém o ID interno `ogre` e os nomes de animação existentes; a alteração é somente de organização do diretório de assets.
+- Versão PATCH: 2.30.5 → 2.30.6.
+
 # 2.30.5 — Consolida a arte original da Donzela Slime (02/12/2026)
 
 - Define `public/assets/cards/waifus/card_slime.png` como a única arte oficial da Donzela Slime.
