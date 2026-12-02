@@ -11,6 +11,14 @@ export default class BossAbilitySystem {
       if (!boss.alive || !ability) continue;
       let state = this.states.get(boss.id);
       if (!state) { state = { cooldownUntil: 0, castUntil: 0, castX: 0, castY: 0, telegraph: null }; this.states.set(boss.id, state); }
+      if (boss.isStunned?.(now)) {
+        state.telegraph?.destroy();
+        state.telegraph = null;
+        state.castUntil = 0;
+        boss.isCasting = false;
+        this.movement.unregisterActor(boss.id);
+        continue;
+      }
       if (state.castUntil > 0) {
         boss.setPosition(state.castX, state.castY); boss.setMoving(false);
         state.telegraph?.setPosition(state.castX, state.castY);
