@@ -5,7 +5,7 @@ function toEntry(definition, category) {
   return Object.freeze({
     id: definition.id,
     category,
-    name: definition.name,
+    name: definition.bestiary?.name ?? definition.name,
     description: definition.bestiary?.description ?? null,
     cardAsset: definition.bestiary?.cardAsset ?? null,
     definition

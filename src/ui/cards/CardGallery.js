@@ -205,7 +205,7 @@ export default class CardGallery {
 
     const back = node('div', 'html-game-ui__card-face html-game-ui__card-face--back');
     back.append(node('span', 'html-game-ui__card-detail-title', entry.name));
-    back.append(node('span', 'html-game-ui__card-back-subtitle', entry.category === 'waifu' ? 'DESCRIÇÃO' : 'STATUS'));
+    back.append(node('span', 'html-game-ui__card-back-subtitle', entry.category === 'waifu' || entry.category === 'boss' ? 'DESCRIÇÃO' : 'STATUS'));
 
     if (entry.category === 'waifu') {
       back.append(node('p', 'html-game-ui__card-description', entry.description || 'Descrição ainda não cadastrada.'));
@@ -234,6 +234,7 @@ export default class CardGallery {
       }
       if (entry.quantity > 1) back.append(node('span', 'html-game-ui__card-back-quantity', 'Quantidade na coleção: ' + entry.quantity));
     } else {
+      if (entry.category === 'boss' && entry.description) back.append(node('p', 'html-game-ui__card-description', entry.description));
       const stats = entry.definition?.stats;
       const list = node('dl', 'html-game-ui__card-stats');
       for (const [key, label] of Object.entries(STAT_LABELS)) {

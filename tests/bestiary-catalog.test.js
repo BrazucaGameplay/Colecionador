@@ -31,5 +31,8 @@ test('Slime é a primeira carta conectada; imagens arquivadas não viram registr
   assert.equal(catalog.monsters[0].id, 'slime');
   assert.equal(catalog.monsters[0].cardAsset, 'assets/cards/monsters/slime/card.jpg');
   assert.equal(catalog.bosses.length, 1);
-  assert.equal(catalog.bosses[0].cardAsset, null);
+  assert.equal(catalog.bosses[0].name, 'Sentinela Caído');
+  assert.match(catalog.bosses[0].description, /Impacto Sísmico/);
+  assert.equal(catalog.bosses[0].cardAsset, 'assets/cards/bosses/sentinela_caido.jpg');
+  assert.equal(catalog.bosses[0].definition.name, 'Ogro');
 });

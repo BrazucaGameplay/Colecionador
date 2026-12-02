@@ -11,6 +11,11 @@ const freezeStats = Object.freeze({
 });
 export const OGRE_BOSS = Object.freeze({
   id: 'ogre', category: 'boss', name: 'Ogro', unique: true, speed: 60,
+  bestiary: Object.freeze({
+    name: 'Sentinela Caído',
+    description: 'Antigo guardião da Caverna de Musgo, no Pântano das Brumas. Seu Impacto Sísmico atordoa quem permanece em sua área de ataque; quando enfraquecido, entra em fúria.',
+    cardAsset: 'assets/cards/bosses/sentinela_caido.jpg'
+  }),
   stats: freezeStats, collision: Object.freeze({ radius: 24 }), deathDurationMs: 650,
   behavior: Object.freeze({ kind: 'basic-melee', attacks: Object.freeze(['basic-attack']) }),
   abilities: Object.freeze([Object.freeze({ id: 'seismic-stun', kind: 'area-stun', range: 225, radius: 225, castMs: 2000, stunMs: 3000, cooldownMs: 8000 })]),
