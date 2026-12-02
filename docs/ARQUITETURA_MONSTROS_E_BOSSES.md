@@ -58,7 +58,7 @@ Não alterar estes valores ao adicionar espécies sem decisão de balanceamento 
 
 ## 4. Boss
 
-- Oito direções de animação.
+- Quatro direções de animação: norte, sul, leste e oeste. Diagonais usam a direção cardinal mais próxima.
 - Entidade única, fora do catálogo de espécies comuns.
 - Mesmo contrato de nove atributos, com valores próprios.
 - IA avançada e habilidades.
@@ -68,6 +68,19 @@ Não alterar estes valores ao adicionar espécies sem decisão de balanceamento 
 - IA avançada não roda fora da área de atividade configurada.
 
 Boss não deve virar conjunto de exceções dentro de `MonsterManager`. Deve ter controlador e ciclo de atualização próprios, compartilhando somente contratos de domínio que forem realmente comuns.
+
+### Identidade do Boss e aparições reutilizáveis
+
+A definição do Boss é global e independente do local. Cada aparição é uma configuração própria que referencia `bossId`, sem copiar atributos, comportamento ou assets.
+
+- `src/data/bosses/<boss-id>.js`: identidade, atributos-base, comportamento, contrato de animação e referências de assets compartilhados.
+- `src/data/bosses/index.js`: catálogo único de definições.
+- `src/world/boss-encounters/<encounter-id>.js`: aparição específica, com `encounterId`, `bossId`, `islandId`, `locationId`, ativação e ponto de spawn.
+- O mesmo `bossId` pode aparecer em vários encontros, ilhas ou dungeons. Cada encontro mantém estado de runtime e persistência próprios.
+- O ponto de spawn e a ativação são dados do encontro; nunca devem ser gravados na definição global do Boss.
+- Assets ficam em `public/assets/bosses/<boss-id>/` e são compartilhados por todas as aparições.
+
+O primeiro registro é o Ogro, com nove atributos definidos em 1, ataque básico, quatro direções, repouso estático e animações de corrida e combate. Os caminhos de assets permanecem vazios até a entrega dos arquivos finais. O encontro da caverna da Ilha 2 está cadastrado, mas desabilitado até a aprovação do ponto exato de spawn e dos assets.
 
 ## 5. Bestiário e cartas
 
@@ -87,7 +100,7 @@ Módulos futuros não devem ser importados pelo runtime antes de implementados e
 src/
   data/
     monsters/       # catálogo atual; uma definição por espécie quando crescer
-    bosses/         # catálogo único de Boss
+    bosses/         # definições globais reutilizáveis
     bestiary/       # projeção em duas categorias
   entities/
     Monster.js      # existente
@@ -98,7 +111,7 @@ src/
     bestiary/       # descoberta, encontros e integração com save
   rendering/
     monsters/       # renderer/loader existentes
-    bosses/         # renderer/loader 8-way
+    bosses/         # renderer/loader 4-way
     bestiary/       # carregamento e enquadramento das cartas
   ui/
     bestiary/       # tela e abas Monstros/Boss
@@ -146,7 +159,7 @@ Boss:
   stats: { /* nove chaves compartilhadas */ },
   activity: { perceptionRadius: 0, engagementRadius: 0, arenaRadius: 0 },
   abilities: [],
-  animation: { directions: 8, states: [] },
+  animation: { directions: 4, states: { idle: 'static', run: 'spritesheet', combat: 'spritesheet' } },
   assets: { atlas: null, card: null }
 }
 ```
@@ -168,7 +181,7 @@ Exemplos são contratos, não conteúdo jogável. Zeros/nulls não são valores 
 
 - ID estável, sem duplicatas; todas as nove chaves numéricas.
 - Assets referenciados existem e são validados no build.
-- Monstro comum: animação opcional por espécie; quando existir animação direcional, usar quatro direções. Boss tem oito.
+- Monstro comum: animação opcional por espécie; quando existir animação direcional, usar quatro direções. Boss tem quatro.
 - Combate, alcance e cooldown cobertos por testes de comportamento.
 - Entidades inativas não executam IA individual.
 - Spawn, morte, remoção e respawn não deixam recursos órfãos.
@@ -181,11 +194,11 @@ Exemplos são contratos, não conteúdo jogável. Zeros/nulls não são valores 
 
 **Regra visual atual:** o Slime é uma bola azul simples e não requer animação direcional. A animação será definida individualmente por espécie; conteúdo sem animação usa sprite estático. Não presumir que todos os monstros terão atlas animado.
 
-**Estrutura preparada nesta versão:** catálogo vazio de Boss; projeção de catálogo do bestiário em duas categorias; diretórios reservados para sistemas, renderização e UI.
+**Estrutura preparada nesta versão:** definição reutilizável do Ogro no catálogo de Boss; catálogo de aparições por local/ilha; primeiro encontro planejado na caverna da Ilha 2, ainda desabilitado por falta de ponto de spawn aprovado e assets finais; bestiário projeta a definição uma única vez.
 
 **Já implementado nesta versão:** resolução isolada de drops por espécie; rolagem única de carta e qualidade condicional; aquisição persistida no save. O Slime tem 20% de chance de carta Donzela Slime, com qualidades S 1%, A 2%, B 3%, C 4%, D 90%.
 
-**Ainda não implementado:** catálogo de outras espécies (cada uma poderá ter animação ou imagem estática), Boss jogável/IA/habilidades 8-way, otimização espacial por células, descoberta persistente e validação visual final em Android.
+**Ainda não implementado:** catálogo de outras espécies (cada uma poderá ter animação ou imagem estática), Boss jogável/IA/habilidades, otimização espacial por células, descoberta persistente e validação visual final em Android.
 
 ## 11. Processo de entrada de novas espécies — piloto Slime
 

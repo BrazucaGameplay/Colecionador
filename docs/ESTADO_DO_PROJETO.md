@@ -193,3 +193,12 @@
 - **Limite conhecido:** os smoke tests Playwright atuais não percorrem todos os painéis, botões e fluxos de gameplay; tampouco simulam integralmente uma sessão Android/WebView. A existência de testes por sistema não significa cobertura exaustiva de todas as regras e combinações.
 - **Validação Android:** mudanças que afetem gestos, toque, rolagem, viewport ou comportamento específico do WebView devem permanecer marcadas como pendentes até serem verificadas no aparelho. Uma publicação bem-sucedida não equivale a aprovação manual no Android.
 - **Cobertura atual:** a matriz de testes e os critérios operacionais estão centralizados em [Agente.md](../agente.md).
+
+
+## Bosses — estrutura de reutilização (2.24.33)
+
+- O catálogo global registra a definição do Ogro separada de suas aparições.
+- O primeiro encontro está associado à caverna do Pântano das Brumas por IDs estáveis; permanece desabilitado até aprovação do ponto de spawn e entrega dos assets finais.
+- Uma mesma definição `bossId` pode ser referenciada por vários `encounterId`, inclusive em ilhas e dungeons diferentes. Estado de derrota/respawn pertence a cada encontro.
+- Contrato visual aprovado para o Ogro: quatro direções; repouso estático; corrida e combate animados. IA desligada fora do raio de combate.
+- A estrutura de dados e seus testes estão implementados; entidade Phaser, IA, combate, spawn, renderização e validação Android ainda não estão implementados.
