@@ -8,7 +8,6 @@ function toEntry(definition, category) {
     name: definition.bestiary?.name ?? definition.name,
     description: definition.bestiary?.description ?? null,
     cardAsset: definition.bestiary?.cardAsset ?? null,
-    profileAsset: definition.bestiary?.profileAsset ?? null,
     definition
   });
 }

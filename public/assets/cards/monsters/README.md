@@ -5,4 +5,4 @@ Uma pasta por ID estável de espécie. Cada pasta contém a carta estática ofic
 Não misturar cartas com spritesheets de gameplay, que continuam em `public/assets/monsters/`.
 
 
-Ogro da Clava: `ogre/card.jpg` é a arte da carta exibida na galeria; `ogre/ogro_clava.webp` é o retrato de perfil mostrado no verso/detalhe do Bestiário. O cadastro atual é enciclopédico e não habilita spawn.
+Ogro da Clava: `ogre/ogro_clava.webp` é a arte original exibida como carta principal no Bestiário. `ogre/card.jpg` permanece arquivada na pasta, mas não é utilizada pelo catálogo.
