@@ -1,3 +1,12 @@
+## 2.30.13 — Adiciona Ogra ao Bestiário e ao drop do Ogro (02/12/2026)
+
+- Cadastra Ogra no catálogo de waifus com raridade fixa Incomum e arte original `assets/cards/waifus/ogra.webp`.
+- A carta aparece na categoria Waifus do Bestiário por meio da galeria compartilhada, sem criar componente ou arte duplicada.
+- Adiciona Ogra à tabela de drops do Ogro com 20% de chance independente da carta Azrathia; ambas usam os pesos de qualidade já existentes.
+- Mantém a raridade fixa da carta separada da qualidade sorteada em cada aquisição.
+- Atualiza o estado atual do projeto.
+- Versão PATCH: 2.30.12 → 2.30.13.
+
 ## 2.30.12 — Corrige o alinhamento e a rolagem da Jaula (02/12/2026)
 
 - Corrige a causa do corte da primeira fileira: a grade usava `align-content: center` mesmo quando o conteúdo excedia a área rolável, criando overflow negativo inacessível no topo.
