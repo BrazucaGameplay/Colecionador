@@ -25,6 +25,7 @@ export const ISLAND_01_CONFIG = Object.freeze({
   treeLayout: ISLAND_01_LAYOUT,
   validatedTreeIds: validatedTreeManifest.treeIds,
   treeTextureKeys: Object.freeze(['island-01-tree-forest-broad', 'island-01-tree-forest-pine', 'island-01-tree-ancestral']),
+  treeMipmapsEnabled: false,
   spawnZones: ISLAND_01_MONSTER_SPAWNS,
   spawn: Object.freeze({ x: 2048, y: 2048 }),
   audioRegionId: 'island-01',
