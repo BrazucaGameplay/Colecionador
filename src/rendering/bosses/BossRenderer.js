@@ -4,10 +4,10 @@ function getDirection(actor) {
   return y < 0 ? 'north' : 'south';
 }
 
-const HEALTH_BAR_WIDTH = 112;
-const HEALTH_BAR_HEIGHT = 8;
-const BOSS_HUD_NAME_OFFSET = 278;
-const BOSS_HUD_BAR_OFFSET = 272;
+const HEALTH_BAR_WIDTH = 220;
+const HEALTH_BAR_HEIGHT = 18;
+const BOSS_HUD_NAME_OFFSET = 310;
+const BOSS_HUD_BAR_OFFSET = 298;
 
 export default class BossRenderer {
   constructor(scene, boss, definition, depthManager) {
@@ -45,11 +45,11 @@ export default class BossRenderer {
     if (!this.nameLabel) {
       this.nameLabel = this.scene.add.text(boss.x, boss.y - BOSS_HUD_NAME_OFFSET, bossName, {
         fontFamily: 'Georgia, serif',
-        fontSize: '16px',
+        fontSize: '32px',
         fontStyle: 'bold',
         color: '#fff0cf',
         stroke: '#35100b',
-        strokeThickness: 4,
+        strokeThickness: 6,
         align: 'center'
       }).setOrigin(0.5, 1);
     } else {

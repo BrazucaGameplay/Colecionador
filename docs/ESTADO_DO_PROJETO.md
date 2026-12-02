@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão desta branch:** 2.25.3 (Habilidades do Boss no Bestiário e HUD no mapa)  
-**Atualizado em:** 02/12/2026 — Carta do Sentinela Caído integrada ao Bestiário. Validação visual no Android pendente.
+**Versão desta branch:** 2.25.4 (HUD do Boss ampliada para leitura à distância)  
+**Atualizado em:** 02/12/2026 — HUD do Boss ampliada para leitura à distância. Validação visual no Android pendente.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -45,7 +45,7 @@
 - **Implementado:** Bestiário com categorias Monstros, Boss e Waifus; galeria reutiliza o layout vertical compartilhado das interfaces de cartas, centraliza as cartas disponíveis e preserva a proporção 2:3. O verso da carta do Sentinela Caído apresenta a descrição geral, o Impacto Sísmico com preparação/área/atordoamento/recarga e a passiva Fúria com seu limiar e bônus reais. O retorno interno é feito pela navegação de categorias e pelo botão Voltar restaurado. A enciclopédia de waifus consulta o catálogo completo. **Parcial:** descoberta e histórico persistente de encontros ainda não estão completos.
 - **Implementado:** agregação e aplicação de passivas flat/percentuais, com escalonamento opcional por nível; Donzela Slime concede +100 de vida máxima e +5 de defesa enquanto equipada.
 - **Implementado:** Rosa como presente consumível; cada unidade concedida a uma waifu na Casa adiciona 1 ponto de intimidade à instância selecionada. Inventário lista somente itens possuídos; a lista mostra apenas o ícone e a quantidade, e a seleção abre descrição e botão de uso para escolher a waifu da Casa. A intimidade progride por presentes; não existe mecânica de interação.
-- **Implementado:** Ogro Boss na Ilha 2 com Impacto Sísmico (raio 3 m, preparação de 2 s, stun de 3 s e recarga de 8 s), indicador circular vermelho, e Fúria (+50% de velocidade de ataque abaixo de 40% de vida). No mapa, o renderer apresenta o nome Sentinela Caído acima do Boss e uma barra de HP logo abaixo do nome, atualizada conforme a vida e oculta junto com a entidade fora da câmera. Durante o stun do protagonista, o renderer mantém a animação Parado; não há animação exclusiva de atordoamento nos assets/catálogo atuais. Validação visual no Android desta HUD pendente.
+- **Implementado:** Ogro Boss na Ilha 2 com Impacto Sísmico (raio 3 m, preparação de 2 s, stun de 3 s e recarga de 8 s), indicador circular vermelho, e Fúria (+50% de velocidade de ataque abaixo de 40% de vida). No mapa, o renderer apresenta o nome Sentinela Caído em fonte de 32 px e uma barra de HP de 220 × 18 unidades logo abaixo, com contorno reforçado; a escala ampliada prioriza a leitura em enquadramentos distantes e ambos acompanham o Boss, atualizam a vida e somem junto com a entidade fora da câmera. Durante o stun do protagonista, o renderer mantém a animação Parado; não há animação exclusiva de atordoamento nos assets/catálogo atuais. Validação visual no Android desta HUD pendente.
 - **Planejado:** outros presentes, evolução adicional das waifus, definição/balanceamento dos efeitos passivos de cada carta e outras espécies.
 
 ## 4. Áudio

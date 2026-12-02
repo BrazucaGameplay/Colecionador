@@ -1,3 +1,10 @@
+# 2.25.4 — Amplia a HUD do Boss para leitura à distância (02/12/2026)
+
+- Aumenta o nome do Boss para 32 px, com contorno mais espesso.
+- Amplia a barra de HP para 220 × 18 unidades e reposiciona os elementos para manter a leitura acima do Boss.
+- Mantém o acompanhamento de posição, vida e visibilidade da entidade.
+- Versão PATCH: 2.25.3 → 2.25.4.
+
 # 2.25.3 — Exibe habilidades do Boss e sua vida no mapa (02/12/2026)
 
 - O verso da carta do Sentinela Caído passa a detalhar Impacto Sísmico e Fúria usando os parâmetros já implementados no combate.
