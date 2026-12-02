@@ -203,7 +203,7 @@ export default class HtmlPanel {
     this.content.append(this.cardGalleryHost);
     if (category === 'waifus') {
       this.cardGallery = new CardGallery(this.cardGalleryHost, {
-        entries: WAIFU_CATALOG.filter(card => card.showInBestiary !== false).map(card => ({ ...card, category: 'waifu' })),
+        entries: WAIFU_CATALOG.map(card => ({ ...card, category: 'waifu' })),
         category: 'waifus',
         layout: this.definition.grid,
         waifuPresentation: 'encyclopedia'
