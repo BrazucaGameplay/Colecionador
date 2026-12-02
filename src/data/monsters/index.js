@@ -54,8 +54,7 @@ export const MONSTER_DEFINITIONS = Object.freeze({
     spawnable: false,
     bestiary: Object.freeze({
       description: 'Um brutamontes das regiões selvagens que empunha uma clava pesada. Sua força física representa uma ameaça para aventureiros que se aproximam demais.',
-      cardAsset: 'assets/cards/monsters/ogre/card.jpg',
-      profileAsset: 'assets/cards/monsters/ogre/ogro_clava.webp'
+      cardAsset: 'assets/cards/monsters/ogre/ogro_clava.webp'
     })
   }),
 
