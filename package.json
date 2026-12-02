@@ -1,6 +1,6 @@
 {
   "name": "colecionador",
-  "version": "2.32.5",
+  "version": "2.32.6",
   "private": true,
   "type": "module",
   "packageManager": "npm@11.20.0",
@@ -16,7 +16,7 @@
     "android:sync": "npm run build && npx cap sync android",
     "test": "node --test",
     "test:e2e": "playwright test",
-    "prebuild": "node scripts/validate-tree-layout.mjs && node scripts/validate-boss-assets.mjs && node scripts/validate-bestiary-assets.mjs && node scripts/validate-waifu-assets.mjs",
+    "prebuild": "node scripts/validate-tree-layout.mjs && node scripts/validate-boss-assets.mjs && node scripts/validate-bestiary-assets.mjs && node scripts/validate-waifu-assets.mjs && node scripts/validate-vfx-assets.mjs",
     "predev": "node scripts/validate-tree-layout.mjs"
   },
   "dependencies": {
