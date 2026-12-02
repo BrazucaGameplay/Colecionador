@@ -50,9 +50,10 @@ A Donzela Slime mantém Skin 2 no campo `skin`, com ID `slime-skin-transformatio
 
 ## Qualidade individual da carta
 
-- **Qualidade:** sorteada uma única vez em cada aquisição. Valores: D Plebeia, C Nobre, B Dama, A Princesa e S Rainha. Cópias da mesma waifu podem ter qualidades diferentes.
-- O símbolo D/C/B/A/S correspondente é a única camada visual adicionada pelo jogo.
-- A raridade é fixa por personagem e já está incorporada à moldura do arquivo final da carta. Não existe catálogo, enum, campo de save, cálculo, atributo DOM ou moldura de raridade no runtime.
+- **Raridade:** fixa na definição da carta. Escala oficial: Comum, Incomum, Raro, Épico e Lendário.
+- **Qualidade:** sorteada uma única vez em cada aquisição. Escala oficial: Plebeia, Nobre, Dama, Princesa e Rainha. Cópias da mesma waifu podem ter qualidades diferentes.
+- Os símbolos internos D/C/B/A/S correspondem, nessa ordem, às cinco qualidades; são IDs legados e não nomes de rank.
+- A raridade da waifu permanece incorporada à moldura do arquivo final. A raridade também existe como dado no catálogo, mas não altera atributos/passivas automaticamente.
 - Qualidade não altera a raridade visual da arte nem os atributos/passivas por si só.
 
 ## Casa e armazenamento de instâncias
