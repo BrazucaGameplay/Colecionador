@@ -65,7 +65,7 @@ Não criar uma nova moldura DOM ou um sistema de grade por painel.
 ## 4. Contrato de cartas e molduras
 
 - Raridade é um dado fixo de cada definição: Comum, Incomum, Raro, Épico ou Lendário.
-- Cartas de monstros recebem moldura CSS por raridade: Bronze, Prata, Ouro, Esmeralda e Diamante, respectivamente. O asset original permanece intacto. Boss não herda essa moldura.
+- Cartas de monstros e Boss são exibidas sem moldura CSS, borda, fundo ou sombra retangular externa. A raridade permanece nos dados; qualquer moldura visual deve estar incorporada ao asset.
 - Cartas de waifu mantêm a moldura de raridade incorporada à arte final. `WaifuCardLayers.js` sobrepõe somente o símbolo da qualidade individual.
 - Qualidade é sorteada por aquisição e usa os nomes Plebeia, Nobre, Dama, Princesa e Rainha. D/C/B/A/S são somente identificadores internos dos símbolos/pesos legados.
 - A galeria compartilhada recebe os dados prontos e não altera coleção, drops, equipamento ou progressão.
