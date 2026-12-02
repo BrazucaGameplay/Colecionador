@@ -3,16 +3,16 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão desta branch:** 2.30.10 (Remove molduras retangulares externas de cartas e botões)  
-**Atualizado em:** 02/12/2026 — removidas caixas CSS externas; preservadas as molduras incorporadas às artes.
+**Versão desta branch:** 2.30.11 (Reutiliza inscrição interna das cartas de waifu nos monstros)  
+**Atualizado em:** 02/12/2026 — nome dos monstros usa a inscrição interna compartilhada; Orc passa a ser exibido como Orc.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
 ## Classificação das cartas
 
 - **Implementado no catálogo:** raridades Comum, Incomum, Raro, Épico e Lendário; qualidades de waifu Plebeia, Nobre, Dama, Princesa e Rainha. Raridade é fixa por carta; qualidade é sorteada por aquisição. D/C/B/A/S permanecem somente como identificadores internos legados das qualidades.
-- **Implementado:** Slime e Orc da Clava estão como Comum; Azrathia como Épico; Hécathria como Lendário; Donzela Slime como waifu Comum.
-- **Implementado:** cartas de monstros e Boss são exibidas sem molduras CSS ou caixas retangulares externas. A raridade permanece definida no catálogo; as artes são exibidas integralmente. Waifus mantêm a moldura incorporada à arte final.
+- **Implementado:** Slime e Orc estão como Comum; Azrathia como Épico; Hécathria como Lendário; Donzela Slime como waifu Comum.
+- **Implementado:** cartas de monstros e Boss são exibidas sem molduras CSS ou caixas retangulares externas. Os nomes dos monstros usam a mesma inscrição interna das cartas de waifu, na faixa já existente da própria arte. A raridade permanece definida no catálogo; as artes são exibidas integralmente. Waifus mantêm a moldura incorporada à arte final.
 
 ## 1. Produto e plataforma
 
