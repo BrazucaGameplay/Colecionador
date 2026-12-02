@@ -1,7 +1,7 @@
 export default class BossAbilitySystem {
-  constructor(scene, { manager, player, movement } = {}) {
+  constructor(scene, { manager, player, movement, effectRuntime = null } = {}) {
     if (!scene || !manager || !player || !movement) throw new TypeError('BossAbilitySystem exige cena, BossManager, jogador e movimento.');
-    this.scene = scene; this.manager = manager; this.player = player; this.movement = movement;
+    this.scene = scene; this.manager = manager; this.player = player; this.movement = movement; this.effectRuntime = effectRuntime;
     this.states = new Map(); this.destroyed = false;
   }
   update(now) {
@@ -26,7 +26,12 @@ export default class BossAbilitySystem {
         state.castUntil = 0; boss.isCasting = false;
         state.telegraph?.destroy(); state.telegraph = null;
         const dx = this.player.x - state.castX, dy = this.player.y - state.castY;
-        if (this.player.alive && dx * dx + dy * dy <= ability.radius * ability.radius) this.player.applyStun?.(now, ability.stunMs);
+        if (this.player.alive && dx * dx + dy * dy <= ability.radius * ability.radius) {
+          this.effectRuntime?.applyStatus(this.player, {
+            id: 'stun', durationMs: ability.stunMs, now,
+            metadata: { sourceAbilityId: ability.id, sourceBossId: boss.id }
+          });
+        }
         continue;
       }
       if (now < state.cooldownUntil) continue;
@@ -48,6 +53,6 @@ export default class BossAbilitySystem {
     if (this.destroyed) return;
     this.destroyed = true;
     for (const state of this.states.values()) state.telegraph?.destroy();
-    this.states.clear(); this.scene = null; this.manager = null; this.player = null; this.movement = null;
+    this.states.clear(); this.scene = null; this.manager = null; this.player = null; this.movement = null; this.effectRuntime = null;
   }
 }
