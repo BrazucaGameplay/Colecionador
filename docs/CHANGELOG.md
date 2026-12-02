@@ -1,3 +1,9 @@
+## 2.32.6 — Integra a animação do Decreto da Ruína
+
+- Carrega os 15 quadros PNG enviados e reproduz a animação Sanguine Ritual Vortex uma vez no ponto de aplicação da habilidade, dimensionada pelo raio configurado.
+- Adiciona validação dos quadros VFX no prebuild (sequência, PNG RGBA e dimensões 256 × 256).
+- Versão PATCH: 2.32.5 → 2.32.6.
+
 ## 2.32.5 — Prepara o diretório do VFX de Hécathria
 
 - Cria o caminho `public/assets/effects/waifus/hecathria/decreto-da-ruina/` com instruções para colocar os 15 quadros PNG do efeito.
