@@ -27,14 +27,17 @@ function button(label, className, onClick) {
 }
 function createMonsterCardArt(entry, imageClass, alt) {
   const rarity = getCardRarity(entry?.rarity);
-  const wrapper = node('span', 'html-game-ui__monster-card-art');
+  const wrapper = node('span', 'html-game-ui__waifu-card-art');
+  wrapper.setAttribute('data-presentation', 'encyclopedia');
   wrapper.dataset.rarity = rarity.id;
   const image = node('img', imageClass);
   image.src = asset(entry.cardAsset);
   image.alt = alt;
   image.draggable = false;
   wrapper.append(image);
-  wrapper.append(node('span', 'html-game-ui__monster-card-inscription', entry.name || 'Monstro'));
+  const inscription = node('span', 'html-game-ui__waifu-card-inscription');
+  inscription.append(node('span', 'html-game-ui__waifu-card-inscription-name', entry.name || 'Monstro'));
+  wrapper.append(inscription);
   return { node: wrapper, image, rarity };
 }
 function passiveValue(passive) {
