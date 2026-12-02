@@ -1,3 +1,10 @@
+# 2.28.1 — Ajusta a interface de oferenda da estátua (02/12/2026)
+
+- Remove a confirmação redundante da tela principal; a confirmação fica somente na Jaula, junto à seleção.
+- Amplia a carta de Hécathria na tela principal.
+- Define a raridade de Hécathria como Lendário, mantendo a qualidade individual aleatória da recompensa.
+- Versão PATCH: 2.28.0 → 2.28.1.
+
 # 2.28.0 — Adiciona oferenda progressiva para quebrar o selo da estátua (02/12/2026)
 
 - Simplifica a tela principal: Hécathria em destaque, descrição da oferenda, recompensa com qualidade aleatória e progresso do selo.
