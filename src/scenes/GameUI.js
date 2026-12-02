@@ -37,9 +37,8 @@ export default class GameUI extends Phaser.Scene {
     this.hud = new PlayerHUD(this, {
       onMenu: () => this.htmlUI?.activePanel?.key === 'menu' ? this.htmlUI.closePanel() : this.htmlUI.openPanel('menu')
     });
-    this.scale.on('resize', this.handleResize, this);
     this.game.events.on('canvasresolutionchange', this.handleResize, this);
-    this.handleResize();
+    this.handleResize({ width: this.scale.width, height: this.scale.height, pixelRatio: getCanvasPixelRatio(this.game) });
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, this.shutdown, this);
     this.refreshHud();
     window.dispatchEvent(new CustomEvent('colecionador:game-ready'));
@@ -64,22 +63,17 @@ export default class GameUI extends Phaser.Scene {
     this.htmlUI?.closePanel();
   }
 
-  handleResize() {
+  handleResize({ width, height, pixelRatio } = {}) {
+    const logicalSize = getCanvasLogicalSize(this.game);
+    const logicalWidth = Number(width) > 0 ? Number(width) : logicalSize.width;
+    const logicalHeight = Number(height) > 0 ? Number(height) : logicalSize.height;
+    const ratio = Number(pixelRatio) > 0 ? Number(pixelRatio) : getCanvasPixelRatio(this.game);
     const canvas = this.game.canvas;
-    const { width, height } = getCanvasLogicalSize(this.game);
-    const ratio = getCanvasPixelRatio(this.game);
-    // A câmera da HUD acompanha o buffer real do canvas, não uma dimensão
-    // lógica potencialmente desatualizada do ScaleManager da cena.
     this.cameras.main.setViewport(0, 0, canvas.width, canvas.height);
-    // Com zoom HiDPI, o Phaser amplia em torno do centro da viewport.
-    // Compensa o scroll para manter a origem lógica (0, 0) no canto superior esquerdo;
-    // sem isso, todos os elementos da HUD são deslocados para fora da tela.
-    const cameraOffsetX = canvas.width * (1 - 1 / ratio) / 2;
-    const cameraOffsetY = canvas.height * (1 - 1 / ratio) / 2;
-    this.cameras.main.setZoom(ratio).setScroll(-cameraOffsetX, -cameraOffsetY);
+    this.cameras.main.setOrigin(0, 0).setZoom(ratio).setScroll(0, 0);
     this.cameras.main.roundPixels = true;
     this.htmlUI?.layout();
-    this.hud?.layout({ width, height });
+    this.hud?.layout({ width: logicalWidth, height: logicalHeight });
   }
 
   update(time, delta = 16.67) {
@@ -90,7 +84,6 @@ export default class GameUI extends Phaser.Scene {
   }
 
   shutdown() {
-    this.scale.off('resize', this.handleResize, this);
     this.game.events.off('canvasresolutionchange', this.handleResize, this);
     this.htmlUI?.destroy();
     this.htmlUI = null;

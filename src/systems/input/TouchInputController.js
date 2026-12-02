@@ -1,5 +1,3 @@
-import { getRenderPixelRatio } from '../../core/rendering/CanvasResolutionController.js';
-
 const DEFAULT_TAP_THRESHOLD = 12;
 
 /**
@@ -105,7 +103,7 @@ export default class TouchInputController {
     const m = this.getPinchMetrics();
     if (!m) return;
     this.camera.stopFollow(); this.onPan?.();
-    this.gesture = { type: 'pinch', startDistance: m.distance, startZoom: this.camera.zoom / getRenderPixelRatio() };
+    this.gesture = { type: 'pinch', startDistance: m.distance, startZoom: this.camera.zoom };
   }
   onPointerDown(p) {
     if (this.isUiPointer?.(p.x, p.y)) return;
@@ -122,12 +120,9 @@ export default class TouchInputController {
       if (this.gesture?.type !== 'pinch' || !m || this.gesture.startDistance <= 0) return;
       const min = Math.min(this.maxZoom, Math.max(0.01, this.getMinZoom()));
       const zoom = Math.min(this.maxZoom, Math.max(min, this.gesture.startZoom * m.distance / this.gesture.startDistance));
-      const pixelRatio = getRenderPixelRatio();
-      const midpointX = m.midpointX * pixelRatio;
-      const midpointY = m.midpointY * pixelRatio;
-      const before = this.camera.getWorldPoint(midpointX, midpointY);
-      this.camera.setZoom(zoom * pixelRatio);
-      const after = this.camera.getWorldPoint(midpointX, midpointY);
+      const before = this.camera.getWorldPoint(m.midpointX, m.midpointY);
+      this.camera.setZoom(zoom);
+      const after = this.camera.getWorldPoint(m.midpointX, m.midpointY);
       this.camera.scrollX += before.x - after.x; this.camera.scrollY += before.y - after.y;
       this.clampCamera(); point.lastX = p.x; point.lastY = p.y; return;
     }
@@ -137,7 +132,7 @@ export default class TouchInputController {
     if (this.gesture?.type !== 'pan') {
       this.camera.stopFollow(); this.gesture = { type:'pan', pointerId:p.id }; this.onPan?.();
     }
-    const zoom = Math.max(0.01, this.camera.zoom / getRenderPixelRatio());
+    const zoom = Math.max(0.01, this.camera.zoom);
     this.camera.scrollX -= (p.x - point.lastX) / zoom; this.camera.scrollY -= (p.y - point.lastY) / zoom;
     point.lastX = p.x; point.lastY = p.y; this.clampCamera();
   }
