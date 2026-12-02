@@ -230,7 +230,15 @@ export default class CardGallery {
 
     const back = node('div', 'html-game-ui__card-face html-game-ui__card-face--back');
     back.append(node('span', 'html-game-ui__card-detail-title', entry.name));
-    back.append(node('span', 'html-game-ui__card-back-subtitle', entry.category === 'waifu' || entry.category === 'boss' ? 'DESCRIÇÃO' : 'STATUS'));
+    back.append(node('span', 'html-game-ui__card-back-subtitle', entry.description ? 'DESCRIÇÃO' : 'STATUS'));
+    if (entry.profileAsset) {
+      const portrait = node('img', 'html-game-ui__card-profile-portrait');
+      portrait.src = asset(entry.profileAsset);
+      portrait.alt = 'Retrato de perfil de ' + entry.name;
+      portrait.draggable = false;
+      portrait.addEventListener('error', () => portrait.remove(), { once: true });
+      back.append(portrait);
+    }
 
     if (entry.category === 'waifu') {
       if (entry.role) {
@@ -265,7 +273,7 @@ export default class CardGallery {
       }
       if (entry.quantity > 1) back.append(node('span', 'html-game-ui__card-back-quantity', 'Quantidade na coleção: ' + entry.quantity));
     } else {
-      if (entry.category === 'boss' && entry.description) back.append(node('p', 'html-game-ui__card-description', entry.description));
+      if (entry.description) back.append(node('p', 'html-game-ui__card-description', entry.description));
       if (entry.category === 'boss') {
         const abilities = entry.definition?.abilities || [];
         if (abilities.length) {
