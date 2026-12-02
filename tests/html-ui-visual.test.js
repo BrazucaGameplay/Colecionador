@@ -530,6 +530,28 @@ test('Bestiário não mostra moldura externa nem nome duplicado abaixo da carta'
   } finally { dom.restore(); }
 });
 
+test('cartas e botões não desenham molduras retangulares externas', () => {
+  const css = readHtmlGameUICss();
+  const rule = selector => {
+    const index = css.lastIndexOf(selector);
+    const start = css.indexOf('{', index);
+    const end = css.indexOf('}', start);
+    return index >= 0 && start >= 0 && end >= 0 ? css.slice(start + 1, end) : '';
+  };
+  const monsterArt = rule('.html-game-ui__monster-card-art');
+  const cardTile = rule('.html-game-ui__card-tile');
+  const categoryButton = rule('.html-game-ui__panel--waifus .html-game-ui__bestiary-categories .html-game-ui__button');
+  const statueButton = rule('.html-game-ui__statue-exchange-button');
+  for (const [name, declarations] of [['arte do monstro', monsterArt], ['carta', cardTile], ['botão de categoria', categoryButton], ['botão da estátua', statueButton]]) {
+    assert.ok(declarations, name + ' precisa ter uma regra de estilo');
+    assert.match(declarations, /border:\s*0/);
+    assert.match(declarations, /background:\s*transparent/);
+  }
+  assert.match(monsterArt, /box-shadow:\s*none/);
+  assert.match(cardTile, /border-radius:\s*0/);
+  assert.match(statueButton, /box-shadow:\s*none/);
+});
+
 test('tile do bestiário não recebe moldura retangular externa', () => {
   const css = readHtmlGameUICss();
   const layout = css.slice(css.lastIndexOf('/* Bestiário: somente a arte'));
