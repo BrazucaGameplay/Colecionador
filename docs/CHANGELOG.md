@@ -1,3 +1,11 @@
+## 2.30.9 — Corrige nome da carta Slime e restaura Bestiário (02/12/2026)
+
+- A carta que antes aparecia como “Donzela Slime” passa a exibir somente “Slime” nas apresentações das cartas e na recompensa de drop; na Jaula, a qualidade continua antes do nome.
+- A carta Slime permanece na categoria Waifus do Bestiário; removida a exclusão indevida.
+- Corrigido o caminho da arte para o arquivo WebP oficial existente (`card_slime.webp`).
+- Corrigido o motivo da falha do deploy 2.30.8: o catálogo apontava para `card_slime.png`, arquivo inexistente; o build falhava no validador de assets antes do Vite.
+- Versão PATCH: 2.30.8 → 2.30.9.
+
 ## 2.30.8 — Simplifica inscrições e ajusta Bestiário (02/12/2026)
 
 - As inscrições das cartas de waifus passam a exibir somente o nome; removidos os textos de raridade e nível de intimidade da faixa.
