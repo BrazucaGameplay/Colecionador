@@ -32,15 +32,15 @@ export const OGRE_BOSS = Object.freeze({
     directions: 4,
     directionNames: Object.freeze(['north', 'south', 'east', 'west']),
     states: Object.freeze({
-      idle: Object.freeze({ kind: 'static-image' }),
-      run: Object.freeze({ kind: 'spritesheet' }),
-      combat: Object.freeze({ kind: 'spritesheet' })
+      idle: Object.freeze({ kind: 'static-image', directional: true }),
+      run: Object.freeze({ kind: 'spritesheet', directional: true }),
+      combat: Object.freeze({ kind: 'spritesheet', directional: true })
     })
   }),
   assets: Object.freeze({
-    idle: null,
-    run: null,
-    combat: null,
+    idle: Object.freeze({ north: null, south: null, east: null, west: null }),
+    run: Object.freeze({ north: null, south: null, east: null, west: null }),
+    combat: Object.freeze({ north: null, south: null, east: null, west: null }),
     card: null
   })
 });

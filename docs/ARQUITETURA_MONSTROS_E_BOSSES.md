@@ -61,9 +61,10 @@ Não alterar estes valores ao adicionar espécies sem decisão de balanceamento 
 - Quatro direções de animação: norte, sul, leste e oeste. Diagonais usam a direção cardinal mais próxima.
 - Entidade única, fora do catálogo de espécies comuns.
 - Mesmo contrato de nove atributos, com valores próprios.
-- IA avançada e habilidades.
-- Parâmetros de atividade próprios: percepção, engajamento, alcance de habilidade, retorno/abandono, cadência de decisão e limites de arena.
-- Habilidades devem definir custo de energia, cooldown, alcance, alvo, aviso/telegraph, execução e recuperação.
+- A arquitetura suporta IA avançada e habilidades para Bosses que precisarem delas; esses recursos não são obrigatórios para toda definição.
+- Parâmetros de atividade podem incluir percepção, engajamento, alcance de habilidade, retorno/abandono, cadência de decisão e limites de arena.
+- Quando houver habilidades, cada uma deve definir custo de energia, cooldown, alcance, alvo, aviso/telegraph, execução e recuperação.
+- O Ogro registrado nesta etapa usa somente ataque básico (AA), sem habilidades especiais; sua IA só será ativada dentro do raio de combate.
 - Respeitar navegação, colisão, ciclo de vida e limpeza de recursos.
 - IA avançada não roda fora da área de atividade configurada.
 
@@ -80,7 +81,7 @@ A definição do Boss é global e independente do local. Cada aparição é uma 
 - O ponto de spawn e a ativação são dados do encontro; nunca devem ser gravados na definição global do Boss.
 - Assets ficam em `public/assets/bosses/<boss-id>/` e são compartilhados por todas as aparições.
 
-O primeiro registro é o Ogro, com nove atributos definidos em 1, ataque básico, quatro direções, repouso estático e animações de corrida e combate. Os caminhos de assets permanecem vazios até a entrega dos arquivos finais. O encontro da caverna da Ilha 2 está cadastrado, mas desabilitado até a aprovação do ponto exato de spawn e dos assets.
+O primeiro registro é o Ogro, com nove atributos definidos em 1, ataque básico, quatro direções e assets direcionais separados: quatro imagens estáticas de repouso, spritesheets de corrida e spritesheets de combate. Os caminhos de assets permanecem vazios até a entrega dos arquivos finais. O encontro da caverna da Ilha 2 está cadastrado, mas desabilitado até a aprovação do ponto exato de spawn e dos assets.
 
 ## 5. Bestiário e cartas
 
