@@ -50,10 +50,13 @@ export default class EffectRuntime {
     target.statusEffects ||= new Map();
     const previous = target.statusEffects.get(id);
     if (previous?.scheduleId) this.scheduler.cancel(previous.scheduleId, 'replaced');
-    const status = { id, startedAt: now, endsAt: now + Math.max(0, Number(durationMs) || 0), metadata };
-    if (id === 'stun') target.applyStun?.(now, durationMs);
+    const requestedDuration = Math.max(0, Number(durationMs) || 0);
+    const remainingStun = id === 'stun' ? Math.max(0, Number(target.stunnedUntil) - Number(now)) : 0;
+    const effectiveDuration = Math.max(requestedDuration, remainingStun);
+    const status = { id, startedAt: now, endsAt: now + effectiveDuration, metadata };
+    if (id === 'stun') target.applyStun?.(now, effectiveDuration);
     const scheduleId = this.scheduler.schedule({
-      now, durationMs, metadata: status,
+      now, durationMs: effectiveDuration, metadata: status,
       onExpire: () => {
         if (target.statusEffects?.get(id) !== status) return;
         target.statusEffects.delete(id);
