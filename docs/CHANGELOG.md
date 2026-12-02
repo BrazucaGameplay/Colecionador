@@ -1,3 +1,10 @@
+# 2.25.1 — Ajusta a sinalização do Impacto Sísmico (01/12/2026)
+
+- Altera o círculo de preparação do Impacto Sísmico para vermelho, com preenchimento translúcido e contorno vermelho mais intenso.
+- Mantém o protagonista na animação Parado durante o stun: o catálogo atual não possui animação/asset exclusivo de atordoamento, então a locomoção parada é o comportamento previsto.
+- Adiciona teste de regressão para as cores do indicador de área.
+- Versão PATCH: 2.25.0 → 2.25.1.
+
 # 2.25.0 — Adiciona habilidades ao Ogro (01/12/2026)
 
 - Adiciona Impacto Sísmico: o Ogro fica imóvel por 2 segundos, sinaliza uma área circular de 3 metros (225 unidades), atordoa por 3 segundos os alvos que permanecerem dentro dela e respeita recarga de 8 segundos.

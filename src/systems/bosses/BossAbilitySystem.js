@@ -27,8 +27,8 @@ export default class BossAbilitySystem {
       state.castX = boss.x; state.castY = boss.y; state.castUntil = now + ability.castMs;
       state.cooldownUntil = now + ability.cooldownMs; boss.isCasting = true; boss.setMoving(false);
       this.movement.unregisterActor(boss.id);
-      state.telegraph = this.scene.add.circle(state.castX, state.castY, ability.radius, 0xf59e0b, 0.14)
-        .setStrokeStyle(4, 0xfbbf24, 0.95).setDepth(1190);
+      state.telegraph = this.scene.add.circle(state.castX, state.castY, ability.radius, 0xef4444, 0.2)
+        .setStrokeStyle(4, 0xdc2626, 0.98).setDepth(1190);
     }
     for (const [id, state] of this.states) {
       const boss = this.manager.entries.get(id)?.entity;
