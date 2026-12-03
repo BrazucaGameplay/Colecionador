@@ -1,3 +1,12 @@
+## 2.33.6 — Integra as passivas condicionais ao runtime de habilidades (03/12/2026)
+
+- Move Pacto Infernal, Marca da Condenação e Herança Abissal para descritores declarativos no catálogo, preservando os valores e condições existentes.
+- Integra `AbilityRuntime` ao `GameSystemsBootstrap`, usando `CombatEventPipeline`, `DamagePipeline`, `StatusSystem` e `EffectRegistry`; listeners, modificadores e status são removidos ao desequipar a carta ou encerrar a cena.
+- Mantém o acúmulo de marcas do Decreto da Ruína na cena como parte da habilidade ativa; a migração das habilidades ativas continua pendente.
+- Soma modificadores percentuais antes de aplicá-los, preservando o bônus combinado anterior de +12% por marca e até +20% por eliminações.
+- Adiciona testes para passivas condicionais, acúmulos, conversão de energia e expiração de status; amplia a validação do catálogo para passivas declarativas.
+- Versão PATCH: 2.33.5 → 2.33.6.
+
 ## 2.33.5 — Ajusta a reconciliação de passivas e modificadores (03/12/2026)
 
 - Evita registrar listeners duplicados quando o equipamento é reconciliado novamente.
