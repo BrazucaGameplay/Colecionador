@@ -29,7 +29,11 @@ export default class AbilityRuntime {
     if (this.destroyed) return;
     const next = new Set();
     const equipped = this.equipment.getEquipped();
-    for (const card of equipped) next.add(card.instanceId);
+    for (const card of equipped) {
+      next.add(card.instanceId);
+      this.services.bus?.off?.(card.instanceId);
+      this.services.damagePipeline?.unregister(card.instanceId);
+    }
     for (const instanceId of this.equippedInstances) {
       if (next.has(instanceId)) continue;
       this.services.bus?.off?.(instanceId);
@@ -89,8 +93,8 @@ export default class AbilityRuntime {
         }, card.instanceId);
       }
     }
-    this.services.stats?.set?.(modifiers);
-    this.services.stats?.apply?.(modifiers);
+    if (typeof this.services.stats?.set === 'function') this.services.stats.set(modifiers);
+    else this.services.stats?.apply?.(modifiers);
   }
 
   buildActiveAbility(card) {
