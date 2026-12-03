@@ -27,11 +27,11 @@ export default class DamageNumberSystem {
     const color = target === this.player ? '#ff7777' : target.isBoss ? '#ffd166' : '#fff4dc';
     const text = this.scene.add.text(target.x, target.y - offset, value, {
       fontFamily: 'Arial, sans-serif',
-      fontSize: '14px',
+      fontSize: '28px',
       fontStyle: 'bold',
       color,
       stroke: '#17131b',
-      strokeThickness: 3
+      strokeThickness: 6
     }).setOrigin(0.5, 1).setDepth(1300);
     const entry = { text };
     this.entries.add(entry);
