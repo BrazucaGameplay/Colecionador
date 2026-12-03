@@ -16,7 +16,7 @@ test('Sentinela Caído mantém escala 6× em repouso, corrida e combate', () => 
   };
   const label = {
     setOrigin() { return this; }, setText() { return this; },
-    setPosition() { return this; }, setVisible() { return this; }
+    setPosition() { return this; }, setVisible() { return this; }, destroy() { this.destroyed = true; }
   };
   const graphics = {
     setPosition() { return this; }, setVisible() { return this; },
@@ -54,8 +54,8 @@ test('sprites direcionais acompanham o vetor de movimento da IA', () => {
       setPosition() { return this; },
       setVisible() { return this; }
     };
-    const label = { setOrigin() { return this; }, setText() { return this; }, setPosition() { return this; }, setVisible() { return this; } };
-    const graphics = { setPosition() { return this; }, setVisible() { return this; }, clear() {}, fillStyle() {}, fillRect() {}, lineStyle() {}, strokeRect() {} };
+    const label = { setOrigin() { return this; }, setText() { return this; }, setPosition() { return this; }, setVisible() { return this; }, destroy() { this.destroyed = true; } };
+    const graphics = { setPosition() { return this; }, setVisible() { return this; }, destroy() { this.destroyed = true; }, clear() {}, fillStyle() {}, fillRect() {}, lineStyle() {}, strokeRect() {} };
     const scene = {
       textures: { exists: () => true },
       anims: { exists: () => true },

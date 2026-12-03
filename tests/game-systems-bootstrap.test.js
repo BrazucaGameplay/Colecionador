@@ -30,6 +30,7 @@ function harness() {
   const marker = displayObject();
   const monitorLayer = displayObject();
   const scene = {
+    game: { events: { on() {}, off() {}, once() {}, emit() {} } },
     inputElement,
     navigation: {
       width: 1000, height: 1000,

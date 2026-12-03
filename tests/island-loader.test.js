@@ -5,7 +5,7 @@ import { ISLAND_01_CONFIG } from '../src/world/islands/floresta-dos-novatos/conf
 
 test('seleciona somente as espécies e o áudio da ilha ativa', () => {
   const selection = resolveIslandAssetSelection(ISLAND_01_CONFIG);
-  assert.deepEqual(Object.keys(selection.monsterDefinitions), ['slime']);
+  assert.deepEqual(Object.keys(selection.monsterDefinitions), ['slime', 'orc']);
   for (const pack of Object.values(selection.monsterDefinitions.slime.visual.animations)) {
     assert.ok(pack.key.startsWith('island-01-'));
   }

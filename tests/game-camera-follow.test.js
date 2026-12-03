@@ -32,6 +32,7 @@ test('retorno após arraste interpola até o sprite sem salto de câmera', () =>
   const target = { x: 100, y: 120 };
   const controller = new CameraController(scene);
   controller.initialize(target);
+  controller.inputCamera.setZoom(0.4);
   assert.equal(camera.follow.target, target);
 
   controller.handleManualPan();

@@ -142,7 +142,8 @@ test('menu abre painéis informativos e o toque fora ou o X fecha o overlay', ()
     assert.ok(bossesCategory);
     bossesCategory.click();
     assert.equal(ui.activePanel.cardGallery.category, 'bosses');
-    assert.ok(findByClass(ui.activePanel.node, 'html-game-ui__card-empty'), 'Boss sem cadastro deve exibir estado vazio no painel');
+    assert.ok(findByClass(ui.activePanel.node, 'html-game-ui__card-tile'), 'o catálogo atual apresenta o Sentinela Caído na categoria Boss');
+    assert.equal(findByClass(ui.activePanel.node, 'html-game-ui__card-detail-title')?.textContent || findByClass(ui.activePanel.node, 'html-game-ui__card-name')?.textContent, 'Sentinela Caído');
     globalBack.click();
 
     const monstersAgain = findByClass(ui.activePanel.node, 'html-game-ui__bestiary-monsters');
@@ -324,7 +325,7 @@ test('inventário começa vazio e revela somente a descrição ao selecionar ite
 
     list = findByClass(ui.activePanel.node, 'html-game-ui__inventory-list');
     assert.equal(findByClass(list, 'html-game-ui__inventory-details').children.length, 1);
-    assert.match(findByClass(list, 'html-game-ui__inventory-item-description').textContent, /ganhe 1 de intimidade/);
+    assert.match(findByClass(list, 'html-game-ui__inventory-item-description').textContent, /ganhe 1 EXP de intimidade/);
     assert.equal(findByClass(list, 'html-game-ui__inventory-use'), null);
     assert.equal(findByClass(list, 'html-game-ui__inventory-target'), null);
     assert.equal(quantity, 1);
