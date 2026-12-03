@@ -2,9 +2,13 @@ import { readHtmlGameUICss, readHtmlGameUISource } from './helpers/html-game-ui-
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { WAIFU_CATALOG, validateWaifuDefinition } from '../src/data/waifus/catalog.js';
+import { WAIFU_CATALOG, validateWaifuDefinition, getWaifuDefinition } from '../src/data/waifus/catalog.js';
 import { WAIFU_QUALITIES } from '../src/data/waifus/classification.js';
-import { aggregatePassiveAbilities, default as WaifuAbilitySystem } from '../src/systems/waifus/WaifuAbilitySystem.js';
+import { aggregatePassiveAbilities } from '../src/systems/waifus/WaifuAbilitySystem.js';
+import AbilityRuntime from '../src/systems/abilities/AbilityRuntime.js';
+import EffectRegistry from '../src/systems/abilities/EffectRegistry.js';
+import TargetingResolver from '../src/systems/abilities/TargetingResolver.js';
+import WaifuEquipmentManager from '../src/systems/waifus/WaifuEquipmentManager.js';
 import { getIntimacyScaledValue } from '../src/data/waifus/catalog.js';
 import Player from '../src/entities/Player.js';
 
@@ -124,13 +128,32 @@ test('intimidade aumenta as passivas reais das cartas equipadas', () => {
   const player=new Player();player.setWaifuPassiveModifiers(modifiers);
   assert.equal(player.stats.maxHealth,275);assert.equal(player.stats.defense,12.5);
 });
-test('habilidade manual aplica o bônus de dano da intimidade no disparo', () => {
-  const card={instanceId:'slime-16',waifuId:'slime-maiden'};let launched;
-  const system=new WaifuAbilitySystem({equipment:{getEquipped:()=>[card]},getIntimacyLevel:()=>16,onProjectile:payload=>{launched=payload;return true;}});
-  assert.equal(system.activateAbility('slime-16',{id:'target',alive:true},0).changed,true);
-  assert.equal(launched.ability.baseDamage,10);assert.equal(launched.ability.intimacyBonus,15);assert.equal(launched.ability.damage,25);system.destroy();
+test('AbilityRuntime aplica o bônus de dano da intimidade na ativação', () => {
+  const card = { instanceId: 'slime-16', waifuId: 'slime-maiden', name: 'Donzela Slime' };
+  const equipment = new WaifuEquipmentManager({ collection: [card] });
+  equipment.equip(card.instanceId);
+  let launched = null;
+  const registry = new EffectRegistry();
+  const runtime = new AbilityRuntime({
+    equipment,
+    getDefinition: getWaifuDefinition,
+    getIntimacyLevel: () => 16,
+    registry,
+    targeting: new TargetingResolver(),
+    services: {
+      caster: { alive: true },
+      energy: { current: () => 10, spend: () => true, restore: () => {} },
+      sceneAbilityExecutor: context => { launched = context; return true; }
+    }
+  });
+  assert.equal(runtime.activate('slime-16', { id: 'target', alive: true }, 0).changed, true);
+  assert.equal(launched.ability.baseDamage, 10);
+  assert.equal(launched.ability.intimacyBonus, 15);
+  assert.equal(launched.ability.damage, 25);
+  runtime.destroy();
+  registry.destroy();
+  equipment.destroy();
 });
-
 
 test('nome da carta cresce e acompanha a cor da qualidade D/C/B/A/S', () => {
   const css = readHtmlGameUICss();
