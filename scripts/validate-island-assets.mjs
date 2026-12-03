@@ -65,8 +65,8 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
 
   if (entry.id === 'island-03') {
     const uniqueAssetCount = new Set(layout.map(item => item.assetKey)).size;
-    if (layout.length !== 13 || assetKeys.size !== 10 || uniqueAssetCount !== 10) {
-      throw new Error('A Ilha 3 deve possuir 13 instâncias: uma de cada um dos 10 objetos e uma instância extra de três objetos destacados.');
+    if (layout.length !== 12 || assetKeys.size !== 9 || uniqueAssetCount !== 9 || assetKeys.has('island-03-jaws-plant')) {
+      throw new Error('A Ilha 3 deve possuir 12 instâncias, nove assets decorativos distintos e nenhuma referência à planta de mandíbulas removida.');
     }
     if (!config.assets?.portal || config.interactions?.islandHub?.type !== 'portal') {
       throw new Error('A Ilha 3 deve possuir portal carregável e ponto de interação configurado.');
