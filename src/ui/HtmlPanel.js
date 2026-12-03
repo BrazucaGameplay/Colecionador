@@ -486,11 +486,11 @@ export default class HtmlPanel {
         const item = appendSkill({ name: passive.name, description: passive.flavorDescription || passive.description });
         let summary = passive.statusSummary || passive.description;
         if (combat.type === 'damage-to-energy') {
-          summary = '+' + (Number(combat.amount) || 0) + ' de energia por golpe recebido';
+          summary = '+' + scaleWaifuBaseValue(combat.amount, qualityId) + ' de energia por golpe recebido';
         } else if (combat.type === 'damage-vs-marked') {
-          summary = 'Dano adicional contra inimigos marcados: +' + (Number(combat.bonus) || 0);
+          summary = 'Dano adicional contra inimigos marcados: +' + scaleWaifuBaseValue(combat.bonus, qualityId);
         } else if (combat.type === 'damage-per-kill') {
-          const perStack = Number(combat.bonusPerStack) || 0;
+          const perStack = scaleWaifuBaseValue(combat.bonusPerStack, qualityId);
           const maximum = perStack * Math.max(1, Number(combat.maxStacks) || 1);
           summary = 'Dano por eliminação: +' + perStack +
             ' · máximo: +' + maximum +
@@ -503,7 +503,7 @@ export default class HtmlPanel {
         const item = appendSkill({ name: passive.name, description: passive.flavorDescription || passive.description });
         const summaries = passive.modifiers.map(modifier => {
           if (modifier.type !== 'damage-modifier') return null;
-          const value = Number(modifier.value) || 0;
+          const value = scaleWaifuBaseValue(modifier.value, qualityId);
           const sign = value > 0 ? '+' : '';
           if (modifier.condition?.targetHasStatus === 'hecathria-ruin') {
             return 'Dano adicional contra inimigos afetados pelo Decreto da Ruína: ' + sign + value;
@@ -511,7 +511,7 @@ export default class HtmlPanel {
           return 'Modificador de dano: ' + sign + value;
         }).filter(Boolean);
         item.append(element('div', 'html-game-ui__house-action-skill-meta',
-          passive.statusSummary || summaries.join(' · ') || passive.description));
+          summaries.join(' · ') || passive.statusSummary || passive.description));
         continue;
       }
       const effect = passive.effect || {};

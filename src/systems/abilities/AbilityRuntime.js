@@ -1,5 +1,6 @@
 import { COMBAT_EVENTS } from '../combat/CombatEventPipeline.js';
 import { aggregatePassiveAbilities } from './PassiveModifierAggregator.js';
+import { scaleWaifuBaseValue } from '../../data/waifus/classification.js';
 
 /** Ciclo de vida das habilidades e passivas das cartas equipadas. */
 export default class AbilityRuntime {
@@ -47,12 +48,24 @@ export default class AbilityRuntime {
       const definition = this.getDefinition(card.waifuId);
       for (const passive of definition?.passiveAbilities || []) {
         const sourceId = card.instanceId + ':' + passive.id;
-        const effects = passive.effects || (passive.effect ? [{
+        const qualityId = card.quality || 'D';
+        const effects = (passive.effects || (passive.effect ? [{
           type: 'modify-stat', stat: passive.effect.stat, mode: passive.effect.mode,
           value: passive.effect.value, intimacyPerLevel: passive.effect.intimacyPerLevel
-        }] : []);
+        }] : [])).map(effect => {
+          if (effect.type === 'gain-energy' && Number.isFinite(effect.amount)) {
+            return { ...effect, amount: scaleWaifuBaseValue(effect.amount, qualityId) };
+          }
+          if (['damage-modifier', 'modify-stat'].includes(effect.type) && Number.isFinite(effect.value)) {
+            return { ...effect, value: scaleWaifuBaseValue(effect.value, qualityId) };
+          }
+          return effect;
+        });
         for (const modifier of passive.modifiers || []) {
-          this.registry.execute({ caster: this.services.caster, sourceId, services: this.services }, modifier);
+          const scaledModifier = Number.isFinite(modifier.value)
+            ? { ...modifier, value: scaleWaifuBaseValue(modifier.value, qualityId) }
+            : modifier;
+          this.registry.execute({ caster: this.services.caster, sourceId, services: this.services }, scaledModifier);
         }
         if (passive.trigger === 'always' || (!passive.trigger && effects.some(effect => effect.type === 'modify-stat'))) continue;
         if (!effects.length) continue;
@@ -88,11 +101,26 @@ export default class AbilityRuntime {
   buildActiveAbility(card) {
     const ability = this.getDefinition(card?.waifuId)?.activeAbility;
     if (!ability) return null;
+    const qualityId = card?.quality || 'D';
+    const scaled = { ...ability };
+    for (const key of ['damage', 'damagePerTick', 'damagePerMark', 'healPerSecond']) {
+      if (Number.isFinite(ability[key])) scaled[key] = scaleWaifuBaseValue(ability[key], qualityId);
+    }
+    if (Array.isArray(ability.effects)) {
+      scaled.effects = ability.effects.map(effect => {
+        if (['damage', 'damage-over-time', 'heal'].includes(effect.type) && Number.isFinite(effect.value)) {
+          return { ...effect, value: scaleWaifuBaseValue(effect.value, qualityId) };
+        }
+        if (effect.type === 'gain-energy' && Number.isFinite(effect.amount)) {
+          return { ...effect, amount: scaleWaifuBaseValue(effect.amount, qualityId) };
+        }
+        return effect;
+      });
+    }
+    if (!Number.isFinite(ability.damage)) return scaled;
     const level = Math.max(1, Math.floor(Number(this.getIntimacyLevel(card.instanceId, card)) || 1));
-    const bonus = Number(ability.intimacyDamagePerLevel) || 0;
-    if (!Number.isFinite(ability.damage)) return ability;
-    const intimacyBonus = bonus * (level - 1);
-    return { ...ability, baseDamage: ability.damage, intimacyBonus, damage: ability.damage + intimacyBonus };
+    const intimacyBonus = (Number(ability.intimacyDamagePerLevel) || 0) * (level - 1);
+    return { ...scaled, baseDamage: scaled.damage, intimacyBonus, damage: scaled.damage + intimacyBonus };
   }
 
   getActiveAbilitySlots(now = 0) {
