@@ -183,7 +183,7 @@ test('transformação manual deriva a aparência do estado e alterna sem cooldow
   assert.equal(abilities.getDesiredSkin(), DEFAULT_CHARACTER_SKIN);
   assert.equal(abilities.canActivateSkin('slime-skin-transformation'), true);
   assert.deepEqual(abilities.toggleSkin('slime-skin-transformation'), {
-    changed: true, active: true, abilityId: 'slime-skin-transformation', skinId: 'skin_2'
+    changed: true, active: true, skinId: 'slime-skin-transformation', appliedSkinId: 'skin_2'
   });
   assert.equal(abilities.getDesiredSkin(), 'skin_2');
   assert.equal(skins.manager.getSelectedSkin(), 'skin_2');
