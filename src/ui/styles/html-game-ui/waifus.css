@@ -366,67 +366,76 @@
 }
 
 
-/* Perfil > equipamento: fileira elevada e descrição individual das habilidades sob cada carta. */
-.html-game-ui__waifu-equip-slots {
-  top: 22%;
-  bottom: 15%;
-  align-content: start;
-  align-items: start;
-  gap: clamp(5px, 1.2vw, 9px);
-}
-.html-game-ui__waifu-equip-slot {
-  align-items: stretch;
-  gap: 5px;
-}
-.html-game-ui__waifu-equip-ability-descriptions {
+/* Perfil > equipamento: detalhes completos em painel próprio, aberto pelo botão de cada carta. */
+.html-game-ui__waifu-equip-details {
+  position: absolute;
+  inset: 22% 12% 15%;
   display: flex;
-  flex: 0 0 auto;
   flex-direction: column;
-  justify-content: flex-start;
-  gap: 5px;
-  width: 100%;
+  align-items: stretch;
+  gap: 9px;
   min-width: 0;
-  min-height: 72px;
-  box-sizing: border-box;
-  padding: 5px 4px;
-  border: 1px solid rgba(255, 205, 112, .28);
-  border-radius: 5px;
-  background: rgba(47, 7, 9, .58);
+  min-height: 0;
+  overflow: hidden;
+}
+.html-game-ui__waifu-equip-details[hidden] {
+  display: none;
+}
+.html-game-ui__waifu-equip-slots[hidden] {
+  display: none;
+}
+.html-game-ui__waifu-equip-details-content {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 5px 8px;
   color: #f8e6cf;
   text-align: center;
 }
-.html-game-ui__waifu-equip-ability-item {
+.html-game-ui__waifu-equip-details-title {
+  color: #ffe0a0;
+  font-size: clamp(16px, 4vw, 21px);
+  font-weight: 700;
+}
+.html-game-ui__waifu-equip-details-subtitle,
+.html-game-ui__waifu-equip-detail-category {
+  color: #e8c68d;
+  font-size: clamp(11px, 2.8vw, 14px);
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+.html-game-ui__waifu-equip-detail-item {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  min-width: 0;
+  gap: 3px;
+  padding: 8px 6px;
+  border-bottom: 1px solid rgba(255, 205, 112, .28);
 }
-.html-game-ui__waifu-equip-ability-name {
+.html-game-ui__waifu-equip-detail-name {
   color: #ffe0a0;
-  font-size: clamp(7px, 1.7vw, 9px);
+  font-size: clamp(14px, 3.4vw, 17px);
   font-weight: 700;
-  line-height: 1.15;
-  overflow-wrap: anywhere;
 }
-.html-game-ui__waifu-equip-ability-description {
+.html-game-ui__waifu-equip-detail-description {
   margin: 0;
   color: #f8e6cf;
-  font-size: clamp(7px, 1.65vw, 9px);
-  line-height: 1.2;
+  font-size: clamp(14px, 3.1vw, 16px);
+  line-height: 1.4;
   overflow-wrap: anywhere;
 }
-@media (max-height: 700px) {
-  .html-game-ui__waifu-equip-slots {
-    top: 20%;
-    bottom: 13%;
-  }
-  .html-game-ui__waifu-equip-ability-descriptions {
-    min-height: 64px;
-    padding: 4px 3px;
-  }
+.html-game-ui__waifu-equip-details-back {
+  flex: 0 0 auto;
+  width: 100%;
+  min-height: 36px;
 }
-
-
+@media (max-height: 700px) {
+  .html-game-ui__waifu-equip-details { inset-block: 19% 13%; }
+}
 /* Cartas waifu: a arte já inclui a moldura fixa; apenas o símbolo de qualidade é sobreposto. */
 .html-game-ui__waifu-card-art {
   position: relative; isolation: isolate; display: block; flex: 0 0 auto;

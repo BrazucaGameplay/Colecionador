@@ -655,7 +655,9 @@ export default class HtmlPanel {
     this.waifuEquipPage = element('div', 'html-game-ui__waifu-equipment-page');
     this.waifuEquipSlots = element('div', 'html-game-ui__waifu-equip-slots');
     this.waifuEquipList = element('div', 'html-game-ui__waifu-equip-list');
-    this.waifuEquipPage.append(this.waifuEquipSlots, this.waifuEquipList);
+    this.waifuEquipDetails = element('section', 'html-game-ui__waifu-equip-details');
+    this.waifuEquipDetails.hidden = true;
+    this.waifuEquipPage.append(this.waifuEquipSlots, this.waifuEquipList, this.waifuEquipDetails);
     this.content.append(this.waifuEquipPage);
     this.buildWaifuEquipmentPage();
 
@@ -678,6 +680,9 @@ export default class HtmlPanel {
     }
     this.waifuEquipSignature = signature;
     this.waifuAbilityButtons = [];
+    this.waifuEquipDetails.hidden = true;
+    this.waifuEquipDetails.replaceChildren();
+    this.waifuEquipSlots.hidden = false;
     this.waifuEquipSlots.replaceChildren();
     for (let index = 0; index < 3; index++) {
       const card = equipped[index];
@@ -695,15 +700,7 @@ export default class HtmlPanel {
         frame.append(art.node);
         slot.append(frame);
         slot.append(imageButton('REMOVER', UI.button200, () => this.unequipWaifu(index), 'html-game-ui__waifu-equip-equip'));
-        const abilityDescriptions = element('div', 'html-game-ui__waifu-equip-ability-descriptions');
-        const displayedAbilities = [definition?.activeAbility, ...(definition?.passiveAbilities || [])].filter(Boolean);
-        for (const ability of displayedAbilities) {
-          const abilityItem = element('div', 'html-game-ui__waifu-equip-ability-item');
-          this.addText(abilityItem, 'html-game-ui__waifu-equip-ability-name', ability.name);
-          this.addText(abilityItem, 'html-game-ui__waifu-equip-ability-description', ability.description);
-          abilityDescriptions.append(abilityItem);
-        }
-        slot.append(abilityDescriptions);
+        slot.append(imageButton('DETALHES', UI.button200, () => this.showWaifuDetails(index), 'html-game-ui__waifu-equip-equip html-game-ui__waifu-equip-details-button'));
         for (const ability of (definition?.skin ? [definition.skin] : [])) {
           const abilitySystem = this.game?.waifuAbilities;
           const active = abilitySystem?.isSkinActive?.(ability.id) || false;
@@ -728,6 +725,40 @@ export default class HtmlPanel {
     }
     this.waifuEquipList.replaceChildren();
     this.refreshWaifuAbilityButtons();
+  }
+
+  showWaifuDetails(slotIndex) {
+    const card = (this.game?.waifuEquipment?.getEquippedSlots?.() || [])[slotIndex];
+    if (!card) return;
+    const definition = WAIFU_CATALOG.find(item => item.id === card.waifuId);
+    if (!definition) return;
+    const abilities = [
+      ...(definition.activeAbility ? [{ ...definition.activeAbility, category: 'HABILIDADE ATIVA' }] : []),
+      ...(definition.passiveAbilities || []).map(ability => ({ ...ability, category: 'HABILIDADE PASSIVA' }))
+    ];
+    const content = element('div', 'html-game-ui__waifu-equip-details-content');
+    content.append(
+      element('div', 'html-game-ui__waifu-equip-details-title', card.name || definition.name),
+      element('div', 'html-game-ui__waifu-equip-details-subtitle', 'HABILIDADES')
+    );
+    for (const ability of abilities) {
+      const item = element('section', 'html-game-ui__waifu-equip-detail-item');
+      item.append(
+        element('div', 'html-game-ui__waifu-equip-detail-category', ability.category),
+        element('div', 'html-game-ui__waifu-equip-detail-name', ability.name),
+        element('p', 'html-game-ui__waifu-equip-detail-description', ability.description || '')
+      );
+      content.append(item);
+    }
+    if (!abilities.length) content.append(element('p', 'html-game-ui__waifu-equip-detail-description', 'Esta waifu ainda não possui habilidades cadastradas.'));
+    const back = imageButton('VOLTAR', UI.button200, () => {
+      this.waifuEquipDetails.hidden = true;
+      this.waifuEquipDetails.replaceChildren();
+      this.waifuEquipSlots.hidden = false;
+    }, 'html-game-ui__waifu-equip-details-back');
+    this.waifuEquipDetails.replaceChildren(content, back);
+    this.waifuEquipSlots.hidden = true;
+    this.waifuEquipDetails.hidden = false;
   }
 
   refreshWaifuAbilityButtons() {

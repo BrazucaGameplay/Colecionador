@@ -447,16 +447,45 @@ test('carta equipada mantém a hierarquia frame > imagem/remover e Skin 2 abaixo
   }
 });
 
-test('equipamento do Perfil remove o título e reserva espaço individual para descrições de habilidades', () => {
+test('detalhes das waifus são abertos por botão e usam a largura completa do perfil', () => {
   const source = readHtmlGameUICss();
   const ui = readHtmlGameUISource();
-  const layout = source.slice(source.lastIndexOf('/* Perfil > equipamento:'));
-  assert.ok(layout.includes('top: 22%'));
-  assert.ok(layout.includes('align-content: start'));
-  assert.ok(layout.includes('.html-game-ui__waifu-equip-ability-descriptions {'));
-  assert.ok(layout.includes('min-height: 72px'));
-  assert.equal(ui.includes("'CARTAS EQUIPADAS'"), false);
-  assert.ok(ui.includes('const displayedAbilities = [definition?.activeAbility, ...(definition?.passiveAbilities || [])].filter(Boolean);'));
+  const layout = source.slice(source.lastIndexOf('/* Perfil > equipamento: detalhes completos'));
+  assert.match(layout, /\.html-game-ui__waifu-equip-details\s*\{[^}]*inset:\s*22% 12% 15%/s);
+  assert.match(layout, /\.html-game-ui__waifu-equip-detail-description\s*\{[^}]*font-size:\s*clamp\(14px, 3\.1vw, 16px\)/s);
+  assert.ok(ui.includes("imageButton('DETALHES'"));
+  assert.ok(ui.includes('showWaifuDetails(index)'));
+  assert.equal(ui.includes('html-game-ui__waifu-equip-ability-descriptions'), false);
+});
+
+test('botão DETALHES abre as habilidades da waifu em área ampla e permite voltar às cartas', () => {
+  const dom = installFakeDom();
+  try {
+    const card = { instanceId: 'slime-details-test', waifuId: 'slime-maiden', name: 'Donzela Slime', quality: 'D' };
+    const game = {
+      waifuCollection: [card],
+      waifuEquipment: new WaifuEquipmentManager({ collection: [card], equippedIds: [card.instanceId] }),
+      skinManager: { getSelectedSkin: () => 'skin_01', isSelectable: id => id === 'skin_2' }
+    };
+    const scene = { scale: { width: 390, height: 844 }, scene: { get: name => name === 'Game' ? game : null } };
+    const ui = new HtmlGameUI(scene);
+    ui.openPanel('profile');
+    ui.activePanel.setPage(2);
+    const panel = ui.activePanel;
+    const slot = panel.waifuEquipSlots.children[0];
+    const detailsButton = findByClass(slot, 'html-game-ui__waifu-equip-details-button');
+    assert.ok(detailsButton, 'cada carta equipada oferece o botão DETALHES');
+    detailsButton.click();
+    assert.equal(panel.waifuEquipSlots.hidden, true);
+    assert.equal(panel.waifuEquipDetails.hidden, false);
+    assert.equal(findByClass(panel.waifuEquipDetails, 'html-game-ui__waifu-equip-details-title').textContent, 'Donzela Slime');
+    assert.ok(findAllByClass(panel.waifuEquipDetails, 'html-game-ui__waifu-equip-detail-item').length > 0);
+    assert.ok(findAllByClass(panel.waifuEquipDetails, 'html-game-ui__waifu-equip-detail-description').length > 0);
+    findByClass(panel.waifuEquipDetails, 'html-game-ui__waifu-equip-details-back').click();
+    assert.equal(panel.waifuEquipDetails.hidden, true);
+    assert.equal(panel.waifuEquipSlots.hidden, false);
+    ui.destroy();
+  } finally { dom.restore(); }
 });
 
 test('camada de moldura usa a qualidade da instância sem alterar a arte original', () => {
