@@ -1,3 +1,9 @@
+## 2.33.5 — Ajusta a reconciliação de passivas e modificadores (03/12/2026)
+
+- Evita registrar listeners duplicados quando o equipamento é reconciliado novamente.
+- Permite remover todos os modificadores associados à instância de uma carta, incluindo modificadores individuais de passivas.
+- Versão PATCH: 2.33.4 → 2.33.5.
+
 ## 2.33.4 — Adiciona o núcleo modular de execução de habilidades (03/12/2026)
 
 - Cria `DamagePipeline`, `StatusSystem`, `EffectRegistry`, `TargetingResolver` e `AbilityRuntime`, com executores isolados por tipo de efeito.
