@@ -140,7 +140,7 @@ export default class Game extends Phaser.Scene {
       }
     });
 
-    this.waifuIntimacy = new WaifuIntimacyManager({ collection: this.waifuCollection, progress: this.savedProgress.waifuIntimacy, onChange: () => { this.waifuAbilities?.applyPassiveModifiers(); this.abilityRuntime?.reconcileEquipment(); this.persistProgress(); } });
+    this.waifuIntimacy = new WaifuIntimacyManager({ collection: this.waifuCollection, progress: this.savedProgress.waifuIntimacy, onChange: () => { this.abilityRuntime?.reconcileEquipment(); this.persistProgress(); } });
     this.itemInventory = new ItemInventoryManager({ items: this.savedProgress.inventoryItems, onChange: () => this.persistProgress() });
     this.waifuGifts = new WaifuGiftManager({
       inventory: this.itemInventory,
@@ -190,7 +190,6 @@ export default class Game extends Phaser.Scene {
       onProjectile: payload => this.launchWaifuProjectile(payload),
       onSkinChange: ({ skinId }) => this.skinManager.selectSkin(skinId),
       canToggle: () => this.player?.alive === true,
-      onPassiveChange: modifiers => this.player?.setWaifuPassiveModifiers(modifiers),
       onStateChange: () => {
         this.persistProgress();
       }
@@ -450,7 +449,6 @@ export default class Game extends Phaser.Scene {
       if (this.waifuHouse) { this.waifuHouse.collection = this.waifuCollection; this.waifuHouse.slots = previousHouseSlots; }
       if (this.waifuEquipment) { this.waifuEquipment.collection = this.waifuCollection; this.waifuEquipment.equippedIds = previousEquippedIds; }
       this.waifuAbilities?.reconcileEquipment();
-      this.waifuAbilities?.applyPassiveModifiers();
       this.abilityRuntime?.reconcileEquipment();
       this._statueExchangePending = false;
       return { changed: false, reason: 'save-failed' };
