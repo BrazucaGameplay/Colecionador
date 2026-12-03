@@ -77,10 +77,10 @@
   width: min(92%, 290px);
   min-height: 48px;
   padding: 10px 16px;
-  border: 1px solid rgba(255,222,151,.9);
+  border: 0;
   border-radius: 12px;
-  background: linear-gradient(180deg, #A93220 0%, #74160F 55%, #4C0B0C 100%);
-  box-shadow: 0 4px 12px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,245,208,.35), inset 0 -2px 0 rgba(32,4,5,.5);
+  background: linear-gradient(180deg, #B63C27 0%, #861D15 55%, #570E10 100%);
+  box-shadow: none;
   color: #FFF0CD;
   font: 750 clamp(13px, 3.2vw, 16px)/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
   letter-spacing: .045em;
