@@ -2,10 +2,10 @@
 
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
-**Última versão publicada:** 2.34.6  
+**Publicação:** versão e integridade SHA-256 são confirmadas pelo workflow `Deploy` associado ao SHA exato; consultar a execução mais recente para identificar a versão efetivamente publicada.  
 **Última versão confirmada no Android:** 2.27.0 (02/12/2026)  
-**Última alteração registrada:** 2.34.7 (Atualiza a suíte de testes para o ícone atual e executa testes antes do deploy)  
-**Atualizado em:** 03/12/2026 — a suíte automatizada e os testes Chromium são executados antes do build/deploy; `WaifuCollectionStore` centraliza os registros individuais por `instanceId`; `AbilityRuntime` controla slots, alvos, custo de energia e recarga; os efeitos ativos usam handlers registrados. O Decreto da Ruína da Hécathria causa 3 de dano por segundo durante 8 segundos em área de 400 unidades, com recarga de 10 segundos; usa o runtime periódico genérico e a animação existente. Marca da Condenação concede +1 de dano contra alvos afetados pelo efeito. A lógica exclusiva de marcas, acúmulos e explosão foi removida. A Casa apresenta o dano contínuo do Decreto da Ruína a partir de `damagePerTick`/`tickIntervalMs`, incluindo raio, duração, recarga e energia; passivas declaradas por `modifiers` exibem seus modificadores condicionais sem recorrer a atributos inexistentes. A Jaula apresenta a descrição narrativa da Hécathria e os efeitos das passivas que não modificam atributos diretos. O Bestiário de monstros, Boss e waifus exibe descrições enciclopédicas separadas dos valores de combate; a galeria de waifus ativa explicitamente esse modo de apresentação.
+**Última alteração registrada:** 2.34.19 (Consolida a suíte automatizada, Playwright e validações obrigatórias antes da publicação)  
+**Atualizado em:** 03/12/2026 — execução 2.34.18 (commit `ad588e5`) confirmou 325/325 testes Node, 6/6 testes Playwright, auditoria, build, validações de sprites/assets e publicação íntegra; `WaifuCollectionStore` centraliza os registros individuais por `instanceId`; `AbilityRuntime` controla slots, alvos, custo de energia e recarga; os efeitos ativos usam handlers registrados. O Decreto da Ruína da Hécathria causa 3 de dano por segundo durante 8 segundos em área de 400 unidades, com recarga de 10 segundos; usa o runtime periódico genérico e a animação existente. Marca da Condenação concede +1 de dano contra alvos afetados pelo efeito. A lógica exclusiva de marcas, acúmulos e explosão foi removida. A Casa apresenta o dano contínuo do Decreto da Ruína a partir de `damagePerTick`/`tickIntervalMs`, incluindo raio, duração, recarga e energia; passivas declaradas por `modifiers` exibem seus modificadores condicionais sem recorrer a atributos inexistentes. A Jaula apresenta a descrição narrativa da Hécathria e os efeitos das passivas que não modificam atributos diretos. O Bestiário de monstros, Boss e waifus exibe descrições enciclopédicas separadas dos valores de combate; a galeria de waifus ativa explicitamente esse modo de apresentação.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -141,7 +141,7 @@
 ## 7. Build e publicação
 
 - **Implementado:** scripts npm de teste e build Vite; workflow GitHub Actions para validação, testes, build e publicação no GitHub Pages.
-- **Implementado:** workflow `Deploy` no GitHub Actions valida a consistência entre `package.json` e lockfile, instala dependências, executa auditoria, suíte de testes, build Vite e verificações de assets no código-fonte e no `dist`; publica no GitHub Pages e confere a versão exibida e a integridade SHA-256 dos arquivos publicados.
+- **Implementado:** cada push na `main` valida a consistência entre `package.json` e lockfile, instala dependências, executa `npm audit`, `npm test`, Playwright/Chromium, build Vite e verificações de assets no código-fonte e no `dist`; somente depois publica no GitHub Pages e confere a versão exibida e a integridade SHA-256 dos arquivos publicados.
 - **Regra de confirmação:** o estado de cada atualização deve ser confirmado pelo workflow associado ao SHA exato do commit. Um commit sem execução concluída com sucesso não deve ser tratado como publicado.
 - **Pendente:** build Android/APK e validação de instalação.
 
@@ -210,18 +210,19 @@
 
 ## 7. Testes automatizados
 
-- **Implementado:** suíte Node executada por `npm test`, com testes de lógica, integração, interface DOM, combate, habilidades, equipamentos, coleção, mundo, câmera, input touch, persistência e validação de assets.
-- **Implementado:** Playwright com Chromium executa smoke tests de inicialização/responsividade, controles de combate, início do combate e rolagem da Jaula.
-- **Corrigido na 2.34.7:** o teste do ícone de autoataque agora verifica o asset efetivamente utilizado por `HtmlGameUI` (`auto-attack-final.png`), em vez de um SVG antigo.
-- **Workflow:** pushes na `main` executam `npm test` e `npm run test:e2e` antes do build e do deploy. Pull requests e execução manual continuam usando o job de validação.
-- **Regra de confirmação:** a preparação dos testes não equivale à aprovação; o resultado deve ser confirmado no workflow associado ao commit atual.
-- **Pendente:** validação visual e tátil no Android para mudanças de viewport, gestos, rolagem ou comportamento específico do WebView.
+- **Última execução confirmada (2.34.18, commit `ad588e5`):** `npm test` passou com 325/325 testes, zero falhas e zero testes ignorados.
+- **Playwright/Chromium:** 6/6 testes passaram, cobrindo inicialização em três viewports, controles de combate, início de combate sob CPU limitada e rolagem da Jaula.
+- **Qualidade e build:** `npm audit`, build Vite, verificação da versão, âncoras dos sprites, atlas de monstros, spritesheets do protagonista e atlas Skin 02 passaram.
+- **Publicação:** o workflow confirmou o deploy no GitHub Pages e verificou a versão publicada e a integridade dos arquivos pelo manifesto SHA-256.
+- **Workflow:** cada push na `main` executa testes Node e Chromium antes do build e do deploy. Pull requests e execução manual continuam usando o job de validação.
+- **Histórico:** execuções antigas com `failure` ou `cancelled` permanecem encerradas no histórico; não reativam testes. Somente um novo evento de workflow inicia uma execução.
+- **Pendente:** validação visual e tátil no Android para mudanças de viewport, gestos, rolagem ou comportamento específico do WebView. Aprovação do CI não substitui teste no aparelho.
 
 ## 13. Política e alcance dos testes — versão 2.20.16
 
 - **Regra permanente:** os testes cobrem a camada afetada pela mudança, não apenas a interface. A validação considera lógica de domínio, integração entre sistemas, navegador/UI, mundo/assets, persistência, build e Android real conforme o escopo.
 - **Cobertura Node identificada no repositório:** há arquivos de teste dedicados a combate, atributos, input touch, câmera, monstros, ativação e drops, inventário, equipamento e Casa de waifus, intimidade, navegação/obstáculos do mundo, objetos do mundo, salvamento, bestiário, skins e estrutura de cartas, além de interface e layout.
-- **Cobertura de navegador:** Playwright executa smoke tests Chromium em três viewports e verifica inicialização, canvas, loading, dimensões e erros JavaScript.
+- **Cobertura de navegador:** Playwright executa 6 smoke tests Chromium em três viewports (360×800, 390×844 e 768×1024), verificando inicialização, canvas, loading, dimensões, erros JavaScript, controles, combate e rolagem da Jaula.
 - **Limite conhecido:** os smoke tests Playwright atuais não percorrem todos os painéis, botões e fluxos de gameplay; tampouco simulam integralmente uma sessão Android/WebView. A existência de testes por sistema não significa cobertura exaustiva de todas as regras e combinações.
 - **Validação Android:** mudanças que afetem gestos, toque, rolagem, viewport ou comportamento específico do WebView devem permanecer marcadas como pendentes até serem verificadas no aparelho. Uma publicação bem-sucedida não equivale a aprovação manual no Android.
 - **Cobertura atual:** a matriz de testes e os critérios operacionais estão centralizados em [Agente.md](../agente.md).
