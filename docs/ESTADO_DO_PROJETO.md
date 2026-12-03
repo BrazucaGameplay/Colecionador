@@ -4,7 +4,7 @@
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Última versão publicada:** 2.33.5  
 **Última versão confirmada no Android:** 2.27.0 (02/12/2026)  
-**Última alteração registrada:** 2.33.9 (Remove os métodos legados de habilidades e separa skins)  
+**Última alteração registrada:** 2.33.10 (Preserva os dados de dano base e intimidade no runtime)  
 **Atualizado em:** 03/12/2026 — `AbilityRuntime` aplica as passivas de atributos e as passivas condicionais de Hécathria, além de controlar slots, alvos, custo de energia e recarga das quatro habilidades ativas. O adaptador da cena permanece responsável pelos efeitos visuais e operações específicas de cada habilidade.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
