@@ -79,7 +79,8 @@ export default class GameSystemsBootstrap {
           current: () => player.energy,
           spend: amount => player.spendEnergy(amount),
           restore: amount => player.restoreEnergy(amount)
-        }
+        },
+        stats: { set: modifiers => player.setWaifuPassiveModifiers(modifiers) }
       }
     }) : null;
     monsterManager.setCombatEventPipeline?.(scene.combatEventPipeline);
