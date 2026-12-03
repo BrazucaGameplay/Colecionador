@@ -2,26 +2,7 @@ export const CURRENT_SAVE_SCHEMA_VERSION = 1;
 
 const migrations = {
   0(data) {
-    let changed = false;
-    if (Array.isArray(data.waifus)) {
-      data.waifus = data.waifus.map((card, index) => {
-        if (!card || typeof card !== 'object' || Array.isArray(card)) return card;
-        const { rarity: _legacyRarity, ...normalized } = card;
-        if (normalized.instanceId == null || normalized.instanceId === '') {
-          normalized.instanceId = `legacy-${normalized.waifuId}-${normalized.obtainedAt || index}`;
-        }
-        if (Object.hasOwn(card, 'rarity') || !Object.hasOwn(card, 'instanceId')) changed = true;
-        return normalized;
-      });
-    }
-    if (data.activeWaifuSkinIds === undefined && Array.isArray(data.activeWaifuAbilityIds)) {
-      data.activeWaifuSkinIds = data.activeWaifuAbilityIds;
-      changed = true;
-    }
-    if (Object.hasOwn(data, 'activeWaifuAbilityIds')) {
-      delete data.activeWaifuAbilityIds;
-      changed = true;
-    }
+    if (Object.hasOwn(data, 'activeWaifuAbilityIds')) delete data.activeWaifuAbilityIds;
     data.schemaVersion = 1;
     return { data, changed: true || changed };
   }
