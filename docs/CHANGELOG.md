@@ -1,3 +1,11 @@
+## 2.35.9 — Configura colisões das estruturas da Nova Ilha (03/12/2026)
+
+- Define 15 áreas de colisão elípticas, dimensionadas para a base física de cada decoração e independentes da área visual dos PNGs.
+- Inclui obstáculos para plantas, ossos, ruínas e rochas; a navegação existente registra as colisões e reconstrói a grade bloqueada durante a montagem da ilha.
+- Mantém o vão central do portal de retorno caminhável para permitir a aproximação e a interação.
+- Amplia a validação de assets para exigir colisões válidas nas 15 estruturas da Nova Ilha.
+- Versão PATCH: 2.35.8 → 2.35.9.
+
 ## 2.35.8 — Aplica as coordenadas finais da Nova Ilha (03/12/2026)
 
 - Atualiza as posições das 15 estruturas com as coordenadas aprovadas no editor.

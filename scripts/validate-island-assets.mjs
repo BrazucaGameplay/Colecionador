@@ -54,6 +54,12 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
     if (!Number.isFinite(item.x) || !Number.isFinite(item.y) || item.x < 0 || item.x > config.world.width || item.y < 0 || item.y > config.world.height) {
       throw new Error('Estrutura fora dos limites do mundo em ' + entry.id + ': ' + item.id);
     }
+    if (entry.id === 'island-03') {
+      const collision = item.collision;
+      if (!collision || !(Number(collision.radiusX) > 0) || !(Number(collision.radiusY) > 0) || !Number.isFinite(collision.offsetY)) {
+        throw new Error('Colisão física ausente ou inválida na estrutura da Nova Ilha: ' + item.id);
+      }
+    }
   }
 
   for (const asset of config.assets?.structures || []) {
