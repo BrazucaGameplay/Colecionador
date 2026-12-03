@@ -27,7 +27,7 @@ test('DamagePipeline multiplica bônus percentuais de fontes distintas', () => {
   const pipeline = new DamagePipeline({ status });
   pipeline.register('mark', { mode: 'percent', value: 12 });
   pipeline.register('inheritance', { mode: 'percent', value: 8 });
-  assert.equal(pipeline.compute(100, {}), 120.96);
+  assert.ok(Math.abs(pipeline.compute(100, {}) - 120.96) < 1e-9);
   pipeline.unregister('mark');
   assert.equal(pipeline.compute(100, {}), 108);
   pipeline.destroy();
