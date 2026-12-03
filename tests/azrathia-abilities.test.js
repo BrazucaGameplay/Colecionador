@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { getWaifuDefinition } from '../src/data/waifus/catalog.js';
 import WaifuEquipmentManager from '../src/systems/waifus/WaifuEquipmentManager.js';
-import { aggregatePassiveAbilities } from '../src/systems/waifus/WaifuAbilitySystem.js';
+import { aggregatePassiveAbilities } from '../src/systems/abilities/PassiveModifierAggregator.js';
 import AbilityRuntime from '../src/systems/abilities/AbilityRuntime.js';
 import EffectRegistry from '../src/systems/abilities/EffectRegistry.js';
 import TargetingResolver from '../src/systems/abilities/TargetingResolver.js';
