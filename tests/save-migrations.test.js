@@ -9,13 +9,13 @@ const storage = (initial = {}) => {
 };
 const logger = { warn() {} };
 
-test('migra save legado removendo rarity, criando instanceId e renomeando habilidade ativa', () => {
+test('atualiza o schema sem criar IDs ou migrar aliases de habilidade', () => {
   const legacy = { score: 4, waifus: [{ waifuId: 'slime', obtainedAt: 12, rarity: 'rare' }], activeWaifuAbilityIds: ['skin-a'], unknownField: { keep: true } };
   const result = migrateSaveData(legacy);
   assert.equal(result.supported, true);
   assert.equal(result.data.schemaVersion, CURRENT_SAVE_SCHEMA_VERSION);
-  assert.deepEqual(result.data.waifus, [{ waifuId: 'slime', obtainedAt: 12, instanceId: 'legacy-slime-12' }]);
-  assert.deepEqual(result.data.activeWaifuSkinIds, ['skin-a']);
+  assert.deepEqual(result.data.waifus, [{ waifuId: 'slime', obtainedAt: 12, rarity: 'rare' }]);
+  assert.equal(result.data.activeWaifuSkinIds, undefined);
   assert.equal('activeWaifuAbilityIds' in result.data, false);
   assert.deepEqual(result.data.unknownField, { keep: true });
   assert.deepEqual(legacy.waifus[0].rarity, 'rare');
