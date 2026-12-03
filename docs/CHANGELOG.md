@@ -1,3 +1,11 @@
+## 2.35.18 — Corrige a apresentação dos status na Casa (03/12/2026)
+
+- Padroniza a exibição de atributos passivos flat e percentuais, incluindo rótulos legíveis, unidade e bônus de intimidade.
+- Exibe os parâmetros declarados das habilidades ativas, incluindo dano inicial, dano contínuo, veneno, cura, duração, recarga, área e energia, sem alterar os cálculos de combate.
+- Interpreta passivas declaradas por efeitos e modificadores sem substituir ou executar seus dados na interface.
+- Mantém a Casa como painel somente de leitura: nenhuma estatística do jogador, equipamento, combate ou save é modificada pela apresentação.
+- Versão PATCH: 2.35.17 → 2.35.18.
+
 ## 2.35.17 — Atualiza a arte da Globina (03/12/2026)
 
 - Atualiza a referência da carta da Globina para `assets/cards/waifus/globina.webp`, arquivo enviado à pasta de cartas em `main`.

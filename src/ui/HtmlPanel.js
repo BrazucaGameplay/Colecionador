@@ -423,19 +423,34 @@ export default class HtmlPanel {
     );
     details.append(element('div', 'html-game-ui__house-action-name', slot.card.name || definition?.name || 'Waifu'), intimacyRow);
     const skills = element('div', 'html-game-ui__house-action-skills');
-    const appendSkill = ({ name, description, statLabel, base, bonus, valueText }) => {
+    const formatNumber = value => {
+      const number = Number(value);
+      return Number.isFinite(number) ? String(Number(number.toFixed(2))) : '0';
+    };
+    const formatSigned = value => {
+      const number = Number(value) || 0;
+      return (number > 0 ? '+' : '') + formatNumber(number);
+    };
+    const statLabels = {
+      attack: 'Ataque', defense: 'Defesa', penetration: 'Penetração',
+      attackSpeed: 'Velocidade de ataque', movementSpeed: 'Velocidade de movimento',
+      maxHealth: 'Vida máxima', maxEnergy: 'Energia máxima',
+      healthRegen: 'Regeneração de vida', energyRegen: 'Regeneração de energia'
+    };
+    const appendSkill = ({ name, description, statLabel, base, bonus, unit = '', valueText }) => {
       const item = element('section', 'html-game-ui__house-action-skill');
-      item.append(element('div', 'html-game-ui__house-action-skill-name', name), element('p', 'html-game-ui__house-action-skill-description', description));
+      item.append(element('div', 'html-game-ui__house-action-skill-name', name),
+        element('p', 'html-game-ui__house-action-skill-description', description || ''));
       if (valueText !== undefined || statLabel) {
         const value = element('div', 'html-game-ui__house-action-skill-value');
         value.append(element('span', 'html-game-ui__house-action-skill-label', statLabel ? statLabel + ': ' : ''));
         if (valueText !== undefined) {
           value.append(element('span', 'html-game-ui__house-action-skill-base', String(valueText)));
         } else {
-          value.append(element('span', 'html-game-ui__house-action-skill-base', String(base)));
-          if (Number(bonus) !== 0) {
+          value.append(element('span', 'html-game-ui__house-action-skill-base', String(base) + unit));
+          if (bonus !== undefined && Number(bonus) !== 0) {
             value.append(element('span', 'html-game-ui__house-action-skill-plus', ' '),
-              element('span', 'html-game-ui__house-action-skill-bonus', String(bonus)));
+              element('span', 'html-game-ui__house-action-skill-bonus', String(bonus) + unit));
           }
         }
         item.append(value);
@@ -445,82 +460,139 @@ export default class HtmlPanel {
     };
     if (definition?.activeAbility) {
       const ability = definition.activeAbility;
-      let activeSkill;
-      if (ability.kind === 'area-mark') {
-        const damagePerMark = Math.max(0, Number(ability.damagePerMark) || 0);
+      const activeSkill = appendSkill({
+        name: ability.name,
+        description: ability.flavorDescription || ability.description
+      });
+      if (ability.kind === 'area-mark' && Number.isFinite(ability.damagePerMark)) {
+        const perMark = scaleWaifuBaseValue(ability.damagePerMark, qualityId);
         const maxMarks = Math.max(1, Number(ability.maxMarks) || 1);
-        activeSkill = appendSkill({ name: ability.name, description: ability.flavorDescription || ability.description });
         activeSkill.append(element('div', 'html-game-ui__house-action-skill-value',
-          'Dano: ' + damagePerMark + ' por marca · até ' + maxMarks + ' marcas (' +
-          (damagePerMark * maxMarks) + ' no máximo)'));
+          'Dano: ' + formatNumber(perMark) + ' por marca · até ' + maxMarks +
+          ' marcas (' + formatNumber(perMark * maxMarks) + ' no máximo)'));
       } else {
-        const statKey = Number.isFinite(ability.damage) ? 'damage' :
-          Number.isFinite(ability.damagePerTick) ? 'damagePerTick' :
-          Number.isFinite(ability.healPerSecond) ? 'healPerSecond' : null;
-        if (statKey === 'damagePerTick') {
-          const base = scaleWaifuBaseValue(ability.damagePerTick, qualityId);
+        if (Number.isFinite(ability.damage)) {
+          const base = scaleWaifuBaseValue(ability.damage, qualityId);
           const scaled = getIntimacyScaledValue(base, ability.intimacyDamagePerLevel, intimacy.level);
+          const value = element('div', 'html-game-ui__house-action-skill-value');
+          value.append(element('span', 'html-game-ui__house-action-skill-label', 'Dano inicial: '),
+            element('span', 'html-game-ui__house-action-skill-base', formatNumber(scaled.base)));
+          if (scaled.bonus !== 0) value.append(
+            element('span', 'html-game-ui__house-action-skill-plus', ' '),
+            element('span', 'html-game-ui__house-action-skill-bonus', formatSigned(scaled.bonus)));
+          activeSkill.append(value);
+        }
+        if (Number.isFinite(ability.damagePerTick)) {
+          const tick = scaleWaifuBaseValue(ability.damagePerTick, qualityId);
           const intervalMs = Math.max(1, Number(ability.tickIntervalMs) || 1000);
-          const rate = scaled.total * 1000 / intervalMs;
-          const valueText = intervalMs === 1000 ? rate + '/s' : scaled.total + ' a cada ' + (intervalMs / 1000) + ' s';
-          activeSkill = appendSkill({ name: ability.name, description: ability.flavorDescription || ability.description,
-            statLabel: 'Dano contínuo', valueText });
-        } else if (statKey) {
-          const base = scaleWaifuBaseValue(ability[statKey], qualityId);
-          const scaled = getIntimacyScaledValue(base, ability.intimacyDamagePerLevel, intimacy.level);
-          activeSkill = appendSkill({ name: ability.name, description: ability.flavorDescription || ability.description,
-            statLabel: statKey === 'healPerSecond' ? 'Cura por segundo' : 'Dano',
-            base: scaled.base, bonus: '+' + scaled.bonus });
-        } else {
-          activeSkill = appendSkill({ name: ability.name, description: ability.flavorDescription || ability.description });
+          const rate = tick * 1000 / intervalMs;
+          const label = intervalMs === 1000
+            ? 'Dano contínuo: ' + formatNumber(rate) + '/s'
+            : 'Dano contínuo: ' + formatNumber(tick) + ' a cada ' + formatNumber(intervalMs / 1000) + ' s';
+          activeSkill.append(element('div', 'html-game-ui__house-action-skill-value', label));
+        }
+        if (Number.isFinite(ability.poisonDamagePerTick)) {
+          const tick = Number(ability.poisonDamagePerTick);
+          const intervalMs = Math.max(1, Number(ability.poisonIntervalMs) || 1000);
+          const rate = tick * 1000 / intervalMs;
+          const duration = Math.max(0, Number(ability.poisonDurationMs) || 0) / 1000;
+          const label = intervalMs === 1000
+            ? 'Veneno: ' + formatNumber(rate) + '/s por ' + formatNumber(duration) + ' s'
+            : 'Veneno: ' + formatNumber(tick) + ' a cada ' + formatNumber(intervalMs / 1000) +
+              ' s por ' + formatNumber(duration) + ' s';
+          activeSkill.append(element('div', 'html-game-ui__house-action-skill-value', label));
+        }
+        if (Number.isFinite(ability.healPerSecond)) {
+          const healing = scaleWaifuBaseValue(ability.healPerSecond, qualityId);
+          activeSkill.append(element('div', 'html-game-ui__house-action-skill-value',
+            'Cura: ' + formatNumber(healing) + '/s'));
         }
       }
-      const activeMeta = ability.kind === 'area-damage-over-time'
-        ? 'Área: raio ' + ability.radius + ' · Duração: ' + (ability.durationMs / 1000) + ' s · Recarga: ' + (ability.cooldownMs / 1000) + ' s · Energia: ' + ability.energyCost
-        : 'Recarga: ' + (ability.cooldownMs / 1000) + ' s · Energia: ' + ability.energyCost;
-      activeSkill.append(element('div', 'html-game-ui__house-action-skill-meta', activeMeta));
+      const meta = [];
+      if (Number.isFinite(ability.radius)) meta.push('Área: raio ' + formatNumber(ability.radius));
+      if (Number.isFinite(ability.durationMs)) meta.push('Duração: ' + formatNumber(ability.durationMs / 1000) + ' s');
+      if (Number.isFinite(ability.cooldownMs)) meta.push('Recarga: ' + formatNumber(ability.cooldownMs / 1000) + ' s');
+      const energyCost = ability.cost?.energy ?? ability.energyCost;
+      if (Number.isFinite(energyCost)) meta.push('Energia: ' + formatNumber(energyCost));
+      if (meta.length) activeSkill.append(element('div', 'html-game-ui__house-action-skill-meta', meta.join(' · ')));
     }
+    const describePassiveDescriptor = descriptor => {
+      if (descriptor.type === 'damage-modifier' && Number.isFinite(descriptor.value)) {
+        const value = scaleWaifuBaseValue(descriptor.value, qualityId);
+        const unit = descriptor.mode === 'percent' ? '%' : '';
+        const condition = descriptor.condition?.targetHasStatus === 'hecathria-ruin'
+          ? ' contra inimigos afetados pelo Decreto da Ruína'
+          : '';
+        return 'Modificador de dano' + condition + ': ' + formatSigned(value) + unit;
+      }
+      if (descriptor.type === 'gain-energy') {
+        if (Number.isFinite(descriptor.amount)) {
+          return '+' + formatNumber(scaleWaifuBaseValue(descriptor.amount, qualityId)) + ' de energia por ativação';
+        }
+        if (Number.isFinite(descriptor.ratioOfDamage)) {
+          const cap = Number.isFinite(descriptor.maxPerHit) ? ' · máximo de ' + formatNumber(descriptor.maxPerHit) + ' por golpe' : '';
+          return formatNumber(descriptor.ratioOfDamage * 100) + '% do dano convertido em energia' + cap;
+        }
+      }
+      if (descriptor.type === 'apply-status') {
+        const status = String(descriptor.status || 'efeito').replaceAll('-', ' ');
+        const target = descriptor.target === 'self' ? 'na protagonista' :
+          descriptor.target === 'area' ? 'na área' : 'no alvo';
+        const duration = Number.isFinite(descriptor.durationMs)
+          ? ' por ' + formatNumber(descriptor.durationMs / 1000) + ' s' : '';
+        return 'Aplica ' + status + ' ' + target + duration;
+      }
+      return null;
+    };
     for (const passive of definition?.passiveAbilities || []) {
+      const description = passive.flavorDescription || passive.description || '';
       if (passive.combatEffect) {
         const combat = passive.combatEffect;
-        const item = appendSkill({ name: passive.name, description: passive.flavorDescription || passive.description });
-        let summary = passive.statusSummary || passive.description;
+        const item = appendSkill({ name: passive.name, description });
+        let summary = passive.statusSummary || passive.description || 'Efeito passivo configurado';
         if (combat.type === 'damage-to-energy') {
-          summary = '+' + scaleWaifuBaseValue(combat.amount, qualityId) + ' de energia por golpe recebido';
+          summary = '+' + formatNumber(scaleWaifuBaseValue(combat.amount, qualityId)) + ' de energia por golpe recebido';
         } else if (combat.type === 'damage-vs-marked') {
-          summary = 'Dano adicional contra inimigos marcados: +' + scaleWaifuBaseValue(combat.bonus, qualityId);
+          summary = 'Dano adicional contra inimigos marcados: +' + formatNumber(scaleWaifuBaseValue(combat.bonus, qualityId));
         } else if (combat.type === 'damage-per-kill') {
           const perStack = scaleWaifuBaseValue(combat.bonusPerStack, qualityId);
           const maximum = perStack * Math.max(1, Number(combat.maxStacks) || 1);
-          summary = 'Dano por eliminação: +' + perStack +
-            ' · máximo: +' + maximum +
-            ' · duração: ' + (Number(combat.durationMs) || 0) / 1000 + ' s';
+          summary = 'Dano por eliminação: +' + formatNumber(perStack) +
+            ' · máximo: +' + formatNumber(maximum) +
+            ' · duração: ' + formatNumber((Number(combat.durationMs) || 0) / 1000) + ' s';
         }
         item.append(element('div', 'html-game-ui__house-action-skill-meta', summary));
         continue;
       }
-      if (Array.isArray(passive.modifiers) && passive.modifiers.length) {
-        const item = appendSkill({ name: passive.name, description: passive.flavorDescription || passive.description });
-        const summaries = passive.modifiers.map(modifier => {
-          if (modifier.type !== 'damage-modifier') return null;
-          const value = scaleWaifuBaseValue(modifier.value, qualityId);
-          const sign = value > 0 ? '+' : '';
-          if (modifier.condition?.targetHasStatus === 'hecathria-ruin') {
-            return 'Dano adicional contra inimigos afetados pelo Decreto da Ruína: ' + sign + value;
-          }
-          return 'Modificador de dano: ' + sign + value;
-        }).filter(Boolean);
+      const descriptors = [
+        ...(Array.isArray(passive.effects) ? passive.effects : []),
+        ...(Array.isArray(passive.modifiers) ? passive.modifiers : [])
+      ];
+      if (descriptors.length) {
+        const item = appendSkill({ name: passive.name, description });
+        const summaries = descriptors.map(describePassiveDescriptor).filter(Boolean);
         item.append(element('div', 'html-game-ui__house-action-skill-meta',
-          summaries.join(' · ') || passive.statusSummary || passive.description));
+          summaries.join(' · ') || passive.statusSummary || passive.description || 'Efeito passivo configurado'));
         continue;
       }
-      const effect = passive.effect || {};
-      const base = scaleWaifuBaseValue(effect.value, qualityId);
-      const scaled = getIntimacyScaledValue(base, effect.intimacyPerLevel, intimacy.level);
-      appendSkill({ name: passive.name, description: passive.flavorDescription || passive.description,
-        statLabel: passive.valueDescription || effect.stat, base: '+' + scaled.base, bonus: '+' + scaled.bonus });
+      const effect = passive.effect;
+      if (effect?.stat && Number.isFinite(effect.value)) {
+        const base = scaleWaifuBaseValue(effect.value, qualityId);
+        const scaled = getIntimacyScaledValue(base, effect.intimacyPerLevel ?? effect.perLevel, intimacy.level);
+        const unit = effect.mode === 'percent' ? '%' : '';
+        appendSkill({
+          name: passive.name, description,
+          statLabel: passive.valueDescription || statLabels[effect.stat] || effect.stat,
+          base: formatSigned(scaled.base), bonus: scaled.bonus === 0 ? undefined : formatSigned(scaled.bonus),
+          unit
+        });
+        continue;
+      }
+      appendSkill({ name: passive.name, description });
+      const fallback = passive.statusSummary || passive.description;
+      if (fallback) skills.lastChild.append(element('div', 'html-game-ui__house-action-skill-meta', fallback));
     }
-    details.append(skills);
+
     summary.append(cardCell, details);
     this.houseHost.append(summary);
     const buttons = element('div', 'html-game-ui__house-action-buttons');
