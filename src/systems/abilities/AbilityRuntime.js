@@ -1,4 +1,5 @@
 import { COMBAT_EVENTS } from '../combat/CombatEventPipeline.js';
+import { aggregatePassiveAbilities } from './PassiveModifierAggregator.js';
 
 /** Ciclo de vida das habilidades e passivas das cartas equipadas. */
 export default class AbilityRuntime {
@@ -42,10 +43,8 @@ export default class AbilityRuntime {
       this.nextActivationAt.delete(instanceId);
     }
     this.equippedInstances = next;
-    const modifiers = {};
     for (const card of equipped) {
       const definition = this.getDefinition(card.waifuId);
-      const level = Math.max(1, Math.floor(Number(this.getIntimacyLevel(card.instanceId, card)) || 1));
       for (const passive of definition?.passiveAbilities || []) {
         const sourceId = card.instanceId + ':' + passive.id;
         const effects = passive.effects || (passive.effect ? [{
@@ -55,16 +54,7 @@ export default class AbilityRuntime {
         for (const modifier of passive.modifiers || []) {
           this.registry.execute({ caster: this.services.caster, sourceId, services: this.services }, modifier);
         }
-        if (passive.trigger === 'always' || (!passive.trigger && effects.some(effect => effect.type === 'modify-stat'))) {
-          for (const effect of effects) {
-            if (effect.type !== 'modify-stat' || !effect.stat || !['flat', 'percent'].includes(effect.mode)) continue;
-            const value = Number(effect.value) + (Number(effect.intimacyPerLevel) || 0) * (level - 1);
-            if (!Number.isFinite(value)) continue;
-            const entry = modifiers[effect.stat] ||= { flat: 0, percent: 0 };
-            entry[effect.mode] += value;
-          }
-          continue;
-        }
+        if (passive.trigger === 'always' || (!passive.trigger && effects.some(effect => effect.type === 'modify-stat'))) continue;
         if (!effects.length) continue;
         const eventName = passive.trigger === 'damage-taken' || passive.trigger === 'damage-dealt'
           ? COMBAT_EVENTS.DAMAGE_APPLIED
@@ -90,6 +80,7 @@ export default class AbilityRuntime {
         }, card.instanceId);
       }
     }
+    const modifiers = aggregatePassiveAbilities(equipped, this.getDefinition, this.getIntimacyLevel);
     if (typeof this.services.stats?.set === 'function') this.services.stats.set(modifiers);
     else this.services.stats?.apply?.(modifiers);
   }
