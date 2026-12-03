@@ -18,7 +18,10 @@ export const WAIFU_CATALOG = Object.freeze([
       maxMarks: 5,
       damagePerMark: 0.2,
       cooldownMs: 20000,
-      energyCost: 30
+      energyCost: 30,
+      cost: Object.freeze({ energy: 30 }),
+      targeting: Object.freeze({ type: 'current-target' }),
+      effects: Object.freeze([Object.freeze({ type: 'scene-ability' })])
     }),
     passiveAbilities: Object.freeze([
       Object.freeze({
@@ -68,7 +71,10 @@ export const WAIFU_CATALOG = Object.freeze([
       flavorDescription: 'A vitalidade da Orca restaura a vida do protagonista continuamente por três segundos.',
       kind: 'heal-over-time',
       healPerSecond: 10, tickIntervalMs: 1000, durationMs: 3000, cooldownMs: 15000,
-      energyCost: 0
+      energyCost: 0,
+      cost: Object.freeze({ energy: 0 }),
+      targeting: Object.freeze({ type: 'self' }),
+      effects: Object.freeze([Object.freeze({ type: 'scene-ability' })])
     }),
     passiveAbilities: Object.freeze([
       Object.freeze({ id: 'orca-regeneracao-brutal', name: 'Regeneração Brutal',
@@ -91,7 +97,10 @@ export const WAIFU_CATALOG = Object.freeze([
       kind: 'area-stun',
       iconAsset: 'assets/ui/abilities/azrathia-seismic-impact.webp',
       damage: 28, intimacyDamagePerLevel: 2, radius: 225, castMs: 650,
-      stunMs: 1500, cooldownMs: 12000, energyCost: 25
+      stunMs: 1500, cooldownMs: 12000, energyCost: 25,
+      cost: Object.freeze({ energy: 25 }),
+      targeting: Object.freeze({ type: 'current-target' }),
+      effects: Object.freeze([Object.freeze({ type: 'scene-ability' })])
     }),
     passiveAbilities: Object.freeze([
       Object.freeze({ id: 'azrathia-sentinel-armor', name: 'Couraça do Sentinela',
@@ -112,7 +121,7 @@ export const WAIFU_CATALOG = Object.freeze([
     rarity: 'Comum',
     cardAsset: 'assets/cards/waifus/card_slime.webp',
     description: 'Uma criatura gelatinosa que aprendeu a assumir uma forma humanoide. Sua resistência incomum protege quem a equipa, enquanto sua gosma azul atinge os inimigos à distância.',
-    activeAbility: Object.freeze({ id: 'blue-slime-projectile', name: 'Gosma Azul', description: 'Dano: 10 | Recarga: 10 s | Energia: 10', flavorDescription: 'Dispara um projétil de gosma azul contra o inimigo.', kind: 'projectile', iconAsset: 'assets/ui/abilities/blue-slime-skill-final.png', damage: 10, intimacyDamagePerLevel: 1, cooldownMs: 10000, energyCost: 10, projectileSpeed: 520 }),
+    activeAbility: Object.freeze({ id: 'blue-slime-projectile', name: 'Gosma Azul', description: 'Dano: 10 | Recarga: 10 s | Energia: 10', flavorDescription: 'Dispara um projétil de gosma azul contra o inimigo.', kind: 'projectile', iconAsset: 'assets/ui/abilities/blue-slime-skill-final.png', damage: 10, intimacyDamagePerLevel: 1, cooldownMs: 10000, energyCost: 10, projectileSpeed: 520, cost: Object.freeze({ energy: 10 }), targeting: Object.freeze({ type: 'current-target' }), effects: Object.freeze([Object.freeze({ type: 'scene-ability' })]) }),
     passiveAbilities: Object.freeze([
       Object.freeze({ id: 'slime-vitality', name: 'Vitalidade Gelatinosa', description: 'Vida máxima: +100', flavorDescription: 'A constituição gelatinosa aumenta a resistência e a vida máxima.', valueDescription: 'Vida máxima', effect: Object.freeze({ stat: 'maxHealth', mode: 'flat', value: 100, intimacyPerLevel: 5 }) }),
       Object.freeze({ id: 'slime-natural-defense', name: 'Defesa Natural', description: 'Defesa: +5', flavorDescription: 'A camada gelatinosa reforça a defesa contra ataques.', valueDescription: 'Defesa', effect: Object.freeze({ stat: 'defense', mode: 'flat', value: 5, intimacyPerLevel: 0.5 }) })
@@ -123,7 +132,10 @@ export const WAIFU_CATALOG = Object.freeze([
 const PASSIVE_STATS = new Set(['attack','defense','penetration','attackSpeed','movementSpeed','maxHealth','maxEnergy','healthRegen','energyRegen']);
 export function validateWaifuDefinition(definition) {
   if (!definition || typeof definition.id !== 'string' || !definition.id || typeof definition.cardAsset !== 'string' || !definition.cardAsset || typeof definition.displaySpeciesName !== 'string' || !definition.displaySpeciesName.trim()) return false;
-  if (definition.activeAbility && (!definition.activeAbility.id || !definition.activeAbility.kind)) return false;
+  if (definition.activeAbility && (!definition.activeAbility.id || !definition.activeAbility.kind ||
+      !Number.isFinite(definition.activeAbility.cost?.energy) ||
+      !['self','current-target','area-around-caster'].includes(definition.activeAbility.targeting?.type) ||
+      !Array.isArray(definition.activeAbility.effects) || !definition.activeAbility.effects.length)) return false;
   const passives = definition.passiveAbilities ?? [];
   if (!Array.isArray(passives) || passives.length > 5) return false;
   const ids = new Set();
