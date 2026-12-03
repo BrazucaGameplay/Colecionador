@@ -1,3 +1,12 @@
+## 2.33.9 — Remove os métodos legados de habilidades e separa skins (03/12/2026)
+
+- Remove de `WaifuAbilitySystem` os métodos de ativação, recarga, slots e aliases `ManualAbility`; a classe fica restrita à sincronização de skins.
+- `GameSystemsBootstrap`, `Game` e `HtmlGameUI` usam exclusivamente `AbilityRuntime` para slots, ativação manual, ativação automática, energia e recarga.
+- Move o agregador de atributos para `PassiveModifierAggregator`, compartilhado pelo runtime e pelos testes.
+- Remove o fallback `activeWaifuAbilityIds` e a criação automática de IDs com prefixo `legacy`; saves antigos não recebem mais essas conversões.
+- Renomeia os controles de skin na UI e atualiza os testes para as APIs definitivas.
+- Versão PATCH: 2.33.8 → 2.33.9.
+
 ## 2.33.8 — Centraliza a ativação e a recarga das habilidades (03/12/2026)
 
 - Declara no catálogo o custo, o tipo de alvo e o executor de cada habilidade ativa: Decreto da Ruína, Regeneração Orca, Ruptura Sísmica e Gosma Azul.
