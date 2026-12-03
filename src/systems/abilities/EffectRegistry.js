@@ -6,6 +6,7 @@ import modifyStat from './effects/modify-stat.js';
 import damageModifier from './effects/damage-modifier.js';
 import applyStatus from './effects/apply-status.js';
 import projectile from './effects/projectile.js';
+import sceneAbility from './effects/scene-ability.js';
 
 /** Registro de executores de efeitos declarativos. */
 export default class EffectRegistry {
@@ -20,6 +21,7 @@ export default class EffectRegistry {
     this.register('damage-modifier', damageModifier);
     this.register('apply-status', applyStatus);
     this.register('projectile', projectile);
+    this.register('scene-ability', sceneAbility);
   }
 
   register(type, handler) {
