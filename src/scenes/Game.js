@@ -442,7 +442,7 @@ export default class Game extends Phaser.Scene {
 
   activateWaifuAbility(instanceId) {
     if (!this.player?.alive) return { changed: false, reason: 'player-unavailable' };
-    const now = this.time?.now ?? 0;
+    const now = this.gameplaySimulation?.getTime?.() ?? 0;
     const target = this.combatDirector?.target?.alive
       ? this.combatDirector.target
       : this.combatDirector?.selectTarget(now);
