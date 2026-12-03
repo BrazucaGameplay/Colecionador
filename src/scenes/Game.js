@@ -26,24 +26,8 @@ import ItemInventoryManager from '../systems/items/ItemInventoryManager.js';
 import { getItemDefinition } from '../data/items/catalog.js';
 import AudioManager from '../systems/audio/AudioManager.js';
 import { advanceStatueOffering, normalizeStatueOffering, STATUE_REQUIRED_CARDS } from '../systems/progression/StatueOfferingProgress.js';
+import { rollHecathriaQuality } from '../systems/progression/HecathriaQualityRoll.js';
 
-const HECATHRIA_QUALITY_WEIGHTS = Object.freeze([
-  Object.freeze({ quality: 'S', weight: 1 }),
-  Object.freeze({ quality: 'A', weight: 2 }),
-  Object.freeze({ quality: 'B', weight: 3 }),
-  Object.freeze({ quality: 'C', weight: 4 }),
-  Object.freeze({ quality: 'D', weight: 90 })
-]);
-
-function rollHecathriaQuality(random = Math.random) {
-  const ticket = Math.max(0, Math.min(0.999999999, Number(random()))) * 100;
-  let cumulative = 0;
-  for (const entry of HECATHRIA_QUALITY_WEIGHTS) {
-    cumulative += entry.weight;
-    if (ticket < cumulative) return entry.quality;
-  }
-  return 'D';
-}
 
 // Teste de escala: ilha circular com 4096 px de diâmetro.
 

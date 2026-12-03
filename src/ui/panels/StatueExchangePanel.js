@@ -27,9 +27,9 @@ export default class StatueExchangePanel {
     this.reward.append(this.rewardCard.node);
 
     this.description = element('p', 'html-game-ui__statue-exchange-description',
-      'Ofereça cartas da sua coleção para quebrar o selo e libertar a guardiã.');
+      'Entregue 20 cartas da sua coleção para libertar Hécathria.');
     this.rewardText = element('p', 'html-game-ui__statue-exchange-reward-text',
-      'Recompensa: Hécathria · Qualidade aleatória');
+      'RECOMPENSA  ·  1 CARTA DE HÉCATHRIA');
     this.progress = element('p', 'html-game-ui__statue-exchange-progress');
 
     this.addButton = element('button', 'html-game-ui__statue-exchange-button', 'ADICIONAR CARTAS');
@@ -42,7 +42,7 @@ export default class StatueExchangePanel {
     });
 
     this.status = element('p', 'html-game-ui__statue-exchange-status',
-      'Selecione suas cartas e confirme a oferenda na Jaula.');
+      'Cada oferenda completa libera uma nova Hécathria. A troca pode ser repetida sem limite.');
 
     this.mainView.append(this.title, this.reward, this.description, this.rewardText,
       this.progress, this.addButton, this.status);
@@ -65,21 +65,6 @@ export default class StatueExchangePanel {
     this.root.append(this.mainView, this.jailView);
     this.host.append(this.root);
     this.refresh();
-    const reward = [...(this.game?.waifuCollection || [])].reverse()
-      .find(card => card?.sourceInteractionId === 'swamp-wizard-statue' && card?.waifuId === 'hecathria');
-    if (reward) this.showRewardQuality(reward.quality);
-  }
-
-  showRewardQuality(quality) {
-    if (!quality) return;
-    this.reward.removeChild(this.rewardCard.node);
-    this.rewardCard = createWaifuCardArt({
-      card: { ...getWaifuDefinition('hecathria'), quality, rarityLabel: 'Lendário', intimacyLevel: 1 },
-      alt: 'Hécathria · qualidade ' + quality,
-      presentation: 'collection'
-    });
-    this.reward.append(this.rewardCard.node);
-    this.rewardText.textContent = 'Recompensa recebida: Hécathria · Qualidade ' + quality;
   }
 
   getCollectionEntries(excludedIds = new Set()) {
@@ -148,10 +133,9 @@ export default class StatueExchangePanel {
       this.jailSelectedIds.clear();
       this.closeJail();
       if (result.rewarded && result.acquisition) {
-        this.status.textContent = 'Oferenda concluída! Hécathria foi libertada com qualidade ' + result.acquisition.quality + '. A estátua aceita uma nova oferenda de 20 cartas.';
-        this.showRewardQuality(result.acquisition.quality);
+        this.status.textContent = 'Hécathria foi adicionada à sua coleção. Uma nova oferenda de 20 cartas já está disponível.';
       } else {
-        this.status.textContent = 'Oferenda aceita. As cartas foram entregues e o progresso foi salvo.';
+        this.status.textContent = 'Cartas entregues e progresso salvo. Continue até completar 20.';
       }
     } else if (result?.reason === 'save-failed') {
       this.status.textContent = 'Não foi possível salvar. Nenhuma carta foi consumida.';
@@ -171,7 +155,7 @@ export default class StatueExchangePanel {
       requiredCards: REQUIRED_CARDS, offeredCount: 0, remainingCards: REQUIRED_CARDS,
       availableCards: 0, completed: false
     };
-    this.progress.textContent = 'Selo: ' + state.offeredCount + ' / ' + state.requiredCards;
+    this.progress.textContent = 'PROGRESSO DO SELO  ·  ' + state.offeredCount + ' / ' + state.requiredCards;
     this.addButton.disabled = this.pending || state.remainingCards <= 0 || state.availableCards <= 0;
   }
 
