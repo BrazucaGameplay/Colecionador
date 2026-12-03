@@ -27,6 +27,8 @@ export const WAIFU_CATALOG = Object.freeze([
         description: 'Conversão de dano recebido em energia: 8% | Limite: 8 de energia por golpe',
         flavorDescription: 'Converte parte do dano recebido em energia, limitada a oito pontos por golpe.',
         combatEffect: Object.freeze({ type: 'damage-to-energy', ratio: 0.08, maxPerHit: 8 }),
+        trigger: 'damage-taken',
+        effects: Object.freeze([Object.freeze({ type: 'gain-energy', ratioOfDamage: 0.08, maxPerHit: 8 })]),
         statusSummary: 'Converte 8% do dano recebido em energia, limitado a 8 por golpe.'
       }),
       Object.freeze({
@@ -35,6 +37,8 @@ export const WAIFU_CATALOG = Object.freeze([
         description: 'Dano contra inimigos marcados: +12%',
         flavorDescription: 'A protagonista causa mais dano aos inimigos sob o Decreto da Ruína.',
         combatEffect: Object.freeze({ type: 'damage-vs-marked', bonus: 0.12 }),
+        trigger: 'always',
+        modifiers: Object.freeze([Object.freeze({ type: 'damage-modifier', mode: 'percent', value: 12, condition: Object.freeze({ targetHasStatus: 'hecathria-doom-mark' }) })]),
         statusSummary: '+12% de dano contra inimigos marcados pelo Decreto da Ruína.'
       }),
       Object.freeze({
@@ -43,6 +47,9 @@ export const WAIFU_CATALOG = Object.freeze([
         description: 'Dano: +4% por eliminação | Máximo: +20% | Duração: 6 s',
         flavorDescription: 'Cada inimigo eliminado amplia temporariamente o dano da protagonista; novas eliminações renovam a duração.',
         combatEffect: Object.freeze({ type: 'damage-per-kill', bonusPerStack: 0.04, maxStacks: 5, durationMs: 6000 }),
+        trigger: 'kill',
+        effects: Object.freeze([Object.freeze({ type: 'apply-status', target: 'self', status: 'hecathria-abyssal-inheritance', durationMs: 6000, stackOn: 'stack', maxStacks: 5, stacks: 1 })]),
+        modifiers: Object.freeze([Object.freeze({ type: 'damage-modifier', mode: 'percent', value: 4, perStack: true, stackTarget: 'caster', stackStatus: 'hecathria-abyssal-inheritance' })]),
         statusSummary: '+4% de dano por eliminação, até +20%, durante 6 segundos.'
       })
     ])
