@@ -1,3 +1,11 @@
+## 2.35.4 — Ajusta objetos e portal da Nova Ilha (03/12/2026)
+
+- Remove a instância extra da planta de mandíbulas destacada na referência, mantendo o asset e a instância original.
+- Aumenta o portal de pedra para a escala visual 1,1088, igual à configuração do portal da Ilha 2.
+- Aumenta e diferencia as alturas visuais das três instâncias de pedras (320, 240 e 360 unidades).
+- Atualiza a validação do layout para 13 instâncias.
+- Versão PATCH: 2.35.3 → 2.35.4.
+
 ## 2.35.3 — Adiciona objetos destacados e portal à Nova Ilha (03/12/2026)
 
 - Adiciona uma segunda instância da planta de mandíbulas, da planta com olho, da rocha com olhos e das ruínas marcadas na referência; mantém os dez assets distintos originais.
