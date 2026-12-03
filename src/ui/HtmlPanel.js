@@ -3,6 +3,7 @@ import { createPanelFrame } from './frames/PanelFrame.js';
 import { STAT_UPGRADES } from '../entities/Player.js';
 import { DERIVED_STAT_LABELS, PLAYER_ATTRIBUTES } from '../data/player/PlayerAttributeConfig.js';
 import { WAIFU_CATALOG, getIntimacyScaledValue } from '../data/waifus/catalog.js';
+import { getWaifuQualityMultiplier, scaleWaifuBaseValue, getWaifuQuality } from '../data/waifus/classification.js';
 import { createWaifuCardArt } from '../rendering/cards/WaifuCardLayers.js';
 import { ITEM_CATALOG } from '../data/items/catalog.js';
 import { createElement as element, getAssetUrl as asset } from './dom.js';
@@ -314,16 +315,19 @@ export default class HtmlPanel {
         name: acquisition.name || 'Waifu',
         quality: acquisition.quality || 'D',
         intimacyLevel,
+        instanceIds: [],
         quantity: 0
       };
       stack.quantity += 1;
+      stack.instanceIds.push(acquisition.instanceId);
       stacks.set(key, stack);
     }
     const cards = [...stacks.values()].map(stack => {
       const definition = WAIFU_CATALOG.find(item => item.id === stack.waifuId);
       return definition ? {
         ...definition,
-        id: `${stack.waifuId}:${stack.quality}`,
+        id: `${stack.waifuId}:${stack.quality}:${stack.intimacyLevel}`,
+        instanceIds: stack.instanceIds,
         category: 'waifu',
         quantity: stack.quantity,
         quality: stack.quality,
@@ -411,8 +415,12 @@ export default class HtmlPanel {
     }
     const details = element('div', 'html-game-ui__house-action-details');
     const intimacy = this.game.waifuIntimacy?.getProgress(slot.card.instanceId) || { level: 1 };
+    const qualityId = slot.card.quality || 'D';
+    const quality = getWaifuQuality(qualityId) || getWaifuQuality('D');
+    const qualityMultiplier = getWaifuQualityMultiplier(qualityId);
     const intimacyRow = element('div', 'html-game-ui__house-action-intimacy');
     intimacyRow.append(
+      element('span', 'html-game-ui__house-action-quality', quality.name + ' · +' + Math.round((qualityMultiplier - 1) * 100) + '%'),
       element('span', 'html-game-ui__house-action-quality', 'Intimidade Nv. ' + intimacy.level),
       imageButton('?', null, () => { this.houseMode = 'intimacy-info'; this.renderHouse(); this.updateBackButton(); }, 'html-game-ui__house-intimacy-help')
     );
@@ -434,27 +442,54 @@ export default class HtmlPanel {
       let activeSkill;
       if (ability.kind === 'area-mark') {
         const attack = Math.max(0, Number(this.game.player?.stats?.attack) || 0);
-        const perMark = attack * (Number(ability.damagePerMark) || 0);
+        const damagePerMark = scaleWaifuBaseValue(ability.damagePerMark, qualityId);
+        const perMark = attack * damagePerMark;
         const maxMarks = Math.max(1, Number(ability.maxMarks) || 1);
         activeSkill = appendSkill({ name: ability.name, description: ability.flavorDescription || ability.description });
         activeSkill.append(element('div', 'html-game-ui__house-action-skill-value',
-          'Explosão: ' + perMark.toFixed(1) + ' por marca · até ' + maxMarks + ' marcas (' + (perMark * maxMarks).toFixed(1) + ' no máximo)'));
+          'Explosão: ' + (damagePerMark * 100).toFixed(2) + '% do ataque por marca · ' +
+          perMark.toFixed(1) + ' por marca · até ' + maxMarks + ' marcas (' + (perMark * maxMarks).toFixed(1) + ' no máximo)'));
       } else {
-        const damage = getIntimacyScaledValue(ability.damage, ability.intimacyDamagePerLevel, intimacy.level);
-        activeSkill = appendSkill({ name: ability.name, description: ability.flavorDescription || ability.description,
-          statLabel: 'Dano', base: damage.base, bonus: '+' + damage.bonus });
+        const statKey = Number.isFinite(ability.damage) ? 'damage' :
+          Number.isFinite(ability.healPerSecond) ? 'healPerSecond' : null;
+        if (statKey) {
+          const base = scaleWaifuBaseValue(ability[statKey], qualityId);
+          const scaled = getIntimacyScaledValue(base, ability.intimacyDamagePerLevel, intimacy.level);
+          activeSkill = appendSkill({ name: ability.name, description: ability.flavorDescription || ability.description,
+            statLabel: statKey === 'healPerSecond' ? 'Cura por segundo' : 'Dano',
+            base: scaled.base, bonus: '+' + scaled.bonus });
+        } else {
+          activeSkill = appendSkill({ name: ability.name, description: ability.flavorDescription || ability.description });
+        }
       }
       activeSkill.append(element('div', 'html-game-ui__house-action-skill-meta',
         'Recarga: ' + (ability.cooldownMs / 1000) + ' s · Energia: ' + ability.energyCost));
     }
     for (const passive of definition?.passiveAbilities || []) {
       if (passive.combatEffect) {
+        const combat = passive.combatEffect;
         const item = appendSkill({ name: passive.name, description: passive.flavorDescription || passive.description });
-        item.append(element('div', 'html-game-ui__house-action-skill-meta', passive.statusSummary || passive.description));
+        let summary = passive.statusSummary || passive.description;
+        if (combat.type === 'damage-to-energy') {
+          summary = 'Conversão: ' + (scaleWaifuBaseValue(combat.ratio, qualityId) * 100).toFixed(2) +
+            '% do dano recebido · limite: ' + scaleWaifuBaseValue(combat.maxPerHit, qualityId) + ' de energia por golpe';
+        } else if (combat.type === 'damage-vs-marked') {
+          summary = 'Dano contra inimigos marcados: +' + (scaleWaifuBaseValue(combat.bonus, qualityId) * 100).toFixed(2) + '%';
+        } else if (combat.type === 'damage-per-kill') {
+          const perStack = scaleWaifuBaseValue(combat.bonusPerStack, qualityId);
+          const maximum = perStack * Math.max(1, Number(combat.maxStacks) || 1);
+          summary = 'Dano por eliminação: +' + (perStack * 100).toFixed(2) +
+            '% · máximo: +' + (maximum * 100).toFixed(2) +
+            '% · duração: ' + (Number(combat.durationMs) || 0) / 1000 + ' s';
+        }
+        item.append(element('div', 'html-game-ui__house-action-skill-meta', summary));
         continue;
       }
-      const effect = passive.effect || {}, scaled = getIntimacyScaledValue(effect.value, effect.intimacyPerLevel, intimacy.level);
-      appendSkill({ name: passive.name, description: passive.flavorDescription || passive.description, statLabel: passive.valueDescription || effect.stat, base: '+' + scaled.base, bonus: '+' + scaled.bonus });
+      const effect = passive.effect || {};
+      const base = scaleWaifuBaseValue(effect.value, qualityId);
+      const scaled = getIntimacyScaledValue(base, effect.intimacyPerLevel, intimacy.level);
+      appendSkill({ name: passive.name, description: passive.flavorDescription || passive.description,
+        statLabel: passive.valueDescription || effect.stat, base: '+' + scaled.base, bonus: '+' + scaled.bonus });
     }
     details.append(skills);
     summary.append(cardCell, details);

@@ -29,3 +29,11 @@ test('nome da carta combina automaticamente título da qualidade e espécie', ()
   assert.equal(getWaifuCardDisplayName('A', 'Slime'), 'Princesa Slime');
   assert.equal(getWaifuCardDisplayName('C', 'Slime'), 'Nobre Slime');
 });
+
+
+test('qualidade multiplica valores-base diretamente sobre Plebeia, sem acumular percentuais', () => {
+  assert.deepEqual(['D','C','B','A','S'].map(getWaifuQualityMultiplier), [1,1.1,1.12,1.15,1.2]);
+  assert.deepEqual(['D','C','B','A','S'].map(quality => scaleWaifuBaseValue(100, quality)), [100,110,112,115,120]);
+  assert.deepEqual(['D','C','B','A','S'].map(quality => scaleWaifuBaseValue(8, quality)), [8,8.8,8.96,9.2,9.6]);
+  assert.equal(scaleWaifuBaseValue(100, 'unknown'), 100);
+});

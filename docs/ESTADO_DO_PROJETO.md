@@ -2,16 +2,16 @@
 
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
-**Última versão publicada:** 2.33.14  
+**Última versão publicada:** 2.33.15  
 **Última versão confirmada no Android:** 2.27.0 (02/12/2026)  
-**Última alteração registrada:** 2.33.15 (Completa descrições gerais de Orca e Azrathia)  
+**Última alteração registrada:** 2.33.16 (Aplica qualidade nos valores-base da Jaula)  
 **Atualizado em:** 03/12/2026 — `AbilityRuntime` controla slots, alvos, custo de energia e recarga; os quatro efeitos ativos são executados por handlers próprios. O Bestiário de monstros, Boss e waifus exibe descrições enciclopédicas separadas dos valores de combate; a galeria de waifus ativa explicitamente esse modo de apresentação.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
 ## Classificação das cartas
 
-- **Implementado no catálogo:** raridades Comum, Incomum, Raro, Épico e Lendário; qualidades de waifu Plebeia, Nobre, Dama, Princesa e Rainha. Raridade é fixa por carta; qualidade é sorteada por aquisição. D/C/B/A/S permanecem somente como identificadores internos legados das qualidades.
+- **Implementado no catálogo:** raridades Comum, Incomum, Raro, Épico e Lendário; qualidades de waifu Plebeia, Nobre, Dama, Princesa e Rainha. Raridade é fixa por carta; qualidade é sorteada por aquisição. D/C/B/A/S identificam as qualidades Plebeia, Nobre, Dama, Princesa e Rainha. Na Jaula, os valores-base usam multiplicadores diretos sobre Plebeia: 100%, 110%, 112%, 115% e 120%; raridade não altera esses valores.
 - **Implementado:** Slime e Orc estão como Comum; Orca como Incomum; Azrathia como Épico; Hécathria como Lendário; Donzela Slime como waifu Comum.
 - **Implementado:** cartas de monstros e Boss são exibidas sem molduras CSS ou caixas retangulares externas. Os nomes dos monstros usam a mesma inscrição interna das cartas de waifu, na faixa já existente da própria arte. A raridade permanece definida no catálogo; as artes são exibidas integralmente. Waifus mantêm a moldura incorporada à arte final.
 

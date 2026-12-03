@@ -15,3 +15,23 @@ export function getWaifuCardDisplayName(qualityId, speciesName) {
   const title = getWaifuQuality(qualityId)?.name || 'Waifu';
   return title + ' ' + species;
 }
+
+
+/** Multiplicador dos valores-base da carta; raridade não participa do cálculo. */
+export const WAIFU_QUALITY_MULTIPLIERS = Object.freeze({
+  D: 1,
+  C: 1.10,
+  B: 1.12,
+  A: 1.15,
+  S: 1.20
+});
+
+export function getWaifuQualityMultiplier(qualityId) {
+  return WAIFU_QUALITY_MULTIPLIERS[qualityId] ?? WAIFU_QUALITY_MULTIPLIERS.D;
+}
+
+export function scaleWaifuBaseValue(value, qualityId) {
+  const base = Number(value);
+  if (!Number.isFinite(base)) return 0;
+  return Number((base * getWaifuQualityMultiplier(qualityId)).toFixed(2));
+}
