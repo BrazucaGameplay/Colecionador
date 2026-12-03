@@ -1,3 +1,12 @@
+## 2.35.14 — Define alcance de ataque de 10 metros para o Goblin (03/12/2026)
+
+- Confirma a escala do mundo em 75 unidades por metro: o alcance de 2 metros do jogador permanece em 150 unidades.
+- Define alcance de ataque de 10 metros (750 unidades) para o Goblin.
+- A IA passa a considerar o alcance de ataque configurado por espécie para entrar em combate; monstros sem configuração específica mantêm o alcance padrão de 2 metros.
+- O resolvedor aplica o mesmo alcance específico ao ataque efetivo do monstro.
+- Registra a validação Android da versão 2.35.13 informada pelo usuário.
+- Versão PATCH: 2.35.13 → 2.35.14.
+
 ## 2.35.13 — Corrige as animações direcionais do Orc (03/12/2026)
 
 - Corrige o renderer para usar a textura única dos spritesheets 4-way do Orc e selecionar a linha correspondente à direção.

@@ -141,6 +141,7 @@ export const MONSTER_DEFINITIONS = Object.freeze({
       cardAsset: 'assets/cards/monsters/goblin/goblin.jpg'
     }),
     collision: Object.freeze({ radius: 22 }),
+    attackRangeMeters: 10,
     deathDurationMs: 1000,
     visual: Object.freeze({
       enabled: true,

@@ -1,5 +1,6 @@
 import {
   PLAYER_ATTACK_RANGE_WORLD_UNITS,
+  WORLD_UNITS_PER_METER,
   MONSTER_PURSUIT_DISTANCE_WORLD_UNITS,
   MONSTER_IDLE_DISTANCE_WORLD_UNITS,
   MONSTER_ACTIVATION_DISTANCE_WORLD_UNITS
@@ -20,7 +21,10 @@ export function getMonsterBehaviorMode(player, monster) {
   const dx = monster.x - player.x;
   const dy = monster.y - player.y;
   const distanceSquared = dx * dx + dy * dy;
-  if (distanceSquared <= PLAYER_ATTACK_RANGE_SQUARED) return 'combat';
+  const attackRange = Number.isFinite(monster.definition?.attackRangeMeters)
+    ? Math.max(0, monster.definition.attackRangeMeters) * WORLD_UNITS_PER_METER
+    : PLAYER_ATTACK_RANGE_WORLD_UNITS;
+  if (distanceSquared <= attackRange * attackRange) return 'combat';
   if (distanceSquared <= MONSTER_PURSUIT_DISTANCE_SQUARED) return 'pursuit';
   if (distanceSquared <= MONSTER_IDLE_DISTANCE_SQUARED) return 'idle';
   if (distanceSquared <= MONSTER_ACTIVATION_DISTANCE_SQUARED) return 'visual';
