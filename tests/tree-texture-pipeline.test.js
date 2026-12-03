@@ -34,7 +34,7 @@ test('árvores usam mipmaps com seleção do nível mais próximo e restauram o 
     }
   };
   const renderer = {
-    gl: { LINEAR_MIPMAP_LINEAR: 9987, LINEAR_MIPMAP_NEAREST: 9985 },
+    gl: { LINEAR: 9729, LINEAR_MIPMAP_LINEAR: 9987, LINEAR_MIPMAP_NEAREST: 9985 },
     mipmapFilter: previousMipmaps
   };
   const source = { width: 256, height: 256 };

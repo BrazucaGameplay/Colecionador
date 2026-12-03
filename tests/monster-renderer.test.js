@@ -21,7 +21,7 @@ test('slime exibe a imagem estática de morte e respeita a visibilidade da câme
   const sprite = createSprite();
   const scene = {
     textures: { exists: () => true },
-    add: { image: () => sprite }
+    add: { sprite: () => sprite, image: () => sprite }
   };
   const monster = { x: 120, y: 240 };
   const renderer = new MonsterRenderer(scene, monster, MONSTER_DEFINITIONS.slime);

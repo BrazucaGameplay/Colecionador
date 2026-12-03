@@ -16,6 +16,7 @@ function createRendererHarness() {
   const scene = {
     textures: { exists: () => true },
     add: {
+      sprite() { created.images++; return makeObject(); },
       image() { created.images++; return makeObject(); },
       ellipse(x, y, width, height) {
         created.ellipses++;

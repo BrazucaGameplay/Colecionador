@@ -17,6 +17,8 @@ test('retorno após arraste interpola até o sprite sem salto de câmera', () =>
   const camera = makeCamera();
   const resizeHandlers = new Map();
   const scene = {
+    game: { events: { on() {}, off() {} } },
+    scale: { width: 400, height: 300 },
     cameras: { main: camera },
     scale: {
       on(event, callback, context) { resizeHandlers.set(event, { callback, context }); },
