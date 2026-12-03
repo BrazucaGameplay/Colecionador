@@ -1,3 +1,12 @@
+## 2.35.7 — Adiciona editor de posicionamento da Nova Ilha (03/12/2026)
+
+- Reintroduz o editor temporário de layout por toque, agora exclusivo da Nova Ilha (`?layoutEditor=1`).
+- Permite selecionar e arrastar individualmente as 15 estruturas e o portal, com atualização da profundidade visual conforme a coordenada Y.
+- Exibe e copia em um único bloco as coordenadas X/Y de todas as instâncias, identificadas por seus IDs estáveis.
+- Guarda rascunho no armazenamento local do aparelho; não altera o catálogo, o layout publicado nem o save do jogador.
+- Mantém o arraste da câmera em áreas vazias e bloqueia comandos de movimento do personagem enquanto o editor está ativo.
+- Versão PATCH: 2.35.6 → 2.35.7.
+
 ## 2.35.6 — Remove a armadilha e duplica os quatro objetos destacados da Nova Ilha (03/12/2026)
 
 - Remove a armadilha de boca (rock3) do layout, do carregamento de estruturas e do repositório de assets da Nova Ilha.

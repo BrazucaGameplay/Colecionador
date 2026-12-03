@@ -12,6 +12,7 @@ import { getIslandDefinition } from '../world/islands/IslandCatalog.js';
 import WorldTransition from '../world/transitions/WorldTransition.js';
 import { SAVE_KEY } from '../core/config/index.js';
 import WorldBootstrap from '../world/WorldBootstrap.js';
+import IslandLayoutEditor from '../world/IslandLayoutEditor.js';
 import CameraController from '../systems/camera/CameraController.js';
 import SaveManager from '../systems/persistence/SaveManager.js';
 import DebouncedSaveScheduler from '../systems/persistence/DebouncedSaveScheduler.js';
@@ -245,6 +246,10 @@ export default class Game extends Phaser.Scene {
 
     this.cameraController = new CameraController(this);
     this.camera = this.cameraController.initialize(this.characterRenderer.sprite);
+
+    if (this.activeIslandId === 'island-03' && new URLSearchParams(window.location.search).get('layoutEditor') === '1') {
+      this.layoutEditor = new IslandLayoutEditor(this);
+    }
 
     this.gameSystemsBootstrap = new GameSystemsBootstrap(this);
     this.gameSystemsBootstrap.initialize({
@@ -524,6 +529,8 @@ export default class Game extends Phaser.Scene {
 
     if (this.scene.isActive('GameUI')) this.scene.stop('GameUI');
     this.anims?.remove('hecathria-decree-vfx');
+    this.layoutEditor?.destroy();
+    this.layoutEditor = null;
     this.cameraController?.destroy();
     this.cameraController = null;
     this.camera = null;

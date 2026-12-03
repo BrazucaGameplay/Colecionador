@@ -178,10 +178,12 @@ export default class GameSystemsBootstrap {
       getMinZoom: () => cameraController.getMinimumZoom(),
       maxZoom: cameraController.getMaximumZoom(),
       clampCamera: () => cameraController.clampToWorld(),
-      isUiPointer: (x, y) => scene.uiScene?.isUiPointer(x, y) ||
+      gestureOverride: scene.layoutEditor || null,
+      isUiPointer: (x, y) => scene.layoutEditor?.isUiPointer(x, y) || scene.uiScene?.isUiPointer(x, y) ||
         scene.performanceMonitor?.containsScreenPoint(x, y) || false,
       onPan: () => cameraController.handleManualPan(),
       onTap: (screenX, screenY) => {
+        if (scene.layoutEditor?.enabled) return;
         const point = cameraController.getWorldPoint(screenX, screenY);
         if (scene.tryInteractWithIslandHub?.(point.x, point.y)) return;
         if (scene.tryInteractWithStatueExchange?.(point.x, point.y)) return;
