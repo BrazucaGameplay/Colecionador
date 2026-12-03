@@ -1,3 +1,9 @@
+## 2.32.14 — Alinha as ações das cartas equipadas
+
+- Alinha o topo das três cartas do Perfil, evitando que o botão de habilidade extra desloque verticalmente a carta que o contém.
+- Mantém os botões REMOVER, DETALHES e o controle de habilidade abaixo da arte.
+- Versão PATCH: 2.32.13 → 2.32.14.
+
 ## 2.32.13 — Organiza os detalhes das habilidades no Perfil
 
 - Substitui as descrições comprimidas sob cada carta por um botão **DETALHES**.

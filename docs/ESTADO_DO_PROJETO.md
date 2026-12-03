@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Branch de referência:** `main`  
-**Versão desta branch:** 2.32.13 (Detalhes das habilidades no Perfil)  
-**Atualizado em:** 02/12/2026 — Ícone e efeito visual da Regeneração Ogrina integrados.
+**Versão desta branch:** 2.32.14 (Alinhamento das ações das waifus equipadas)  
+**Atualizado em:** 02/12/2026 — Alinhamento dos controles das waifus equipadas corrigido.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -105,7 +105,7 @@
 - **Implementado:** Perfil com páginas Personagem, Status e Equipamento de Cartas; seleção de carta adquirida pelo Bestiário. O Bestiário possui tela inicial com categorias Monstros, Boss e Waifus; a carta do Sentinela Caído está conectada ao Boss já ativo na Ilha 2, com descrição no verso e gesto compartilhado de virar a carta. A enciclopédia de Waifus lista o catálogo completo, independentemente das aquisições.
 - **Implementado:** as faixas de inscrição das cartas exibem somente o nome. Na Jaula, a qualidade da instância aparece antes do nome (Plebeia, Nobre, Dama, Princesa ou Rainha); a carta Slime permanece na coleção e no Bestiário, sem o prefixo “Donzela”. O nível de intimidade não é impresso na carta; sua nova apresentação será definida em alteração posterior.
 - **Implementado na 2.22.2:** botões da HUD com moldura circular metálica, ícones específicos por habilidade e indicador de recarga em aro; Gosma Azul usa ícone vetorial próprio em vez do retrato da carta. Autoataque exibe somente o ícone vetorial de espadas com animação CSS, sem números ou letras; a recarga permanece no aro circular. Validação visual Android pendente.
-- **Implementado na 2.32.13:** no Perfil → Equipamento de Cartas, cada carta equipada apresenta os botões `REMOVER` e `DETALHES` abaixo da arte. `DETALHES` abre uma área de largura integral com habilidade ativa e passivas, descrições legíveis e rolagem própria; `VOLTAR` retorna às três cartas. O controle da Transformação Slime permanece separado. A validação visual e tátil desta alteração no Android está pendente.
+- **Implementado na 2.32.13:** no Perfil → Equipamento de Cartas, cada carta equipada apresenta os botões `REMOVER` e `DETALHES` abaixo da arte. `DETALHES` abre uma área de largura integral com habilidade ativa e passivas, descrições legíveis e rolagem própria; `VOLTAR` retorna às três cartas. O controle da Transformação Slime permanece separado. A validação visual e tátil desta alteração no Android está pendente. **Corrigido na 2.32.14:** as três cartas passam a alinhar pelo topo; o controle adicional de habilidade não desloca verticalmente apenas a carta que o contém. Validação visual Android pendente.
 - **Implementado:** o botão mantém o mesmo elemento e listener durante as atualizações periódicas da HUD; texto curto (`LIGADO`/`DESLIGADO`), estado acessível e bloqueio por morte são atualizados sem desmontá-lo.
 - **Validado pelo usuário no Android:** aplicação e remoção das passivas da carta ao equipar/desequipar (aprovação comunicada em 29/11/2026).
 
