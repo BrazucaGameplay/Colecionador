@@ -1,3 +1,10 @@
+## 2.32.17 — Corrige os status de Hécathria na Casa
+
+- Exibe o dano do Decreto da Ruína a partir do ataque atual, do percentual por marca e do limite de acúmulos, em vez de apresentar dano zero.
+- Exibe Pacto Infernal, Marca da Condenação e Herança Abissal como efeitos condicionais, com seus percentuais, limites e duração.
+- Centraliza os parâmetros desses efeitos no catálogo e faz o combate consumir os mesmos valores.
+- Versão PATCH: 2.32.16 → 2.32.17.
+
 ## 2.32.15 — Renomeia Ogra para Orca e ajusta sua origem de drop
 
 - Renomeia a carta Ogra para Orca, atualizando seu identificador e os nomes internos da habilidade e das passivas, sem alterar seus efeitos ou a arte existente.

@@ -24,6 +24,7 @@ import ItemInventoryManager from '../systems/items/ItemInventoryManager.js';
 import { getItemDefinition } from '../data/items/catalog.js';
 import AudioManager from '../systems/audio/AudioManager.js';
 import { COMBAT_EVENTS } from '../systems/combat/CombatEventPipeline.js';
+import { getWaifuDefinition } from '../data/waifus/catalog.js';
 
 const HECATHRIA_QUALITY_WEIGHTS = Object.freeze([
   Object.freeze({ quality: 'S', weight: 1 }),
@@ -516,17 +517,23 @@ export default class Game extends Phaser.Scene {
 
     unsubscribe.push(pipeline.on(COMBAT_EVENTS.BEFORE_DAMAGE, event => {
       if (!this.isHecathriaEquipped() || event.source !== this.player) return;
+      const passives = getWaifuDefinition('hecathria')?.passiveAbilities || [];
       const marked = event.target?.statusEffects?.has('hecathria-doom-mark') === true;
       const inheritance = this.player?.statusEffects?.get('hecathria-abyssal-inheritance');
-      const stacks = Math.max(0, Math.min(5, Number(inheritance?.metadata?.stacks) || 0));
-      const bonus = (marked ? 0.12 : 0) + stacks * 0.04;
+      const stackEffect = passives.find(item => item.combatEffect?.type === 'damage-per-kill')?.combatEffect;
+      const markedBonus = passives.find(item => item.combatEffect?.type === 'damage-vs-marked')?.combatEffect?.bonus || 0;
+      const stacks = Math.max(0, Math.min(stackEffect?.maxStacks || 0, Number(inheritance?.metadata?.stacks) || 0));
+      const bonus = (marked ? markedBonus : 0) + stacks * (stackEffect?.bonusPerStack || 0);
       if (bonus > 0) event.amount *= 1 + bonus;
     }));
 
     unsubscribe.push(pipeline.on(COMBAT_EVENTS.DAMAGE_APPLIED, event => {
       if (!this.isHecathriaEquipped()) return;
       if (event.target === this.player && event.source !== this.player) {
-        this.effectRuntime?.restoreEnergy(this.player, Math.min(8, Math.max(0, event.applied) * 0.08));
+        const pact = getWaifuDefinition('hecathria')?.passiveAbilities
+          ?.find(item => item.combatEffect?.type === 'damage-to-energy')?.combatEffect;
+        if (pact) this.effectRuntime?.restoreEnergy(this.player,
+          Math.min(pact.maxPerHit, Math.max(0, event.applied) * pact.ratio));
         return;
       }
       if (event.source !== this.player || !event.target?.alive) return;
@@ -536,11 +543,14 @@ export default class Game extends Phaser.Scene {
 
     unsubscribe.push(pipeline.on(COMBAT_EVENTS.ACTOR_KILLED, event => {
       if (!this.isHecathriaEquipped() || event.source !== this.player || !this.effectRuntime) return;
+      const inheritance = getWaifuDefinition('hecathria')?.passiveAbilities
+        ?.find(item => item.combatEffect?.type === 'damage-per-kill')?.combatEffect;
+      if (!inheritance) return;
       const previous = this.player?.statusEffects?.get('hecathria-abyssal-inheritance');
-      const stacks = Math.min(5, (Number(previous?.metadata?.stacks) || 0) + 1);
+      const stacks = Math.min(inheritance.maxStacks, (Number(previous?.metadata?.stacks) || 0) + 1);
       this.effectRuntime.applyStatus(this.player, {
         id: 'hecathria-abyssal-inheritance',
-        durationMs: 6000,
+        durationMs: inheritance.durationMs,
         now: event.now,
         metadata: { stacks }
       });

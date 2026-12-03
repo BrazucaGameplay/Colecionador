@@ -26,21 +26,24 @@ export const WAIFU_CATALOG = Object.freeze([
         name: 'Pacto Infernal',
         description: 'Conversão de dano recebido em energia: 8% | Limite: 8 de energia por golpe',
         flavorDescription: 'Converte parte do dano recebido em energia, limitada a oito pontos por golpe.',
-        effect: Object.freeze({ stat: 'energyRegen', mode: 'flat', value: 0 })
+        combatEffect: Object.freeze({ type: 'damage-to-energy', ratio: 0.08, maxPerHit: 8 }),
+        statusSummary: 'Converte 8% do dano recebido em energia, limitado a 8 por golpe.'
       }),
       Object.freeze({
         id: 'hecathria-marca-da-condenacao',
         name: 'Marca da Condenação',
         description: 'Dano contra inimigos marcados: +12%',
         flavorDescription: 'A protagonista causa mais dano aos inimigos sob o Decreto da Ruína.',
-        effect: Object.freeze({ stat: 'attack', mode: 'percent', value: 0 })
+        combatEffect: Object.freeze({ type: 'damage-vs-marked', bonus: 0.12 }),
+        statusSummary: '+12% de dano contra inimigos marcados pelo Decreto da Ruína.'
       }),
       Object.freeze({
         id: 'hecathria-heranca-abissal',
         name: 'Herança Abissal',
         description: 'Dano: +4% por eliminação | Máximo: +20% | Duração: 6 s',
         flavorDescription: 'Cada inimigo eliminado amplia temporariamente o dano da protagonista; novas eliminações renovam a duração.',
-        effect: Object.freeze({ stat: 'attack', mode: 'percent', value: 0 })
+        combatEffect: Object.freeze({ type: 'damage-per-kill', bonusPerStack: 0.04, maxStacks: 5, durationMs: 6000 }),
+        statusSummary: '+4% de dano por eliminação, até +20%, durante 6 segundos.'
       })
     ])
   }),

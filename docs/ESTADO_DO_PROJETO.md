@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Versão publicada anteriormente:** 2.32.14  
-**Última alteração registrada:** 2.32.16 (Pilhamento de cartas idênticas na seleção da Casa)  
-**Atualizado em:** 03/12/2026 — Renomeia Ogra para Orca e altera sua origem de drop.
+**Última alteração registrada:** 2.32.17 (Correção dos status de Hécathria na Casa)  
+**Atualizado em:** 02/12/2026 — Alinha os parâmetros de combate de Hécathria à exibição dos status na Casa.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -17,6 +17,7 @@
 ## 1. Produto e plataforma
 
 - **Implementado:** RPG de ação 2D com Phaser 4, JavaScript ES Modules e Vite.
+- **Implementado no catálogo e combate:** Hécathria possui parâmetros centralizados para conversão de dano recebido em energia, bônus contra inimigos marcados e bônus temporário por eliminações; a Casa apresenta esses efeitos como condicionais e calcula a explosão do Decreto da Ruína pelo ataque atual.
 - **Implementado:** aplicação web/PWA configurada para GitHub Pages.
 - **Implementado, aguardando validação final no Android:** o canvas mantém o buffer físico limitado a DPR 2, enquanto gameplay, HUD e gestos usam coordenadas lógicas em pixels CSS. `CameraController` concentra a tradução entre o viewport físico exigido pelo renderizador Phaser e a API lógica entregue à entrada; a câmera de tela ancora o zoom no canto superior esquerdo, sem compensação manual de scroll. `CanvasResolutionController` é o único proprietário dos eventos de redimensionamento e publica dimensões lógicas e proporção física para as cenas. Em DPR 2, o custo de preenchimento do canvas pode chegar a aproximadamente quatro vezes o número de pixels.
 - **Parcial:** Capacitor 8 está declarado e preparado para empacotamento Android.

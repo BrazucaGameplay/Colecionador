@@ -423,11 +423,29 @@ export default class HtmlPanel {
       return item;
     };
     if (definition?.activeAbility) {
-      const ability = definition.activeAbility, damage = getIntimacyScaledValue(ability.damage, ability.intimacyDamagePerLevel, intimacy.level);
-      const activeSkill = appendSkill({ name: ability.name, description: ability.flavorDescription || ability.description, statLabel: 'Dano', base: damage.base, bonus: '+' + damage.bonus });
-      activeSkill.append(element('div', 'html-game-ui__house-action-skill-meta', 'Recarga: ' + (ability.cooldownMs / 1000) + ' s · Energia: ' + ability.energyCost));
+      const ability = definition.activeAbility;
+      let activeSkill;
+      if (ability.kind === 'area-mark') {
+        const attack = Math.max(0, Number(this.game.player?.stats?.attack) || 0);
+        const perMark = attack * (Number(ability.damagePerMark) || 0);
+        const maxMarks = Math.max(1, Number(ability.maxMarks) || 1);
+        activeSkill = appendSkill({ name: ability.name, description: ability.flavorDescription || ability.description });
+        activeSkill.append(element('div', 'html-game-ui__house-action-skill-value',
+          'Explosão: ' + perMark.toFixed(1) + ' por marca · até ' + maxMarks + ' marcas (' + (perMark * maxMarks).toFixed(1) + ' no máximo)'));
+      } else {
+        const damage = getIntimacyScaledValue(ability.damage, ability.intimacyDamagePerLevel, intimacy.level);
+        activeSkill = appendSkill({ name: ability.name, description: ability.flavorDescription || ability.description,
+          statLabel: 'Dano', base: damage.base, bonus: '+' + damage.bonus });
+      }
+      activeSkill.append(element('div', 'html-game-ui__house-action-skill-meta',
+        'Recarga: ' + (ability.cooldownMs / 1000) + ' s · Energia: ' + ability.energyCost));
     }
     for (const passive of definition?.passiveAbilities || []) {
+      if (passive.combatEffect) {
+        const item = appendSkill({ name: passive.name, description: passive.flavorDescription || passive.description });
+        item.append(element('div', 'html-game-ui__house-action-skill-meta', passive.statusSummary || passive.description));
+        continue;
+      }
       const effect = passive.effect || {}, scaled = getIntimacyScaledValue(effect.value, effect.intimacyPerLevel, intimacy.level);
       appendSkill({ name: passive.name, description: passive.flavorDescription || passive.description, statLabel: passive.valueDescription || effect.stat, base: '+' + scaled.base, bonus: '+' + scaled.bonus });
     }
