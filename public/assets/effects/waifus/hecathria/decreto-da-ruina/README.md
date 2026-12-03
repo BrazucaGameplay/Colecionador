@@ -1,18 +1,19 @@
 # VFX — Decreto da Ruína (Hécathria)
 
-## Efeito selecionado
+## Efeito integrado
 
-**Protective Blessing**, da coleção *Golden Cross Novice Priestess* (Elie Automata).
+**Death Aura — Plague Doctor**, sequência direcional sul da coleção Elie Automata.
 
-Foram selecionados os quadros originais 011 e 012, nos quais o círculo rúnico dourado já está formado. O loop mantém a composição circular ao redor da protagonista, com pulsação discreta e sem a entrada/dissipação da sequência completa.
+A sequência foi recolorida para a identidade abissal da Hécathria: roxo profundo, violeta e acentos carmesim. Os 25 quadros mantêm a composição original, a transparência e as dimensões de 256 × 256 px.
 
-- Arquivos usados: `frame_000.png` e `frame_001.png`
-- Origem: `Protective_Blessing/frame_011.png` e `Protective_Blessing/frame_012.png`
-- Dimensão original preservada: 256 × 256 px, PNG RGBA.
-- Reprodução: loop contínuo a 2 quadros por segundo, acompanhado da protagonista durante os 8 segundos do Decreto da Ruína.
-- Escala visual: 900 unidades, compatível com a área de 400 unidades de raio.
+- Arquivos: `frame_000.png` a `frame_024.png`
+- Origem: `plague-doctor/VFX/Death_Aura/south/`
+- Formato: PNG RGBA, 256 × 256 px.
+- Reprodução: loop contínuo a 12 quadros por segundo.
+- Duração em jogo: 8 segundos, acompanhando a protagonista durante o Decreto da Ruína.
+- Escala visual: 900 unidades, conforme o efeito da habilidade.
 
-Os arquivos foram copiados sem redimensionamento ou recompressão.
+Os arquivos originais da coleção não são modificados; esta pasta contém a versão recolorida usada pelo jogo.
 
 ## Licença e crédito
 

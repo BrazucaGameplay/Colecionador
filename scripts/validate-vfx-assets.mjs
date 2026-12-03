@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 
 const root = 'public/assets/effects/waifus/hecathria/decreto-da-ruina/';
 const signature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
-for (let frame = 0; frame < 2; frame++) {
+for (let frame = 0; frame < 25; frame++) {
   const index = String(frame).padStart(3, '0');
   const path = root + 'frame_' + index + '.png';
   const buffer = await readFile(path);
@@ -12,7 +12,7 @@ for (let frame = 0; frame < 2; frame++) {
     throw new Error('Quadro VFX deve ser PNG RGBA 256 × 256: ' + path);
   }
 }
-console.log('Animação VFX do Decreto da Ruína válida (2 PNG RGBA de 256 × 256).');
+console.log('Animação VFX do Decreto da Ruína válida (25 PNG RGBA de 256 × 256).');
 
 const azrathiaRoot = 'public/assets/effects/waifus/azrathia/seismic-fist-impact/';
 for (let frame = 0; frame < 12; frame++) {
