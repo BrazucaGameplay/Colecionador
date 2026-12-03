@@ -1,8 +1,25 @@
+import damage from './effects/damage.js';
+import heal from './effects/heal.js';
+import stun from './effects/stun.js';
+import gainEnergy from './effects/gain-energy.js';
+import modifyStat from './effects/modify-stat.js';
+import damageModifier from './effects/damage-modifier.js';
+import applyStatus from './effects/apply-status.js';
+import projectile from './effects/projectile.js';
+
 /** Registro de executores de efeitos declarativos. */
 export default class EffectRegistry {
   constructor() {
     this.handlers = new Map();
     this.destroyed = false;
+    this.register('damage', damage);
+    this.register('heal', heal);
+    this.register('stun', stun);
+    this.register('gain-energy', gainEnergy);
+    this.register('modify-stat', modifyStat);
+    this.register('damage-modifier', damageModifier);
+    this.register('apply-status', applyStatus);
+    this.register('projectile', projectile);
   }
 
   register(type, handler) {
