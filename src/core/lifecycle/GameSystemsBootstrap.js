@@ -81,7 +81,7 @@ export default class GameSystemsBootstrap {
           apply: (target, amount, context) => {
             const manager = target?.isBoss ? bossManager : monsterManager;
             if (!manager || !target?.id) return false;
-            return manager.damage(target.id, amount, context.now, context.caster?.stats?.penetration) !== false;
+            return manager.damage(target.id, amount, context.now, context.caster?.stats?.penetration, { allowDormant: context.periodic === true }) !== false;
           }
         },
         status: scene.statusSystem,

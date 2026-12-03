@@ -29,7 +29,7 @@ export default function damageOverTime(context, params) {
       onTick: (entity, elapsedTicks, tickNow) => {
         if (!entity.alive) return;
         damage.apply(entity, value * elapsedTicks, {
-          ...context, target: entity, now: tickNow, damageType: 'skill'
+          ...context, target: entity, now: tickNow, damageType: 'skill', periodic: true
         });
       }
     });
