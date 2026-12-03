@@ -5,7 +5,7 @@ export const ISLAND_03_CONFIG = Object.freeze({
   name: 'Nova Ilha',
   world: Object.freeze({ width: 3072, height: 3072 }),
   shape: Object.freeze({ centerX: 1536, centerY: 1536, coreRadius: 1050, baseRadius: 1480, inset: 24 }),
-  assetVersion: '20261203-island-03-v3-extra-decor-portal',
+  assetVersion: '20261203-island-03-v4-portal-scale-rock-variation',
   assets: Object.freeze({
     terrain: Object.freeze({
       key: 'island-03-terrain',
@@ -46,7 +46,7 @@ export const ISLAND_03_CONFIG = Object.freeze({
       radiusY: 300,
       activationRange: 360,
       approach: Object.freeze({ x: 1536, y: 720 }),
-      visualScale: 0.85
+      visualScale: 1.1088
     })
   })
 });
