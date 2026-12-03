@@ -4,7 +4,7 @@ const migrations = {
   0(data) {
     if (Object.hasOwn(data, 'activeWaifuAbilityIds')) delete data.activeWaifuAbilityIds;
     data.schemaVersion = 1;
-    return { data, changed: true || changed };
+    return { data, changed: true };
   }
 };
 
