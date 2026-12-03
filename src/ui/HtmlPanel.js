@@ -83,7 +83,7 @@ export default class HtmlPanel {
   }
 
   buildMenu() {
-    const entries = [['Bestiário','bestiary'],['Jaula','waifus'],['Inventário','inventory'],['Casa','house']];
+    const entries = [['Bestiário','bestiary'],['Jaula','waifus'],['Inventário','inventory'],['Casa','house'],['Ilhas','islands']];
     const grid = element('div', 'html-game-ui__menu-grid');
     for (const [label, key] of entries) {
       grid.append(imageButton(label, UI.button400, () => this.owner.openPanel(key)));

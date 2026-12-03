@@ -1,3 +1,10 @@
+## 2.35.1 — Corrige o acesso ao seletor de ilhas no menu (03/12/2026)
+
+- Adiciona a opção “Ilhas” ao menu HTML ativo, permitindo abrir o seletor e retornar a outros destinos a partir da Nova Ilha.
+- Ajusta a grade do menu para três linhas e preserva área de toque mínima de 44 px para os cinco destinos.
+- Restaura `MenuPanel.js`, que não é utilizado pelo fluxo HTML atual.
+- Versão PATCH: 2.35.0 → 2.35.1.
+
 ## 2.35.0 — Disponibiliza a terceira ilha para exploração (03/12/2026)
 
 - Cadastra a Nova Ilha (`island-03`) com o terreno WebP RGBA de 3072 × 3072 enviado para `public/assets/world/islands/island-03/ilha_pantano_sem_arvores_3072x3072_q95.webp`.

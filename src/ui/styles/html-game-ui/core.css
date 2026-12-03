@@ -156,17 +156,22 @@
 .html-game-ui__button:disabled { opacity: .48; cursor: default; }
 .html-game-ui__panel--menu .html-game-ui__menu-grid {
   position: absolute;
-  left: 14%;
-  right: 14%;
-  top: 31%;
-  height: 33%;
+  left: 10%;
+  right: 10%;
+  top: 12%;
+  height: 66%;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-rows: repeat(2, minmax(0, 1fr));
-  gap: 6% 7%;
+  grid-template-rows: repeat(3, minmax(44px, 1fr));
+  gap: 3% 6%;
 }
 .html-game-ui__panel--menu .html-game-ui__menu-grid .html-game-ui__button {
   font-size: clamp(11px, 3.4vw, 17px);
+}
+.html-game-ui__panel--menu .html-game-ui__menu-grid .html-game-ui__button:nth-child(5) {
+  grid-column: 1 / -1;
+  width: 48%;
+  justify-self: center;
 }
 .html-game-ui__panel--menu .html-game-ui__fps-button {
   position: absolute;
