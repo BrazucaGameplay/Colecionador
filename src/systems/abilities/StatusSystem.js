@@ -24,7 +24,7 @@ export default class StatusSystem {
 
   apply(entity, statusId, options = {}) {
     if (this.destroyed || !entity || !statusId) return null;
-    const definition = this.definitions[statusId];
+    const definition = this.definitions[statusId] || (Number.isFinite(Number(options.durationMs)) ? {} : null);
     if (!definition) return null;
     entity.statusEffects ||= new Map();
     const now = Number(options.now) || 0;
