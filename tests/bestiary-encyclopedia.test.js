@@ -141,3 +141,26 @@ test('Bestiário apresenta descrições gerais de Orca e Azrathia sem função T
     dom.restore();
   }
 });
+
+
+test('Jaula exibe descrição e efeitos das passivas da Hécathria sem campos vazios', () => {
+  const dom = installFakeDom();
+  let gallery;
+  try {
+    const host = dom.document.createElement('div');
+    dom.root.append(host);
+    const hecathria = WAIFU_CATALOG.find(card => card.id === 'hecathria');
+    gallery = new CardGallery(host, {
+      entries: [{ ...hecathria, category: 'waifu' }], category: 'waifus', waifuPresentation: 'collection'
+    });
+    const back = openCard(host);
+    const text = back.textContent;
+    assert.ok(text.includes(hecathria.description));
+    for (const passive of hecathria.passiveAbilities) assert.ok(text.includes(passive.valueDescription || passive.statusSummary || passive.description));
+    assert.ok(text.includes(hecathria.activeAbility.flavorDescription));
+    assert.ok(text.includes(hecathria.activeAbility.description));
+  } finally {
+    gallery?.destroy();
+    dom.restore();
+  }
+});
