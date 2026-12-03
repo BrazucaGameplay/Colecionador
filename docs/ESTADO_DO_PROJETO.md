@@ -4,7 +4,7 @@
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Última versão publicada:** 2.33.15  
 **Última versão confirmada no Android:** 2.27.0 (02/12/2026)  
-**Última alteração registrada:** 2.33.16 (Aplica qualidade nos valores-base da Jaula)  
+**Última alteração registrada:** 2.33.17 (Converte habilidades de Hécathria para valores fixos)  
 **Atualizado em:** 03/12/2026 — `AbilityRuntime` controla slots, alvos, custo de energia e recarga; os quatro efeitos ativos são executados por handlers próprios. O Bestiário de monstros, Boss e waifus exibe descrições enciclopédicas separadas dos valores de combate; a galeria de waifus ativa explicitamente esse modo de apresentação.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
@@ -18,7 +18,7 @@
 ## 1. Produto e plataforma
 
 - **Implementado:** RPG de ação 2D com Phaser 4, JavaScript ES Modules e Vite.
-- **Implementado no catálogo e combate:** Hécathria possui parâmetros centralizados para conversão de dano recebido em energia, bônus contra inimigos marcados e bônus temporário por eliminações; a Casa apresenta esses efeitos como condicionais e calcula a explosão do Decreto da Ruína pelo ataque atual.
+- **Implementado no catálogo e combate:** Hécathria possui habilidades com valores fixos: Decreto da Ruína causa 1 de dano por marca (até 5); Pacto Infernal concede 1 de energia por golpe recebido; Marca da Condenação concede +1 de dano contra inimigos marcados; Herança Abissal concede +1 de dano por eliminação, até +5, durante 6 segundos. Valores provisórios para testes, sujeitos a balanceamento posterior.
 - **Implementado:** aplicação web/PWA configurada para GitHub Pages.
 - **Implementado, aguardando validação final no Android:** o canvas mantém o buffer físico limitado a DPR 2, enquanto gameplay, HUD e gestos usam coordenadas lógicas em pixels CSS. `CameraController` concentra a tradução entre o viewport físico exigido pelo renderizador Phaser e a API lógica entregue à entrada; a câmera de tela ancora o zoom no canto superior esquerdo, sem compensação manual de scroll. `CanvasResolutionController` é o único proprietário dos eventos de redimensionamento e publica dimensões lógicas e proporção física para as cenas. Em DPR 2, o custo de preenchimento do canvas pode chegar a aproximadamente quatro vezes o número de pixels.
 - **Parcial:** Capacitor 8 está declarado e preparado para empacotamento Android.

@@ -9,14 +9,14 @@ export const WAIFU_CATALOG = Object.freeze([
     activeAbility: Object.freeze({
       id: 'hecathria-decreto-da-ruina',
       name: 'Decreto da Ruína',
-      description: 'Área: 400 | Marcas: até 5 | Duração: 4 s | Explosão: 20% do ataque por marca | Recarga: 20 s | Energia: 30',
+      description: 'Área: 400 | Marcas: até 5 | Duração: 4 s | Dano: 1 por marca | Recarga: 20 s | Energia: 30',
       flavorDescription: 'Cria um campo centrado na protagonista e marca os inimigos ao redor. Os golpes acumulam marcas que explodem ao fim do efeito.',
       kind: 'area-mark',
       iconAsset: 'assets/ui/abilities/hecathria-decree-of-ruin.svg',
       radius: 400,
       markDurationMs: 4000,
       maxMarks: 5,
-      damagePerMark: 0.2,
+      damagePerMark: 1,
       cooldownMs: 20000,
       energyCost: 30,
       cost: Object.freeze({ energy: 30 }),
@@ -27,33 +27,33 @@ export const WAIFU_CATALOG = Object.freeze([
       Object.freeze({
         id: 'hecathria-pacto-infernal',
         name: 'Pacto Infernal',
-        description: 'Conversão de dano recebido em energia: 8% | Limite: 8 de energia por golpe',
-        flavorDescription: 'Converte parte do dano recebido em energia, ajudando a manter as habilidades disponíveis.',
-        combatEffect: Object.freeze({ type: 'damage-to-energy', ratio: 0.08, maxPerHit: 8 }),
+        description: 'Energia recebida ao sofrer dano: +1 por golpe',
+        flavorDescription: 'Concede 1 ponto de energia sempre que recebe um golpe.',
+        combatEffect: Object.freeze({ type: 'damage-to-energy', amount: 1 }),
         trigger: 'damage-taken',
-        effects: Object.freeze([Object.freeze({ type: 'gain-energy', ratioOfDamage: 0.08, maxPerHit: 8 })]),
-        statusSummary: 'Converte 8% do dano recebido em energia, limitado a 8 por golpe.'
+        effects: Object.freeze([Object.freeze({ type: 'gain-energy', amount: 1 })]),
+        statusSummary: 'Concede 1 ponto de energia por golpe recebido.'
       }),
       Object.freeze({
         id: 'hecathria-marca-da-condenacao',
         name: 'Marca da Condenação',
-        description: 'Dano contra inimigos marcados: +12%',
-        flavorDescription: 'A protagonista causa mais dano aos inimigos sob o Decreto da Ruína.',
-        combatEffect: Object.freeze({ type: 'damage-vs-marked', bonus: 0.12 }),
+        description: 'Dano adicional contra inimigos marcados: +1',
+        flavorDescription: 'A protagonista causa 1 ponto adicional de dano aos inimigos sob o Decreto da Ruína.',
+        combatEffect: Object.freeze({ type: 'damage-vs-marked', bonus: 1 }),
         trigger: 'always',
-        modifiers: Object.freeze([Object.freeze({ type: 'damage-modifier', mode: 'percent', value: 12, condition: Object.freeze({ targetHasStatus: 'hecathria-doom-mark' }) })]),
-        statusSummary: '+12% de dano contra inimigos marcados pelo Decreto da Ruína.'
+        modifiers: Object.freeze([Object.freeze({ type: 'damage-modifier', mode: 'flat', value: 1, condition: Object.freeze({ targetHasStatus: 'hecathria-doom-mark' }) })]),
+        statusSummary: '+1 de dano contra inimigos marcados pelo Decreto da Ruína.'
       }),
       Object.freeze({
         id: 'hecathria-heranca-abissal',
         name: 'Herança Abissal',
-        description: 'Dano: +4% por eliminação | Máximo: +20% | Duração: 6 s',
-        flavorDescription: 'Cada inimigo eliminado amplia temporariamente o dano da protagonista; novas eliminações renovam a duração.',
-        combatEffect: Object.freeze({ type: 'damage-per-kill', bonusPerStack: 0.04, maxStacks: 5, durationMs: 6000 }),
+        description: 'Dano: +1 por eliminação | Máximo: +5 | Duração: 6 s',
+        flavorDescription: 'Cada inimigo eliminado concede +1 de dano temporário, até +5; novas eliminações renovam a duração.',
+        combatEffect: Object.freeze({ type: 'damage-per-kill', bonusPerStack: 1, maxStacks: 5, durationMs: 6000 }),
         trigger: 'kill',
         effects: Object.freeze([Object.freeze({ type: 'apply-status', target: 'self', status: 'hecathria-abyssal-inheritance', durationMs: 6000, stackOn: 'stack', maxStacks: 5, stacks: 1 })]),
-        modifiers: Object.freeze([Object.freeze({ type: 'damage-modifier', mode: 'percent', value: 4, perStack: true, stackTarget: 'caster', stackStatus: 'hecathria-abyssal-inheritance' })]),
-        statusSummary: '+4% de dano por eliminação, até +20%, durante 6 segundos.'
+        modifiers: Object.freeze([Object.freeze({ type: 'damage-modifier', mode: 'flat', value: 1, perStack: true, stackTarget: 'caster', stackStatus: 'hecathria-abyssal-inheritance' })]),
+        statusSummary: '+1 de dano por eliminação, até +5, durante 6 segundos.'
       })
     ])
   }),
@@ -155,7 +155,7 @@ export function validateWaifuDefinition(definition) {
       for (const descriptor of [...effects, ...modifiers]) {
         if (!descriptor || !['gain-energy','damage-modifier','apply-status'].includes(descriptor.type)) return false;
         if (descriptor.type === 'gain-energy' &&
-            (!Number.isFinite(descriptor.ratioOfDamage) || !Number.isFinite(descriptor.maxPerHit))) return false;
+            (!Number.isFinite(descriptor.amount) && (!Number.isFinite(descriptor.ratioOfDamage) || !Number.isFinite(descriptor.maxPerHit)))) return false;
         if (descriptor.type === 'damage-modifier' &&
             (!['flat','percent'].includes(descriptor.mode) || !Number.isFinite(descriptor.value))) return false;
         if (descriptor.type === 'apply-status' &&

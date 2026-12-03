@@ -235,7 +235,7 @@ test('AbilityRuntime aplica passivas de Hécathria pelo pipeline e pelo ciclo de
     source: { id: 'orc' }, target: caster, amount: 200,
     apply: amount => ({ applied: amount, dead: false })
   });
-  assert.equal(caster.energy, 8, 'Pacto Infernal limita a conversão a 8 por golpe');
+  assert.equal(caster.energy, 1, 'Pacto Infernal concede 1 de energia por golpe');
 
   status.apply(target, 'hecathria-doom-mark', {
     now: 0, durationMs: 4000, sourceId: 'decreto'
@@ -252,7 +252,7 @@ test('AbilityRuntime aplica passivas de Hécathria pelo pipeline e pelo ciclo de
     source: caster, target, amount: 100,
     apply: amount => { appliedDamage = amount; return { applied: amount, dead: false }; }
   });
-  assert.equal(appliedDamage, 132, 'Marca da Condenação e Herança Abissal somam 32%');
+  assert.equal(appliedDamage, 106, 'Marca da Condenação e Herança Abissal somam 6 de dano fixo');
 
   scheduler.update(10000);
   assert.equal(status.getStacks(caster, 'hecathria-abyssal-inheritance'), 0);
