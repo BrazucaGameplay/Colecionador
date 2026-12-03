@@ -116,7 +116,7 @@ export default class HtmlGameUI {
     if (!game || !this.skillButtons) return;
     const now = game.time?.now ?? 0;
     const player = game.player;
-    const slots = game.waifuAbilities?.getActiveAbilitySlots?.(now) || [null, null, null];
+    const slots = game.abilityRuntime?.getActiveAbilitySlots?.(now) || game.waifuAbilities?.getActiveAbilitySlots?.(now) || [null, null, null];
     const target = game.combatDirector?.target?.alive
       ? game.combatDirector.target
       : game.combatDirector?.selectTarget?.(now);
