@@ -1,11 +1,11 @@
 # Assets da Ilha 3
 
-Coloque nesta pasta a imagem final do terreno da nova ilha com o nome exato:
+Terreno final enviado e integrado ao catálogo:
 
-`terrain.webp`
+`ilha_pantano_sem_arvores_3072x3072_q95.webp`
 
-Caminho esperado no repositório: `public/assets/world/islands/island-03/terrain.webp`.
+Caminho: `public/assets/world/islands/island-03/ilha_pantano_sem_arvores_3072x3072_q95.webp`.
 
-Não coloque uma imagem provisória. A ilha só será cadastrada e carregada depois que o terreno final for enviado e suas dimensões, transparência e configuração forem integradas.
+A imagem original é preservada em 3072 × 3072, WebP com canal alfa. A configuração atual usa somente o terreno e um ponto de entrada central; decoração, monstros, áudio regional e interações próprios serão adicionados quando definidos.
 
-Assets exclusivos adicionais da ilha poderão ser organizados nesta mesma pasta durante a etapa de integração.
+Assets exclusivos adicionais da ilha poderão ser organizados nesta mesma pasta.

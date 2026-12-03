@@ -9,19 +9,20 @@ export default class MenuPanel {
       ['Bestiário', 'bestiary'],
       ['Waifus', 'waifus'],
       ['Inventário', 'inventory'],
-      ['Casa', 'house']
+      ['Casa', 'house'],
+      ['Viajar entre ilhas', 'islands']
     ];
 
     const buttonWidth = Math.min(200, width * 0.37);
     const buttonHeight = buttonWidth / 4;
     const columns = [x + width * 0.32, x + width * 0.68];
-    const rows = [y + height * 0.39, y + height * 0.61];
+    const rows = [y + height * 0.32, y + height * 0.51, y + height * 0.70];
 
     entries.forEach(([label, key], index) => {
       const row = Math.floor(index / 2);
       const column = index % 2;
       this.frame.addButton({
-        x: columns[column],
+        x: row === 2 ? x + width / 2 : columns[column],
         y: rows[row],
         width: buttonWidth,
         height: buttonHeight,
@@ -33,7 +34,7 @@ export default class MenuPanel {
     const monitor = scene.scene.get('Game')?.performanceMonitor;
     this.monitorButton = this.frame.addButton({
       x: x + width / 2,
-      y: y + height * 0.805,
+      y: y + height * 0.88,
       width: Math.min(150, width * 0.30),
       height: Math.min(40, width * 0.08),
       label: 'FPS',

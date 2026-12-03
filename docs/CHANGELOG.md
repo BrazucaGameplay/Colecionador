@@ -1,3 +1,12 @@
+## 2.35.0 — Disponibiliza a terceira ilha para exploração (03/12/2026)
+
+- Cadastra a Nova Ilha (`island-03`) com o terreno WebP RGBA de 3072 × 3072 enviado para `public/assets/world/islands/island-03/ilha_pantano_sem_arvores_3072x3072_q95.webp`.
+- Carrega o terreno sob demanda, cria a máscara caminhável pelo canal alfa e define um ponto de entrada central; não inventa decoração, monstros, áudio regional ou interações ainda não definidos.
+- Adiciona “Viajar entre ilhas” ao menu principal para abrir o seletor também na nova ilha e permitir o retorno a outros destinos.
+- Inclui validação de presença, formato WebP e canal alfa dos terrenos cadastrados no prebuild.
+- O arquivo acrescenta cerca de 2,72 MB ao pacote e ocupa aproximadamente 36 MiB como textura RGBA decodificada.
+- Versão MINOR: 2.34.36 → 2.35.0.
+
 ## 2.34.36 — Prepara a pasta de assets da terceira ilha (03/12/2026)
 
 - Cria `public/assets/world/islands/island-03/` e documenta o caminho reservado para a imagem final do terreno: `terrain.webp`.
