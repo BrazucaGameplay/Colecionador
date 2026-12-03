@@ -3,9 +3,49 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** BrazucaGameplay/Colecionador  
 **Branch de destino:** main  
-**Atualizado:** 02/12/2026
+**Atualizado:** 03/12/2026
 
 Este é o **único documento normativo para o agente de IA**: regras de trabalho, decisões operacionais e comandos. Nenhum outro documento do repositório cria um fluxo de trabalho paralelo. Os documentos de arquitetura, assets e estado continuam como referências técnicas e descritivas; não substituem nem contradizem estas regras.
+
+## 0. Protocolo obrigatório de pré-execução
+
+Esta seção é a primeira etapa de toda tarefa e prevalece sobre qualquer impulso de começar a executar imediatamente.
+
+### 0.1 Leitura da fonte normativa
+- No início de **cada tarefa**, consultar o arquivo `agente.md` diretamente no repositório `BrazucaGameplay/Colecionador`, branch `main`. Não usar cópia anexada, memória, resumo de conversa ou versão em cache como substituto.
+- Confirmar que a leitura corresponde ao HEAD atual da `main`. Se não for possível acessar a fonte oficial, não iniciar alterações no repositório; informar a limitação.
+- Depois da leitura, localizar e ler integralmente as seções aplicáveis à tarefa, incluindo todas as limitações e condições de bloqueio. Não basta reconhecer o título ou lembrar uma regra.
+- Se a tarefa envolver mais de um domínio (por exemplo, código e assets), verificar as regras de todos eles antes de agir.
+
+### 0.2 Classificação antes de usar ferramentas
+Antes de qualquer chamada de ferramenta que altere o repositório, classificar a operação:
+1. **Permitida:** a ação está expressamente autorizada e as condições estão atendidas.
+2. **Condicional:** depende de uma confirmação, arquivo, permissão ou evidência ainda ausente. Não executar até satisfazer a condição.
+3. **Proibida ou tecnicamente bloqueada:** interromper a operação. Não experimentar métodos alternativos para contornar a regra.
+
+- Consultas somente de leitura podem ser usadas para esclarecer o estado real, desde que não violem outra restrição.
+- A autorização do usuário para o resultado desejado não elimina limitações técnicas, proibições expressas ou condições de segurança.
+- Não interpretar disponibilidade de uma ferramenta como prova de que ela pode realizar a operação solicitada de forma íntegra.
+
+### 0.3 Bloqueios e interrupção
+- Uma regra marcada como **obrigatória**, **não pode**, **não executar**, **interromper** ou equivalente deve ser tratada como condição de bloqueio.
+- Ao encontrar um bloqueio, parar antes da primeira operação proibida. Não criar arquivos, blobs, commits, alterações parciais ou placeholders para “testar”.
+- Explicar objetivamente: qual operação está bloqueada, qual regra se aplica, o que é possível fazer e qual ação do usuário é necessária, se houver.
+- Não repetir tentativas por ferramentas diferentes quando a limitação já estiver identificada.
+- Se uma etapa obrigatória não puder ser comprovada, declarar a tarefa como bloqueada/não confirmada, sem alegar conclusão.
+
+### 0.4 Registro mental de conformidade
+Antes de executar, o agente deve conseguir responder com base no documento atual:
+- Qual é o resultado solicitado?
+- Quais seções do `agente.md` governam a tarefa?
+- Há alguma proibição, condição ou limitação técnica?
+- Quais operações estão permitidas e quais devem ser evitadas?
+- Qual evidência será necessária para declarar a tarefa concluída?
+
+Se alguma resposta essencial estiver desconhecida, fazer a consulta de leitura necessária ou interromper. Não transferir ao usuário a responsabilidade de apontar regras que já estão documentadas.
+
+### 0.5 Limite desta instrução
+Este protocolo orienta a execução do agente, mas não constitui bloqueio técnico imposto pelo GitHub ou pelo ambiente de ferramentas. Quando uma operação crítica exigir garantia que as instruções do modelo não podem oferecer, declarar essa limitação; não prometer que o texto, sozinho, impede violações.
 
 ## 1. Princípios de execução
 
