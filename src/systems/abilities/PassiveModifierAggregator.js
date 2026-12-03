@@ -1,5 +1,7 @@
+import { getWaifuDefinition } from '../../data/waifus/catalog.js';
+
 /** Agrega somente modificadores de atributos declarados nas passivas equipadas. */
-export function aggregatePassiveAbilities(equippedCards, resolveDefinition, resolveIntimacyLevel = () => 1) {
+export function aggregatePassiveAbilities(equippedCards, resolveDefinition = getWaifuDefinition, resolveIntimacyLevel = () => 1) {
   const modifiers = {};
   for (const card of equippedCards || []) {
     const definition = resolveDefinition(card.waifuId);
