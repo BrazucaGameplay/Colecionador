@@ -76,6 +76,10 @@ export default class StatusSystem {
 
   run(effects, context) {
     if (!effects) return;
+    if (typeof effects === 'function') {
+      effects(context.entity, context.status, context.now, context.elapsedTicks);
+      return;
+    }
     this.executeEffects(Array.isArray(effects) ? effects : [effects], context);
   }
 
