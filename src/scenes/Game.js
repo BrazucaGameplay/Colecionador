@@ -463,6 +463,7 @@ export default class Game extends Phaser.Scene {
     const target = this.combatDirector?.target?.alive
       ? this.combatDirector.target
       : this.combatDirector?.selectTarget(now);
+    if (this.abilityRuntime) return this.abilityRuntime.activate(instanceId, target, now);
     return this.waifuAbilities.activateAbility(instanceId, target, now);
   }
 
@@ -494,10 +495,8 @@ export default class Game extends Phaser.Scene {
       return true;
     }
     if (!this.tweens || !target?.alive) return false;
-    const energyCost = Math.max(0, Number(ability.energyCost) || 0);
     if (ability.kind === 'area-stun' && !(Number(ability.radius) > 0)) return false;
     if (ability.kind === 'area-mark' && !(Number(ability.radius) > 0)) return false;
-    if (energyCost > 0 && !this.player.spendEnergy(energyCost)) return false;
     if (ability.kind === 'area-stun') return this.launchWaifuAreaStun({ ability, target });
     if (ability.kind === 'area-mark') return this.launchHecathriaDecree({ ability, target });
     const projectile = this.add.circle(this.player.x, this.player.y - 18, 14, 0x63d9ed, 1)
