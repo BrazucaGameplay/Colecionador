@@ -52,8 +52,10 @@ test('slime usa os quatro WebP finais já existentes no repositório', () => {
 });
 
 test('ilha mantém o limite de 100 slimes e sua zona de surgimento', () => {
-  assert.equal(ISLAND_01_MONSTER_SPAWNS.length, 1);
-  const [zone] = ISLAND_01_MONSTER_SPAWNS;
+  assert.equal(ISLAND_01_MONSTER_SPAWNS.length, 2);
+  const zone = ISLAND_01_MONSTER_SPAWNS.find(entry => entry.speciesId === 'slime');
+  const orcZone = ISLAND_01_MONSTER_SPAWNS.find(entry => entry.speciesId === 'orc');
+  assert.equal(orcZone.maxAlive, 20);
   assert.equal(zone.id, 'slime-island');
   assert.equal(zone.x, 2048); assert.equal(zone.y, 2048);
   assert.equal(zone.radius, 2010); assert.equal(zone.maxAlive, 100);

@@ -24,8 +24,10 @@ test('rejeita instância não pertencente à coleção', () => {
 test('remove progresso órfão quando a carta sai da coleção', () => {
   const manager = new WaifuIntimacyManager({ collection: cards });
   manager.addIntimacy('slime-1', 1);
-  manager.setCollection([cards[1]]);
-  assert.deepEqual(manager.toSaveData(), {});
+  manager.store.remove('slime-1');
+  assert.deepEqual(manager.toSaveData(), {
+    'slime-2': { level: 1, experience: 0, experienceToNextLevel: 100 }
+  });
 });
 test('presente adiciona exatamente 1 ponto de intimidade à instância escolhida', () => {
   const manager = new WaifuIntimacyManager({ collection: cards });

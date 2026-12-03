@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { WAIFU_QUALITIES, WAIFU_QUALITY_IDS, isWaifuQuality, getWaifuQuality, getWaifuCardDisplayName } from '../src/data/waifus/classification.js';
+import { WAIFU_QUALITIES, WAIFU_QUALITY_IDS, isWaifuQuality, getWaifuQuality, getWaifuCardDisplayName, getWaifuQualityMultiplier, scaleWaifuBaseValue } from '../src/data/waifus/classification.js';
 
 test('qualidades mantêm os nomes e a ordem aprovados', () => {
   assert.deepEqual(Object.values(WAIFU_QUALITIES).map(({ id, name }) => [id, name]),
