@@ -65,11 +65,9 @@ export default class StatueExchangePanel {
     this.root.append(this.mainView, this.jailView);
     this.host.append(this.root);
     this.refresh();
-    const state = this.game?.getStatueExchangeState?.();
-    if (state?.completed) {
-      const reward = this.game?.waifuCollection?.find(card => card?.sourceInteractionId === 'swamp-wizard-statue' && card?.waifuId === 'hecathria');
-      if (reward) this.showRewardQuality(reward.quality);
-    }
+    const reward = [...(this.game?.waifuCollection || [])].reverse()
+      .find(card => card?.sourceInteractionId === 'swamp-wizard-statue' && card?.waifuId === 'hecathria');
+    if (reward) this.showRewardQuality(reward.quality);
   }
 
   showRewardQuality(quality) {
@@ -104,7 +102,7 @@ export default class StatueExchangePanel {
 
   openJail() {
     const state = this.game?.getStatueExchangeState?.();
-    if (!state || state.completed) return;
+    if (!state) return;
     this.jailSelectedIds.clear();
     this.jailView.hidden = false;
     this.mainView.hidden = true;
@@ -149,8 +147,8 @@ export default class StatueExchangePanel {
     if (result?.changed) {
       this.jailSelectedIds.clear();
       this.closeJail();
-      if (result.completed && result.acquisition) {
-        this.status.textContent = 'O selo foi quebrado! Hécathria foi libertada com qualidade ' + result.acquisition.quality + '.';
+      if (result.rewarded && result.acquisition) {
+        this.status.textContent = 'Oferenda concluída! Hécathria foi libertada com qualidade ' + result.acquisition.quality + '. A estátua aceita uma nova oferenda de 20 cartas.';
         this.showRewardQuality(result.acquisition.quality);
       } else {
         this.status.textContent = 'Oferenda aceita. As cartas foram entregues e o progresso foi salvo.';
@@ -174,11 +172,7 @@ export default class StatueExchangePanel {
       availableCards: 0, completed: false
     };
     this.progress.textContent = 'Selo: ' + state.offeredCount + ' / ' + state.requiredCards;
-    this.addButton.disabled = this.pending || state.completed || state.remainingCards <= 0 || state.availableCards <= 0;
-    if (state.completed) {
-      this.addButton.disabled = true;
-      if (!this.status.textContent.includes('Hécathria')) this.status.textContent = 'O selo já foi quebrado. Hécathria está na sua coleção.';
-    }
+    this.addButton.disabled = this.pending || state.remainingCards <= 0 || state.availableCards <= 0;
   }
 
   destroy() {

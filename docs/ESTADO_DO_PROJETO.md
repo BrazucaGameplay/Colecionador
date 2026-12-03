@@ -44,7 +44,7 @@
 
 ## 3. Gameplay
 
-- **Implementado:** a estátua do mago na Ilha 2 abre a oferenda ao tocar na área de interação e se aproximar. A tela principal mantém Hécathria em destaque, agora em tamanho maior e com raridade Lendário; exibe mecânica/recompensa, progresso e botão Adicionar Cartas. A confirmação ocorre dentro da Jaula após selecionar uma ou várias instâncias; a tela principal não possui botão de confirmação. O progresso parcial (0–20) é persistido entre sessões; cada confirmação incrementa o selo e, ao completar 20 cartas, concede Hécathria com qualidade aleatória usando os pesos existentes (Rainha 1%, Princesa 2%, Dama 3%, Nobre 4%, Plebeia 90%). Casa/equipamento são reconciliados e a gravação é imediata, com rollback em falha.
+- **Implementado:** a estátua do mago na Ilha 2 abre a oferenda ao tocar na área de interação e se aproximar. A tela principal mantém Hécathria em destaque, exibe mecânica/recompensa, progresso e botão Adicionar Cartas. A confirmação ocorre dentro da Jaula após selecionar uma ou várias instâncias; a tela principal não possui botão de confirmação. Cada ciclo exige 20 cartas, com progresso parcial persistido entre sessões; ao completar o ciclo, concede uma Hécathria com qualidade aleatória (S 1%, A 2%, B 3%, C 4%, D 90%) e reinicia o progresso para uma nova troca ilimitada. A recompensa anterior permanece na coleção. Casa/equipamento são reconciliados e a gravação é imediata, com rollback em falha.
 
 
 - **Implementado:** entrada por toque/destino, arraste de câmera e zoom por pinça; não há joystick virtual.
