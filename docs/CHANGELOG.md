@@ -1,3 +1,10 @@
+## 2.32.15 — Renomeia Ogra para Orca e ajusta sua origem de drop
+
+- Renomeia a carta Ogra para Orca, atualizando seu identificador e os nomes internos da habilidade e das passivas, sem alterar seus efeitos ou a arte existente.
+- Remove Orca da tabela do Sentinela Caído; Azrathia permanece como drop do Boss com chance de 20%.
+- Adiciona Orca à tabela do monstro Orc, com chance de 20% por derrota elegível e pesos de qualidade S 1%, A 2%, B 3%, C 4% e D 90%.
+- Versão PATCH: 2.32.14 → 2.32.15.
+
 ## 2.32.14 — Alinha as ações das cartas equipadas
 
 - Alinha o topo das três cartas do Perfil, evitando que o botão de habilidade extra desloque verticalmente a carta que o contém.

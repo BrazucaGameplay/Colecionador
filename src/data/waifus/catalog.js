@@ -45,27 +45,27 @@ export const WAIFU_CATALOG = Object.freeze([
     ])
   }),
   Object.freeze({
-    id: 'ogra',
-    name: 'Ogra',
-    displaySpeciesName: 'Ogra',
+    id: 'orca',
+    name: 'Orca',
+    displaySpeciesName: 'Orca',
     rarity: 'Incomum',
     cardAsset: 'assets/cards/waifus/ogra.webp',
     activeAbility: Object.freeze({
-      id: 'ogra-regeneracao-ogrina',
-      name: 'Regeneração Ogrina',
+      id: 'orca-regeneracao-orca',
+      name: 'Regeneração Orca',
       iconAsset: 'assets/ui/abilities/ogra-regeneration.svg',
       description: 'Cura: 10 de vida/s | Duração: 3 s | Recarga: 15 s',
-      flavorDescription: 'A vitalidade da Ogra restaura a vida do protagonista continuamente por três segundos.',
+      flavorDescription: 'A vitalidade da Orca restaura a vida do protagonista continuamente por três segundos.',
       kind: 'heal-over-time',
       healPerSecond: 10, tickIntervalMs: 1000, durationMs: 3000, cooldownMs: 15000,
       energyCost: 0
     }),
     passiveAbilities: Object.freeze([
-      Object.freeze({ id: 'ogra-regeneracao-brutal', name: 'Regeneração Brutal',
-        description: 'Regeneração de vida: +1,5/s', flavorDescription: 'A constituição resistente da Ogra acelera a recuperação de vida fora de combate.',
+      Object.freeze({ id: 'orca-regeneracao-brutal', name: 'Regeneração Brutal',
+        description: 'Regeneração de vida: +1,5/s', flavorDescription: 'A constituição resistente da Orca acelera a recuperação de vida fora de combate.',
         effect: Object.freeze({ stat: 'healthRegen', mode: 'flat', value: 1.5 }) }),
-      Object.freeze({ id: 'ogra-vitalidade-colossal', name: 'Vitalidade Colossal',
-        description: 'Vida máxima: +150', flavorDescription: 'A força vital da Ogra amplia a vida máxima do protagonista.',
+      Object.freeze({ id: 'orca-vitalidade-colossal', name: 'Vitalidade Colossal',
+        description: 'Vida máxima: +150', flavorDescription: 'A força vital da Orca amplia a vida máxima do protagonista.',
         effect: Object.freeze({ stat: 'maxHealth', mode: 'flat', value: 150 }) })
     ])
   }),
