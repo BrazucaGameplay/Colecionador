@@ -6,9 +6,9 @@ import { getIslandCatalog, getIslandDefinition } from '../src/world/islands/Isla
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const publicRoot = resolve(projectRoot, 'public');
 
-function readWebpTerrain(buffer, label) {
+function readWebpInfo(buffer, label) {
   if (buffer.toString('ascii', 0, 4) !== 'RIFF' || buffer.toString('ascii', 8, 12) !== 'WEBP') {
-    throw new Error('Terreno não é um WebP válido: ' + label);
+    throw new Error('Asset não é um WebP válido: ' + label);
   }
 
   const chunk = buffer.toString('ascii', 12, 16);
@@ -28,11 +28,10 @@ function readWebpTerrain(buffer, label) {
     height = 1 + ((b1 >> 6) | (b2 << 2) | ((b3 & 0x0f) << 10));
     hasAlpha = Boolean(b3 & 0x10);
   } else {
-    throw new Error('Cabeçalho WebP do terreno não suportado: ' + label);
+    throw new Error('Cabeçalho WebP não suportado: ' + label);
   }
 
-  if (!hasAlpha) throw new Error('Terreno precisa de canal alfa para gerar a área caminhável: ' + label);
-  return { width, height };
+  return { width, height, hasAlpha };
 }
 
 async function requireAsset(asset, islandId, label) {
@@ -55,8 +54,8 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
   const config = getIslandDefinition(entry.id);
   if (!config) throw new Error('Ilha disponível sem configuração: ' + entry.id);
   const terrainPath = await requireAsset(config.assets?.terrain, entry.id, 'terreno');
-  const terrain = await readFile(terrainPath);
-  const dimensions = readWebpTerrain(terrain, 'public/' + config.assets.terrain.path);
+  const terrain = readWebpInfo(await readFile(terrainPath), 'public/' + config.assets.terrain.path);
+  if (!terrain.hasAlpha) throw new Error('Terreno precisa de canal alfa para gerar a área caminhável: ' + entry.id);
 
   const optionalAssets = [
     config.assets?.portal,
@@ -65,5 +64,33 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
   ].filter(Boolean);
   for (const asset of optionalAssets) await requireAsset(asset, entry.id, 'asset complementar');
 
-  console.log('Terreno de ' + entry.name + ' válido: ' + dimensions.width + ' × ' + dimensions.height + ' WebP com alfa.');
+  const layout = config.structureLayout || [];
+  const assetKeys = new Set((config.assets?.structures || []).map(asset => asset.key));
+  const ids = new Set();
+  for (const item of layout) {
+    if (!item?.id || ids.has(item.id)) throw new Error('ID de estrutura ausente ou duplicado em ' + entry.id + ': ' + item?.id);
+    ids.add(item.id);
+    if (!assetKeys.has(item.assetKey)) throw new Error('Estrutura sem asset registrado em ' + entry.id + ': ' + item.id);
+    if (!Number.isFinite(item.x) || !Number.isFinite(item.y) || item.x < 0 || item.x > config.world.width || item.y < 0 || item.y > config.world.height) {
+      throw new Error('Estrutura fora dos limites do mundo em ' + entry.id + ': ' + item.id);
+    }
+  }
+
+  for (const asset of config.assets?.structures || []) {
+    const absolutePath = await requireAsset(asset, entry.id, 'estrutura');
+    const info = readWebpInfo(await readFile(absolutePath), 'public/' + asset.path);
+    if (!info.hasAlpha) throw new Error('Estrutura sem canal alfa em ' + entry.id + ': ' + asset.path);
+    if (entry.id === 'island-03' && (info.width !== 256 || info.height !== 256)) {
+      throw new Error('Os assets decorativos da Ilha 3 devem medir 256 × 256: ' + asset.path);
+    }
+  }
+
+  if (entry.id === 'island-03') {
+    const uniqueAssetCount = new Set(layout.map(item => item.assetKey)).size;
+    if (layout.length !== 10 || assetKeys.size !== 10 || uniqueAssetCount !== 10) {
+      throw new Error('A Ilha 3 deve possuir exatamente uma instância de cada um dos 10 objetos enviados.');
+    }
+  }
+
+  console.log('Terreno de ' + entry.name + ' válido: ' + terrain.width + ' × ' + terrain.height + ' WebP com alfa; ' + layout.length + ' estruturas no layout.');
 }
