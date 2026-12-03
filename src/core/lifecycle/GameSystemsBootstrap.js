@@ -31,7 +31,7 @@ export default class GameSystemsBootstrap {
 
   initialize({
     player, characterRenderer, camera, cameraController, monsterManager, bossManager = null,
-    showLevelUpNotice = () => {}, waifuAbilities = null, waifuEquipment = null,
+    showLevelUpNotice = () => {}, waifuEquipment = null,
     getIntimacyLevel = () => 1
   } = {}) {
     const scene = this.scene;
@@ -96,7 +96,7 @@ export default class GameSystemsBootstrap {
       getAttackers: () => collectAttackers(),
       eventPipeline: scene.combatEventPipeline,
       onPlayerAbility: (target, now) => {
-        const result = waifuAbilities?.activateNextReadyAbility?.(target, now);
+        const result = scene.abilityRuntime?.activateNextReadyAbility?.(target, now);
         if (!result?.changed) return false;
         characterRenderer.playAction('combat', { durationMs: 450 });
         return true;
