@@ -68,19 +68,33 @@ export default class GameSystemsBootstrap {
       getDefinition: getWaifuDefinition,
       getIntimacyLevel,
       registry: scene.effectRegistry,
-      targeting: new TargetingResolver({ collectEntities: collectTargets }),
+      targeting: new TargetingResolver({ collectEntities: output => { output.push(...collectTargets()); } }),
       services: {
         caster: player,
         bus: scene.combatEventPipeline,
         damagePipeline: scene.damagePipeline,
-        damage: scene.damagePipeline,
+        damage: {
+          register: (sourceId, modifier) => scene.damagePipeline.register(sourceId, modifier),
+          unregister: sourceId => scene.damagePipeline.unregister(sourceId),
+          apply: (target, amount, context) => {
+            const manager = target?.isBoss ? bossManager : monsterManager;
+            if (!manager || !target?.id) return false;
+            return manager.damage(target.id, amount, context.now, context.caster?.stats?.penetration) !== false;
+          }
+        },
         status: scene.statusSystem,
+        health: { restore: (target, amount) => target?.restoreHealth?.(amount) !== false },
+        projectiles: {
+          launch: payload => scene.launchWaifuProjectile({
+            ability: payload.context.ability, target: payload.target
+          })
+        },
         energy: {
           current: () => player.energy,
           spend: amount => player.spendEnergy(amount),
           restore: amount => player.restoreEnergy(amount)
         },
-        stats: { set: modifiers => player.setWaifuPassiveModifiers(modifiers) },
+        stats: { set: modifiers => player.setWaifuPassiveModifiers?.(modifiers) },
         sceneAbilityExecutor: context => scene.launchWaifuProjectile({ ability: context.ability, target: context.target })
       }
     }) : null;
