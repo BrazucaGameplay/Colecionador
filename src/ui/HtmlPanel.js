@@ -207,7 +207,8 @@ export default class HtmlPanel {
         entries: WAIFU_CATALOG.map(card => ({ ...card, category: 'waifu' })),
         category: 'waifus',
         layout: this.definition.grid,
-        waifuPresentation: 'encyclopedia'
+        waifuPresentation: 'encyclopedia',
+        encyclopedia: true
       });
     } else {
       this.cardGallery = new CardGallery(this.cardGalleryHost, { category, encyclopedia: true });

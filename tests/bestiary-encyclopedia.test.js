@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import CardGallery from '../src/ui/cards/CardGallery.js';
+import HtmlPanel from '../src/ui/HtmlPanel.js';
+import { getPanelDefinition } from '../src/ui/core/PanelRegistry.js';
 import { getBestiaryCatalog } from '../src/data/bestiary/index.js';
 import { WAIFU_CATALOG } from '../src/data/waifus/catalog.js';
 import { installFakeDom } from './helpers/fake-dom.js';
@@ -75,6 +77,33 @@ test('Bestiário de waifus usa descrições narrativas e não os valores configu
       }
       if (card.activeAbility?.description) assert.ok(!text.includes(card.activeAbility.description), card.name + ' não deve exibir descrição numérica operacional');
     }
+  } finally {
+    gallery?.destroy();
+    dom.restore();
+  }
+});
+
+test('HtmlPanel ativa o modo enciclopédico ao abrir a categoria Waifus do Bestiário', () => {
+  const dom = installFakeDom();
+  let gallery;
+  try {
+    const host = dom.document.createElement('div');
+    dom.root.append(host);
+    const panel = Object.create(HtmlPanel.prototype);
+    panel.content = host;
+    panel.definition = getPanelDefinition('bestiary');
+    panel.updateBackButton = () => {};
+    panel.openBestiaryCategory('waifus');
+    gallery = panel.cardGallery;
+    assert.equal(gallery.encyclopedia, true);
+    const back = openCard(host);
+    const hecathria = WAIFU_CATALOG[0];
+    assert.ok(back.textContent.includes(hecathria.activeAbility.flavorDescription));
+    for (const passive of hecathria.passiveAbilities) {
+      assert.ok(back.textContent.includes(passive.flavorDescription));
+      assert.ok(!back.textContent.includes(passive.description));
+    }
+    assert.ok(!back.textContent.includes(hecathria.activeAbility.description));
   } finally {
     gallery?.destroy();
     dom.restore();

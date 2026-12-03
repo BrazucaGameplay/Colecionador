@@ -2,10 +2,10 @@
 
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
-**Última versão publicada:** 2.33.12  
+**Última versão publicada:** 2.33.13  
 **Última versão confirmada no Android:** 2.27.0 (02/12/2026)  
-**Última alteração registrada:** 2.33.13 (Ajusta o Bestiário para exibição enciclopédica)  
-**Atualizado em:** 03/12/2026 — `AbilityRuntime` controla slots, alvos, custo de energia e recarga; os quatro efeitos ativos são executados por handlers próprios. O Bestiário exibe descrições enciclopédicas separadas dos valores de combate.
+**Última alteração registrada:** 2.33.14 (Corrige descrições enciclopédicas das waifus no Bestiário)  
+**Atualizado em:** 03/12/2026 — `AbilityRuntime` controla slots, alvos, custo de energia e recarga; os quatro efeitos ativos são executados por handlers próprios. O Bestiário de monstros, Boss e waifus exibe descrições enciclopédicas separadas dos valores de combate; a galeria de waifus ativa explicitamente esse modo de apresentação.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
