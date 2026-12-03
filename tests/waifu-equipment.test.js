@@ -108,6 +108,7 @@ test('habilidade exige carta equipada, protagonista ativo e alvo válido', () =>
   const harness = createAbilityHarness(equipment, { onLaunch: () => { shots++; return true; } });
   assert.equal(harness.runtime.activate('a', { id: 'dead', alive: false }, 0).reason, 'not-equipped');
   equipment.equip('a');
+  harness.runtime.reconcileEquipment();
   assert.equal(harness.runtime.activate('a', { id: 'dead', alive: false }, 0).reason, 'no-target');
   harness.caster.alive = false;
   assert.equal(harness.runtime.activate('a', { id: 'live', alive: true }, 0).reason, 'unavailable');

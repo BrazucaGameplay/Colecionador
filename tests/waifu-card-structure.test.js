@@ -36,7 +36,7 @@ test('Slime segue o contrato de uma habilidade, até cinco passivas e uma skin',
 test('agregador soma passivas planas, percentuais e escala por nível', () => {
   const cards = [{waifuId:'a',instanceId:'a-1'},{waifuId:'b',instanceId:'b-1'}];
   const definitions = {
-    a:{passiveAbilities:[{effect:{stat:'attack',mode:'flat',value:2,perLevel:1}},{effect:{stat:'attack',mode:'percent',value:5}}]},
+    a:{passiveAbilities:[{effect:{stat:'attack',mode:'flat',value:2,intimacyPerLevel:1}},{effect:{stat:'attack',mode:'percent',value:5}}]},
     b:{passiveAbilities:[{effect:{stat:'attack',mode:'flat',value:1}}]}
   };
   assert.deepEqual(aggregatePassiveAbilities(cards,id=>definitions[id],id=>id==='a-1'?3:1),{attack:{flat:5,percent:5}});

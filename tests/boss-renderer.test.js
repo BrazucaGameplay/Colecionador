@@ -52,7 +52,8 @@ test('sprites direcionais acompanham o vetor de movimento da IA', () => {
       setScale() { return this; },
       setTexture(key) { this.textureKey = key; return this; },
       setPosition() { return this; },
-      setVisible() { return this; }
+      setVisible() { return this; },
+      destroy() { this.destroyed = true; }
     };
     const label = { setOrigin() { return this; }, setText() { return this; }, setPosition() { return this; }, setVisible() { return this; }, destroy() { this.destroyed = true; } };
     const graphics = { setPosition() { return this; }, setVisible() { return this; }, destroy() { this.destroyed = true; }, clear() {}, fillStyle() {}, fillRect() {}, lineStyle() {}, strokeRect() {} };
