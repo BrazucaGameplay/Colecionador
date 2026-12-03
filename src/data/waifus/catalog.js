@@ -23,7 +23,7 @@ export const WAIFU_CATALOG = Object.freeze([
       cost: Object.freeze({ energy: 30 }),
       targeting: Object.freeze({ type: 'area-around-caster', radius: 400 }),
       vfx: Object.freeze({ animationKey: 'hecathria-decree-vfx', frameKey: 'hecathria-decree-vfx-000' }),
-      effects: Object.freeze([Object.freeze({ type: 'damage-over-time', statusId: 'hecathria-ruin', value: 3, intervalMs: 1000, durationMs: 8000, vfxSize: 800 })])
+      effects: Object.freeze([Object.freeze({ type: 'damage-over-time', statusId: 'hecathria-ruin', value: 3, intervalMs: 1000, durationMs: 8000, vfxSize: 900 })])
     }),
     passiveAbilities: Object.freeze([
       Object.freeze({

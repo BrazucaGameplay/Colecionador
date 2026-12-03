@@ -73,8 +73,8 @@ export default class Game extends Phaser.Scene {
     if (this._shutdownRequested) return;
     this.anims.create({
       key: 'hecathria-decree-vfx',
-      frames: Array.from({ length: 15 }, (_, index) => ({ key: 'hecathria-decree-vfx-' + String(index).padStart(3, '0') })),
-      frameRate: 15 / 4,
+      frames: Array.from({ length: 2 }, (_, index) => ({ key: 'hecathria-decree-vfx-' + String(index).padStart(3, '0') })),
+      frameRate: 2,
       repeat: -1
     });
     this.anims.create({

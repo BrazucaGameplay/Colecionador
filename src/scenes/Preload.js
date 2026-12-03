@@ -12,7 +12,7 @@ export default class Preload extends Phaser.Scene{
   this.load.once(Phaser.Loader.Events.COMPLETE,()=>{this.registry.set('assetLoadPercent',80);this.registry.set('assetLoadDurationMs',performance.now()-started);notifyLoading(.8,'Carregando imagens da interface...');});
   this.load.on('loaderror',file=>{console.error('Falha ao carregar asset final:',file.key,file.src);notifyLoading(this.load.progress*.8,'Verificando recursos...');});
   for(const [key,url] of WORLD_ASSETS)this.load.image(key,import.meta.env.BASE_URL+url+'?v=20261126-ocean-seamless-512-v36');
-  for(let frame=0;frame<15;frame++){
+  for(let frame=0;frame<2;frame++){
    const index=String(frame).padStart(3,'0');
    this.load.image('hecathria-decree-vfx-'+index,import.meta.env.BASE_URL+'assets/effects/waifus/hecathria/decreto-da-ruina/frame_'+index+'.png');
   }

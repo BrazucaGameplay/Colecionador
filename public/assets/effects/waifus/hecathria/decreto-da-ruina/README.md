@@ -1,19 +1,19 @@
 # VFX — Decreto da Ruína (Hécathria)
 
-Diretório reservado para os quadros PNG do efeito visual selecionado para a habilidade ativa de Hécathria.
+## Efeito selecionado
 
-## Colocação dos arquivos
+**Protective Blessing**, da coleção *Golden Cross Novice Priestess* (Elie Automata).
 
-Coloque os quadros diretamente nesta pasta, mantendo nomes em minúsculas e sem espaços ou acentos. Para o pacote atual, renomeie os arquivos para:
+Foram selecionados os quadros originais 011 e 012, nos quais o círculo rúnico dourado já está formado. O loop mantém a composição circular ao redor da protagonista, com pulsação discreta e sem a entrada/dissipação da sequência completa.
 
-- `frame_000.png` até `frame_014.png`
+- Arquivos usados: `frame_000.png` e `frame_001.png`
+- Origem: `Protective_Blessing/frame_011.png` e `Protective_Blessing/frame_012.png`
+- Dimensão original preservada: 256 × 256 px, PNG RGBA.
+- Reprodução: loop contínuo a 2 quadros por segundo, acompanhado da protagonista durante os 8 segundos do Decreto da Ruína.
+- Escala visual: 900 unidades, compatível com a área de 400 unidades de raio.
 
-O caminho final será:
-`public/assets/effects/waifus/hecathria/decreto-da-ruina/frame_000.png`
+Os arquivos foram copiados sem redimensionamento ou recompressão.
 
-## Observações
+## Licença e crédito
 
-- Não coloque o ZIP dentro desta pasta; extraia somente os quadros PNG.
-- `preview.gif`, `README.md` e `LICENSE.txt` são materiais de referência, não quadros para carregamento no jogo.
-- O diretório organiza o asset, mas ainda não significa que a animação esteja integrada ao Phaser ou sendo exibida em combate.
-- Preserve a licença e os créditos do pacote original junto aos arquivos de origem.
+Commercial and non-commercial use and modifications allowed. Credit "elie automata". Distribution within finished projects allowed. No standalone resale, sharing or redistribution of original or modified assets.
