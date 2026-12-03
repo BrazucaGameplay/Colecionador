@@ -1,0 +1,116 @@
+# Arquitetura do sistema de waifus
+
+**Status:** coleção e equipamento de até três cartas; cada carta usa arte final com moldura fixa incorporada e símbolo de qualidade individual, além de uma habilidade ativa manual, até cinco passivas e uma skin.
+
+## Regra central
+A carta é a única fonte de habilidades, passivas e skin. Não existe catálogo independente de habilidades nem equipamento separado de skills. Toda definição fica em `src/data/waifus/catalog.js`.
+
+## Raridade fixa e função de combate
+Cada definição de waifu declara `rarity` (raridade fixa da carta) e pode declarar `role` (função de combate), independentes da qualidade sorteada por aquisição. A escala oficial é Comum, Incomum, Raro, Épico e Lendário. Hécathria é Lendário, Azrathia é Épico e Donzela Slime é Comum. Esses metadados são exibidos no Bestiário; não concedem atributos, habilidades ou passivas automaticamente.
+
+## Identidade visual e qualidade individual
+A escala oficial de qualidade é Plebeia, Nobre, Dama, Princesa e Rainha. Os códigos internos D/C/B/A/S continuam identificando, nesta ordem, as cinco qualidades e seus símbolos, mas não são nomes de rank. O catálogo declara `displaySpeciesName` separadamente da qualidade individual sorteada em cada aquisição. A inscrição combina o título oficial da qualidade com o nome da espécie. Exemplos: qualidade Rainha + Slime = “Rainha Slime”; qualidade Dama + Slime = “Dama Slime”. A qualidade é recalculada por instância e não altera a raridade fixa.
+
+## Contrato único de cada carta
+- `activeAbility`: zero ou uma habilidade de combate por carta. Concede uma habilidade manual de combate, com tipo, parâmetros, dano, custo de energia e cooldown, acionada pelo slot da carta equipada.
+- `passiveAbilities`: lista de zero a cinco passivas, cada uma com `id`, `name`, `description` e `effect`.
+- `skin`: zero ou uma skin concedida pela carta, com `id`, `name`, `description` e `skinId`. Não ocupa slot de habilidade ou passiva.
+
+### Efeitos passivos
+```js
+passiveAbilities: Object.freeze([
+  Object.freeze({ id:'passive-example', name:'Exemplo', description:'Aumenta o atributo descrito.',
+    effect:Object.freeze({ stat:'attack', mode:'percent', value:5, perLevel:0.5 }) })
+])
+```
+- `stat`: atributo existente em `DEFAULT_PLAYER_STATS`.
+- `mode`: `flat` (valor absoluto) ou `percent` (percentual).
+- `value`: valor-base; `perLevel`: incremento por nível da instância, opcional e padrão zero.
+- Nível 1 recebe somente `value`. Passivas de cartas equipadas são somadas por atributo; percentuais são somados entre si e aplicados após flat: `(base + flat) × (1 + percent/100)`.
+- Atributos-base e pontos distribuídos permanecem separados dos modificadores; bônus não são gravados como atributos permanentes e desaparecem ao desequipar.
+- A validação rejeita mais de cinco passivas, IDs duplicados e efeitos com atributos/modos/valores inválidos.
+
+Não cadastrar passivas fictícias: cada carta recebe somente os efeitos aprovados. A Donzela Slime possui Vitalidade Gelatinosa (+100 vida máxima) e Defesa Natural (+5 defesa). Orca possui Regeneração Brutal (+1,5 regeneração de vida por segundo) e Vitalidade Colossal (+150 vida máxima). Azrathia concede Couraça do Sentinela (+8 defesa, +0,5 por nível de intimidade), Fúria Ancestral (+15% velocidade de ataque, +1% por nível de intimidade) e Resistência Colossal (+100 vida máxima, +5 por nível de intimidade).
+
+## Habilidade ativa manual
+`activeAbility` é acionada pelo jogador no botão correspondente à carta equipada, por `AbilityRuntime.activate()`. Cada uma das três posições de equipamento alimenta o slot de habilidade correspondente na HUD. Gosma Azul causa 10 de dano, consome 10 de energia por disparo e possui recarga de 10 segundos por instância equipada. Se o jogador não tiver energia suficiente, o projétil não é lançado e a recarga não começa. O autoataque permanece automático e independente; sua recarga é apenas exibida por um indicador não interativo. A descrição da habilidade exibe somente seus parâmetros de combate. Gosma Azul exibe `Dano: 10 | Recarga: 10 s | Energia: 10`. Ruptura Sísmica exibe `Dano: 28 | Área: 3 m | Atordoamento: 1,5 s | Recarga: 12 s | Energia: 25`; seu efeito usa raio de 225 unidades, uma onda de choque visual e aplica dano/atordoamento em monstros e Bosses vivos dentro da área. Regeneração Orca restaura 10 pontos de vida por segundo durante 3 segundos (30 no total), sem custo de energia e com recarga de 15 segundos; é acionada manualmente, não exige alvo e não é consumida pelo autoataque. As descrições das passivas mostram somente os atributos e valores. Uma carta sem habilidade deixa o campo ausente.
+
+## Skin
+`skin` é um vínculo de aparência separado da habilidade de combate. O sistema valida que a carta que concede a skin continua equipada, aplica via `SkinManager` e só confirma/persiste a alternância depois do sucesso do renderer. Ao desequipar a carta, a aparência padrão é restaurada. O estado é salvo exclusivamente em `activeWaifuSkinIds`.
+A Donzela Slime mantém Skin 2 no campo `skin`, com ID `slime-skin-transformation`. Gosma Azul permanece independente. Suas passivas são +100 de vida máxima e +5 de defesa. Azrathia concede Ruptura Sísmica e as três passivas derivadas do Sentinela Caído; o ícone WebP é validado no prebuild.
+
+## Aplicação das passivas
+`PassiveModifierAggregator` agrega os modificadores de atributos declarados nas cartas equipadas; `AbilityRuntime` aplica o resultado por `Player.setWaifuPassiveModifiers()` e executa os efeitos condicionais. `Player.baseStats` mantém os atributos permanentes do save; `Player.stats` contém valores efetivos usados por combate, movimento e regeneração. Equipar/desequipar recalcula os modificadores sem contaminar a progressão permanente.
+
+## Registro canônico das instâncias
+
+`WaifuCollectionStore` (`src/systems/waifus/WaifuCollectionStore.js`) é a fonte única dos dados individuais de cada carta. Cada registro é indexado por `instanceId` e contém a progressão de intimidade. O `waifuId` continua apontando para a definição da espécie no catálogo.
+
+- `get(instanceId)` consulta uma instância; `getAll()` fornece uma lista para leitura; `add`, `update` e `remove` são as operações de escrita.
+- Equipamento e Casa guardam somente referências `instanceId`; recebem a coleção do Store para resolver essas referências.
+- `WaifuIntimacyManager` é uma fachada sobre o Store, sem mapa próprio de progresso.
+- Jaula, Casa, Perfil e combate consultam os mesmos registros; as interfaces não são proprietárias dos dados.
+- Alterações são notificadas pelo Store; a integração reconcilia habilidades e agenda a persistência.
+- O Store é independente do Phaser e do ciclo de vida das Scenes.
+
+## Aquisição, coleção e equipamento
+- Waifus são obtidas exclusivamente por drops de monstros.
+- Cada aquisição é uma instância persistida com `instanceId`, `waifuId`, qualidade sorteada, nível, data e espécie de origem. A raridade não é um dado do runtime: já está representada na moldura incorporada à arte final da personagem.
+- Cópias são instâncias distintas; `WaifuEquipmentManager` mantém até três instâncias, valida propriedade e impede equipar a mesma espécie duas vezes.
+- Os três espaços do Perfil representam cartas; cada carta pode conceder habilidade, passivas e skin.
+
+## Qualidade individual da carta
+
+- **Raridade:** fixa na definição da carta. Escala oficial: Comum, Incomum, Raro, Épico e Lendário.
+- **Qualidade:** sorteada uma única vez em cada aquisição. Escala oficial: Plebeia, Nobre, Dama, Princesa e Rainha. Cópias da mesma waifu podem ter qualidades diferentes.
+- Os símbolos internos D/C/B/A/S correspondem, nessa ordem, às cinco qualidades; são IDs legados e não nomes de rank.
+- A raridade da waifu permanece incorporada à moldura do arquivo final. A raridade também existe como dado no catálogo, mas não altera atributos/passivas automaticamente.
+- Qualidade não altera a raridade visual da arte nem os atributos/passivas por si só.
+
+## Casa e armazenamento de instâncias
+
+`WaifuHouseManager` mantém doze posições disponíveis desde o início. Cada posição armazena somente o `instanceId` de uma carta já pertencente à coleção principal; os dados da carta não são copiados. Cópias da mesma espécie podem ocupar posições distintas quando são instâncias diferentes. O manager valida propriedade, unicidade e limites, e oferece adição/substituição, retirada e movimentação/troca. A Casa não altera os três slots de equipamento: coleção, armazenamento e equipamento mantêm referências à mesma instância. As doze referências são persistidas em `waifuHouseSlots`.
+
+Na interface, **Jaula** é o nome do painel de coleção; **Casa** é o painel separado de armazenamento. A Casa reutiliza a moldura e a área útil visual da Jaula, mas tem grade CSS independente da galeria. São doze células próprias em três colunas, cada uma com proporção 2:3 para a carta ou um botão translúcido de adicionar. A rolagem pertence à grade interna da Casa, com contenção de overscroll e gesto vertical por toque. Ações de adicionar, retirar, substituir e mover/trocar manipulam somente referências `instanceId`; não criam cópias de dados da carta nem interferem no equipamento.
+
+**Validação manual:** em 29/11/2026, o usuário confirmou no Android que os conteúdos implementados e a rolagem da Casa funcionam conforme esperado. Essa confirmação registra o aparelho/configuração testados, sem afirmar cobertura de todos os tamanhos de tela.
+
+## Arquivos centrais
+- `src/systems/waifus/WaifuGiftManager.js`: valida presentes, coordena consumo do inventário e concessão de EXP de intimidade, restaura o item se a progressão falhar e emite o callback de item usado.
+- `src/data/waifus/catalog.js`: contrato e dados das cartas.
+- `src/systems/waifus/WaifuEquipmentManager.js`: equipamento e persistência.
+- `src/systems/waifus/WaifuHouseManager.js`: doze posições de armazenamento e validação de instâncias.
+- `src/systems/waifus/WaifuAbilitySystem.js`: habilidades ativas manuais, agregação passiva e controle da skin.
+- `src/entities/Player.js`: atributos-base e efetivos.
+- `src/ui/HtmlGameUI.js` e `src/ui/cards/CardGallery.js`: coleção de cartas adquiridas e detalhe frente/verso compartilhado com o Bestiário.
+- `src/scenes/Game.js`: integração, persistência e aplicação de modificadores.
+
+## Estado atual e limites
+- Donzela Slime: uma habilidade ativa manual (Gosma Azul: 10 dano, 10 energia, 10 s de recarga), duas passivas (+100 vida máxima e +5 defesa) e uma skin (Skin 2).
+- Orca: Regeneração Orca (10 de vida/s por 3 s, 30 no total, recarga de 15 s), Regeneração Brutal (+1,5 regeneração de vida/s fora de combate) e Vitalidade Colossal (+150 vida máxima).
+- Azrathia: Ruptura Sísmica (28 dano, área de 3 m, atordoamento de 1,5 s, 25 energia e 12 s de recarga), Couraça do Sentinela (+8 defesa), Fúria Ancestral (+15% velocidade de ataque) e Resistência Colossal (+100 vida máxima). A habilidade escala +2 de dano por nível de intimidade; as passivas escalam conforme seus campos `intimacyPerLevel`.
+- Nenhum bônus passivo fictício ou alteração de balanceamento foi adicionado.
+- Outras cartas serão preenchidas no catálogo quando seus efeitos forem definidos.
+- Presentes, evolução de nível e balanceamento das passivas permanecem pendentes.
+- Slime e Orc possuem tabelas de drop implementadas; Orca é drop do Orc com chance de 20%, e Azrathia permanece como drop do Sentinela Caído.
+
+
+## Apresentação das habilidades no equipamento do Perfil
+
+Na página Perfil → Cartas Equipadas, os três espaços são posicionados na parte superior da área útil, sem o título redundante “CARTAS EQUIPADAS”. Cada carta equipada possui uma área própria logo abaixo da arte, preenchida somente com o nome e a descrição da habilidade automática e das passivas declaradas no catálogo. A descrição geral da personagem e a descrição da skin não são repetidas nesse espaço. O botão de transformação permanece abaixo da área de habilidades; as ações de equipar/remover e os efeitos de gameplay não são alterados.
+
+
+## Intimidade por instância (estrutura 2.20.0)
+`WaifuIntimacyManager` mantém um único nível de intimidade e sua experiência por `instanceId`, persistidos em `waifuIntimacy`. Não existe um nível separado na carta. A progressão ocorre exclusivamente por EXP concedida por presentes consumidos no inventário; `WaifuGiftManager` coordena o fluxo e cada presente aplica a quantidade definida em `giftExperience`. O nível de intimidade é a fonte única para escalonar habilidades e passivas da instância, sem alterar nível geral do jogador, qualidade ou equipamento.
+
+
+## Bônus de intimidade e atributos detalhados (2.20.8)
+O painel de ações da carta na Casa apresenta a descrição da habilidade ativa e das passivas, valores-base e bônus de intimidade em campos separados. Valores-base são dourados e bônus são azul-claro.
+
+A escala usa exclusivamente o nível de intimidade da instância. No nível 1 o bônus é zero:
+- Gosma Azul: dano-base 10, +1 por nível acima do nível 1.
+- Vitalidade Gelatinosa: vida máxima-base +100, +5 por nível acima do nível 1.
+- Defesa Natural: defesa-base +5, +0,5 por nível acima do nível 1.
+
+O dano efetivo é calculado no disparo. As passivas são recalculadas nas estatísticas efetivas do jogador quando a intimidade muda. Os bônus não são gravados nos atributos permanentes.
+

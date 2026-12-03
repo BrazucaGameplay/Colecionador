@@ -1,0 +1,39 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { getBestiaryCatalog, getBestiaryEntries } from '../src/data/bestiary/index.js';
+import { BOSS_DEFINITIONS, getBossDefinition } from '../src/data/bosses/index.js';
+
+test('bestiário separa catálogo de espécies comuns e catálogo de Boss únicos', () => {
+  const catalog = getBestiaryCatalog();
+  assert.ok(Array.isArray(catalog.monsters));
+  assert.ok(Array.isArray(catalog.bosses));
+  assert.ok(catalog.monsters.some(entry => entry.id === 'slime' && entry.category === 'monster' && entry.rarity === 'Comum'));
+  assert.ok(catalog.monsters.every(entry => ['Comum', 'Incomum', 'Raro', 'Épico', 'Lendário'].includes(entry.rarity)));
+  assert.equal(catalog.bosses.length, 1);
+  assert.equal(catalog.bosses[0].id, 'sentinela-caido');
+  assert.equal(catalog.bosses[0].category, 'boss');
+  assert.equal(BOSS_DEFINITIONS['sentinela-caido'], getBossDefinition('sentinela-caido'));
+  assert.equal(getBossDefinition('not-registered'), null);
+});
+
+test('consulta do bestiário retorna uma entrada por definição, não por instância', () => {
+  const monsters = getBestiaryEntries('monsters');
+  const all = getBestiaryEntries('all');
+  assert.equal(monsters.filter(entry => entry.id === 'slime').length, 1);
+  assert.equal(all.length, monsters.length + 1);
+  assert.equal(getBestiaryEntries('unknown').length, 0);
+  assert.equal(getBestiaryEntries('bosses').length, 1);
+});
+
+
+test('Slime é a primeira carta conectada; imagens arquivadas não viram registros automaticamente', () => {
+  const catalog = getBestiaryCatalog();
+  assert.equal(catalog.monsters.length, 1);
+  assert.equal(catalog.monsters[0].id, 'slime');
+  assert.equal(catalog.monsters[0].cardAsset, 'assets/cards/monsters/slime/slime.jpg');
+  assert.equal(catalog.bosses.length, 1);
+  assert.equal(catalog.bosses[0].name, 'Sentinela Caído');
+  assert.match(catalog.bosses[0].description, /Impacto Sísmico/);
+  assert.equal(catalog.bosses[0].cardAsset, 'assets/cards/bosses/sentinela_caido.jpg');
+  assert.equal(catalog.bosses[0].definition.name, 'Sentinela Caído');
+});
