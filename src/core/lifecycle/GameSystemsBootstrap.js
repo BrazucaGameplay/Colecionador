@@ -11,6 +11,12 @@ import CombatResolver from '../../systems/combat/CombatResolver.js';
 import CombatEventPipeline from '../../systems/combat/CombatEventPipeline.js';
 import EffectScheduler from '../../systems/abilities/EffectScheduler.js';
 import EffectRuntime from '../../systems/abilities/EffectRuntime.js';
+import DamagePipeline from '../../systems/abilities/DamagePipeline.js';
+import StatusSystem from '../../systems/abilities/StatusSystem.js';
+import TargetingResolver from '../../systems/abilities/TargetingResolver.js';
+import EffectRegistry from '../../systems/abilities/EffectRegistry.js';
+import AbilityRuntime from '../../systems/abilities/AbilityRuntime.js';
+import { getWaifuDefinition } from '../../data/waifus/catalog.js';
 import MonsterAIController from '../../systems/monsters/MonsterAIController.js';
 import BossAbilitySystem from '../../systems/bosses/BossAbilitySystem.js';
 import ActorRendererSync from '../../systems/gameplay/ActorRendererSync.js';
@@ -25,7 +31,8 @@ export default class GameSystemsBootstrap {
 
   initialize({
     player, characterRenderer, camera, cameraController, monsterManager, bossManager = null,
-    showLevelUpNotice = () => {}, waifuAbilities = null
+    showLevelUpNotice = () => {}, waifuAbilities = null, waifuEquipment = null,
+    getIntimacyLevel = () => 1
   } = {}) {
     const scene = this.scene;
     if (!scene || this.initialized) throw new Error('GameSystemsBootstrap já foi inicializado ou foi encerrado.');
@@ -53,6 +60,35 @@ export default class GameSystemsBootstrap {
     scene.combatEventPipeline = new CombatEventPipeline();
     scene.effectScheduler = new EffectScheduler();
     scene.effectRuntime = new EffectRuntime({ pipeline: scene.combatEventPipeline, scheduler: scene.effectScheduler });
+    scene.statusSystem = new StatusSystem({
+      scheduler: scene.effectScheduler,
+      definitions: {
+        'hecathria-abyssal-inheritance': {
+          durationMs: 6000, stackRule: 'stack', maxStacks: 5
+        }
+      }
+    });
+    scene.damagePipeline = new DamagePipeline({ status: scene.statusSystem });
+    scene.effectRegistry = new EffectRegistry();
+    scene.abilityRuntime = waifuEquipment ? new AbilityRuntime({
+      equipment: waifuEquipment,
+      getDefinition: getWaifuDefinition,
+      getIntimacyLevel,
+      registry: scene.effectRegistry,
+      targeting: new TargetingResolver({ collectEntities: collectTargets }),
+      services: {
+        caster: player,
+        bus: scene.combatEventPipeline,
+        damagePipeline: scene.damagePipeline,
+        damage: scene.damagePipeline,
+        status: scene.statusSystem,
+        energy: {
+          current: () => player.energy,
+          spend: amount => player.spendEnergy(amount),
+          restore: amount => player.restoreEnergy(amount)
+        }
+      }
+    }) : null;
     monsterManager.setCombatEventPipeline?.(scene.combatEventPipeline);
     bossManager?.setCombatEventPipeline?.(scene.combatEventPipeline);
     scene.combatDirector = new CombatDirector({
@@ -130,7 +166,7 @@ export default class GameSystemsBootstrap {
     return {
       progression: scene.progression, movementEngine: scene.movementEngine, combatDirector: scene.combatDirector,
       combatResolver: scene.combatResolver, combatEventPipeline: scene.combatEventPipeline,
-      effectRuntime: scene.effectRuntime, effectScheduler: scene.effectScheduler, monsterAI: scene.monsterAI,
+      effectRuntime: scene.effectRuntime, effectScheduler: scene.effectScheduler, abilityRuntime: scene.abilityRuntime, monsterAI: scene.monsterAI,
       gameplaySimulation: scene.gameplaySimulation, touchInput: scene.touchInput,
       performanceMonitor: scene.performanceMonitor, destinationMarker: scene.destinationMarker
     };
@@ -144,6 +180,10 @@ export default class GameSystemsBootstrap {
     scene.gameplaySimulation?.destroy(); scene.gameplaySimulation = null;
     scene.monsterManager?.setCombatEventPipeline?.(null);
     scene.bossManager?.setCombatEventPipeline?.(null);
+    scene.abilityRuntime?.destroy(); scene.abilityRuntime = null;
+    scene.statusSystem?.destroy(); scene.statusSystem = null;
+    scene.damagePipeline?.destroy(); scene.damagePipeline = null;
+    scene.effectRegistry?.destroy(); scene.effectRegistry = null;
     scene.effectRuntime?.destroy(); scene.effectRuntime = null;
     scene.effectScheduler?.destroy(); scene.effectScheduler = null;
     scene.combatEventPipeline?.destroy(); scene.combatEventPipeline = null;
