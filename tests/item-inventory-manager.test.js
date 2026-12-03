@@ -30,6 +30,6 @@ test('ignora IDs desconhecidos ao restaurar save', () => {
 test('Rosa tem a descrição e o efeito de presente definidos', () => {
   const rose = getItemDefinition('rose');
   assert.equal(rose.name, 'Rosa');
-  assert.equal(rose.description, 'Dê de presente a uma waifu e ganhe 1 de intimidade.');
-  assert.equal(rose.giftIntimacy, 1);
+  assert.equal(rose.description, 'Dê de presente a uma waifu e ganhe 1 EXP de intimidade.');
+  assert.equal(rose.giftExperience, 1);
 });

@@ -51,7 +51,9 @@ export default class EffectRuntime {
     const previous = target.statusEffects.get(id);
     if (previous?.scheduleId) this.scheduler.cancel(previous.scheduleId, 'replaced');
     const requestedDuration = Math.max(0, Number(durationMs) || 0);
-    const remainingStun = id === 'stun' ? Math.max(0, Number(target.stunnedUntil) - Number(now)) : 0;
+    const stunnedUntil = Number(target.stunnedUntil) || 0;
+    const currentTime = Number(now) || 0;
+    const remainingStun = id === 'stun' ? Math.max(0, stunnedUntil - currentTime) : 0;
     const effectiveDuration = Math.max(requestedDuration, remainingStun);
     const status = { id, startedAt: now, endsAt: now + effectiveDuration, metadata };
     if (id === 'stun') target.applyStun?.(now, effectiveDuration);
