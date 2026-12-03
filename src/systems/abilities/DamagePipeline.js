@@ -1,4 +1,4 @@
-/** Pipeline de modificadores de dano, independente da cena e da camada visual. */
+/** Agrega modificadores de dano de fontes equipadas sem depender da cena. */
 export default class DamagePipeline {
   constructor({ status = null } = {}) {
     this.status = status;
@@ -14,14 +14,16 @@ export default class DamagePipeline {
   }
 
   unregister(sourceId) {
+    const prefix = String(sourceId || '') + ':';
     for (let index = this.modifiers.length - 1; index >= 0; index--) {
-      if (this.modifiers[index].sourceId === sourceId || this.modifiers[index].sourceId.startsWith(sourceId + ':')) this.modifiers.splice(index, 1);
+      const owner = String(this.modifiers[index].sourceId);
+      if (owner === String(sourceId) || owner.startsWith(prefix)) this.modifiers.splice(index, 1);
     }
   }
 
   compute(baseDamage, context = {}) {
     if (this.destroyed) return Math.max(0, Number(baseDamage) || 0);
-    let multiplier = 1;
+    let percent = 0;
     let flat = 0;
     for (let index = 0; index < this.modifiers.length; index++) {
       const modifier = this.modifiers[index].modifier;
@@ -36,9 +38,9 @@ export default class DamagePipeline {
       }
       const value = modifier.value * stacks;
       if (modifier.mode === 'flat') flat += value;
-      else if (modifier.mode === 'percent') multiplier *= 1 + value / 100;
+      else if (modifier.mode === 'percent') percent += value;
     }
-    return Math.max(0, (Math.max(0, Number(baseDamage) || 0) * multiplier) + flat);
+    return Math.max(0, (Math.max(0, Number(baseDamage) || 0) * (1 + percent / 100)) + flat);
   }
 
   destroy() {
