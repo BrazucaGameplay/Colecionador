@@ -19,8 +19,7 @@ export const WAIFU_DROP_TABLES = Object.freeze({
       name: 'Azrathia',
       chance: 0.20,
       qualityWeights: WAIFU_QUALITY_WEIGHTS
-    }),
-
+    })
   ])
 });
 

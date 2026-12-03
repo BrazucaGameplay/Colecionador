@@ -51,9 +51,9 @@ export const WAIFU_CATALOG = Object.freeze([
     rarity: 'Incomum',
     cardAsset: 'assets/cards/waifus/ogra.webp',
     activeAbility: Object.freeze({
-      id: 'orca-regeneracao-ogrina',
+      id: 'orca-regeneracao-orca',
       name: 'Regeneração Orca',
-      iconAsset: 'assets/ui/abilities/orca-regeneration.svg',
+      iconAsset: 'assets/ui/abilities/ogra-regeneration.svg',
       description: 'Cura: 10 de vida/s | Duração: 3 s | Recarga: 15 s',
       flavorDescription: 'A vitalidade da Orca restaura a vida do protagonista continuamente por três segundos.',
       kind: 'heal-over-time',
