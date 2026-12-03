@@ -1,3 +1,12 @@
+## 2.33.8 — Centraliza a ativação e a recarga das habilidades (03/12/2026)
+
+- Declara no catálogo o custo, o tipo de alvo e o executor de cada habilidade ativa: Decreto da Ruína, Regeneração Orca, Ruptura Sísmica e Gosma Azul.
+- `AbilityRuntime` passa a fornecer os três slots da HUD, resolver alvo, validar energia, cobrar custo, controlar recarga por instância e escalar dano pela intimidade.
+- A ativação manual e a ativação automática do combate usam o runtime; `HtmlGameUI` lê dele os tempos de recarga.
+- O adaptador `scene-ability` mantém os efeitos visuais e operações específicas do Phaser na cena, sem duplicar cobrança de energia ou recarga.
+- Adiciona teste da habilidade real da Slime, incluindo dano escalado, consumo de energia e recarga.
+- Versão PATCH: 2.33.7 → 2.33.8.
+
 ## 2.33.7 — Centraliza a aplicação das passivas no AbilityRuntime (03/12/2026)
 
 - Move a aplicação de passivas de atributos de `WaifuAbilitySystem` para `AbilityRuntime`, mantendo os valores e a escala por intimidade.
