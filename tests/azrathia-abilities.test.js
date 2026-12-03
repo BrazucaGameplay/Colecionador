@@ -2,7 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { getWaifuDefinition } from '../src/data/waifus/catalog.js';
 import WaifuEquipmentManager from '../src/systems/waifus/WaifuEquipmentManager.js';
-import WaifuAbilitySystem, { aggregatePassiveAbilities } from '../src/systems/waifus/WaifuAbilitySystem.js';
+import { aggregatePassiveAbilities } from '../src/systems/waifus/WaifuAbilitySystem.js';
+import AbilityRuntime from '../src/systems/abilities/AbilityRuntime.js';
+import EffectRegistry from '../src/systems/abilities/EffectRegistry.js';
+import TargetingResolver from '../src/systems/abilities/TargetingResolver.js';
 import Monster from '../src/entities/Monster.js';
 
 test('Azrathia concede uma ativa e exatamente três passivas inspiradas no Sentinela Caído', () => {
@@ -31,19 +34,39 @@ test('passivas de Azrathia aplicam defesa, velocidade de ataque e vida máxima s
   });
 });
 
-test('Ruptura Sísmica aparece no slot equipado e respeita o contrato de habilidade manual', () => {
+test('Ruptura Sísmica aparece no slot equipado e respeita o contrato do AbilityRuntime', () => {
   const card = { instanceId: 'azrathia-2', waifuId: 'azrathia', quality: 'A', name: 'Azrathia' };
   const equipment = new WaifuEquipmentManager({ collection: [card] });
   equipment.equip(card.instanceId);
   const launched = [];
-  const abilities = new WaifuAbilitySystem({ equipment, onProjectile: payload => { launched.push(payload); return true; } });
-  const slot = abilities.getActiveAbilitySlots(0)[0];
+  let energy = 50;
+  const registry = new EffectRegistry();
+  const runtime = new AbilityRuntime({
+    equipment,
+    getDefinition: getWaifuDefinition,
+    registry,
+    targeting: new TargetingResolver(),
+    services: {
+      caster: { alive: true },
+      energy: {
+        current: () => energy,
+        spend: amount => { if (energy < amount) return false; energy -= amount; return true; },
+        restore: amount => { energy += amount; }
+      },
+      sceneAbilityExecutor: context => { launched.push(context); return true; }
+    }
+  });
+  const slot = runtime.getActiveAbilitySlots(0)[0];
   assert.equal(slot.name, 'Ruptura Sísmica');
   assert.equal(slot.icon, 'assets/ui/abilities/azrathia-seismic-impact.webp');
   assert.equal(slot.energyCost, 25);
-  assert.equal(abilities.activateAbility(card.instanceId, { id: 'sentinela-caido', alive: true }, 0).changed, true);
+  assert.equal(runtime.activate(card.instanceId, { id: 'sentinela-caido', alive: true }, 0).changed, true);
   assert.equal(launched[0].ability.kind, 'area-stun');
-  assert.equal(abilities.activateAbility(card.instanceId, { id: 'sentinela-caido', alive: true }, 1000).reason, 'cooldown');
+  assert.equal(energy, 25);
+  assert.equal(runtime.activate(card.instanceId, { id: 'sentinela-caido', alive: true }, 1000).reason, 'cooldown');
+  runtime.destroy();
+  registry.destroy();
+  equipment.destroy();
 });
 
 test('atordoamento impede movimento e termina no prazo configurado', () => {
