@@ -1,0 +1,50 @@
+name: Copiar arquivo de dentro do ZIP
+
+on:
+  push:
+    branches:
+      - test/copia-arquivo-do-zip
+    paths:
+      - .github/workflows/copiar-arquivo-zip.yml
+
+permissions:
+  contents: write
+
+jobs:
+  copy-one-file:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o repositório
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Copiar um arquivo do ZIP sem extraí-lo localmente fora do runner
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          archive = Path("art-source/vfx/elie-studio-FREE-VFX-GIFT-COLLECTION.zip")
+          destination = Path("zip-copy-test")
+
+          with ZipFile(archive) as z:
+              entry = next((name for name in z.namelist() if not name.endswith("/") and not name.startswith("__MACOSX/")), None)
+              if entry is None:
+                  raise SystemExit("O ZIP não contém arquivos.")
+              output = destination / entry
+              output.parent.mkdir(parents=True, exist_ok=True)
+              output.write_bytes(z.read(entry))
+              print(f"Arquivo copiado: {entry} -> {output}")
+          PY
+
+      - name: Registrar somente o arquivo copiado
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm .github/workflows/copiar-arquivo-zip.yml
+          git add zip-copy-test/
+          git commit -m "Copia um arquivo do pacote VFX"
+          git push
