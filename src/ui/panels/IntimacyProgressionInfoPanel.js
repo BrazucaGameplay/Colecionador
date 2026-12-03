@@ -22,15 +22,9 @@ export default class IntimacyProgressionInfoPanel {
   constructor(parent) {
     this.node = element('section', 'html-game-ui__intimacy-info');
     this.node.setAttribute('aria-label', 'Tabelas informativas de progressão da intimidade');
-    this.node.append(
-      element('div', 'html-game-ui__house-heading', 'PROGRESSÃO DA INTIMIDADE'),
-      element('p', 'html-game-ui__intimacy-info-note',
-        'Tabela de referência proposta. Os dados desta tela são apenas informativos e ainda não são aplicados aos atributos ou às habilidades.')
-    );
+    this.node.append(element('div', 'html-game-ui__house-heading', 'PROGRESSÃO DA INTIMIDADE'));
     this.appendTable('HABILIDADE ATIVA', ACTIVE_ROWS);
     this.appendTable('HABILIDADES PASSIVAS', PASSIVE_ROWS);
-    this.node.append(element('p', 'html-game-ui__intimacy-info-footnote',
-      'Marcos apresentados: níveis 1, 5, 10, 15 e 20. Os níveis intermediários foram previstos para crescimento gradual; os valores ainda serão definidos.'));
     parent.append(this.node);
   }
 
