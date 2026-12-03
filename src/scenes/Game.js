@@ -25,7 +25,6 @@ import ItemInventoryManager from '../systems/items/ItemInventoryManager.js';
 import { getItemDefinition } from '../data/items/catalog.js';
 import AudioManager from '../systems/audio/AudioManager.js';
 import { COMBAT_EVENTS } from '../systems/combat/CombatEventPipeline.js';
-import { getWaifuDefinition } from '../data/waifus/catalog.js';
 
 const HECATHRIA_QUALITY_WEIGHTS = Object.freeze([
   Object.freeze({ quality: 'S', weight: 1 }),
@@ -134,13 +133,14 @@ export default class Game extends Phaser.Scene {
         // Reconcile the skill against the new equipment before persisting either state.
         // If reconciliation changes the skill, onStateChange performs the single save.
         const reconciliation = this.waifuAbilities?.reconcileEquipment();
+        this.abilityRuntime?.reconcileEquipment();
         // O equipamento já foi alterado pelo manager. Mesmo se a aparência
         // não sincronizar, persista os IDs equipados; o retry corrigirá a skin depois.
         if (reconciliation?.synchronized === false || !reconciliation?.changed) this.persistProgress();
       }
     });
 
-    this.waifuIntimacy = new WaifuIntimacyManager({ collection: this.waifuCollection, progress: this.savedProgress.waifuIntimacy, onChange: () => { this.waifuAbilities?.applyPassiveModifiers(); this.persistProgress(); } });
+    this.waifuIntimacy = new WaifuIntimacyManager({ collection: this.waifuCollection, progress: this.savedProgress.waifuIntimacy, onChange: () => { this.waifuAbilities?.applyPassiveModifiers(); this.abilityRuntime?.reconcileEquipment(); this.persistProgress(); } });
     this.itemInventory = new ItemInventoryManager({ items: this.savedProgress.inventoryItems, onChange: () => this.persistProgress() });
     this.waifuGifts = new WaifuGiftManager({
       inventory: this.itemInventory,
@@ -269,9 +269,11 @@ export default class Game extends Phaser.Scene {
       monsterManager: this.monsterManager,
       bossManager: this.bossManager,
       showLevelUpNotice: level => this.showLevelUpNotice(level),
-      waifuAbilities: this.waifuAbilities
+      waifuAbilities: this.waifuAbilities,
+      waifuEquipment: this.waifuEquipment,
+      getIntimacyLevel: instanceId => this.waifuIntimacy?.getProgress(instanceId)?.level || 1
     });
-    this.bindHecathriaCombatEffects();
+    this.bindHecathriaMarkStacking();
 
     // Game permanece ativo enquanto a interface é exibida em cena própria.
     this.scene.launch('GameUI');
@@ -449,6 +451,7 @@ export default class Game extends Phaser.Scene {
       if (this.waifuEquipment) { this.waifuEquipment.collection = this.waifuCollection; this.waifuEquipment.equippedIds = previousEquippedIds; }
       this.waifuAbilities?.reconcileEquipment();
       this.waifuAbilities?.applyPassiveModifiers();
+      this.abilityRuntime?.reconcileEquipment();
       this._statueExchangePending = false;
       return { changed: false, reason: 'save-failed' };
     }
@@ -513,53 +516,17 @@ export default class Game extends Phaser.Scene {
     return this.waifuEquipment?.getEquipped?.().some(card => card.waifuId === 'hecathria') === true;
   }
 
-  bindHecathriaCombatEffects() {
+  bindHecathriaMarkStacking() {
     const pipeline = this.combatEventPipeline;
-    if (!pipeline || this._hecathriaCombatUnsubscribers) return;
-    const unsubscribe = [];
-
-    unsubscribe.push(pipeline.on(COMBAT_EVENTS.BEFORE_DAMAGE, event => {
-      if (!this.isHecathriaEquipped() || event.source !== this.player) return;
-      const passives = getWaifuDefinition('hecathria')?.passiveAbilities || [];
-      const marked = event.target?.statusEffects?.has('hecathria-doom-mark') === true;
-      const inheritance = this.player?.statusEffects?.get('hecathria-abyssal-inheritance');
-      const stackEffect = passives.find(item => item.combatEffect?.type === 'damage-per-kill')?.combatEffect;
-      const markedBonus = passives.find(item => item.combatEffect?.type === 'damage-vs-marked')?.combatEffect?.bonus || 0;
-      const stacks = Math.max(0, Math.min(stackEffect?.maxStacks || 0, Number(inheritance?.metadata?.stacks) || 0));
-      const bonus = (marked ? markedBonus : 0) + stacks * (stackEffect?.bonusPerStack || 0);
-      if (bonus > 0) event.amount *= 1 + bonus;
-    }));
-
-    unsubscribe.push(pipeline.on(COMBAT_EVENTS.DAMAGE_APPLIED, event => {
-      if (!this.isHecathriaEquipped()) return;
-      if (event.target === this.player && event.source !== this.player) {
-        const pact = getWaifuDefinition('hecathria')?.passiveAbilities
-          ?.find(item => item.combatEffect?.type === 'damage-to-energy')?.combatEffect;
-        if (pact) this.effectRuntime?.restoreEnergy(this.player,
-          Math.min(pact.maxPerHit, Math.max(0, event.applied) * pact.ratio));
-        return;
-      }
-      if (event.source !== this.player || !event.target?.alive) return;
+    if (!pipeline || this._hecathriaMarkUnsubscribe) return;
+    this._hecathriaMarkUnsubscribe = pipeline.on(COMBAT_EVENTS.DAMAGE_APPLIED, event => {
+      if (!this.isHecathriaEquipped() || event.source !== this.player || !event.target?.alive) return;
       const mark = event.target.statusEffects?.get('hecathria-doom-mark');
-      if (mark?.metadata) mark.metadata.stacks = Math.min(5, (Number(mark.metadata.stacks) || 0) + 1);
-    }));
-
-    unsubscribe.push(pipeline.on(COMBAT_EVENTS.ACTOR_KILLED, event => {
-      if (!this.isHecathriaEquipped() || event.source !== this.player || !this.effectRuntime) return;
-      const inheritance = getWaifuDefinition('hecathria')?.passiveAbilities
-        ?.find(item => item.combatEffect?.type === 'damage-per-kill')?.combatEffect;
-      if (!inheritance) return;
-      const previous = this.player?.statusEffects?.get('hecathria-abyssal-inheritance');
-      const stacks = Math.min(inheritance.maxStacks, (Number(previous?.metadata?.stacks) || 0) + 1);
-      this.effectRuntime.applyStatus(this.player, {
-        id: 'hecathria-abyssal-inheritance',
-        durationMs: inheritance.durationMs,
-        now: event.now,
-        metadata: { stacks }
-      });
-    }));
-
-    this._hecathriaCombatUnsubscribers = unsubscribe;
+      if (mark?.metadata) {
+        const maximum = Math.max(1, Number(mark.metadata.maxMarks) || 5);
+        mark.metadata.stacks = Math.min(maximum, (Number(mark.metadata.stacks) || 0) + 1);
+      }
+    });
   }
 
   launchHecathriaDecree({ ability, target }) {
@@ -727,8 +694,8 @@ export default class Game extends Phaser.Scene {
     this.cameraController?.destroy();
     this.cameraController = null;
     this.camera = null;
-    for (const unsubscribe of this._hecathriaCombatUnsubscribers || []) unsubscribe();
-    this._hecathriaCombatUnsubscribers = null;
+    this._hecathriaMarkUnsubscribe?.();
+    this._hecathriaMarkUnsubscribe = null;
     this.gameSystemsBootstrap?.destroy();
     this.waifuAbilities?.destroy(); this.waifuAbilities = null;
     this.waifuEquipment?.destroy(); this.waifuEquipment = null;
