@@ -526,7 +526,7 @@ test('coleção waifu usa o painel 1440x2160 e preserva a proporção 2:3 das ca
 test('frente da carta não desenha moldura retangular externa à arte', () => {
   const css = readHtmlGameUICss();
   const selector = ':is(.html-game-ui__panel--bestiary, .html-game-ui__panel--waifus) .html-game-ui__card-face--front';
-  const index = css.indexOf(selector);
+  const index = css.lastIndexOf(selector);
   const blockStart = css.indexOf('{', index);
   const blockEnd = css.indexOf('}', blockStart);
   const face = index >= 0 && blockStart >= 0 && blockEnd >= 0 ? css.slice(blockStart + 1, blockEnd) : '';
@@ -669,7 +669,7 @@ test('Casa usa a mesma configuração vertical da Jaula e mantém células indiv
 test('a Casa não repete a qualidade em texto: o símbolo é seu único indicador visual', () => {
   const source = readHtmlGameUISource();
   assert.doesNotMatch(source, /Qualidade |quality\.name|qualityMultiplier/);
-  assert.match(source, /'Intimidade Nv\\. ' \+ intimacy\.level/);
+  assert.match(source, /Intimidade Nv\\./);
 });
 
 

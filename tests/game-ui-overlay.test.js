@@ -160,7 +160,8 @@ test('menu abre painéis informativos e o toque fora ou o X fecha o overlay', ()
     flipCard.click();
     assert.ok(flipCard.className.includes('is-flipped'), 'a carta deve girar para mostrar o verso');
     assert.equal(flipCard.getAttribute('aria-pressed'), 'true');
-    assert.ok(findByClass(flipCard, 'html-game-ui__card-stats'), 'o verso deve exibir os status reais');
+    assert.ok(findByClass(flipCard, 'html-game-ui__card-description'), 'o verso enciclopédico exibe a descrição da criatura');
+    assert.equal(findByClass(flipCard, 'html-game-ui__card-stats'), null, 'a enciclopédia não expõe os números internos de combate');
     assert.equal(findByClass(ui.activePanel.node, 'html-game-ui__card-navigation'), null, 'o botão interno antigo deve ser removido');
     globalBack.click();
     assert.equal(ui.activePanel.cardGallery.page, 'gallery');
