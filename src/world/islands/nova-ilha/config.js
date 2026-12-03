@@ -71,12 +71,12 @@ export const ISLAND_03_CONFIG = Object.freeze({
     islandHub: Object.freeze({
       id: 'island-03-return-portal',
       type: 'portal',
-      x: 1921,
+      x: 1621,
       y: 271 + ISLAND_03_VERTICAL_OFFSET,
       radiusX: 180,
       radiusY: 300,
       activationRange: 360,
-      approach: Object.freeze({ x: 1921, y: 471 + ISLAND_03_VERTICAL_OFFSET }),
+      approach: Object.freeze({ x: 1621, y: 471 + ISLAND_03_VERTICAL_OFFSET }),
       visualScale: 1.1088
     })
   })

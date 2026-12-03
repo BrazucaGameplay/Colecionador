@@ -1,3 +1,9 @@
+## 2.35.21 — Desloca o portal da Nova Ilha para a esquerda (03/12/2026)
+
+- Move o portal de retorno da Nova Ilha 300 unidades para a esquerda, de X=1921 para X=1621.
+- Atualiza junto o ponto de aproximação para manter o acesso e a interação alinhados ao portal.
+- Versão PATCH: 2.35.20 → 2.35.21.
+
 ## 2.35.20 — Integra a extensão norte da Nova Ilha (03/12/2026)
 
 - Adiciona `ilha3_parte2.webp` como extensão superior do terreno da Ilha 3, conectada à borda norte da ilha existente.
