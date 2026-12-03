@@ -20,7 +20,7 @@ test('HUD mostra três habilidades equipadas e autoataque apenas como indicador'
     const game = {
       time: { now: 2500 },
       player: { alive: true, energy: 50 },
-      waifuAbilities: {
+      abilityRuntime: {
         getActiveAbilitySlots: () => [
           { instanceId: 'slime-slot-1', cardName: 'Donzela Slime', icon: 'assets/ui/abilities/blue-slime-projectile.svg', name: 'Gosma Azul', energyCost: 10, remainingMs: 0 },
           null, null
