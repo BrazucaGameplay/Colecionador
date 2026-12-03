@@ -65,6 +65,7 @@ Na interface, **Jaula** é o nome do painel de coleção; **Casa** é o painel s
 **Validação manual:** em 29/11/2026, o usuário confirmou no Android que os conteúdos implementados e a rolagem da Casa funcionam conforme esperado. Essa confirmação registra o aparelho/configuração testados, sem afirmar cobertura de todos os tamanhos de tela.
 
 ## Arquivos centrais
+- `src/systems/waifus/WaifuGiftManager.js`: valida presentes, coordena consumo do inventário e concessão de EXP de intimidade, restaura o item se a progressão falhar e emite o callback de item usado.
 - `src/data/waifus/catalog.js`: contrato e dados das cartas.
 - `src/systems/waifus/WaifuEquipmentManager.js`: equipamento e persistência.
 - `src/systems/waifus/WaifuHouseManager.js`: doze posições de armazenamento e validação de instâncias.
@@ -89,7 +90,7 @@ Na página Perfil → Cartas Equipadas, os três espaços são posicionados na p
 
 
 ## Intimidade por instância (estrutura 2.20.0)
-`WaifuIntimacyManager` mantém um único nível de intimidade e sua experiência por `instanceId`, persistidos em `waifuIntimacy`. Não existe um nível separado na carta. A progressão ocorre exclusivamente por EXP concedida por presentes consumidos no inventário; cada presente aplica a quantidade definida em `giftExperience`. O nível de intimidade é a fonte única para escalonar habilidades e passivas da instância, sem alterar nível geral do jogador, qualidade ou equipamento.
+`WaifuIntimacyManager` mantém um único nível de intimidade e sua experiência por `instanceId`, persistidos em `waifuIntimacy`. Não existe um nível separado na carta. A progressão ocorre exclusivamente por EXP concedida por presentes consumidos no inventário; `WaifuGiftManager` coordena o fluxo e cada presente aplica a quantidade definida em `giftExperience`. O nível de intimidade é a fonte única para escalonar habilidades e passivas da instância, sem alterar nível geral do jogador, qualidade ou equipamento.
 
 
 ## Bônus de intimidade e atributos detalhados (2.20.8)

@@ -20,6 +20,7 @@ import WaifuEquipmentManager from '../systems/waifus/WaifuEquipmentManager.js';
 import WaifuAbilitySystem from '../systems/waifus/WaifuAbilitySystem.js';
 import WaifuHouseManager from '../systems/waifus/WaifuHouseManager.js';
 import WaifuIntimacyManager from '../systems/waifus/WaifuIntimacyManager.js';
+import WaifuGiftManager from '../systems/waifus/WaifuGiftManager.js';
 import ItemInventoryManager from '../systems/items/ItemInventoryManager.js';
 import { getItemDefinition } from '../data/items/catalog.js';
 import AudioManager from '../systems/audio/AudioManager.js';
@@ -141,6 +142,11 @@ export default class Game extends Phaser.Scene {
 
     this.waifuIntimacy = new WaifuIntimacyManager({ collection: this.waifuCollection, progress: this.savedProgress.waifuIntimacy, onChange: () => { this.waifuAbilities?.applyPassiveModifiers(); this.persistProgress(); } });
     this.itemInventory = new ItemInventoryManager({ items: this.savedProgress.inventoryItems, onChange: () => this.persistProgress() });
+    this.waifuGifts = new WaifuGiftManager({
+      inventory: this.itemInventory,
+      intimacy: this.waifuIntimacy,
+      onItemUsed: payload => this.events.emit('item:used', payload)
+    });
 
     this.worldBootstrap = new WorldBootstrap(this, { islandConfig: this.islandConfig });
     let defaultSpawn;
@@ -638,18 +644,8 @@ export default class Game extends Phaser.Scene {
   }
 
   giveGiftToWaifu(instanceId, itemId) {
-    const item = getItemDefinition(itemId);
-    if (!item?.giftExperience) return { changed: false, reason: 'not-a-gift' };
-    if (!this.waifuIntimacy?.getProgress(instanceId)) return { changed: false, reason: 'not-owned' };
-    const consumed = this.itemInventory?.consume(itemId);
-    if (!consumed?.changed) return consumed || { changed: false, reason: 'inventory-unavailable' };
-    const result = this.waifuIntimacy.addIntimacy(instanceId, item.giftExperience);
-    if (!result.changed) {
-      this.itemInventory.add(itemId);
-      return result;
-    }
-    this.events.emit('item:used', { itemId, instanceId, experience: item.giftExperience });
-    return result;
+    if (!this.waifuGifts) return { changed: false, reason: 'gift-system-unavailable' };
+    return this.waifuGifts.giveGift(instanceId, itemId);
   }
 
   persistProgress() {
@@ -737,6 +733,7 @@ export default class Game extends Phaser.Scene {
     this.waifuAbilities?.destroy(); this.waifuAbilities = null;
     this.waifuEquipment?.destroy(); this.waifuEquipment = null;
     this.waifuHouse?.destroy(); this.waifuHouse = null;
+    this.waifuGifts?.destroy(); this.waifuGifts = null;
     this.waifuIntimacy?.destroy(); this.waifuIntimacy = null;
     this.itemInventory?.destroy(); this.itemInventory = null;
     this.gameSystemsBootstrap = null;
