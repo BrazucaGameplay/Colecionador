@@ -5,11 +5,15 @@ export const ISLAND_03_CONFIG = Object.freeze({
   name: 'Nova Ilha',
   world: Object.freeze({ width: 3072, height: 3072 }),
   shape: Object.freeze({ centerX: 1536, centerY: 1536, coreRadius: 1050, baseRadius: 1480, inset: 24 }),
-  assetVersion: '20261203-island-03-v2-decoration',
+  assetVersion: '20261203-island-03-v3-extra-decor-portal',
   assets: Object.freeze({
     terrain: Object.freeze({
       key: 'island-03-terrain',
       path: 'assets/world/islands/island-03/ilha_pantano_sem_arvores_3072x3072_q95.webp'
+    }),
+    portal: Object.freeze({
+      key: 'island-03-stone-portal',
+      path: 'assets/world/islands/island-03/portal_pedra_525.webp'
     }),
     trees: Object.freeze([]),
     structures: Object.freeze([
@@ -31,5 +35,18 @@ export const ISLAND_03_CONFIG = Object.freeze({
   validatedTreeIds: Object.freeze([]),
   treeTextureKeys: Object.freeze([]),
   spawnZones: Object.freeze([]),
-  spawn: Object.freeze({ x: 1536, y: 1536 })
+  spawn: Object.freeze({ x: 1536, y: 1536 }),
+  interactions: Object.freeze({
+    islandHub: Object.freeze({
+      id: 'island-03-return-portal',
+      type: 'portal',
+      x: 1536,
+      y: 520,
+      radiusX: 180,
+      radiusY: 300,
+      activationRange: 360,
+      approach: Object.freeze({ x: 1536, y: 720 }),
+      visualScale: 0.85
+    })
+  })
 });
