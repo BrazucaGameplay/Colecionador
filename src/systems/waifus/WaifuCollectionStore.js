@@ -1,4 +1,4 @@
-import { WAIFU_INTIMACY_DEFAULTS } from './WaifuIntimacyManager.js';
+const WAIFU_INTIMACY_DEFAULTS = Object.freeze({ level: 1, experience: 0, experienceToNextLevel: 100 });
 
 /** Fonte única dos dados individuais das cartas, indexada por instanceId. */
 export default class WaifuCollectionStore {
