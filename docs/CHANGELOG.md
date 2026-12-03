@@ -1,3 +1,10 @@
+## 2.35.3 — Adiciona objetos destacados e portal à Nova Ilha (03/12/2026)
+
+- Adiciona uma segunda instância da planta de mandíbulas, da planta com olho, da rocha com olhos e das ruínas marcadas na referência; mantém os dez assets distintos originais.
+- Integra o portal de pedra já presente na pasta da Ilha 3 e configura sua interação para abrir o seletor de destinos.
+- Atualiza a validação para exigir 14 instâncias, os dez assets distintos e o portal configurado.
+- Versão PATCH: 2.35.2 → 2.35.3.
+
 ## 2.35.1 — Corrige o acesso ao seletor de ilhas no menu (03/12/2026)
 
 - Adiciona a opção “Ilhas” ao menu HTML ativo, permitindo abrir o seletor e retornar a outros destinos a partir da Nova Ilha.
