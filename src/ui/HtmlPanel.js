@@ -441,14 +441,12 @@ export default class HtmlPanel {
       const ability = definition.activeAbility;
       let activeSkill;
       if (ability.kind === 'area-mark') {
-        const attack = Math.max(0, Number(this.game.player?.stats?.attack) || 0);
-        const damagePerMark = scaleWaifuBaseValue(ability.damagePerMark, qualityId);
-        const perMark = attack * damagePerMark;
+        const damagePerMark = Math.max(0, Number(ability.damagePerMark) || 0);
         const maxMarks = Math.max(1, Number(ability.maxMarks) || 1);
         activeSkill = appendSkill({ name: ability.name, description: ability.flavorDescription || ability.description });
         activeSkill.append(element('div', 'html-game-ui__house-action-skill-value',
-          'Explosão: ' + (damagePerMark * 100).toFixed(2) + '% do ataque por marca · ' +
-          perMark.toFixed(1) + ' por marca · até ' + maxMarks + ' marcas (' + (perMark * maxMarks).toFixed(1) + ' no máximo)'));
+          'Dano: ' + damagePerMark + ' por marca · até ' + maxMarks + ' marcas (' +
+          (damagePerMark * maxMarks) + ' no máximo)'));
       } else {
         const statKey = Number.isFinite(ability.damage) ? 'damage' :
           Number.isFinite(ability.healPerSecond) ? 'healPerSecond' : null;
@@ -471,16 +469,15 @@ export default class HtmlPanel {
         const item = appendSkill({ name: passive.name, description: passive.flavorDescription || passive.description });
         let summary = passive.statusSummary || passive.description;
         if (combat.type === 'damage-to-energy') {
-          summary = 'Conversão: ' + (scaleWaifuBaseValue(combat.ratio, qualityId) * 100).toFixed(2) +
-            '% do dano recebido · limite: ' + scaleWaifuBaseValue(combat.maxPerHit, qualityId) + ' de energia por golpe';
+          summary = '+' + (Number(combat.amount) || 0) + ' de energia por golpe recebido';
         } else if (combat.type === 'damage-vs-marked') {
-          summary = 'Dano contra inimigos marcados: +' + (scaleWaifuBaseValue(combat.bonus, qualityId) * 100).toFixed(2) + '%';
+          summary = 'Dano adicional contra inimigos marcados: +' + (Number(combat.bonus) || 0);
         } else if (combat.type === 'damage-per-kill') {
-          const perStack = scaleWaifuBaseValue(combat.bonusPerStack, qualityId);
+          const perStack = Number(combat.bonusPerStack) || 0;
           const maximum = perStack * Math.max(1, Number(combat.maxStacks) || 1);
-          summary = 'Dano por eliminação: +' + (perStack * 100).toFixed(2) +
-            '% · máximo: +' + (maximum * 100).toFixed(2) +
-            '% · duração: ' + (Number(combat.durationMs) || 0) / 1000 + ' s';
+          summary = 'Dano por eliminação: +' + perStack +
+            ' · máximo: +' + maximum +
+            ' · duração: ' + (Number(combat.durationMs) || 0) / 1000 + ' s';
         }
         item.append(element('div', 'html-game-ui__house-action-skill-meta', summary));
         continue;
