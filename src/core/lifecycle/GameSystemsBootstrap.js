@@ -9,6 +9,7 @@ import GameplaySimulation from '../../systems/gameplay/GameplaySimulation.js';
 import CombatDirector from '../../systems/combat/CombatDirector.js';
 import CombatResolver from '../../systems/combat/CombatResolver.js';
 import CombatEventPipeline from '../../systems/combat/CombatEventPipeline.js';
+import DamageNumberSystem from '../../systems/combat/DamageNumberSystem.js';
 import EffectScheduler from '../../systems/abilities/EffectScheduler.js';
 import EffectRuntime from '../../systems/abilities/EffectRuntime.js';
 import DamagePipeline from '../../systems/abilities/DamagePipeline.js';
@@ -112,6 +113,9 @@ export default class GameSystemsBootstrap {
         stats: { set: modifiers => player.setWaifuPassiveModifiers?.(modifiers) },
       }
     }) : null;
+    scene.damageNumberSystem = new DamageNumberSystem(scene, {
+      pipeline: scene.combatEventPipeline, player, monsterManager, bossManager
+    });
     monsterManager.setCombatEventPipeline?.(scene.combatEventPipeline);
     bossManager?.setCombatEventPipeline?.(scene.combatEventPipeline);
     scene.combatDirector = new CombatDirector({
@@ -203,6 +207,7 @@ export default class GameSystemsBootstrap {
     scene.gameplaySimulation?.destroy(); scene.gameplaySimulation = null;
     scene.monsterManager?.setCombatEventPipeline?.(null);
     scene.bossManager?.setCombatEventPipeline?.(null);
+    scene.damageNumberSystem?.destroy(); scene.damageNumberSystem = null;
     scene.abilityRuntime?.destroy(); scene.abilityRuntime = null;
     scene.abilityVfx?.destroy(); scene.abilityVfx = null;
     scene.statusSystem?.destroy(); scene.statusSystem = null;

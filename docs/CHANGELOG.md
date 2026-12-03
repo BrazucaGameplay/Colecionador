@@ -1,3 +1,9 @@
+## 2.34.32 — Exibe números de dano sobre os combatentes (03/12/2026)
+
+- Adiciona números pequenos e flutuantes sobre o jogador, monstros e Bosses quando recebem dano efetivo.
+- Usa o evento central `DAMAGE_APPLIED`, exibindo o valor realmente descontado da vida após defesa e modificadores.
+- Libera textos, tweens e inscrição no pipeline ao encerrar a cena.
+
 ## 2.33.12 — Extrai as habilidades ativas em executores próprios (03/12/2026)
 
 - Substitui o adaptador genérico scene-ability por executores dedicados para Decreto da Ruína, Regeneração Orca, Ruptura Sísmica e Gosma Azul.
