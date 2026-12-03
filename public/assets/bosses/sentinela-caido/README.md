@@ -1,6 +1,6 @@
 # Sprites do Boss Sentinela Caído
 
-Diretório oficial dos sprites do Boss Sentinela Caído. Esta identidade é independente dos monstros comuns e não possui relação com o Ogro comum da Ilha 1.
+Diretório oficial dos sprites do Boss Sentinela Caído. Esta identidade é independente das espécies de monstros comuns.
 
 Arquivos finais:
 

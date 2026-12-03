@@ -144,7 +144,7 @@ export const MONSTER_DEFINITIONS = Object.freeze({
     deathDurationMs: 1000,
     visual: Object.freeze({
       enabled: true,
-      scale: 0.72,
+      scale: 1.08,
       shadowScale: 1.7,
       originX: 0.5,
       originY: 0.92,

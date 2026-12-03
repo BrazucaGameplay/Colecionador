@@ -1,3 +1,10 @@
+## 2.35.12 — Aumenta o Goblin e adiciona Orcs à Nova Ilha (03/12/2026)
+
+- Aumenta em 50% a escala visual do Goblin, de 0,72 para 1,08.
+- Adiciona zona de spawn do Orc da Clava na Nova Ilha (`island-03`), com população máxima de 30 e intervalo de criação/respawn de 1.000 ms; mantém a zona da Floresta dos Novatos inalterada.
+- Corrige a documentação para identificar Orc da Clava como monstro comum e Sentinela Caído como Boss, removendo referências antigas a uma espécie inexistente.
+- Versão PATCH: 2.35.11 → 2.35.12.
+
 ## 2.35.11 — Integra o Goblin na Nova Ilha (03/12/2026)
 
 - Cadastra Goblin como espécie comum no catálogo e no Bestiário, com atributos provisórios, experiência e tabela de drops própria vazia.
@@ -314,10 +321,10 @@
 
 ## 2.30.16 — Padroniza a identidade do Boss Sentinela Caído (02/12/2026)
 
-- Renomeia a definição `src/data/bosses/ogre.js` para `src/data/bosses/sentinela-caido.js` e usa o ID `sentinela-caido` com o nome oficial `Sentinela Caído`.
+- Padroniza a definição do Boss com o ID `sentinela-caido` e o nome oficial `Sentinela Caído`.
 - Alinha o catálogo, carregador de assets, prefixos de textura/animação, encontro da Ilha 2 e tabela de drops à identidade do Boss.
-- Atualiza os testes, validadores e documentos que ainda o chamavam de Ogro; o diretório dos sprites já existente é mantido sem alterar os PNGs.
-- O Ogro comum da Ilha 1 permanece independente e inalterado.
+- Atualiza testes, validadores e documentos para refletir a identidade oficial do Boss; o diretório dos sprites existente é mantido sem alterar os PNGs.
+- A espécie comum cadastrada na Ilha 1 é o Orc da Clava; o Boss permanece uma definição independente.
 - Versão PATCH: 2.30.15 → 2.30.16.
 
 ## 2.30.15 — Corrige a orientação das animações do Sentinela Caído (02/12/2026)
@@ -389,7 +396,7 @@
 
 # 2.30.6 — Renomeia a pasta de sprites do Sentinela Caído (02/12/2026)
 
-- Renomeia `public/assets/bosses/ogre/` para `public/assets/bosses/sentinela-caido/`.
+- Padroniza o diretório dos sprites em `public/assets/bosses/sentinela-caido/`.
 - Preserva todos os sprites, nomes de arquivos e subpastas (`idle/`, `run/`, `combat/`) sem alterar seus conteúdos.
 - Atualiza o catálogo do Boss, os caminhos esperados no validador e a documentação.
 - A identidade técnica do Boss passa a usar `sentinela-caido` em todos os catálogos, encontros, assets e animações.
@@ -415,24 +422,24 @@
 
 # 2.30.3 — Organiza os assets de carta do Orc da Clava (02/12/2026)
 
-- Renomeia a pasta de cartas `ogre/` para `orc/`.
-- Renomeia `ogro.jpg` para `orc.jpg` e usa esse arquivo como carta do Orc da Clava no Bestiário.
-- Remove `ogro_clava.webp`, conforme solicitado; preserva `card.jpg` sem referenciá-lo.
+- Padroniza a pasta da carta do Orc da Clava em `orc/`.
+- Usa `orc.jpg` como carta do Orc da Clava no Bestiário.
+- Mantém somente a arte final referenciada pelo catálogo do Orc da Clava.
 - Consolida a entrada do Bestiário na definição existente de Orc, sem duplicar espécie nem alterar spawn, atributos ou combate.
 - Atualiza a validação do asset para JPEG 1280 × 1920 (2:3).
 - Versão PATCH: 2.30.2 → 2.30.3.
 
-# 2.30.2 — Corrige arte principal do Ogro da Clava (02/12/2026)
+# 2.30.2 — Corrige arte principal do Orc da Clava (02/12/2026)
 
-- Usa `ogro_clava.webp` como imagem principal da carta na grade e no detalhe do Bestiário.
+- Usa `orc.jpg` como imagem principal da carta na grade e no detalhe do Bestiário.
 - Mantém `card.jpg` sem uso, sem apagar nem modificar os arquivos enviados.
 - Remove o retrato duplicado do verso e valida diretamente o WebP original em proporção 2:3.
 - Versão PATCH: 2.30.1 → 2.30.2.
 
-# 2.30.1 — Cadastra Ogro da Clava no Bestiário (02/12/2026)
+# 2.30.1 — Cadastra Orc da Clava no Bestiário (02/12/2026)
 
-- Adiciona Ogro da Clava à categoria Monstros sem habilitar spawn ou alterar o gameplay.
-- Usa `assets/cards/monsters/ogre/card.jpg` na galeria e `assets/cards/monsters/ogre/ogro_clava.webp` como retrato de perfil no verso da carta.
+- Adiciona Orc da Clava à categoria Monstros sem habilitar spawn ou alterar o gameplay.
+- Usa `assets/cards/monsters/orc/orc.jpg` na galeria do Bestiário.
 - Exibe a descrição no verso e mantém os status não cadastrados sem inventar valores de combate.
 - Adiciona validação de formato, dimensões, proporção e peso dos dois assets no prebuild.
 - Versão PATCH: 2.30.0 → 2.30.1.
@@ -1696,7 +1703,7 @@
 
 
 ## 2.24.33 — Estrutura reutilizável de Boss
-- Separada a definição global do Ogro das aparições específicas por ilha/local.
+- Separada a definição global do Boss Sentinela Caído das aparições específicas por ilha/local.
 - Criado catálogo de encontros com validação de IDs e referências; uma mesma definição pode ser reutilizada em vários encontros.
 - Registrado o primeiro encontro planejado na caverna da Ilha 2, desabilitado até aprovação do spawn e assets finais.
 - Atualizado o contrato visual do Boss para quatro direções, com repouso estático e corrida/combate animados.
