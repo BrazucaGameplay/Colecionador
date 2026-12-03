@@ -15,7 +15,7 @@ export default class DamagePipeline {
 
   unregister(sourceId) {
     for (let index = this.modifiers.length - 1; index >= 0; index--) {
-      if (this.modifiers[index].sourceId === sourceId) this.modifiers.splice(index, 1);
+      if (this.modifiers[index].sourceId === sourceId || this.modifiers[index].sourceId.startsWith(sourceId + ':')) this.modifiers.splice(index, 1);
     }
   }
 
