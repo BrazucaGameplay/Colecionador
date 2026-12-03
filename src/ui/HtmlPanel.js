@@ -729,11 +729,11 @@ export default class HtmlPanel {
         intimacy?.experience || 0, intimacy?.experienceToNextLevel || 100].join(':');
     }).join('|');
     if (signature === this.waifuEquipSignature && this.waifuEquipSlots.children.length === 3) {
-      this.refreshWaifuAbilityButtons();
+      this.refreshWaifuSkinButtons();
       return;
     }
     this.waifuEquipSignature = signature;
-    this.waifuAbilityButtons = [];
+    this.waifuSkinButtons = [];
     this.waifuEquipDetails.hidden = true;
     this.waifuEquipDetails.replaceChildren();
     this.waifuEquipSlots.hidden = false;
@@ -755,21 +755,21 @@ export default class HtmlPanel {
         slot.append(frame);
         slot.append(imageButton('REMOVER', UI.button200, () => this.unequipWaifu(index), 'html-game-ui__waifu-equip-equip'));
         slot.append(imageButton('DETALHES', UI.button200, () => this.showWaifuDetails(index), 'html-game-ui__waifu-equip-equip html-game-ui__waifu-equip-details-button'));
-        for (const ability of (definition?.skin ? [definition.skin] : [])) {
-          const abilitySystem = this.game?.waifuAbilities;
-          const active = abilitySystem?.isSkinActive?.(ability.id) || false;
-          const abilityButton = imageButton(
+        for (const skin of (definition?.skin ? [definition.skin] : [])) {
+          const skinSystem = this.game?.waifuAbilities;
+          const active = skinSystem?.isSkinActive?.(skin.id) || false;
+          const skinButton = imageButton(
             active ? 'LIGADO' : 'DESLIGADO',
             UI.button300,
-            () => this.toggleWaifuSkin(ability.id),
+            () => this.toggleWaifuSkin(skin.id),
             'html-game-ui__waifu-skin-toggle'
           );
-          abilityButton.abilityId = ability.id;
-          this.waifuAbilityButtons.push(abilityButton);
-          abilityButton.setAttribute('aria-pressed', String(active));
-          abilityButton.disabled = !(abilitySystem?.canToggleSkin?.(ability.id) ??
-            (abilitySystem?.canActivateSkin?.(ability.id) === true && this.game?.player?.alive !== false));
-          slot.append(abilityButton);
+          skinButton.skinId = skin.id;
+          this.waifuSkinButtons.push(skinButton);
+          skinButton.setAttribute('aria-pressed', String(active));
+          skinButton.disabled = !(skinSystem?.canToggleSkin?.(skin.id) ??
+            (skinSystem?.canActivateSkin?.(skin.id) === true && this.game?.player?.alive !== false));
+          slot.append(skinButton);
         }
       } else {
         slot.append(element('span', 'html-game-ui__waifu-equip-slot-label', 'CARTA ' + (index + 1)));
@@ -778,7 +778,7 @@ export default class HtmlPanel {
       this.waifuEquipSlots.append(slot);
     }
     this.waifuEquipList.replaceChildren();
-    this.refreshWaifuAbilityButtons();
+    this.refreshWaifuSkinButtons();
   }
 
   showWaifuDetails(slotIndex) {
@@ -815,19 +815,19 @@ export default class HtmlPanel {
     this.waifuEquipDetails.hidden = false;
   }
 
-  refreshWaifuAbilityButtons() {
-    const abilitySystem = this.game?.waifuAbilities;
-    for (const button of this.waifuAbilityButtons || []) {
-      const abilityId = button.abilityId;
-      const active = abilitySystem?.isSkinActive?.(abilityId) === true;
-      const definition = WAIFU_CATALOG.find(item => item.skin?.id === abilityId);
-      const ability = definition?.skin;
-      if (!ability) continue;
+  refreshWaifuSkinButtons() {
+    const skinSystem = this.game?.waifuAbilities;
+    for (const button of this.waifuSkinButtons || []) {
+      const skinId = button.skinId;
+      const active = skinSystem?.isSkinActive?.(skinId) === true;
+      const definition = WAIFU_CATALOG.find(item => item.skin?.id === skinId);
+      const skin = definition?.skin;
+      if (!skin) continue;
       const caption = active ? 'LIGADO' : 'DESLIGADO';
-      const ariaLabel = ability.name + ': ' + (active ? 'Ligado' : 'Desligado');
+      const ariaLabel = skin.name + ': ' + (active ? 'Ligado' : 'Desligado');
       const pressed = String(active);
-      const disabled = !(abilitySystem?.canToggleSkin?.(abilityId) ??
-        (abilitySystem?.canActivateSkin?.(abilityId) === true && this.game?.player?.alive !== false));
+      const disabled = !(skinSystem?.canToggleSkin?.(skinId) ??
+        (skinSystem?.canActivateSkin?.(skinId) === true && this.game?.player?.alive !== false));
       const labelNode = button.querySelector('span');
       if (labelNode.textContent !== caption) labelNode.textContent = caption;
       if (button.getAttribute('aria-label') !== ariaLabel) button.setAttribute('aria-label', ariaLabel);
