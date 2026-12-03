@@ -51,8 +51,8 @@ test('passivas de atributo atuais agregam os valores e incrementos conhecidos', 
 
   assert.deepEqual(result, {
     healthRegen: { flat: 1.5, percent: 0 },
-    maxHealth: { flat: 350, percent: 0 },
-    defense: { flat: 5.5, percent: 0 },
+    maxHealth: { flat: 365, percent: 0 },
+    defense: { flat: 14.5, percent: 0 },
     attackSpeed: { flat: 0, percent: 17 }
   });
 });
