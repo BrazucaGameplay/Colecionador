@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Versão publicada anteriormente:** 2.32.14  
-**Última alteração registrada:** 2.33.4 (Adiciona o núcleo modular de execução de habilidades)  
-**Atualizado em:** 03/12/2026 — O núcleo modular de habilidades foi criado com pipeline de dano, status, resolução de alvos, registro de efeitos e runtime por instância. A migração do catálogo e a integração com o Game.js permanecem pendentes.
+**Última alteração registrada:** 2.33.5 (Ajusta a reconciliação de passivas e modificadores)  
+**Atualizado em:** 03/12/2026 — O núcleo modular de habilidades foi criado com pipeline de dano, status, resolução de alvos, registro de efeitos e runtime por instância. A reconciliação remove assinaturas e modificadores anteriores antes de registrar novamente; a migração do catálogo e a integração com o Game.js permanecem pendentes.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
