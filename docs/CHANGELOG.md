@@ -1,3 +1,11 @@
+## 2.35.6 — Remove a armadilha e duplica os quatro objetos destacados da Nova Ilha (03/12/2026)
+
+- Remove a armadilha de boca (rock3) do layout, do carregamento de estruturas e do repositório de assets da Nova Ilha.
+- Adiciona exatamente uma segunda instância de cada objeto marcado em amarelo: planta espinhosa, ossos, planta de olhos verdes e planta de tentáculos.
+- Mantém as demais decorações e as escalas individuais já configuradas.
+- Atualiza a validação para exigir 15 instâncias, oito assets decorativos e duas instâncias de cada um dos quatro objetos destacados.
+- Versão PATCH: 2.35.5 → 2.35.6.
+
 ## 2.35.5 — Remove a planta de mandíbulas e varia as escalas da Nova Ilha (03/12/2026)
 
 - Remove completamente a planta de mandíbulas da configuração de assets e do layout ativo da Nova Ilha.

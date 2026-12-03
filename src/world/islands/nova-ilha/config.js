@@ -5,7 +5,7 @@ export const ISLAND_03_CONFIG = Object.freeze({
   name: 'Nova Ilha',
   world: Object.freeze({ width: 3072, height: 3072 }),
   shape: Object.freeze({ centerX: 1536, centerY: 1536, coreRadius: 1050, baseRadius: 1480, inset: 24 }),
-  assetVersion: '20261203-island-03-v5-remove-jaws-individual-scales',
+  assetVersion: '20261203-island-03-v6-remove-mouth-duplicate-highlighted',
   assets: Object.freeze({
     terrain: Object.freeze({
       key: 'island-03-terrain',
@@ -21,7 +21,6 @@ export const ISLAND_03_CONFIG = Object.freeze({
       Object.freeze({ key: 'island-03-bones', path: 'assets/world/islands/island-03/bones_shadow2_4.webp' }),
       Object.freeze({ key: 'island-03-ruins-01', path: 'assets/world/islands/island-03/ruins_shadow1_4.webp' }),
       Object.freeze({ key: 'island-03-many-eyes-plant', path: 'assets/world/islands/island-03/many_eyes_plant_shadow2_1.webp' }),
-      Object.freeze({ key: 'island-03-rock3', path: 'assets/world/islands/island-03/rock3_shadow1_1.webp' }),
       Object.freeze({ key: 'island-03-tentacle-plant', path: 'assets/world/islands/island-03/tentacle_plant_shadow2_3.webp' }),
       Object.freeze({ key: 'island-03-ruins-02', path: 'assets/world/islands/island-03/ruins_shadow2_3.webp' }),
       Object.freeze({ key: 'island-03-rock-eyes', path: 'assets/world/islands/island-03/rock_eyes_shadow2_1.webp' }),
