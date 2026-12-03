@@ -42,7 +42,7 @@ function createMonsterCardArt(entry, imageClass, alt) {
 }
 function passiveValue(passive) {
   const effect = passive?.effect;
-  if (!effect) return '';
+  if (!effect) return passive?.valueDescription || passive?.statusSummary || passive?.description || '';
   const label = STAT_LABELS[effect.stat] || effect.stat;
   const amount = Number(effect.value);
   const suffix = effect.mode === 'percent' ? '%' : '';
@@ -283,7 +283,10 @@ export default class CardGallery {
         active.append(node('strong', '', 'HABILIDADE ATIVA: ' + entry.activeAbility.name));
         active.append(node('span', '', this.encyclopedia
           ? (entry.activeAbility.flavorDescription || 'Descrição enciclopédica não cadastrada.')
-          : (entry.activeAbility.description || 'Descrição não cadastrada.')));
+          : (entry.activeAbility.flavorDescription || entry.activeAbility.description || 'Descrição não cadastrada.')));
+        if (!this.encyclopedia && entry.activeAbility.description) {
+          active.append(node('span', 'html-game-ui__card-back-value', entry.activeAbility.description));
+        }
         back.append(active);
       }
       if (entry.skin) {
