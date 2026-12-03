@@ -1,3 +1,11 @@
+## 2.35.5 — Remove a planta de mandíbulas e varia as escalas da Nova Ilha (03/12/2026)
+
+- Remove completamente a planta de mandíbulas da configuração de assets e do layout ativo da Nova Ilha.
+- Define alturas visuais individuais para todas as 12 instâncias decorativas, variando de 200 a 380 unidades; pedras, ruínas e plantas deixam de compartilhar uma escala uniforme.
+- Mantém as posições dos demais objetos e a escala do portal.
+- Atualiza a validação para exigir 12 instâncias, nove assets utilizados e ausência da planta de mandíbulas.
+- Versão PATCH: 2.35.4 → 2.35.5.
+
 ## 2.35.4 — Ajusta objetos e portal da Nova Ilha (03/12/2026)
 
 - Remove a instância extra da planta de mandíbulas destacada na referência, mantendo o asset e a instância original.
