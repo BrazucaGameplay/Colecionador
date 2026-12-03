@@ -580,7 +580,11 @@ test('cartas e botões não desenham molduras retangulares externas', () => {
     return index >= 0 && start >= 0 && end >= 0 ? css.slice(start + 1, end) : '';
   };
   const waifuArt = rule('.html-game-ui__waifu-card-art {');
-  const inscription = rule('.html-game-ui__waifu-card-inscription {');
+  const inscriptionCss = readFileSync(new URL('../src/ui/styles/html-game-ui/house-inventory.css', import.meta.url), 'utf8');
+  const inscriptionIndex = inscriptionCss.indexOf('.html-game-ui__waifu-card-inscription {');
+  const inscriptionStart = inscriptionCss.indexOf('{', inscriptionIndex);
+  const inscriptionEnd = inscriptionCss.indexOf('}', inscriptionStart);
+  const inscription = inscriptionCss.slice(inscriptionStart + 1, inscriptionEnd);
   const cardTile = rule('.html-game-ui__card-tile {');
   const categoryButton = rule('.html-game-ui__panel--waifus .html-game-ui__bestiary-categories .html-game-ui__button');
   const statueCss = readFileSync(new URL('../src/ui/styles/html-game-ui/statue-exchange.css', import.meta.url), 'utf8');
@@ -669,7 +673,7 @@ test('Casa usa a mesma configuração vertical da Jaula e mantém células indiv
 test('a Casa não repete a qualidade em texto: o símbolo é seu único indicador visual', () => {
   const source = readHtmlGameUISource();
   assert.doesNotMatch(source, /Qualidade |quality\.name|qualityMultiplier/);
-  assert.match(source, /Intimidade Nv\\./);
+  assert.match(source, /Intimidade Nv[.]/);
 });
 
 
