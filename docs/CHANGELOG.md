@@ -1,3 +1,11 @@
+## 2.33.4 — Adiciona o núcleo modular de execução de habilidades (03/12/2026)
+
+- Cria `DamagePipeline`, `StatusSystem`, `EffectRegistry`, `TargetingResolver` e `AbilityRuntime`, com executores isolados por tipo de efeito.
+- Amplia `CombatEventBus` com remoção de assinaturas por proprietário e expõe `off(ownerId)` no `CombatEventPipeline`.
+- Adiciona testes unitários para o núcleo genérico, incluindo multiplicadores percentuais entre fontes.
+- O catálogo e a integração do `Game.js` permanecem inalterados nesta etapa; a migração continua nas próximas fases.
+- Versão PATCH: 2.33.3 → 2.33.4.
+
 ## 2.33.3 — Caracteriza o comportamento atual das habilidades das cartas (03/12/2026)
 
 - Adiciona testes de referência para os parâmetros ativos das quatro cartas, escalonamento por intimidade, agregação das passivas de atributo, recarga por instância e rejeição de ativação.
