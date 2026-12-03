@@ -60,14 +60,7 @@ export default class GameSystemsBootstrap {
     scene.combatEventPipeline = new CombatEventPipeline();
     scene.effectScheduler = new EffectScheduler();
     scene.effectRuntime = new EffectRuntime({ pipeline: scene.combatEventPipeline, scheduler: scene.effectScheduler });
-    scene.statusSystem = new StatusSystem({
-      scheduler: scene.effectScheduler,
-      definitions: {
-        'hecathria-abyssal-inheritance': {
-          durationMs: 6000, stackRule: 'stack', maxStacks: 5
-        }
-      }
-    });
+    scene.statusSystem = new StatusSystem({ scheduler: scene.effectScheduler });
     scene.damagePipeline = new DamagePipeline({ status: scene.statusSystem });
     scene.effectRegistry = new EffectRegistry();
     scene.abilityRuntime = waifuEquipment ? new AbilityRuntime({
