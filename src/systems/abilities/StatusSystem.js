@@ -43,7 +43,10 @@ export default class StatusSystem {
       stacks = Math.min(maxStacks, stacks);
     }
     if (previous?.scheduleId) this.scheduler.cancel(previous.scheduleId, 'replaced');
-    const durationMs = Math.max(0, Number(options.durationMs ?? definition.durationMs) || 0);
+    const requestedDuration = Math.max(0, Number(options.durationMs ?? definition.durationMs) || 0);
+    const remainingStun = statusId === 'stun' ? Math.max(0, Number(entity.stunnedUntil) - now) : 0;
+    const durationMs = Math.max(requestedDuration, remainingStun);
+    if (statusId === 'stun') entity.applyStun?.(now, durationMs);
     const status = {
       id: statusId, storageId, sourceId: options.sourceId || null,
       startedAt: now, endsAt: now + durationMs, stacks, maxStacks,

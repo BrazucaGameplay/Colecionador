@@ -16,6 +16,7 @@ import StatusSystem from '../../systems/abilities/StatusSystem.js';
 import TargetingResolver from '../../systems/abilities/TargetingResolver.js';
 import EffectRegistry from '../../systems/abilities/EffectRegistry.js';
 import AbilityRuntime from '../../systems/abilities/AbilityRuntime.js';
+import SceneAbilityVfxAdapter from '../../systems/abilities/SceneAbilityVfxAdapter.js';
 import { getWaifuDefinition } from '../../data/waifus/catalog.js';
 import MonsterAIController from '../../systems/monsters/MonsterAIController.js';
 import BossAbilitySystem from '../../systems/bosses/BossAbilitySystem.js';
@@ -63,6 +64,7 @@ export default class GameSystemsBootstrap {
     scene.statusSystem = new StatusSystem({ scheduler: scene.effectScheduler });
     scene.damagePipeline = new DamagePipeline({ status: scene.statusSystem });
     scene.effectRegistry = new EffectRegistry();
+    scene.abilityVfx = new SceneAbilityVfxAdapter(scene);
     scene.abilityRuntime = waifuEquipment ? new AbilityRuntime({
       equipment: waifuEquipment,
       getDefinition: getWaifuDefinition,
@@ -83,11 +85,24 @@ export default class GameSystemsBootstrap {
           }
         },
         status: scene.statusSystem,
+        scheduler: scene.effectScheduler,
+        periodic: { apply: options => scene.effectRuntime.applyPeriodic(options) },
+        entities: { getAlive: () => collectTargets() },
+        clock: { now: () => scene.time?.now || 0 },
+        vfx: { playAt: options => scene.abilityVfx?.playAt(options) || null },
         health: { restore: (target, amount) => target?.restoreHealth?.(amount) !== false },
         projectiles: {
-          launch: payload => scene.launchWaifuProjectile({
-            ability: payload.context.ability, target: payload.target
-          })
+          launch: ({ caster, target, speed, onHit }) => {
+            if (!scene.add || !scene.tweens || !caster?.alive || !target?.alive) return false;
+            const projectile = scene.add.circle(caster.x, caster.y - 18, 14, 0x63d9ed, 1)
+              .setStrokeStyle(2, 0xe7fbff, 1).setDepth(1200);
+            const travelMs = Math.max(120, Math.hypot(target.x - caster.x, target.y - caster.y) / Math.max(1, Number(speed) || 1) * 1000);
+            scene.tweens.add({
+              targets: projectile, x: target.x, y: target.y, duration: travelMs, ease: 'Linear',
+              onComplete: () => { projectile.destroy(); if (target.alive) onHit?.(); }
+            });
+            return true;
+          }
         },
         energy: {
           current: () => player.energy,
@@ -95,7 +110,6 @@ export default class GameSystemsBootstrap {
           restore: amount => player.restoreEnergy(amount)
         },
         stats: { set: modifiers => player.setWaifuPassiveModifiers?.(modifiers) },
-        sceneAbilityExecutor: context => scene.launchWaifuProjectile({ ability: context.ability, target: context.target })
       }
     }) : null;
     monsterManager.setCombatEventPipeline?.(scene.combatEventPipeline);
@@ -190,6 +204,7 @@ export default class GameSystemsBootstrap {
     scene.monsterManager?.setCombatEventPipeline?.(null);
     scene.bossManager?.setCombatEventPipeline?.(null);
     scene.abilityRuntime?.destroy(); scene.abilityRuntime = null;
+    scene.abilityVfx?.destroy(); scene.abilityVfx = null;
     scene.statusSystem?.destroy(); scene.statusSystem = null;
     scene.damagePipeline?.destroy(); scene.damagePipeline = null;
     scene.effectRegistry?.destroy(); scene.effectRegistry = null;

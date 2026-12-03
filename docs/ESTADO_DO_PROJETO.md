@@ -4,8 +4,8 @@
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Última versão publicada:** 2.33.5  
 **Última versão confirmada no Android:** 2.27.0 (02/12/2026)  
-**Última alteração registrada:** 2.33.11 (Conecta os serviços de execução dos efeitos)  
-**Atualizado em:** 03/12/2026 — `AbilityRuntime` aplica as passivas de atributos e as passivas condicionais de Hécathria, além de controlar slots, alvos, custo de energia e recarga das quatro habilidades ativas. O adaptador da cena permanece responsável pelos efeitos visuais e operações específicas de cada habilidade.
+**Última alteração registrada:** 2.33.12 (Extrai as quatro habilidades ativas em executores próprios)  
+**Atualizado em:** 03/12/2026 — `AbilityRuntime` controla slots, alvos, custo de energia e recarga; os quatro efeitos ativos são executados por handlers próprios. A cena fornece apenas adaptadores genéricos para entidades, dano, agenda, projéteis e animações.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 

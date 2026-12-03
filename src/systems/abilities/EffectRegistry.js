@@ -6,7 +6,10 @@ import modifyStat from './effects/modify-stat.js';
 import damageModifier from './effects/damage-modifier.js';
 import applyStatus from './effects/apply-status.js';
 import projectile from './effects/projectile.js';
-import sceneAbility from './effects/scene-ability.js';
+import hecathriaDecree from './effects/hecathria-decree.js';
+import orcaRegeneration from './effects/orca-regeneration.js';
+import azrathiaRupture from './effects/azrathia-rupture.js';
+import blueSlimeProjectile from './effects/blue-slime-projectile.js';
 
 /** Registro de executores de efeitos declarativos. */
 export default class EffectRegistry {
@@ -21,7 +24,10 @@ export default class EffectRegistry {
     this.register('damage-modifier', damageModifier);
     this.register('apply-status', applyStatus);
     this.register('projectile', projectile);
-    this.register('scene-ability', sceneAbility);
+    this.register('hecathria-decree', hecathriaDecree);
+    this.register('orca-regeneration', orcaRegeneration);
+    this.register('azrathia-rupture', azrathiaRupture);
+    this.register('blue-slime-projectile', blueSlimeProjectile);
   }
 
   register(type, handler) {

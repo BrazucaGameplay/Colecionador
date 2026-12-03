@@ -21,7 +21,7 @@ export const WAIFU_CATALOG = Object.freeze([
       energyCost: 30,
       cost: Object.freeze({ energy: 30 }),
       targeting: Object.freeze({ type: 'current-target' }),
-      effects: Object.freeze([Object.freeze({ type: 'scene-ability' })])
+      effects: Object.freeze([Object.freeze({ type: 'hecathria-decree' })])
     }),
     passiveAbilities: Object.freeze([
       Object.freeze({
@@ -74,7 +74,7 @@ export const WAIFU_CATALOG = Object.freeze([
       energyCost: 0,
       cost: Object.freeze({ energy: 0 }),
       targeting: Object.freeze({ type: 'self' }),
-      effects: Object.freeze([Object.freeze({ type: 'scene-ability' })])
+      effects: Object.freeze([Object.freeze({ type: 'orca-regeneration' })])
     }),
     passiveAbilities: Object.freeze([
       Object.freeze({ id: 'orca-regeneracao-brutal', name: 'Regeneração Brutal',
@@ -100,7 +100,7 @@ export const WAIFU_CATALOG = Object.freeze([
       stunMs: 1500, cooldownMs: 12000, energyCost: 25,
       cost: Object.freeze({ energy: 25 }),
       targeting: Object.freeze({ type: 'current-target' }),
-      effects: Object.freeze([Object.freeze({ type: 'scene-ability' })])
+      effects: Object.freeze([Object.freeze({ type: 'azrathia-rupture' })])
     }),
     passiveAbilities: Object.freeze([
       Object.freeze({ id: 'azrathia-sentinel-armor', name: 'Couraça do Sentinela',
@@ -121,7 +121,7 @@ export const WAIFU_CATALOG = Object.freeze([
     rarity: 'Comum',
     cardAsset: 'assets/cards/waifus/card_slime.webp',
     description: 'Uma criatura gelatinosa que aprendeu a assumir uma forma humanoide. Sua resistência incomum protege quem a equipa, enquanto sua gosma azul atinge os inimigos à distância.',
-    activeAbility: Object.freeze({ id: 'blue-slime-projectile', name: 'Gosma Azul', description: 'Dano: 10 | Recarga: 10 s | Energia: 10', flavorDescription: 'Dispara um projétil de gosma azul contra o inimigo.', kind: 'projectile', iconAsset: 'assets/ui/abilities/blue-slime-skill-final.png', damage: 10, intimacyDamagePerLevel: 1, cooldownMs: 10000, energyCost: 10, projectileSpeed: 520, cost: Object.freeze({ energy: 10 }), targeting: Object.freeze({ type: 'current-target' }), effects: Object.freeze([Object.freeze({ type: 'scene-ability' })]) }),
+    activeAbility: Object.freeze({ id: 'blue-slime-projectile', name: 'Gosma Azul', description: 'Dano: 10 | Recarga: 10 s | Energia: 10', flavorDescription: 'Dispara um projétil de gosma azul contra o inimigo.', kind: 'projectile', iconAsset: 'assets/ui/abilities/blue-slime-skill-final.png', damage: 10, intimacyDamagePerLevel: 1, cooldownMs: 10000, energyCost: 10, projectileSpeed: 520, cost: Object.freeze({ energy: 10 }), targeting: Object.freeze({ type: 'current-target' }), effects: Object.freeze([Object.freeze({ type: 'blue-slime-projectile' })]) }),
     passiveAbilities: Object.freeze([
       Object.freeze({ id: 'slime-vitality', name: 'Vitalidade Gelatinosa', description: 'Vida máxima: +100', flavorDescription: 'A constituição gelatinosa aumenta a resistência e a vida máxima.', valueDescription: 'Vida máxima', effect: Object.freeze({ stat: 'maxHealth', mode: 'flat', value: 100, intimacyPerLevel: 5 }) }),
       Object.freeze({ id: 'slime-natural-defense', name: 'Defesa Natural', description: 'Defesa: +5', flavorDescription: 'A camada gelatinosa reforça a defesa contra ataques.', valueDescription: 'Defesa', effect: Object.freeze({ stat: 'defense', mode: 'flat', value: 5, intimacyPerLevel: 0.5 }) })

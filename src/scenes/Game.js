@@ -464,48 +464,6 @@ export default class Game extends Phaser.Scene {
     return this.abilityRuntime.activate(instanceId, target, now);
   }
 
-  launchWaifuProjectile({ ability, target }) {
-    if (!this.add || !this.player) return false;
-    if (ability.kind === 'heal-over-time') {
-      const healPerSecond = Math.max(0, Number(ability.healPerSecond) || 0);
-      const tickIntervalMs = Math.max(1, Number(ability.tickIntervalMs) || 1000);
-      const durationMs = Math.max(0, Number(ability.durationMs) || 0);
-      const ticks = Math.floor(durationMs / tickIntervalMs);
-      if (!this.effectScheduler || !this.effectRuntime || healPerSecond <= 0 || ticks <= 0) return false;
-      this.effectRuntime.applyPeriodic({
-        target: this.player,
-        id: ability.id,
-        now: this.time?.now || 0,
-        durationMs,
-        intervalMs: tickIntervalMs,
-        metadata: { sourceAbilityId: ability.id },
-        onTick: (player, elapsedTicks) => {
-          this.effectRuntime?.restoreHealth(player, healPerSecond * tickIntervalMs / 1000 * elapsedTicks);
-        }
-      });
-      const healingEffect = this.add.sprite(this.player.x, this.player.y, 'ogra-healing-vfx-000')
-        .setDisplaySize(96, 96)
-        .setDepth(1200)
-        .setAlpha(0.86);
-      healingEffect.once('animationcomplete', () => healingEffect.destroy());
-      healingEffect.play('ogra-healing-vfx');
-      return true;
-    }
-    if (!this.tweens || !target?.alive) return false;
-    if (ability.kind === 'area-stun' && !(Number(ability.radius) > 0)) return false;
-    if (ability.kind === 'area-mark' && !(Number(ability.radius) > 0)) return false;
-    if (ability.kind === 'area-stun') return this.launchWaifuAreaStun({ ability, target });
-    if (ability.kind === 'area-mark') return this.launchHecathriaDecree({ ability, target });
-    const projectile = this.add.circle(this.player.x, this.player.y - 18, 14, 0x63d9ed, 1)
-      .setStrokeStyle(2, 0xe7fbff, 1).setDepth(1200);
-    const travelMs = Math.max(120, Math.hypot(target.x - this.player.x, target.y - this.player.y) / Math.max(1, ability.projectileSpeed) * 1000);
-    this.tweens.add({ targets: projectile, x: target.x, y: target.y, duration: travelMs, ease: 'Linear', onComplete: () => {
-      projectile.destroy();
-      if (target.alive) { const manager = target.isBoss ? this.bossManager : this.monsterManager; manager?.damage(target.id, ability.damage * this.player.stats.skillPower, this.time.now, 0); }
-    } });
-    return true;
-  }
-
   isHecathriaEquipped() {
     return this.waifuEquipment?.getEquipped?.().some(card => card.waifuId === 'hecathria') === true;
   }
@@ -521,87 +479,6 @@ export default class Game extends Phaser.Scene {
         mark.metadata.stacks = Math.min(maximum, (Number(mark.metadata.stacks) || 0) + 1);
       }
     });
-  }
-
-  launchHecathriaDecree({ ability, target }) {
-    const radius = Math.max(0, Number(ability.radius) || 0);
-    if (!target?.alive || radius <= 0 || !this.player?.alive || !this.effectRuntime) return false;
-    const now = this.time?.now || 0;
-    const radiusSquared = radius * radius;
-    const durationMs = Math.max(1, Number(ability.markDurationMs) || 4000);
-    const maxMarks = Math.max(1, Math.floor(Number(ability.maxMarks) || 5));
-    const damagePerMark = Math.max(0, Number(ability.damagePerMark) || 0.2);
-    const centerX = this.player.x;
-    const centerY = this.player.y;
-    const vfx = this.add.sprite(centerX, centerY, 'hecathria-decree-vfx-000')
-      .setDepth(1200)
-      .setDisplaySize(radius * 2, radius * 2);
-    this._hecathriaDecreeVfx = vfx;
-    this._hecathriaDecreeVfxTimer = this.time.delayedCall(durationMs, () => {
-      if (vfx.active) vfx.destroy();
-      if (this._hecathriaDecreeVfx === vfx) this._hecathriaDecreeVfx = null;
-      this._hecathriaDecreeVfxTimer = null;
-    });
-    vfx.play('hecathria-decree-vfx');
-
-    const marked = new Set();
-    for (const manager of [this.monsterManager, this.bossManager]) {
-      for (const entity of manager?.getAliveEntities?.() || []) {
-        if (!entity?.alive || marked.has(entity.id)) continue;
-        const dx = entity.x - centerX, dy = entity.y - centerY;
-        if (dx * dx + dy * dy > radiusSquared) continue;
-        marked.add(entity.id);
-        this.effectRuntime.applyStatus(entity, {
-          id: 'hecathria-doom-mark',
-          durationMs,
-          now,
-          metadata: { stacks: 0, maxMarks, sourceAbilityId: ability.id },
-          onExpire: (victim, status, reason) => {
-            const stacks = Math.min(maxMarks, Math.max(0, Number(status.metadata?.stacks) || 0));
-            if (reason !== 'expired' || stacks <= 0 || !victim?.alive) return;
-            const manager = victim.isBoss ? this.bossManager : this.monsterManager;
-            const attack = Math.max(0, Number(this.player?.stats?.attack) || 0);
-            manager?.damage(victim.id, attack * damagePerMark * stacks, status.endsAt, this.player?.stats?.penetration || 0);
-          }
-        });
-      }
-    }
-    return true;
-  }
-
-  launchWaifuAreaStun({ ability, target }) {
-    const radius = Math.max(0, Number(ability.radius) || 0);
-    if (!target?.alive || radius <= 0 || !this.player?.alive || !this.add || !this.time) return false;
-    const castMs = Math.max(0, Number(ability.castMs) || 0);
-    const impact = this.add.sprite(target.x, target.y, 'azrathia-seismic-fist-impact-000')
-      .setDepth(1200)
-      .setDisplaySize(radius * 2, radius * 2);
-    impact.once('animationcomplete', () => impact.destroy());
-    impact.play('azrathia-seismic-fist-impact');
-
-    this.time.delayedCall(castMs, () => {
-      const now = this.time.now;
-      const damage = Math.max(0, Number(ability.damage) || 0) * (Number(this.player?.stats?.skillPower) || 1);
-      const stunMs = Math.max(0, Number(ability.stunMs) || 0);
-      const radiusSquared = radius * radius;
-      const affected = new Set();
-      for (const manager of [this.monsterManager, this.bossManager]) {
-        for (const entity of manager?.getAliveEntities?.() || []) {
-          if (!entity?.alive || affected.has(entity.id)) continue;
-          const dx = entity.x - target.x, dy = entity.y - target.y;
-          if (dx * dx + dy * dy > radiusSquared) continue;
-          affected.add(entity.id);
-          manager.damage(entity.id, damage, now, this.player?.stats?.penetration || 0);
-          if (entity.alive && stunMs > 0) {
-            this.effectRuntime?.applyStatus(entity, {
-              id: 'stun', durationMs: stunMs, now,
-              metadata: { sourceAbilityId: ability.id }
-            });
-          }
-        }
-      }
-    });
-    return true;
   }
 
   giveGiftToWaifu(instanceId, itemId) {
@@ -646,9 +523,7 @@ export default class Game extends Phaser.Scene {
     }
     this.movementEngine?.setPaused(!this.player?.alive);
     this.gameplaySimulation?.advance(delta, this.time.now, this.camera);
-    if (this._hecathriaDecreeVfx?.active && this.player) {
-      this._hecathriaDecreeVfx.setPosition(this.player.x, this.player.y);
-    }
+    this.abilityVfx?.update();
     const combatTarget = this.combatDirector?.target;
     const bossEncounter = Boolean(combatTarget?.isBoss || combatTarget?.definition?.category === 'boss');
     this.audioManager?.setCombat(this.player?.isInCombat(this.time.now) === true, { boss: bossEncounter });
@@ -680,10 +555,6 @@ export default class Game extends Phaser.Scene {
     this.game.events.off(Phaser.Core.Events.PAUSE, this._flushOnNativePause);
 
     if (this.scene.isActive('GameUI')) this.scene.stop('GameUI');
-    this._hecathriaDecreeVfxTimer?.remove(false);
-    this._hecathriaDecreeVfxTimer = null;
-    this._hecathriaDecreeVfx?.destroy();
-    this._hecathriaDecreeVfx = null;
     this.anims?.remove('hecathria-decree-vfx');
     this.cameraController?.destroy();
     this.cameraController = null;

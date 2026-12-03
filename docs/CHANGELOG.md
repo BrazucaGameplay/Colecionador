@@ -1,3 +1,11 @@
+## 2.33.12 — Extrai as habilidades ativas em executores próprios (03/12/2026)
+
+- Substitui o adaptador genérico scene-ability por executores dedicados para Decreto da Ruína, Regeneração Orca, Ruptura Sísmica e Gosma Azul.
+- Move a lógica de marcação, explosão, cura periódica, impacto em área, atordoamento e projétil para os handlers de efeitos.
+- Game.js deixa de conter ramificações específicas das quatro habilidades; a cena mantém somente adaptadores genéricos de animação, entidades, agenda e projéteis.
+- Mantém os parâmetros, custos, recargas, dano e efeitos visuais definidos no catálogo.
+- Versão PATCH: 2.33.11 → 2.33.12.
+
 ## 2.33.11 — Conecta os serviços de execução dos efeitos (03/12/2026)
 
 - Conecta `AbilityRuntime` aos adaptadores de dano de monstros/Bosses, cura, energia e projéteis do jogo.
