@@ -1,3 +1,8 @@
+## 2.33.10 — Preserva os dados de dano base e intimidade no runtime (03/12/2026)
+
+- `AbilityRuntime.buildActiveAbility()` mantém `baseDamage` e `intimacyBonus` ao calcular o dano escalado, preservando o contrato de dados usado pelos efeitos e testes.
+- Versão PATCH: 2.33.9 → 2.33.10.
+
 ## 2.33.9 — Remove os métodos legados de habilidades e separa skins (03/12/2026)
 
 - Remove de `WaifuAbilitySystem` os métodos de ativação, recarga, slots e aliases `ManualAbility`; a classe fica restrita à sincronização de skins.
