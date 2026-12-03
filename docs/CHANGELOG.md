@@ -1,3 +1,10 @@
+## 2.34.34 — Corrige os tiques do Decreto da Ruína (03/12/2026)
+
+- O campo do Decreto da Ruína reavalia os inimigos vivos a cada tique, em vez de manter somente a lista de alvos do lançamento.
+- Inimigos que entram no raio passam a receber os próximos tiques; inimigos que saem deixam de receber dano.
+- Mantém raio, dano por segundo, duração, custo, recarga e efeito visual.
+- Versão PATCH: 2.34.33 → 2.34.34.
+
 ## 2.34.33 — Aumenta os números de dano (03/12/2026)
 
 - Dobra o tamanho dos números flutuantes de dano, de 14 px para 28 px, e ajusta o contorno de 3 px para 6 px.
