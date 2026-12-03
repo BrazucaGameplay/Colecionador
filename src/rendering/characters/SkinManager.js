@@ -9,11 +9,14 @@ export default class SkinManager {
     selectedSkin = DEFAULT_CHARACTER_SKIN,
     onChange = () => {},
     assetValidator = () => false,
-    catalog = CHARACTER_SKINS
+    catalog = CHARACTER_SKINS,
+    onLoadSkin = async () => false
   } = {}) {
     this.onChange = onChange;
     this.assetValidator = assetValidator;
     this.catalog = catalog;
+    this.onLoadSkin = onLoadSkin;
+    this.loadingSkins = new Map();
     this.selectedSkin = this.isSelectable(selectedSkin) ? selectedSkin : DEFAULT_CHARACTER_SKIN;
   }
 
@@ -43,9 +46,18 @@ export default class SkinManager {
   }
 
   selectSkin(id) {
+    const definition = this.catalog[id];
+    if (!definition?.selectable || definition.status !== 'ready') return { changed: false, selectedSkin: this.selectedSkin, reason: 'skin-not-ready' };
     try {
-      if (!this.isSelectable(id)) {
-        return { changed: false, selectedSkin: this.selectedSkin, reason: 'skin-not-ready' };
+      if (!this.assetValidator(id)) {
+        if (!this.loadingSkins.has(id)) {
+          const loading = Promise.resolve(this.onLoadSkin(id)).catch(error => {
+            console.error('[SkinManager] Falha ao carregar skin sob demanda:', id, error);
+            return false;
+          }).finally(() => this.loadingSkins.delete(id));
+          this.loadingSkins.set(id, loading);
+        }
+        return { changed: false, selectedSkin: this.selectedSkin, reason: 'skin-loading' };
       }
     } catch (error) {
       return { changed: false, selectedSkin: this.selectedSkin, reason: 'skin-validation-error', error };
@@ -72,5 +84,7 @@ export default class SkinManager {
   destroy() {
     this.onChange = () => {};
     this.assetValidator = () => false;
+    this.onLoadSkin = async () => false;
+    this.loadingSkins.clear();
   }
 }

@@ -1,3 +1,10 @@
+## 2.35.22 — Prioriza e carrega sob demanda os atlas de skin (03/12/2026)
+
+- A inicialização identifica a aparência ativa no save e baixa primeiro somente os quatro atlas (PNG + JSON) dessa skin.
+- Os recursos do mundo e efeitos são carregados depois da skin inicial.
+- A skin alternativa só é baixada quando o jogador tenta ativá-la; após o carregamento, a troca é concluída pela sincronização pendente já existente.
+- Versão PATCH: 2.35.21 → 2.35.22.
+
 ## 2.35.21 — Desloca o portal da Nova Ilha para a esquerda (03/12/2026)
 
 - Move o portal de retorno da Nova Ilha 300 unidades para a esquerda, de X=1921 para X=1621.

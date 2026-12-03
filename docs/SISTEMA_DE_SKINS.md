@@ -17,7 +17,7 @@ Os metadados mantêm um pivô único por atlas. Não há escala, pivô ou normal
 - `src/data/characters/CharacterSkinCatalog.js`: catálogo, retrato e quatro arquivos por skin.
 - `src/data/characters/CharacterAnimationCatalog.js`: comportamento dos quatro estados.
 - `SkinManager.js`: valida os assets e aplica a skin solicitada pelo sistema de habilidades; não concede nem controla a habilidade.
-- `CharacterSpriteAssetLoader.js`: carrega os PNGs/JSONs e registra os dois contratos de atlas: formato legado da Skin 01 (dimensões de quadro/atlas declaradas no JSON, atualmente quadros de 128 × 128) e formato Grab3D da Skin 02 (quadros de 384 × 384). Cria oito animações direcionais por estado.
+- `CharacterSpriteAssetLoader.js`: carrega sob demanda somente os PNGs/JSONs da skin selecionada e registra o contrato de atlas correspondente: formato legado da Skin 01 (dimensões de quadro/atlas declaradas no JSON, atualmente quadros de 128 × 128) e formato Grab3D da Skin 02 (quadros de 384 × 384). Cria oito animações direcionais por estado.
 - `CharacterSpriteRenderer.js`: apresenta a animação atual com escala base única e pivô definido pelo atlas.
 - `Game.js`: conecta seleção, renderer e persistência.
 - `HtmlGameUI.js`: exibe retratos e páginas do perfil.
@@ -48,6 +48,7 @@ A skin só pode ser selecionada quando o catálogo a marca como pronta, os quatr
 
 ## Estado atual
 
+- **Carregamento:** na inicialização, somente os quatro atlas (PNG + JSON) da skin efetivamente selecionada são baixados. A skin alternativa é carregada sob demanda quando ativada e permanece em cache após a primeira carga.
 - **Skin 01:** pronta e selecionável; mantém seus quatro atlas anteriores.
 - **Skin 02:** quatro atlas Grab3D integrados ao contrato de runtime; as quatro animações foram validadas e aprovadas pelo usuário em teste físico no Android em 28/11/2026. Correções finalizadas, sem pendência de calibração.
 - Retratos das duas skins: WebP (`perfilSkin1.webp` em cada pasta), validados por assinatura RIFF/WEBP.

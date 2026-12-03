@@ -170,13 +170,16 @@ export default class Game extends Phaser.Scene {
 
     // Logical player state remains independent of its visual renderer.
     this.player = new Player({ x: playerSpawn.x, y: playerSpawn.y, speed: 220, saveData: this.savedProgress.player });
+    const initialCharacterSkinId = this.registry.get('initialCharacterSkinId') || 'skin_01';
     this.characterRenderer = new CharacterSpriteRenderer(this, {
       x: playerSpawn.x,
       y: playerSpawn.y,
-      depthManager: this.depthManager
+      depthManager: this.depthManager,
+      skinId: initialCharacterSkinId
     });
     // SkinManager usa DEFAULT_CHARACTER_SKIN como única fonte da aparência básica.
     this.skinManager = new SkinManager({
+      selectedSkin: initialCharacterSkinId,
       assetValidator: id => this.characterRenderer?.isSkinLoaded(id) ?? false,
       onChange: ({ selectedSkin }) => {
         const result = this.characterRenderer?.setSkin(selectedSkin);

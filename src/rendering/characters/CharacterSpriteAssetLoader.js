@@ -1,18 +1,54 @@
 import { getCharacterAnimationsForSkin } from '../../data/characters/CharacterAnimationCatalog.js';
-import { CHARACTER_SKINS } from '../../data/characters/CharacterSkinCatalog.js';
+import { CHARACTER_SKINS, DEFAULT_CHARACTER_SKIN } from '../../data/characters/CharacterSkinCatalog.js';
 
 const BASE = import.meta.env?.BASE_URL ?? '/';
 const CHARACTER_ATLAS_CACHE_VERSION = '20261128-grab3d-four-clips-v1';
 const uniqueEntries = animations => [...new Map(Object.values(animations).map(item => [item.key, item])).values()];
 
-export function queuePlayerSpriteAssets(loader) {
-  for (const skin of Object.values(CHARACTER_SKINS)) {
-    if (!skin.selectable || skin.status !== 'ready') continue;
-    for (const item of uniqueEntries(getCharacterAnimationsForSkin(skin) || {})) {
-      loader.json(item.key + '-meta', BASE + item.path + '.json?v=' + CHARACTER_ATLAS_CACHE_VERSION);
-      loader.image(item.key, BASE + item.path + '.png?v=' + CHARACTER_ATLAS_CACHE_VERSION);
-    }
+function queueSkinAssets(loader, skinId) {
+  const skin = CHARACTER_SKINS[skinId];
+  if (!skin?.selectable || skin.status !== 'ready') return false;
+  for (const item of uniqueEntries(getCharacterAnimationsForSkin(skin) || {})) {
+    if (!loader.cache?.json?.exists(item.key + '-meta')) loader.json(item.key + '-meta', BASE + item.path + '.json?v=' + CHARACTER_ATLAS_CACHE_VERSION);
+    if (!loader.scene?.textures?.exists?.(item.key)) loader.image(item.key, BASE + item.path + '.png?v=' + CHARACTER_ATLAS_CACHE_VERSION);
   }
+  return true;
+}
+
+export function queuePlayerSpriteAssets(loader, skinIds = [DEFAULT_CHARACTER_SKIN]) {
+  for (const skinId of [...new Set(skinIds)]) queueSkinAssets(loader, skinId);
+}
+
+export function loadPlayerSpriteSkin(scene, skinId) {
+  if (scene.characterAnimationsBySkin?.has(skinId)) return Promise.resolve(true);
+  scene.playerSkinLoadPromises ||= new Map();
+  if (scene.playerSkinLoadPromises.has(skinId)) return scene.playerSkinLoadPromises.get(skinId);
+  const skin = CHARACTER_SKINS[skinId];
+  if (!skin?.selectable || skin.status !== 'ready') return Promise.resolve(false);
+  const loader = scene.load;
+  const promise = new Promise(resolve => {
+    const required = uniqueEntries(getCharacterAnimationsForSkin(skin)).map(item => item.key);
+    const onError = file => {
+      if (required.includes(file?.key) || required.includes(String(file?.key || '').replace(/-meta$/, ''))) failed = true;
+    };
+    let failed = false;
+    loader.on('loaderror', onError);
+    loader.once('complete', () => {
+      loader.off('loaderror', onError);
+      if (!failed) registerPlayerSpriteAnimations(scene, [skinId]);
+      resolve(!failed && scene.characterAnimationsBySkin?.has(skinId) === true);
+    });
+    queueSkinAssets(loader, skinId);
+    if (required.every(key => scene.textures.exists(key) && scene.cache.json.exists(key + '-meta'))) {
+      loader.off('loaderror', onError);
+      registerPlayerSpriteAnimations(scene, [skinId]);
+      resolve(scene.characterAnimationsBySkin?.has(skinId) === true);
+      return;
+    }
+    loader.start();
+  }).finally(() => scene.playerSkinLoadPromises.delete(skinId));
+  scene.playerSkinLoadPromises.set(skinId, promise);
+  return promise;
 }
 
 function registerGrab3DAtlas(scene, skin, item, metadata, texture) {
@@ -101,10 +137,11 @@ function registerLegacyAtlas(scene, skin, item, metadata, texture) {
   scene.playerAtlasPivots.set(item.key, metadata.pivot?.y ?? 0.9375);
 }
 
-export function registerPlayerSpriteAnimations(scene) {
+export function registerPlayerSpriteAnimations(scene, skinIds = [DEFAULT_CHARACTER_SKIN]) {
   scene.characterAnimationsBySkin ||= new Map();
   scene.playerAtlasPivots ||= new Map();
-  for (const skin of Object.values(CHARACTER_SKINS)) {
+  for (const skinId of [...new Set(skinIds)]) {
+    const skin = CHARACTER_SKINS[skinId];
     if (!skin.selectable || skin.status !== 'ready') continue;
     const animations = getCharacterAnimationsForSkin(skin);
     if (!animations) continue;

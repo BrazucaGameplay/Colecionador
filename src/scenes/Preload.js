@@ -1,32 +1,70 @@
 import * as Phaser from 'phaser';
 import { queuePlayerSpriteAssets, registerPlayerSpriteAnimations } from '../rendering/characters/CharacterSpriteRenderer.js';
 import { preloadHtmlUiAssets } from '../core/lifecycle/HtmlUiAssetPreloader.js';
+import SaveManager from '../systems/persistence/SaveManager.js';
+import { SAVE_KEY } from '../core/config/index.js';
+import { getWaifuDefinition } from '../data/waifus/catalog.js';
+import { DEFAULT_CHARACTER_SKIN } from '../data/characters/CharacterSkinCatalog.js';
 
 const WORLD_ASSETS=[['ocean-pattern','assets/world/terrain/ocean-pattern-seamless-512.webp']];
 function notifyLoading(progress,message){window.dispatchEvent(new CustomEvent('colecionador:loading-progress',{detail:{progress,message}}));}
+function getSavedSkinId(){
+ try{
+  const saved=new SaveManager({key:SAVE_KEY}).load();
+  const owned=new Map((saved.waifus||[]).map(card=>[card.instanceId,card]));
+  const equipped=new Set(saved.equippedWaifuIds||[]);
+  for(const activeId of saved.activeWaifuSkinIds||[]){
+   for(const instanceId of equipped){
+    const skin=getWaifuDefinition(owned.get(instanceId)?.waifuId)?.skin;
+    if(skin?.id===activeId&&skin.skinId)return skin.skinId;
+   }
+  }
+ }catch(error){console.warn('[Preload] Não foi possível identificar a skin salva; usando a padrão.',error);}
+ return DEFAULT_CHARACTER_SKIN;
+}
 export default class Preload extends Phaser.Scene{
  constructor(){super('Preload');}
  preload(){
-  const started=performance.now();this.registry.set('assetLoadPercent',0);this.registry.set('assetLoadDurationMs',0);notifyLoading(0,'Preparando recursos...');
-  this.load.on('progress',progress=>{this.registry.set('assetLoadPercent',Math.round(progress*80));notifyLoading(progress*.8,'Carregando recursos do mundo...');});
-  this.load.once(Phaser.Loader.Events.COMPLETE,()=>{this.registry.set('assetLoadPercent',80);this.registry.set('assetLoadDurationMs',performance.now()-started);notifyLoading(.8,'Carregando imagens da interface...');});
-  this.load.on('loaderror',file=>{console.error('Falha ao carregar asset final:',file.key,file.src);notifyLoading(this.load.progress*.8,'Verificando recursos...');});
-  for(const [key,url] of WORLD_ASSETS)this.load.image(key,import.meta.env.BASE_URL+url+'?v=20261126-ocean-seamless-512-v36');
-  for(let frame=0;frame<25;frame++){
-   const index=String(frame).padStart(3,'0');
-   this.load.image('hecathria-decree-vfx-'+index,import.meta.env.BASE_URL+'assets/effects/waifus/hecathria/decreto-da-ruina/frame_'+index+'.png?v=2.34.28');
-  }
-  for(let frame=0;frame<12;frame++){
-   const index=String(frame).padStart(3,'0');
-   this.load.image('azrathia-seismic-fist-impact-'+index,import.meta.env.BASE_URL+'assets/effects/waifus/azrathia/seismic-fist-impact/frame_'+index+'.png?v=2.32.10');
-  }
-  for(let frame=0;frame<16;frame++){
-   const index=String(frame).padStart(3,'0');
-   this.load.image('ogra-healing-vfx-'+index,import.meta.env.BASE_URL+'assets/effects/waifus/ogra/regeneracao-ogrina/frame_'+index+'.png?v=2.32.11');
-  }
-  queuePlayerSpriteAssets(this.load);
+  this.initialSkinId=getSavedSkinId();
+  this.registry.set('initialCharacterSkinId',this.initialSkinId);
+  this.registry.set('assetLoadPercent',0);
+  this.registry.set('assetLoadDurationMs',0);
+  notifyLoading(0,'Carregando a skin selecionada...');
+  this.load.on('progress',progress=>{
+   this.registry.set('assetLoadPercent',Math.round(progress*20));
+   notifyLoading(progress*.2,'Carregando a skin do personagem...');
+  });
+  this.load.on('loaderror',file=>console.error('Falha ao carregar asset final:',file.key,file.src));
+  queuePlayerSpriteAssets(this.load,[this.initialSkinId]);
  }
  async create(){
+  const started=performance.now();
+  notifyLoading(.2,'Carregando recursos do mundo...');
+  await new Promise(resolve=>{
+   this.load.off('progress');
+   this.load.on('progress',progress=>{
+    this.registry.set('assetLoadPercent',20+Math.round(progress*60));
+    notifyLoading(.2+progress*.6,'Carregando recursos do mundo...');
+   });
+   this.load.once(Phaser.Loader.Events.COMPLETE,resolve);
+   for(const [key,url] of WORLD_ASSETS)this.load.image(key,import.meta.env.BASE_URL+url+'?v=20261126-ocean-seamless-512-v36');
+   for(let frame=0;frame<25;frame++){
+    const index=String(frame).padStart(3,'0');
+    this.load.image('hecathria-decree-vfx-'+index,import.meta.env.BASE_URL+'assets/effects/waifus/hecathria/decreto-da-ruina/frame_'+index+'.png?v=2.34.28');
+   }
+   for(let frame=0;frame<12;frame++){
+    const index=String(frame).padStart(3,'0');
+    this.load.image('azrathia-seismic-fist-impact-'+index,import.meta.env.BASE_URL+'assets/effects/waifus/azrathia/seismic-fist-impact/frame_'+index+'.png?v=2.32.10');
+   }
+   for(let frame=0;frame<16;frame++){
+    const index=String(frame).padStart(3,'0');
+    this.load.image('ogra-healing-vfx-'+index,import.meta.env.BASE_URL+'assets/effects/waifus/ogra/regeneracao-ogrina/frame_'+index+'.png?v=2.32.11');
+   }
+   this.load.start();
+  });
+  this.load.off('progress');
+  this.registry.set('assetLoadPercent',80);
+  this.registry.set('assetLoadDurationMs',performance.now()-started);
   this.registry.set('htmlUiAssetsReady',false);
   try{
    await preloadHtmlUiAssets((loaded,total,path)=>{
@@ -41,8 +79,7 @@ export default class Preload extends Phaser.Scene{
    return;
   }
   const graphics=this.make.graphics({add:false});graphics.fillStyle(0xffffff,0);graphics.fillRect(0,0,2,2);graphics.generateTexture('player',2,2);graphics.destroy();
-  // A cena Game é outra instância: publicar os mapas no registry compartilhado antes de iniciá-la.
-  registerPlayerSpriteAnimations(this);
+  registerPlayerSpriteAnimations(this,[this.initialSkinId]);
   this.scene.start('Game');
  }
 }
