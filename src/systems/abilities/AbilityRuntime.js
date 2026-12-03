@@ -52,6 +52,9 @@ export default class AbilityRuntime {
           type: 'modify-stat', stat: passive.effect.stat, mode: passive.effect.mode,
           value: passive.effect.value, intimacyPerLevel: passive.effect.intimacyPerLevel
         }] : []);
+        for (const modifier of passive.modifiers || []) {
+          this.registry.execute({ caster: this.services.caster, sourceId, services: this.services }, modifier);
+        }
         if (passive.trigger === 'always' || (!passive.trigger && effects.some(effect => effect.type === 'modify-stat'))) {
           for (const effect of effects) {
             if (effect.type !== 'modify-stat' || !effect.stat || !['flat', 'percent'].includes(effect.mode)) continue;
@@ -62,33 +65,27 @@ export default class AbilityRuntime {
           }
           continue;
         }
-        if (passive.trigger === 'damage-dealt') {
-          for (const effect of effects) {
-            if (effect.type !== 'damage-modifier') continue;
-            this.registry.execute({
-              caster: this.services.caster, sourceId, services: this.services
-            }, effect);
-            const registered = this.services.damagePipeline?.modifiers?.at(-1);
-            if (registered && passive.condition?.targetHasStatus) {
-              registered.modifier.condition = { targetHasStatus: passive.condition.targetHasStatus };
-            }
-          }
-          continue;
-        }
-        const eventName = passive.trigger === 'damage-taken' ? COMBAT_EVENTS.DAMAGE_APPLIED
+        if (!effects.length) continue;
+        const eventName = passive.trigger === 'damage-taken' || passive.trigger === 'damage-dealt'
+          ? COMBAT_EVENTS.DAMAGE_APPLIED
           : passive.trigger === 'kill' ? COMBAT_EVENTS.ACTOR_KILLED
             : passive.trigger === 'cast' ? 'cast' : null;
         if (!eventName) continue;
         this.services.bus?.on?.(eventName, event => {
-          if (passive.trigger === 'damage-taken' && (event.target !== this.services.caster || event.source === this.services.caster)) return;
-          if ((passive.trigger === 'kill' || passive.trigger === 'cast') && event.source !== this.services.caster && event.caster !== this.services.caster) return;
+          if (passive.trigger === 'damage-taken' &&
+              (event.target !== this.services.caster || event.source === this.services.caster)) return;
+          if (passive.trigger === 'damage-dealt' && event.source !== this.services.caster) return;
+          if ((passive.trigger === 'kill' || passive.trigger === 'cast') &&
+              event.source !== this.services.caster && event.caster !== this.services.caster) return;
           const context = {
             caster: this.services.caster, target: event.target || event.source || null,
             targets: [], now: event.now || 0, sourceId, abilityId: passive.id,
             damageAmount: event.applied || event.amount || 0, services: this.services
           };
-          if (passive.condition?.targetHasStatus && !this.services.status?.has(context.target, passive.condition.targetHasStatus)) return;
-          if (passive.condition?.selfHasStatus && !this.services.status?.has(context.caster, passive.condition.selfHasStatus)) return;
+          if (passive.condition?.targetHasStatus &&
+              !this.services.status?.has(context.target, passive.condition.targetHasStatus)) return;
+          if (passive.condition?.selfHasStatus &&
+              !this.services.status?.has(context.caster, passive.condition.selfHasStatus)) return;
           this.registry.executeAll(context, effects);
         }, card.instanceId);
       }
@@ -121,12 +118,10 @@ export default class AbilityRuntime {
     if (!targets.length) return { changed: false, reason: 'no-target' };
     const context = {
       caster: this.services.caster, target: targets[0], targets, now,
-      sourceId: instanceId, abilityId: ability.id, ability,
-      services: this.services
+      sourceId: instanceId, abilityId: ability.id, ability, services: this.services
     };
     if (energyCost > 0 && !energy.spend(energyCost)) return { changed: false, reason: 'insufficient-energy' };
-    const succeeded = this.registry.executeAll(context, ability.effects);
-    if (!succeeded) {
+    if (!this.registry.executeAll(context, ability.effects)) {
       if (energyCost > 0) energy.restore(energyCost);
       return { changed: false, reason: 'effect-failed' };
     }
