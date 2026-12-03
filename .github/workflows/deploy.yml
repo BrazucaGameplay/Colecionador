@@ -84,7 +84,10 @@ jobs:
         run: npm audit --audit-level=low
       # Direct pushes to main are visual/content updates and deploy without the PR test suite.
       # Automated and browser tests run only after an explicit workflow_dispatch request.
-      - run: npm run build
+      - name: Build application
+        env:
+          VITE_COMMIT_SHA: ${{ github.sha }}
+        run: npm run build
       - name: Verify version in built application
         run: |
           node --input-type=module <<'NODE'
