@@ -185,9 +185,7 @@ export default class Game extends Phaser.Scene {
     });
     this.waifuAbilities = new WaifuAbilitySystem({
       equipment: this.waifuEquipment,
-      getIntimacyLevel: instanceId => this.waifuIntimacy?.getProgress(instanceId)?.level || 1,
-      activeSkinIds: this.savedProgress.activeWaifuSkinIds || this.savedProgress.activeWaifuAbilityIds,
-      onProjectile: payload => this.launchWaifuProjectile(payload),
+      activeSkinIds: this.savedProgress.activeWaifuSkinIds,
       onSkinChange: ({ skinId }) => this.skinManager.selectSkin(skinId),
       canToggle: () => this.player?.alive === true,
       onStateChange: () => {
@@ -268,7 +266,6 @@ export default class Game extends Phaser.Scene {
       monsterManager: this.monsterManager,
       bossManager: this.bossManager,
       showLevelUpNotice: level => this.showLevelUpNotice(level),
-      waifuAbilities: this.waifuAbilities,
       waifuEquipment: this.waifuEquipment,
       getIntimacyLevel: instanceId => this.waifuIntimacy?.getProgress(instanceId)?.level || 1
     });
@@ -463,8 +460,8 @@ export default class Game extends Phaser.Scene {
     const target = this.combatDirector?.target?.alive
       ? this.combatDirector.target
       : this.combatDirector?.selectTarget(now);
-    if (this.abilityRuntime) return this.abilityRuntime.activate(instanceId, target, now);
-    return this.waifuAbilities.activateAbility(instanceId, target, now);
+    if (!this.abilityRuntime) return { changed: false, reason: 'ability-runtime-unavailable' };
+    return this.abilityRuntime.activate(instanceId, target, now);
   }
 
   launchWaifuProjectile({ ability, target }) {
