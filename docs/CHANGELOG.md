@@ -1,3 +1,9 @@
+## 2.35.17 — Atualiza a arte da Globina (03/12/2026)
+
+- Atualiza a referência da carta da Globina para `assets/cards/waifus/globina.webp`, arquivo enviado à pasta de cartas em `main`.
+- Preserva habilidades, passivas, raridade e drop da Globina.
+- Versão PATCH: 2.35.16 → 2.35.17.
+
 ## 2.35.16 — Integra a Globina e suas habilidades (03/12/2026)
 
 - Cadastra Globina como waifu de raridade Comum, usando a carta JPEG original `assets/cards/waifus/globina.jpg` já presente no repositório.

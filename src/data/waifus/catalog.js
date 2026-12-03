@@ -136,7 +136,7 @@ export const WAIFU_CATALOG = Object.freeze([
   }),
   Object.freeze({
     id: 'globina', name: 'Globina', displaySpeciesName: 'Globina', rarity: 'Comum',
-    cardAsset: 'assets/cards/waifus/globina.jpg',
+    cardAsset: 'assets/cards/waifus/globina.webp',
     description: 'Uma ladina goblin ágil e astuta. Suas adagas envenenadas enfraquecem os inimigos, enquanto sua precisão e mobilidade favorecem ataques rápidos.',
     activeAbility: Object.freeze({
       id: 'globina-adaga-envenenada', name: 'Adaga Envenenada',
