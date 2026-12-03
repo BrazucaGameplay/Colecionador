@@ -103,6 +103,39 @@ export default class AbilityRuntime {
     return { ...ability, damage: ability.damage + bonus * (level - 1) };
   }
 
+  getActiveAbilitySlots(now = 0) {
+    if (this.destroyed || !this.equipment) return [null, null, null];
+    const cards = this.equipment.getEquippedSlots().slice(0, 3).concat([null, null, null]).slice(0, 3);
+    return cards.map(card => {
+      const ability = this.buildActiveAbility(card);
+      if (!card || !ability) return null;
+      const readyAt = this.nextActivationAt.get(card.instanceId) || 0;
+      return {
+        instanceId: card.instanceId,
+        cardName: card.name || this.getDefinition(card.waifuId)?.name || 'Waifu',
+        icon: ability.iconAsset || '',
+        abilityId: ability.id,
+        name: ability.name,
+        kind: ability.kind,
+        energyCost: Math.max(0, Number(ability.cost?.energy ?? ability.energyCost) || 0),
+        cooldownMs: Math.max(0, Number(ability.cooldownMs) || 0),
+        remainingMs: Math.max(0, readyAt - now)
+      };
+    });
+  }
+
+  activateNextReadyAbility(target, now = 0) {
+    if (this.destroyed || !this.services.caster?.alive || !target?.alive) {
+      return { changed: false, reason: 'unavailable' };
+    }
+    for (const slot of this.getActiveAbilitySlots(now)) {
+      if (!slot || slot.remainingMs > 0 || slot.kind === 'heal-over-time') continue;
+      const result = this.activate(slot.instanceId, target, now);
+      if (result.changed) return result;
+    }
+    return { changed: false, reason: 'no-ready-ability' };
+  }
+
   activate(instanceId, selectedTarget, now = 0) {
     if (this.destroyed || this.services.caster?.alive !== true) return { changed: false, reason: 'unavailable' };
     if (!this.equippedInstances.has(instanceId)) return { changed: false, reason: 'not-equipped' };
@@ -111,7 +144,7 @@ export default class AbilityRuntime {
     if (!ability?.effects?.length || !ability.targeting) return { changed: false, reason: 'unsupported-definition' };
     const readyAt = this.nextActivationAt.get(instanceId) || 0;
     if (now < readyAt) return { changed: false, reason: 'cooldown', remainingMs: readyAt - now };
-    const energyCost = Math.max(0, Number(ability.cost?.energy) || 0);
+    const energyCost = Math.max(0, Number(ability.cost?.energy ?? ability.energyCost) || 0);
     const energy = this.services.energy;
     if (energyCost > 0 && (!energy || Number(energy.current?.()) < energyCost)) return { changed: false, reason: 'insufficient-energy' };
     const targets = this.targeting.resolve(ability.targeting, this.services.caster, selectedTarget);
