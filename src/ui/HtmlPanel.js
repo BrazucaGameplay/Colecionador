@@ -700,7 +700,7 @@ export default class HtmlPanel {
         frame.append(art.node);
         slot.append(frame);
         slot.append(imageButton('REMOVER', UI.button200, () => this.unequipWaifu(index), 'html-game-ui__waifu-equip-equip'));
-        slot.append(imageButton('DETALHES', UI.button200, () => this.showWaifuDetails(index), 'html-game-ui__waifu-equip-details-button'));
+        slot.append(imageButton('DETALHES', UI.button200, () => this.showWaifuDetails(index), 'html-game-ui__waifu-equip-equip html-game-ui__waifu-equip-details-button'));
         for (const ability of (definition?.skin ? [definition.skin] : [])) {
           const abilitySystem = this.game?.waifuAbilities;
           const active = abilitySystem?.isSkinActive?.(ability.id) || false;
