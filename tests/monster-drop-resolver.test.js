@@ -9,9 +9,10 @@ function sequence(...values) {
 }
 
 test('cada espécie possui tabela própria e espécie sem cadastro não herda drops', () => {
-  assert.deepEqual(Object.keys(MONSTER_DROP_TABLES), ['slime']);
+  assert.deepEqual(Object.keys(MONSTER_DROP_TABLES), ['slime', 'orc']);
   assert.equal(getMonsterDropTable('slime').length, 2);
   assert.deepEqual(getMonsterDropTable('wolf'), []);
+  assert.equal(getMonsterDropTable('orc').length, 1);
 });
 
 test('Slime tem 20% de chance de conceder a carta Slime', () => {
@@ -63,4 +64,12 @@ test('o drop carrega somente a qualidade variável, sem metadado de raridade', (
     assert.equal(Object.hasOwn(item, 'rarity'), false);
     assert.equal(item.quality, expected[index]);
   }
+});
+
+
+test('Orc tem 20% de chance de conceder a carta Orca', () => {
+  const [drop] = rollMonsterDrops('orc', { random: sequence(0.199999, 0.999999) });
+  assert.deepEqual({ waifuId: drop.waifuId, name: drop.name, quality: drop.quality },
+    { waifuId: 'orca', name: 'Orca', quality: 'D' });
+  assert.deepEqual(rollMonsterDrops('orc', { random: sequence(0.2) }), []);
 });

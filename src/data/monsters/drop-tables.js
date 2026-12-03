@@ -30,6 +30,16 @@ export const MONSTER_DROP_TABLES = Object.freeze({
       name: 'Rosa',
       chance: 0.30
     })
+  ]),
+  orc: Object.freeze([
+    Object.freeze({
+      id: 'orc-orca-card', kind: 'waifu-card', waifuId: 'orca', name: 'Orca', chance: 0.20,
+      qualityWeights: Object.freeze([
+        Object.freeze({ quality: 'S', weight: 1 }), Object.freeze({ quality: 'A', weight: 2 }),
+        Object.freeze({ quality: 'B', weight: 3 }), Object.freeze({ quality: 'C', weight: 4 }),
+        Object.freeze({ quality: 'D', weight: 90 })
+      ])
+    })
   ])
 });
 

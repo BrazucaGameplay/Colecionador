@@ -1,3 +1,11 @@
+## 2.32.15 — Corrige a identidade e a origem de drop da Orca
+
+- Renomeia a carta de waifu para Orca e atualiza o identificador do catálogo, preservando habilidade, passivas e arte existente.
+- Remove a carta Orca da tabela do Sentinela Caído; o Boss permanece como origem de Azrathia.
+- Adiciona a carta Orca à tabela exclusiva do monstro Orc, com chance de 20% por derrota elegível.
+- Adiciona cobertura de regressão para a origem e a chance do drop.
+- Versão PATCH: 2.32.14 → 2.32.15.
+
 ## 2.32.14 — Alinha as ações das cartas equipadas
 
 - Alinha o topo das três cartas do Perfil, evitando que o botão de habilidade extra desloque verticalmente a carta que o contém.

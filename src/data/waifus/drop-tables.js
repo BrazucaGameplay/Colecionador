@@ -20,14 +20,7 @@ export const WAIFU_DROP_TABLES = Object.freeze({
       chance: 0.20,
       qualityWeights: WAIFU_QUALITY_WEIGHTS
     }),
-    Object.freeze({
-      id: 'sentinela-caido-ogra-card',
-      kind: 'waifu-card',
-      waifuId: 'ogra',
-      name: 'Ogra',
-      chance: 0.20,
-      qualityWeights: WAIFU_QUALITY_WEIGHTS
-    })
+
   ])
 });
 
