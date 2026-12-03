@@ -10,43 +10,27 @@ function readWebpInfo(buffer, label) {
   if (buffer.toString('ascii', 0, 4) !== 'RIFF' || buffer.toString('ascii', 8, 12) !== 'WEBP') {
     throw new Error('Asset não é um WebP válido: ' + label);
   }
-
   const chunk = buffer.toString('ascii', 12, 16);
   const dataOffset = 20;
   let width, height, hasAlpha;
-
   if (chunk === 'VP8X' && buffer.length >= dataOffset + 10) {
     width = 1 + buffer.readUIntLE(dataOffset + 4, 3);
     height = 1 + buffer.readUIntLE(dataOffset + 7, 3);
     hasAlpha = Boolean(buffer[dataOffset] & 0x10);
   } else if (chunk === 'VP8L' && buffer.length >= dataOffset + 5 && buffer[dataOffset] === 0x2f) {
-    const b0 = buffer[dataOffset + 1];
-    const b1 = buffer[dataOffset + 2];
-    const b2 = buffer[dataOffset + 3];
-    const b3 = buffer[dataOffset + 4];
+    const b0 = buffer[dataOffset + 1], b1 = buffer[dataOffset + 2], b2 = buffer[dataOffset + 3], b3 = buffer[dataOffset + 4];
     width = 1 + b0 + ((b1 & 0x3f) << 8);
     height = 1 + ((b1 >> 6) | (b2 << 2) | ((b3 & 0x0f) << 10));
     hasAlpha = Boolean(b3 & 0x10);
-  } else {
-    throw new Error('Cabeçalho WebP não suportado: ' + label);
-  }
-
+  } else throw new Error('Cabeçalho WebP não suportado: ' + label);
   return { width, height, hasAlpha };
 }
 
 async function requireAsset(asset, islandId, label) {
-  if (!asset?.path || !asset.path.startsWith('assets/')) {
-    throw new Error('Caminho de asset inválido em ' + islandId + ' (' + label + ').');
-  }
+  if (!asset?.path || !asset.path.startsWith('assets/')) throw new Error('Caminho de asset inválido em ' + islandId + ' (' + label + ').');
   const absolutePath = resolve(publicRoot, asset.path);
-  if (!absolutePath.startsWith(publicRoot + sep)) {
-    throw new Error('Caminho de asset fora de public em ' + islandId + ': ' + asset.path);
-  }
-  try {
-    await access(absolutePath);
-  } catch {
-    throw new Error('Asset ausente em ' + islandId + ' (' + label + '): public/' + asset.path);
-  }
+  if (!absolutePath.startsWith(publicRoot + sep)) throw new Error('Caminho de asset fora de public em ' + islandId + ': ' + asset.path);
+  try { await access(absolutePath); } catch { throw new Error('Asset ausente em ' + islandId + ' (' + label + '): public/' + asset.path); }
   return absolutePath;
 }
 
@@ -57,11 +41,7 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
   const terrain = readWebpInfo(await readFile(terrainPath), 'public/' + config.assets.terrain.path);
   if (!terrain.hasAlpha) throw new Error('Terreno precisa de canal alfa para gerar a área caminhável: ' + entry.id);
 
-  const optionalAssets = [
-    config.assets?.portal,
-    ...(config.assets?.structures || []),
-    ...(config.assets?.trees || [])
-  ].filter(Boolean);
+  const optionalAssets = [config.assets?.portal, ...(config.assets?.structures || []), ...(config.assets?.trees || [])].filter(Boolean);
   for (const asset of optionalAssets) await requireAsset(asset, entry.id, 'asset complementar');
 
   const layout = config.structureLayout || [];
@@ -80,17 +60,17 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
     const absolutePath = await requireAsset(asset, entry.id, 'estrutura');
     const info = readWebpInfo(await readFile(absolutePath), 'public/' + asset.path);
     if (!info.hasAlpha) throw new Error('Estrutura sem canal alfa em ' + entry.id + ': ' + asset.path);
-    if (entry.id === 'island-03' && (info.width !== 256 || info.height !== 256)) {
-      throw new Error('Os assets decorativos da Ilha 3 devem medir 256 × 256: ' + asset.path);
-    }
+    if (entry.id === 'island-03' && (info.width !== 256 || info.height !== 256)) throw new Error('Os assets decorativos da Ilha 3 devem medir 256 × 256: ' + asset.path);
   }
 
   if (entry.id === 'island-03') {
     const uniqueAssetCount = new Set(layout.map(item => item.assetKey)).size;
-    if (layout.length !== 10 || assetKeys.size !== 10 || uniqueAssetCount !== 10) {
-      throw new Error('A Ilha 3 deve possuir exatamente uma instância de cada um dos 10 objetos enviados.');
+    if (layout.length !== 14 || assetKeys.size !== 10 || uniqueAssetCount !== 10) {
+      throw new Error('A Ilha 3 deve possuir 14 instâncias: uma de cada um dos 10 objetos e uma instância extra dos quatro destacados.');
+    }
+    if (!config.assets?.portal || config.interactions?.islandHub?.type !== 'portal') {
+      throw new Error('A Ilha 3 deve possuir portal carregável e ponto de interação configurado.');
     }
   }
-
-  console.log('Terreno de ' + entry.name + ' válido: ' + terrain.width + ' × ' + terrain.height + ' WebP com alfa; ' + layout.length + ' estruturas no layout.');
+  console.log('Terreno de ' + entry.name + ' válido: ' + terrain.width + ' × ' + terrain.height + ' WebP com alfa; ' + layout.length + ' estruturas.');
 }
