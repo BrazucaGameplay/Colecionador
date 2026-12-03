@@ -1,3 +1,9 @@
+## 2.34.35 — Amplia novamente os números de dano (03/12/2026)
+
+- Aumenta em 100% o tamanho dos números flutuantes de dano, de 28 px para 56 px, e o contorno de 6 px para 12 px.
+- Preserva o dano efetivamente aplicado, as cores, a animação e a limpeza dos elementos ao encerrar a cena.
+- Versão PATCH: 2.34.34 → 2.34.35.
+
 ## 2.34.34 — Corrige os tiques do Decreto da Ruína (03/12/2026)
 
 - O campo do Decreto da Ruína reavalia os inimigos vivos a cada tique, em vez de manter somente a lista de alvos do lançamento.
