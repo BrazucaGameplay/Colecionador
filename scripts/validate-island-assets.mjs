@@ -41,8 +41,18 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
   const terrain = readWebpInfo(await readFile(terrainPath), 'public/' + config.assets.terrain.path);
   if (!terrain.hasAlpha) throw new Error('Terreno precisa de canal alfa para gerar a área caminhável: ' + entry.id);
 
-  const optionalAssets = [config.assets?.portal, ...(config.assets?.structures || []), ...(config.assets?.trees || [])].filter(Boolean);
+  const optionalAssets = [config.assets?.portal, ...(config.assets?.terrainExtensions || []), ...(config.assets?.structures || []), ...(config.assets?.trees || [])].filter(Boolean);
   for (const asset of optionalAssets) await requireAsset(asset, entry.id, 'asset complementar');
+
+  for (const extension of config.assets?.terrainExtensions || []) {
+    const absolutePath = await requireAsset(extension, entry.id, 'extensão de terreno');
+    const info = readWebpInfo(await readFile(absolutePath), 'public/' + extension.path);
+    if (!info.hasAlpha) throw new Error('Extensão de terreno precisa de canal alfa em ' + entry.id + ': ' + extension.path);
+    if (!Number.isFinite(extension.x) || !Number.isFinite(extension.y) || !(extension.width > 0) || !(extension.height > 0) || extension.x < 0 || extension.y < 0 || extension.x + extension.width > config.world.width || extension.y + extension.height > config.world.height) {
+      throw new Error('Posicionamento inválido para extensão de terreno em ' + entry.id + ': ' + extension.key);
+    }
+    if (entry.id === 'island-03' && (info.width !== 1084 || info.height !== 1451)) throw new Error('A extensão norte da Ilha 3 deve medir 1084 × 1451: ' + extension.path);
+  }
 
   const layout = config.structureLayout || [];
   const assetKeys = new Set((config.assets?.structures || []).map(asset => asset.key));

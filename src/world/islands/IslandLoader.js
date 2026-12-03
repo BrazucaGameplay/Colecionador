@@ -42,6 +42,7 @@ export default class IslandLoader {
       loader.image(key, base + path + '?v=' + encodeURIComponent(config.assetVersion || config.id)); this.textureKeys.add(key);
     };
     queueImage(config.assets.terrain.key, config.assets.terrain.path);
+    for (const extension of config.assets.terrainExtensions || []) queueImage(extension.key, extension.path);
     if (config.assets.portal) queueImage(config.assets.portal.key, config.assets.portal.path);
     for (const structure of config.assets.structures || []) queueImage(structure.key, structure.path);
     for (const tree of config.assets.trees) queueImage(tree.key, tree.path);

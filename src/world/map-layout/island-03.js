@@ -11,6 +11,9 @@ const fullImageCollision = targetHeight => Object.freeze({
   halfHeight: targetHeight / 2
 });
 
+const MAP_VERTICAL_OFFSET = 1400;
+export const ISLAND_03_VERTICAL_OFFSET = MAP_VERTICAL_OFFSET;
+
 export const ISLAND_03_LAYOUT = Object.freeze([
   { id: 'island-03-spike-plant', assetKey: 'island-03-spike-plant', x: 670, y: 742, targetHeight: 300, collision: fullImageCollision(300) },
   { id: 'island-03-bones', assetKey: 'island-03-bones', x: 2070, y: 680, targetHeight: 220, collision: fullImageCollision(220) },
@@ -27,4 +30,4 @@ export const ISLAND_03_LAYOUT = Object.freeze([
   { id: 'island-03-bones-02', assetKey: 'island-03-bones', x: 2636, y: 2375, targetHeight: 240, collision: fullImageCollision(240) },
   { id: 'island-03-many-eyes-plant-02', assetKey: 'island-03-many-eyes-plant', x: 2064, y: 2590, targetHeight: 260, collision: fullImageCollision(260) },
   { id: 'island-03-tentacle-plant-02', assetKey: 'island-03-tentacle-plant', x: 1650, y: 324, targetHeight: 250, collision: fullImageCollision(250) }
-]);
+].map(item => ({ ...item, y: item.y + MAP_VERTICAL_OFFSET })));

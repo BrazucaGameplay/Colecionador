@@ -1,3 +1,11 @@
+## 2.35.20 — Integra a extensão norte da Nova Ilha (03/12/2026)
+
+- Adiciona `ilha3_parte2.webp` como extensão superior do terreno da Ilha 3, conectada à borda norte da ilha existente.
+- Mantém o terreno e as estruturas originais na mesma escala e preserva suas posições relativas; o conjunto atual é deslocado 1.400 unidades para baixo no mundo para abrir espaço à nova área.
+- Amplia a navegação caminhável para combinar o alfa dos dois terrenos e mantém o carregamento/liberação dos assets por ilha.
+- Migra uma única vez as posições salvas antigas da Ilha 3, preservando o ponto do jogador.
+- Versão PATCH: 2.35.19 → 2.35.20.
+
 ## 2.35.19 — Restaura a exibição das descrições na Casa (03/12/2026)
 
 - Anexa a lista de habilidades e passivas ao painel de detalhes da Casa. A versão anterior criava as descrições e os valores, mas não inseria o contêiner na interface, deixando o conteúdo invisível.

@@ -35,7 +35,7 @@ export default class WorldBootstrap {
 
     onProgress?.(0.71, 'Montando o terreno da ilha...');
     createOceanBackground(scene, config.shape || ISLAND_SHAPE);
-    createGround(scene, config.assets.terrain.key);
+    createGround(scene, config);
     scene.islandPortal = createIslandPortal(scene, config);
     onProgress?.(0.76, 'Preparando áreas caminháveis...');
     await createIslandWalkableMask(scene, config);
@@ -80,7 +80,8 @@ export default class WorldBootstrap {
     scene.worldObjects = [];
     scene.islandPortal?.destroy();
     scene.islandPortal = null;
-    scene.groundObject?.destroy();
+    for (const ground of scene.groundObjects || []) ground.destroy();
+    scene.groundObjects = [];
     scene.groundObject = null;
     scene.terrain = null;
     scene.oceanBackground?.destroy();
@@ -94,89 +95,61 @@ export default class WorldBootstrap {
   }
 }
 
-function createGround(scene, terrainKey) {
-    const texture = scene.textures.get(terrainKey);
-    const source = texture?.getSourceImage?.();
-    if (!source?.width || !source?.height) {
-      throw new Error('A imagem principal da ilha não foi carregada.');
+function createGround(scene, config) {
+    const terrainKey = config.assets.terrain.key;
+    const source = scene.textures.get(terrainKey)?.getSourceImage?.();
+    if (!source?.width || !source?.height) throw new Error('A imagem principal da ilha não foi carregada.');
+    const placement = config.terrainPlacement || { x: 0, y: 0, width: scene.worldWidth, height: scene.worldHeight };
+    scene.groundObject = scene.add.image(placement.x + placement.width / 2, placement.y + placement.height / 2, terrainKey)
+      .setOrigin(0.5).setDisplaySize(placement.width, placement.height).setDepth(-1000).setActive(false);
+    scene.groundObjects = [scene.groundObject];
+    for (const extension of config.assets.terrainExtensions || []) {
+      if (!scene.textures.exists(extension.key)) throw new Error('Textura de extensão de terreno não foi carregada: ' + extension.key);
+      const image = scene.add.image(extension.x + extension.width / 2, extension.y + extension.height / 2, extension.key)
+        .setOrigin(0.5).setDisplaySize(extension.width, extension.height).setDepth(-999).setActive(false);
+      scene.groundObjects.push(image);
     }
-
-    // Um único Image estático representa todo o terreno; a textura original
-    // permanece na resolução WebP e é dimensionada apenas no espaço do mundo.
-    scene.groundObject = scene.add.image(
-      scene.worldWidth / 2,
-      scene.worldHeight / 2,
-      terrainKey
-    ).setOrigin(0.5).setDisplaySize(scene.worldWidth, scene.worldHeight).setDepth(-1000).setActive(false);
-
-    scene.terrain = Object.freeze({
-      object: scene.groundObject,
-      mode: 'single-image',
-      textureKey: terrainKey,
-      sourceWidth: source.width,
-      sourceHeight: source.height
-    });
+    scene.terrain = Object.freeze({ object: scene.groundObject, objects: Object.freeze([...scene.groundObjects]), mode: 'layered-images', textureKey: terrainKey, sourceWidth: source.width, sourceHeight: source.height });
   }
 
 async function createIslandWalkableMask(scene, config) {
     const terrainKey = config.assets.terrain.key;
     const source = scene.textures.get(terrainKey)?.getSourceImage?.();
-    if (!source?.width || !source?.height) {
-      throw new Error('Não foi possível gerar a navegação: imagem da ilha indisponível.');
-    }
-
-    const maskSize = Math.min(1024, source.width, source.height);
+    if (!source?.width || !source?.height) throw new Error('Não foi possível gerar a navegação: imagem da ilha indisponível.');
+    const maskWidth = Math.min(1024, source.width);
+    const maskHeight = Math.ceil(maskWidth * scene.worldHeight / scene.worldWidth);
     const threshold = 160;
     const terrainUrl = import.meta.env.BASE_URL + config.assets.terrain.path;
     const terrainHash = await getTerrainContentHash(terrainUrl);
-    const cacheId = terrainHash
-      ? [
-          'island-walkable',
-          config.id,
-          'island-geometry-v1',
-          'grid-algorithm-' + WALKABLE_GRID_ALGORITHM_VERSION,
-          scene.worldWidth + 'x' + scene.worldHeight,
-          scene.navigation.cols + 'x' + scene.navigation.rows,
-          'cell-24',
-          'mask-' + maskSize,
-          'alpha-' + threshold,
-          'inset-14',
-          terrainHash
-        ].join(':')
-      : null;
-
+    const cacheId = terrainHash ? [
+      'island-walkable', config.id, config.assetVersion || config.id, 'island-geometry-v2',
+      'grid-algorithm-' + WALKABLE_GRID_ALGORITHM_VERSION, scene.worldWidth + 'x' + scene.worldHeight,
+      scene.navigation.cols + 'x' + scene.navigation.rows, 'cell-24', 'mask-' + maskWidth + 'x' + maskHeight,
+      'alpha-' + threshold, 'inset-14', terrainHash
+    ].join(':') : null;
     if (cacheId) {
       const cachedGrid = await readWalkableGrid(cacheId, scene.navigation.cols * scene.navigation.rows);
-      if (cachedGrid) {
-        scene.navigation.setWalkableGrid(cachedGrid);
-        scene.walkableGridCacheStatus = 'hit';
-        return;
-      }
+      if (cachedGrid) { scene.navigation.setWalkableGrid(cachedGrid); scene.walkableGridCacheStatus = 'hit'; return; }
     }
-
-    // Cache ausente/inválido: gera a máscara exatamente pelo processo atual.
     const canvas = document.createElement('canvas');
-    canvas.width = maskSize;
-    canvas.height = maskSize;
+    canvas.width = maskWidth; canvas.height = maskHeight;
     const context = canvas.getContext('2d', { willReadFrequently: true });
     if (!context) throw new Error('Não foi possível criar a máscara alfa da ilha.');
-
     try {
-      context.clearRect(0, 0, maskSize, maskSize);
-      context.imageSmoothingEnabled = true;
-      context.imageSmoothingQuality = 'high';
-      context.drawImage(source, 0, 0, maskSize, maskSize);
-      const pixels = context.getImageData(0, 0, maskSize, maskSize).data;
-      scene.navigation.setAlphaMask(pixels, maskSize, maskSize, threshold);
-    } finally {
-      canvas.width = 0;
-      canvas.height = 0;
-    }
-
+      context.clearRect(0, 0, maskWidth, maskHeight);
+      context.imageSmoothingEnabled = true; context.imageSmoothingQuality = 'high';
+      const scaleX = maskWidth / scene.worldWidth, scaleY = maskHeight / scene.worldHeight;
+      const main = config.terrainPlacement || { x: 0, y: 0, width: scene.worldWidth, height: scene.worldHeight };
+      context.drawImage(source, main.x * scaleX, main.y * scaleY, main.width * scaleX, main.height * scaleY);
+      for (const extension of config.assets.terrainExtensions || []) {
+        const extSource = scene.textures.get(extension.key)?.getSourceImage?.();
+        if (!extSource?.width || !extSource?.height) throw new Error('Não foi possível gerar a navegação da extensão: ' + extension.key);
+        context.drawImage(extSource, extension.x * scaleX, extension.y * scaleY, extension.width * scaleX, extension.height * scaleY);
+      }
+      scene.navigation.setAlphaMask(context.getImageData(0, 0, maskWidth, maskHeight).data, maskWidth, maskHeight, threshold);
+    } finally { canvas.width = 0; canvas.height = 0; }
     scene.walkableGridCacheStatus = 'rebuilt';
-    scene.walkableGridCacheSaved = cacheId
-      ? await writeWalkableGrid(cacheId, scene.navigation.walkableGrid)
-      : false;
+    scene.walkableGridCacheSaved = cacheId ? await writeWalkableGrid(cacheId, scene.navigation.walkableGrid) : false;
   }
 
 function updateOceanBounds(scene, viewWidth, viewHeight, shape = ISLAND_SHAPE) {

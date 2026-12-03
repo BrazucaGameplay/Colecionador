@@ -56,6 +56,19 @@ export default class Game extends Phaser.Scene {
     document.addEventListener('pause', this._flushOnNativePause);
     this.game.events.on(Phaser.Core.Events.PAUSE, this._flushOnNativePause);
     this.savedProgress = this.saveManager.load();
+    this.islandCoordinateVersions = { ...(this.savedProgress.islandCoordinateVersions || {}) };
+    if ((Number(this.islandCoordinateVersions['island-03']) || 0) < 2) {
+      const positions = { ...(this.savedProgress.islandPositions || {}) };
+      const previousPosition = positions['island-03'];
+      if (previousPosition && Number.isFinite(previousPosition.x) && Number.isFinite(previousPosition.y)) {
+        positions['island-03'] = { ...previousPosition, y: previousPosition.y + 1400 };
+      }
+      this.islandCoordinateVersions['island-03'] = 2;
+      this.savedProgress.islandPositions = positions;
+      if (!this.saveManager.save({ islandPositions: positions, islandCoordinateVersions: this.islandCoordinateVersions })) {
+        console.warn('A posição antiga da Nova Ilha será migrada novamente após uma gravação bem-sucedida.');
+      }
+    }
     const requestedIslandId = this.savedProgress.currentIslandId || this.registry.get('activeIslandId') || 'island-01';
     this.islandConfig = getIslandDefinition(requestedIslandId) || getIslandDefinition('island-01');
     this.activeIslandId = this.islandConfig.id;
@@ -477,7 +490,8 @@ export default class Game extends Phaser.Scene {
       inventoryItems: this.itemInventory?.toSaveData() || {},
       statueOffering: this.statueOffering || { offeredCount: 0 },
       activeWaifuSkinIds: this.waifuAbilities?.getActiveSkinIds() || [],
-      currentIslandId: this.activeIslandId || 'island-01', islandPositions
+      currentIslandId: this.activeIslandId || 'island-01', islandPositions,
+      islandCoordinateVersions: this.islandCoordinateVersions || {}
     });
   }
 

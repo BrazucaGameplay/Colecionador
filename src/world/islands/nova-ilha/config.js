@@ -1,16 +1,20 @@
-import { ISLAND_03_LAYOUT } from '../../map-layout/island-03.js';
+import { ISLAND_03_LAYOUT, ISLAND_03_VERTICAL_OFFSET } from '../../map-layout/island-03.js';
 
 export const ISLAND_03_CONFIG = Object.freeze({
   id: 'island-03',
   name: 'Nova Ilha',
-  world: Object.freeze({ width: 3072, height: 3072 }),
-  shape: Object.freeze({ centerX: 1536, centerY: 1536, coreRadius: 1050, baseRadius: 1480, inset: 24 }),
-  assetVersion: '20261203-island-03-v6-remove-mouth-duplicate-highlighted',
+  world: Object.freeze({ width: 3072, height: 4472 }),
+  shape: Object.freeze({ centerX: 1536, centerY: 1536 + ISLAND_03_VERTICAL_OFFSET, coreRadius: 1050, baseRadius: 1480, inset: 24 }),
+  terrainPlacement: Object.freeze({ x: 0, y: ISLAND_03_VERTICAL_OFFSET, width: 3072, height: 3072 }),
+  assetVersion: '20261203-island-03-v7-north-extension',
   assets: Object.freeze({
     terrain: Object.freeze({
       key: 'island-03-terrain',
       path: 'assets/world/islands/island-03/ilha_pantano_sem_arvores_3072x3072_q95.webp'
     }),
+    terrainExtensions: Object.freeze([
+      Object.freeze({ key: 'island-03-terrain-north-extension', path: 'assets/world/islands/island-03/ilha3_parte2.webp', x: 1379, y: 0, width: 1084, height: 1451 })
+    ]),
     portal: Object.freeze({
       key: 'island-03-stone-portal',
       path: 'assets/world/islands/island-03/portal_pedra_525.webp'
@@ -37,7 +41,7 @@ export const ISLAND_03_CONFIG = Object.freeze({
       id: 'orc-island-03',
       speciesId: 'orc',
       x: 1536,
-      y: 1536,
+      y: 1536 + ISLAND_03_VERTICAL_OFFSET,
       radius: 1000,
       maxAlive: 30,
       minPlayerDistance: 0,
@@ -62,17 +66,17 @@ export const ISLAND_03_CONFIG = Object.freeze({
       enabled: true
     })
   ]),
-  spawn: Object.freeze({ x: 1536, y: 1536 }),
+  spawn: Object.freeze({ x: 1536, y: 1536 + ISLAND_03_VERTICAL_OFFSET }),
   interactions: Object.freeze({
     islandHub: Object.freeze({
       id: 'island-03-return-portal',
       type: 'portal',
       x: 1921,
-      y: 271,
+      y: 271 + ISLAND_03_VERTICAL_OFFSET,
       radiusX: 180,
       radiusY: 300,
       activationRange: 360,
-      approach: Object.freeze({ x: 1921, y: 471 }),
+      approach: Object.freeze({ x: 1921, y: 471 + ISLAND_03_VERTICAL_OFFSET }),
       visualScale: 1.1088
     })
   })
