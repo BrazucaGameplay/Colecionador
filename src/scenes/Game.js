@@ -25,7 +25,6 @@ import WaifuGiftManager from '../systems/waifus/WaifuGiftManager.js';
 import ItemInventoryManager from '../systems/items/ItemInventoryManager.js';
 import { getItemDefinition } from '../data/items/catalog.js';
 import AudioManager from '../systems/audio/AudioManager.js';
-import { COMBAT_EVENTS } from '../systems/combat/CombatEventPipeline.js';
 
 const HECATHRIA_QUALITY_WEIGHTS = Object.freeze([
   Object.freeze({ quality: 'S', weight: 1 }),
@@ -279,7 +278,6 @@ export default class Game extends Phaser.Scene {
       waifuEquipment: this.waifuEquipment,
       getIntimacyLevel: instanceId => this.waifuIntimacy?.getProgress(instanceId)?.level || 1
     });
-    this.bindHecathriaMarkStacking();
 
     // Game permanece ativo enquanto a interface é exibida em cena própria.
     this.scene.launch('GameUI');
@@ -474,23 +472,6 @@ export default class Game extends Phaser.Scene {
     return this.abilityRuntime.activate(instanceId, target, now);
   }
 
-  isHecathriaEquipped() {
-    return this.waifuEquipment?.getEquipped?.().some(card => card.waifuId === 'hecathria') === true;
-  }
-
-  bindHecathriaMarkStacking() {
-    const pipeline = this.combatEventPipeline;
-    if (!pipeline || this._hecathriaMarkUnsubscribe) return;
-    this._hecathriaMarkUnsubscribe = pipeline.on(COMBAT_EVENTS.DAMAGE_APPLIED, event => {
-      if (!this.isHecathriaEquipped() || event.source !== this.player || !event.target?.alive) return;
-      const mark = event.target.statusEffects?.get('hecathria-doom-mark');
-      if (mark?.metadata) {
-        const maximum = Math.max(1, Number(mark.metadata.maxMarks) || 5);
-        mark.metadata.stacks = Math.min(maximum, (Number(mark.metadata.stacks) || 0) + 1);
-      }
-    });
-  }
-
   giveGiftToWaifu(instanceId, itemId) {
     if (!this.waifuGifts) return { changed: false, reason: 'gift-system-unavailable' };
     return this.waifuGifts.giveGift(instanceId, itemId);
@@ -568,8 +549,6 @@ export default class Game extends Phaser.Scene {
     this.cameraController?.destroy();
     this.cameraController = null;
     this.camera = null;
-    this._hecathriaMarkUnsubscribe?.();
-    this._hecathriaMarkUnsubscribe = null;
     this.gameSystemsBootstrap?.destroy();
     this.waifuAbilities?.destroy(); this.waifuAbilities = null;
     this.waifuEquipment?.destroy(); this.waifuEquipment = null;

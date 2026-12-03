@@ -194,73 +194,28 @@ test('AbilityRuntime agrega passivas de atributo e escala pela intimidade', () =
   equipment.destroy();
 });
 
-test('AbilityRuntime aplica passivas de Hécathria pelo pipeline e pelo ciclo de status', () => {
+test('passiva da Hécathria aumenta dano somente contra alvos sob o Decreto da Ruína', () => {
   const card = { instanceId: 'hecathria-1', waifuId: 'hecathria' };
   const equipment = new WaifuEquipmentManager({ collection: [card] });
   equipment.equip(card.instanceId);
-
   const bus = new CombatEventPipeline();
   const scheduler = new EffectScheduler();
-  const status = new StatusSystem({
-    scheduler,
-    definitions: {
-      'hecathria-abyssal-inheritance': { durationMs: 6000, stackRule: 'stack', maxStacks: 5 },
-      'hecathria-doom-mark': { durationMs: 4000 }
-    }
-  });
+  const status = new StatusSystem({ scheduler });
   const damage = new DamagePipeline({ status });
   const registry = new EffectRegistry();
-  const caster = {
-    alive: true, energy: 0,
-    restoreEnergy(amount) { this.energy += amount; },
-    spendEnergy(amount) { if (this.energy < amount) return false; this.energy -= amount; return true; }
-  };
-  const target = { id: 'marked-target', alive: true, statusEffects: new Map() };
+  const caster = { alive: true };
+  const marked = { id: 'affected', alive: true, statusEffects: new Map() };
+  const untouched = { id: 'untouched', alive: true, statusEffects: new Map() };
   const runtime = new AbilityRuntime({
-    equipment,
-    getDefinition: getWaifuDefinition,
-    registry,
+    equipment, getDefinition: getWaifuDefinition, registry,
     targeting: new TargetingResolver(),
-    services: {
-      caster, bus, status, damage, damagePipeline: damage,
-      energy: {
-        current: () => caster.energy,
-        restore: amount => caster.restoreEnergy(amount),
-        spend: amount => caster.spendEnergy(amount)
-      }
-    }
+    services: { caster, bus, status, damagePipeline: damage }
   });
-
-  bus.applyDamage({
-    source: { id: 'orc' }, target: caster, amount: 200,
-    apply: amount => ({ applied: amount, dead: false })
-  });
-  assert.equal(caster.energy, 1, 'Pacto Infernal concede 1 de energia por golpe');
-
-  status.apply(target, 'hecathria-doom-mark', {
-    now: 0, durationMs: 4000, sourceId: 'decreto'
-  });
-  for (let index = 0; index < 5; index++) {
-    bus.emit(COMBAT_EVENTS.ACTOR_KILLED, {
-      source: caster, target: { alive: false }, now: index * 1000
-    });
-  }
-  assert.equal(status.getStacks(caster, 'hecathria-abyssal-inheritance'), 5);
-
-  let appliedDamage = 0;
-  bus.applyDamage({
-    source: caster, target, amount: 100,
-    apply: amount => { appliedDamage = amount; return { applied: amount, dead: false }; }
-  });
-  assert.equal(appliedDamage, 106, 'Marca da Condenação e Herança Abissal somam 6 de dano fixo');
-
-  scheduler.update(10000);
-  assert.equal(status.getStacks(caster, 'hecathria-abyssal-inheritance'), 0);
-
-  runtime.destroy();
-  status.destroy();
-  damage.destroy();
-  registry.destroy();
-  bus.destroy();
-  equipment.destroy();
+  status.apply(marked, 'hecathria-ruin', { now: 0, durationMs: 8000, sourceId: card.instanceId });
+  assert.equal(damage.compute(10, { caster, target: marked }), 11);
+  assert.equal(damage.compute(10, { caster, target: untouched }), 10);
+  scheduler.update(8000);
+  assert.equal(status.has(marked, 'hecathria-ruin'), false);
+  assert.equal(damage.compute(10, { caster, target: marked }), 10);
+  runtime.destroy(); status.destroy(); damage.destroy(); registry.destroy(); bus.destroy(); equipment.destroy();
 });

@@ -6,7 +6,7 @@ import modifyStat from './effects/modify-stat.js';
 import damageModifier from './effects/damage-modifier.js';
 import applyStatus from './effects/apply-status.js';
 import projectile from './effects/projectile.js';
-import hecathriaDecree from './effects/hecathria-decree.js';
+import damageOverTime from './effects/damage-over-time.js';
 import orcaRegeneration from './effects/orca-regeneration.js';
 import azrathiaRupture from './effects/azrathia-rupture.js';
 import blueSlimeProjectile from './effects/blue-slime-projectile.js';
@@ -24,7 +24,7 @@ export default class EffectRegistry {
     this.register('damage-modifier', damageModifier);
     this.register('apply-status', applyStatus);
     this.register('projectile', projectile);
-    this.register('hecathria-decree', hecathriaDecree);
+    this.register('damage-over-time', damageOverTime);
     this.register('orca-regeneration', orcaRegeneration);
     this.register('azrathia-rupture', azrathiaRupture);
     this.register('blue-slime-projectile', blueSlimeProjectile);

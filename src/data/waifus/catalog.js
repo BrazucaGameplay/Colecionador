@@ -9,19 +9,20 @@ export const WAIFU_CATALOG = Object.freeze([
     activeAbility: Object.freeze({
       id: 'hecathria-decreto-da-ruina',
       name: 'Decreto da Ruína',
-      description: 'Área: 400 | Marcas: até 5 | Duração: 4 s | Dano: 1 por marca | Recarga: 20 s | Energia: 30',
-      flavorDescription: 'Cria um campo centrado na protagonista e marca os inimigos ao redor. Os golpes acumulam marcas que explodem ao fim do efeito.',
-      kind: 'area-mark',
+      description: 'Área: 400 | Dano: 3/s | Duração: 8 s | Recarga: 10 s | Energia: 30',
+      flavorDescription: 'Cria um campo centrado na protagonista que causa dano contínuo aos inimigos próximos.',
+      kind: 'area-damage-over-time',
       iconAsset: 'assets/ui/abilities/hecathria-decree-of-ruin.svg',
       radius: 400,
-      markDurationMs: 4000,
-      maxMarks: 5,
-      damagePerMark: 1,
-      cooldownMs: 20000,
+      damagePerTick: 3,
+      tickIntervalMs: 1000,
+      durationMs: 8000,
+      cooldownMs: 10000,
       energyCost: 30,
       cost: Object.freeze({ energy: 30 }),
-      targeting: Object.freeze({ type: 'current-target' }),
-      effects: Object.freeze([Object.freeze({ type: 'hecathria-decree' })])
+      targeting: Object.freeze({ type: 'area-around-caster', radius: 400 }),
+      vfx: Object.freeze({ animationKey: 'hecathria-decree-vfx', frameKey: 'hecathria-decree-vfx-000' }),
+      effects: Object.freeze([Object.freeze({ type: 'damage-over-time', statusId: 'hecathria-ruin', value: 3, intervalMs: 1000, durationMs: 8000, vfxSize: 800 })])
     }),
     passiveAbilities: Object.freeze([
       Object.freeze({
@@ -37,12 +38,11 @@ export const WAIFU_CATALOG = Object.freeze([
       Object.freeze({
         id: 'hecathria-marca-da-condenacao',
         name: 'Marca da Condenação',
-        description: 'Dano adicional contra inimigos marcados: +1',
-        flavorDescription: 'A protagonista causa 1 ponto adicional de dano aos inimigos sob o Decreto da Ruína.',
-        combatEffect: Object.freeze({ type: 'damage-vs-marked', bonus: 1 }),
+        description: 'Dano adicional contra inimigos afetados pelo Decreto da Ruína: +1',
+        flavorDescription: 'A protagonista causa 1 ponto adicional de dano aos inimigos atingidos pelo dano contínuo do Decreto da Ruína.',
         trigger: 'always',
-        modifiers: Object.freeze([Object.freeze({ type: 'damage-modifier', mode: 'flat', value: 1, condition: Object.freeze({ targetHasStatus: 'hecathria-doom-mark' }) })]),
-        statusSummary: '+1 de dano contra inimigos marcados pelo Decreto da Ruína.'
+        modifiers: Object.freeze([Object.freeze({ type: 'damage-modifier', mode: 'flat', value: 1, condition: Object.freeze({ targetHasStatus: 'hecathria-ruin' }) })]),
+        statusSummary: '+1 de dano contra inimigos afetados pelo Decreto da Ruína.'
       }),
       Object.freeze({
         id: 'hecathria-heranca-abissal',

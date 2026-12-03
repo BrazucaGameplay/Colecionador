@@ -14,7 +14,7 @@ const card = (waifuId, instanceId = waifuId) => ({
 
 test('as quatro cartas mantêm os parâmetros atuais das habilidades ativas', () => {
   const expected = {
-    hecathria: ['area-mark', 20000, 30],
+    hecathria: ['area-damage-over-time', 10000, 30],
     orca: ['heal-over-time', 15000, 0],
     azrathia: ['area-stun', 12000, 25],
     'slime-maiden': ['projectile', 10000, 10]
@@ -25,6 +25,13 @@ test('as quatro cartas mantêm os parâmetros atuais das habilidades ativas', ()
     const ability = getWaifuDefinition(waifuId).activeAbility;
     assert.equal(ability.kind, kind);
     assert.equal(ability.cooldownMs, cooldownMs);
+    if (waifuId === 'hecathria') {
+      assert.equal(ability.damagePerTick, 3);
+      assert.equal(ability.durationMs, 8000);
+      assert.equal(ability.tickIntervalMs, 1000);
+      assert.equal(ability.targeting.type, 'area-around-caster');
+      assert.equal(ability.effects[0].type, 'damage-over-time');
+    }
     assert.equal(ability.energyCost, energyCost);
   }
 });

@@ -4,8 +4,8 @@
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Última versão publicada:** 2.33.15  
 **Última versão confirmada no Android:** 2.27.0 (02/12/2026)  
-**Última alteração registrada:** 2.34.2 (Corrige a integração do registro central das cartas)  
-**Atualizado em:** 03/12/2026 — `WaifuCollectionStore` centraliza os registros individuais por `instanceId`; `AbilityRuntime` controla slots, alvos, custo de energia e recarga; os quatro efeitos ativos são executados por handlers próprios. O Bestiário de monstros, Boss e waifus exibe descrições enciclopédicas separadas dos valores de combate; a galeria de waifus ativa explicitamente esse modo de apresentação.
+**Última alteração registrada:** 2.34.3 (Simplifica o Decreto da Ruína da Hécathria)  
+**Atualizado em:** 03/12/2026 — `WaifuCollectionStore` centraliza os registros individuais por `instanceId`; `AbilityRuntime` controla slots, alvos, custo de energia e recarga; os efeitos ativos usam handlers registrados. O Decreto da Ruína da Hécathria causa 3 de dano por segundo durante 8 segundos em área de 400 unidades, com recarga de 10 segundos; usa o runtime periódico genérico e a animação existente. Marca da Condenação concede +1 de dano contra alvos afetados pelo efeito. A lógica exclusiva de marcas, acúmulos e explosão foi removida. O Bestiário de monstros, Boss e waifus exibe descrições enciclopédicas separadas dos valores de combate; a galeria de waifus ativa explicitamente esse modo de apresentação.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
