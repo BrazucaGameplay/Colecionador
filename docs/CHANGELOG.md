@@ -1,3 +1,9 @@
+## 2.34.36 — Prepara a pasta de assets da terceira ilha (03/12/2026)
+
+- Cria `public/assets/world/islands/island-03/` e documenta o caminho reservado para a imagem final do terreno: `terrain.webp`.
+- Não cadastra nem carrega uma nova ilha; a integração depende do envio e da aprovação da imagem e dos dados específicos.
+- Versão PATCH: 2.34.35 → 2.34.36.
+
 ## 2.34.35 — Amplia novamente os números de dano (03/12/2026)
 
 - Aumenta em 100% o tamanho dos números flutuantes de dano, de 28 px para 56 px, e o contorno de 6 px para 12 px.
