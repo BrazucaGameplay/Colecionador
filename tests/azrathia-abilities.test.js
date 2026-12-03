@@ -41,13 +41,16 @@ test('Ruptura Sísmica aparece no slot equipado e respeita o contrato do Ability
   const launched = [];
   let energy = 50;
   const registry = new EffectRegistry();
+  const target = { id: 'sentinela-caido', x: 20, y: 0, alive: true };
+  const caster = { alive: true, x: 0, y: 0 };
+  registry.register('azrathia-rupture', context => { launched.push(context); return true; });
   const runtime = new AbilityRuntime({
     equipment,
     getDefinition: getWaifuDefinition,
     registry,
-    targeting: new TargetingResolver(),
+    targeting: new TargetingResolver({ collectEntities: output => output.push(target) }),
     services: {
-      caster: { alive: true },
+      caster,
       energy: {
         current: () => energy,
         spend: amount => { if (energy < amount) return false; energy -= amount; return true; },
@@ -60,10 +63,10 @@ test('Ruptura Sísmica aparece no slot equipado e respeita o contrato do Ability
   assert.equal(slot.name, 'Ruptura Sísmica');
   assert.equal(slot.icon, 'assets/ui/abilities/azrathia-seismic-impact.webp');
   assert.equal(slot.energyCost, 25);
-  assert.equal(runtime.activate(card.instanceId, { id: 'sentinela-caido', alive: true }, 0).changed, true);
+  assert.equal(runtime.activate(card.instanceId, target, 0).changed, true);
   assert.equal(launched[0].ability.kind, 'area-stun');
   assert.equal(energy, 25);
-  assert.equal(runtime.activate(card.instanceId, { id: 'sentinela-caido', alive: true }, 1000).reason, 'cooldown');
+  assert.equal(runtime.activate(card.instanceId, target, 1000).reason, 'cooldown');
   runtime.destroy();
   registry.destroy();
   equipment.destroy();

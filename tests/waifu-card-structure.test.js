@@ -34,12 +34,12 @@ test('Slime segue o contrato de uma habilidade, até cinco passivas e uma skin',
 });
 
 test('agregador soma passivas planas, percentuais e escala por nível', () => {
-  const cards = [{waifuId:'a',level:3},{waifuId:'b',level:1}];
+  const cards = [{waifuId:'a',instanceId:'a-1'},{waifuId:'b',instanceId:'b-1'}];
   const definitions = {
     a:{passiveAbilities:[{effect:{stat:'attack',mode:'flat',value:2,perLevel:1}},{effect:{stat:'attack',mode:'percent',value:5}}]},
     b:{passiveAbilities:[{effect:{stat:'attack',mode:'flat',value:1}}]}
   };
-  assert.deepEqual(aggregatePassiveAbilities(cards,id=>definitions[id]),{attack:{flat:5,percent:5}});
+  assert.deepEqual(aggregatePassiveAbilities(cards,id=>definitions[id],id=>id==='a-1'?3:1),{attack:{flat:5,percent:5}});
 });
 
 test('passivas da Donzela Slime aplicam +100 de vida máxima e +5 de defesa ao jogador', () => {
@@ -134,6 +134,7 @@ test('AbilityRuntime aplica o bônus de dano da intimidade na ativação', () =>
   equipment.equip(card.instanceId);
   let launched = null;
   const registry = new EffectRegistry();
+  registry.register('blue-slime-projectile', context => { launched = context; return true; });
   const runtime = new AbilityRuntime({
     equipment,
     getDefinition: getWaifuDefinition,
@@ -143,7 +144,6 @@ test('AbilityRuntime aplica o bônus de dano da intimidade na ativação', () =>
     services: {
       caster: { alive: true },
       energy: { current: () => 10, spend: () => true, restore: () => {} },
-      sceneAbilityExecutor: context => { launched = context; return true; }
     }
   });
   assert.equal(runtime.activate('slime-16', { id: 'target', alive: true }, 0).changed, true);

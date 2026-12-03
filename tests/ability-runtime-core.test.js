@@ -124,6 +124,11 @@ test('AbilityRuntime ativa a habilidade declarada no catálogo e controla custo 
   let launches = 0;
   let launchedDamage = 0;
   const registry = new EffectRegistry();
+  registry.register('blue-slime-projectile', context => {
+    launches++;
+    launchedDamage = context.ability.damage;
+    return true;
+  });
   const runtime = new AbilityRuntime({
     equipment,
     getDefinition: getWaifuDefinition,
@@ -137,11 +142,6 @@ test('AbilityRuntime ativa a habilidade declarada no catálogo e controla custo 
         spend: amount => { if (energyValue < amount) return false; energyValue -= amount; return true; },
         restore: amount => { energyValue += amount; }
       },
-      sceneAbilityExecutor: context => {
-        launches++;
-        launchedDamage = context.ability.damage;
-        return true;
-      }
     }
   });
 
@@ -209,7 +209,10 @@ test('passiva da Hécathria aumenta dano somente contra alvos sob o Decreto da R
   const runtime = new AbilityRuntime({
     equipment, getDefinition: getWaifuDefinition, registry,
     targeting: new TargetingResolver(),
-    services: { caster, bus, status, damagePipeline: damage }
+    services: { caster, bus, status, damagePipeline: damage, damage: {
+      register: (sourceId, modifier) => damage.register(sourceId, modifier),
+      unregister: sourceId => damage.unregister(sourceId)
+    } }
   });
   status.apply(marked, 'hecathria-ruin', { now: 0, durationMs: 8000, sourceId: card.instanceId });
   assert.equal(damage.compute(10, { caster, target: marked }), 11);

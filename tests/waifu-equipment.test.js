@@ -34,6 +34,7 @@ function createAbilityHarness(equipment, { energy = 20, alive = true, onLaunch =
   let currentEnergy = energy;
   const caster = { alive };
   const registry = new EffectRegistry();
+  registry.register('blue-slime-projectile', context => onLaunch(context));
   const runtime = new AbilityRuntime({
     equipment,
     getDefinition: getWaifuDefinition,
@@ -46,7 +47,6 @@ function createAbilityHarness(equipment, { energy = 20, alive = true, onLaunch =
         spend: amount => { if (currentEnergy < amount) return false; currentEnergy -= amount; return true; },
         restore: amount => { currentEnergy += amount; }
       },
-      sceneAbilityExecutor: context => onLaunch(context)
     }
   });
   return {
