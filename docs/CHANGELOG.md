@@ -1,3 +1,10 @@
+## 2.35.13 — Corrige as animações direcionais do Orc (03/12/2026)
+
+- Corrige o renderer para usar a textura única dos spritesheets 4-way do Orc e selecionar a linha correspondente à direção.
+- Mantém as animações de alerta/parado, corrida, ataque com clava e morte, sem exigir texturas separadas que não existem.
+- Preserva o carregamento direcional por arquivos independentes usado pelo Goblin e o comportamento dos Slimes.
+- Versão PATCH: 2.35.12 → 2.35.13.
+
 ## 2.35.12 — Aumenta o Goblin e adiciona Orcs à Nova Ilha (03/12/2026)
 
 - Aumenta em 50% a escala visual do Goblin, de 0,72 para 1,08.

@@ -118,10 +118,13 @@ export default class MonsterRenderer {
     if (!requested) return false;
 
     const direction = getDirection(this.monster);
-    const directionalKey = requested.directionFiles || requested.directionRows || requested.frameWidth
+    const hasDirectionalRows = Boolean(requested.directionRows);
+    const hasDirectionalFiles = Boolean(requested.directionFiles);
+    const directionalKey = hasDirectionalRows || hasDirectionalFiles
       ? requested.key + '-' + direction
       : null;
-    const textureKey = directionalKey || requested.key;
+    // Atlas 4-way mantém uma única textura; folhas separadas usam uma textura por direção.
+    const textureKey = hasDirectionalFiles ? directionalKey : requested.key;
     if (!this.scene.textures.exists(textureKey)) return false;
     const changed = this.currentState !== state ||
       this.sprite.texture?.key !== textureKey ||
