@@ -30,10 +30,12 @@ export default class MonsterRenderer {
     this.shadow = null;
     this.frameBox = null;
     this.destroyed = false;
+    this.projectiles = new Set();
     this.reset(monster, definition);
   }
 
   reset(monster, definition) {
+    this.clearProjectiles();
     this.monster = monster;
     this.definition = definition;
     this.currentState = null;
@@ -108,7 +110,7 @@ export default class MonsterRenderer {
     this.shadow.setVisible(this.inView && this.currentState !== 'death');
   }
 
-  play(state, now = 0) {
+  play(state, now = 0, target = null) {
     if (this.destroyed || !this.sprite) return false;
     if ((state === 'idle' || state === 'walking') &&
         this.currentState === 'attack' && now < this.actionUntil) return false;
@@ -146,7 +148,60 @@ export default class MonsterRenderer {
     if (state === 'attack') this.actionUntil = now + (Number(requested.durationMs) || Number(this.definition.visual?.attackDurationMs) || 350);
     else if (state === 'death') this.actionUntil = now + (Number(requested.durationMs) || Number(this.definition.deathDurationMs) || 600);
     else this.actionUntil = 0;
+    if (state === 'attack' && this.monster.speciesId === 'goblin') this.throwDaggerAt(target);
     return true;
+  }
+
+  throwDaggerAt(target) {
+    if (this.destroyed || !this.scene?.add || !this.scene?.tweens || !this.monster?.alive || !target?.alive) return false;
+    const dx = target.x - this.monster.x;
+    const dy = target.y - this.monster.y;
+    const distance = Math.hypot(dx, dy);
+    if (!Number.isFinite(distance) || distance < 1) return false;
+
+    const angle = Math.atan2(dy, dx);
+    const startX = this.monster.x + Math.cos(angle) * 18;
+    const startY = this.monster.y - 22 + Math.sin(angle) * 10;
+    const dagger = this.scene.add.graphics();
+    dagger.fillStyle(0x27313d, 1);
+    dagger.fillRoundedRect(-14, -3, 12, 6, 2);
+    dagger.fillStyle(0xc58b3c, 1);
+    dagger.fillRect(-3, -6, 3, 12);
+    dagger.fillStyle(0xdce8f2, 1);
+    dagger.fillTriangle(0, -4, 20, 0, 0, 4);
+    dagger.lineStyle(1, 0xffffff, 0.9);
+    dagger.beginPath();
+    dagger.moveTo(2, -1);
+    dagger.lineTo(16, 0);
+    dagger.strokePath();
+    const container = this.scene.add.container(startX, startY, [dagger])
+      .setRotation(angle).setScale(1.15).setDepth(1200);
+    const entry = { container, tween: null };
+    this.projectiles.add(entry);
+    const duration = Math.min(850, Math.max(180, distance / 900 * 1000));
+    const finish = () => {
+      this.projectiles.delete(entry);
+      if (container.active) container.destroy();
+    };
+    entry.tween = this.scene.tweens.add({
+      targets: container,
+      x: target.x,
+      y: target.y - 12,
+      rotation: angle + Math.PI * 2,
+      alpha: 0.78,
+      duration,
+      ease: 'Cubic.Out',
+      onComplete: finish
+    });
+    return true;
+  }
+
+  clearProjectiles() {
+    for (const entry of this.projectiles || []) {
+      entry.tween?.stop?.();
+      if (entry.container?.active) entry.container.destroy();
+    }
+    this.projectiles?.clear();
   }
 
   setTransform(x, y) {
@@ -176,6 +231,7 @@ export default class MonsterRenderer {
 
   release() {
     if (this.destroyed) return;
+    this.clearProjectiles();
     this.sprite?.anims?.stop();
     this.currentState = null;
     this.currentDirection = null;
@@ -192,6 +248,7 @@ export default class MonsterRenderer {
 
   destroy() {
     if (this.destroyed) return;
+    this.clearProjectiles();
     this.destroyed = true;
     this.sprite?.destroy();
     this.shadow?.destroy();

@@ -1,3 +1,12 @@
+## 2.35.15 — Adaga vetorial lançada pelo Goblin (03/12/2026)
+
+- Ao executar o ataque, o Goblin agora lança uma adaga vetorial desenhada pelo Phaser em direção ao jogador.
+- A adaga possui lâmina metálica, guarda e cabo, gira durante o deslocamento e é removida ao concluir o voo.
+- Os projéteis são interrompidos e destruídos quando o renderer do monstro é liberado ou reutilizado; nenhum arquivo binário ou imagem externa foi adicionado.
+- Mantidos o alcance de 10 metros, a velocidade de ataque e o cálculo/destino do dano existentes.
+- A animação visual ainda precisa ser conferida no Android.
+- Versão PATCH: 2.35.14 → 2.35.15.
+
 ## 2.35.14 — Define alcance de ataque de 10 metros para o Goblin (03/12/2026)
 
 - Confirma a escala do mundo em 75 unidades por metro: o alcance de 2 metros do jogador permanece em 150 unidades.
