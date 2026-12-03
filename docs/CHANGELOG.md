@@ -1,3 +1,11 @@
+## 2.33.11 — Conecta os serviços de execução dos efeitos (03/12/2026)
+
+- Conecta `AbilityRuntime` aos adaptadores de dano de monstros/Bosses, cura, energia e projéteis do jogo.
+- Corrige a coleta de entidades para habilidades com seleção de área.
+- O executor `damage` agora propaga a falha do serviço, permitindo reverter custo de energia e evitar iniciar a recarga quando o efeito não executa.
+- Mantém `scene-ability` somente como adaptador dos efeitos específicos que ainda dependem da cena Phaser.
+- Versão PATCH: 2.33.10 → 2.33.11.
+
 ## 2.33.10 — Preserva os dados de dano base e intimidade no runtime (03/12/2026)
 
 - `AbilityRuntime.buildActiveAbility()` mantém `baseDamage` e `intimacyBonus` ao calcular o dano escalado, preservando o contrato de dados usado pelos efeitos e testes.
