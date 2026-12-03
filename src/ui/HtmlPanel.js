@@ -761,7 +761,7 @@ export default class HtmlPanel {
           const abilityButton = imageButton(
             active ? 'LIGADO' : 'DESLIGADO',
             UI.button300,
-            () => this.toggleManualWaifuAbility(ability.id),
+            () => this.toggleWaifuSkin(ability.id),
             'html-game-ui__waifu-skin-toggle'
           );
           abilityButton.abilityId = ability.id;
@@ -836,8 +836,8 @@ export default class HtmlPanel {
     }
   }
 
-  toggleManualWaifuAbility(abilityId) {
-    return this.owner.toggleManualAbility(abilityId);
+  toggleWaifuSkin(abilityId) {
+    return this.owner.toggleWaifuSkin(abilityId);
   }
 
   buildWaifuSelection() {
