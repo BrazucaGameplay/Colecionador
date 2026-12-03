@@ -1,3 +1,10 @@
+## 2.35.8 — Aplica as coordenadas finais da Nova Ilha (03/12/2026)
+
+- Atualiza as posições das 15 estruturas com as coordenadas aprovadas no editor.
+- Move o portal de retorno para (1921, 271) e reposiciona o ponto de aproximação para (1921, 471), mantendo a área de interação e a escala visual.
+- Preserva os oito assets decorativos, as alturas individuais e o restante da configuração da ilha.
+- Versão PATCH: 2.35.7 → 2.35.8.
+
 ## 2.35.7 — Adiciona editor de posicionamento da Nova Ilha (03/12/2026)
 
 - Reintroduz o editor temporário de layout por toque, agora exclusivo da Nova Ilha (`?layoutEditor=1`).
