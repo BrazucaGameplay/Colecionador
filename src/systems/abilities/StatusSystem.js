@@ -16,19 +16,24 @@ export default class StatusSystem {
     entity.statusEffects ||= new Map();
     const now = Number(options.now) || 0;
     const stackRule = options.stackRule || definition.stackRule || 'refresh';
-    const previous = entity.statusEffects.get(statusId);
-    if (previous && stackRule === 'independent') {
-      return this.apply(entity, statusId + ':' + String(this.scheduler.nextId), { ...options, stackRule: 'refresh', baseStatusId: statusId });
-    }
+    const storageId = stackRule === 'independent'
+      ? statusId + ':' + String(this.scheduler.nextId)
+      : statusId;
+    const previous = entity.statusEffects.get(storageId);
     const maxStacks = Math.max(1, Number(options.maxStacks ?? definition.maxStacks) || 1);
-    const stacks = previous && stackRule === 'stack'
-      ? Math.min(maxStacks, previous.stacks + Math.max(1, Number(options.stacks) || 1))
-      : Math.min(maxStacks, Math.max(1, Number(options.stacks) || 1));
+    let stacks = Math.max(1, Number(options.stacks) || 1);
+    if (previous && stackRule === 'stack') {
+      stacks = Math.min(maxStacks, previous.stacks + stacks);
+    } else if (previous && stackRule === 'refresh') {
+      stacks = Math.min(maxStacks, previous.stacks);
+    } else {
+      stacks = Math.min(maxStacks, stacks);
+    }
     if (previous?.scheduleId) this.scheduler.cancel(previous.scheduleId, 'replaced');
     const durationMs = Math.max(0, Number(options.durationMs ?? definition.durationMs) || 0);
     const status = {
       id: statusId,
-      baseStatusId: options.baseStatusId || statusId,
+      storageId,
       sourceId: options.sourceId || null,
       startedAt: now,
       endsAt: now + durationMs,
@@ -38,9 +43,9 @@ export default class StatusSystem {
       scheduleId: null
     };
     const onExpire = (_scheduled, reason) => {
-      if (entity.statusEffects?.get(statusId) !== status) return;
-      if (reason === 'expired') this.run(definition.onExpire, { entity, status, now: status.endsAt });
-      entity.statusEffects.delete(statusId);
+      if (entity.statusEffects?.get(storageId) !== status) return;
+      if (reason === 'expired') this.run(options.onExpire || definition.onExpire, { entity, status, now: status.endsAt });
+      entity.statusEffects.delete(storageId);
       if (!entity.statusEffects.size) this.entities.delete(entity);
     };
     status.scheduleId = this.scheduler.schedule({
@@ -48,14 +53,16 @@ export default class StatusSystem {
       durationMs,
       intervalMs: Number(options.tickMs ?? definition.tickMs) || 0,
       metadata: status,
-      onTick: definition.onTick ? (_scheduled, elapsedTicks, tickNow) => {
-        if (entity.alive !== false) this.run(definition.onTick, { entity, status, now: tickNow, elapsedTicks });
+      onTick: (options.onTick || definition.onTick) ? (_scheduled, elapsedTicks, tickNow) => {
+        if (entity.alive !== false) this.run(options.onTick || definition.onTick, {
+          entity, status, now: tickNow, elapsedTicks
+        });
       } : null,
       onExpire
     });
-    entity.statusEffects.set(statusId, status);
+    entity.statusEffects.set(storageId, status);
     this.entities.add(entity);
-    this.run(definition.onApply, { entity, status, now });
+    this.run(options.onApply || definition.onApply, { entity, status, now });
     return status;
   }
 
@@ -64,28 +71,47 @@ export default class StatusSystem {
     this.executeEffects(Array.isArray(effects) ? effects : [effects], context);
   }
 
-  has(entity, id) { return Boolean(entity?.statusEffects?.has(id)); }
-  getStacks(entity, id) { return entity?.statusEffects?.get(id)?.stacks || 0; }
+  has(entity, id) {
+    if (!entity?.statusEffects) return false;
+    if (entity.statusEffects.has(id)) return true;
+    for (const status of entity.statusEffects.values()) if (status.id === id) return true;
+    return false;
+  }
+
+  getStacks(entity, id) {
+    if (!entity?.statusEffects) return 0;
+    let total = 0;
+    for (const status of entity.statusEffects.values()) {
+      if (status.id === id) total += status.stacks || 0;
+    }
+    return total;
+  }
 
   remove(entity, id) {
-    const status = entity?.statusEffects?.get(id);
-    if (!status) return false;
-    entity.statusEffects.delete(id);
-    if (status.scheduleId) this.scheduler.cancel(status.scheduleId, 'removed');
+    if (!entity?.statusEffects) return false;
+    let removed = false;
+    for (const [storageId, status] of entity.statusEffects) {
+      if (storageId !== id && status.id !== id) continue;
+      entity.statusEffects.delete(storageId);
+      if (status.scheduleId) this.scheduler.cancel(status.scheduleId, 'removed');
+      removed = true;
+    }
     if (!entity.statusEffects.size) this.entities.delete(entity);
-    return true;
+    return removed;
   }
 
   removeBySource(sourceId) {
     if (!sourceId) return 0;
     let removed = 0;
     for (const entity of this.entities) {
-      for (const [id, status] of entity.statusEffects || []) {
+      for (const [storageId, status] of entity.statusEffects || []) {
         if (status.sourceId === sourceId) {
-          this.remove(entity, id);
+          entity.statusEffects.delete(storageId);
+          if (status.scheduleId) this.scheduler.cancel(status.scheduleId, 'removed');
           removed++;
         }
       }
+      if (!entity.statusEffects.size) this.entities.delete(entity);
     }
     return removed;
   }
