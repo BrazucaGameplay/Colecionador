@@ -133,6 +133,31 @@ export const WAIFU_CATALOG = Object.freeze([
       Object.freeze({ id: 'slime-natural-defense', name: 'Defesa Natural', description: 'Defesa: +5', flavorDescription: 'A camada gelatinosa reforça a defesa contra ataques.', valueDescription: 'Defesa', effect: Object.freeze({ stat: 'defense', mode: 'flat', value: 5, intimacyPerLevel: 0.5 }) })
     ]),
     skin: Object.freeze({ id: 'slime-skin-transformation', name: 'Transformação Slime', description: 'Alterna manualmente entre a aparência básica e a Skin 2.', skinId: 'skin_2' })
+  }),
+  Object.freeze({
+    id: 'globina', name: 'Globina', displaySpeciesName: 'Globina', rarity: 'Comum',
+    cardAsset: 'assets/cards/waifus/globina.jpg',
+    description: 'Uma ladina goblin ágil e astuta. Suas adagas envenenadas enfraquecem os inimigos, enquanto sua precisão e mobilidade favorecem ataques rápidos.',
+    activeAbility: Object.freeze({
+      id: 'globina-adaga-envenenada', name: 'Adaga Envenenada',
+      description: 'Dano inicial: 8 | Veneno: 2/s por 3 s | Recarga: 12 s | Energia: 12',
+      flavorDescription: 'Lança uma adaga envenenada contra o alvo, causando dano no impacto e dano contínuo por veneno.',
+      kind: 'projectile', iconAsset: 'assets/ui/abilities/globina-poison-dagger.svg',
+      damage: 8, intimacyDamagePerLevel: 1, poisonDamagePerTick: 2,
+      poisonIntervalMs: 1000, poisonDurationMs: 3000, cooldownMs: 12000,
+      energyCost: 12, projectileSpeed: 560,
+      cost: Object.freeze({ energy: 12 }),
+      targeting: Object.freeze({ type: 'current-target' }),
+      effects: Object.freeze([Object.freeze({ type: 'globina-poison-dagger' })])
+    }),
+    passiveAbilities: Object.freeze([
+      Object.freeze({ id: 'globina-precisao-goblin', name: 'Precisão Goblin',
+        description: 'Penetração: +4', flavorDescription: 'A precisão natural da Globina melhora a capacidade de atravessar a defesa dos inimigos.',
+        valueDescription: 'Penetração', effect: Object.freeze({ stat: 'penetration', mode: 'flat', value: 4, intimacyPerLevel: 0.5 }) }),
+      Object.freeze({ id: 'globina-agilidade-sombria', name: 'Agilidade Sombria',
+        description: 'Velocidade de movimento: +10%', flavorDescription: 'A leveza e a astúcia da Globina aumentam a velocidade de movimento da protagonista.',
+        valueDescription: 'Velocidade de movimento', effect: Object.freeze({ stat: 'movementSpeed', mode: 'percent', value: 10, intimacyPerLevel: 0.5 }) })
+    ])
   })
 ]);
 const PASSIVE_STATS = new Set(['attack','defense','penetration','attackSpeed','movementSpeed','maxHealth','maxEnergy','healthRegen','energyRegen']);

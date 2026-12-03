@@ -86,6 +86,7 @@ Na interface, **Jaula** é o nome do painel de coleção; **Casa** é o painel s
 - `src/scenes/Game.js`: integração, persistência e aplicação de modificadores.
 
 ## Estado atual e limites
+- Globina: Adaga Envenenada (8 dano inicial e 2 dano/s por 3 s, recarga de 12 s e custo de 12 energia), Precisão Goblin (+4 penetração, +0,5 por nível de intimidade) e Agilidade Sombria (+10% velocidade de movimento, +0,5 por nível de intimidade).
 - Donzela Slime: uma habilidade ativa manual (Gosma Azul: 10 dano, 10 energia, 10 s de recarga), duas passivas (+100 vida máxima e +5 defesa) e uma skin (Skin 2).
 - Orca: Regeneração Orca (10 de vida/s por 3 s, 30 no total, recarga de 15 s), Regeneração Brutal (+1,5 regeneração de vida/s fora de combate) e Vitalidade Colossal (+150 vida máxima).
 - Azrathia: Ruptura Sísmica (28 dano, área de 3 m, atordoamento de 1,5 s, 25 energia e 12 s de recarga), Couraça do Sentinela (+8 defesa), Fúria Ancestral (+15% velocidade de ataque) e Resistência Colossal (+100 vida máxima). A habilidade escala +2 de dano por nível de intimidade; as passivas escalam conforme seus campos `intimacyPerLevel`.

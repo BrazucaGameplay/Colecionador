@@ -10,6 +10,7 @@ import damageOverTime from './effects/damage-over-time.js';
 import orcaRegeneration from './effects/orca-regeneration.js';
 import azrathiaRupture from './effects/azrathia-rupture.js';
 import blueSlimeProjectile from './effects/blue-slime-projectile.js';
+import globinaPoisonDagger from './effects/globina-poison-dagger.js';
 
 /** Registro de executores de efeitos declarativos. */
 export default class EffectRegistry {
@@ -28,6 +29,7 @@ export default class EffectRegistry {
     this.register('orca-regeneration', orcaRegeneration);
     this.register('azrathia-rupture', azrathiaRupture);
     this.register('blue-slime-projectile', blueSlimeProjectile);
+    this.register('globina-poison-dagger', globinaPoisonDagger);
   }
 
   register(type, handler) {

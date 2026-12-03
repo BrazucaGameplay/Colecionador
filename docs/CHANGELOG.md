@@ -1,3 +1,13 @@
+## 2.35.16 — Integra a Globina e suas habilidades (03/12/2026)
+
+- Cadastra Globina como waifu de raridade Comum, usando a carta JPEG original `assets/cards/waifus/globina.jpg` já presente no repositório.
+- Adiciona Adaga Envenenada: projétil direcionado com 8 de dano inicial e veneno de 2 de dano por segundo durante 3 segundos; recarga de 12 segundos e custo de 12 de energia.
+- Adiciona Precisão Goblin (+4 penetração) e Agilidade Sombria (+10% velocidade de movimento); ambas escalam com intimidade.
+- Conecta Globina à tabela de drops do Goblin, com chance de 20% e a mesma distribuição de qualidade usada pelas demais cartas comuns.
+- Estende o validador de cartas para aceitar JPEG 2:3, sem converter ou modificar o arquivo original.
+- Integra a execução do veneno ao registro de efeitos, usando dano periódico e status temporário.
+- Versão PATCH: 2.35.15 → 2.35.16.
+
 ## 2.35.15 — Adaga vetorial lançada pelo Goblin (03/12/2026)
 
 - Ao executar o ataque, o Goblin agora lança uma adaga vetorial desenhada pelo Phaser em direção ao jogador.

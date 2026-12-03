@@ -47,7 +47,19 @@ export const MONSTER_DROP_TABLES = Object.freeze({
       ])
     })
   ]),
-  goblin: Object.freeze([])
+  goblin: Object.freeze([
+    Object.freeze({
+      id: 'goblin-globina-card', kind: 'waifu-card', waifuId: 'globina',
+      name: 'Globina', chance: 0.20,
+      qualityWeights: Object.freeze([
+        Object.freeze({ quality: 'S', weight: 1 }),
+        Object.freeze({ quality: 'A', weight: 2 }),
+        Object.freeze({ quality: 'B', weight: 3 }),
+        Object.freeze({ quality: 'C', weight: 4 }),
+        Object.freeze({ quality: 'D', weight: 90 })
+      ])
+    })
+  ])
 });
 
 export function getMonsterDropTable(speciesId) {
