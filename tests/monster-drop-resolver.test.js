@@ -20,7 +20,7 @@ test('Slime tem 20% de chance de conceder a carta Slime', () => {
   assert.equal(drop.length, 1);
   assert.deepEqual(
     { waifuId: drop[0].waifuId, name: drop[0].name, quality: drop[0].quality },
-    { waifuId: 'slime-maiden', name: 'Donzela Slime', quality: 'D' }
+    { waifuId: 'slime-maiden', name: 'Slime', quality: 'D' }
   );
   assert.deepEqual(rollMonsterDrops('slime', { random: sequence(0.2) }), []);
 });

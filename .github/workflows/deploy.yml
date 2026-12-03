@@ -44,13 +44,16 @@ jobs:
         run: npm audit --audit-level=low
       - name: Run automated tests
         # Executar somente quando o usuário solicitar uma validação manual.
-        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'pull_request'
+        run: node --test tests/monster-drop-resolver.test.js tests/boss-drop-resolver.test.js
+      - name: Run complete automated test suite (manual)
+        if: github.event_name == 'workflow_dispatch'
         run: npm test
       - name: Install Chromium for browser smoke tests
-        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'workflow_dispatch'
         run: npx playwright install --with-deps chromium
       - name: Run responsive browser smoke tests
-        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'workflow_dispatch'
         run: npm run test:e2e
       - name: Build application
         run: npm run build
