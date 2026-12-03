@@ -8,6 +8,10 @@ import { aggregatePassiveAbilities, default as WaifuAbilitySystem } from '../src
 import { getIntimacyScaledValue } from '../src/data/waifus/catalog.js';
 import Player from '../src/entities/Player.js';
 
+test('todas as cartas do catálogo cumprem o contrato de passivas de atributo ou declarativas', () => {
+  for (const definition of WAIFU_CATALOG) assert.equal(validateWaifuDefinition(definition), true, definition.id);
+});
+
 test('Slime segue o contrato de uma habilidade, até cinco passivas e uma skin', () => {
   const slime = WAIFU_CATALOG.find(item => item.id === 'slime-maiden');
   assert.equal(validateWaifuDefinition(slime), true);
