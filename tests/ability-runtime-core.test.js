@@ -114,6 +114,37 @@ test('AbilityRuntime valida energia e mantém cooldown por instância', () => {
   equipment.destroy();
 });
 
+test('AbilityRuntime agrega passivas de atributo e escala pela intimidade', () => {
+  const cards = [
+    { instanceId: 'orca-1', waifuId: 'orca' },
+    { instanceId: 'azrathia-1', waifuId: 'azrathia' },
+    { instanceId: 'slime-1', waifuId: 'slime-maiden' }
+  ];
+  const equipment = new WaifuEquipmentManager({ collection: cards });
+  for (const item of cards) equipment.equip(item.instanceId);
+  let applied = null;
+  const registry = new EffectRegistry();
+  const runtime = new AbilityRuntime({
+    equipment,
+    getDefinition: getWaifuDefinition,
+    getIntimacyLevel: instanceId => instanceId === 'azrathia-1' ? 3 : instanceId === 'slime-1' ? 2 : 1,
+    registry,
+    targeting: new TargetingResolver(),
+    services: { caster: { alive: true }, stats: { set: modifiers => { applied = modifiers; } } }
+  });
+
+  assert.deepEqual(applied, {
+    healthRegen: { flat: 1.5, percent: 0 },
+    maxHealth: { flat: 365, percent: 0 },
+    defense: { flat: 14.5, percent: 0 },
+    attackSpeed: { flat: 0, percent: 17 }
+  });
+
+  runtime.destroy();
+  registry.destroy();
+  equipment.destroy();
+});
+
 test('AbilityRuntime aplica passivas de Hécathria pelo pipeline e pelo ciclo de status', () => {
   const card = { instanceId: 'hecathria-1', waifuId: 'hecathria' };
   const equipment = new WaifuEquipmentManager({ collection: [card] });
