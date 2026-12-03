@@ -7,6 +7,17 @@ const DIRECTIONS = [
 ];
 const MAX_SEARCH_NODES = 12000;
 
+function overlapsObstacle(x, y, radius, obstacle) {
+  if (obstacle.type === 'rectangle') {
+    const dx = Math.max(Math.abs(x - obstacle.x) - obstacle.halfWidth, 0);
+    const dy = Math.max(Math.abs(y - obstacle.y) - obstacle.halfHeight, 0);
+    return dx * dx + dy * dy <= radius * radius;
+  }
+  const dx = (x - obstacle.x) / (obstacle.radiusX + radius);
+  const dy = (y - obstacle.y) / (obstacle.radiusY + radius);
+  return dx * dx + dy * dy < 1;
+}
+
 class MinHeap {
   constructor() { this.items = []; }
   get size() { return this.items.length; }
@@ -203,6 +214,24 @@ export default class WorldNavigation {
     bucket.push(obstacle);
   }
 
+  addRectangleObstacle(x, y, halfWidth, halfHeight) {
+    if (!(halfWidth > 0) || !(halfHeight > 0)) {
+      throw new TypeError('Dimensões inválidas para obstáculo retangular.');
+    }
+    const obstacle = { type: 'rectangle', x, y, halfWidth, halfHeight, radiusX: halfWidth, radiusY: halfHeight };
+    this.blockers.push(obstacle);
+    this.blockedGrid = null;
+    this.maxObstacleRadiusX = Math.max(this.maxObstacleRadiusX, halfWidth);
+    this.maxObstacleRadiusY = Math.max(this.maxObstacleRadiusY, halfHeight);
+
+    const col = Math.floor(x / this.obstacleGridCellSize);
+    const row = Math.floor(y / this.obstacleGridCellSize);
+    const key = row * Math.ceil(this.width / this.obstacleGridCellSize) + col;
+    let bucket = this.obstacleGrid.get(key);
+    if (!bucket) this.obstacleGrid.set(key, bucket = []);
+    bucket.push(obstacle);
+  }
+
   getNearbyObstacles(x, y, queryRadius = 12) {
     if (!this.obstacleGrid.size) return [];
     const cellSize = this.obstacleGridCellSize;
@@ -242,10 +271,7 @@ export default class WorldNavigation {
         const bucket = this.obstacleGrid.get(row * obstacleCols + col);
         if (!bucket) continue;
         for (let i = 0; i < bucket.length; i++) {
-          const obstacle = bucket[i];
-          const dx = (x - obstacle.x) / (obstacle.radiusX + radius);
-          const dy = (y - obstacle.y) / (obstacle.radiusY + radius);
-          if (dx * dx + dy * dy < 1) return true;
+          if (overlapsObstacle(x, y, radius, bucket[i])) return true;
         }
       }
     }
@@ -276,7 +302,7 @@ export default class WorldNavigation {
 
   /**
    * Consulta de área usada no caminho quente da IA dos monstros.
-   * Preserva os nove pontos de amostragem e a colisão elíptica, mas não
+   * Preserva os nove pontos de amostragem e consulta obstáculos elípticos ou retangulares, mas não
    * materializa arrays, closures ou listas temporárias de obstáculos.
    */
   isAreaWalkable(x, y, radius = 10) {
@@ -309,10 +335,7 @@ export default class WorldNavigation {
         const bucket = this.obstacleGrid.get(row * obstacleCols + col);
         if (!bucket) continue;
         for (let i = 0; i < bucket.length; i++) {
-          const obstacle = bucket[i];
-          const dx = (x - obstacle.x) / (obstacle.radiusX + radius);
-          const dy = (y - obstacle.y) / (obstacle.radiusY + radius);
-          if (dx * dx + dy * dy < 1) return false;
+          if (overlapsObstacle(x, y, radius, bucket[i])) return false;
         }
       }
     }

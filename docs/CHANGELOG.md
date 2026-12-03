@@ -1,3 +1,12 @@
+## 2.35.10 — Bloqueia a área visual completa das estruturas da Nova Ilha (03/12/2026)
+
+- Corrige a causa do atravessamento: as colisões anteriores cobriam apenas pequenas elipses na base, deixando praticamente toda a arte transitável.
+- Substitui as 15 elipses por retângulos físicos calculados a partir das dimensões reais de renderização de cada asset quadrado (256 × 256), incluindo escala e âncora inferior.
+- Estende a navegação para testar a interseção entre o círculo do personagem e obstáculos retangulares, preservando as colisões elípticas existentes nas outras ilhas.
+- Atualiza o validador para exigir que cada colisão corresponda exatamente à área visual configurada da respectiva estrutura.
+- O portal de retorno permanece sem bloqueio para manter o acesso ao vão e à interação.
+- Versão PATCH: 2.35.9 → 2.35.10.
+
 ## 2.35.9 — Configura colisões das estruturas da Nova Ilha (03/12/2026)
 
 - Define 15 áreas de colisão elípticas, dimensionadas para a base física de cada decoração e independentes da área visual dos PNGs.

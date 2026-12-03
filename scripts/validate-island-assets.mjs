@@ -56,8 +56,14 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
     }
     if (entry.id === 'island-03') {
       const collision = item.collision;
-      if (!collision || !(Number(collision.radiusX) > 0) || !(Number(collision.radiusY) > 0) || !Number.isFinite(collision.offsetY)) {
-        throw new Error('Colisão física ausente ou inválida na estrutura da Nova Ilha: ' + item.id);
+      if (collision?.type !== 'rectangle' ||
+          !(Number(collision.halfWidth) > 0) ||
+          !(Number(collision.halfHeight) > 0) ||
+          !Number.isFinite(collision.offsetY) ||
+          Math.abs(collision.offsetY + item.targetHeight / 2) > 0.001 ||
+          Math.abs(collision.halfWidth - item.targetHeight / 2) > 0.001 ||
+          Math.abs(collision.halfHeight - item.targetHeight / 2) > 0.001) {
+        throw new Error('Colisão retangular não corresponde à área visual da estrutura da Nova Ilha: ' + item.id);
       }
     }
   }
