@@ -114,6 +114,55 @@ test('AbilityRuntime valida energia e mantém cooldown por instância', () => {
   equipment.destroy();
 });
 
+test('AbilityRuntime ativa a habilidade declarada no catálogo e controla custo e recarga', () => {
+  const card = { instanceId: 'slime-active-1', waifuId: 'slime-maiden', name: 'Slime' };
+  const equipment = new WaifuEquipmentManager({ collection: [card] });
+  equipment.equip(card.instanceId);
+  const target = { id: 'slime-target', alive: true };
+  const caster = { alive: true };
+  let energyValue = 20;
+  let launches = 0;
+  let launchedDamage = 0;
+  const registry = new EffectRegistry();
+  const runtime = new AbilityRuntime({
+    equipment,
+    getDefinition: getWaifuDefinition,
+    getIntimacyLevel: () => 16,
+    registry,
+    targeting: new TargetingResolver(),
+    services: {
+      caster,
+      energy: {
+        current: () => energyValue,
+        spend: amount => { if (energyValue < amount) return false; energyValue -= amount; return true; },
+        restore: amount => { energyValue += amount; }
+      },
+      sceneAbilityExecutor: context => {
+        launches++;
+        launchedDamage = context.ability.damage;
+        return true;
+      }
+    }
+  });
+
+  const slot = runtime.getActiveAbilitySlots(0)[0];
+  assert.equal(slot.name, 'Gosma Azul');
+  assert.equal(slot.energyCost, 10);
+  assert.equal(runtime.activate(card.instanceId, target, 0).changed, true);
+  assert.equal(energyValue, 10);
+  assert.equal(launchedDamage, 25);
+  assert.equal(runtime.getActiveAbilitySlots(500)[0].remainingMs, 9500);
+  assert.equal(runtime.activate(card.instanceId, target, 500).reason, 'cooldown');
+  assert.equal(runtime.activate(card.instanceId, target, 10000).changed, true);
+  assert.equal(energyValue, 0);
+  assert.equal(runtime.activate(card.instanceId, target, 20000).reason, 'insufficient-energy');
+  assert.equal(launches, 2);
+
+  runtime.destroy();
+  registry.destroy();
+  equipment.destroy();
+});
+
 test('AbilityRuntime agrega passivas de atributo e escala pela intimidade', () => {
   const cards = [
     { instanceId: 'orca-1', waifuId: 'orca' },
