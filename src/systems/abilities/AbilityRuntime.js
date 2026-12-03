@@ -90,7 +90,7 @@ export default class AbilityRuntime {
     if (!ability) return null;
     const level = Math.max(1, Math.floor(Number(this.getIntimacyLevel(card.instanceId, card)) || 1));
     const bonus = Number(ability.intimacyDamagePerLevel) || 0;
-    if (!bonus || !Number.isFinite(ability.damage)) return ability;
+    if (!Number.isFinite(ability.damage)) return ability;
     const intimacyBonus = bonus * (level - 1);
     return { ...ability, baseDamage: ability.damage, intimacyBonus, damage: ability.damage + intimacyBonus };
   }
