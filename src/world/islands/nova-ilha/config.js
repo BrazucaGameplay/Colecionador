@@ -32,7 +32,22 @@ export const ISLAND_03_CONFIG = Object.freeze({
   structureLayout: ISLAND_03_LAYOUT,
   validatedTreeIds: Object.freeze([]),
   treeTextureKeys: Object.freeze([]),
-  spawnZones: Object.freeze([]),
+  spawnZones: Object.freeze([
+    Object.freeze({
+      id: 'goblin-island-03',
+      speciesId: 'goblin',
+      x: 1536,
+      y: 1536,
+      radius: 1000,
+      maxAlive: 60,
+      minPlayerDistance: 0,
+      collisionRadius: 22,
+      respawnMs: 1000,
+      retryMs: 1000,
+      spawnIntervalMs: 1000,
+      enabled: true
+    })
+  ]),
   spawn: Object.freeze({ x: 1536, y: 1536 }),
   interactions: Object.freeze({
     islandHub: Object.freeze({

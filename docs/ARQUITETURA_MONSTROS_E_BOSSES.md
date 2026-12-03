@@ -34,7 +34,7 @@ Cada entidade deve possuir estado próprio. Nunca compartilhar o mesmo objeto mu
 
 - A animação é opcional por espécie: alguns monstros terão sprites animados; outros podem usar uma imagem estática. A ausência de animação não impede spawn, perseguição ou combate.
 - Quando uma espécie tiver animações direcionais, o contrato previsto é de quatro direções visuais (cima, baixo, esquerda e direita); diagonais são mapeadas para a direção cardinal mais próxima. Não exigir atlas 4-way para espécies que não precisam dele.
-- **Única espécie atualmente registrada: Slime.** É representado por uma simples bola azul; não precisa de animação direcional nem de um conjunto complexo de estados. A apresentação estática é suficiente neste estágio. Não criar sprites ou animações adicionais para o Slime sem necessidade de gameplay.
+- **Espécies comuns registradas: Slime, Orc e Goblin.** O Slime usa apresentação estática; o Orc usa atlas direcionais combinados; o Goblin usa imagem estática no repouso e spritesheets direcionais separados para corrida, ataque e morte.
 - Apenas ataque básico, respeitando `attackSpeed`.
 - Cada espécie referencia uma tabela de drops exclusiva em `src/data/monsters/drop-tables.js`; não há fallback compartilhado. O Slime usa a sua tabela e concede a carta Donzela Slime com 20% de chance.
 - Perseguição simples; sem árvore de decisão ou habilidades.

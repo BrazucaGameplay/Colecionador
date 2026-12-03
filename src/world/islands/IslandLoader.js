@@ -55,7 +55,11 @@ export default class IslandLoader {
     for (const key of queueBossAssets(loader, this.bossDefinitions)) this.textureKeys.add(key);
     for (const definition of Object.values(selection.monsterDefinitions)) {
       if (!definition.visual?.enabled) continue;
-      for (const pack of Object.values(definition.visual.animations || {})) if (pack.key) this.textureKeys.add(pack.key);
+      for (const pack of Object.values(definition.visual.animations || {})) {
+        if (pack.directionFiles) {
+          for (const direction of Object.keys(pack.directionFiles)) this.textureKeys.add(pack.key + '-' + direction);
+        } else if (pack.key) this.textureKeys.add(pack.key);
+      }
     }
     AudioManager.queueAssets(loader, base, selection.audioKeys);
     for (const asset of AUDIO_ASSETS) if (asset.type === 'audio' && selection.audioKeys.has(asset.key)) this.audioKeys.add(asset.key);

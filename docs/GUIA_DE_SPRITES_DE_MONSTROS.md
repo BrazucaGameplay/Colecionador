@@ -2,9 +2,11 @@
 
 ## Localização
 
-Os recursos de cada espécie ficam em uma pasta própria:
+Os recursos de cada espécie ficam em uma pasta própria, separada da pasta da carta:
 
-`public/assets/monsters/slime/`
+- Slime: `public/assets/monsters/slime/`
+- Orc: `public/assets/monsters/orc/`
+- Goblin: `public/assets/monsters/globin/` (nome da pasta existente, preservado).
 
 A definição da espécie está em `src/data/monsters/index.js`. Não colocar
 sprites de monstros dentro da pasta do protagonista ou dos assets do mundo.
@@ -51,7 +53,7 @@ por quadro para impedir que o personagem flutue durante a animação.
 5. Executar `npm test` e `npm run build`.
 6. Confirmar no Android escala, pivô, leitura das animações e profundidade.
 
-O workflow valida automaticamente os pares e os pivôs dos atlas habilitados.
+O workflow valida a existência dos assets e as dimensões dos spritesheets habilitados. As folhas podem ser arquivos separados por direção, com oito quadros horizontais; a imagem de repouso pode ser estática.
 Enquanto `visual.enabled` for false, o jogo não requisita arquivos ausentes
 nem cria círculos ou outras imagens temporárias.
 

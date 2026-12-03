@@ -115,20 +115,21 @@ export default class MonsterRenderer {
 
     const animations = this.definition.visual?.animations || {};
     const requested = animations[state] || animations.idle;
-    if (!requested || !this.scene.textures.exists(requested.key)) return false;
+    if (!requested) return false;
 
     const direction = getDirection(this.monster);
-    const directionalKey = requested.frameWidth
+    const directionalKey = requested.directionFiles || requested.directionRows || requested.frameWidth
       ? requested.key + '-' + direction
       : null;
+    const textureKey = directionalKey || requested.key;
+    if (!this.scene.textures.exists(textureKey)) return false;
     const changed = this.currentState !== state ||
-      this.sprite.texture?.key !== requested.key ||
+      this.sprite.texture?.key !== textureKey ||
       (directionalKey && this.currentDirection !== direction);
-
     if (!changed) return true;
 
     this.sprite.anims?.stop();
-    this.sprite.setTexture(requested.key);
+    this.sprite.setTexture(textureKey);
     this.applyFrameScale();
     if (directionalKey && this.scene.anims.exists(directionalKey)) {
       this.sprite.anims.play(directionalKey, true);
@@ -157,7 +158,7 @@ export default class MonsterRenderer {
 
   update(now = 0) {
     if (this.currentState === 'attack' &&
-        (now >= this.actionUntil || (this.currentPack?.frameWidth && !this.sprite?.anims?.isPlaying))) {
+        (now >= this.actionUntil || ((this.currentPack?.frameWidth || this.currentPack?.directionFiles) && !this.sprite?.anims?.isPlaying))) {
       this.currentState = null;
       this.currentPack = null;
       this.actionUntil = 0;

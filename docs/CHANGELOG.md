@@ -1,3 +1,13 @@
+## 2.35.11 — Integra o Goblin na Nova Ilha (03/12/2026)
+
+- Cadastra Goblin como espécie comum no catálogo e no Bestiário, com atributos provisórios, experiência e tabela de drops própria vazia.
+- Integra a carta JPEG original, renomeando somente o caminho do arquivo para `goblin.jpg`; os bytes da imagem foram preservados.
+- Usa `idle.png` como imagem estática de repouso; corrida, lançamento de adaga e morte usam spritesheets horizontais de oito quadros, cada estado com quatro arquivos direcionais.
+- Estende o carregador e o renderer para carregar, registrar, liberar e reproduzir spritesheets direcionais separados por arquivo, sem alterar o contrato dos Slimes e Orcs existentes.
+- Habilita spawn na Nova Ilha (`island-03`) com máximo de 60 Goblins vivos, criação em intervalos de 1.000 ms e reposição 1.000 ms após morte.
+- Amplia os validadores de sprites e cartas para conferir os novos assets e suas dimensões.
+- Versão PATCH: 2.35.10 → 2.35.11.
+
 ## 2.35.10 — Bloqueia a área visual completa das estruturas da Nova Ilha (03/12/2026)
 
 - Corrige a causa do atravessamento: as colisões anteriores cobriam apenas pequenas elipses na base, deixando praticamente toda a arte transitável.

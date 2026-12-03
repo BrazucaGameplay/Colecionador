@@ -46,7 +46,8 @@ export const MONSTER_DROP_TABLES = Object.freeze({
         Object.freeze({ quality: 'D', weight: 90 })
       ])
     })
-  ])
+  ]),
+  goblin: Object.freeze([])
 });
 
 export function getMonsterDropTable(speciesId) {

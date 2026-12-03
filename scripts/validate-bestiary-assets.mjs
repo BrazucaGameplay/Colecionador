@@ -2,7 +2,8 @@ import { readFile } from 'node:fs/promises';
 
 const cardPaths = [
   { path: 'public/assets/cards/monsters/orc/orc.jpg', label: 'Orc' },
-  { path: 'public/assets/cards/monsters/slime/slime.jpg', label: 'Slime' }
+  { path: 'public/assets/cards/monsters/slime/slime.jpg', label: 'Slime' },
+  { path: 'public/assets/cards/monsters/goblin/goblin.jpg', label: 'Goblin' }
 ];
 const MAX_BYTES = 1024 * 1024;
 
