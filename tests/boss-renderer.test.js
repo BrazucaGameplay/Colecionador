@@ -19,7 +19,7 @@ test('Sentinela Caído mantém escala 6× em repouso, corrida e combate', () => 
     setPosition() { return this; }, setVisible() { return this; }, destroy() { this.destroyed = true; }
   };
   const graphics = {
-    setPosition() { return this; }, setVisible() { return this; },
+    setPosition() { return this; }, setVisible() { return this; }, destroy() { this.destroyed = true; },
     clear() {}, fillStyle() {}, fillRect() {}, lineStyle() {}, strokeRect() {}
   };
   const scene = {

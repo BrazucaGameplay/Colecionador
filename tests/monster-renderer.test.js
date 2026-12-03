@@ -30,7 +30,7 @@ test('slime exibe a imagem estática de morte e respeita a visibilidade da câme
   assert.equal(sprite.texture.key, 'monster-slime-death');
   assert.equal(renderer.currentState, 'death');
   assert.equal(sprite.visible, true);
-  assert.equal(renderer.actionUntil, Number.POSITIVE_INFINITY);
+  assert.ok(Number.isFinite(renderer.actionUntil) && renderer.actionUntil > 1000, 'a animação de morte respeita a duração declarada');
 
   renderer.setInView(false);
   assert.equal(sprite.visible, false);

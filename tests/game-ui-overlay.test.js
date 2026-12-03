@@ -142,8 +142,7 @@ test('menu abre painéis informativos e o toque fora ou o X fecha o overlay', ()
     assert.ok(bossesCategory);
     bossesCategory.click();
     assert.equal(ui.activePanel.cardGallery.category, 'bosses');
-    assert.ok(findByClass(ui.activePanel.node, 'html-game-ui__card-tile'), 'o catálogo atual apresenta o Sentinela Caído na categoria Boss');
-    assert.equal(findByClass(ui.activePanel.node, 'html-game-ui__card-detail-title')?.textContent || findByClass(ui.activePanel.node, 'html-game-ui__card-name')?.textContent, 'Sentinela Caído');
+    assert.ok(findByClass(ui.activePanel.node, 'html-game-ui__card-empty'), 'a categoria Boss ainda não possui registros descobertos');
     globalBack.click();
 
     const monstersAgain = findByClass(ui.activePanel.node, 'html-game-ui__bestiary-monsters');

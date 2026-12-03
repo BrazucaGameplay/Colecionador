@@ -18,9 +18,9 @@ test('retorno após arraste interpola até o sprite sem salto de câmera', () =>
   const resizeHandlers = new Map();
   const scene = {
     game: { events: { on() {}, off() {} } },
-    scale: { width: 400, height: 300 },
     cameras: { main: camera },
     scale: {
+      width: 400, height: 300,
       on(event, callback, context) { resizeHandlers.set(event, { callback, context }); },
       off(event, callback, context) {
         const current = resizeHandlers.get(event);
@@ -36,8 +36,8 @@ test('retorno após arraste interpola até o sprite sem salto de câmera', () =>
   assert.equal(camera.follow.target, target);
 
   controller.handleManualPan();
-  camera.scrollX = 80;
-  camera.scrollY = 60;
+  controller.inputCamera.scrollX = 80;
+  controller.inputCamera.scrollY = 60;
   target.x = 700;
   target.y = 650;
   controller.followPlayer({ smoothReturn: true });
@@ -45,12 +45,12 @@ test('retorno após arraste interpola até o sprite sem salto de câmera', () =>
   assert.equal(camera.follow, null);
   assert.equal(controller.manualFollow, true);
   controller.update(16.67);
-  assert.ok(camera.scrollX > 80 && camera.scrollX < 500);
-  assert.ok(camera.scrollY > 60 && camera.scrollY < 450);
+  assert.ok(controller.inputCamera.scrollX > 80 && controller.inputCamera.scrollX < 500);
+  assert.ok(controller.inputCamera.scrollY > 60 && controller.inputCamera.scrollY < 450);
 
   for (let i = 0; i < 240; i++) controller.update(16.67);
-  assert.ok(Math.abs(camera.scrollX - 500) < 1);
-  assert.ok(Math.abs(camera.scrollY - 500) < 1);
+  assert.ok(Math.abs(controller.inputCamera.scrollX - 500) < 1);
+  assert.ok(Math.abs(controller.inputCamera.scrollY - 500) < 1);
   controller.destroy();
   assert.equal(resizeHandlers.size, 0);
 });

@@ -61,7 +61,8 @@ function harness() {
   const camera = { getWorldPoint: (x, y) => ({ x: x + 200, y: y + 300 }) };
   const cameraCalls = [];
   const cameraController = {
-    createHudCamera: layer => cameraCalls.push(['hud', layer]), getMinimumZoom: () => 0.2,
+    createHudCamera: layer => cameraCalls.push(['hud', layer]), getInputCamera: () => camera,
+    getWorldPoint: (x, y) => camera.getWorldPoint(x, y), getMinimumZoom: () => 0.2,
     getMaximumZoom: () => 0.6, clampToWorld: () => cameraCalls.push(['clamp']),
     handleManualPan: () => cameraCalls.push(['pan']), followPlayer: options => cameraCalls.push(['follow', options])
   };
