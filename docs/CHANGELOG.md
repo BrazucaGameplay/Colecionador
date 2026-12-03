@@ -1,3 +1,10 @@
+## 2.33.3 — Caracteriza o comportamento atual das habilidades das cartas (03/12/2026)
+
+- Adiciona testes de referência para os parâmetros ativos das quatro cartas, escalonamento por intimidade, agregação das passivas de atributo, recarga por instância e rejeição de ativação.
+- Caracteriza o relógio de simulação dos status e efeitos periódicos, além da ordem dos eventos do pipeline de dano.
+- Esta etapa registra o comportamento anterior à migração; não altera runtime, balanceamento, assets ou saves.
+- Versão PATCH: 2.33.2 → 2.33.3.
+
 ## 2.32.17 — Corrige os status de Hécathria na Casa
 
 - Exibe o dano do Decreto da Ruína a partir do ataque atual, do percentual por marca e do limite de acúmulos, em vez de apresentar dano zero.
