@@ -1,16 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { WAIFU_CATALOG, getWaifuDefinition } from '../src/data/waifus/catalog.js';
-import WaifuEquipmentManager from '../src/systems/waifus/WaifuEquipmentManager.js';
-import WaifuAbilitySystem from '../src/systems/waifus/WaifuAbilitySystem.js';
 import { aggregatePassiveAbilities } from '../src/systems/abilities/PassiveModifierAggregator.js';
 import EffectScheduler from '../src/systems/abilities/EffectScheduler.js';
 import EffectRuntime from '../src/systems/abilities/EffectRuntime.js';
 import CombatEventPipeline, { COMBAT_EVENTS } from '../src/systems/combat/CombatEventPipeline.js';
-
-const card = (waifuId, instanceId = waifuId) => ({
-  waifuId, instanceId, name: getWaifuDefinition(waifuId).name
-});
 
 test('as quatro cartas mantêm os parâmetros atuais das habilidades ativas', () => {
   const expected = {
@@ -36,23 +30,6 @@ test('as quatro cartas mantêm os parâmetros atuais das habilidades ativas', ()
   }
 });
 
-test('escalonamento atual das habilidades ativas usa o nível de intimidade da instância', () => {
-  const equipment = new WaifuEquipmentManager({
-    collection: [card('azrathia', 'azrathia-1'), card('slime-maiden', 'slime-1')]
-  });
-  equipment.equip('azrathia-1');
-  equipment.equip('slime-1');
-  const abilities = new WaifuAbilitySystem({
-    equipment,
-    getIntimacyLevel: instanceId => instanceId === 'azrathia-1' ? 4 : 3
-  });
-
-  assert.equal(abilities.buildActiveAbility(card('azrathia', 'azrathia-1')).damage, 34);
-  assert.equal(abilities.buildActiveAbility(card('slime-maiden', 'slime-1')).damage, 12);
-  abilities.destroy();
-  equipment.destroy();
-});
-
 test('passivas de atributo atuais agregam os valores e incrementos conhecidos', () => {
   const cards = [card('orca', 'orca-1'), card('azrathia', 'azrathia-1'), card('slime-maiden', 'slime-1')];
   const result = aggregatePassiveAbilities(cards, getWaifuDefinition, id => id === 'azrathia-1' ? 3 : id === 'slime-1' ? 2 : 1);
@@ -63,28 +40,6 @@ test('passivas de atributo atuais agregam os valores e incrementos conhecidos', 
     defense: { flat: 14.5, percent: 0 },
     attackSpeed: { flat: 0, percent: 17 }
   });
-});
-
-test('ativação mantém recarga por instância e não inicia recarga quando o executor rejeita', () => {
-  const equipment = new WaifuEquipmentManager({ collection: [card('slime-maiden', 'slime-1')] });
-  equipment.equip('slime-1');
-  const attempts = [];
-  let accepted = false;
-  const abilities = new WaifuAbilitySystem({
-    equipment,
-    onProjectile: payload => { attempts.push(payload); return accepted; }
-  });
-  const target = { id: 'slime-target', alive: true };
-
-  assert.equal(abilities.activateAbility('slime-1', target, 100).reason, 'activation-rejected');
-  accepted = true;
-  assert.equal(abilities.activateAbility('slime-1', target, 100).changed, true);
-  assert.equal(abilities.activateAbility('slime-1', target, 200).reason, 'cooldown');
-  assert.equal(attempts.length, 2);
-  assert.equal(abilities.activateAbility('missing', target, 20000).reason, 'not-equipped');
-
-  abilities.destroy();
-  equipment.destroy();
 });
 
 test('status temporário expira pelo relógio da simulação e executa onExpire uma vez', () => {

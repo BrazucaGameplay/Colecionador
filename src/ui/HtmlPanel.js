@@ -3,7 +3,7 @@ import { createPanelFrame } from './frames/PanelFrame.js';
 import { STAT_UPGRADES } from '../entities/Player.js';
 import { DERIVED_STAT_LABELS, PLAYER_ATTRIBUTES } from '../data/player/PlayerAttributeConfig.js';
 import { WAIFU_CATALOG, getIntimacyScaledValue } from '../data/waifus/catalog.js';
-import { getWaifuQualityMultiplier, scaleWaifuBaseValue, getWaifuQuality } from '../data/waifus/classification.js';
+import { scaleWaifuBaseValue } from '../data/waifus/classification.js';
 import { createWaifuCardArt } from '../rendering/cards/WaifuCardLayers.js';
 import { ITEM_CATALOG } from '../data/items/catalog.js';
 import { createElement as element, getAssetUrl as asset } from './dom.js';
@@ -416,11 +416,8 @@ export default class HtmlPanel {
     const details = element('div', 'html-game-ui__house-action-details');
     const intimacy = this.game.waifuIntimacy?.getProgress(slot.card.instanceId) || { level: 1 };
     const qualityId = slot.card.quality || 'D';
-    const quality = getWaifuQuality(qualityId) || getWaifuQuality('D');
-    const qualityMultiplier = getWaifuQualityMultiplier(qualityId);
     const intimacyRow = element('div', 'html-game-ui__house-action-intimacy');
     intimacyRow.append(
-      element('span', 'html-game-ui__house-action-quality', quality.name + ' · +' + Math.round((qualityMultiplier - 1) * 100) + '%'),
       element('span', 'html-game-ui__house-action-quality', 'Intimidade Nv. ' + intimacy.level),
       imageButton('?', null, () => { this.houseMode = 'intimacy-info'; this.renderHouse(); this.updateBackButton(); }, 'html-game-ui__house-intimacy-help')
     );

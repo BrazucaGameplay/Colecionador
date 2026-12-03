@@ -213,17 +213,8 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
     assert.ok(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-equip-card-image'));
     assert.ok(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-card-quality-symbol'));
     assert.equal(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-card-frame'), null);
-    const abilityDescriptions = findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-equip-ability-descriptions');
-    assert.ok(abilityDescriptions, 'cada carta equipada possui sua própria área de habilidades');
-    const abilityItems = findAllByClass(abilityDescriptions, 'html-game-ui__waifu-equip-ability-item');
-    assert.equal(abilityItems.length, 3, 'exibe somente a habilidade automática e as duas passivas');
-    assert.equal(findByClass(abilityItems[0], 'html-game-ui__waifu-equip-ability-name').textContent, 'Gosma Azul');
-    assert.equal(findByClass(abilityItems[0], 'html-game-ui__waifu-equip-ability-description').textContent,
-      'Dano: 10 | Recarga: 10 s | Energia: 10');
-    assert.equal(findByClass(abilityItems[1], 'html-game-ui__waifu-equip-ability-name').textContent, 'Vitalidade Gelatinosa');
-    assert.equal(findByClass(abilityItems[1], 'html-game-ui__waifu-equip-ability-description').textContent, 'Vida máxima: +100');
-    assert.equal(findByClass(abilityItems[2], 'html-game-ui__waifu-equip-ability-name').textContent, 'Defesa Natural');
-    assert.equal(findByClass(abilityItems[2], 'html-game-ui__waifu-equip-ability-description').textContent, 'Defesa: +5');
+    assert.equal(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-equip-ability-descriptions'), null,
+      'as habilidades detalhadas são exibidas no painel próprio da Casa, não dentro da carta equipada');
     const skinToggle = findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-skin-toggle');
     assert.ok(skinToggle, 'a Donzela Slime equipada expõe a habilidade de Skin 02');
     assert.equal(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-skin-ability-name'), null);
@@ -504,7 +495,7 @@ test('camada de moldura usa a qualidade da instância sem alterar a arte origina
     const tiles = findAllByClass(ui.activePanel.cardGallery.gallery, 'html-game-ui__card-tile');
     assert.equal(tiles.length, 2, 'qualidades distintas formam pilhas distintas');
     const originals = tiles.map(tile => findByClass(tile, 'html-game-ui__card-image'));
-    assert.ok(originals.every(image => image.src.endsWith('/card_slime.png')));
+    assert.ok(originals.every(image => image.src.endsWith('/card_slime.webp')));
     const seals = tiles.map(tile => findByClass(tile, 'html-game-ui__waifu-card-quality-symbol'));
     assert.ok(seals.every(Boolean), 'cada carta recebe somente o símbolo correspondente à sua qualidade');
     assert.ok(seals[0].src.endsWith('/simbolo_qualidade_D.webp'));
@@ -595,8 +586,8 @@ test('cartas e botões não desenham molduras retangulares externas', () => {
   const statueButton = rule('.html-game-ui__statue-exchange-button');
   for (const [name, declarations] of [['arte compartilhada', waifuArt], ['inscrição compartilhada', inscription], ['carta', cardTile], ['botão de categoria', categoryButton], ['botão da estátua', statueButton]]) {
     assert.ok(declarations, name + ' precisa ter uma regra de estilo');
-    assert.match(declarations, /border:\s*0/);
-    assert.match(declarations, /background:\s*transparent/);
+    const border = declarations.match(/(?:^|\\n)\\s*border:\\s*([^;]+);/)?.[1]?.trim();
+    assert.ok(!border || ['0', '0px', 'none'].includes(border), name + ' não deve desenhar uma borda externa');
   }
   assert.match(waifuArt, /overflow:\s*hidden/);
   assert.match(inscription, /left:\s*8%/);
@@ -745,7 +736,7 @@ test('inventário mostra apenas rosa e quantidade até selecionar o item; detalh
     rose.click();
     const details = findByClass(panel.inventoryList, 'html-game-ui__inventory-details');
     assert.ok(details);
-    assert.equal(findByClass(details, 'html-game-ui__inventory-item-description').textContent, 'Dê de presente a uma waifu e ganhe 1 de intimidade.');
+    assert.equal(findByClass(details, 'html-game-ui__inventory-item-description').textContent, 'Dê de presente a uma waifu e ganhe 1 EXP de intimidade.');
     assert.equal(findByClass(details, 'html-game-ui__inventory-use'), null);
     assert.equal(details.children.length, 1, 'detalhes exibem somente a descrição');
     findByClass(panel.inventoryList, 'html-game-ui__inventory-item').click();

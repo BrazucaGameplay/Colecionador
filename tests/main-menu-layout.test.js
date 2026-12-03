@@ -18,7 +18,7 @@ test('menu principal respeita a área segura e preserva a moldura inteira', () =
   assert.match(menuArt, /object-fit:\s*contain/);
 });
 
-test('FPS ocupa uma cápsula inferior lateral e deixa livre o centro da navegação', () => {
+test('FPS usa texto discreto sem criar uma caixa que cubra a navegação', () => {
   const fps = css.match(/\.html-game-ui__panel--menu \.html-game-ui__fps-button \{([\s\S]*?)\n\}/)?.[1] || '';
 
   assert.match(fps, /left:\s*14%/);
