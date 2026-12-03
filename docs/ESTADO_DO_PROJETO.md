@@ -4,8 +4,8 @@
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Última versão publicada:** 2.34.6  
 **Última versão confirmada no Android:** 2.27.0 (02/12/2026)  
-**Última alteração registrada:** 2.34.6 (Corrige os dados de habilidade da Hécathria na Casa e identifica o build pelo commit)  
-**Atualizado em:** 03/12/2026 — `WaifuCollectionStore` centraliza os registros individuais por `instanceId`; `AbilityRuntime` controla slots, alvos, custo de energia e recarga; os efeitos ativos usam handlers registrados. O Decreto da Ruína da Hécathria causa 3 de dano por segundo durante 8 segundos em área de 400 unidades, com recarga de 10 segundos; usa o runtime periódico genérico e a animação existente. Marca da Condenação concede +1 de dano contra alvos afetados pelo efeito. A lógica exclusiva de marcas, acúmulos e explosão foi removida. A Casa apresenta o dano contínuo do Decreto da Ruína a partir de `damagePerTick`/`tickIntervalMs`, incluindo raio, duração, recarga e energia; passivas declaradas por `modifiers` exibem seus modificadores condicionais sem recorrer a atributos inexistentes. A Jaula apresenta a descrição narrativa da Hécathria e os efeitos das passivas que não modificam atributos diretos. O Bestiário de monstros, Boss e waifus exibe descrições enciclopédicas separadas dos valores de combate; a galeria de waifus ativa explicitamente esse modo de apresentação.
+**Última alteração registrada:** 2.34.7 (Atualiza a suíte de testes para o ícone atual e executa testes antes do deploy)  
+**Atualizado em:** 03/12/2026 — a suíte automatizada e os testes Chromium são executados antes do build/deploy; `WaifuCollectionStore` centraliza os registros individuais por `instanceId`; `AbilityRuntime` controla slots, alvos, custo de energia e recarga; os efeitos ativos usam handlers registrados. O Decreto da Ruína da Hécathria causa 3 de dano por segundo durante 8 segundos em área de 400 unidades, com recarga de 10 segundos; usa o runtime periódico genérico e a animação existente. Marca da Condenação concede +1 de dano contra alvos afetados pelo efeito. A lógica exclusiva de marcas, acúmulos e explosão foi removida. A Casa apresenta o dano contínuo do Decreto da Ruína a partir de `damagePerTick`/`tickIntervalMs`, incluindo raio, duração, recarga e energia; passivas declaradas por `modifiers` exibem seus modificadores condicionais sem recorrer a atributos inexistentes. A Jaula apresenta a descrição narrativa da Hécathria e os efeitos das passivas que não modificam atributos diretos. O Bestiário de monstros, Boss e waifus exibe descrições enciclopédicas separadas dos valores de combate; a galeria de waifus ativa explicitamente esse modo de apresentação.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -109,7 +109,6 @@
 - **Implementado:** `WaifuIntimacyManager` atua como fachada sobre o Store, sem manter mapa independente de progresso.
 - **Implementado:** alterações no Store notificam a integração do jogo, que reconcilia habilidades e agenda a persistência.
 - **Implementado:** o Store não depende do Phaser.
-- **Não executado a pedido do usuário:** testes automatizados.
 
 ## 6. Interface e experiência mobile
 
@@ -209,13 +208,14 @@
 - **Validado por teste:** a janela exibe habilidade, duas passivas, metadados de recarga/energia e botões de ação.
 
 
-## 7. Testes automatizados — versão 2.20.15
+## 7. Testes automatizados
 
-- **Implementado na branch de atualização:** testes de DOM passam a usar Happy DOM, substituindo o DOM artesanal anterior e preservando os helpers de busca e despacho de eventos usados pelos testes existentes.
-- **Implementado na branch de atualização:** Playwright Test com Chromium e smoke tests em 360×800, 390×844 e 768×1024 CSS pixels. Os testes verificam inicialização, canvas visível, encerramento da tela de carregamento, dimensões responsivas e ausência de exceções JavaScript.
-- **Integrado na branch de atualização:** workflow de PR e publicação executam os testes Node existentes e os smoke tests do Chromium antes do build/publicação.
-- **Validado no GitHub Actions (main, commit `b444d4b1ecd49120b7bd4c2ab98c953133c69eab`):** workflow de publicação concluído com sucesso, incluindo `npm ci`, `npm audit --audit-level=low`, 232 testes Node, três smoke tests Chromium (360×800, 390×844 e 768×1024), build Vite, validadores de assets e verificação da integridade do código publicado. O deploy desse commit foi confirmado.
-
+- **Implementado:** suíte Node executada por `npm test`, com testes de lógica, integração, interface DOM, combate, habilidades, equipamentos, coleção, mundo, câmera, input touch, persistência e validação de assets.
+- **Implementado:** Playwright com Chromium executa smoke tests de inicialização/responsividade, controles de combate, início do combate e rolagem da Jaula.
+- **Corrigido na 2.34.7:** o teste do ícone de autoataque agora verifica o asset efetivamente utilizado por `HtmlGameUI` (`auto-attack-final.png`), em vez de um SVG antigo.
+- **Workflow:** pushes na `main` executam `npm test` e `npm run test:e2e` antes do build e do deploy. Pull requests e execução manual continuam usando o job de validação.
+- **Regra de confirmação:** a preparação dos testes não equivale à aprovação; o resultado deve ser confirmado no workflow associado ao commit atual.
+- **Pendente:** validação visual e tátil no Android para mudanças de viewport, gestos, rolagem ou comportamento específico do WebView.
 
 ## 13. Política e alcance dos testes — versão 2.20.16
 

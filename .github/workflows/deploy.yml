@@ -82,8 +82,13 @@ jobs:
         run: npm ci
       - name: Audit all dependencies
         run: npm audit --audit-level=low
-      # Direct pushes to main are visual/content updates and deploy without the PR test suite.
-      # Automated and browser tests run only after an explicit workflow_dispatch request.
+      # Pushes na main executam a suíte automatizada e os testes Chromium antes do build e deploy.
+      - name: Run automated tests
+        run: npm test
+      - name: Install Chromium for browser smoke tests
+        run: npx playwright install --with-deps chromium
+      - name: Run responsive browser smoke tests
+        run: npm run test:e2e
       - name: Build application
         env:
           VITE_COMMIT_SHA: ${{ github.sha }}
