@@ -1,3 +1,11 @@
+## 2.33.7 — Centraliza a aplicação das passivas no AbilityRuntime (03/12/2026)
+
+- Move a aplicação de passivas de atributos de `WaifuAbilitySystem` para `AbilityRuntime`, mantendo os valores e a escala por intimidade.
+- `GameSystemsBootstrap` conecta o runtime ao adaptador `Player.setWaifuPassiveModifiers`; equipar, desequipar e evoluir intimidade reconciliam atributos e efeitos condicionais no mesmo ciclo.
+- `WaifuAbilitySystem` permanece responsável pelas habilidades ativas atuais e pela sincronização de skins.
+- Adiciona teste de integração do agregador para Orca, Azrathia e Slime em níveis distintos de intimidade.
+- Versão PATCH: 2.33.6 → 2.33.7.
+
 ## 2.33.6 — Integra as passivas condicionais ao runtime de habilidades (03/12/2026)
 
 - Move Pacto Infernal, Marca da Condenação e Herança Abissal para descritores declarativos no catálogo, preservando os valores e condições existentes.
