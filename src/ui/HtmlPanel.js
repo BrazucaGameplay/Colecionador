@@ -593,6 +593,7 @@ export default class HtmlPanel {
       if (fallback) skills.lastChild.append(element('div', 'html-game-ui__house-action-skill-meta', fallback));
     }
 
+    details.append(skills);
     summary.append(cardCell, details);
     this.houseHost.append(summary);
     const buttons = element('div', 'html-game-ui__house-action-buttons');

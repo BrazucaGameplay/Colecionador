@@ -1,3 +1,9 @@
+## 2.35.19 — Restaura a exibição das descrições na Casa (03/12/2026)
+
+- Anexa a lista de habilidades e passivas ao painel de detalhes da Casa. A versão anterior criava as descrições e os valores, mas não inseria o contêiner na interface, deixando o conteúdo invisível.
+- Mantém a Casa somente para consulta; não altera efeitos, atributos, equipamento, combate ou save.
+- Versão PATCH: 2.35.18 → 2.35.19.
+
 ## 2.35.18 — Corrige a apresentação dos status na Casa (03/12/2026)
 
 - Padroniza a exibição de atributos passivos flat e percentuais, incluindo rótulos legíveis, unidade e bônus de intimidade.
