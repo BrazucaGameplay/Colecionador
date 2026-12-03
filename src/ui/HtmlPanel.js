@@ -489,29 +489,56 @@ export default class HtmlPanel {
   renderHouseChooser() {
     const slot = this.houseSelectionSlot;
     this.houseHost.append(element('div', 'html-game-ui__house-heading', 'ESCOLHA UMA CARTA · ESPAÇO ' + (slot + 1)),
-      element('p', 'html-game-ui__house-help', 'Cada cópia aparece separadamente. Cartas armazenadas em outros espaços não são listadas.'));
+      element('p', 'html-game-ui__house-help', 'Cópias idênticas ficam agrupadas. Toque na pilha para adicionar uma unidade à Casa.'));
     const grid = element('div', 'html-game-ui__house-chooser-grid');
     const housedElsewhere = new Set(this.game.waifuHouse.getSlots()
       .filter(item => item.instanceId && item.slotId !== slot).map(item => item.instanceId));
     const available = (this.game.waifuCollection || []).filter(card =>
       card?.instanceId && !housedElsewhere.has(card.instanceId) && WAIFU_CARD_ASSETS[card.waifuId]);
-    if (!available.length) grid.append(element('p', 'html-game-ui__card-empty', 'Nenhuma carta disponível. Obtenha novas cartas derrotando monstros.'));
+    const stacks = new Map();
     for (const card of available) {
-      const definition = WAIFU_CATALOG.find(item => item.id === card.waifuId);
+      const intimacy = this.game.waifuIntimacy?.getProgress(card.instanceId);
+      const visualIdentity = {
+        waifuId: card.waifuId,
+        name: card.name || WAIFU_CATALOG.find(item => item.id === card.waifuId)?.name || 'Waifu',
+        quality: card.quality || 'D',
+        level: card.level || 1,
+        intimacyLevel: intimacy?.level || 1
+      };
+      const key = JSON.stringify(visualIdentity);
+      let stack = stacks.get(key);
+      if (!stack) {
+        stack = { ...visualIdentity, cards: [] };
+        stacks.set(key, stack);
+      }
+      stack.cards.push(card);
+    }
+    if (!stacks.size) grid.append(element('p', 'html-game-ui__card-empty', 'Nenhuma carta disponível. Obtenha novas cartas derrotando monstros.'));
+    for (const stack of stacks.values()) {
+      const definition = WAIFU_CATALOG.find(item => item.id === stack.waifuId);
       if (!definition) continue;
       const tile = element('button', 'html-game-ui__card-tile html-game-ui__house-chooser-card');
       tile.type = 'button';
-      tile.setAttribute('aria-label', 'Selecionar ' + (card.name || definition.name) + ', qualidade ' + (card.quality || 'D'));
-      const intimacy = this.game.waifuIntimacy?.getProgress(card.instanceId);
-      const art = createWaifuCardArt({ card: { ...definition, ...card, intimacyLevel: intimacy?.level || 1 },
-        alt: 'Carta de ' + (card.name || definition.name) });
-      tile.append(art.node);
+      tile.setAttribute('aria-label', 'Selecionar pilha de ' + stack.name + ', qualidade ' + stack.quality + ', nível ' + stack.level + ', quantidade ' + stack.cards.length);
+      const representative = stack.cards[0];
+      const art = createWaifuCardArt({
+        card: { ...definition, ...representative, intimacyLevel: stack.intimacyLevel },
+        alt: 'Pilha de ' + stack.name
+      });
+      const pile = element('span', 'html-game-ui__house-chooser-pile');
+      pile.append(art.node);
+      if (stack.cards.length > 1) {
+        pile.append(element('span', 'html-game-ui__house-chooser-quantity', String(stack.cards.length)));
+        pile.classList.add('has-stack');
+      }
+      tile.append(pile);
       const details = element('span', 'html-game-ui__house-chooser-details');
-      details.append(element('strong', '', card.name || definition.name),
-        element('span', '', 'Nível ' + (card.level || 1)));
+      details.append(element('strong', '', stack.name),
+        element('span', '', 'Nível ' + stack.level));
       tile.append(details);
       tile.addEventListener('click', () => {
-        if (!this.game.waifuHouse.place(card.instanceId, slot).changed) return;
+        // Uma unidade da pilha é colocada por toque; as cópias restantes continuam agrupadas.
+        if (!this.game.waifuHouse.place(representative.instanceId, slot).changed) return;
         this.houseMode = 'slots'; this.houseSelectionSlot = null; this.renderHouse(); this.updateBackButton();
       });
       grid.append(tile);
