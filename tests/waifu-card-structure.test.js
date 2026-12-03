@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { WAIFU_CATALOG, validateWaifuDefinition, getWaifuDefinition } from '../src/data/waifus/catalog.js';
 import { WAIFU_QUALITIES } from '../src/data/waifus/classification.js';
-import { aggregatePassiveAbilities } from '../src/systems/waifus/WaifuAbilitySystem.js';
+import { aggregatePassiveAbilities } from '../src/systems/abilities/PassiveModifierAggregator.js';
 import AbilityRuntime from '../src/systems/abilities/AbilityRuntime.js';
 import EffectRegistry from '../src/systems/abilities/EffectRegistry.js';
 import TargetingResolver from '../src/systems/abilities/TargetingResolver.js';
