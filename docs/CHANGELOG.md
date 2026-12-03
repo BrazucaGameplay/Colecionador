@@ -1,3 +1,9 @@
+## 2.34.33 — Aumenta os números de dano (03/12/2026)
+
+- Dobra o tamanho dos números flutuantes de dano, de 14 px para 28 px, e ajusta o contorno de 3 px para 6 px.
+- Preserva o valor efetivamente aplicado, as cores, a animação e a limpeza dos elementos ao encerrar a cena.
+- Versão PATCH: 2.34.32 → 2.34.33.
+
 ## 2.34.32 — Exibe números de dano sobre os combatentes (03/12/2026)
 
 - Adiciona números pequenos e flutuantes sobre o jogador, monstros e Bosses quando recebem dano efetivo.
