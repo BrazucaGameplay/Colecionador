@@ -63,6 +63,7 @@ export const WAIFU_CATALOG = Object.freeze([
     displaySpeciesName: 'Orca',
     rarity: 'Incomum',
     cardAsset: 'assets/cards/waifus/ogra.webp',
+    description: 'Uma guerreira orc de força impressionante e espírito resiliente. Sua presença firme inspira resistência diante dos perigos.',
     activeAbility: Object.freeze({
       id: 'orca-regeneracao-orca',
       name: 'Regeneração Orca',
@@ -87,8 +88,9 @@ export const WAIFU_CATALOG = Object.freeze([
   }),
   Object.freeze({
     id: 'azrathia', name: 'Azrathia', displaySpeciesName: 'Azrathia',
-    rarity: 'Épico', role: 'Tank',
+    rarity: 'Épico',
     cardAsset: 'assets/cards/waifus/azrathia.webp',
+    description: 'Uma guardiã ligada ao poder do Sentinela Caído. Azrathia domina a força sísmica e carrega a determinação de proteger aqueles que lutam ao seu lado.',
     activeAbility: Object.freeze({
       id: 'azrathia-seismic-rupture',
       name: 'Ruptura Sísmica',

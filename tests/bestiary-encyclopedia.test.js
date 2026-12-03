@@ -109,3 +109,35 @@ test('HtmlPanel ativa o modo enciclopédico ao abrir a categoria Waifus do Besti
     dom.restore();
   }
 });
+
+
+test('Bestiário apresenta descrições gerais de Orca e Azrathia sem função Tank', () => {
+  const orca = WAIFU_CATALOG.find(card => card.id === 'orca');
+  const azrathia = WAIFU_CATALOG.find(card => card.id === 'azrathia');
+  assert.ok(orca?.description?.trim());
+  assert.ok(azrathia?.description?.trim());
+  assert.equal(Object.hasOwn(azrathia, 'role'), false);
+
+  const dom = installFakeDom();
+  let gallery;
+  try {
+    const host = dom.document.createElement('div');
+    dom.root.append(host);
+    gallery = new CardGallery(host, {
+      entries: [orca, azrathia].map(card => ({ ...card, category: 'waifu' })),
+      category: 'waifus',
+      encyclopedia: true,
+      waifuPresentation: 'encyclopedia'
+    });
+    const orcaBack = openCard(host, 0);
+    assert.ok(orcaBack.textContent.includes(orca.description));
+    assert.doesNotMatch(orcaBack.textContent, /FUNÇÃO|Tank/i);
+    gallery.backToGallery();
+    const azrathiaBack = openCard(host, 1);
+    assert.ok(azrathiaBack.textContent.includes(azrathia.description));
+    assert.doesNotMatch(azrathiaBack.textContent, /FUNÇÃO|Tank/i);
+  } finally {
+    gallery?.destroy();
+    dom.restore();
+  }
+});
