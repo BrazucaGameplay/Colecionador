@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Versão publicada anteriormente:** 2.32.14  
-**Última alteração registrada:** 2.33.0 (Adiciona consulta informativa da progressão de intimidade)  
-**Atualizado em:** 02/12/2026 — O fluxo de presentes está isolado em `WaifuGiftManager`; a Casa possui consulta informativa das tabelas de progressão, sem integração com os cálculos do jogo.
+**Última alteração registrada:** 2.33.3 (Adiciona testes de caracterização do sistema atual de habilidades)  
+**Atualizado em:** 03/12/2026 — Adicionados testes de caracterização para parâmetros das quatro cartas, escalonamento por intimidade, passivas de atributo, recarga por instância, status temporários, efeitos periódicos e ordem dos eventos de dano. A migração unificada das habilidades ainda não foi aplicada.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
