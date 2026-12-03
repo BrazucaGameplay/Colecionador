@@ -96,6 +96,15 @@ Antes de corrigir:
 - Avisar quando asset novo aumentar significativamente o build ou a memória de texturas.
 - Não usar placeholders, imagens provisórias ou arquivos falsos como assets finais.
 
+## 7.1 Limitação obrigatória: envio de arquivos do chat para o GitHub
+
+- **O agente não consegue transferir diretamente arquivos binários anexados nesta conversa para o GitHub.** Isso inclui imagens (PNG, JPG, WebP), ZIPs, áudio, vídeo e outros arquivos binários.
+- Ter ferramentas para ler/analisar anexos ou criar commits/blobs no GitHub **não significa** que o agente consiga obter os bytes do anexo e enviá-los ao repositório. Não afirmar nem sugerir que essa transferência é possível sem um mecanismo de upload de bytes efetivamente disponível e comprovado.
+- Quando a tarefa exigir colocar no GitHub um arquivo binário que o usuário anexou ao chat, **não tentar contornar essa limitação** com tentativas repetidas, conversões inventadas, Base64 incompleto, blobs vazios, arquivos-placeholder, URLs presumidas ou ciclos de chamadas que não transferem o conteúdo.
+- **Interromper imediatamente e explicar a limitação de forma direta.** Solicitar ao usuário que faça o upload do arquivo no GitHub, pelo aplicativo/site ou por outro meio sob seu controle, informando a pasta/caminho de destino desejado.
+- Depois que o usuário confirmar que o arquivo está no repositório, o agente pode verificar o arquivo e continuar a integração técnica que estiver ao seu alcance.
+- Esta restrição é específica à transferência de bytes de anexos do chat. O agente continua podendo editar arquivos de texto, consultar o repositório, criar commits e executar outras operações GitHub suportadas pelas ferramentas disponíveis.
+
 ## 8. Interface, mobile e ciclo de vida
 
 - Phaser cuida do mundo, combate e renderização do jogo; HTML/CSS cuida dos painéis.
