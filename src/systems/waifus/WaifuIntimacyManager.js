@@ -1,15 +1,24 @@
-/** Progressão de intimidade isolada por instância de carta. */
+import WaifuCollectionStore from './WaifuCollectionStore.js';
+
+/** Fachada de progressão: a intimidade vive no registro canônico da instância. */
 export const WAIFU_INTIMACY_DEFAULTS = Object.freeze({ level: 1, experience: 0, experienceToNextLevel: 100 });
+
 export default class WaifuIntimacyManager {
-  constructor({ collection = [], progress = {}, onChange = () => {} } = {}) {
-    this.collection = Array.isArray(collection) ? collection : []; this.progress = {}; this.onChange = onChange;
-    const owned = new Set(this.collection.map(card => card?.instanceId).filter(Boolean));
-    for (const [id, value] of Object.entries(progress || {})) if (owned.has(id) && value && typeof value === 'object') this.progress[id] = this.normalize(value);
+  constructor({ store = null, collection = [], progress = {}, onChange = () => {} } = {}) {
+    this.store = store || new WaifuCollectionStore({ collection, intimacyProgress: progress });
+    this.ownsStore = !store;
+    this.onChange = onChange;
+    this.unsubscribe = this.store.subscribe(({ type }) => {
+      if (type === 'updated') this.onChange?.(this.toSaveData());
+    });
   }
-  normalize(value = {}) { return { level: Math.max(1, Math.floor(Number(value.level) || 1)), experience: Math.max(0, Number(value.experience) || 0), experienceToNextLevel: Math.max(1, Number(value.experienceToNextLevel) || 100) }; }
-  getProgress(id) { if (!this.collection.some(card => card?.instanceId === id)) return null; return { ...WAIFU_INTIMACY_DEFAULTS, ...(this.progress[id] || {}) }; }
-  addIntimacy(id, amount = 1) {
-    const current = this.getProgress(id);
+  getProgress(instanceId) {
+    const card = this.store?.get(instanceId);
+    return card ? { ...WAIFU_INTIMACY_DEFAULTS, ...(card.intimacy || {}) } : null;
+  }
+  getIntimacyLevel(instanceId) { return this.getProgress(instanceId)?.level || 1; }
+  addIntimacy(instanceId, amount = 1) {
+    const current = this.getProgress(instanceId);
     if (!current) return { changed: false, reason: 'not-owned' };
     const points = Number(amount);
     if (!Number.isFinite(points) || points <= 0) return { changed: false, reason: 'invalid-amount' };
@@ -18,11 +27,16 @@ export default class WaifuIntimacyManager {
       next.experience -= next.experienceToNextLevel;
       next.level += 1;
     }
-    this.progress[id] = next;
-    this.onChange?.(this.toSaveData());
-    return { changed: true, progress: { ...next } };
+    const result = this.store.update(instanceId, { intimacy: next });
+    return result.changed ? { changed: true, progress: { ...next } } : result;
   }
-  setCollection(collection) { this.collection = Array.isArray(collection) ? collection : []; const owned = new Set(this.collection.map(card => card?.instanceId).filter(Boolean)); for (const id of Object.keys(this.progress)) if (!owned.has(id)) delete this.progress[id]; }
-  toSaveData() { return Object.fromEntries(Object.entries(this.progress).map(([id, value]) => [id, { ...value }])); }
-  destroy() { this.collection = []; this.progress = {}; this.onChange = null; }
+  setCollection() {}
+  toSaveData() { return Object.fromEntries(this.store.getAll().map(card => [card.instanceId, { ...card.intimacy }])); }
+  destroy() {
+    this.unsubscribe?.();
+    this.unsubscribe = null;
+    if (this.ownsStore) this.store?.destroy();
+    this.store = null;
+    this.onChange = null;
+  }
 }

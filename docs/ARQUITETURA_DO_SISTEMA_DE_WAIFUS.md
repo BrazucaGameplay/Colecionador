@@ -42,6 +42,17 @@ A Donzela Slime mantém Skin 2 no campo `skin`, com ID `slime-skin-transformatio
 ## Aplicação das passivas
 `PassiveModifierAggregator` agrega os modificadores de atributos declarados nas cartas equipadas; `AbilityRuntime` aplica o resultado por `Player.setWaifuPassiveModifiers()` e executa os efeitos condicionais. `Player.baseStats` mantém os atributos permanentes do save; `Player.stats` contém valores efetivos usados por combate, movimento e regeneração. Equipar/desequipar recalcula os modificadores sem contaminar a progressão permanente.
 
+## Registro canônico das instâncias
+
+`WaifuCollectionStore` (`src/systems/waifus/WaifuCollectionStore.js`) é a fonte única dos dados individuais de cada carta. Cada registro é indexado por `instanceId` e contém a progressão de intimidade. O `waifuId` continua apontando para a definição da espécie no catálogo.
+
+- `get(instanceId)` consulta uma instância; `getAll()` fornece uma lista para leitura; `add`, `update` e `remove` são as operações de escrita.
+- Equipamento e Casa guardam somente referências `instanceId`; recebem a coleção do Store para resolver essas referências.
+- `WaifuIntimacyManager` é uma fachada sobre o Store, sem mapa próprio de progresso.
+- Jaula, Casa, Perfil e combate consultam os mesmos registros; as interfaces não são proprietárias dos dados.
+- Alterações são notificadas pelo Store; a integração reconcilia habilidades e agenda a persistência.
+- O Store é independente do Phaser e do ciclo de vida das Scenes.
+
 ## Aquisição, coleção e equipamento
 - Waifus são obtidas exclusivamente por drops de monstros.
 - Cada aquisição é uma instância persistida com `instanceId`, `waifuId`, qualidade sorteada, nível, data e espécie de origem. A raridade não é um dado do runtime: já está representada na moldura incorporada à arte final da personagem.

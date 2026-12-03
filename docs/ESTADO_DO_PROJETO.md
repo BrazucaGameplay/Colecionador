@@ -102,6 +102,15 @@
 - **Implementado:** os símbolos D/C/B/A/S representam exclusivamente a qualidade individual das waifus. Cartas de monstros não recebem moldura CSS adicional; raridade e qualidade permanecem como dados separados no catálogo. A moldura das waifus continua incorporada à arte final.
 - **Atualizado nesta versão:** arquivo binário da nova carta final da Donzela Slime enviado pelo usuário; os símbolos de qualidade existentes foram preservados e o símbolo D foi renomeado para `simbolo_qualidade_D.webp`.
 
+## Coleção de waifus — registro central (2.34.0)
+
+- **Implementado:** `WaifuCollectionStore` é a fonte única dos registros individuais, indexados por `instanceId`. A intimidade passou a integrar o próprio registro da carta.
+- **Implementado:** aquisições por drops de monstros e Boss entram no Store; equipamento e Casa continuam trabalhando com referências às instâncias da coleção.
+- **Implementado:** `WaifuIntimacyManager` atua como fachada sobre o Store, sem manter mapa independente de progresso.
+- **Implementado:** alterações no Store notificam a integração do jogo, que reconcilia habilidades e agenda a persistência.
+- **Implementado:** o Store não depende do Phaser.
+- **Não executado a pedido do usuário:** testes automatizados.
+
 ## 6. Interface e experiência mobile
 
 - **Implementado:** HUD Phaser e interface HTML/CSS para Perfil, menu, coleção, bestiário e equipamento. A HUD de combate inclui três botões de habilidade vinculados aos slots equipados, agora com dimensões compactas e área de toque mínima de 44 px; o autoataque usa ícone de espada de RPG com animação, sem números ou letras; as habilidades mostram a recarga por um aro dourado que avança continuamente, sem contagem numérica. `PanelRegistry.js` centraliza moldura, rótulo acessível, classes e área útil; `PanelFrame.js` cria a estrutura comum; `GridLayout.js` normaliza as regras da grade compartilhada. As cartas de waifu exibem a arte final com moldura incorporada e somente o símbolo de qualidade na coleção, detalhe, seleção de equipamento, Casa e Perfil; monstros/Boss permanecem sem essas camadas. A grade da coleção mostra apenas as cartas, sem nomes ou retângulos externos; cartas de monstros também usam somente a moldura presente na própria arte, sem moldura CSS adicional. Botões retangulares não recebem caixas, bordas ou sombras externas. A moldura `Painel_1440x2160.webp` (1440 × 2160, proporção 2:3), exibido integralmente sem modo de mistura. A área da grade usa inset 15% 10% 16%, três colunas e linhas automáticas dimensionadas pelo conteúdo; o alinhamento começa no topo e a rolagem vertical interna permite acessar todas as cartas sem cortar a primeira fileira. Cada carta é dimensionada pela largura e preserva a proporção 2:3. Contadores de 22 px ficam abaixo de cada carta em texto simples com tipografia herdada. Os botões mantêm o nome apenas no atributo acessível `aria-label`. Jaula e Bestiário usam o mesmo componente de galeria e detalhe.

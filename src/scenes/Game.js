@@ -20,6 +20,7 @@ import WaifuEquipmentManager from '../systems/waifus/WaifuEquipmentManager.js';
 import WaifuAbilitySystem from '../systems/waifus/WaifuAbilitySystem.js';
 import WaifuHouseManager from '../systems/waifus/WaifuHouseManager.js';
 import WaifuIntimacyManager from '../systems/waifus/WaifuIntimacyManager.js';
+import WaifuCollectionStore from '../systems/waifus/WaifuCollectionStore.js';
 import WaifuGiftManager from '../systems/waifus/WaifuGiftManager.js';
 import ItemInventoryManager from '../systems/items/ItemInventoryManager.js';
 import { getItemDefinition } from '../data/items/catalog.js';
@@ -108,7 +109,16 @@ export default class Game extends Phaser.Scene {
     this.audioManager.setRegion(this.islandConfig.audioRegionId || this.activeIslandId);
     this.worldTransition = new WorldTransition(this);
     this.score = Math.max(0, Number(this.savedProgress.score) || 0);
-    this.waifuCollection = Array.isArray(this.savedProgress.waifus) ? this.savedProgress.waifus : [];
+    this.waifuCollectionStore = new WaifuCollectionStore({
+      collection: this.savedProgress.waifus,
+      intimacyProgress: this.savedProgress.waifuIntimacy,
+      onChange: () => {
+        this.abilityRuntime?.reconcileEquipment();
+        this.persistProgress();
+        this.events.emit('waifu:collection-updated');
+      }
+    });
+    this.waifuCollection = this.waifuCollectionStore.collection;
     const savedStatueOffering = this.savedProgress.statueOffering || {};
     const offeredCount = Math.max(0, Math.min(20, Math.floor(Number(savedStatueOffering.offeredCount) || 0)));
     this.statueOffering = {
@@ -140,7 +150,7 @@ export default class Game extends Phaser.Scene {
       }
     });
 
-    this.waifuIntimacy = new WaifuIntimacyManager({ collection: this.waifuCollection, progress: this.savedProgress.waifuIntimacy, onChange: () => { this.abilityRuntime?.reconcileEquipment(); this.persistProgress(); } });
+    this.waifuIntimacy = new WaifuIntimacyManager({ store: this.waifuCollectionStore });
     this.itemInventory = new ItemInventoryManager({ items: this.savedProgress.inventoryItems, onChange: () => this.persistProgress() });
     this.waifuGifts = new WaifuGiftManager({
       inventory: this.itemInventory,
@@ -211,7 +221,7 @@ export default class Game extends Phaser.Scene {
             continue;
           }
           if (drop.kind !== 'waifu-card') continue;
-          const acquisition = Object.freeze({
+          const acquisition = {
             waifuId: drop.waifuId,
             name: drop.name,
             quality: drop.quality,
@@ -219,7 +229,7 @@ export default class Game extends Phaser.Scene {
             sourceSpeciesId: monster.definition.id,
             instanceId: `waifu-${crypto.randomUUID()}`
           });
-          this.waifuCollection.push(acquisition);
+          this.waifuCollectionStore.add(acquisition);
           this.waifuEquipment?.setCollection(this.waifuCollection);
           this.waifuHouse?.setCollection(this.waifuCollection);
           // A carta entra na coleção e é salva sem gerar aviso flutuante na tela.
@@ -238,7 +248,7 @@ export default class Game extends Phaser.Scene {
       onKill: ({ monster } = {}) => {
         for (const drop of rollBossDrops(monster?.definition?.id)) {
           if (drop.kind !== 'waifu-card') continue;
-          const acquisition = Object.freeze({
+          const acquisition = {
             waifuId: drop.waifuId,
             name: drop.name,
             quality: drop.quality,
@@ -246,7 +256,7 @@ export default class Game extends Phaser.Scene {
             sourceBossId: monster.definition.id,
             instanceId: `waifu-${crypto.randomUUID()}`
           });
-          this.waifuCollection.push(acquisition);
+          this.waifuCollectionStore.add(acquisition);
           this.waifuEquipment?.setCollection(this.waifuCollection);
           this.waifuHouse?.setCollection(this.waifuCollection);
         }
@@ -500,7 +510,6 @@ export default class Game extends Phaser.Scene {
       score: this.score, player: this.player.toSaveData(), waifus: this.waifuCollection || [],
       equippedWaifuIds: this.waifuEquipment?.toSaveData() || [],
       waifuHouseSlots: this.waifuHouse?.toSaveData() || Array(12).fill(null),
-      waifuIntimacy: this.waifuIntimacy?.toSaveData() || {},
       inventoryItems: this.itemInventory?.toSaveData() || {},
       statueOffering: this.statueOffering || { offeredCount: 0, completed: false },
       activeWaifuSkinIds: this.waifuAbilities?.getActiveSkinIds() || [],
@@ -567,6 +576,7 @@ export default class Game extends Phaser.Scene {
     this.waifuHouse?.destroy(); this.waifuHouse = null;
     this.waifuGifts?.destroy(); this.waifuGifts = null;
     this.waifuIntimacy?.destroy(); this.waifuIntimacy = null;
+    this.waifuCollectionStore?.destroy(); this.waifuCollectionStore = null;
     this.itemInventory?.destroy(); this.itemInventory = null;
     this.gameSystemsBootstrap = null;
     this.saveManager = null;
