@@ -1,4 +1,6 @@
-/** Ciclo de vida das habilidades das cartas equipadas. */
+import { COMBAT_EVENTS } from '../combat/CombatEventPipeline.js';
+
+/** Ciclo de vida das habilidades e passivas das cartas equipadas. */
 export default class AbilityRuntime {
   constructor({ equipment, getDefinition, getIntimacyLevel = () => 1, registry, targeting, services = {} } = {}) {
     if (!equipment || typeof getDefinition !== 'function' || !registry || !targeting) {
@@ -13,16 +15,82 @@ export default class AbilityRuntime {
     this.nextActivationAt = new Map();
     this.equippedInstances = new Set();
     this.destroyed = false;
+    this.damageListener = event => {
+      if (event.source !== this.services.caster || !this.services.damagePipeline) return;
+      event.amount = this.services.damagePipeline.compute(event.amount, {
+        caster: this.services.caster, target: event.target
+      });
+    };
+    this.services.bus?.on?.(COMBAT_EVENTS.BEFORE_DAMAGE, this.damageListener, 'ability-runtime');
     this.reconcileEquipment();
   }
 
   reconcileEquipment() {
     if (this.destroyed) return;
-    this.equippedInstances.clear();
-    for (const card of this.equipment.getEquipped()) this.equippedInstances.add(card.instanceId);
-    for (const instanceId of this.nextActivationAt.keys()) {
-      if (!this.equippedInstances.has(instanceId)) this.nextActivationAt.delete(instanceId);
+    const next = new Set();
+    const equipped = this.equipment.getEquipped();
+    for (const card of equipped) next.add(card.instanceId);
+    for (const instanceId of this.equippedInstances) {
+      if (next.has(instanceId)) continue;
+      this.services.bus?.off?.(instanceId);
+      this.services.damagePipeline?.unregister(instanceId);
+      this.services.status?.removeBySource(instanceId);
+      this.nextActivationAt.delete(instanceId);
     }
+    this.equippedInstances = next;
+    const modifiers = {};
+    for (const card of equipped) {
+      const definition = this.getDefinition(card.waifuId);
+      const level = Math.max(1, Math.floor(Number(this.getIntimacyLevel(card.instanceId, card)) || 1));
+      for (const passive of definition?.passiveAbilities || []) {
+        const sourceId = card.instanceId + ':' + passive.id;
+        const effects = passive.effects || (passive.effect ? [{
+          type: 'modify-stat', stat: passive.effect.stat, mode: passive.effect.mode,
+          value: passive.effect.value, intimacyPerLevel: passive.effect.intimacyPerLevel
+        }] : []);
+        if (passive.trigger === 'always' || (!passive.trigger && effects.some(effect => effect.type === 'modify-stat'))) {
+          for (const effect of effects) {
+            if (effect.type !== 'modify-stat' || !effect.stat || !['flat', 'percent'].includes(effect.mode)) continue;
+            const value = Number(effect.value) + (Number(effect.intimacyPerLevel) || 0) * (level - 1);
+            if (!Number.isFinite(value)) continue;
+            const entry = modifiers[effect.stat] ||= { flat: 0, percent: 0 };
+            entry[effect.mode] += value;
+          }
+          continue;
+        }
+        if (passive.trigger === 'damage-dealt') {
+          for (const effect of effects) {
+            if (effect.type !== 'damage-modifier') continue;
+            this.registry.execute({
+              caster: this.services.caster, sourceId, services: this.services
+            }, effect);
+            const registered = this.services.damagePipeline?.modifiers?.at(-1);
+            if (registered && passive.condition?.targetHasStatus) {
+              registered.modifier.condition = { targetHasStatus: passive.condition.targetHasStatus };
+            }
+          }
+          continue;
+        }
+        const eventName = passive.trigger === 'damage-taken' ? COMBAT_EVENTS.DAMAGE_APPLIED
+          : passive.trigger === 'kill' ? COMBAT_EVENTS.ACTOR_KILLED
+            : passive.trigger === 'cast' ? 'cast' : null;
+        if (!eventName) continue;
+        this.services.bus?.on?.(eventName, event => {
+          if (passive.trigger === 'damage-taken' && (event.target !== this.services.caster || event.source === this.services.caster)) return;
+          if ((passive.trigger === 'kill' || passive.trigger === 'cast') && event.source !== this.services.caster && event.caster !== this.services.caster) return;
+          const context = {
+            caster: this.services.caster, target: event.target || event.source || null,
+            targets: [], now: event.now || 0, sourceId, abilityId: passive.id,
+            damageAmount: event.applied || event.amount || 0, services: this.services
+          };
+          if (passive.condition?.targetHasStatus && !this.services.status?.has(context.target, passive.condition.targetHasStatus)) return;
+          if (passive.condition?.selfHasStatus && !this.services.status?.has(context.caster, passive.condition.selfHasStatus)) return;
+          this.registry.executeAll(context, effects);
+        }, card.instanceId);
+      }
+    }
+    this.services.stats?.set?.(modifiers);
+    this.services.stats?.apply?.(modifiers);
   }
 
   buildActiveAbility(card) {
@@ -58,12 +126,20 @@ export default class AbilityRuntime {
       if (energyCost > 0) energy.restore(energyCost);
       return { changed: false, reason: 'effect-failed' };
     }
+    this.services.vfx?.play?.(ability.vfx, context);
     this.nextActivationAt.set(instanceId, now + Math.max(0, Number(ability.cooldownMs) || 0));
-    this.services.bus?.emit?.('cast', { caster: this.services.caster, abilityId: ability.id, instanceId });
+    this.services.bus?.emit?.('cast', { caster: this.services.caster, abilityId: ability.id, instanceId, now });
     return { changed: true, abilityId: ability.id, instanceId, cooldownMs: ability.cooldownMs || 0 };
   }
 
   destroy() {
+    if (this.destroyed) return;
+    this.services.bus?.off?.('ability-runtime');
+    for (const instanceId of this.equippedInstances) {
+      this.services.bus?.off?.(instanceId);
+      this.services.damagePipeline?.unregister(instanceId);
+      this.services.status?.removeBySource(instanceId);
+    }
     this.nextActivationAt.clear();
     this.equippedInstances.clear();
     this.equipment = null;
