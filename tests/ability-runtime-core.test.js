@@ -8,6 +8,8 @@ import TargetingResolver from '../src/systems/abilities/TargetingResolver.js';
 import EffectRegistry from '../src/systems/abilities/EffectRegistry.js';
 import AbilityRuntime from '../src/systems/abilities/AbilityRuntime.js';
 import WaifuEquipmentManager from '../src/systems/waifus/WaifuEquipmentManager.js';
+import { getWaifuDefinition } from '../src/data/waifus/catalog.js';
+import CombatEventPipeline, { COMBAT_EVENTS } from '../src/systems/combat/CombatEventPipeline.js';
 
 test('CombatEventBus remove todas as assinaturas pertencentes a uma instância', () => {
   const bus = new CombatEventBus();
@@ -27,7 +29,7 @@ test('DamagePipeline multiplica bônus percentuais de fontes distintas', () => {
   const pipeline = new DamagePipeline({ status });
   pipeline.register('mark', { mode: 'percent', value: 12 });
   pipeline.register('inheritance', { mode: 'percent', value: 8 });
-  assert.ok(Math.abs(pipeline.compute(100, {}) - 120.96) < 1e-9);
+  assert.equal(pipeline.compute(100, {}), 120);
   pipeline.unregister('mark');
   assert.equal(pipeline.compute(100, {}), 108);
   pipeline.destroy();
@@ -109,5 +111,76 @@ test('AbilityRuntime valida energia e mantém cooldown por instância', () => {
 
   runtime.destroy();
   registry.destroy();
+  equipment.destroy();
+});
+
+test('AbilityRuntime aplica passivas de Hécathria pelo pipeline e pelo ciclo de status', () => {
+  const card = { instanceId: 'hecathria-1', waifuId: 'hecathria' };
+  const equipment = new WaifuEquipmentManager({ collection: [card] });
+  equipment.equip(card.instanceId);
+
+  const bus = new CombatEventPipeline();
+  const scheduler = new EffectScheduler();
+  const status = new StatusSystem({
+    scheduler,
+    definitions: {
+      'hecathria-abyssal-inheritance': { durationMs: 6000, stackRule: 'stack', maxStacks: 5 },
+      'hecathria-doom-mark': { durationMs: 4000 }
+    }
+  });
+  const damage = new DamagePipeline({ status });
+  const registry = new EffectRegistry();
+  const caster = {
+    alive: true, energy: 0,
+    restoreEnergy(amount) { this.energy += amount; },
+    spendEnergy(amount) { if (this.energy < amount) return false; this.energy -= amount; return true; }
+  };
+  const target = { id: 'marked-target', alive: true, statusEffects: new Map() };
+  const runtime = new AbilityRuntime({
+    equipment,
+    getDefinition: getWaifuDefinition,
+    registry,
+    targeting: new TargetingResolver(),
+    services: {
+      caster, bus, status, damage, damagePipeline: damage,
+      energy: {
+        current: () => caster.energy,
+        restore: amount => caster.restoreEnergy(amount),
+        spend: amount => caster.spendEnergy(amount)
+      }
+    }
+  });
+
+  bus.applyDamage({
+    source: { id: 'orc' }, target: caster, amount: 200,
+    apply: amount => ({ applied: amount, dead: false })
+  });
+  assert.equal(caster.energy, 8, 'Pacto Infernal limita a conversão a 8 por golpe');
+
+  status.apply(target, 'hecathria-doom-mark', {
+    now: 0, durationMs: 4000, sourceId: 'decreto'
+  });
+  for (let index = 0; index < 5; index++) {
+    bus.emit(COMBAT_EVENTS.ACTOR_KILLED, {
+      source: caster, target: { alive: false }, now: index * 1000
+    });
+  }
+  assert.equal(status.getStacks(caster, 'hecathria-abyssal-inheritance'), 5);
+
+  let appliedDamage = 0;
+  bus.applyDamage({
+    source: caster, target, amount: 100,
+    apply: amount => { appliedDamage = amount; return { applied: amount, dead: false }; }
+  });
+  assert.equal(appliedDamage, 132, 'Marca da Condenação e Herança Abissal somam 32%');
+
+  scheduler.update(10000);
+  assert.equal(status.getStacks(caster, 'hecathria-abyssal-inheritance'), 0);
+
+  runtime.destroy();
+  status.destroy();
+  damage.destroy();
+  registry.destroy();
+  bus.destroy();
   equipment.destroy();
 });
