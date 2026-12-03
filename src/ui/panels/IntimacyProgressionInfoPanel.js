@@ -10,7 +10,10 @@ const ACTIVE_ROWS = [
 ];
 
 const PASSIVE_ROWS = [
-  ['Percentuais: ataque, defesa, velocidade de ataque e vida máxima', '0', '+1 p.p.', '+2 p.p.', '+3 p.p.', '+4 p.p.'],
+  ['Ataque (%)', '0', '+1 p.p.', '+2 p.p.', '+3 p.p.', '+4 p.p.'],
+  ['Defesa (%)', '0', '+1 p.p.', '+2 p.p.', '+3 p.p.', '+4 p.p.'],
+  ['Velocidade de ataque (%)', '0', '+1 p.p.', '+2 p.p.', '+3 p.p.', '+4 p.p.'],
+  ['Vida máxima (%)', '0', '+1 p.p.', '+2 p.p.', '+3 p.p.', '+4 p.p.'],
   ['Atributos fixos: ataque e defesa', '0', '+2', '+4', '+6', '+8'],
   ['Vida máxima (valor fixo)', '0', '+10', '+20', '+30', '+40']
 ];
