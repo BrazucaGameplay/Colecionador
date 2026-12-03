@@ -4,8 +4,8 @@
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Última versão publicada:** 2.33.15  
 **Última versão confirmada no Android:** 2.27.0 (02/12/2026)  
-**Última alteração registrada:** 2.34.3 (Simplifica o Decreto da Ruína da Hécathria)  
-**Atualizado em:** 03/12/2026 — `WaifuCollectionStore` centraliza os registros individuais por `instanceId`; `AbilityRuntime` controla slots, alvos, custo de energia e recarga; os efeitos ativos usam handlers registrados. O Decreto da Ruína da Hécathria causa 3 de dano por segundo durante 8 segundos em área de 400 unidades, com recarga de 10 segundos; usa o runtime periódico genérico e a animação existente. Marca da Condenação concede +1 de dano contra alvos afetados pelo efeito. A lógica exclusiva de marcas, acúmulos e explosão foi removida. O Bestiário de monstros, Boss e waifus exibe descrições enciclopédicas separadas dos valores de combate; a galeria de waifus ativa explicitamente esse modo de apresentação.
+**Última alteração registrada:** 2.34.4 (Corrige as descrições da Hécathria na Jaula)  
+**Atualizado em:** 03/12/2026 — `WaifuCollectionStore` centraliza os registros individuais por `instanceId`; `AbilityRuntime` controla slots, alvos, custo de energia e recarga; os efeitos ativos usam handlers registrados. O Decreto da Ruína da Hécathria causa 3 de dano por segundo durante 8 segundos em área de 400 unidades, com recarga de 10 segundos; usa o runtime periódico genérico e a animação existente. Marca da Condenação concede +1 de dano contra alvos afetados pelo efeito. A lógica exclusiva de marcas, acúmulos e explosão foi removida. A Jaula apresenta a descrição narrativa da Hécathria e os efeitos das passivas que não modificam atributos diretos. O Bestiário de monstros, Boss e waifus exibe descrições enciclopédicas separadas dos valores de combate; a galeria de waifus ativa explicitamente esse modo de apresentação.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -18,7 +18,7 @@
 ## 1. Produto e plataforma
 
 - **Implementado:** RPG de ação 2D com Phaser 4, JavaScript ES Modules e Vite.
-- **Implementado no catálogo e combate:** Hécathria possui habilidades com valores fixos: Decreto da Ruína causa 1 de dano por marca (até 5); Pacto Infernal concede 1 de energia por golpe recebido; Marca da Condenação concede +1 de dano contra inimigos marcados; Herança Abissal concede +1 de dano por eliminação, até +5, durante 6 segundos. Valores provisórios para testes, sujeitos a balanceamento posterior.
+- **Implementado no catálogo e combate:** Hécathria possui o Decreto da Ruína, que causa 3 de dano por segundo durante 8 segundos em área de 400 unidades, com recarga de 10 segundos e custo de 30 de energia; Pacto Infernal concede 1 de energia por golpe recebido; Marca da Condenação concede +1 de dano contra inimigos afetados pelo Decreto; Herança Abissal concede +1 de dano por eliminação, até +5, durante 6 segundos.
 - **Implementado:** aplicação web/PWA configurada para GitHub Pages.
 - **Implementado, aguardando validação final no Android:** o canvas mantém o buffer físico limitado a DPR 2, enquanto gameplay, HUD e gestos usam coordenadas lógicas em pixels CSS. `CameraController` concentra a tradução entre o viewport físico exigido pelo renderizador Phaser e a API lógica entregue à entrada; a câmera de tela ancora o zoom no canto superior esquerdo, sem compensação manual de scroll. `CanvasResolutionController` é o único proprietário dos eventos de redimensionamento e publica dimensões lógicas e proporção física para as cenas. Em DPR 2, o custo de preenchimento do canvas pode chegar a aproximadamente quatro vezes o número de pixels.
 - **Parcial:** Capacitor 8 está declarado e preparado para empacotamento Android.
