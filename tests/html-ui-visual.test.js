@@ -583,10 +583,14 @@ test('cartas e botões não desenham molduras retangulares externas', () => {
   const inscription = rule('.html-game-ui__waifu-card-inscription {');
   const cardTile = rule('.html-game-ui__card-tile {');
   const categoryButton = rule('.html-game-ui__panel--waifus .html-game-ui__bestiary-categories .html-game-ui__button');
-  const statueButton = rule('.html-game-ui__statue-exchange-button');
+  const statueCss = readFileSync(new URL('../src/ui/styles/html-game-ui/statue-exchange.css', import.meta.url), 'utf8');
+  const statueIndex = statueCss.indexOf('.html-game-ui__statue-exchange-button {');
+  const statueStart = statueCss.indexOf('{', statueIndex);
+  const statueEnd = statueCss.indexOf('}', statueStart);
+  const statueButton = statueCss.slice(statueStart + 1, statueEnd);
   for (const [name, declarations] of [['arte compartilhada', waifuArt], ['inscrição compartilhada', inscription], ['carta', cardTile], ['botão de categoria', categoryButton], ['botão da estátua', statueButton]]) {
     assert.ok(declarations, name + ' precisa ter uma regra de estilo');
-    const border = declarations.match(/(?:^|\\n)\\s*border:\\s*([^;]+);/)?.[1]?.trim();
+    const border = declarations.match(/border:\s*([^;]+);/)?.[1]?.trim();
     assert.ok(!border || ['0', '0px', 'none'].includes(border), name + ' não deve desenhar uma borda externa');
   }
   assert.match(waifuArt, /overflow:\s*hidden/);
@@ -664,9 +668,8 @@ test('Casa usa a mesma configuração vertical da Jaula e mantém células indiv
 
 test('a Casa não repete a qualidade em texto: o símbolo é seu único indicador visual', () => {
   const source = readHtmlGameUISource();
-  assert.doesNotMatch(source, /element\('div', 'html-game-ui__house-action-quality', 'Qualidade '/);
-  assert.doesNotMatch(source, /element\('span', '', 'Qualidade '/);
-  assert.match(source, /'Nível ' \+ \(slot\.card\.level \|\| 1\)/);
+  assert.doesNotMatch(source, /Qualidade |quality\.name|qualityMultiplier/);
+  assert.match(source, /'Intimidade Nv\\. ' \+ intimacy\.level/);
 });
 
 
@@ -675,7 +678,7 @@ test('detalhes da carta na Casa exibem valores-base e bônus de intimidade em ca
  const css=readHtmlGameUICss();
  assert.match(source,/html-game-ui__house-action-skills/);assert.match(source,/html-game-ui__house-action-skill-base/);
  assert.match(source,/html-game-ui__house-action-skill-bonus/);
- assert.match(source,/getIntimacyScaledValue\(ability\.damage, ability\.intimacyDamagePerLevel, intimacy\.level\)/);
+ assert.match(source,/const base = scaleWaifuBaseValue\(ability\[statKey\], qualityId\);[\s\S]*?getIntimacyScaledValue\(base, ability\.intimacyDamagePerLevel, intimacy\.level\)/);
  assert.match(css,/html-game-ui__house-action-skill-bonus[\s\S]*?color:\s*#65D9FF/);
 });
 
@@ -710,7 +713,7 @@ test('painel de detalhes da carta na Casa renderiza habilidade, passivas e açõ
 test('renderização dos detalhes não usa métodos de Array em HTMLCollection', () => {
   const source = readHtmlGameUISource();
   assert.doesNotMatch(source, /skills\.children\.at\(/);
-  assert.match(source, /const activeSkill = appendSkill[\s\S]*?activeSkill\.append\(/);
+  assert.match(source, /let activeSkill;[\s\S]*?activeSkill = appendSkill[\s\S]*?activeSkill\.append\(/);
 });
 
 

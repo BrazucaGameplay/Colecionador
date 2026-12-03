@@ -6,6 +6,8 @@ import EffectScheduler from '../src/systems/abilities/EffectScheduler.js';
 import EffectRuntime from '../src/systems/abilities/EffectRuntime.js';
 import CombatEventPipeline, { COMBAT_EVENTS } from '../src/systems/combat/CombatEventPipeline.js';
 
+const card = (waifuId, instanceId = waifuId) => ({ waifuId, instanceId, name: getWaifuDefinition(waifuId).name });
+
 test('as quatro cartas mantêm os parâmetros atuais das habilidades ativas', () => {
   const expected = {
     hecathria: ['area-damage-over-time', 10000, 30],

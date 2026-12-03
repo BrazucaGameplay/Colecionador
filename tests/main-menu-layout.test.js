@@ -24,8 +24,9 @@ test('FPS usa texto discreto sem criar uma caixa que cubra a navegação', () =>
   assert.match(fps, /left:\s*14%/);
   assert.match(fps, /width:\s*20%/);
   assert.match(fps, /bottom:\s*17%/);
-  assert.match(fps, /border-radius:\s*999px/);
-  assert.doesNotMatch(fps, /background:\s*transparent/);
+  assert.match(fps, /border-radius:\s*0/);
+  assert.match(fps, /background:\s*transparent/);
+  assert.match(fps, /box-shadow:\s*none/);
 });
 
 test('menu utiliza a nova moldura raster 3:2 registrada na main', () => {
