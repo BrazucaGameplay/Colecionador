@@ -781,3 +781,16 @@ test('intimidade remove interação, mantém rosa com uso e conserva navegação
     ui.destroy();
   } finally { dom.restore(); }
 });
+
+
+test('painel da estátua mantém título separado da carta e hierarquia tipográfica', () => {
+  const css = readHtmlGameUICss();
+  const panelCss = readFileSync(new URL('../src/ui/styles/html-game-ui/statue-exchange.css', import.meta.url), 'utf8');
+  const reward = panelCss.match(/\.html-game-ui__statue-exchange-reward\\s*\\{([^}]*)\\}/s)?.[1] || '';
+  const card = panelCss.match(/\.html-game-ui__statue-exchange-reward\\s*>\\s*\.html-game-ui__waifu-card-art\\s*\\{([^}]*)\\}/s)?.[1] || '';
+  assert.match(reward, /height:\\s*auto/);
+  assert.doesNotMatch(reward, /height:\\s*100%/);
+  assert.match(card, /width:\\s*clamp\\(78px,\\s*22vw,\\s*102px\\)/);
+  assert.match(panelCss, /Cormorant Garamond/);
+  assert.match(panelCss, /grid-template-rows:\\s*repeat\\(7, min-content\\)/);
+});

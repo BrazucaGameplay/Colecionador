@@ -27,9 +27,9 @@ export default class StatueExchangePanel {
     this.reward.append(this.rewardCard.node);
 
     this.description = element('p', 'html-game-ui__statue-exchange-description',
-      'Entregue 20 cartas da sua coleção para libertar Hécathria.');
+      'Entregue 20 cartas da coleção e liberte a guardiã.');
     this.rewardText = element('p', 'html-game-ui__statue-exchange-reward-text',
-      'RECOMPENSA  ·  1 CARTA DE HÉCATHRIA');
+      'RECOMPENSA POR CICLO  ·  1 HÉCATHRIA');
     this.progress = element('p', 'html-game-ui__statue-exchange-progress');
 
     this.addButton = element('button', 'html-game-ui__statue-exchange-button', 'ADICIONAR CARTAS');
@@ -42,7 +42,7 @@ export default class StatueExchangePanel {
     });
 
     this.status = element('p', 'html-game-ui__statue-exchange-status',
-      'Cada oferenda completa libera uma nova Hécathria. A troca pode ser repetida sem limite.');
+      'Você pode repetir a oferenda quantas vezes quiser.');
 
     this.mainView.append(this.title, this.reward, this.description, this.rewardText,
       this.progress, this.addButton, this.status);
@@ -133,7 +133,7 @@ export default class StatueExchangePanel {
       this.jailSelectedIds.clear();
       this.closeJail();
       if (result.rewarded && result.acquisition) {
-        this.status.textContent = 'Hécathria foi adicionada à sua coleção. Uma nova oferenda de 20 cartas já está disponível.';
+        this.status.textContent = 'Hécathria foi adicionada à coleção. Uma nova oferenda já está disponível.';
       } else {
         this.status.textContent = 'Cartas entregues e progresso salvo. Continue até completar 20.';
       }
@@ -155,7 +155,7 @@ export default class StatueExchangePanel {
       requiredCards: REQUIRED_CARDS, offeredCount: 0, remainingCards: REQUIRED_CARDS,
       availableCards: 0, completed: false
     };
-    this.progress.textContent = 'PROGRESSO DO SELO  ·  ' + state.offeredCount + ' / ' + state.requiredCards;
+    this.progress.textContent = 'CARTAS OFERTADAS  ·  ' + state.offeredCount + ' / ' + state.requiredCards;
     this.addButton.disabled = this.pending || state.remainingCards <= 0 || state.availableCards <= 0;
   }
 

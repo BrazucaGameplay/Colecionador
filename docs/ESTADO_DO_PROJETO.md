@@ -44,7 +44,7 @@
 
 ## 3. Gameplay
 
-- **Implementado:** a estátua do mago na Ilha 2 abre a oferenda ao tocar na área de interação e se aproximar. Cada ciclo exige 20 cartas, com progresso parcial persistido entre sessões; ao completar o ciclo, concede uma Hécathria com qualidade sorteada pelas faixas S 1%, A 2%, B 3%, C 4% e D 90%, e reinicia o progresso para uma nova troca ilimitada. A qualidade é aplicada à carta real da coleção, sem ser exibida na arte de prévia do painel. A tela usa tipografia de leitura, hierarquia visual e progresso destacado. A confirmação ocorre na Jaula após selecionar uma ou várias instâncias. Casa/equipamento são reconciliados e a gravação é imediata, com rollback em falha.
+- **Implementado:** a estátua do mago na Ilha 2 abre a oferenda ao tocar na área de interação e se aproximar. Cada ciclo exige 20 cartas, com progresso parcial persistido entre sessões; ao completar o ciclo, concede uma Hécathria com qualidade sorteada pelas faixas S 1%, A 2%, B 3%, C 4% e D 90%, e reinicia o progresso para uma nova troca ilimitada. A qualidade é aplicada à carta real da coleção, sem ser exibida na arte de prévia. O painel mantém a carta em tamanho reduzido e separado do título, usa tipografia serifada de leitura, recompensa e progresso em níveis visuais distintos; o indicador inferior exibe somente a versão SemVer, sem hash do commit. A confirmação ocorre na Jaula após selecionar uma ou várias instâncias. Casa/equipamento são reconciliados e a gravação é imediata, com rollback em falha.
 
 
 - **Implementado:** entrada por toque/destino, arraste de câmera e zoom por pinça; não há joystick virtual.
