@@ -1,3 +1,10 @@
+## 2.32.13 — Organiza os detalhes das habilidades no Perfil
+
+- Substitui as descrições comprimidas sob cada carta por um botão **DETALHES**.
+- Abre as habilidades ativas e passivas em uma área de largura integral, com rolagem própria e retorno às três cartas equipadas.
+- Mantém os controles de remover e transformação Slime separados.
+- Versão PATCH: 2.32.12 → 2.32.13.
+
 ## 2.32.11 — Integra o ícone e o efeito visual da Regeneração Ogrina
 
 - Adiciona o ícone SVG próprio à habilidade ativa da Ogra.
