@@ -4,7 +4,7 @@
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Última versão publicada:** 2.33.15  
 **Última versão confirmada no Android:** 2.27.0 (02/12/2026)  
-**Última alteração registrada:** 2.34.0 (Centraliza os dados individuais das cartas por instância)  
+**Última alteração registrada:** 2.34.1 (Corrige a integração do registro central das cartas)  
 **Atualizado em:** 03/12/2026 — `WaifuCollectionStore` centraliza os registros individuais por `instanceId`; `AbilityRuntime` controla slots, alvos, custo de energia e recarga; os quatro efeitos ativos são executados por handlers próprios. O Bestiário de monstros, Boss e waifus exibe descrições enciclopédicas separadas dos valores de combate; a galeria de waifus ativa explicitamente esse modo de apresentação.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
@@ -102,7 +102,7 @@
 - **Implementado:** os símbolos D/C/B/A/S representam exclusivamente a qualidade individual das waifus. Cartas de monstros não recebem moldura CSS adicional; raridade e qualidade permanecem como dados separados no catálogo. A moldura das waifus continua incorporada à arte final.
 - **Atualizado nesta versão:** arquivo binário da nova carta final da Donzela Slime enviado pelo usuário; os símbolos de qualidade existentes foram preservados e o símbolo D foi renomeado para `simbolo_qualidade_D.webp`.
 
-## Coleção de waifus — registro central (2.34.0)
+## Coleção de waifus — registro central (2.34.1)
 
 - **Implementado:** `WaifuCollectionStore` é a fonte única dos registros individuais, indexados por `instanceId`. A intimidade passou a integrar o próprio registro da carta.
 - **Implementado:** aquisições por drops de monstros e Boss entram no Store; equipamento e Casa continuam trabalhando com referências às instâncias da coleção.

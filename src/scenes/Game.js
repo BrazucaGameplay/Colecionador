@@ -228,7 +228,7 @@ export default class Game extends Phaser.Scene {
             obtainedAt: Date.now(),
             sourceSpeciesId: monster.definition.id,
             instanceId: `waifu-${crypto.randomUUID()}`
-          });
+          };
           this.waifuCollectionStore.add(acquisition);
           this.waifuEquipment?.setCollection(this.waifuCollection);
           this.waifuHouse?.setCollection(this.waifuCollection);
@@ -255,7 +255,7 @@ export default class Game extends Phaser.Scene {
             obtainedAt: Date.now(),
             sourceBossId: monster.definition.id,
             instanceId: `waifu-${crypto.randomUUID()}`
-          });
+          };
           this.waifuCollectionStore.add(acquisition);
           this.waifuEquipment?.setCollection(this.waifuCollection);
           this.waifuHouse?.setCollection(this.waifuCollection);
