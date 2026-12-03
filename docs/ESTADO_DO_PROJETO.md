@@ -3,8 +3,8 @@
 **Projeto:** Conquistador de Waifu's  
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Versão publicada anteriormente:** 2.32.14  
-**Última alteração registrada:** 2.32.19 (Separa o fluxo de presentes da cena Game)  
-**Atualizado em:** 02/12/2026 — O fluxo de presentes está isolado em `WaifuGiftManager`; `Game.js` apenas integra o sistema e encaminha eventos.
+**Última alteração registrada:** 2.33.0 (Adiciona consulta informativa da progressão de intimidade)  
+**Atualizado em:** 02/12/2026 — O fluxo de presentes está isolado em `WaifuGiftManager`; a Casa possui consulta informativa das tabelas de progressão, sem integração com os cálculos do jogo.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).
 
@@ -114,7 +114,8 @@
 
 - **Implementado:** `HtmlGameUI` continua como ponto de entrada e gerenciador da camada HTML, preservando a integração com Phaser e o histórico de navegação.
 - **Implementado na 2.20.29:** a seleção de cartas e o Inventário preservam seus elementos DOM entre atualizações periódicas; quantidades, seleção e estados acessíveis são atualizados somente quando mudam. Os controles do Perfil também evitam escritas redundantes. Testes automatizados cobrem a identidade dos nós durante o refresh; validação visual no Android ainda depende do aparelho.
-- **Implementado:** painel Casa apresenta doze posições responsivas em três colunas, seleção de instâncias individuais, adição, retirada, substituição e movimentação/troca entre posições. Reutiliza a moldura vertical `Painel_1440x2160.webp`, a área útil visual e as arte final e símbolos de qualidade da Jaula, mas mantém grade CSS própria e independente da galeria. Cada célula preserva proporção 2:3 e os cards ficam diretamente sobre a área interna, sem retângulos individuais de fundo/borda. A rolagem vertical é nativa, delimitada ao conteúdo, com `overscroll-behavior-y: contain`, `overflow-anchor: none`, `touch-action: pan-y` e inércia para toque.
+- **Implementado:** painel Casa apresenta doze posições responsivas em três colunas, seleção de instâncias individuais, adição, retirada, substituição e movimentação/troca entre posições.
+- **Implementado na interface:** ao lado do nível de intimidade nos detalhes da carta na Casa, o botão `?` abre um painel separado com as tabelas de referência para progressão das habilidades ativas e passivas. O painel é exclusivamente informativo; os percentuais e valores exibidos ainda não são aplicados aos atributos ou habilidades. Os números permanecem como proposta de balanceamento para decisão posterior. Reutiliza a moldura vertical `Painel_1440x2160.webp`, a área útil visual e as arte final e símbolos de qualidade da Jaula, mas mantém grade CSS própria e independente da galeria. Cada célula preserva proporção 2:3 e os cards ficam diretamente sobre a área interna, sem retângulos individuais de fundo/borda. A rolagem vertical é nativa, delimitada ao conteúdo, com `overscroll-behavior-y: contain`, `overflow-anchor: none`, `touch-action: pan-y` e inércia para toque.
 - **Implementado:** `src/ui/core/PanelRegistry.js` é a fonte única de configuração para os seis painéis atualmente registrados: Perfil, Menu, Bestiário, Jaula, Inventário e Casa.
 - **Implementado:** `src/ui/frames/PanelFrame.js` gera a estrutura visual compartilhada (arte da moldura, fechar, voltar e área de conteúdo). O conteúdo e as regras de domínio permanecem nos painéis existentes.
 - **Implementado:** o painel `statue-exchange` reutiliza a moldura vertical e `createWaifuCardArt`; `StatueExchangePanel.js` e `statue-exchange.css` mantêm a apresentação da troca separada do gerenciador geral de interface.

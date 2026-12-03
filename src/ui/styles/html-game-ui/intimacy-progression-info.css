@@ -1,0 +1,27 @@
+.html-game-ui__house-action-intimacy { display:flex; align-items:center; justify-content:flex-start; gap:7px; }
+.html-game-ui__house-intimacy-help {
+  flex:0 0 44px; width:44px; min-width:44px; height:44px; min-height:44px; padding:0;
+  border:1px solid rgba(245,213,138,.72); border-radius:50%; background:rgba(35,10,10,.72);
+  color:#F5D58A; font:700 22px/1 "Cormorant Garamond",Georgia,serif;
+}
+.html-game-ui__intimacy-info {
+  position:absolute; inset:15% 10% 16%; display:flex; flex-direction:column; gap:10px;
+  min-width:0; min-height:0; overflow-x:hidden; overflow-y:auto; padding:4px 2px 12px;
+  color:#E8DCC8; overscroll-behavior:contain; touch-action:pan-y; -webkit-overflow-scrolling:touch;
+}
+.html-game-ui__intimacy-info-note,.html-game-ui__intimacy-info-footnote {
+  margin:0; color:#E8DCC8; font-size:clamp(12px,2.9vw,15px); line-height:1.35;
+}
+.html-game-ui__intimacy-info-section { display:flex; flex-direction:column; gap:5px; min-width:0; }
+.html-game-ui__intimacy-info-title { margin:0; color:#F5D58A; font:700 clamp(13px,3.1vw,17px)/1.2 "Almendra",Georgia,serif; }
+.html-game-ui__intimacy-info-table-wrap {
+  width:100%; overflow-x:auto; border:1px solid rgba(220,177,105,.35); border-radius:5px;
+  background:rgba(28,8,8,.35); -webkit-overflow-scrolling:touch;
+}
+.html-game-ui__intimacy-info-table { width:100%; min-width:420px; border-collapse:collapse; font-size:clamp(11px,2.65vw,13px); font-variant-numeric:tabular-nums; }
+.html-game-ui__intimacy-info-table th,.html-game-ui__intimacy-info-table td {
+  padding:7px 5px; border-bottom:1px solid rgba(220,177,105,.22); text-align:center; vertical-align:middle;
+}
+.html-game-ui__intimacy-info-table thead th { color:#F5D58A; font-weight:700; white-space:nowrap; }
+.html-game-ui__intimacy-info-table tbody th { width:43%; color:#E8DCC8; font-weight:600; text-align:left; }
+.html-game-ui__intimacy-info-table tbody td { color:#FFF0C9; white-space:nowrap; }

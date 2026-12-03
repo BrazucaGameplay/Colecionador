@@ -9,6 +9,7 @@ import { createElement as element, getAssetUrl as asset } from './dom.js';
 import { getPanelDefinition } from './core/PanelRegistry.js';
 import IslandSelectionPanel from './panels/IslandSelectionPanel.js';
 import StatueExchangePanel from './panels/StatueExchangePanel.js';
+import IntimacyProgressionInfoPanel from './panels/IntimacyProgressionInfoPanel.js';
 
 const WAIFU_CARD_ASSETS = Object.freeze(Object.fromEntries(WAIFU_CATALOG.map(card => [card.id, card.cardAsset])));
 const UI = Object.freeze({
@@ -350,6 +351,7 @@ export default class HtmlPanel {
     if (this.houseMode === 'move') return this.renderHouseMoveTargets();
     if (this.houseMode === 'actions') return this.renderHouseActions();
     if (this.houseMode === 'intimacy') return this.renderHouseIntimacy();
+    if (this.houseMode === 'intimacy-info') return this.renderHouseIntimacyInfo();
     const slots = this.game.waifuHouse.getSlots();
     const heading = element('div', 'html-game-ui__house-heading');
     heading.append(element('span', 'html-game-ui__house-title', 'CASA'),
@@ -408,8 +410,12 @@ export default class HtmlPanel {
     }
     const details = element('div', 'html-game-ui__house-action-details');
     const intimacy = this.game.waifuIntimacy?.getProgress(slot.card.instanceId) || { level: 1 };
-    details.append(element('div', 'html-game-ui__house-action-name', slot.card.name || definition?.name || 'Waifu'),
-      element('div', 'html-game-ui__house-action-quality', 'Intimidade Nv. ' + intimacy.level));
+    const intimacyRow = element('div', 'html-game-ui__house-action-intimacy');
+    intimacyRow.append(
+      element('span', 'html-game-ui__house-action-quality', 'Intimidade Nv. ' + intimacy.level),
+      imageButton('?', null, () => { this.houseMode = 'intimacy-info'; this.renderHouse(); this.updateBackButton(); }, 'html-game-ui__house-intimacy-help')
+    );
+    details.append(element('div', 'html-game-ui__house-action-name', slot.card.name || definition?.name || 'Waifu'), intimacyRow);
     const skills = element('div', 'html-game-ui__house-action-skills');
     const appendSkill = ({ name, description, statLabel, base, bonus }) => {
       const item = element('section', 'html-game-ui__house-action-skill');
@@ -465,6 +471,10 @@ export default class HtmlPanel {
       imageButton('INTIMIDADE', null, () => { this.houseMode = 'intimacy'; this.renderHouse(); }, 'html-game-ui__house-action')
     );
     this.houseHost.append(buttons);
+  }
+
+  renderHouseIntimacyInfo() {
+    this.intimacyProgressionInfoPanel = new IntimacyProgressionInfoPanel(this.houseHost);
   }
 
   renderHouseIntimacy() {
@@ -963,7 +973,7 @@ export default class HtmlPanel {
   }
 
   handleBack() {
-    if (this.key === 'house' && this.houseMode === 'intimacy') { this.houseMode = 'actions'; this.renderHouse(); this.updateBackButton(); return; }
+    if (this.key === 'house' && (this.houseMode === 'intimacy' || this.houseMode === 'intimacy-info')) { this.houseMode = 'actions'; this.renderHouse(); this.updateBackButton(); return; }
     if (this.key === 'house' && this.houseMode !== 'slots') {
       this.houseMode = 'slots'; this.houseSelectionSlot = null; this.houseMoveSource = null; this.houseActionSlot = null;
       this.renderHouse(); this.updateBackButton(); return;
