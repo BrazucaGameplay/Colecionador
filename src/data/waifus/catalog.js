@@ -128,9 +128,28 @@ export function validateWaifuDefinition(definition) {
   if (!Array.isArray(passives) || passives.length > 5) return false;
   const ids = new Set();
   for (const passive of passives) {
-    const effect = passive?.effect;
-    if (!passive?.id || ids.has(passive.id) || !passive.name || !effect || !PASSIVE_STATS.has(effect.stat) ||
-        !['flat','percent'].includes(effect.mode) || !Number.isFinite(effect.value) || !Number.isFinite(effect.perLevel ?? 0) || !Number.isFinite(effect.intimacyPerLevel ?? 0)) return false;
+    if (!passive?.id || ids.has(passive.id) || !passive.name) return false;
+    const effect = passive.effect;
+    if (effect) {
+      if (!PASSIVE_STATS.has(effect.stat) || !['flat','percent'].includes(effect.mode) ||
+          !Number.isFinite(effect.value) || !Number.isFinite(effect.perLevel ?? 0) ||
+          !Number.isFinite(effect.intimacyPerLevel ?? 0)) return false;
+    } else {
+      const effects = passive.effects ?? [];
+      const modifiers = passive.modifiers ?? [];
+      if (!Array.isArray(effects) || !Array.isArray(modifiers) || (!effects.length && !modifiers.length)) return false;
+      for (const descriptor of [...effects, ...modifiers]) {
+        if (!descriptor || !['gain-energy','damage-modifier','apply-status'].includes(descriptor.type)) return false;
+        if (descriptor.type === 'gain-energy' &&
+            (!Number.isFinite(descriptor.ratioOfDamage) || !Number.isFinite(descriptor.maxPerHit))) return false;
+        if (descriptor.type === 'damage-modifier' &&
+            (!['flat','percent'].includes(descriptor.mode) || !Number.isFinite(descriptor.value))) return false;
+        if (descriptor.type === 'apply-status' &&
+            (typeof descriptor.status !== 'string' || !descriptor.status || !Number.isFinite(descriptor.durationMs) ||
+             !['self','target','area'].includes(descriptor.target))) return false;
+      }
+      if (!['damage-taken','damage-dealt','kill','cast','always'].includes(passive.trigger)) return false;
+    }
     ids.add(passive.id);
   }
   if (definition.skin && (!definition.skin.id || !definition.skin.skinId)) return false;
