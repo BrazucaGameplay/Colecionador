@@ -210,7 +210,7 @@ export default class HtmlPanel {
         waifuPresentation: 'encyclopedia'
       });
     } else {
-      this.cardGallery = new CardGallery(this.cardGalleryHost, { category });
+      this.cardGallery = new CardGallery(this.cardGalleryHost, { category, encyclopedia: true });
     }
     this.updateBackButton();
   }

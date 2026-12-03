@@ -21,11 +21,13 @@ export const SENTINELA_CAIDO_BOSS = Object.freeze({
   abilities: Object.freeze([Object.freeze({
     id: 'seismic-stun', kind: 'area-stun', name: 'Impacto Sísmico',
     description: 'O Sentinela Caído permanece imóvel por 2 segundos enquanto sinaliza uma área circular de 3 metros. Ao concluir a preparação, atordoa por 3 segundos os alvos que estiverem dentro da área. Recarga de 8 segundos.',
+    bestiaryDescription: 'Concentra energia no solo e provoca uma onda de choque que atinge e atordoa as criaturas próximas.',
     range: 225, radius: 225, castMs: 2000, stunMs: 3000, cooldownMs: 8000
   })]),
   enrage: Object.freeze({
     name: 'Fúria',
     description: 'Quando sua vida fica abaixo de 40%, aumenta sua velocidade de ataque em 50%.',
+    bestiaryDescription: 'Quando pressionado em combate, o Sentinela abandona a cautela e passa a atacar com ferocidade ainda maior.',
     healthThreshold: 0.4, attackSpeedMultiplier: 1.5
   }),
   activity: Object.freeze({ activation: 'within-combat-radius', combatRadius: 750, aiEnabledOutsideCombatRadius: false }),

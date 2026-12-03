@@ -51,7 +51,7 @@ function passiveValue(passive) {
 
 /** Galeria visual compartilhada; catálogo e regras de domínio permanecem externos. */
 export default class CardGallery {
-  constructor(container, { catalog = getBestiaryCatalog(), entries = null, category = 'monsters', layout = null, waifuPresentation = 'collection', selectionMode = false, selectedIds = [], selectionLimit = 20, onSelectionChange = null } = {}) {
+  constructor(container, { catalog = getBestiaryCatalog(), entries = null, category = 'monsters', layout = null, waifuPresentation = 'collection', encyclopedia = false, selectionMode = false, selectedIds = [], selectionLimit = 20, onSelectionChange = null } = {}) {
     this.container = container;
     this.gallery = node('div', 'html-game-ui__card-gallery');
     this.container.replaceChildren(this.gallery);
@@ -60,6 +60,7 @@ export default class CardGallery {
     this.category = category;
     this.gridLayout = layout;
     this.waifuPresentation = waifuPresentation;
+    this.encyclopedia = encyclopedia === true;
     this.selectionMode = selectionMode === true;
     this.selectedIds = new Set(selectedIds);
     this.selectionLimit = selectionLimit;
@@ -269,7 +270,10 @@ export default class CardGallery {
         for (const passive of entry.passiveAbilities) {
           const item = node('div', 'html-game-ui__card-back-item');
           item.append(node('strong', '', passive.name));
-          item.append(node('span', '', passiveValue(passive)));
+          const description = this.encyclopedia
+            ? (passive.flavorDescription || 'Descrição enciclopédica não cadastrada.')
+            : passiveValue(passive);
+          item.append(node('span', '', description));
           passives.append(item);
         }
         back.append(passives);
@@ -277,7 +281,9 @@ export default class CardGallery {
       if (entry.activeAbility) {
         const active = node('div', 'html-game-ui__card-back-item');
         active.append(node('strong', '', 'HABILIDADE ATIVA: ' + entry.activeAbility.name));
-        active.append(node('span', '', entry.activeAbility.description || 'Descrição não cadastrada.'));
+        active.append(node('span', '', this.encyclopedia
+          ? (entry.activeAbility.flavorDescription || 'Descrição enciclopédica não cadastrada.')
+          : (entry.activeAbility.description || 'Descrição não cadastrada.')));
         back.append(active);
       }
       if (entry.skin) {
@@ -302,7 +308,9 @@ export default class CardGallery {
           for (const ability of abilities) {
             const item = node('div', 'html-game-ui__card-back-item');
             item.append(node('strong', '', ability.name || ability.id));
-            item.append(node('span', '', ability.description || 'Descrição não cadastrada.'));
+            item.append(node('span', '', this.encyclopedia
+              ? (ability.bestiaryDescription || 'Descrição enciclopédica não cadastrada.')
+              : (ability.description || 'Descrição não cadastrada.')));
             list.append(item);
           }
           back.append(list);
@@ -312,18 +320,22 @@ export default class CardGallery {
           back.append(node('span', 'html-game-ui__card-back-section-title', 'PASSIVA'));
           const item = node('div', 'html-game-ui__card-back-item');
           item.append(node('strong', '', enrage.name || 'Fúria'));
-          item.append(node('span', '', enrage.description || 'Descrição não cadastrada.'));
+          item.append(node('span', '', this.encyclopedia
+            ? (enrage.bestiaryDescription || 'Descrição enciclopédica não cadastrada.')
+            : (enrage.description || 'Descrição não cadastrada.')));
           back.append(item);
         }
       }
-      const stats = entry.definition?.stats;
-      const list = node('dl', 'html-game-ui__card-stats');
-      for (const [key, label] of Object.entries(STAT_LABELS)) {
-        if (!stats || !Number.isFinite(stats[key])) continue;
-        list.append(node('dt', '', label), node('dd', '', String(stats[key])));
+      if (!this.encyclopedia) {
+        const stats = entry.definition?.stats;
+        const list = node('dl', 'html-game-ui__card-stats');
+        for (const [key, label] of Object.entries(STAT_LABELS)) {
+          if (!stats || !Number.isFinite(stats[key])) continue;
+          list.append(node('dt', '', label), node('dd', '', String(stats[key])));
+        }
+        if (!list.children.length) list.append(node('dt', 'html-game-ui__card-no-stats', 'Status ainda não cadastrado'));
+        back.append(list);
       }
-      if (!list.children.length) list.append(node('dt', 'html-game-ui__card-no-stats', 'Status ainda não cadastrado'));
-      back.append(list);
     }
 
     inner.append(front, back);
