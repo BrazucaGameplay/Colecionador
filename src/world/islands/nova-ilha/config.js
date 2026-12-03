@@ -5,7 +5,7 @@ export const ISLAND_03_CONFIG = Object.freeze({
   name: 'Nova Ilha',
   world: Object.freeze({ width: 3072, height: 3072 }),
   shape: Object.freeze({ centerX: 1536, centerY: 1536, coreRadius: 1050, baseRadius: 1480, inset: 24 }),
-  assetVersion: '20261203-island-03-v4-portal-scale-rock-variation',
+  assetVersion: '20261203-island-03-v5-remove-jaws-individual-scales',
   assets: Object.freeze({
     terrain: Object.freeze({
       key: 'island-03-terrain',
@@ -18,7 +18,6 @@ export const ISLAND_03_CONFIG = Object.freeze({
     trees: Object.freeze([]),
     structures: Object.freeze([
       Object.freeze({ key: 'island-03-spike-plant', path: 'assets/world/islands/island-03/spike_plant_shadow1_4.webp' }),
-      Object.freeze({ key: 'island-03-jaws-plant', path: 'assets/world/islands/island-03/jaws_plant_shadow1_1.webp' }),
       Object.freeze({ key: 'island-03-bones', path: 'assets/world/islands/island-03/bones_shadow2_4.webp' }),
       Object.freeze({ key: 'island-03-ruins-01', path: 'assets/world/islands/island-03/ruins_shadow1_4.webp' }),
       Object.freeze({ key: 'island-03-many-eyes-plant', path: 'assets/world/islands/island-03/many_eyes_plant_shadow2_1.webp' }),
