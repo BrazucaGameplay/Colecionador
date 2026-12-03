@@ -40,7 +40,7 @@ Não cadastrar passivas fictícias: cada carta recebe somente os efeitos aprovad
 A Donzela Slime mantém Skin 2 no campo `skin`, com ID `slime-skin-transformation`. Gosma Azul permanece independente. Suas passivas são +100 de vida máxima e +5 de defesa. Azrathia concede Ruptura Sísmica e as três passivas derivadas do Sentinela Caído; o ícone WebP é validado no prebuild.
 
 ## Aplicação das passivas
-`AbilityRuntime` agrega as passivas declaradas nas cartas equipadas e `Player.setWaifuPassiveModifiers()` aplica os atributos efetivos. `Player.baseStats` mantém os atributos permanentes do save; `Player.stats` contém valores efetivos usados por combate, movimento e regeneração. Equipar/desequipar recalcula os modificadores sem contaminar a progressão permanente.
+`PassiveModifierAggregator` agrega os modificadores de atributos declarados nas cartas equipadas; `AbilityRuntime` aplica o resultado por `Player.setWaifuPassiveModifiers()` e executa os efeitos condicionais. `Player.baseStats` mantém os atributos permanentes do save; `Player.stats` contém valores efetivos usados por combate, movimento e regeneração. Equipar/desequipar recalcula os modificadores sem contaminar a progressão permanente.
 
 ## Aquisição, coleção e equipamento
 - Waifus são obtidas exclusivamente por drops de monstros.
