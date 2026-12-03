@@ -212,7 +212,6 @@ export default class Game extends Phaser.Scene {
             waifuId: drop.waifuId,
             name: drop.name,
             quality: drop.quality,
-            level: 1,
             obtainedAt: Date.now(),
             sourceSpeciesId: monster.definition.id,
             instanceId: `waifu-${crypto.randomUUID()}`
@@ -240,7 +239,6 @@ export default class Game extends Phaser.Scene {
             waifuId: drop.waifuId,
             name: drop.name,
             quality: drop.quality,
-            level: 1,
             obtainedAt: Date.now(),
             sourceBossId: monster.definition.id,
             instanceId: `waifu-${crypto.randomUUID()}`
@@ -427,7 +425,6 @@ export default class Game extends Phaser.Scene {
         waifuId: 'hecathria',
         name: 'Hécathria',
         quality: rollHecathriaQuality(),
-        level: 1,
         obtainedAt: Date.now(),
         sourceInteractionId: 'swamp-wizard-statue',
         instanceId: 'waifu-' + crypto.randomUUID()
@@ -642,16 +639,16 @@ export default class Game extends Phaser.Scene {
 
   giveGiftToWaifu(instanceId, itemId) {
     const item = getItemDefinition(itemId);
-    if (!item?.giftIntimacy) return { changed: false, reason: 'not-a-gift' };
+    if (!item?.giftExperience) return { changed: false, reason: 'not-a-gift' };
     if (!this.waifuIntimacy?.getProgress(instanceId)) return { changed: false, reason: 'not-owned' };
     const consumed = this.itemInventory?.consume(itemId);
     if (!consumed?.changed) return consumed || { changed: false, reason: 'inventory-unavailable' };
-    const result = this.waifuIntimacy.addIntimacy(instanceId, item.giftIntimacy);
+    const result = this.waifuIntimacy.addIntimacy(instanceId, item.giftExperience);
     if (!result.changed) {
       this.itemInventory.add(itemId);
       return result;
     }
-    this.events.emit('item:used', { itemId, instanceId, intimacy: item.giftIntimacy });
+    this.events.emit('item:used', { itemId, instanceId, experience: item.giftExperience });
     return result;
   }
 

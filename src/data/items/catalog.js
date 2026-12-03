@@ -3,8 +3,8 @@ export const ITEM_CATALOG = Object.freeze({
   rose: Object.freeze({
     id: 'rose',
     name: 'Rosa',
-    description: 'Dê de presente a uma waifu e ganhe 1 de intimidade.',
-    giftIntimacy: 1,
+    description: 'Dê de presente a uma waifu e ganhe 1 EXP de intimidade.',
+    giftExperience: 1,
     stackable: true
   })
 });

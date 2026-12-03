@@ -5,12 +5,11 @@ export function aggregatePassiveAbilities(equippedCards, resolveDefinition = get
   const modifiers = {};
   for (const card of equippedCards || []) {
     const definition = resolveDefinition(card.waifuId);
-    const level = Math.max(1, Math.floor(Number(card.level) || 1));
     for (const passive of definition?.passiveAbilities || []) {
       const effect = passive.effect;
       if (!effect || !Number.isFinite(effect.value)) continue;
       const intimacyLevel = Math.max(1, Math.floor(Number(resolveIntimacyLevel(card.instanceId, card)) || 1));
-      const value = effect.value + (Number(effect.perLevel) || 0) * (level - 1) + (Number(effect.intimacyPerLevel) || 0) * (intimacyLevel - 1);
+      const value = effect.value + (Number(effect.intimacyPerLevel) || 0) * (intimacyLevel - 1);
       const entry = modifiers[effect.stat] ||= { flat: 0, percent: 0 };
       if (effect.mode === 'flat' || effect.mode === 'percent') entry[effect.mode] += value;
     }

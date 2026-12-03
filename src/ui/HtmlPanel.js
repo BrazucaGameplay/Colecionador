@@ -409,7 +409,7 @@ export default class HtmlPanel {
     const details = element('div', 'html-game-ui__house-action-details');
     const intimacy = this.game.waifuIntimacy?.getProgress(slot.card.instanceId) || { level: 1 };
     details.append(element('div', 'html-game-ui__house-action-name', slot.card.name || definition?.name || 'Waifu'),
-      element('div', 'html-game-ui__house-action-quality', 'Nível ' + (slot.card.level || 1) + ' · Intimidade Nv. ' + intimacy.level));
+      element('div', 'html-game-ui__house-action-quality', 'Intimidade Nv. ' + intimacy.level));
     const skills = element('div', 'html-game-ui__house-action-skills');
     const appendSkill = ({ name, description, statLabel, base, bonus }) => {
       const item = element('section', 'html-game-ui__house-action-skill');
@@ -520,7 +520,6 @@ export default class HtmlPanel {
         waifuId: card.waifuId,
         name: card.name || WAIFU_CATALOG.find(item => item.id === card.waifuId)?.name || 'Waifu',
         quality: card.quality || 'D',
-        level: card.level || 1,
         intimacyLevel: intimacy?.level || 1
       };
       const key = JSON.stringify(visualIdentity);
@@ -537,7 +536,7 @@ export default class HtmlPanel {
       if (!definition) continue;
       const tile = element('button', 'html-game-ui__card-tile html-game-ui__house-chooser-card');
       tile.type = 'button';
-      tile.setAttribute('aria-label', 'Selecionar pilha de ' + stack.name + ', qualidade ' + stack.quality + ', nível ' + stack.level + ', quantidade ' + stack.cards.length);
+      tile.setAttribute('aria-label', 'Selecionar pilha de ' + stack.name + ', qualidade ' + stack.quality + ', intimidade nível ' + stack.intimacyLevel + ', quantidade ' + stack.cards.length);
       const representative = stack.cards[0];
       const art = createWaifuCardArt({
         card: { ...definition, ...representative, intimacyLevel: stack.intimacyLevel },
@@ -552,7 +551,7 @@ export default class HtmlPanel {
       tile.append(pile);
       const details = element('span', 'html-game-ui__house-chooser-details');
       details.append(element('strong', '', stack.name),
-        element('span', '', 'Nível ' + stack.level));
+        element('span', '', 'Intimidade Nv. ' + stack.intimacyLevel));
       tile.append(details);
       tile.addEventListener('click', () => {
         // Uma unidade da pilha é colocada por toque; as cópias restantes continuam agrupadas.
@@ -844,7 +843,7 @@ export default class HtmlPanel {
       equipped: equipped.map(card => card ? [card.instanceId, card.waifuId, card.quality] : null),
       housed: housedCards.map(card => {
         const intimacy = this.game?.waifuIntimacy?.getProgress(card.instanceId);
-        return [card.instanceId, card.waifuId, card.name, card.quality, card.level, intimacy?.level || 1];
+        return [card.instanceId, card.waifuId, card.name, card.quality, intimacy?.level || 1];
       })
     });
     if (signature === this.waifuSelectionSignature && this.waifuGalleryHost.children.length > 0) return;

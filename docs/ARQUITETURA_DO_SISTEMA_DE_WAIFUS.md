@@ -89,13 +89,13 @@ Na página Perfil → Cartas Equipadas, os três espaços são posicionados na p
 
 
 ## Intimidade por instância (estrutura 2.20.0)
-`WaifuIntimacyManager` mantém nível, experiência e contagem de interações por `instanceId`, persistidos em `waifuIntimacy`. A tela só é acessível pelas ações de uma carta na Casa. Interagir atualiza o progresso estrutural; valores provisórios não concedem atributos, habilidades ou bônus. Os espaços de presentes ainda não consomem itens nem se conectam ao inventário. O sistema não altera nível geral, qualidade, passivas ou equipamento.
+`WaifuIntimacyManager` mantém um único nível de intimidade e sua experiência por `instanceId`, persistidos em `waifuIntimacy`. Não existe um nível separado na carta. A progressão ocorre exclusivamente por EXP concedida por presentes consumidos no inventário; cada presente aplica a quantidade definida em `giftExperience`. O nível de intimidade é a fonte única para escalonar habilidades e passivas da instância, sem alterar nível geral do jogador, qualidade ou equipamento.
 
 
 ## Bônus de intimidade e atributos detalhados (2.20.8)
 O painel de ações da carta na Casa apresenta a descrição da habilidade ativa e das passivas, valores-base e bônus de intimidade em campos separados. Valores-base são dourados e bônus são azul-claro.
 
-A escala começa no nível 2; no nível 1 o bônus é zero:
+A escala usa exclusivamente o nível de intimidade da instância. No nível 1 o bônus é zero:
 - Gosma Azul: dano-base 10, +1 por nível acima do nível 1.
 - Vitalidade Gelatinosa: vida máxima-base +100, +5 por nível acima do nível 1.
 - Defesa Natural: defesa-base +5, +0,5 por nível acima do nível 1.
