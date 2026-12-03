@@ -75,7 +75,6 @@ export default class WaifuAbilitySystem {
   applyPassiveModifiers() { const modifiers = this.getPassiveModifiers(); this.onPassiveChange?.(modifiers); return modifiers; }
   reconcileEquipment() {
     if (this.destroyed) return { changed: false, synchronized: false, reason: 'destroyed' };
-    this.applyPassiveModifiers();
     const next = new Set([...this.activeSkinIds].filter(id => Boolean(this.getEquippedDefinitionForSkin(id))));
     const changed = next.size !== this.activeSkinIds.size || [...this.activeSkinIds].some(id => !next.has(id));
     const appearance = this.syncAppearance(next);
@@ -85,7 +84,6 @@ export default class WaifuAbilitySystem {
   }
   restoreSkins() {
     if (this.destroyed) return { restored: [], discarded: [], pending: [] };
-    this.applyPassiveModifiers();
     const original = [...this.activeSkinIds], candidate = new Set(original.filter(id => this.getEquippedDefinitionForSkin(id)));
     const discarded = original.filter(id => !candidate.has(id)), appearance = this.syncAppearance(candidate);
     if (!appearance.changed) return { restored: [], discarded: [], pending: [...candidate], reason: appearance.reason };
