@@ -15,7 +15,8 @@ export default class CombatEventPipeline {
     this.destroyed = false;
   }
 
-  on(type, listener) { return this.bus.on(type, listener); }
+  on(type, listener, ownerId = null) { return this.bus.on(type, listener, ownerId); }
+  off(ownerId) { return this.bus?.off(ownerId) || 0; }
   emit(type, payload) { this.bus.emit(type, payload); }
 
   applyDamage({ source = null, target, amount = 0, penetration = 0, now = 0, damageType = 'physical', apply }) {
