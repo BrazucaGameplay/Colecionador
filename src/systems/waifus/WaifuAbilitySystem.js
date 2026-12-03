@@ -1,22 +1,6 @@
 import { getWaifuDefinition } from '../../data/waifus/catalog.js';
 import { DEFAULT_CHARACTER_SKIN } from '../../data/characters/CharacterSkinCatalog.js';
 
-export function aggregatePassiveAbilities(equippedCards, resolveDefinition = getWaifuDefinition, resolveIntimacyLevel = () => 1) {
-  const modifiers = {};
-  for (const card of equippedCards || []) {
-    const definition = resolveDefinition(card.waifuId);
-    for (const passive of definition?.passiveAbilities || []) {
-      const effect = passive.effect;
-      if (!effect || !Number.isFinite(effect.value)) continue;
-      const intimacyLevel = Math.max(1, Math.floor(Number(resolveIntimacyLevel(card.instanceId, card)) || 1));
-      const value = effect.value + (Number(effect.intimacyPerLevel) || 0) * (intimacyLevel - 1);
-      const entry = modifiers[effect.stat] ||= { flat: 0, percent: 0 };
-      if (effect.mode === 'flat' || effect.mode === 'percent') entry[effect.mode] += value;
-    }
-  }
-  return modifiers;
-}
-
 /** Sincroniza as skins concedidas pelas cartas equipadas. */
 export default class WaifuAbilitySystem {
   constructor({ equipment, onSkinChange = () => {}, onStateChange = () => {}, canToggle = () => true, activeSkinIds = [] } = {}) {
