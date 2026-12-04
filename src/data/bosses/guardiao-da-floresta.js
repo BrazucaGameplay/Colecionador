@@ -10,7 +10,7 @@ const stats = Object.freeze({
   movementSpeed: 1, maxHealth: 400, maxEnergy: 1, healthRegen: 1, energyRegen: 1
 });
 export const GUARDIAO_DA_FLORESTA_BOSS = Object.freeze({
-  id: 'guardiao-da-floresta', category: 'boss', name: 'Guardião do Pântano', unique: true, speed: 60, attackRangeMeters: 15,
+  id: 'guardiao-da-floresta', category: 'boss', name: 'Guardião do Pântano', unique: true, speed: 60, attackRangeMeters: 20,
   bestiary: Object.freeze({ name: 'Guardião do Pântano', description: 'Protetor ancestral da pequena ilha isolada ao norte da Nova Ilha.' }),
   stats, collision: Object.freeze({ radius: 24 }), deathDurationMs: 650,
   behavior: Object.freeze({ kind: 'basic-ranged', attacks: Object.freeze(['green-orb']) }),

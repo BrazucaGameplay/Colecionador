@@ -1,3 +1,11 @@
+## 2.35.29 — corrige animação e posição do Orbe verde (04/12/2026)
+
+- O ataque básico agora aciona explicitamente a animação de combate do Guardião no início da preparação.
+- Reposiciona o orbe acima do topo do sprite, considerando a altura visual real do Boss, e amplia sua esfera carregada para aproximadamente cinco vezes o tamanho anterior.
+- O projétil parte da posição elevada do orbe; o alcance de combate passa a corresponder exatamente a 1.500 unidades (20 metros na escala atual de 75 unidades por metro).
+- Mantém o Campo do Pântano, seu raio de 700 unidades e a lógica de dano existente.
+- Versão PATCH: 2.35.28 → 2.35.29.
+
 ## 2.35.28 — ataque à distância do Guardião do Pântano (04/12/2026)
 
 - Integrado o ataque básico Orbe verde: esfera de energia cresce acima do Boss, carrega e dispara um projétil rastreado até a posição do jogador.

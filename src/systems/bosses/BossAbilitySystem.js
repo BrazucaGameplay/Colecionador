@@ -10,7 +10,7 @@ export default class BossAbilitySystem {
       const boss = entry.entity;
       if (!boss.alive) continue;
       const basicAttack = boss.definition.basicAttack;
-      if (basicAttack?.kind === 'green-orb' && this.player?.alive) this.updateGreenOrb(boss, basicAttack, now);
+      if (basicAttack?.kind === 'green-orb' && this.player?.alive) this.updateGreenOrb(entry, basicAttack, now);
       const swampAbility = boss.definition.abilities?.find(item => item.id === 'swamp-field');
       if (swampAbility && this.player?.alive) this.updateSwampField(boss, swampAbility, now);
       const ability = boss.definition.abilities?.find(item => item.id === 'seismic-stun');
@@ -55,7 +55,8 @@ export default class BossAbilitySystem {
       else if (!boss.alive) { state.telegraph?.destroy(); state.telegraph = null; state.castUntil = 0; boss.isCasting = false; }
     }
   }
-  updateGreenOrb(boss, ability, now) {
+  updateGreenOrb(entry, ability, now) {
+    const boss = entry.entity;
     let state = this.states.get(boss.id);
     if (!state) {
       state = { cooldownUntil: 0, castUntil: 0, castX: 0, castY: 0, telegraph: null, swampCooldownUntil: 0, areaSprite: null, areaTimer: null };
@@ -72,7 +73,7 @@ export default class BossAbilitySystem {
       state.castUntil = 0; boss.isCasting = false;
       state.orb?.destroy(); state.orb = null;
       if (!this.player?.alive) return;
-      const startX = boss.x, startY = boss.y - 42;
+      const startX = state.orbX ?? boss.x, startY = state.orbY ?? boss.y - 500;
       const targetX = this.player.x, targetY = this.player.y;
       const projectile = this.scene.add.circle(startX, startY, 13, 0x55e85b, 1)
         .setStrokeStyle(3, 0xcaff9c, 1).setDepth(1205);
@@ -100,10 +101,15 @@ export default class BossAbilitySystem {
     state.castUntil = now + ability.chargeMs;
     boss.setFacing?.(dx, dy); boss.isCasting = true; boss.setMoving(false);
     this.movement.unregisterActor(boss.id);
-    state.orb = this.scene.add.circle(boss.x, boss.y - 42, 5, 0x55e85b, 0.95)
-      .setStrokeStyle(2, 0xcaff9c, 1).setDepth(1205);
+    entry.renderer?.play?.('attack', now, this.player);
+    const sprite = entry.renderer?.sprite;
+    const spriteHeight = Number(sprite?.displayHeight) || 0;
+    state.orbX = boss.x;
+    state.orbY = boss.y - Math.max(500, spriteHeight * 0.92 + 110);
+    state.orb = this.scene.add.circle(state.orbX, state.orbY, 25, 0x55e85b, 0.95)
+      .setStrokeStyle(5, 0xcaff9c, 1).setDepth(1205);
     this.scene.tweens.add({
-      targets: state.orb, radius: 23, scale: 1.25, alpha: 1,
+      targets: state.orb, radius: 115, alpha: 1,
       duration: ability.chargeMs, ease: 'Sine.easeIn'
     });
   }
