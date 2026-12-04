@@ -79,6 +79,18 @@ Este protocolo orienta a execução do agente, mas não constitui bloqueio técn
 - Conferir a versão real na branch antes de editar. Informar versão anterior, nova versão e commit ao final.
 - Não criar arquivos de versão ou metadados sem necessidade comprovada.
 
+## 3.1 Sincronização obrigatória do package-lock.json
+
+- Ao alterar a versão do projeto, atualizar `package.json` e `package-lock.json` como uma única operação lógica.
+- No `package-lock.json`, conferir obrigatoriamente os dois campos da raiz:
+  - `version`;
+  - `packages[""].version`.
+- Os dois valores devem ser idênticos à versão declarada em `package.json`.
+- Não fazer substituição global de `"version"` no lockfile, pois isso pode alterar versões de dependências.
+- Antes do commit, conferir novamente os três valores e verificar se não existe divergência.
+- Se qualquer valor estiver diferente, corrigir antes de gravar o commit.
+- Nunca considerar a atualização concluída apenas porque a primeira ocorrência da versão foi alterada.
+
 ## 4. Comandos e ambiente
 
 **Stack verificada no repositório:** Phaser 4.2.1, Vite 8.3.8, JavaScript ES Modules, Capacitor 8.6.2, npm 11.20.0. O arquivo `.nvmrc` fixa Node 26.13.1; `package.json` declara compatibilidade a partir de Node 22.12.0.
