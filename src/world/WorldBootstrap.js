@@ -53,6 +53,31 @@ export default class WorldBootstrap {
       .map(definition => ({ ...definition, assetKey: config.treeKeyMap?.[definition.assetKey] || definition.assetKey }));
     const structureLayout = config.structureLayout || [];
     scene.worldObjects = scene.worldObjectManager.create([...validatedTreeLayout, ...structureLayout]);
+
+    // A estátua do Pântano das Brumas recebe apenas seu rótulo de descoberta.
+    const statueInteraction = config.interactions?.statueExchange;
+    if (config.id === 'island-02' && statueInteraction) {
+      const statue = scene.worldObjects.find(object =>
+        object.getData?.('worldObjectId') === statueInteraction.id
+      );
+      if (statue) {
+        scene.islandStatueLabel = scene.add.text(
+          statue.x,
+          statue.y - statue.displayHeight - 34,
+          'Estátua selada',
+          {
+            fontFamily: 'Georgia, serif',
+            fontSize: '24px',
+            fontStyle: 'bold',
+            color: '#ffe8b0',
+            stroke: '#21150d',
+            strokeThickness: 6,
+            align: 'center'
+          }
+        ).setOrigin(0.5).setDepth(statue.depth + 1);
+      }
+    }
+
     // Troncos são estáticos: consolida a grade de bloqueio uma única vez após registrá-los.
     scene.navigation.rebuildBlockedGrid();
     onProgress?.(0.96, 'Finalizando colisões e navegação...');
@@ -78,6 +103,8 @@ export default class WorldBootstrap {
     scene.worldObjectManager?.destroy();
     scene.collisionManager?.destroy();
     scene.worldObjects = [];
+    scene.islandStatueLabel?.destroy();
+    scene.islandStatueLabel = null;
     scene.islandPortal?.destroy();
     scene.islandPortal = null;
     for (const ground of scene.groundObjects || []) ground.destroy();

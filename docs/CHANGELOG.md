@@ -1,3 +1,10 @@
+## 2.35.34 — Identifica a estátua da Ilha 2 (04/12/2026)
+
+- Exibe somente o texto “Estátua selada” centralizado acima da estátua do Pântano das Brumas.
+- A posição considera a altura visual real da estátua; o rótulo é removido junto com a cena/ilha.
+- Não altera a interação ou a troca de cartas da estátua.
+- Versão PATCH: 2.35.33 → 2.35.34.
+
 ## 2.35.33 — Posiciona instruções acima da arte dos portais (04/12/2026)
 
 - Corrige o posicionamento das legendas dos portais ilustrados: título, marcador e instrução passam a ficar acima do topo real da imagem, considerando sua altura renderizada e escala.
