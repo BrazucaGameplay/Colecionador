@@ -26,7 +26,7 @@ export default class CombatResolver {
     }
     for (const entry of this.getAttackers?.() || []) {
       const monster = entry?.entity;
-      if (!monster?.alive || monster.isCasting || monster.isStunned?.(now) || entry.mode !== 'combat') continue;
+      if (!monster?.alive || monster.isCasting || monster.isStunned?.(now) || entry.mode !== 'combat' || monster.definition?.basicAttack?.kind === 'green-orb') continue;
       const dx = this.player.x - monster.x, dy = this.player.y - monster.y;
       const monsterRange = Number.isFinite(monster.definition?.attackRangeMeters)
         ? Math.max(0, monster.definition.attackRangeMeters) * WORLD_UNITS_PER_METER

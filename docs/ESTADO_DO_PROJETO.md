@@ -240,3 +240,8 @@
 - Uma mesma definição `bossId` pode ser referenciada por vários `encounterId`, inclusive em ilhas e dungeons diferentes. Estado de derrota/respawn pertence a cada encontro.
 - Contrato visual do Sentinela Caído: quatro direções; repouso estático; corrida e combate animados. O Guardião da Floresta usa quatro direções na corrida, repouso estático compartilhado e combate exclusivamente para sul. A animação de combate usa fallback para sul independentemente da direção do Boss. IA desligada fora do raio de combate.
 - A estrutura de dados e seus testes estão implementados; entidade Phaser, IA, combate, spawn, renderização e validação Android ainda não estão implementados.
+
+
+## Guardião do Pântano — combate à distância
+- Ataque básico Orbe verde implementado por código: carga visual acima do Boss, projétil verde e dano baseado nos atributos existentes.
+- Alcance de combate/ataque: 1.500 unidades (15 metros). Campo do Pântano: raio de 700 unidades e ativação até 1.500 unidades.

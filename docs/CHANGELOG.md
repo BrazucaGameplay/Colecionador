@@ -1,3 +1,11 @@
+## 2.35.28 — ataque à distância do Guardião do Pântano (04/12/2026)
+
+- Integrado o ataque básico Orbe verde: esfera de energia cresce acima do Boss, carrega e dispara um projétil rastreado até a posição do jogador.
+- Alcance de combate e de ataque básico ampliado para 1.500 unidades (15 metros); o ataque usa os atributos de ataque, penetração e velocidade de ataque já definidos no Boss.
+- O ataque corpo a corpo genérico foi desativado somente para este Boss, evitando dano duplicado; os demais monstros e Bosses preservam o fluxo padrão.
+- A habilidade Campo do Pântano agora pode ser iniciada dentro do alcance de 1.500 unidades, mantendo raio de 700, duração e dano por tique existentes.
+- Versão PATCH: 2.35.27 → 2.35.28.
+
 ## 2.35.27 — Renomeia o Guardião e integra a habilidade de área (03/12/2026)
 
 - Altera o nome exibido do Boss para Guardião do Pântano, preservando os IDs internos, o encontro e a localização na ilha isolada ao norte da Nova Ilha.

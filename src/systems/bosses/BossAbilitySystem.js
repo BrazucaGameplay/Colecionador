@@ -9,6 +9,8 @@ export default class BossAbilitySystem {
     for (const entry of this.manager.entries.values()) {
       const boss = entry.entity;
       if (!boss.alive) continue;
+      const basicAttack = boss.definition.basicAttack;
+      if (basicAttack?.kind === 'green-orb' && this.player?.alive) this.updateGreenOrb(boss, basicAttack, now);
       const swampAbility = boss.definition.abilities?.find(item => item.id === 'swamp-field');
       if (swampAbility && this.player?.alive) this.updateSwampField(boss, swampAbility, now);
       const ability = boss.definition.abilities?.find(item => item.id === 'seismic-stun');
@@ -53,6 +55,58 @@ export default class BossAbilitySystem {
       else if (!boss.alive) { state.telegraph?.destroy(); state.telegraph = null; state.castUntil = 0; boss.isCasting = false; }
     }
   }
+  updateGreenOrb(boss, ability, now) {
+    let state = this.states.get(boss.id);
+    if (!state) {
+      state = { cooldownUntil: 0, castUntil: 0, castX: 0, castY: 0, telegraph: null, swampCooldownUntil: 0, areaSprite: null, areaTimer: null };
+      this.states.set(boss.id, state);
+    }
+    if (boss.isStunned?.(now)) {
+      state.orb?.destroy(); state.orb = null;
+      state.castUntil = 0; boss.isCasting = false;
+      return;
+    }
+    if (state.castUntil > 0) {
+      boss.setMoving(false);
+      if (now < state.castUntil) return;
+      state.castUntil = 0; boss.isCasting = false;
+      state.orb?.destroy(); state.orb = null;
+      if (!this.player?.alive) return;
+      const startX = boss.x, startY = boss.y - 42;
+      const targetX = this.player.x, targetY = this.player.y;
+      const projectile = this.scene.add.circle(startX, startY, 13, 0x55e85b, 1)
+        .setStrokeStyle(3, 0xcaff9c, 1).setDepth(1205);
+      const travelMs = Math.max(120, Math.hypot(targetX - startX, targetY - startY) / Math.max(1, ability.projectileSpeed) * 1000);
+      this.scene.tweens.add({
+        targets: projectile, x: targetX, y: targetY, duration: travelMs, ease: 'Linear',
+        onComplete: () => {
+          projectile.destroy();
+          if (!this.player?.alive) return;
+          this.effectRuntime?.applyDamage({
+            source: boss, target: this.player, amount: boss.stats?.attack || 1,
+            penetration: boss.stats?.penetration || 0, now: this.scene?.time?.now ?? now,
+            damageType: 'basic-attack',
+            apply: (amount, penetration) => this.player.takeDamage(amount, this.scene?.time?.now ?? now, penetration)
+          });
+        }
+      });
+      return;
+    }
+    if (now < state.cooldownUntil) return;
+    const dx = this.player.x - boss.x, dy = this.player.y - boss.y;
+    if (dx * dx + dy * dy > ability.range * ability.range) return;
+    const interval = 1000 / Math.max(0.1, Number(boss.effectiveAttackSpeed ?? boss.stats?.attackSpeed) || 1);
+    state.cooldownUntil = now + interval;
+    state.castUntil = now + ability.chargeMs;
+    boss.setFacing?.(dx, dy); boss.isCasting = true; boss.setMoving(false);
+    this.movement.unregisterActor(boss.id);
+    state.orb = this.scene.add.circle(boss.x, boss.y - 42, 5, 0x55e85b, 0.95)
+      .setStrokeStyle(2, 0xcaff9c, 1).setDepth(1205);
+    this.scene.tweens.add({
+      targets: state.orb, radius: 23, scale: 1.25, alpha: 1,
+      duration: ability.chargeMs, ease: 'Sine.easeIn'
+    });
+  }
   updateSwampField(boss, ability, now) {
     let state = this.states.get(boss.id);
     if (!state) {
@@ -95,7 +149,7 @@ export default class BossAbilitySystem {
   destroy() {
     if (this.destroyed) return;
     this.destroyed = true;
-    for (const state of this.states.values()) { state.telegraph?.destroy(); state.areaSprite?.destroy(); state.areaTimer?.remove?.(false); }
+    for (const state of this.states.values()) { state.telegraph?.destroy(); state.orb?.destroy(); state.areaSprite?.destroy(); state.areaTimer?.remove?.(false); }
     this.states.clear(); this.scene = null; this.manager = null; this.player = null; this.movement = null; this.effectRuntime = null;
   }
 }

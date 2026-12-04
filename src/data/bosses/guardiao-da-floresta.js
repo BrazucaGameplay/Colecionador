@@ -10,12 +10,13 @@ const stats = Object.freeze({
   movementSpeed: 1, maxHealth: 400, maxEnergy: 1, healthRegen: 1, energyRegen: 1
 });
 export const GUARDIAO_DA_FLORESTA_BOSS = Object.freeze({
-  id: 'guardiao-da-floresta', category: 'boss', name: 'Guardião do Pântano', unique: true, speed: 60,
+  id: 'guardiao-da-floresta', category: 'boss', name: 'Guardião do Pântano', unique: true, speed: 60, attackRangeMeters: 15,
   bestiary: Object.freeze({ name: 'Guardião do Pântano', description: 'Protetor ancestral da pequena ilha isolada ao norte da Nova Ilha.' }),
   stats, collision: Object.freeze({ radius: 24 }), deathDurationMs: 650,
-  behavior: Object.freeze({ kind: 'basic-melee', attacks: Object.freeze(['basic-attack']) }),
-  abilities: Object.freeze([Object.freeze({ id: 'swamp-field', radius: 700, range: 750, damagePerTick: 3, tickIntervalMs: 1000, durationMs: 8000, cooldownMs: 10000 })]),
-  activity: Object.freeze({ activation: 'within-combat-radius', combatRadius: 750, aiEnabledOutsideCombatRadius: false }),
+  behavior: Object.freeze({ kind: 'basic-ranged', attacks: Object.freeze(['green-orb']) }),
+  basicAttack: Object.freeze({ id: 'green-orb', kind: 'green-orb', range: 1500, chargeMs: 850, projectileSpeed: 700 }),
+  abilities: Object.freeze([Object.freeze({ id: 'swamp-field', radius: 700, range: 1500, damagePerTick: 3, tickIntervalMs: 1000, durationMs: 8000, cooldownMs: 10000 })]),
+  activity: Object.freeze({ activation: 'within-combat-radius', combatRadius: 1500, aiEnabledOutsideCombatRadius: false }),
   animation: Object.freeze({
     directions: 4, directionNames: Object.freeze(['north', 'south', 'east', 'west']),
     frameSize: Object.freeze({ width: 128, height: 128 }),
