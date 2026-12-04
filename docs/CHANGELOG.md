@@ -1,3 +1,11 @@
+## 2.35.51 — Centraliza a Ilha Glacial com pouca margem oceânica (04/12/2026)
+
+- Ajusta o fundo do oceano e os limites da câmera para considerar o centro real da Ilha Glacial (3000, 3000) e o mundo de 6000 × 6000.
+- Mantém margem mínima de 120 unidades ao redor do mundo; amplia somente o eixo necessário para cobrir o viewport no zoom mínimo, com buffer reduzido de 2%.
+- Preserva o terreno WebP original de 1500 × 1500 e o zoom existente; não altera a arquitetura de mundo aberto, chunks ou carregamento de regiões.
+- Invalida o cache de geometria da navegação pela nova versão da configuração.
+- Versão PATCH: 2.35.50 → 2.35.51.
+
 ## 2.35.50 — Amplia a Ilha Glacial para avaliação visual (04/12/2026)
 
 - Amplia o mundo da Ilha Glacial de 4096 × 4096 para 6000 × 6000 unidades.

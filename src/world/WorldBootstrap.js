@@ -34,7 +34,7 @@ export default class WorldBootstrap {
     scene.navigation = new WorldNavigation(scene.worldWidth, scene.worldHeight);
 
     onProgress?.(0.71, 'Montando o terreno da ilha...');
-    createOceanBackground(scene, config.shape || ISLAND_SHAPE);
+    createOceanBackground(scene, config);
     createGround(scene, config);
     scene.islandPortal = createIslandPortal(scene, config);
     onProgress?.(0.76, 'Preparando áreas caminháveis...');
@@ -94,7 +94,7 @@ export default class WorldBootstrap {
   }
 
   updateOceanBounds(viewWidth, viewHeight) {
-    updateOceanBounds(this.scene, viewWidth, viewHeight, this.islandConfig?.shape || ISLAND_SHAPE);
+    updateOceanBounds(this.scene, viewWidth, viewHeight, this.islandConfig);
   }
 
   destroy() {
@@ -179,8 +179,9 @@ async function createIslandWalkableMask(scene, config) {
     scene.walkableGridCacheSaved = cacheId ? await writeWalkableGrid(cacheId, scene.navigation.walkableGrid) : false;
   }
 
-function updateOceanBounds(scene, viewWidth, viewHeight, shape = ISLAND_SHAPE) {
-    scene.oceanBounds = calculateOceanBounds(viewWidth, viewHeight);
+function updateOceanBounds(scene, viewWidth, viewHeight, config = {}) {
+    const shape = config.shape || ISLAND_SHAPE;
+    scene.oceanBounds = calculateOceanBounds(viewWidth, viewHeight, shape, config.oceanBounds ? config.world : null, config.oceanBounds || null);
     if (scene.oceanBackground) {
       scene.oceanBackground
         .setPosition(shape.centerX, shape.centerY)
@@ -188,15 +189,15 @@ function updateOceanBounds(scene, viewWidth, viewHeight, shape = ISLAND_SHAPE) {
     }
   }
 
-function createOceanBackground(scene, shape = ISLAND_SHAPE) {
+function createOceanBackground(scene, config = {}) {
+    const shape = config.shape || ISLAND_SHAPE;
     const texture = scene.textures.get('ocean-pattern');
     if (!texture?.getSourceImage?.()) {
       throw new Error('A textura original do oceano não foi carregada.');
     }
 
-    // O mundo jogável continua em 4096 x 4096. Só a área visual do oceano
-    // é expandida para preencher a proporção do viewport, sem bordas pretas.
-    updateOceanBounds(scene, scene.scale.width, scene.scale.height, shape);
+    // A área visual do oceano acompanha a geometria e as dimensões da ilha ativa.
+    updateOceanBounds(scene, scene.scale.width, scene.scale.height, config);
     scene.oceanBackground = scene.add.tileSprite(
       shape.centerX,
       shape.centerY,

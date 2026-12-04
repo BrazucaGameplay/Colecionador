@@ -3,7 +3,8 @@ export const ISLAND_04_CONFIG = Object.freeze({
   name: 'Ilha Glacial',
   world: Object.freeze({ width: 6000, height: 6000 }),
   shape: Object.freeze({ centerX: 3000, centerY: 3000, coreRadius: 2051, baseRadius: 2889, inset: 47 }),
-  assetVersion: '20261204-island-04-v3',
+  oceanBounds: Object.freeze({ margin: 120, panBufferFactor: 1.02, minZoom: 0.18 }),
+  assetVersion: '20261204-island-04-v4',
   assets: Object.freeze({
     terrain: Object.freeze({
       key: 'island-04-terrain',
