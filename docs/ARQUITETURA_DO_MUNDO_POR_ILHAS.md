@@ -1,7 +1,7 @@
 # Arquitetura do mundo por ilhas
 
 **Projeto:** Conquistador de Waifu's  
-**Status:** quatro ilhas cadastradas e carregadas isoladamente. A Nova Ilha (`island-03`) possui terreno WebP alfa de 3072 × 3072 e spawn central, acessível pelo seletor de destinos no menu; decoração, monstros, áudio regional e interações próprias ainda pendentes. Cordilheira Nefasta integrado com terreno alfa, spawn, portal funcional, estátua interativa de troca de cartas e oito elementos visuais em layout aprovado. Ilha Glacial com terreno 1500 × 1500, mundo 6000 × 6000 e 23 instâncias de dez assets decorativos em posicionamento inicial; revisão visual no Android pendente. Conexões genéricas e validação Android ainda pendentes  
+**Status:** quatro ilhas cadastradas e carregadas isoladamente. A Nova Ilha (`island-03`) possui terreno WebP alfa de 3072 × 3072 e spawn central, acessível pelo seletor de destinos no menu; decoração, monstros, áudio regional e interações próprias ainda pendentes. Cordilheira Nefasta integrado com terreno alfa, spawn, portal funcional, estátua interativa de troca de cartas e oito elementos visuais em layout aprovado. Ilha Glacial com terreno 1500 × 1500, mundo 6000 × 6000 e 23 instâncias de dez assets decorativos em posicionamento inicial; na versão 2.35.57, 22 instâncias tiveram escala visual e colisões duplicadas, exceto a fortaleza; revisão visual no Android pendente. Conexões genéricas e validação Android ainda pendentes  
 **Data:** 01/12/2026  
 **Branch de referência:** main
 

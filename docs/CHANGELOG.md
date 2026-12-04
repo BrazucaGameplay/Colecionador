@@ -1,3 +1,12 @@
+## 2.35.57 — Amplia a escala dos elementos da Ilha Glacial (04/12/2026)
+
+- Confere as 23 instâncias do layout: todas as dez categorias estão exatamente nas quantidades solicitadas; nenhuma instância precisou ser adicionada.
+- Duplica a escala visual dos 22 elementos, mantendo a fortaleza sem alteração.
+- Duplica também os offsets e raios de colisão dos elementos ampliados para acompanhar sua dimensão visual.
+- Invalida a versão de assets/configuração da Ilha Glacial.
+- Mantém coordenadas e quantidades inalteradas.
+- Versão PATCH: 2.35.56 → 2.35.57.
+
 ## 2.35.56 — Posiciona estruturas e decoração inicial da Ilha Glacial (04/12/2026)
 
 - Registra os dez assets finais da Ilha 4 no carregador sob demanda.
