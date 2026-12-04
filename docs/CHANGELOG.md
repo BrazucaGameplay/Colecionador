@@ -1,3 +1,11 @@
+## 2.35.45 — Corrige colisões da Cordilheira Nefasta (04/12/2026)
+
+- Adiciona colisões físicas aos troncos das três árvores secas e à base da estátua.
+- Divide a colisão da caverna em formas compostas que preservam a passagem central.
+- Estende WorldCollisionManager para registrar múltiplas formas por estrutura, mantendo compatibilidade com colisores simples.
+- Mantém a colisão existente da montanha e a aproximação livre do portal de retorno.
+- Versão PATCH: 2.35.44 → 2.35.45.
+
 ## 2.35.44 — Define Tenacidade dos Bosses (04/12/2026)
 
 - Confirma Tenacidade no contrato de status dos Bosses e define 70 pontos para todos os Bosses cadastrados.

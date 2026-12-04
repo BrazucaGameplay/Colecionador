@@ -1,6 +1,7 @@
 /**
  * Converte as áreas físicas declaradas no layout em obstáculos de navegação.
- * A colisão é independente do tamanho visual do PNG.
+ * Uma estrutura pode declarar uma forma simples ou um conjunto de formas
+ * para contornar aberturas, vãos e geometrias compostas.
  */
 export default class WorldCollisionManager {
   constructor(navigation) {
@@ -18,33 +19,42 @@ export default class WorldCollisionManager {
       throw new Error('Colisão duplicada para a estrutura: ' + definition.id);
     }
 
-    const shape = definition.collision;
-    if (!shape) return false;
+    const collision = definition.collision;
+    if (!collision) return false;
+    const shapes = Array.isArray(collision.shapes) ? collision.shapes : [collision];
+    if (!shapes.length) throw new Error('Conjunto de colisões vazio na estrutura: ' + definition.id);
 
-    const x = definition.x + (Number(shape.offsetX) || 0);
-    const y = definition.y + (Number(shape.offsetY) || 0);
-    let registration;
-
-    if (shape.type === 'rectangle') {
-      const halfWidth = Number(shape.halfWidth);
-      const halfHeight = Number(shape.halfHeight);
-      if (!(halfWidth > 0) || !(halfHeight > 0)) {
-        throw new Error('Colisão retangular inválida na estrutura: ' + definition.id);
+    const baseX = definition.x + (Number(collision.offsetX) || 0);
+    const baseY = definition.y + (Number(collision.offsetY) || 0);
+    const normalized = shapes.map((shape, index) => {
+      const x = baseX + (Number(shape.offsetX) || 0);
+      const y = baseY + (Number(shape.offsetY) || 0);
+      if (shape.type === 'rectangle') {
+        const halfWidth = Number(shape.halfWidth);
+        const halfHeight = Number(shape.halfHeight);
+        if (!(halfWidth > 0) || !(halfHeight > 0)) {
+          throw new Error('Colisão retangular inválida na estrutura: ' + definition.id + ' (' + index + ')');
+        }
+        return { id: definition.id, type: 'rectangle', x, y, halfWidth, halfHeight };
       }
-      this.navigation.addRectangleObstacle(x, y, halfWidth, halfHeight);
-      registration = { id: definition.id, type: 'rectangle', x, y, halfWidth, halfHeight };
-    } else {
       const radiusX = Number(shape.radiusX);
       const radiusY = Number(shape.radiusY ?? shape.radiusX);
       if (!(radiusX > 0) || !(radiusY > 0)) {
-        throw new Error('Colisão elíptica inválida na estrutura: ' + definition.id);
+        throw new Error('Colisão elíptica inválida na estrutura: ' + definition.id + ' (' + index + ')');
       }
-      this.navigation.addObstacle(x, y, radiusX, radiusY);
-      registration = { id: definition.id, type: 'ellipse', x, y, radiusX, radiusY };
+      return { id: definition.id, type: 'ellipse', x, y, radiusX, radiusY };
+    });
+
+    for (const shape of normalized) {
+      if (shape.type === 'rectangle') {
+        this.navigation.addRectangleObstacle(shape.x, shape.y, shape.halfWidth, shape.halfHeight);
+      } else {
+        this.navigation.addObstacle(shape.x, shape.y, shape.radiusX, shape.radiusY);
+      }
+      this.registrations.push(shape);
     }
 
     this.registeredIds.add(definition.id);
-    this.registrations.push(registration);
     return true;
   }
 
