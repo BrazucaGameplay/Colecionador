@@ -243,5 +243,5 @@
 
 
 ## Guardião do Pântano — combate à distância
-- Ataque básico Orbe verde implementado por código: carga visual acima do Boss, projétil verde e dano baseado nos atributos existentes.
+- Ataque básico Orbe verde implementado por código: nuvem de energia verde em camadas, com rotação e pulsação durante a carga; o efeito é removido após o disparo, atordoamento, derrota ou encerramento do sistema. Projétil e dano usam os atributos existentes.
 - Alcance de combate/ataque: 1.500 unidades (20 metros). Campo do Pântano: raio de 700 unidades e ativação até 1.500 unidades.

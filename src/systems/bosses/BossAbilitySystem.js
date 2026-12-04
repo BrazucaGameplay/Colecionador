@@ -52,7 +52,7 @@ export default class BossAbilitySystem {
     for (const [id, state] of this.states) {
       const boss = this.manager.entries.get(id)?.entity;
       if (!boss) { state.telegraph?.destroy(); this.states.delete(id); }
-      else if (!boss.alive) { state.telegraph?.destroy(); state.telegraph = null; state.castUntil = 0; boss.isCasting = false; }
+      else if (!boss.alive) { state.telegraph?.destroy(); state.telegraph = null; state.orb?.destroy(); state.orb = null; state.castUntil = 0; boss.isCasting = false; }
     }
   }
   updateGreenOrb(entry, ability, now) {

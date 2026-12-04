@@ -1,3 +1,10 @@
+## 2.35.30 — Anima a carga do Orbe verde e remove o efeito persistente (04/12/2026)
+
+- Substitui a esfera lisa por uma nuvem de energia verde em camadas, com variação de tons, rotação e pulsação durante a preparação do ataque.
+- O efeito de carga é destruído ao disparar, quando o Guardião é atordoado ou derrotado e no encerramento do sistema; não deve permanecer parado no mapa.
+- Mantém alcance, tempo de carga, velocidade do projétil e cálculo de dano.
+- Versão PATCH: 2.35.29 → 2.35.30.
+
 ## 2.35.29 — corrige animação e posição do Orbe verde (04/12/2026)
 
 - O ataque básico agora aciona explicitamente a animação de combate do Guardião no início da preparação.
