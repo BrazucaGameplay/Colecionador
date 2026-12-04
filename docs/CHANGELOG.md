@@ -1,3 +1,12 @@
+## 2.35.59 — Amplia o mar ao norte da Ilha Glacial (04/12/2026)
+
+- Amplia o mundo da Ilha Glacial de 6000 × 6000 para 6000 × 8400, reservando 2400 unidades de oceano acima do terreno.
+- Preserva o terreno original em 6000 × 6000, reposicionado para Y=2400 sem deformação ou recompressão.
+- Move a Dungeon para a faixa oceânica superior, integralmente fora do terreno; reposiciona as demais estruturas e o spawn junto com a ilha.
+- Migra uma única vez as posições salvas antigas da Ilha Glacial, somando 2400 ao eixo Y e preservando o progresso.
+- Atualiza a validação para conferir a faixa oceânica, o terreno, a Dungeon e as posições.
+- Versão PATCH: 2.35.58 → 2.35.59.
+
 ## 2.35.58 — Ajusta a decoração da Ilha Glacial (04/12/2026)
 
 - Remove as duas instâncias de cristal glacial e deixa de carregar seu asset na Ilha 4.

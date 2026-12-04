@@ -79,6 +79,21 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
     if (layout.length !== 27 || assetKeys.size !== expected.size) {
       throw new Error('A Ilha 4 deve possuir 27 instâncias e nove assets decorativos registrados.');
     }
+    const placement = config.terrainPlacement;
+    const dungeon = layout.find(item => item.id === 'island-04-dungeon');
+    if (config.world.width !== 6000 || config.world.height !== 8400 ||
+        placement?.x !== 0 || placement?.y !== 2400 ||
+        placement?.width !== 6000 || placement?.height !== 6000) {
+      throw new Error('A Ilha Glacial deve preservar o terreno 6000 × 6000 em Y=2400 dentro do mundo 6000 × 8400.');
+    }
+    if (!dungeon || !(dungeon.targetHeight > 0) ||
+        dungeon.y > placement.y || dungeon.y - dungeon.targetHeight < 0) {
+      throw new Error('A Dungeon deve caber integralmente no mar ao norte do terreno.');
+    }
+    if (!config.spawn || config.spawn.y < placement.y || config.spawn.y > placement.y + placement.height ||
+        layout.some(item => item.id !== dungeon.id && (item.y < placement.y || item.y > placement.y + placement.height))) {
+      throw new Error('Spawn e demais estruturas devem permanecer sobre a área vertical do terreno glacial.');
+    }
     for (const [key, count] of expected) {
       if (!assetKeys.has(key) || layout.filter(item => item.assetKey === key).length !== count) {
         throw new Error('Quantidade de estruturas inválida na Ilha 4: ' + key);

@@ -69,6 +69,18 @@ export default class Game extends Phaser.Scene {
         console.warn('A posição antiga da Nova Ilha será migrada novamente após uma gravação bem-sucedida.');
       }
     }
+    if ((Number(this.islandCoordinateVersions['island-04']) || 0) < 2) {
+      const positions = { ...(this.savedProgress.islandPositions || {}) };
+      const previousPosition = positions['island-04'];
+      if (previousPosition && Number.isFinite(previousPosition.x) && Number.isFinite(previousPosition.y)) {
+        positions['island-04'] = { ...previousPosition, y: previousPosition.y + 2400 };
+      }
+      this.islandCoordinateVersions['island-04'] = 2;
+      this.savedProgress.islandPositions = positions;
+      if (!this.saveManager.save({ islandPositions: positions, islandCoordinateVersions: this.islandCoordinateVersions })) {
+        console.warn('A posição antiga da Ilha Glacial será migrada novamente após uma gravação bem-sucedida.');
+      }
+    }
     const requestedIslandId = this.savedProgress.currentIslandId || this.registry.get('activeIslandId') || 'island-01';
     this.islandConfig = getIslandDefinition(requestedIslandId) || getIslandDefinition('island-01');
     this.activeIslandId = this.islandConfig.id;
