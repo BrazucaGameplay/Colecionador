@@ -1,3 +1,9 @@
+## 2.35.25 — Reposiciona o Guardião no interior da ilha isolada (03/12/2026)
+
+- Move o ponto de nascimento do Guardião da Floresta de X=1900, Y=750 para X=1900, Y=400, mantendo o alinhamento horizontal e levando-o mais para o interior da área circular.
+- Mantém o encontro exclusivo, o respawn de 10 segundos e os demais parâmetros do Boss.
+- Versão PATCH: 2.35.24 → 2.35.25.
+
 ## 2.35.24 — Integra o Guardião da Floresta na Nova Ilha (03/12/2026)
 
 - Cadastra o Guardião da Floresta como Boss único, com 400 de vida e os demais oito atributos em 1, usando ataque básico.

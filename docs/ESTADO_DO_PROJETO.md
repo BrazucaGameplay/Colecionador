@@ -232,7 +232,7 @@
 
 ## Bosses — estrutura de reutilização (2.24.33)
 
-- **Integrado na versão 2.35.24:** Guardião da Floresta cadastrado em `src/data/bosses/guardiao-da-floresta.js`, com encontro em `src/world/boss-encounters/island-03-forest-guardian.js`. O ponto de nascimento está na ilha isolada ao norte da Nova Ilha (coordenadas configuradas em 1900, 750). Os sprites originais WebP são carregados somente na Ilha 3.
+- **Integrado na versão 2.35.24:** Guardião da Floresta cadastrado em `src/data/bosses/guardiao-da-floresta.js`, com encontro em `src/world/boss-encounters/island-03-forest-guardian.js`. O ponto de nascimento está na ilha isolada ao norte da Nova Ilha (coordenadas configuradas em 1900, 400). Os sprites originais WebP são carregados somente na Ilha 3.
 
 
 - O catálogo global registra a definição do Sentinela Caído separada de suas aparições.
