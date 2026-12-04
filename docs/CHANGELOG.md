@@ -1,3 +1,12 @@
+## 2.35.54 — Amplia e aprimora o protótipo de paredes glaciares (04/12/2026)
+
+- Substitui o L de teste por um recinto quadrado com quatro laterais contínuas, medindo 720 × 720 unidades.
+- Padroniza espessura de 56 unidades e altura visual de 66 unidades em todas as paredes.
+- Melhora a leitura 2.5D com faces frontais extrudadas, juntas de alvenaria, contornos de gelo e detalhes nos tampos.
+- Mantém as colisões alinhadas à planta ortogonal e o protótipo restrito à Ilha Glacial.
+- A avaliação visual, o acesso ao interior e a colisão no Android permanecem pendentes.
+- Versão PATCH: 2.35.53 → 2.35.54.
+
 ## 2.35.53 — Cria protótipo procedural de paredes na Ilha Glacial (04/12/2026)
 
 - Adiciona um renderer procedural de segmentos ortogonais de parede 2.5D, com medidas compartilhadas de espessura e altura.

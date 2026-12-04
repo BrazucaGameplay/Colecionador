@@ -1,15 +1,15 @@
 /**
- * Protótipo procedural de paredes 2.5D para a Ilha Glacial.
- * A planta e as colisões usam coordenadas ortogonais exatas; a elevação é
- * apenas visual, desenhada em faces separadas a partir da mesma geometria.
+ * Renderer procedural 2.5D do protótipo de labirinto glacial.
+ * A planta é ortogonal; todas as faces compartilham espessura e extrusão,
+ * enquanto as colisões permanecem alinhadas à planta do mundo.
  */
 export default class MazeWallRenderer {
-  constructor(scene, { segments, thickness = 42, height = 58, depthManager } = {}) {
+  constructor(scene, { segments, thickness = 56, height = 66, depthManager } = {}) {
     if (!scene?.add?.graphics || !scene?.navigation?.addRectangleObstacle) {
       throw new TypeError('MazeWallRenderer precisa de uma cena com navegação.');
     }
     if (!Array.isArray(segments) || !segments.length) {
-      throw new TypeError('O protótipo precisa de pelo menos um segmento.');
+      throw new TypeError('O protótipo precisa de segmentos de parede.');
     }
     if (!(thickness > 0) || !(height > 0)) {
       throw new TypeError('Dimensões de parede inválidas.');
@@ -18,112 +18,175 @@ export default class MazeWallRenderer {
     this.scene = scene;
     this.graphics = [];
     const half = thickness / 2;
-
-    for (const segment of segments) {
-      const graphics = scene.add.graphics();
-      const anchor = this.drawSegment(graphics, segment, half, height);
-      depthManager?.apply(graphics, anchor, 'structure');
-      if (!depthManager) graphics.setDepth(anchor * 100 + 10);
-      this.graphics.push(graphics);
-
+    const valid = segments.map(segment => {
       if (segment.orientation === 'horizontal') {
-        const length = Math.abs(segment.x2 - segment.x1);
+        if (![segment.x1, segment.x2, segment.y].every(Number.isFinite) || segment.x1 === segment.x2) {
+          throw new TypeError('Segmento horizontal inválido.');
+        }
+        return { ...segment, minX: Math.min(segment.x1, segment.x2), maxX: Math.max(segment.x1, segment.x2) };
+      }
+      if (segment.orientation === 'vertical') {
+        if (![segment.x, segment.y1, segment.y2].every(Number.isFinite) || segment.y1 === segment.y2) {
+          throw new TypeError('Segmento vertical inválido.');
+        }
+        return { ...segment, minY: Math.min(segment.y1, segment.y2), maxY: Math.max(segment.y1, segment.y2) };
+      }
+      throw new Error('Orientação de parede não suportada: ' + segment.orientation);
+    });
+
+    // Faces frontais são desenhadas primeiro; os tampos cobrem as junções
+    // e garantem continuidade visual nos quatro cantos.
+    for (const segment of valid) {
+      const graphics = scene.add.graphics();
+      this.drawFrontFace(graphics, segment, half, height);
+      const anchorY = segment.orientation === 'horizontal'
+        ? segment.y + half + height
+        : segment.maxY + half + height;
+      depthManager?.apply(graphics, anchorY, 'structure');
+      if (!depthManager) graphics.setDepth(anchorY * 100 + 10);
+      this.graphics.push(graphics);
+    }
+    for (const segment of valid) {
+      const graphics = scene.add.graphics();
+      this.drawTop(graphics, segment, half);
+      const anchorY = segment.orientation === 'horizontal'
+        ? segment.y + half + height
+        : segment.maxY + half + height;
+      depthManager?.apply(graphics, anchorY + 1, 'structure');
+      if (!depthManager) graphics.setDepth(anchorY * 100 + 11);
+      this.graphics.push(graphics);
+    }
+
+    for (const segment of valid) {
+      if (segment.orientation === 'horizontal') {
         scene.navigation.addRectangleObstacle(
-          (segment.x1 + segment.x2) / 2,
+          (segment.minX + segment.maxX) / 2,
           segment.y,
-          length / 2 + half,
+          (segment.maxX - segment.minX) / 2 + half,
           half
         );
-      } else if (segment.orientation === 'vertical') {
-        const length = Math.abs(segment.y2 - segment.y1);
+      } else {
         scene.navigation.addRectangleObstacle(
           segment.x,
-          (segment.y1 + segment.y2) / 2,
+          (segment.minY + segment.maxY) / 2,
           half,
-          length / 2 + half
+          (segment.maxY - segment.minY) / 2 + half
         );
-      } else {
-        graphics.destroy();
-        throw new Error('Orientação de parede não suportada: ' + segment.orientation);
       }
     }
   }
 
-  drawSegment(graphics, segment, half, height) {
-    const dark = 0x26384d;
-    const mid = 0x405b73;
-    const ice = 0x9fe7ff;
-    const highlight = 0xe4f8ff;
-    const seam = 0x172a40;
-    let cap;
-    let face;
-    let anchorY;
-    let seamLines = [];
+  drawFrontFace(graphics, segment, half, height) {
+    const sideX = 18;
+    const sideY = height;
+    const dark = 0x14283d;
+    const stone = 0x304a63;
+    const stoneLight = 0x49677f;
+    const seam = 0x1b3045;
 
+    let points;
+    let length;
     if (segment.orientation === 'horizontal') {
-      const left = Math.min(segment.x1, segment.x2) - half;
-      const right = Math.max(segment.x1, segment.x2) + half;
-      const y = segment.y;
-      cap = [
-        { x: left, y: y - half }, { x: right, y: y - half },
-        { x: right, y: y + half }, { x: left, y: y + half }
+      const x1 = segment.minX - half;
+      const x2 = segment.maxX + half;
+      const y = segment.y + half;
+      points = [
+        { x: x1, y }, { x: x2, y },
+        { x: x2 + sideX, y: y + sideY },
+        { x: x1 + sideX, y: y + sideY }
       ];
-      face = [
-        { x: left, y: y + half }, { x: right, y: y + half },
-        { x: right, y: y + half + height }, { x: left, y: y + half + height }
-      ];
-      anchorY = y + half + height;
-      for (let x = left + 64; x < right - 12; x += 64) {
-        seamLines.push([x, y + half + 8, x, y + half + height - 5]);
-      }
+      length = x2 - x1;
     } else {
-      const top = Math.min(segment.y1, segment.y2) - half;
-      const bottom = Math.max(segment.y1, segment.y2) + half;
-      const x = segment.x;
-      cap = [
-        { x: x - half, y: top }, { x: x + half, y: top },
-        { x: x + half, y: bottom }, { x: x - half, y: bottom }
+      const x = segment.x + half;
+      const y1 = segment.minY - half;
+      const y2 = segment.maxY + half;
+      points = [
+        { x, y: y1 }, { x: x + sideX, y: y1 + sideY },
+        { x: x + sideX, y: y2 + sideY }, { x, y: y2 }
       ];
-      face = [
-        { x: x + half, y: top }, { x: x + half + height, y: top },
-        { x: x + half + height, y: bottom }, { x: x + half, y: bottom }
-      ];
-      anchorY = bottom + height;
-      for (let y = top + 64; y < bottom - 12; y += 64) {
-        seamLines.push([x + half + 8, y, x + half + height - 5, y]);
-      }
+      length = y2 - y1;
     }
 
     graphics.fillStyle(dark, 1);
-    graphics.fillPoints(face, true);
-    graphics.lineStyle(3, seam, 0.9);
-    graphics.strokePoints(face, true);
-
-    graphics.fillStyle(mid, 1);
-    graphics.fillPoints(cap, true);
-    graphics.lineStyle(3, ice, 1);
-    graphics.strokePoints(cap, true);
-
-    graphics.lineStyle(2, highlight, 0.85);
+    graphics.fillPoints(points, true);
+    graphics.lineStyle(3, seam, 1);
+    graphics.strokePoints(points, true);
+    graphics.lineStyle(2, stoneLight, 0.8);
     if (segment.orientation === 'horizontal') {
-      graphics.lineBetween(
-        Math.min(segment.x1, segment.x2) - half + 5,
-        segment.y - half + 4,
-        Math.max(segment.x1, segment.x2) + half - 5,
-        segment.y - half + 4
-      );
+      graphics.lineBetween(points[3].x + 3, points[3].y - 4, points[2].x - 3, points[2].y - 4);
     } else {
-      graphics.lineBetween(
-        segment.x - half + 4,
-        Math.min(segment.y1, segment.y2) - half + 5,
-        segment.x - half + 4,
-        Math.max(segment.y1, segment.y2) + half - 5
-      );
+      graphics.lineBetween(points[1].x - 4, points[1].y + 3, points[2].x - 4, points[2].y - 3);
     }
 
-    graphics.lineStyle(2, seam, 0.8);
-    for (const [x1, y1, x2, y2] of seamLines) graphics.lineBetween(x1, y1, x2, y2);
-    return anchorY;
+    graphics.lineStyle(2, seam, 0.9);
+    const count = Math.max(1, Math.floor(length / 92));
+    for (let i = 1; i < count; i++) {
+      const ratio = i / count;
+      if (segment.orientation === 'horizontal') {
+        const x = points[0].x + (points[1].x - points[0].x) * ratio;
+        graphics.lineBetween(x, points[0].y + 7, x + sideX * ratio, points[3].y - 5);
+      } else {
+        const y = points[0].y + (points[3].y - points[0].y) * ratio;
+        graphics.lineBetween(points[0].x + 7, y, points[1].x - 5, y + sideY * ratio);
+      }
+    }
+    graphics.lineStyle(1, stone, 0.75);
+    if (segment.orientation === 'horizontal') {
+      graphics.lineBetween(points[3].x + 5, points[3].y - 12, points[2].x - 5, points[2].y - 12);
+    } else {
+      graphics.lineBetween(points[1].x - 12, points[1].y + 5, points[2].x - 12, points[2].y - 5);
+    }
+  }
+
+  drawTop(graphics, segment, half) {
+    const base = 0x426985;
+    const ice = 0x9fe8ff;
+    const pale = 0xe5faff;
+    const shadow = 0x27465f;
+    let points;
+    let length;
+    if (segment.orientation === 'horizontal') {
+      const left = segment.minX - half;
+      const right = segment.maxX + half;
+      const y = segment.y;
+      points = [
+        { x: left, y: y - half }, { x: right, y: y - half },
+        { x: right + 18, y: y + half }, { x: left + 18, y: y + half }
+      ];
+      length = right - left;
+    } else {
+      const top = segment.minY - half;
+      const bottom = segment.maxY + half;
+      const x = segment.x;
+      points = [
+        { x: x - half, y: top }, { x: x + half, y: top },
+        { x: x + half + 18, y: bottom + 66 }, { x: x - half + 18, y: bottom + 66 }
+      ];
+      length = bottom - top;
+    }
+
+    graphics.fillStyle(base, 1);
+    graphics.fillPoints(points, true);
+    graphics.lineStyle(4, ice, 1);
+    graphics.strokePoints(points, true);
+    graphics.lineStyle(2, pale, 0.95);
+    graphics.lineBetween(points[0].x + 5, points[0].y + 5, points[1].x - 5, points[1].y + 5);
+    graphics.lineStyle(2, shadow, 0.9);
+    graphics.lineBetween(points[3].x + 4, points[3].y - 4, points[2].x - 4, points[2].y - 4);
+
+    const count = Math.max(1, Math.floor(length / 92));
+    graphics.lineStyle(2, shadow, 0.7);
+    for (let i = 1; i < count; i++) {
+      const ratio = i / count;
+      const x = points[0].x + (points[1].x - points[0].x) * ratio;
+      const y = points[0].y + (points[1].y - points[0].y) * ratio;
+      graphics.lineBetween(x, y + 5, x + 3, y + 18);
+    }
+    graphics.lineStyle(2, pale, 0.8);
+    for (let i = 0; i < count; i++) {
+      const x = points[0].x + 12 + i * 92;
+      graphics.lineBetween(x, points[0].y + 3, x + 8, points[0].y + 8);
+    }
   }
 
   destroy() {
