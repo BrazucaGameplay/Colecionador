@@ -17,15 +17,5 @@ export const ISLAND_04_CONFIG = Object.freeze({
   validatedTreeIds: Object.freeze([]),
   treeTextureKeys: Object.freeze([]),
   spawnZones: Object.freeze([]),
-  mazePrototype: Object.freeze({
-    thickness: 56,
-    height: 66,
-    segments: Object.freeze([
-      Object.freeze({ id: 'glacial-maze-north-wall', orientation: 'horizontal', x1: 3240, y: 3140, x2: 3960 }),
-      Object.freeze({ id: 'glacial-maze-east-wall', orientation: 'vertical', x: 3960, y1: 3140, y2: 3860 }),
-      Object.freeze({ id: 'glacial-maze-south-wall', orientation: 'horizontal', x1: 3240, y: 3860, x2: 3960 }),
-      Object.freeze({ id: 'glacial-maze-west-wall', orientation: 'vertical', x: 3240, y1: 3140, y2: 3860 })
-    ])
-  }),
   spawn: Object.freeze({ x: 3000, y: 3000 })
 });

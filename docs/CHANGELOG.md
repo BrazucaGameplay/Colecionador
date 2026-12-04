@@ -1,3 +1,10 @@
+## 2.35.55 — Remove o esboço de dungeon da Ilha 4 (04/12/2026)
+
+- Remove o recinto de quatro paredes que servia como esboço visual na Ilha Glacial (Ilha 4).
+- Exclui o renderer exclusivo do protótipo e remove sua inicialização, limpeza e configuração da ilha.
+- Preserva o terreno, o oceano, as dimensões do mundo, o spawn, a navegação geral e as demais estruturas da Ilha 4.
+- Versão PATCH: 2.35.54 → 2.35.55.
+
 ## 2.35.54 — Amplia e aprimora o protótipo de paredes glaciares (04/12/2026)
 
 - Substitui o L de teste por um recinto quadrado com quatro laterais contínuas, medindo 720 × 720 unidades.
