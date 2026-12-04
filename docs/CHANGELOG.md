@@ -1,3 +1,11 @@
+## 2.35.58 — Ajusta a decoração da Ilha Glacial (04/12/2026)
+
+- Remove as duas instâncias de cristal glacial e deixa de carregar seu asset na Ilha 4.
+- Adiciona duas instâncias de tronco nevado, duas de rocha com neve e duas de arbusto seco.
+- Atualiza o layout para 27 instâncias e o validador para conferir as novas quantidades e nove assets registrados.
+- Preserva as escalas da versão anterior, a fortaleza, o terreno, o oceano e o spawn.
+- Versão PATCH: 2.35.57 → 2.35.58.
+
 ## 2.35.57 — Amplia a escala dos elementos da Ilha Glacial (04/12/2026)
 
 - Confere as 23 instâncias do layout: todas as dez categorias estão exatamente nas quantidades solicitadas; nenhuma instância precisou ser adicionada.
