@@ -1,3 +1,10 @@
+## 2.35.33 — Posiciona instruções acima da arte dos portais (04/12/2026)
+
+- Corrige o posicionamento das legendas dos portais ilustrados: título, marcador e instrução passam a ficar acima do topo real da imagem, considerando sua altura renderizada e escala.
+- Mantém sem alteração a posição já correta da identificação da Árvore Ancestral.
+- Preserva as áreas de toque e o fluxo de viagem.
+- Versão PATCH: 2.35.32 → 2.35.33.
+
 ## 2.35.32 — Identifica portais e viagens com instrução explícita (04/12/2026)
 
 - Exibe sobre os pontos de viagem o rótulo permanente “PORTAL” e a instrução “TOQUE PARA VIAJAR”, acompanhando a posição do objeto no mundo.

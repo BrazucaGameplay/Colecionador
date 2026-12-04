@@ -13,15 +13,22 @@ export function createIslandPortal(scene, config) {
   }
 
   const hasPortalAsset = Boolean(asset?.key);
-  const labelOffset = Number(definition.discoveryLabelOffsetY) || (hasPortalAsset ? 330 : 590);
   const container = scene.add.container(definition.x, definition.y)
     .setDepth(definition.y * 100 + 10);
+  let portalImageHeight = 0;
 
   if (hasPortalAsset) {
-    container.add(scene.add.image(0, 0, asset.key)
+    const portalImage = scene.add.image(0, 0, asset.key)
       .setOrigin(0.5, 1)
-      .setScale(Number(definition.visualScale) || 0.55));
+      .setScale(Number(definition.visualScale) || 0.55);
+    portalImageHeight = portalImage.displayHeight;
+    container.add(portalImage);
   }
+
+  // Portais ilustrados recebem o texto acima do topo real da imagem, considerando
+  // o tamanho final após escala. O acesso da Árvore Ancestral mantém sua posição aprovada.
+  const labelOffset = Number(definition.discoveryLabelOffsetY) ||
+    (hasPortalAsset ? portalImageHeight + 70 : 590);
 
   const title = hasPortalAsset
     ? 'PORTAL'
