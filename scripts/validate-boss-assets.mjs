@@ -35,6 +35,12 @@ for (const [state, frames] of [['run', 8], ['combat', 16]]) {
   }
 }
 const guardian = GUARDIAO_DA_FLORESTA_BOSS;
+const guardianCardPath = base + guardian.bestiary.cardAsset;
+const guardianCard = await readFile(guardianCardPath);
+if (guardianCard.toString('ascii', 0, 4) !== 'RIFF' || guardianCard.toString('ascii', 8, 12) !== 'WEBP') {
+  throw new Error('Carta do Guardião do Pântano precisa ser um WebP válido: ' + guardianCardPath);
+}
+if (guardianCard.length > 1024 * 1024) throw new Error('Carta do Guardião do Pântano excede 1 MiB: ' + guardianCardPath);
 const guardianIdlePath = base + guardian.assets.idle.south.path;
 const guardianIdle = webpInfo(await readFile(guardianIdlePath), guardianIdlePath);
 if (guardianIdle.width !== 128 || guardianIdle.height !== 128) throw new Error('Idle do Guardião deve medir 128 × 128.');

@@ -1,3 +1,10 @@
+## 2.35.41 — Integra a carta do Guardião do Pântano ao Bestiário (04/12/2026)
+
+- Vincula a carta WebP já adicionada ao registro existente do Guardião do Pântano.
+- Acrescenta descrição enciclopédica do Boss e do efeito de sua habilidade, sem expor valores de combate.
+- Amplia a validação de assets de Boss para conferir a presença e o formato WebP da carta.
+- Versão PATCH: 2.35.40 → 2.35.41.
+
 ## 2.35.40 — Renomeia a segunda ilha para Cordilheira Nefasta (04/12/2026)
 
 - Atualiza o nome e a descrição da ilha `island-02` para Cordilheira Nefasta.
