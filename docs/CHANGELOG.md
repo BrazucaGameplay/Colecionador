@@ -1,3 +1,11 @@
+## 2.35.38 — Simplifica os controles da oferenda (04/12/2026)
+
+- Remove o título e a linha de progresso da tela de seleção para liberar espaço para a galeria.
+- Remove o botão VOLTAR interno e reutiliza o botão padrão de retorno do painel; durante a seleção, ele retorna à tela da estátua e, fora dela, volta ao menu.
+- Mantém somente o botão CONFIRMAR na área de ações, com a quantidade selecionada exibida dentro da arte do botão.
+- A galeria passa a ocupar o espaço livre até o rodapé reservado, sem sobreposição com o botão.
+- Versão PATCH: 2.35.37 → 2.35.38.
+
 ## 2.35.37 — Corrige a área de toque dos botões da oferenda (04/12/2026)
 
 - A galeria da seleção passa a respeitar uma linha própria limitada, sem avançar sobre os controles inferiores.

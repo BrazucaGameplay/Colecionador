@@ -84,18 +84,17 @@
   z-index: 4;
   inset: -1% -2%;
   display: grid;
-  grid-template-rows: min-content min-content minmax(0, 1fr) minmax(52px, auto);
+  grid-template-rows: minmax(0, 1fr) auto;
   gap: 8px;
   min-width: 0;
   min-height: 0;
-  padding: 12px 8px 8px;
+  padding: 8px 8px 4px;
   box-sizing: border-box;
-  border: 1px solid rgba(245,213,138,.5);
-  border-radius: 12px;
-  background: linear-gradient(180deg, rgba(52,8,8,.98), rgba(24,5,8,.99));
-  box-shadow: 0 0 24px rgba(0,0,0,.65), inset 0 0 18px rgba(165,79,28,.18);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
-.html-game-ui__statue-exchange-jail-title { text-align: center; }
 .html-game-ui__statue-exchange-gallery {
   position: relative;
   width: 100%;
@@ -172,30 +171,34 @@
 }
 .html-game-ui__statue-exchange-jail-actions {
   position: relative;
-  z-index: 6;
+  z-index: 3;
   display: flex;
   align-items: center;
-  gap: clamp(8px, 2vw, 14px);
   justify-content: center;
+  width: 100%;
   min-width: 0;
-  min-height: 52px;
-  padding: 2px 3px 0;
-  background: linear-gradient(180deg, rgba(35,7,8,.94), rgba(24,5,8,.99));
+  min-height: 48px;
+  padding: 0;
+  background: transparent;
   pointer-events: auto;
 }
 .html-game-ui__statue-exchange-jail-actions .html-game-ui__statue-exchange-action {
   position: relative;
   z-index: 1;
-  width: min(50%, 190px);
-  height: 48px;
+  width: min(76%, 260px);
+  height: 52px;
   min-width: 0;
-  min-height: 44px;
-  flex: 1 1 0;
-  padding: 0 5px;
+  min-height: 48px;
+  padding: 0 8px;
   color: #FFE4A8;
-  font: 700 clamp(10px, 2.7vw, 14px)/1.05 "Almendra", Georgia, serif;
+  font: 700 clamp(11px, 3vw, 15px)/1.05 "Almendra", Georgia, serif;
   text-shadow: 0 1px 3px #35100b, 0 0 6px #35100b;
   touch-action: manipulation;
+}
+.html-game-ui__statue-exchange-confirm-label {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
 }
 .html-game-ui__statue-exchange-jail-actions .html-game-ui__statue-exchange-action:active:not(:disabled) {
   filter: brightness(1.25);
@@ -213,7 +216,7 @@
     grid-template-columns: repeat(auto-fit, minmax(78px, 78px));
   }
   .html-game-ui__statue-exchange-gallery .html-game-ui__card-tile { width: 78px; }
-  .html-game-ui__statue-exchange-jail { grid-template-rows: min-content min-content minmax(0, 1fr) minmax(50px, auto); gap: 6px; }
+  .html-game-ui__statue-exchange-jail { grid-template-rows: minmax(0, 1fr) auto; gap: 6px; }
   .html-game-ui__statue-exchange-jail-actions { min-height: 50px; }
-  .html-game-ui__statue-exchange-jail-actions .html-game-ui__statue-exchange-action { height: 46px; min-height: 44px; }
+  .html-game-ui__statue-exchange-jail-actions .html-game-ui__statue-exchange-action { height: 48px; min-height: 44px; }
 }

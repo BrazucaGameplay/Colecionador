@@ -63,6 +63,7 @@ const definitions = {
     className: 'html-game-ui__panel--vertical html-game-ui__panel--statue-exchange',
     frameAsset: asset('assets/ui/panels/Painel_1440x2160.webp'),
     closeable: true,
+    backable: true,
     contentInsets: '15% 10% 16%'
   }
 };

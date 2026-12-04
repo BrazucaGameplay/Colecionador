@@ -1111,6 +1111,14 @@ export default class HtmlPanel {
   }
 
   handleBack() {
+    if (this.key === 'statue-exchange') {
+      if (this.statueExchangePanel && !this.statueExchangePanel.jailView.hidden) {
+        this.statueExchangePanel.closeJail();
+        return;
+      }
+      this.owner.goBackPanel();
+      return;
+    }
     if (this.key === 'house' && (this.houseMode === 'intimacy' || this.houseMode === 'intimacy-info')) { this.houseMode = 'actions'; this.renderHouse(); this.updateBackButton(); return; }
     if (this.key === 'house' && this.houseMode !== 'slots') {
       this.houseMode = 'slots'; this.houseSelectionSlot = null; this.houseMoveSource = null; this.houseActionSlot = null;
@@ -1168,6 +1176,8 @@ export default class HtmlPanel {
       } else {
         label = 'Voltar às categorias';
       }
+    } else if (this.key === 'statue-exchange') {
+      label = this.statueExchangePanel && !this.statueExchangePanel.jailView.hidden ? 'Voltar à estátua' : 'Voltar ao menu';
     } else if (this.key === 'house' && this.houseMode !== 'slots') {
       label = 'Voltar aos espaços da Casa';
     } else if (this.key === 'profile' && this.page === 0) {

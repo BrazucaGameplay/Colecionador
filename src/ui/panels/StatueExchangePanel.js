@@ -45,37 +45,31 @@ export default class StatueExchangePanel {
 
     this.jailView = element('section', 'html-game-ui__statue-exchange-jail');
     this.jailView.hidden = true;
-    this.jailTitle = element('h2', 'html-game-ui__statue-exchange-jail-title', 'JAULA · SELECIONE AS CARTAS');
-    this.jailCount = element('p', 'html-game-ui__statue-exchange-jail-count');
     this.galleryHost = element('div', 'html-game-ui__statue-exchange-gallery');
     this.jailActions = element('div', 'html-game-ui__statue-exchange-jail-actions');
-    this.cancelButton = this.createActionButton('VOLTAR', 'botao_sem_ornamento_central_300x100.webp', () => this.closeJail());
-    this.confirmJailButton = this.createActionButton('CONFIRMAR OFERENDA', 'botao_sem_ornamento_central_400x100.webp', () => this.confirmOffering(), true);
-    this.jailActions.append(this.cancelButton, this.confirmJailButton);
-    this.jailView.append(this.jailTitle, this.jailCount, this.galleryHost, this.jailActions);
+    this.confirmJailButton = element('button', 'html-game-ui__button html-game-ui__statue-exchange-action is-primary');
+    this.confirmJailButton.type = 'button';
+    this.confirmJailButton.setAttribute('aria-label', 'Confirmar oferenda');
+    const confirmArt = element('img');
+    confirmArt.src = getAssetUrl('assets/ui/buttons/botao_sem_ornamento_central_400x100.webp');
+    confirmArt.alt = '';
+    confirmArt.draggable = false;
+    this.confirmJailButton.append(confirmArt);
+    this.confirmLabel = element('span', 'html-game-ui__statue-exchange-confirm-label', 'CONFIRMAR · 0');
+    this.confirmJailButton.append(this.confirmLabel);
+    this.confirmJailButton.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopPropagation();
+      this.confirmOffering();
+    });
+    this.jailActions.append(this.confirmJailButton);
+    this.jailView.append(this.galleryHost, this.jailActions);
 
     this.root.append(this.mainView, this.jailView);
     this.host.append(this.root);
     this.refresh();
   }
 
-  createActionButton(label, image, onClick, primary = false) {
-    const button = element('button', 'html-game-ui__button html-game-ui__statue-exchange-action' +
-      (primary ? ' is-primary' : ''), label);
-    button.type = 'button';
-    button.setAttribute('aria-label', label);
-    const art = element('img');
-    art.src = getAssetUrl('assets/ui/buttons/' + image);
-    art.alt = '';
-    art.draggable = false;
-    button.prepend(art);
-    button.addEventListener('click', event => {
-      event.preventDefault();
-      event.stopPropagation();
-      onClick?.();
-    });
-    return button;
-  }
 
   getCollectionEntries() {
     const collection = Array.isArray(this.game?.waifuCollection) ? this.game.waifuCollection : [];
@@ -131,7 +125,8 @@ export default class StatueExchangePanel {
 
   refreshJailCount() {
     const state = this.game?.getStatueExchangeState?.() || { remainingCards: 0 };
-    this.jailCount.textContent = 'Selecionadas: ' + this.jailSelectedIds.size + ' · Progresso atual: ' + state.offeredCount + ' / ' + state.requiredCards;
+    this.confirmLabel.textContent = 'CONFIRMAR · ' + this.jailSelectedIds.size;
+    this.confirmJailButton.setAttribute('aria-label', 'Confirmar oferenda de ' + this.jailSelectedIds.size + ' cartas');
     this.confirmJailButton.disabled = this.pending || this.jailSelectedIds.size < 1;
   }
 
