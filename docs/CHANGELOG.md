@@ -1,3 +1,12 @@
+## 2.35.53 — Cria protótipo procedural de paredes na Ilha Glacial (04/12/2026)
+
+- Adiciona um renderer procedural de segmentos ortogonais de parede 2.5D, com medidas compartilhadas de espessura e altura.
+- Exibe dois segmentos conectados em L na Ilha Glacial, com faces de pedra, topo de gelo e pontos de encaixe coincidentes.
+- Registra as áreas físicas dos segmentos na navegação para bloquear a passagem; a grade de bloqueio é consolidada junto às demais estruturas da ilha.
+- Mantém o protótipo isolado na configuração da Ilha Glacial, sem alterar terreno, spawn ou outras ilhas.
+- A aparência ainda é geométrica e inicial; acabamento, variedade de peças e validação visual no Android permanecem pendentes.
+- Versão PATCH: 2.35.52 → 2.35.53.
+
 ## 2.35.52 — Aumenta a margem oceânica da Ilha Glacial (04/12/2026)
 
 - Aumenta a margem configurada do oceano de 120 para 240 unidades por lado (+120 unidades).

@@ -1,3 +1,4 @@
+import MazeWallRenderer from './MazeWallRenderer.js';
 import WorldNavigation from './WorldNavigation.js';
 import WorldDepthManager from './WorldDepthManager.js';
 import WorldCollisionManager from './WorldCollisionManager.js';
@@ -78,6 +79,13 @@ export default class WorldBootstrap {
       }
     }
 
+    if (config.mazePrototype?.segments?.length) {
+      scene.mazePrototypeRenderer = new MazeWallRenderer(scene, {
+        ...config.mazePrototype,
+        depthManager: scene.depthManager
+      });
+    }
+
     // Troncos são estáticos: consolida a grade de bloqueio uma única vez após registrá-los.
     scene.navigation.rebuildBlockedGrid();
     onProgress?.(0.96, 'Finalizando colisões e navegação...');
@@ -100,6 +108,8 @@ export default class WorldBootstrap {
   destroy() {
     const scene = this.scene;
     if (!scene) return;
+    scene.mazePrototypeRenderer?.destroy();
+    scene.mazePrototypeRenderer = null;
     scene.worldObjectManager?.destroy();
     scene.collisionManager?.destroy();
     scene.worldObjects = [];
