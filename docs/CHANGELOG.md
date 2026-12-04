@@ -1,3 +1,11 @@
+## 2.35.35 — Simplifica o painel da estátua (04/12/2026)
+
+- Remove a faixa “Recompensa por ciclo” e o aviso sobre repetir a oferenda.
+- Reorganiza a composição, amplia a carta de Hécathria e dá mais destaque ao progresso e à ação principal.
+- Substitui o botão vermelho personalizado por apresentação tipográfica discreta, alinhada ao padrão sem caixas externas dos botões da interface.
+- Mantém intactos seleção, consumo de cartas, persistência e recompensa.
+- Versão PATCH: 2.35.34 → 2.35.35.
+
 ## 2.35.34 — Identifica a estátua da Ilha 2 (04/12/2026)
 
 - Exibe somente o texto “Estátua selada” centralizado acima da estátua do Pântano das Brumas.

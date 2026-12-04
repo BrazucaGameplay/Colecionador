@@ -28,8 +28,6 @@ export default class StatueExchangePanel {
 
     this.description = element('p', 'html-game-ui__statue-exchange-description',
       'Entregue 20 cartas da coleção e liberte a guardiã.');
-    this.rewardText = element('p', 'html-game-ui__statue-exchange-reward-text',
-      'RECOMPENSA POR CICLO  ·  1 HÉCATHRIA');
     this.progress = element('p', 'html-game-ui__statue-exchange-progress');
 
     this.addButton = element('button', 'html-game-ui__statue-exchange-button', 'ADICIONAR CARTAS');
@@ -41,11 +39,9 @@ export default class StatueExchangePanel {
       this.openJail();
     });
 
-    this.status = element('p', 'html-game-ui__statue-exchange-status',
-      'Você pode repetir a oferenda quantas vezes quiser.');
 
-    this.mainView.append(this.title, this.reward, this.description, this.rewardText,
-      this.progress, this.addButton, this.status);
+    this.mainView.append(this.title, this.reward, this.description,
+      this.progress, this.addButton);
 
     this.jailView = element('section', 'html-game-ui__statue-exchange-jail');
     this.jailView.hidden = true;
@@ -133,16 +129,16 @@ export default class StatueExchangePanel {
       this.jailSelectedIds.clear();
       this.closeJail();
       if (result.rewarded && result.acquisition) {
-        this.status.textContent = 'Hécathria foi adicionada à coleção. Uma nova oferenda já está disponível.';
+        this.description.textContent = 'Hécathria foi adicionada à coleção.';
       } else {
-        this.status.textContent = 'Cartas entregues e progresso salvo. Continue até completar 20.';
+        this.description.textContent = 'Oferenda registrada. Continue até completar 20 cartas.';
       }
     } else if (result?.reason === 'save-failed') {
-      this.status.textContent = 'Não foi possível salvar. Nenhuma carta foi consumida.';
+      this.description.textContent = 'Não foi possível salvar. Nenhuma carta foi consumida.';
     } else if (result?.reason === 'invalid-selection') {
-      this.status.textContent = 'A seleção mudou. Abra a jaula e escolha as cartas novamente.';
+      this.description.textContent = 'A seleção mudou. Escolha as cartas novamente.';
     } else {
-      this.status.textContent = 'A oferenda não está disponível no momento.';
+      this.description.textContent = 'A oferenda não está disponível no momento.';
     }
     this.pending = false;
     this.refresh();
