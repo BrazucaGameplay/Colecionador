@@ -10,11 +10,11 @@ const stats = Object.freeze({
   movementSpeed: 1, maxHealth: 400, maxEnergy: 1, healthRegen: 1, energyRegen: 1
 });
 export const GUARDIAO_DA_FLORESTA_BOSS = Object.freeze({
-  id: 'guardiao-da-floresta', category: 'boss', name: 'Guardião da Floresta', unique: true, speed: 60,
-  bestiary: Object.freeze({ name: 'Guardião da Floresta', description: 'Protetor ancestral da pequena ilha isolada ao norte da Nova Ilha.' }),
+  id: 'guardiao-da-floresta', category: 'boss', name: 'Guardião do Pântano', unique: true, speed: 60,
+  bestiary: Object.freeze({ name: 'Guardião do Pântano', description: 'Protetor ancestral da pequena ilha isolada ao norte da Nova Ilha.' }),
   stats, collision: Object.freeze({ radius: 24 }), deathDurationMs: 650,
   behavior: Object.freeze({ kind: 'basic-melee', attacks: Object.freeze(['basic-attack']) }),
-  abilities: Object.freeze([]),
+  abilities: Object.freeze([Object.freeze({ id: 'swamp-field', radius: 700, range: 750, damagePerTick: 3, tickIntervalMs: 1000, durationMs: 8000, cooldownMs: 10000 })]),
   activity: Object.freeze({ activation: 'within-combat-radius', combatRadius: 750, aiEnabledOutsideCombatRadius: false }),
   animation: Object.freeze({
     directions: 4, directionNames: Object.freeze(['north', 'south', 'east', 'west']),

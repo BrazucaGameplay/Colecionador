@@ -1,3 +1,11 @@
+## 2.35.27 — Renomeia o Guardião e integra a habilidade de área (03/12/2026)
+
+- Altera o nome exibido do Boss para Guardião do Pântano, preservando os IDs internos, o encontro e a localização na ilha isolada ao norte da Nova Ilha.
+- Integra a habilidade de campo de pântano com os 19 quadros PNG originais, mantendo a numeração e os arquivos sem conversão.
+- O campo cobre raio de 700 unidades e aplica 3 de dano por segundo durante 8 segundos; a recarga é de 10 segundos.
+- Atualiza o preload e o validador para exigir os 19 quadros e dimensões consistentes.
+- Versão PATCH: 2.35.26 → 2.35.27.
+
 ## 2.35.26 — Prepara pastas para as habilidades do Guardião da Floresta (03/12/2026)
 
 - Cria diretórios separados para receber as animações finais das duas habilidades do Guardião da Floresta.

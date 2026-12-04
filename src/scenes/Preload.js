@@ -48,6 +48,9 @@ export default class Preload extends Phaser.Scene{
    });
    this.load.once(Phaser.Loader.Events.COMPLETE,resolve);
    for(const [key,url] of WORLD_ASSETS)this.load.image(key,import.meta.env.BASE_URL+url+'?v=20261126-ocean-seamless-512-v36');
+   for (const frame of ['004', '005', '006', '007', '008', '012', '014', '015', '016', '017', '020', '021', '022', '023', '025', '027', '028', '030', '031']) {
+    this.load.image('boss-guardiao-pantano-field-' + frame, import.meta.env.BASE_URL + 'assets/bosses/guardiao-da-floresta/skills/habilidade-01/frame_' + frame + '.png?v=2.35.27');
+   }
    for(let frame=0;frame<25;frame++){
     const index=String(frame).padStart(3,'0');
     this.load.image('hecathria-decree-vfx-'+index,import.meta.env.BASE_URL+'assets/effects/waifus/hecathria/decreto-da-ruina/frame_'+index+'.png?v=2.34.28');

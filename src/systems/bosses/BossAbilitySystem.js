@@ -5,10 +5,14 @@ export default class BossAbilitySystem {
     this.states = new Map(); this.destroyed = false;
   }
   update(now) {
-    if (this.destroyed || !this.player?.alive) return;
+    if (this.destroyed) return;
     for (const entry of this.manager.entries.values()) {
-      const boss = entry.entity, ability = boss.definition.abilities?.find(item => item.id === 'seismic-stun');
-      if (!boss.alive || !ability) continue;
+      const boss = entry.entity;
+      if (!boss.alive) continue;
+      const swampAbility = boss.definition.abilities?.find(item => item.id === 'swamp-field');
+      if (swampAbility && this.player?.alive) this.updateSwampField(boss, swampAbility, now);
+      const ability = boss.definition.abilities?.find(item => item.id === 'seismic-stun');
+      if (!ability || !this.player?.alive) continue;
       let state = this.states.get(boss.id);
       if (!state) { state = { cooldownUntil: 0, castUntil: 0, castX: 0, castY: 0, telegraph: null }; this.states.set(boss.id, state); }
       if (boss.isStunned?.(now)) {
@@ -49,10 +53,49 @@ export default class BossAbilitySystem {
       else if (!boss.alive) { state.telegraph?.destroy(); state.telegraph = null; state.castUntil = 0; boss.isCasting = false; }
     }
   }
+  updateSwampField(boss, ability, now) {
+    let state = this.states.get(boss.id);
+    if (!state) {
+      state = { cooldownUntil: 0, castUntil: 0, castX: 0, castY: 0, telegraph: null, swampCooldownUntil: 0, areaSprite: null, areaTimer: null };
+      this.states.set(boss.id, state);
+    }
+    if (now < state.swampCooldownUntil) return;
+    const dx = this.player.x - boss.x, dy = this.player.y - boss.y;
+    if (dx * dx + dy * dy > ability.range * ability.range) return;
+    state.swampCooldownUntil = now + ability.cooldownMs;
+    const centerX = boss.x, centerY = boss.y;
+    const animationKey = 'boss-guardiao-pantano-swamp-field';
+    if (!this.scene.anims.exists(animationKey)) {
+      const frames = [{ key: 'boss-guardiao-pantano-field-004' }, { key: 'boss-guardiao-pantano-field-005' }, { key: 'boss-guardiao-pantano-field-006' }, { key: 'boss-guardiao-pantano-field-007' }, { key: 'boss-guardiao-pantano-field-008' }, { key: 'boss-guardiao-pantano-field-012' }, { key: 'boss-guardiao-pantano-field-014' }, { key: 'boss-guardiao-pantano-field-015' }, { key: 'boss-guardiao-pantano-field-016' }, { key: 'boss-guardiao-pantano-field-017' }, { key: 'boss-guardiao-pantano-field-020' }, { key: 'boss-guardiao-pantano-field-021' }, { key: 'boss-guardiao-pantano-field-022' }, { key: 'boss-guardiao-pantano-field-023' }, { key: 'boss-guardiao-pantano-field-025' }, { key: 'boss-guardiao-pantano-field-027' }, { key: 'boss-guardiao-pantano-field-028' }, { key: 'boss-guardiao-pantano-field-030' }, { key: 'boss-guardiao-pantano-field-031' }];
+      this.scene.anims.create({ key: animationKey, frames, frameRate: 12, repeat: -1 });
+    }
+    state.areaSprite?.destroy();
+    state.areaTimer?.remove?.(false);
+    state.areaSprite = this.scene.add.sprite(centerX, centerY, 'boss-guardiao-pantano-field-004')
+      .setDisplaySize(ability.radius * 2, ability.radius * 2).setDepth(1190).play(animationKey);
+    state.areaTimer = this.scene.time.delayedCall(ability.durationMs, () => {
+      state.areaSprite?.destroy(); state.areaSprite = null; state.areaTimer = null;
+    });
+    this.effectRuntime?.applyPeriodic({
+      target: this.player, id: ability.id, durationMs: ability.durationMs,
+      intervalMs: ability.tickIntervalMs, now,
+      metadata: { sourceAbilityId: ability.id, sourceBossId: boss.id, radius: ability.radius },
+      onTick: (target, _elapsedTicks, tickNow) => {
+        const x = target.x - centerX, y = target.y - centerY;
+        if (target.alive && x * x + y * y <= ability.radius * ability.radius) {
+          this.effectRuntime?.applyDamage({
+            source: boss, target, amount: ability.damagePerTick, penetration: boss.stats?.penetration || 0,
+            now: tickNow, damageType: 'skill',
+            apply: (amount, penetration) => target.takeDamage(amount, tickNow, penetration)
+          });
+        }
+      }
+    });
+  }
   destroy() {
     if (this.destroyed) return;
     this.destroyed = true;
-    for (const state of this.states.values()) state.telegraph?.destroy();
+    for (const state of this.states.values()) { state.telegraph?.destroy(); state.areaSprite?.destroy(); state.areaTimer?.remove?.(false); }
     this.states.clear(); this.scene = null; this.manager = null; this.player = null; this.movement = null; this.effectRuntime = null;
   }
 }

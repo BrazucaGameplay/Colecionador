@@ -50,4 +50,17 @@ for (const [state, frames, directions] of [
     }
   }
 }
-console.log('Cartas e sprites dos Bosses válidos.');
+
+const swampSkillFrames = ['004', '005', '006', '007', '008', '012', '014', '015', '016', '017', '020', '021', '022', '023', '025', '027', '028', '030', '031'];
+let swampFrameSize = null;
+for (const frame of swampSkillFrames) {
+  const path = base + 'assets/bosses/guardiao-da-floresta/skills/habilidade-01/frame_' + frame + '.png';
+  const info = pngInfo(await readFile(path), path);
+  if (!swampFrameSize) swampFrameSize = info;
+  else if (info.width !== swampFrameSize.width || info.height !== swampFrameSize.height) {
+    throw new Error('Os quadros da habilidade do Guardião do Pântano precisam manter dimensões consistentes: ' + path);
+  }
+}
+if (swampSkillFrames.length !== 19) throw new Error('A habilidade do Guardião do Pântano deve conter os 19 quadros enviados.');
+
+console.log('Cartas, sprites e habilidade do Guardião do Pântano válidos.');

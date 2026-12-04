@@ -1,7 +1,8 @@
-# Habilidade 01 — Guardião da Floresta
+# Habilidade 01 — Guardião do Pântano
 
-Envie nesta pasta o arquivo original da animação da primeira habilidade do Boss.
+Animação original da habilidade de área do Guardião do Pântano.
 
-- Preserve o arquivo original; não recorte, redimensione ou recomprima.
-- Ainda não há formato, dimensões, quantidade de quadros ou direções definidos para esta habilidade. Esses dados serão identificados ao inspecionar a animação.
-- Esta pasta é apenas para receber o asset. A habilidade ainda não está cadastrada nem ativa no jogo.
+- Integração utiliza os 19 quadros PNG presentes nesta pasta.
+- A numeração original é preservada, incluindo as lacunas entre os quadros.
+- Os arquivos não são recortados, redimensionados, recomprimidos ou convertidos.
+- O carregamento respeita a sequência numérica original e o validador confere transparência PNG e dimensões consistentes.
