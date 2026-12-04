@@ -1,3 +1,10 @@
+## 2.35.37 — Corrige a área de toque dos botões da oferenda (04/12/2026)
+
+- A galeria da seleção passa a respeitar uma linha própria limitada, sem avançar sobre os controles inferiores.
+- VOLTAR e CONFIRMAR OFERENDA usam o componente padrão de botão e as artes finais compartilhadas da interface.
+- A área de ações fica acima da galeria, com alvos de toque de pelo menos 44 px e destaque visual de pressionamento.
+- Versão PATCH: 2.35.36 → 2.35.37.
+
 ## 2.35.36 — Usa a coleção da Jaula na oferenda da estátua (04/12/2026)
 
 - A seleção da estátua passa a usar pilhas agrupadas por waifu, qualidade e intimidade, seguindo a organização visual da Jaula.

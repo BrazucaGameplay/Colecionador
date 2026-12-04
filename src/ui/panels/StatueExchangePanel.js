@@ -1,7 +1,7 @@
 import { getWaifuDefinition } from '../../data/waifus/catalog.js';
 import { createWaifuCardArt } from '../../rendering/cards/WaifuCardLayers.js';
 import CardGallery from '../cards/CardGallery.js';
-import { createElement as element } from '../dom.js';
+import { createElement as element, getAssetUrl } from '../dom.js';
 
 const REQUIRED_CARDS = 20;
 
@@ -49,18 +49,32 @@ export default class StatueExchangePanel {
     this.jailCount = element('p', 'html-game-ui__statue-exchange-jail-count');
     this.galleryHost = element('div', 'html-game-ui__statue-exchange-gallery');
     this.jailActions = element('div', 'html-game-ui__statue-exchange-jail-actions');
-    this.cancelButton = element('button', 'html-game-ui__statue-exchange-button', 'VOLTAR');
-    this.cancelButton.type = 'button';
-    this.cancelButton.addEventListener('click', () => this.closeJail());
-    this.confirmJailButton = element('button', 'html-game-ui__statue-exchange-button is-primary', 'CONFIRMAR OFERENDA');
-    this.confirmJailButton.type = 'button';
-    this.confirmJailButton.addEventListener('click', () => this.confirmOffering());
+    this.cancelButton = this.createActionButton('VOLTAR', 'botao_sem_ornamento_central_300x100.webp', () => this.closeJail());
+    this.confirmJailButton = this.createActionButton('CONFIRMAR OFERENDA', 'botao_sem_ornamento_central_400x100.webp', () => this.confirmOffering(), true);
     this.jailActions.append(this.cancelButton, this.confirmJailButton);
     this.jailView.append(this.jailTitle, this.jailCount, this.galleryHost, this.jailActions);
 
     this.root.append(this.mainView, this.jailView);
     this.host.append(this.root);
     this.refresh();
+  }
+
+  createActionButton(label, image, onClick, primary = false) {
+    const button = element('button', 'html-game-ui__button html-game-ui__statue-exchange-action' +
+      (primary ? ' is-primary' : ''), label);
+    button.type = 'button';
+    button.setAttribute('aria-label', label);
+    const art = element('img');
+    art.src = getAssetUrl('assets/ui/buttons/' + image);
+    art.alt = '';
+    art.draggable = false;
+    button.prepend(art);
+    button.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopPropagation();
+      onClick?.();
+    });
+    return button;
   }
 
   getCollectionEntries() {
