@@ -1,3 +1,9 @@
+## 2.35.44 — Define Tenacidade dos Bosses (04/12/2026)
+
+- Confirma Tenacidade no contrato de status dos Bosses e define 70 pontos para todos os Bosses cadastrados.
+- Corrige a divergência entre a versão do pacote e a versão raiz do package-lock que impedia o workflow de iniciar a instalação.
+- Versão PATCH: 2.35.43 → 2.35.44.
+
 ## 2.35.43 — Remove o atributo não solicitado e preserva Tenacidade (04/12/2026)
 
 - Remove Determinação da progressão e mantém os quatro atributos evolutivos originais do jogador.
