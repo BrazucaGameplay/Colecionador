@@ -1,3 +1,9 @@
+## 2.35.47 — Prepara a estrutura de assets da Ilha Glacial (04/12/2026)
+
+- Reserva o diretório `public/assets/world/islands/island-04/` e documenta o caminho e os requisitos do terreno final.
+- Mantém a Ilha Glacial fora do catálogo e do carregamento até a imagem real ser enviada e validada.
+- Versão PATCH: 2.35.46 → 2.35.47.
+
 ## 2.35.46 — Compacta a distribuição dos status do perfil (04/12/2026)
 
 - Remove espaços verticais excessivos entre os grupos ofensivo, defensivo e recursos/mobilidade.
