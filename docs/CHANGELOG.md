@@ -1,9 +1,16 @@
+## 2.35.43 — Remove o atributo não solicitado e preserva Tenacidade (04/12/2026)
+
+- Remove Determinação da progressão e mantém os quatro atributos evolutivos originais do jogador.
+- Devolve a pontos livres qualquer Determinação eventualmente salva, sem perder pontos de progressão.
+- Mantém Tenacidade como status compartilhado de jogador, monstros e Bosses, com redução fixa de duração dos controles.
+- Versão PATCH: 2.35.42 → 2.35.43.
+
 ## 2.35.42 — Adiciona Tenacidade ao sistema compartilhado de combate (04/12/2026)
 
-- Inclui Tenacidade como décimo status comum de jogador, monstros e Bosses, com Determinação como atributo evolutivo do jogador.
+- Inclui Tenacidade como décimo status comum de jogador, monstros e Bosses.
 - Centraliza a redução de duração dos controles: cada ponto remove 100 ms, preservando duração mínima de 250 ms quando aplicável.
 - Aplica a regra nos dois caminhos de aplicação de status e permite modificadores de Tenacidade por passivas.
-- Exibe Tenacidade no Perfil; saves antigos recebem Determinação zero automaticamente.
+- Exibe Tenacidade no Perfil.
 - Versão PATCH: 2.35.41 → 2.35.42.
 
 ## 2.35.41 — Integra a carta do Guardião do Pântano ao Bestiário (04/12/2026)

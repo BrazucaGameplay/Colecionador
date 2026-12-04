@@ -29,7 +29,8 @@ export default class Player {
 
     this.level = Math.max(1, Math.floor(safe(initial.level, 1)));
     this.experience = safe(initial.experience, 0);
-    this.statPoints = Math.floor(safe(initial.statPoints, 0));
+    const refundedDeterminationPoints = Math.floor(safe(initial.attributes?.determination, 0));
+    this.statPoints = Math.floor(safe(initial.statPoints, 0)) + refundedDeterminationPoints;
     this.maxHealth = this.stats.maxHealth;
     this.maxEnergy = this.stats.maxEnergy;
     this.health = Math.min(this.maxHealth, safe(initial.health, this.maxHealth));

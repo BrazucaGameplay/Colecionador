@@ -2,8 +2,8 @@
 
 ## Responsabilidades
 
-- `PlayerAttributeConfig.js` declara os cinco atributos evolutivos e a relação de cada um com os status derivados.
-- `Player.attributes` guarda somente os pontos permanentes distribuídos: Força, Vitalidade, Agilidade, Poder Interno e Determinação.
+- `PlayerAttributeConfig.js` declara os quatro atributos evolutivos e a relação de cada um com os status derivados.
+- `Player.attributes` guarda somente os pontos permanentes distribuídos: Força, Vitalidade, Agilidade e Poder Interno.
 - `Player.legacyBaseStats` preserva os valores permanentes já existentes nos saves anteriores à mudança.
 - `Player.baseStats` é reconstruído a partir da base legada e dos efeitos dos atributos.
 - `Player.stats` representa os valores efetivos após a aplicação dos modificadores temporários das passivas das waifus.
@@ -17,11 +17,10 @@
 | Vitalidade | Defesa, Vida máxima, Recuperação de vida, Energia máxima |
 | Agilidade | Ataque, Velocidade de ataque, Velocidade de movimento |
 | Poder Interno | Poder da Habilidade, Recuperação de energia |
-| Determinação | Tenacidade |
 
 Os status derivados são Ataque, Defesa, Penetração, Velocidade de ataque, Velocidade de movimento, Vida máxima, Energia máxima, Recuperação de vida, Recuperação de energia, Tenacidade e Poder da Habilidade.
 
-Cada ponto de Determinação concede um ponto de Tenacidade. Cada ponto de Tenacidade reduz 100 ms da duração dos controles recebidos, sem porcentagens; controles com duração original acima de 250 ms nunca ficam abaixo desse limite. Dano periódico e efeitos que não sejam de controle não são reduzidos. Tenacidade começa em zero e pode receber modificadores flat/percentuais de passivas.
+Tenacidade é um status derivado compartilhado, não um atributo evolutivo do jogador. Seu valor vem da base da entidade e de modificadores flat/percentuais de passivas. Cada ponto reduz 100 ms da duração dos controles recebidos, sem porcentagens; controles com duração original acima de 250 ms nunca ficam abaixo desse limite. Dano periódico e efeitos que não sejam de controle não são reduzidos.
 
 ## Escalonamento
 
@@ -36,10 +35,10 @@ As passivas continuam fora dos atributos permanentes. São aplicadas sobre os st
 ## Persistência e compatibilidade
 
 - Saves antigos continuam lendo o campo `stats` como base permanente legada.
-- Se `attributes` não existir no save, os cinco atributos começam em zero; saves antigos sem `determination` recebem zero automaticamente.
+- Se `attributes` não existir no save, os quatro atributos começam em zero; pontos de `determination` eventualmente encontrados em saves são devolvidos a `statPoints`.
 - Saves novos gravam `attributes` e mantêm `stats` para a base legada, além de vida, energia, nível, experiência e pontos livres.
 - Status efetivos são recalculados e não são persistidos como fonte de verdade.
-- A API `allocateStat` recebe as chaves dos cinco atributos. Aliases antigos são mantidos temporariamente para compatibilidade de chamadas já existentes.
+- A API `allocateStat` recebe as chaves dos quatro atributos. Aliases antigos são mantidos temporariamente para compatibilidade de chamadas já existentes.
 
 ## Regras preservadas
 

@@ -18,11 +18,6 @@ export const PLAYER_ATTRIBUTES = Object.freeze({
     label: 'Poder Interno',
     description: 'Aumenta Poder da Habilidade e Recuperação de energia.',
     effects: Object.freeze({ skillPower: 0.1, energyRegen: 0.5 })
-  }),
-  determination: Object.freeze({
-    label: 'Determinação',
-    description: 'Aumenta Tenacidade e reduz a duração dos efeitos de controle recebidos.',
-    effects: Object.freeze({ tenacity: 1 })
   })
 });
 
