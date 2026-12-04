@@ -106,11 +106,41 @@ export default class BossAbilitySystem {
     const spriteHeight = Number(sprite?.displayHeight) || 0;
     state.orbX = boss.x;
     state.orbY = boss.y - Math.max(500, spriteHeight * 0.92 + 110);
-    state.orb = this.scene.add.circle(state.orbX, state.orbY, 25, 0x55e85b, 0.95)
-      .setStrokeStyle(5, 0xcaff9c, 1).setDepth(1205);
+    const cloud = this.scene.add.container(state.orbX, state.orbY).setDepth(1205);
+    const puffs = [
+      [-42, -8, 48, 34, 0x1b642b, 0.72], [-25, -29, 44, 36, 0x36a943, 0.78],
+      [8, -34, 46, 38, 0x70e85d, 0.72], [38, -19, 42, 34, 0x248c3c, 0.76],
+      [48, 9, 48, 35, 0x43c64d, 0.68], [24, 30, 50, 36, 0x176d39, 0.76],
+      [-12, 34, 46, 35, 0x56d94f, 0.72], [-43, 22, 42, 32, 0x278b3d, 0.72],
+      [-5, -4, 58, 44, 0x42c94d, 0.78], [12, 1, 38, 30, 0xa5ff83, 0.72]
+    ];
+    for (const [x, y, width, height, color, alpha] of puffs) {
+      cloud.add(this.scene.add.ellipse(x, y, width, height, color, alpha));
+    }
+    const wisps = [
+      [-66, -22, 13, 10], [63, -34, 11, 8], [66, 26, 14, 9],
+      [-58, 43, 12, 9], [2, -61, 10, 15], [28, 56, 9, 13]
+    ];
+    for (const [x, y, width, height] of wisps) {
+      const wisp = this.scene.add.ellipse(x, y, width, height, 0xbaff91, 0.88);
+      cloud.add(wisp);
+      this.scene.tweens.add({
+        targets: wisp, x: x * 1.28, y: y * 1.28, alpha: 0.18,
+        duration: 420 + Math.abs(x + y) * 3, yoyo: true, repeat: -1,
+        ease: 'Sine.easeInOut'
+      });
+    }
+    state.orb = cloud;
     this.scene.tweens.add({
-      targets: state.orb, radius: 115, alpha: 1,
-      duration: ability.chargeMs, ease: 'Sine.easeIn'
+      targets: cloud, angle: 360, duration: 1150, ease: 'Linear', repeat: -1
+    });
+    this.scene.tweens.add({
+      targets: cloud, scaleX: 1.22, scaleY: 0.88,
+      duration: 360, ease: 'Sine.easeInOut', yoyo: true, repeat: -1
+    });
+    this.scene.tweens.add({
+      targets: cloud, alpha: 0.82, duration: 240,
+      ease: 'Sine.easeInOut', yoyo: true, repeat: -1
     });
   }
   updateSwampField(boss, ability, now) {

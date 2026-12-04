@@ -1,3 +1,10 @@
+## 2.35.31 — Corrige a composição visual da nuvem do Orbe (04/12/2026)
+
+- Corrige a alteração anterior que atualizou a versão e a documentação, mas não substituiu o círculo sólido no código do ataque.
+- Implementa nuvem composta por elipses sobrepostas, variação de verdes, brilhos e pequenas partículas que se deslocam; o conjunto gira e pulsa durante a carga.
+- Mantém a remoção do efeito ao disparar, no atordoamento, na derrota e no encerramento do sistema.
+- Versão PATCH: 2.35.30 → 2.35.31.
+
 ## 2.35.30 — Anima a carga do Orbe verde e remove o efeito persistente (04/12/2026)
 
 - Substitui a esfera lisa por uma nuvem de energia verde em camadas, com variação de tons, rotação e pulsação durante a preparação do ataque.
