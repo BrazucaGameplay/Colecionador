@@ -1,3 +1,9 @@
+## 2.35.39 — Posiciona o retorno sobre a gema da moldura (04/12/2026)
+
+- Desce o botão padrão VOLTAR do painel da estátua para ficar sobre a gema ornamental inferior, tanto na tela inicial quanto na seleção de cartas.
+- Mantém o mesmo botão, ação e área de toque; o ajuste fica restrito ao painel da estátua.
+- Versão PATCH: 2.35.38 → 2.35.39.
+
 ## 2.35.38 — Simplifica os controles da oferenda (04/12/2026)
 
 - Remove o título e a linha de progresso da tela de seleção para liberar espaço para a galeria.

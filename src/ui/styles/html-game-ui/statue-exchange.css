@@ -220,3 +220,8 @@
   .html-game-ui__statue-exchange-jail-actions { min-height: 50px; }
   .html-game-ui__statue-exchange-jail-actions .html-game-ui__statue-exchange-action { height: 48px; min-height: 44px; }
 }
+
+/* O botão padrão de retorno fica sobre a gema inferior da moldura nos dois estados da oferenda. */
+.html-game-ui__panel--statue-exchange .html-game-ui__panel-back {
+  bottom: 2.8%;
+}
