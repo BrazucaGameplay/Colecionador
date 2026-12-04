@@ -1,4 +1,4 @@
-const STORAGE_KEY = 'colecionador-layout-editor-island-03-v1';
+const STORAGE_KEY_PREFIX = 'colecionador-layout-editor-';
 
 /**
  * Editor temporário da Nova Ilha. O rascunho fica somente neste aparelho;
@@ -6,10 +6,11 @@ const STORAGE_KEY = 'colecionador-layout-editor-island-03-v1';
  */
 export default class IslandLayoutEditor {
   constructor(scene) {
-    if (!scene?.add || scene.islandId !== 'island-03' || !scene.cameraController) {
-      throw new TypeError('O editor de posição exige a Nova Ilha e a câmera inicializadas.');
+    if (!scene?.add || !['island-02', 'island-03'].includes(scene.islandId) || !scene.cameraController) {
+      throw new TypeError('O editor de posição exige a Ilha 2 ou a Nova Ilha e a câmera inicializadas.');
     }
     this.scene = scene;
+    this.storageKey = STORAGE_KEY_PREFIX + scene.islandId + '-v1';
     this.enabled = true;
     this.dragPointerId = null;
     this.dragOffset = { x: 0, y: 0 };
@@ -62,7 +63,7 @@ export default class IslandLayoutEditor {
 
   applyLocalDraft() {
     try {
-      const draft = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || '{}');
+      const draft = JSON.parse(window.localStorage.getItem(this.storageKey) || '{}');
       for (const [id, position] of Object.entries(draft)) {
         if (Number.isFinite(position?.x) && Number.isFinite(position?.y)) {
           this.applyPosition(id, position.x, position.y);
@@ -77,7 +78,7 @@ export default class IslandLayoutEditor {
     const parent = document.getElementById('game');
     if (!parent) throw new Error('Container #game não encontrado para o editor.');
     this.root = document.createElement('section');
-    this.root.setAttribute('aria-label', 'Editor de posicionamento da Nova Ilha');
+    this.root.setAttribute('aria-label', 'Editor de posicionamento da ilha');
     Object.assign(this.root.style, {
       position: 'absolute', zIndex: '15000', top: 'max(10px, env(safe-area-inset-top))',
       left: '10px', right: '10px', display: 'grid', gap: '7px', padding: '9px',
@@ -88,7 +89,7 @@ export default class IslandLayoutEditor {
     });
 
     const heading = document.createElement('div');
-    heading.textContent = 'EDITOR DA NOVA ILHA — selecione e arraste uma estrutura';
+    heading.textContent = 'EDITOR DA ' + (this.scene.islandId === 'island-02' ? 'ILHA 2' : 'NOVA ILHA') + ' — selecione e arraste uma estrutura';
     heading.style.color = '#f6d28b';
     this.root.append(heading);
 
@@ -221,7 +222,7 @@ export default class IslandLayoutEditor {
   saveLocalDraft() {
     try {
       const draft = Object.fromEntries(this.getPositions().map(({ id, x, y }) => [id, { x, y }]));
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(draft));
+      window.localStorage.setItem(this.storageKey, JSON.stringify(draft));
     } catch {
       if (this.status) this.status.textContent = 'Falha ao salvar localmente; copie as coordenadas antes de fechar.';
     }
@@ -250,7 +251,7 @@ export default class IslandLayoutEditor {
       this.applyPosition(id, position.x, position.y);
     }
     try {
-      window.localStorage.removeItem(STORAGE_KEY);
+      window.localStorage.removeItem(this.storageKey);
       this.status.textContent = 'Rascunho descartado. Posições originais restauradas.';
     } catch {
       this.status.textContent = 'Posições originais restauradas, mas não foi possível limpar o rascunho local.';

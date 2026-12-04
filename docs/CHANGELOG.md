@@ -1,3 +1,12 @@
+## 2.35.62 — Unifica o editor de posicionamento das Ilhas 2 e 3 (04/12/2026)
+
+- Reativa o editor temporário por `?layoutEditor=1` tanto na Cordilheira Nefasta (Ilha 2) quanto na Nova Ilha (Ilha 3).
+- Usa o layout da ilha ativa para listar todas as estruturas e o portal funcional, permitindo selecionar e arrastar cada objeto.
+- Mantém rascunhos locais separados por ilha, com descarte/restauração, leitura e cópia de todas as coordenadas por ID.
+- Preserva o arraste da câmera em áreas vazias e bloqueia comandos de movimento do personagem enquanto o editor está ativo.
+- Não altera coordenadas definitivas, catálogo nem save do jogador.
+- Versão PATCH: 2.35.61 → 2.35.62.
+
 ## 2.35.61 — Amplia o portal e os poços de gelo da Ilha Glacial (04/12/2026)
 
 - Aumenta a escala visual do portal animado em 2,5×, de 1,35 para 3,375, e reposiciona a identificação acima da imagem ampliada.
