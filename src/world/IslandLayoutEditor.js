@@ -1,21 +1,23 @@
 const STORAGE_KEY_PREFIX = 'colecionador-layout-editor-';
 
 /**
- * Editor temporário da Nova Ilha. O rascunho fica somente neste aparelho;
+ * Editor temporário da Ilha Glacial. O rascunho fica somente neste aparelho;
  * as coordenadas definitivas continuam sendo controladas pelo catálogo.
  */
 export default class IslandLayoutEditor {
   constructor(scene) {
-    if (!scene?.add || !['island-02', 'island-03'].includes(scene.islandId) || !scene.cameraController) {
-      throw new TypeError('O editor de posição exige a Ilha 2 ou a Nova Ilha e a câmera inicializadas.');
+    const islandId = scene?.activeIslandId || scene?.islandConfig?.id;
+    if (!scene?.add || islandId !== 'island-04' || !scene.cameraController) {
+      throw new TypeError('O editor de posição exige a Ilha Glacial e a câmera inicializada.');
     }
     this.scene = scene;
-    this.storageKey = STORAGE_KEY_PREFIX + scene.islandId + '-v1';
+    this.islandId = islandId;
+    this.storageKey = STORAGE_KEY_PREFIX + islandId + '-v1';
     this.enabled = true;
     this.dragPointerId = null;
     this.dragOffset = { x: 0, y: 0 };
-    this.worldWidth = scene.worldWidth;
-    this.worldHeight = scene.worldHeight;
+    this.worldWidth = scene.islandConfig.world.width;
+    this.worldHeight = scene.islandConfig.world.height;
     this.targets = new Map();
     this.originalPositions = new Map();
 
@@ -89,7 +91,7 @@ export default class IslandLayoutEditor {
     });
 
     const heading = document.createElement('div');
-    heading.textContent = 'EDITOR DA ' + (this.scene.islandId === 'island-02' ? 'ILHA 2' : 'NOVA ILHA') + ' — selecione e arraste uma estrutura';
+    heading.textContent = 'EDITOR DA ILHA GLACIAL — selecione e arraste uma estrutura';
     heading.style.color = '#f6d28b';
     this.root.append(heading);
 

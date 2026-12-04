@@ -1,3 +1,11 @@
+## 2.35.63 — Disponibiliza o editor de posicionamento na Ilha Glacial (04/12/2026)
+
+- Restringe o modo `?layoutEditor=1` à Ilha Glacial (Ilha 4), sem ativá-lo nas Ilhas 2 e 3.
+- Permite selecionar e arrastar as estruturas da Ilha 4 e seu portal animado, com coordenadas limitadas às dimensões reais do mundo.
+- Mantém rascunho local separado para a Ilha 4, cópia das coordenadas por ID e descarte das alterações locais.
+- Corrige a identificação da ilha pelo ID ativo/configuração e obtém os limites diretamente da configuração da Ilha 4.
+- Versão PATCH: 2.35.62 → 2.35.63.
+
 ## 2.35.62 — Unifica o editor de posicionamento das Ilhas 2 e 3 (04/12/2026)
 
 - Reativa o editor temporário por `?layoutEditor=1` tanto na Cordilheira Nefasta (Ilha 2) quanto na Nova Ilha (Ilha 3).
