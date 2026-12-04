@@ -2,7 +2,7 @@ import { ISLAND_02_LAYOUT } from '../../map-layout/island-02.js';
 
 export const ISLAND_02_CONFIG = Object.freeze({
   id: 'island-02',
-  name: 'Pântano das Brumas',
+  name: 'Cordilheira Nefasta',
   world: Object.freeze({ width: 3072, height: 3072 }),
   shape: Object.freeze({ centerX: 1536, centerY: 1536, coreRadius: 1050, baseRadius: 1480, inset: 24 }),
   assetVersion: '20261201-island-02-v20-wizard-statue-minus-20',
@@ -28,7 +28,7 @@ export const ISLAND_02_CONFIG = Object.freeze({
   spawn: Object.freeze({ x: 1536, y: 2500 }),
   interactions: Object.freeze({
     islandHub: Object.freeze({
-      id: 'swamp-return-portal',
+      id: 'cordilheira-return-portal',
       type: 'portal',
       x: 1672,
       y: 2372,
@@ -39,7 +39,7 @@ export const ISLAND_02_CONFIG = Object.freeze({
       visualScale: 1.1088
     }),
     statueExchange: Object.freeze({
-      id: 'swamp-wizard-statue',
+      id: 'cordilheira-wizard-statue',
       x: 1454,
       y: 1488,
       hitArea: Object.freeze({ offsetY: -470, radiusX: 340, radiusY: 480 }),

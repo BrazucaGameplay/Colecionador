@@ -42,7 +42,7 @@ test('encontro do Sentinela Caído é ativo junto à caverna da Ilha 2 e respawn
   assert.ok(encounter);
   assert.equal(encounter.boss, getBossDefinition('sentinela-caido'));
   assert.equal(encounter.encounter.islandId, 'island-02');
-  assert.equal(encounter.encounter.locationId, 'swamp-moss-cave');
+  assert.equal(encounter.encounter.locationId, 'cordilheira-moss-cave');
   assert.equal(encounter.encounter.enabled, true);
   assert.deepEqual(encounter.encounter.spawnPoint, { x: 2220, y: 936 });
   assert.equal(encounter.encounter.respawnMs, 10000);
@@ -53,7 +53,7 @@ test('encontro do Sentinela Caído é ativo junto à caverna da Ilha 2 e respawn
 
 test('o mesmo Boss pode ser referenciado por encontros diferentes sem duplicar sua definição', () => {
   const encounters = createBossEncounterCatalog([
-    { id: 'island-02-cave-sentinela-caido', bossId: 'sentinela-caido', islandId: 'island-02', locationId: 'swamp-moss-cave', enabled: false, spawnPoint: null },
+    { id: 'island-02-cave-sentinela-caido', bossId: 'sentinela-caido', islandId: 'island-02', locationId: 'cordilheira-moss-cave', enabled: false, spawnPoint: null },
     { id: 'dungeon-sentinela-caido-01', bossId: 'sentinela-caido', islandId: 'dungeon-01', locationId: 'final-room', enabled: false, spawnPoint: null }
   ]);
   assert.equal(encounters.length, 2);

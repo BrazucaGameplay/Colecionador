@@ -1,3 +1,10 @@
+## 2.35.40 — Renomeia a segunda ilha para Cordilheira Nefasta (04/12/2026)
+
+- Atualiza o nome e a descrição da ilha `island-02` para Cordilheira Nefasta.
+- Renomeia o diretório de configuração e as referências de localização, estátua e estruturas para remover a nomenclatura anterior.
+- Atualiza descrições do Bestiário, documentação, validadores e referências dos testes; terreno, posições, estruturas, portal, estátua e interações permanecem inalterados.
+- Versão PATCH: 2.35.39 → 2.35.40.
+
 ## 2.35.39 — Posiciona o retorno sobre a gema da moldura (04/12/2026)
 
 - Desce o botão padrão VOLTAR do painel da estátua para ficar sobre a gema ornamental inferior, tanto na tela inicial quanto na seleção de cartas.
@@ -37,7 +44,7 @@
 
 ## 2.35.34 — Identifica a estátua da Ilha 2 (04/12/2026)
 
-- Exibe somente o texto “Estátua selada” centralizado acima da estátua do Pântano das Brumas.
+- Exibe somente o texto “Estátua selada” centralizado acima da estátua do Cordilheira Nefasta.
 - A posição considera a altura visual real da estátua; o rótulo é removido junto com a cena/ilha.
 - Não altera a interação ou a troca de cartas da estátua.
 - Versão PATCH: 2.35.33 → 2.35.34.
@@ -689,7 +696,7 @@
 
 # 2.27.0 — Adiciona troca de cartas na estátua da Ilha 2 (02/12/2026)
 
-- Torna a estátua do mago do Pântano das Brumas interativa, usando a aproximação e o toque já empregados pelo portal.
+- Torna a estátua do mago do Cordilheira Nefasta interativa, usando a aproximação e o toque já empregados pelo portal.
 - Adiciona Hécathria ao catálogo usando o arquivo de carta já existente na main.
 - Cria painel próprio que exibe Hécathria, exige 20 cartas quaisquer da coleção e mostra a quantidade disponível.
 - A confirmação remove 20 instâncias, concede Hécathria com qualidade inicial D, atualiza Casa/equipamento e grava a operação imediatamente; uma confirmação por abertura do painel evita troca duplicada por toque repetido.
@@ -890,7 +897,7 @@
 
 # 2.24.21 — Substitui a arte da estátua de mago por versão HQ
 
-- Usa `estatua_hq_1024x1536.webp` (1024 × 1536) no Pântano das Brumas, mantendo a altura-alvo 840 e a posição (1454, 1488).
+- Usa `estatua_hq_1024x1536.webp` (1024 × 1536) no Cordilheira Nefasta, mantendo a altura-alvo 840 e a posição (1454, 1488).
 - Remove `estatua_mago_525.webp`, agora sem referências no runtime nem nos validadores.
 - Incrementa a versão regional para invalidar o cache da configuração do Pântano.
 - Versão PATCH: 2.24.20 → 2.24.21.
@@ -910,7 +917,7 @@
 - Incrementa a versão regional para invalidar o cache da configuração do Pântano.
 - Versão PATCH: 2.24.18 → 2.24.19.
 
-# 2.24.18 — Aplica layout final do Pântano das Brumas
+# 2.24.18 — Aplica layout final do Cordilheira Nefasta
 
 - Grava as seis posições aprovadas pelo usuário: montanha (1616, 864), caverna (1960, 936), portal de pedra (1672, 2372), portal demoníaco (464, 1369), árvore seca (669, 1188) e estátua de mago (1454, 1488).
 - Mantém as áreas de colisão da montanha e da caverna vinculadas às respectivas âncoras; atualiza o ponto de interação e a aproximação do portal de pedra para acompanhar sua nova posição.
@@ -931,7 +938,7 @@
 
 # 2.24.16 — Adiciona editor temporário de posição da Ilha 2
 
-- Adiciona modo de edição acessível por ?layoutEditor=1 quando o Pântano das Brumas estiver carregado.
+- Adiciona modo de edição acessível por ?layoutEditor=1 quando o Cordilheira Nefasta estiver carregado.
 - Permite selecionar Montanha ou Portal e arrastar o objeto diretamente no mapa por toque, sem deslocar a câmera ou emitir comandos de movimento.
 - Exibe e permite copiar as coordenadas X/Y; salva o rascunho somente no armazenamento local do aparelho para sobreviver à atualização da página.
 - O rascunho não altera a configuração publicada nem o save do jogador; as posições finais serão gravadas na configuração da ilha após o usuário enviar as coordenadas aprovadas.
@@ -1007,7 +1014,7 @@
 - Atualiza o lockfile e incrementa a versão PATCH para corrigir a vulnerabilidade crítica GHSA-ghv9-86vm-4v8m (CVE-2026-137199), que afeta a execução de arquivos batch no Windows.
 - A validação de auditoria e o build desta alteração ficam sujeitos ao CI do pull request.
 
-# 2.24.5 — Integra o portal de pedra do Pântano das Brumas
+# 2.24.5 — Integra o portal de pedra do Cordilheira Nefasta
 
 - Substitui o portal provisório desenhado por elipses pelo asset `portal_pedra_525.webp`.
 - Carrega e libera a textura do portal no ciclo de vida da ilha, sem mantê-la carregada fora do Pântano.
@@ -1018,13 +1025,13 @@
 
 # 2.24.4 — Compartilha o ambiente regional entre ilhas
 
-- Registra o Pântano das Brumas (island-02) como região de áudio independente no catálogo.
+- Registra o Cordilheira Nefasta (island-02) como região de áudio independente no catálogo.
 - Reutiliza temporariamente o mesmo arquivo de ambiente da Floresta dos Novatos, mantendo loop e volume-base de 49,5% no canal Música.
 - Mantém a arquitetura preparada para substituir somente a referência de áudio do Pântano quando sua trilha própria estiver pronta.
 - Adiciona cobertura automatizada para reprodução, troca e liberação das instâncias regionais.
 - Versão PATCH: 2.24.3 → 2.24.4.
 
-# 2.24.3 — Integra o Pântano das Brumas
+# 2.24.3 — Integra o Cordilheira Nefasta
 
 - Adiciona a segunda ilha selecionável, com terreno WebP RGBA de 3072 × 3072 carregado sob demanda.
 - Configura spawn próprio, navegação pela transparência do terreno e portal visual para retornar ao painel de destinos.

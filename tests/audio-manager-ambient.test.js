@@ -72,8 +72,8 @@ test('ambiente respeita o volume do canal Música sem perder o loop', () => {
 });
 
 
-test('Pântano das Brumas usa uma região independente com o ambiente compartilhado', async () => {
-  const { ISLAND_02_CONFIG } = await import('../src/world/islands/pantano-das-brumas/config.js');
+test('Cordilheira Nefasta usa uma região independente com o ambiente compartilhado', async () => {
+  const { ISLAND_02_CONFIG } = await import('../src/world/islands/cordilheira-nefasta/config.js');
   const { MUSIC_TRACKS } = await import('../src/data/audio/AudioCatalog.js');
   const sound = createSoundManager();
   const manager = new AudioManager({ sound });
@@ -85,7 +85,7 @@ test('Pântano das Brumas usa uma região independente com o ambiente compartilh
 
   manager.setRegion('island-02');
   const ambient = manager.currentAmbient;
-  assert.ok(ambient, 'o ambiente deve iniciar ao entrar no Pântano');
+  assert.ok(ambient, 'o ambiente deve iniciar ao entrar na Cordilheira');
   assert.equal(ambient.key, 'ambience-forest-island-01');
   assert.equal(ambient.config.loop, true);
   assert.equal(ambient.isPlaying, true);

@@ -1,10 +1,10 @@
 /**
- * Pontos de interesse naturais e marcos visuais do Pântano das Brumas.
+ * Pontos de interesse naturais e marcos visuais do Cordilheira Nefasta.
  * Coordenadas no mundo 3072 × 3072; a âncora Y corresponde à base de cada asset.
  */
 export const ISLAND_02_LAYOUT = Object.freeze([
   {
-    id: 'swamp-rock-mountain',
+    id: 'cordilheira-rock-mountain',
     assetKey: 'island-02-rock-mountain',
     x: 1616,
     y: 864,
@@ -12,7 +12,7 @@ export const ISLAND_02_LAYOUT = Object.freeze([
     collision: Object.freeze({ offsetY: -84, radiusX: 350, radiusY: 184 })
   },
   {
-    id: 'swamp-moss-cave',
+    id: 'cordilheira-moss-cave',
     assetKey: 'island-02-moss-cave',
     x: 1960,
     y: 936,
@@ -20,35 +20,35 @@ export const ISLAND_02_LAYOUT = Object.freeze([
     collision: Object.freeze({ offsetY: -24, radiusX: 200, radiusY: 66 })
   },
   {
-    id: 'swamp-demonic-portal',
+    id: 'cordilheira-demonic-portal',
     assetKey: 'island-02-demonic-portal',
     x: 464,
     y: 1369,
     targetHeight: 500
   },
   {
-    id: 'swamp-dry-tree',
+    id: 'cordilheira-dry-tree',
     assetKey: 'island-02-dry-tree',
     x: 669,
     y: 1188,
     targetHeight: 384
   },
   {
-    id: 'swamp-dry-tree-east',
+    id: 'cordilheira-dry-tree-east',
     assetKey: 'island-02-dry-tree',
     x: 2450,
     y: 1550,
     targetHeight: 384
   },
   {
-    id: 'swamp-dry-tree-southwest',
+    id: 'cordilheira-dry-tree-southwest',
     assetKey: 'island-02-dry-tree',
     x: 1040,
     y: 2130,
     targetHeight: 384
   },
   {
-    id: 'swamp-wizard-statue',
+    id: 'cordilheira-wizard-statue',
     assetKey: 'island-02-wizard-statue',
     x: 1454,
     y: 1488,

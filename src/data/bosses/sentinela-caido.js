@@ -13,7 +13,7 @@ export const SENTINELA_CAIDO_BOSS = Object.freeze({
   id: 'sentinela-caido', category: 'boss', name: 'Sentinela Caído', unique: true, speed: 60,
   bestiary: Object.freeze({
     name: 'Sentinela Caído',
-    description: 'Antigo guardião da Caverna de Musgo, no Pântano das Brumas. Seu Impacto Sísmico atordoa quem permanece em sua área de ataque; quando enfraquecido, entra em fúria.',
+    description: 'Antigo guardião da Caverna de Musgo, na Cordilheira Nefasta. Seu Impacto Sísmico atordoa quem permanece em sua área de ataque; quando enfraquecido, entra em fúria.',
     cardAsset: 'assets/cards/bosses/sentinela_caido.jpg'
   }),
   stats: freezeStats, collision: Object.freeze({ radius: 24 }), deathDurationMs: 650,

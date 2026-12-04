@@ -446,7 +446,7 @@ export default class Game extends Phaser.Scene {
         name: 'Hécathria',
         quality: rollHecathriaQuality(),
         obtainedAt: Date.now(),
-        sourceInteractionId: 'swamp-wizard-statue',
+        sourceInteractionId: 'cordilheira-wizard-statue',
         instanceId: 'waifu-' + crypto.randomUUID()
       });
       this.waifuCollection.push(acquisition);

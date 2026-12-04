@@ -26,7 +26,7 @@ const [layout, shape, terrain, swampTerrain, swampPortal, ...swampStructures] = 
 
 function readWebPInfo(buffer) {
   if (buffer.toString('ascii', 0, 4) !== 'RIFF' || buffer.toString('ascii', 8, 12) !== 'WEBP') {
-    throw new Error('O terreno do Pântano das Brumas precisa ser um WebP válido.');
+    throw new Error('O terreno do Cordilheira Nefasta precisa ser um WebP válido.');
   }
   let offset = 12;
   while (offset + 8 <= buffer.length) {
@@ -51,38 +51,38 @@ function readWebPInfo(buffer) {
     }
     offset = data + size + (size % 2);
   }
-  throw new Error('Não foi possível ler dimensões e canal alfa do terreno do Pântano.');
+  throw new Error('Não foi possível ler dimensões e canal alfa do terreno da Cordilheira.');
 }
 
 const swampInfo = readWebPInfo(swampTerrain);
 if (swampPortal.toString('ascii', 0, 4) !== 'RIFF' || swampPortal.toString('ascii', 8, 12) !== 'WEBP') {
-  throw new Error('O portal de pedra do Pântano precisa ser um WebP válido.');
+  throw new Error('O portal de pedra da Cordilheira precisa ser um WebP válido.');
 }
-if (swampPortal.byteLength === 0) throw new Error('O asset do portal do Pântano está vazio.');
+if (swampPortal.byteLength === 0) throw new Error('O asset do portal da Cordilheira está vazio.');
 const uniqueSwampAssetCount = new Set(ISLAND_02_LAYOUT.map(item => item.assetKey)).size;
 if (swampStructures.length !== uniqueSwampAssetCount) {
-  throw new Error('Cada asset único usado pelas estruturas do Pântano precisa ter um arquivo validado.');
+  throw new Error('Cada asset único usado pelas estruturas da Cordilheira precisa ter um arquivo validado.');
 }
 for (let index = 0; index < swampStructures.length; index++) {
   const asset = swampStructures[index];
   const info = readWebPInfo(asset);
-  if (!info.alpha) throw new Error('Estrutura do Pântano sem canal alfa: ' + swampStructurePaths[index]);
-  if (asset.byteLength > 8 * 1024 * 1024) throw new Error('Estrutura do Pântano excede 8 MiB: ' + swampStructurePaths[index]);
+  if (!info.alpha) throw new Error('Estrutura da Cordilheira sem canal alfa: ' + swampStructurePaths[index]);
+  if (asset.byteLength > 8 * 1024 * 1024) throw new Error('Estrutura da Cordilheira excede 8 MiB: ' + swampStructurePaths[index]);
 }
 const structureIds = new Set();
 for (const item of ISLAND_02_LAYOUT) {
-  if (structureIds.has(item.id)) throw new Error('ID de estrutura duplicado no Pântano: ' + item.id);
+  if (structureIds.has(item.id)) throw new Error('ID de estrutura duplicado na Cordilheira: ' + item.id);
   structureIds.add(item.id);
   if (!Number.isFinite(item.x) || !Number.isFinite(item.y) || item.x < 0 || item.x > 3072 || item.y < 0 || item.y > 3072) {
-    throw new Error('Estrutura fora do mundo do Pântano: ' + item.id);
+    throw new Error('Estrutura fora do mundo da Cordilheira: ' + item.id);
   }
 }
 if (swampInfo.width !== 3072 || swampInfo.height !== 3072) {
-  throw new Error('O terreno do Pântano deve medir 3072 × 3072; encontrado ' + swampInfo.width + ' × ' + swampInfo.height + '.');
+  throw new Error('O terreno da Cordilheira deve medir 3072 × 3072; encontrado ' + swampInfo.width + ' × ' + swampInfo.height + '.');
 }
-if (!swampInfo.alpha) throw new Error('O terreno do Pântano precisa preservar o canal alfa para a máscara caminhável.');
+if (!swampInfo.alpha) throw new Error('O terreno da Cordilheira precisa preservar o canal alfa para a máscara caminhável.');
 if (swampTerrain.byteLength > 8 * 1024 * 1024) {
-  throw new Error('O terreno do Pântano excede o limite de 8 MiB (' + (swampTerrain.byteLength / 1024 / 1024).toFixed(2) + ' MiB).');
+  throw new Error('O terreno da Cordilheira excede o limite de 8 MiB (' + (swampTerrain.byteLength / 1024 / 1024).toFixed(2) + ' MiB).');
 }
 
 function readNumber(source, name) {
@@ -133,4 +133,4 @@ const manifest = {
   layoutSha256: createHash('sha256').update(layout).digest('hex')
 };
 await writeFile(outputPath, JSON.stringify(manifest, null, 2) + '\n');
-console.log('Layout de árvores validado no build: ' + treeIds.length + ' posições; Pântano validado: ' + swampInfo.width + ' × ' + swampInfo.height + ', alfa=' + swampInfo.alpha + ', terreno=' + (swampTerrain.byteLength / 1024 / 1024).toFixed(2) + ' MiB, portal WebP=' + (swampPortal.byteLength / 1024).toFixed(1) + ' KiB; estruturas=' + swampStructures.length + '; hashes do terreno e do layout registrados.');
+console.log('Layout de árvores validado no build: ' + treeIds.length + ' posições; Cordilheira validada: ' + swampInfo.width + ' × ' + swampInfo.height + ', alfa=' + swampInfo.alpha + ', terreno=' + (swampTerrain.byteLength / 1024 / 1024).toFixed(2) + ' MiB, portal WebP=' + (swampPortal.byteLength / 1024).toFixed(1) + ' KiB; estruturas=' + swampStructures.length + '; hashes do terreno e do layout registrados.');

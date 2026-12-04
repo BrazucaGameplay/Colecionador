@@ -54,7 +54,7 @@ export default class WorldBootstrap {
     const structureLayout = config.structureLayout || [];
     scene.worldObjects = scene.worldObjectManager.create([...validatedTreeLayout, ...structureLayout]);
 
-    // A estátua do Pântano das Brumas recebe apenas seu rótulo de descoberta.
+    // A estátua da Cordilheira Nefasta recebe apenas seu rótulo de descoberta.
     const statueInteraction = config.interactions?.statueExchange;
     if (config.id === 'island-02' && statueInteraction) {
       const statue = scene.worldObjects.find(object =>
