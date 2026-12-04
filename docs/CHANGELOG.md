@@ -1,3 +1,12 @@
+## 2.35.56 — Posiciona estruturas e decoração inicial da Ilha Glacial (04/12/2026)
+
+- Registra os dez assets finais da Ilha 4 no carregador sob demanda.
+- Posiciona 23 instâncias: 1 dungeon, 1 fortaleza, 1 mão de gelo, 2 cristais glaciais, 4 pinheiros nevados, 3 troncos nevados, 3 arbustos secos, 3 rochas com neve, 3 poços de gelo e 2 cristais L3.
+- Define escala inicial, âncora inferior, profundidade por Y e colisões para os elementos sólidos.
+- Amplia o validador para conferir a quantidade de cada asset e o total de 23 instâncias.
+- Mantém as coordenadas como distribuição inicial, sujeita a reposicionamento visual no Android.
+- Versão PATCH: 2.35.55 → 2.35.56.
+
 ## 2.35.55 — Remove o esboço de dungeon da Ilha 4 (04/12/2026)
 
 - Remove o recinto de quatro paredes que servia como esboço visual na Ilha Glacial (Ilha 4).

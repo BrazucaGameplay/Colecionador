@@ -64,7 +64,30 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
     if (!Number.isFinite(item.x) || !Number.isFinite(item.y) || item.x < 0 || item.x > config.world.width || item.y < 0 || item.y > config.world.height) {
       throw new Error('Estrutura fora dos limites do mundo em ' + entry.id + ': ' + item.id);
     }
-    if (entry.id === 'island-03') {
+    if (entry.id === 'island-04') {
+    const expected = new Map([
+      ['island-04-dungeon', 1],
+      ['island-04-fortress', 1],
+      ['island-04-ice-hand', 1],
+      ['island-04-glacial-crystal', 2],
+      ['island-04-snow-pine', 4],
+      ['island-04-snow-log', 3],
+      ['island-04-dry-bush', 3],
+      ['island-04-snow-rock', 3],
+      ['island-04-ice-well', 3],
+      ['island-04-crystal-l3', 2]
+    ]);
+    if (layout.length !== 23 || assetKeys.size !== expected.size) {
+      throw new Error('A Ilha 4 deve possuir 23 instâncias e dez assets decorativos registrados.');
+    }
+    for (const [key, count] of expected) {
+      if (!assetKeys.has(key) || layout.filter(item => item.assetKey === key).length !== count) {
+        throw new Error('Quantidade de estruturas inválida na Ilha 4: ' + key);
+      }
+    }
+  }
+
+  if (entry.id === 'island-03') {
       const collision = item.collision;
       if (collision?.type !== 'rectangle' ||
           !(Number(collision.halfWidth) > 0) ||
