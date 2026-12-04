@@ -1,3 +1,10 @@
+## 2.35.26 — Prepara pastas para as habilidades do Guardião da Floresta (03/12/2026)
+
+- Cria diretórios separados para receber as animações finais das duas habilidades do Guardião da Floresta.
+- Mantém os arquivos de animação originais sem conversão ou recorte; formato, dimensões, quadros e direções serão definidos após a inspeção dos arquivos enviados.
+- Não cadastra nem ativa habilidades no combate nesta etapa.
+- Versão PATCH: 2.35.25 → 2.35.26.
+
 ## 2.35.25 — Reposiciona o Guardião no interior da ilha isolada (03/12/2026)
 
 - Move o ponto de nascimento do Guardião da Floresta de X=1900, Y=750 para X=1900, Y=400, mantendo o alinhamento horizontal e levando-o mais para o interior da área circular.
