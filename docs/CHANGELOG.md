@@ -1,3 +1,10 @@
+## 2.35.46 — Compacta a distribuição dos status do perfil (04/12/2026)
+
+- Remove espaços verticais excessivos entre os grupos ofensivo, defensivo e recursos/mobilidade.
+- Reduz a altura e o intervalo das linhas sem alterar valores, ordem ou categorias dos status.
+- Mantém a rolagem vertical do painel para telas menores.
+- Versão PATCH: 2.35.45 → 2.35.46.
+
 ## 2.35.45 — Corrige colisões da Cordilheira Nefasta (04/12/2026)
 
 - Adiciona colisões físicas aos troncos das três árvores secas e à base da estátua.
