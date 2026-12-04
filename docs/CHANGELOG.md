@@ -1,3 +1,11 @@
+## 2.35.49 — Amplia a área explorável da Ilha Glacial (04/12/2026)
+
+- Amplia o mundo da Ilha Glacial de 3072 × 3072 para 4096 × 4096 unidades.
+- Escala junto o contorno de referência e reposiciona o spawn para o novo centro; a máscara caminhável continua derivada do alfa do terreno.
+- Preserva integralmente o WebP original de 1500 × 1500, sem recompressão ou aumento de textura; somente a grade de navegação cresce com o mundo.
+- Invalida o cache de navegação anterior por meio da nova versão do asset/configuração.
+- Versão PATCH: 2.35.48 → 2.35.49.
+
 ## 2.35.48 — Integra o terreno da Ilha Glacial (04/12/2026)
 
 - Renomeia o arquivo enviado para `terrain.webp`, preservando os bytes originais do WebP.

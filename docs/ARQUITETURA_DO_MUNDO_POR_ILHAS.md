@@ -110,7 +110,7 @@ Isso é uma arquitetura-alvo, não uma afirmação de que tais módulos já exis
 
 ## 8. Relação com o código existente
 
-- `island-04` (Ilha Glacial) está cadastrada em `src/world/islands/ilha-glacial/config.js`, com mundo 3072 × 3072 e terreno único `public/assets/world/islands/island-04/terrain.webp` (1500 × 1500, WebP com alfa). O terreno é carregado sob demanda e a navegação é calculada pelo alfa. A configuração inicial usa spawn central e ainda não declara portal, decoração, monstros ou áudio regional.
+- `island-04` (Ilha Glacial) está cadastrada em `src/world/islands/ilha-glacial/config.js`, com mundo 4096 × 4096 e terreno único `public/assets/world/islands/island-04/terrain.webp` (1500 × 1500, WebP com alfa). O terreno é carregado sob demanda e a navegação é calculada pelo alfa. A configuração inicial usa spawn central e ainda não declara portal, decoração, monstros ou áudio regional.
 
 Estado atualizado em 28/11/2026:
 

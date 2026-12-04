@@ -1,9 +1,9 @@
 export const ISLAND_04_CONFIG = Object.freeze({
   id: 'island-04',
   name: 'Ilha Glacial',
-  world: Object.freeze({ width: 3072, height: 3072 }),
-  shape: Object.freeze({ centerX: 1536, centerY: 1536, coreRadius: 1050, baseRadius: 1480, inset: 24 }),
-  assetVersion: '20261204-island-04-v1',
+  world: Object.freeze({ width: 4096, height: 4096 }),
+  shape: Object.freeze({ centerX: 2048, centerY: 2048, coreRadius: 1400, baseRadius: 1973, inset: 32 }),
+  assetVersion: '20261204-island-04-v2',
   assets: Object.freeze({
     terrain: Object.freeze({
       key: 'island-04-terrain',
@@ -16,5 +16,5 @@ export const ISLAND_04_CONFIG = Object.freeze({
   validatedTreeIds: Object.freeze([]),
   treeTextureKeys: Object.freeze([]),
   spawnZones: Object.freeze([]),
-  spawn: Object.freeze({ x: 1536, y: 1536 })
+  spawn: Object.freeze({ x: 2048, y: 2048 })
 });
