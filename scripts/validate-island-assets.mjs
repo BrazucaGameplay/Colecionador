@@ -85,6 +85,10 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
     if (entry.id === 'island-03' && (info.width !== 256 || info.height !== 256)) throw new Error('Os assets decorativos da Ilha 3 devem medir 256 × 256: ' + asset.path);
   }
 
+  if (entry.id === 'island-04' && (terrain.width !== 1500 || terrain.height !== 1500)) {
+    throw new Error('O terreno da Ilha Glacial deve medir 1500 × 1500: ' + config.assets.terrain.path);
+  }
+
   if (entry.id === 'island-03') {
     const uniqueAssetCount = new Set(layout.map(item => item.assetKey)).size;
     if (layout.length !== 15 || assetKeys.size !== 8 || uniqueAssetCount !== 8 || assetKeys.has('island-03-jaws-plant') || assetKeys.has('island-03-rock3')) {

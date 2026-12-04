@@ -1,11 +1,13 @@
 import { ISLAND_01_CONFIG } from './floresta-dos-novatos/config.js';
 import { ISLAND_02_CONFIG } from './cordilheira-nefasta/config.js';
 import { ISLAND_03_CONFIG } from './nova-ilha/config.js';
+import { ISLAND_04_CONFIG } from './ilha-glacial/config.js';
 
 const ISLANDS = Object.freeze([
   Object.freeze({ id: 'island-01', name: 'Floresta dos Novatos', order: 1, available: true, description: 'A primeira ilha de exploração.', config: ISLAND_01_CONFIG }),
   Object.freeze({ id: 'island-02', name: 'Cordilheira Nefasta', order: 2, available: true, description: 'Uma cordilheira áspera de picos rochosos e passagens perigosas.', config: ISLAND_02_CONFIG }),
   Object.freeze({ id: 'island-03', name: 'Nova Ilha', order: 3, available: true, description: 'Nova área de exploração; conteúdo em preparação.', config: ISLAND_03_CONFIG }),
+  Object.freeze({ id: 'island-04', name: 'Ilha Glacial', order: 4, available: true, description: 'Uma ilha de terreno gelado em exploração.', config: ISLAND_04_CONFIG }),
   Object.freeze({ id: 'future-islands', name: 'Novas ilhas', order: 999, available: false, placeholder: true, description: 'Novos destinos serão revelados em futuras expansões.' })
 ]);
 

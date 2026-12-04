@@ -1,3 +1,12 @@
+## 2.35.48 — Integra o terreno da Ilha Glacial (04/12/2026)
+
+- Renomeia o arquivo enviado para `terrain.webp`, preservando os bytes originais do WebP.
+- Cria a configuração independente da Ilha Glacial, com mundo 3072 × 3072 e spawn central.
+- Adiciona a Ilha Glacial ao catálogo de destinos e ao carregamento sob demanda.
+- Amplia o validador para exigir o terreno WebP com alfa de 1500 × 1500.
+- Registra que estruturas, portal, monstros e áudio regional permanecem pendentes.
+- Versão PATCH: 2.35.47 → 2.35.48.
+
 ## 2.35.47 — Prepara a estrutura de assets da Ilha Glacial (04/12/2026)
 
 - Reserva o diretório `public/assets/world/islands/island-04/` e documenta o caminho e os requisitos do terreno final.
