@@ -4,7 +4,7 @@ import {
 
 export const DEFAULT_PLAYER_STATS = Object.freeze({
   attack: 5, defense: 0, penetration: 0, attackSpeed: 1, movementSpeed: 1,
-  maxHealth: 100, maxEnergy: 100, healthRegen: 1, energyRegen: 2, skillPower: DEFAULT_SKILL_POWER
+  maxHealth: 100, maxEnergy: 100, healthRegen: 1, energyRegen: 2, tenacity: 0, skillPower: DEFAULT_SKILL_POWER
 });
 
 export const STAT_UPGRADES = Object.freeze(Object.fromEntries(ATTRIBUTE_KEYS.map(key => [

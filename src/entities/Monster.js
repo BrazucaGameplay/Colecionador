@@ -21,7 +21,7 @@ export default class Monster {
     const defaultStats = {
       attack: 1, defense: 1, penetration: 1, attackSpeed: 1,
       movementSpeed: 1, maxHealth: 1, maxEnergy: 1,
-      healthRegen: 1, energyRegen: 1
+      healthRegen: 1, energyRegen: 1, tenacity: 0
     };
     this.stats = Object.freeze(Object.fromEntries(
       Object.entries(defaultStats).map(([key, fallback]) => {

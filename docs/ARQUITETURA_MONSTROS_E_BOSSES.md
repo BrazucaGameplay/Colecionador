@@ -14,7 +14,7 @@ Este documento separa estado atual, contratos aprovados e trabalho futuro. Estru
 
 ## 2. Contrato compartilhado de status
 
-Player, Monster e Boss devem usar as mesmas nove chaves de `DEFAULT_PLAYER_STATS` em `src/entities/Player.js`:
+Player, Monster e Boss devem usar as mesmas dez chaves de `DEFAULT_PLAYER_STATS` em `src/entities/Player.js`:
 
 | Chave | Significado |
 |---|---|
@@ -27,8 +27,9 @@ Player, Monster e Boss devem usar as mesmas nove chaves de `DEFAULT_PLAYER_STATS
 | `maxEnergy` | energia máxima |
 | `healthRegen` | regeneração de vida por segundo |
 | `energyRegen` | regeneração de energia por segundo |
+| `tenacity` | redução fixa da duração de efeitos de controle por ponto |
 
-Cada entidade deve possuir estado próprio. Nunca compartilhar o mesmo objeto mutável de status. Definições de espécie/Boss podem alterar valores, não as chaves nem o significado dos parâmetros. Atividade, IA, colisão, experiência, drops e habilidades são metadados adicionais.
+Cada entidade deve possuir estado próprio. Nunca compartilhar o mesmo objeto mutável de status. Tenacidade usa a mesma regra em Player, Monster e Boss: cada ponto remove 100 ms da duração de controles recebidos, com piso de 250 ms quando a duração original supera esse limite. O status começa em zero quando não configurado; definições de monstros e Boss podem declarar valores próprios. Definições de espécie/Boss podem alterar valores, não as chaves nem o significado dos parâmetros. Atividade, IA, colisão, experiência, drops e habilidades são metadados adicionais.
 
 ## 3. Monstros comuns
 
@@ -60,7 +61,7 @@ Não alterar estes valores ao adicionar espécies sem decisão de balanceamento 
 
 - Quatro direções de animação: norte, sul, leste e oeste. Diagonais usam a direção cardinal mais próxima.
 - Entidade única, fora do catálogo de espécies comuns.
-- Mesmo contrato de nove atributos, com valores próprios.
+- Mesmo contrato de dez atributos, com valores próprios.
 - A arquitetura suporta IA avançada e habilidades para Bosses que precisarem delas; esses recursos não são obrigatórios para toda definição.
 - Parâmetros de atividade podem incluir percepção, engajamento, alcance de habilidade, retorno/abandono, cadência de decisão e limites de arena.
 - Quando houver habilidades, cada uma deve definir custo de energia, cooldown, alcance, alvo, aviso/telegraph, execução e recuperação. Cada estado pode declarar somente as direções para as quais existem sprites reais; o renderer usa sul como fallback de combate quando essa for a única direção disponível.
@@ -136,7 +137,7 @@ Espécie comum:
   id: 'species-id',
   category: 'monster',
   name: 'Nome',
-  stats: { /* nove chaves compartilhadas */ },
+  stats: { /* dez chaves compartilhadas */ },
   activity: {
     combatRadius: 150,
     pursuitRadius: 750,
@@ -157,7 +158,7 @@ Boss:
   category: 'boss',
   name: 'Nome',
   unique: true,
-  stats: { /* nove chaves compartilhadas */ },
+  stats: { /* dez chaves compartilhadas */ },
   activity: { perceptionRadius: 0, engagementRadius: 0, arenaRadius: 0 },
   abilities: [],
   animation: { directions: 4, states: { idle: 'static', run: 'spritesheet', combat: 'spritesheet' } },

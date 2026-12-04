@@ -1,3 +1,5 @@
+import { getEffectiveControlDuration } from './ControlResistance.js';
+
 /** Status temporários vinculados à entidade e ao relógio da simulação. */
 export default class StatusSystem {
   constructor({ scheduler, definitions = {}, executeEffects = () => {} } = {}) {
@@ -44,8 +46,9 @@ export default class StatusSystem {
     }
     if (previous?.scheduleId) this.scheduler.cancel(previous.scheduleId, 'replaced');
     const requestedDuration = Math.max(0, Number(options.durationMs ?? definition.durationMs) || 0);
+    const resistedDuration = getEffectiveControlDuration(entity, statusId, requestedDuration, definition, options.control);
     const remainingStun = statusId === 'stun' ? Math.max(0, Number(entity.stunnedUntil) - now) : 0;
-    const durationMs = Math.max(requestedDuration, remainingStun);
+    const durationMs = Math.max(resistedDuration, remainingStun);
     if (statusId === 'stun') entity.applyStun?.(now, durationMs);
     const status = {
       id: statusId, storageId, sourceId: options.sourceId || null,

@@ -1,4 +1,5 @@
 import { COMBAT_EVENTS } from '../combat/CombatEventPipeline.js';
+import { getEffectiveControlDuration } from './ControlResistance.js';
 
 /** Executa operações genéricas de efeitos sem acoplar regras à cena Phaser. */
 export default class EffectRuntime {
@@ -45,16 +46,17 @@ export default class EffectRuntime {
     });
   }
 
-  applyStatus(target, { id, durationMs, now = 0, onExpire = null, metadata = null } = {}) {
+  applyStatus(target, { id, durationMs, now = 0, onExpire = null, metadata = null, control = false } = {}) {
     if (!target || !id || !this.scheduler) return null;
     target.statusEffects ||= new Map();
     const previous = target.statusEffects.get(id);
     if (previous?.scheduleId) this.scheduler.cancel(previous.scheduleId, 'replaced');
     const requestedDuration = Math.max(0, Number(durationMs) || 0);
+    const resistedDuration = getEffectiveControlDuration(target, id, requestedDuration, null, control);
     const stunnedUntil = Number(target.stunnedUntil) || 0;
     const currentTime = Number(now) || 0;
     const remainingStun = id === 'stun' ? Math.max(0, stunnedUntil - currentTime) : 0;
-    const effectiveDuration = Math.max(requestedDuration, remainingStun);
+    const effectiveDuration = Math.max(resistedDuration, remainingStun);
     const status = { id, startedAt: now, endsAt: now + effectiveDuration, metadata };
     if (id === 'stun') target.applyStun?.(now, effectiveDuration);
     const scheduleId = this.scheduler.schedule({

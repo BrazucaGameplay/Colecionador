@@ -824,7 +824,7 @@ export default class HtmlPanel {
     this.derivedStatValues = {};
     const statGroups = [
       { title: 'OFENSIVO', keys: ['attack', 'penetration', 'attackSpeed', 'skillPower'] },
-      { title: 'DEFENSIVO', keys: ['defense', 'maxHealth', 'healthRegen'] },
+      { title: 'DEFENSIVO', keys: ['defense', 'maxHealth', 'healthRegen', 'tenacity'] },
       { title: 'RECURSOS E MOBILIDADE', keys: ['maxEnergy', 'energyRegen', 'movementSpeed'] }
     ];
     for (const group of statGroups) {

@@ -1,3 +1,11 @@
+## 2.35.42 — Adiciona Tenacidade ao sistema compartilhado de combate (04/12/2026)
+
+- Inclui Tenacidade como décimo status comum de jogador, monstros e Bosses, com Determinação como atributo evolutivo do jogador.
+- Centraliza a redução de duração dos controles: cada ponto remove 100 ms, preservando duração mínima de 250 ms quando aplicável.
+- Aplica a regra nos dois caminhos de aplicação de status e permite modificadores de Tenacidade por passivas.
+- Exibe Tenacidade no Perfil; saves antigos recebem Determinação zero automaticamente.
+- Versão PATCH: 2.35.41 → 2.35.42.
+
 ## 2.35.41 — Integra a carta do Guardião do Pântano ao Bestiário (04/12/2026)
 
 - Vincula a carta WebP já adicionada ao registro existente do Guardião do Pântano.

@@ -160,7 +160,7 @@ export const WAIFU_CATALOG = Object.freeze([
     ])
   })
 ]);
-const PASSIVE_STATS = new Set(['attack','defense','penetration','attackSpeed','movementSpeed','maxHealth','maxEnergy','healthRegen','energyRegen']);
+const PASSIVE_STATS = new Set(['attack','defense','penetration','attackSpeed','movementSpeed','maxHealth','maxEnergy','healthRegen','energyRegen','tenacity']);
 export function validateWaifuDefinition(definition) {
   if (!definition || typeof definition.id !== 'string' || !definition.id || typeof definition.cardAsset !== 'string' || !definition.cardAsset || typeof definition.displaySpeciesName !== 'string' || !definition.displaySpeciesName.trim()) return false;
   if (definition.activeAbility && (!definition.activeAbility.id || !definition.activeAbility.kind ||

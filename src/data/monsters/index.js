@@ -93,7 +93,8 @@ export const MONSTER_DEFINITIONS = Object.freeze({
       maxHealth: 35,
       maxEnergy: 20,
       healthRegen: 0.2,
-      energyRegen: 0
+      energyRegen: 0,
+      tenacity: 0
     }),
     experience: 45,
     drops: getMonsterDropTable('orc'),
@@ -132,7 +133,8 @@ export const MONSTER_DEFINITIONS = Object.freeze({
       maxHealth: 35,
       maxEnergy: 20,
       healthRegen: 0.2,
-      energyRegen: 0
+      energyRegen: 0,
+      tenacity: 0
     }),
     experience: 45,
     drops: getMonsterDropTable('goblin'),
