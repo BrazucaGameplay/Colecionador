@@ -45,7 +45,7 @@ export default class StatueExchangePanel {
 
     this.jailView = element('section', 'html-game-ui__statue-exchange-jail');
     this.jailView.hidden = true;
-    this.jailTitle = element('h2', 'html-game-ui__statue-exchange-jail-title', 'ESCOLHA AS CARTAS');
+    this.jailTitle = element('h2', 'html-game-ui__statue-exchange-jail-title', 'JAULA · SELECIONE AS CARTAS');
     this.jailCount = element('p', 'html-game-ui__statue-exchange-jail-count');
     this.galleryHost = element('div', 'html-game-ui__statue-exchange-gallery');
     this.jailActions = element('div', 'html-game-ui__statue-exchange-jail-actions');
@@ -63,22 +63,34 @@ export default class StatueExchangePanel {
     this.refresh();
   }
 
-  getCollectionEntries(excludedIds = new Set()) {
+  getCollectionEntries() {
     const collection = Array.isArray(this.game?.waifuCollection) ? this.game.waifuCollection : [];
-    return collection.flatMap(acquisition => {
-      if (!acquisition?.instanceId || !acquisition?.waifuId || excludedIds.has(acquisition.instanceId)) return [];
+    const housedIds = new Set((this.game?.waifuHouse?.getSlots?.() || [])
+      .filter(slot => slot?.instanceId)
+      .map(slot => slot.instanceId));
+    const stacks = new Map();
+    for (const acquisition of collection) {
+      if (!acquisition?.instanceId || !acquisition?.waifuId || housedIds.has(acquisition.instanceId)) continue;
       const definition = getWaifuDefinition(acquisition.waifuId);
-      if (!definition?.cardAsset) return [];
-      return [{
+      if (!definition?.cardAsset) continue;
+      const intimacyLevel = this.game?.waifuIntimacy?.getProgress(acquisition.instanceId)?.level || 1;
+      const quality = acquisition.quality || 'D';
+      const key = JSON.stringify([acquisition.waifuId, quality, intimacyLevel]);
+      const stack = stacks.get(key) || {
         ...definition,
-        id: acquisition.instanceId,
-        name: acquisition.name || definition.name,
+        id: key,
+        instanceIds: [],
         category: 'waifu',
-        quality: acquisition.quality || 'D',
-        rarityLabel: definition.rarity || 'Comum',
-        intimacyLevel: this.game?.waifuIntimacy?.getProgress(acquisition.instanceId)?.level || 1
-      }];
-    });
+        quantity: 0,
+        quality,
+        intimacyLevel,
+        name: definition.name
+      };
+      stack.instanceIds.push(acquisition.instanceId);
+      stack.quantity += 1;
+      stacks.set(key, stack);
+    }
+    return [...stacks.values()];
   }
 
   openJail() {

@@ -1,3 +1,11 @@
+## 2.35.36 — Usa a coleção da Jaula na oferenda da estátua (04/12/2026)
+
+- A seleção da estátua passa a usar pilhas agrupadas por waifu, qualidade e intimidade, seguindo a organização visual da Jaula.
+- Cada toque na pilha seleciona uma unidade; o marcador numérico permite retirar uma unidade da seleção.
+- Cartas alocadas nos espaços da Casa ficam excluídas da lista e também são rejeitadas pela validação da oferenda.
+- A galeria usa a mesma grade responsiva da Jaula, em vez da grade fixa de duas colunas.
+- Versão PATCH: 2.35.35 → 2.35.36.
+
 ## 2.35.35 — Simplifica o painel da estátua (04/12/2026)
 
 - Remove a faixa “Recompensa por ciclo” e o aviso sobre repetir a oferenda.

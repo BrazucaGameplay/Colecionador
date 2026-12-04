@@ -126,18 +126,23 @@ export default class CardGallery {
       const initiallySelected = this.selectedIds.has(entry.id);
       const card = button('', 'html-game-ui__card-tile' + (initiallySelected ? ' is-selected' : ''), () => {
         if (this.selectionMode) {
+          const stackIds = Array.isArray(entry.instanceIds) && entry.instanceIds.length
+            ? entry.instanceIds
+            : [entry.id];
+          const selectedFromStack = stackIds.filter(id => this.selectedIds.has(id));
           const next = new Set(this.selectedIds);
-          if (next.has(entry.id)) next.delete(entry.id);
-          else if (next.size < this.selectionLimit) next.add(entry.id);
-          else {
+          const nextId = stackIds.find(id => !next.has(id));
+          if (!nextId) return;
+          if (next.size >= this.selectionLimit) {
             this.onSelectionChange?.([...next], { limitReached: true });
             return;
           }
+          next.add(nextId);
           this.selectedIds = next;
-          card.classList.toggle('is-selected', next.has(entry.id));
-          card.setAttribute('aria-pressed', String(next.has(entry.id)));
+          card.classList.add('is-selected');
+          card.setAttribute('aria-pressed', 'true');
           const marker = card.querySelector('.html-game-ui__card-selection-mark');
-          if (marker) marker.textContent = next.has(entry.id) ? '✓' : '';
+          if (marker) marker.textContent = String(selectedFromStack.length + 1);
           this.onSelectionChange?.([...next], { limitReached: false });
           return;
         }
@@ -149,7 +154,29 @@ export default class CardGallery {
       card.setAttribute('aria-label', 'Carta de ' + entry.name);
       if (this.selectionMode) {
         card.setAttribute('aria-pressed', String(initiallySelected));
-        card.append(node('span', 'html-game-ui__card-selection-mark', initiallySelected ? '✓' : ''));
+        const stackIds = Array.isArray(entry.instanceIds) && entry.instanceIds.length
+          ? entry.instanceIds
+          : [entry.id];
+        const selectedCount = stackIds.filter(id => this.selectedIds.has(id)).length;
+        const marker = node('button', 'html-game-ui__card-selection-mark', selectedCount ? String(selectedCount) : '');
+        marker.type = 'button';
+        marker.setAttribute('aria-label', selectedCount ? 'Remover uma carta desta pilha' : 'Nenhuma carta selecionada');
+        marker.addEventListener('click', event => {
+          event.preventDefault();
+          event.stopPropagation();
+          const selectedIds = stackIds.filter(id => this.selectedIds.has(id));
+          if (!selectedIds.length) return;
+          const next = new Set(this.selectedIds);
+          next.delete(selectedIds[selectedIds.length - 1]);
+          this.selectedIds = next;
+          const remaining = selectedIds.length - 1;
+          marker.textContent = remaining ? String(remaining) : '';
+          marker.setAttribute('aria-label', remaining ? 'Remover uma carta desta pilha' : 'Nenhuma carta selecionada');
+          card.classList.toggle('is-selected', remaining > 0);
+          card.setAttribute('aria-pressed', String(remaining > 0));
+          this.onSelectionChange?.([...next], { limitReached: false });
+        });
+        card.append(marker);
       }
       let image;
       if (entry.category === 'waifu') {
