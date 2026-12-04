@@ -232,6 +232,9 @@
 
 ## Bosses — estrutura de reutilização (2.24.33)
 
+- **Preparado na versão 2.35.23:** diretórios de upload para os sprites do Guardião da Floresta em `public/assets/bosses/guardiao-da-floresta/` (idle, run e combat). O Boss ainda não está cadastrado nem é carregado pelo jogo; integração depende do envio e da validação dos arquivos finais.
+
+
 - O catálogo global registra a definição do Sentinela Caído separada de suas aparições.
 - O primeiro encontro está associado à caverna do Pântano das Brumas por IDs estáveis; permanece desabilitado até aprovação do ponto de spawn e entrega dos assets finais.
 - Uma mesma definição `bossId` pode ser referenciada por vários `encounterId`, inclusive em ilhas e dungeons diferentes. Estado de derrota/respawn pertence a cada encontro.

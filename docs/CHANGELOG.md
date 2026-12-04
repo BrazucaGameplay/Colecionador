@@ -1,3 +1,10 @@
+## 2.35.23 — Prepara os diretórios de sprites do Guardião da Floresta (03/12/2026)
+
+- Cria a estrutura de pastas para repouso, corrida e combate do novo Boss em `public/assets/bosses/guardiao-da-floresta/`.
+- Inclui instruções com os nomes dos oito arquivos PNG direcionais/estáticos e o formato de spritesheet compatível com o contrato visual atual de Boss.
+- Não cadastra o Boss, não referencia arquivos ausentes e não altera encontros, combate ou carregamento do jogo; a integração será feita depois do upload dos sprites finais.
+- Versão PATCH: 2.35.22 → 2.35.23.
+
 ## 2.35.22 — Prioriza e carrega sob demanda os atlas de skin (03/12/2026)
 
 - A inicialização identifica a aparência ativa no save e baixa primeiro somente os quatro atlas (PNG + JSON) dessa skin.
