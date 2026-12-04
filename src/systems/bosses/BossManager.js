@@ -15,7 +15,7 @@ export default class BossManager extends MonsterManager {
   constructor(scene, { navigation, player, depthManager, encounter, definition, onKill = () => {} } = {}) {
     if (!encounter?.enabled || !encounter.spawnPoint || !definition) throw new TypeError('BossManager exige encontro ativo, ponto de spawn e definição.');
     const spawnPoint = navigation.findNearestWalkablePoint(encounter.spawnPoint.x, encounter.spawnPoint.y, 96);
-    if (!spawnPoint) throw new Error('Não existe ponto caminhável próximo à Caverna de Musgo para o Sentinela Caído.');
+    if (!spawnPoint) throw new Error('Não existe ponto caminhável próximo ao spawn do Boss: ' + definition.name + '.');
     const storageKey = RESPAWN_KEY_PREFIX + encounter.id;
     const respawnAt = readRespawnAt(storageKey);
     const remainingMs = Math.max(0, respawnAt - Date.now());

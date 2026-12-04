@@ -1,0 +1,42 @@
+const idle = Object.freeze({ key: 'boss-guardiao-da-floresta-idle', path: 'assets/bosses/guardiao-da-floresta/idle/parado.webp' });
+const directionalAssets = (state, files) => Object.freeze(Object.fromEntries(
+  Object.entries(files).map(([direction, file]) => [direction, Object.freeze({
+    key: 'boss-guardiao-da-floresta-' + state + '-' + direction,
+    path: 'assets/bosses/guardiao-da-floresta/' + state + '/' + file
+  })])
+));
+const stats = Object.freeze({
+  attack: 1, defense: 1, penetration: 1, attackSpeed: 1,
+  movementSpeed: 1, maxHealth: 400, maxEnergy: 1, healthRegen: 1, energyRegen: 1
+});
+export const GUARDIAO_DA_FLORESTA_BOSS = Object.freeze({
+  id: 'guardiao-da-floresta', category: 'boss', name: 'Guardião da Floresta', unique: true, speed: 60,
+  bestiary: Object.freeze({ name: 'Guardião da Floresta', description: 'Protetor ancestral da pequena ilha isolada ao norte da Nova Ilha.' }),
+  stats, collision: Object.freeze({ radius: 24 }), deathDurationMs: 650,
+  behavior: Object.freeze({ kind: 'basic-melee', attacks: Object.freeze(['basic-attack']) }),
+  abilities: Object.freeze([]),
+  activity: Object.freeze({ activation: 'within-combat-radius', combatRadius: 750, aiEnabledOutsideCombatRadius: false }),
+  animation: Object.freeze({
+    directions: 4, directionNames: Object.freeze(['north', 'south', 'east', 'west']),
+    frameSize: Object.freeze({ width: 128, height: 128 }),
+    states: Object.freeze({
+      idle: Object.freeze({ kind: 'static-image', directional: false }),
+      run: Object.freeze({ kind: 'spritesheet', directional: true, frames: 8, frameRate: 12, repeat: -1 }),
+      combat: Object.freeze({ kind: 'spritesheet', directional: false, frames: 8, frameRate: 16, repeat: 0 })
+    })
+  }),
+  assets: Object.freeze({
+    idle: Object.freeze({ south: idle }),
+    run: directionalAssets('run', {
+      north: 'cavaleiro_norte_8frames_128_alpha.webp',
+      south: 'cavaleiro_sul_andando_8frames_128_alpha.webp',
+      east: 'cavaleiro_leste_8frames_128_alpha.webp',
+      west: 'cavaleiro_oeste_8frames_128_alpha.webp'
+    }),
+    combat: Object.freeze({ south: Object.freeze({
+      key: 'boss-guardiao-da-floresta-combat-south',
+      path: 'assets/bosses/guardiao-da-floresta/combat/combate.webp'
+    }) }),
+    card: null
+  })
+});

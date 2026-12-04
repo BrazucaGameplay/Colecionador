@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { SENTINELA_CAIDO_BOSS } from '../src/data/bosses/sentinela-caido.js';
+import { GUARDIAO_DA_FLORESTA_BOSS } from '../src/data/bosses/guardiao-da-floresta.js';
 function pngInfo(buffer, label) {
   if (buffer.toString('hex', 0, 8) !== '89504e470d0a1a0a') throw new Error('PNG inválido: ' + label);
   const width = buffer.readUInt32BE(16), height = buffer.readUInt32BE(20), colorType = buffer[25];
@@ -12,17 +13,41 @@ function pngInfo(buffer, label) {
   if (!hasTransparency) throw new Error('Asset precisa de transparência alfa: ' + label);
   return { width, height };
 }
+function webpInfo(buffer, label) {
+  if (buffer.toString('ascii', 0, 4) !== 'RIFF' || buffer.toString('ascii', 8, 12) !== 'WEBP') throw new Error('WebP inválido: ' + label);
+  if (buffer.toString('ascii', 12, 16) !== 'VP8L' || buffer[20] !== 0x2f) throw new Error('WebP lossless VP8L esperado: ' + label);
+  const width = 1 + buffer[21] + ((buffer[22] & 0x3f) << 8);
+  const height = 1 + (buffer[22] >> 6) + (buffer[23] << 2) + ((buffer[24] & 0x0f) << 10);
+  if (!(buffer[24] & 0x10)) throw new Error('Asset WebP precisa de transparência alfa: ' + label);
+  return { width, height };
+}
 const base = 'public/';
 const cardPath = base + SENTINELA_CAIDO_BOSS.bestiary.cardAsset;
 const card = await readFile(cardPath);
-if (card[0] !== 0xff || card[1] !== 0xd8 || card[2] !== 0xff) throw new Error('Carta do Sentinela Caído precisa ser um JPEG válido: ' + cardPath);
+if (card[0] !== 0xff || card[1] !== 0xd8 || card[2] !== 0xff) throw new Error('Carta do Sentinela Caído precisa ser JPEG: ' + cardPath);
 const idlePath = base + SENTINELA_CAIDO_BOSS.assets.idle.south.path;
 const idle = pngInfo(await readFile(idlePath), idlePath);
 if (idle.width !== 68 || idle.height !== 68) throw new Error('Idle do Sentinela Caído deve ser 68 × 68.');
 for (const [state, frames] of [['run', 8], ['combat', 16]]) {
   for (const [direction, asset] of Object.entries(SENTINELA_CAIDO_BOSS.assets[state])) {
     const path = base + asset.path, info = pngInfo(await readFile(path), path);
-    if (info.height !== 68 || info.width !== frames * 68) throw new Error(state + '/' + direction + ' deve medir ' + (frames * 68) + ' × 68; encontrado ' + info.width + ' × ' + info.height);
+    if (info.height !== 68 || info.width !== frames * 68) throw new Error(state + '/' + direction + ' do Sentinela Caído deve medir ' + (frames * 68) + ' × 68.');
   }
 }
-console.log('Carta e sprites do Sentinela Caído válidos.');
+const guardian = GUARDIAO_DA_FLORESTA_BOSS;
+const guardianIdlePath = base + guardian.assets.idle.south.path;
+const guardianIdle = webpInfo(await readFile(guardianIdlePath), guardianIdlePath);
+if (guardianIdle.width !== 128 || guardianIdle.height !== 128) throw new Error('Idle do Guardião deve medir 128 × 128.');
+for (const [state, frames, directions] of [
+  ['run', 8, ['north', 'south', 'east', 'west']], ['combat', 8, ['south']]
+]) {
+  for (const direction of directions) {
+    const asset = guardian.assets[state][direction];
+    if (!asset) throw new Error('Sprite ausente: ' + state + '/' + direction);
+    const path = base + asset.path, info = webpInfo(await readFile(path), path);
+    if (info.width !== 512 || info.height !== 256 || guardian.animation.states[state].frames !== frames) {
+      throw new Error(state + '/' + direction + ' do Guardião deve conter ' + frames + ' quadros 128 × 128 em grade 4 × 2.');
+    }
+  }
+}
+console.log('Cartas e sprites dos Bosses válidos.');

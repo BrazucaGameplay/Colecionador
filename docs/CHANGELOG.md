@@ -1,3 +1,13 @@
+## 2.35.24 — Integra o Guardião da Floresta na Nova Ilha (03/12/2026)
+
+- Cadastra o Guardião da Floresta como Boss único, com 400 de vida e os demais oito atributos em 1, usando ataque básico.
+- Integra os sprites WebP enviados: repouso estático 128 × 128; corrida com 8 quadros em quatro direções; combate com 8 quadros somente para sul. As spritesheets usam grade 4 × 2 e transparência alfa.
+- Ativa o encontro na pequena ilha isolada ao norte da Nova Ilha, com uma única instância e respawn próprio de 10 segundos.
+- Remove a zona de Goblins da Nova Ilha; os Orcs continuam limitados à área principal, sem respawn na ilha separada.
+- Generaliza o registro de animações e o fallback de combate para sul, mantendo o contrato do Sentinela Caído.
+- Estende o validador de Bosses para conferir os WebP e as dimensões reais dos sprites do Guardião.
+- Versão PATCH: 2.35.23 → 2.35.24.
+
 ## 2.35.23 — Prepara os diretórios de sprites do Guardião da Floresta (03/12/2026)
 
 - Cria a estrutura de pastas para repouso, corrida e combate do novo Boss em `public/assets/bosses/guardiao-da-floresta/`.

@@ -1,39 +1,29 @@
 # Sprites do Boss Guardião da Floresta
 
-Pasta reservada exclusivamente aos sprites de gameplay do Boss **Guardião da Floresta**.
+Os sprites finais já estão presentes nesta pasta e são usados pelo Boss na Nova Ilha.
 
-## Envio dos arquivos
-
-Envie os PNGs finais mantendo estes nomes e subpastas:
+## Arquivos integrados
 
 ```text
 guardiao-da-floresta/
-├── README.md
 ├── idle/
-│   └── parado.png
+│   └── parado.webp
 ├── run/
-│   ├── correndo_norte.png
-│   ├── correndo_sul.png
-│   ├── correndo_leste.png
-│   └── correndo_oeste.png
+│   ├── cavaleiro_norte_8frames_128_alpha.webp
+│   ├── cavaleiro_sul_andando_8frames_128_alpha.webp
+│   ├── cavaleiro_leste_8frames_128_alpha.webp
+│   └── cavaleiro_oeste_8frames_128_alpha.webp
 └── combat/
-    ├── combate_norte.png
-    ├── combate_sul.png
-    ├── combate_leste.png
-    └── combate_oeste.png
+    └── combate.webp
 ```
 
-## Formato visual esperado
+## Contrato dos sprites
 
-- **Idle:** imagem estática PNG com transparência alfa; a mesma pose será usada nas quatro direções.
-- **Run:** quatro spritesheets PNG horizontais, um por direção, com 8 quadros em cada arquivo.
-- **Combat:** quatro spritesheets PNG horizontais, um por direção, com 16 quadros em cada arquivo.
-- O contrato visual de referência atual usa quadros de 68 × 68 px: corrida mede 544 × 68 px e combate mede 1088 × 68 px.
-- Manter o personagem inteiro dentro de cada quadro, escala consistente entre estados e o ponto de apoio dos pés alinhado ao chão. Não inserir nome, moldura ou texto.
-- Preservar transparência alfa nos PNGs.
+- **Repouso:** imagem estática WebP de 128 × 128 px, com transparência alfa.
+- **Corrida:** quatro spritesheets direcionais WebP (norte, sul, leste e oeste), cada um com 8 quadros.
+- **Combate:** um spritesheet WebP com 8 quadros, usado somente para a direção sul.
+- As spritesheets têm 512 × 256 px, organizadas em grade de 4 colunas × 2 linhas, com quadros de 128 × 128 px.
+- Quando o Boss atacar enquanto estiver voltado para outra direção, o renderer mantém a animação de combate voltada para o sul. Não há arquivos de combate para as outras direções.
+- Os arquivos originais são mantidos sem conversão, recorte ou recompressão.
 
-A dimensão de referência segue o contrato atual do Sentinela Caído. Se a arte final do Guardião exigir outra escala, os metadados e o validador deverão ser ajustados durante a integração.
-
-## Importante
-
-Esta pasta é apenas o destino dos arquivos. O Guardião da Floresta **ainda não está cadastrado no catálogo, não possui encontro ativo e não é carregado pelo jogo**. Não renomeie os arquivos nem crie outros estados sem combinar a integração. Depois do upload, os sprites serão conferidos e conectados ao Boss.
+O Boss usa os atributos-base aprovados do Sentinela Caído: 400 de vida e os demais oito atributos em 1. Seu comportamento atual é ataque básico, sem habilidades especiais cadastradas.

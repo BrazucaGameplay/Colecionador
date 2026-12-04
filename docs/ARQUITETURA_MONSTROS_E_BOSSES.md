@@ -63,7 +63,7 @@ Não alterar estes valores ao adicionar espécies sem decisão de balanceamento 
 - Mesmo contrato de nove atributos, com valores próprios.
 - A arquitetura suporta IA avançada e habilidades para Bosses que precisarem delas; esses recursos não são obrigatórios para toda definição.
 - Parâmetros de atividade podem incluir percepção, engajamento, alcance de habilidade, retorno/abandono, cadência de decisão e limites de arena.
-- Quando houver habilidades, cada uma deve definir custo de energia, cooldown, alcance, alvo, aviso/telegraph, execução e recuperação.
+- Quando houver habilidades, cada uma deve definir custo de energia, cooldown, alcance, alvo, aviso/telegraph, execução e recuperação. Cada estado pode declarar somente as direções para as quais existem sprites reais; o renderer usa sul como fallback de combate quando essa for a única direção disponível.
 - O Sentinela Caído, Boss da Ilha 2, possui Impacto Sísmico e Fúria conforme sua definição; sua IA só é ativada dentro do raio de combate.
 - Respeitar navegação, colisão, ciclo de vida e limpeza de recursos.
 - IA avançada não roda fora da área de atividade configurada.
@@ -81,7 +81,7 @@ A definição do Boss é global e independente do local. Cada aparição é uma 
 - O ponto de spawn e a ativação são dados do encontro; nunca devem ser gravados na definição global do Boss.
 - Assets ficam em `public/assets/bosses/<boss-id>/` e são compartilhados por todas as aparições.
 
-O Boss registrado é o Sentinela Caído (`sentinela-caido`), com nove atributos compartilhados, quatro direções e assets direcionais em `public/assets/bosses/sentinela-caido/`: repouso estático, corrida e combate. Seu encontro ativo fica junto à Caverna de Musgo, na Ilha 2.
+Os Bosses registrados são o Sentinela Caído (`sentinela-caido`), com quatro direções de repouso/corrida/combate, e o Guardião da Floresta (`guardiao-da-floresta`), com repouso estático compartilhado, corrida em quatro direções e combate somente para sul. Os assets do Guardião ficam em `public/assets/bosses/guardiao-da-floresta/`; seu encontro ativo fica na pequena ilha isolada ao norte da Nova Ilha (Ilha 3).
 
 ## 5. Bestiário e cartas
 
