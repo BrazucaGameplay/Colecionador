@@ -1,3 +1,12 @@
+## 2.35.50 — Amplia a Ilha Glacial para avaliação visual (04/12/2026)
+
+- Amplia o mundo da Ilha Glacial de 4096 × 4096 para 6000 × 6000 unidades.
+- Reescala o contorno de referência e reposiciona o spawn para o centro (3000, 3000).
+- Preserva o terreno WebP original de 1500 × 1500, sem recompressão ou aumento da textura; a área navegável e a grade de navegação aumentam proporcionalmente.
+- Invalida o cache de navegação anterior com nova versão da configuração.
+- Alteração experimental solicitada para avaliação visual no Android.
+- Versão PATCH: 2.35.49 → 2.35.50.
+
 ## 2.35.49 — Amplia a área explorável da Ilha Glacial (04/12/2026)
 
 - Amplia o mundo da Ilha Glacial de 3072 × 3072 para 4096 × 4096 unidades.
