@@ -1,3 +1,11 @@
+## 2.35.32 — Identifica portais e viagens com instrução explícita (04/12/2026)
+
+- Exibe sobre os pontos de viagem o rótulo permanente “PORTAL” e a instrução “TOQUE PARA VIAJAR”, acompanhando a posição do objeto no mundo.
+- Na ilha inicial, identifica especificamente o acesso pela Árvore Ancestral como “PORTAL DA ÁRVORE ANCESTRAL”, mesmo sem asset de portal separado.
+- Adiciona um marcador luminoso pulsante para chamar atenção sem depender de descoberta por tentativa e erro.
+- Preserva as áreas de toque, o deslocamento automático até o ponto de aproximação e a abertura existente do painel de destinos.
+- Versão PATCH: 2.35.31 → 2.35.32.
+
 ## 2.35.31 — Corrige a composição visual da nuvem do Orbe (04/12/2026)
 
 - Corrige a alteração anterior que atualizou a versão e a documentação, mas não substituiu o círculo sólido no código do ataque.
