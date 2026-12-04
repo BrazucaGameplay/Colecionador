@@ -35,9 +35,11 @@ export const ISLAND_04_LAYOUT = Object.freeze([
   { id: 'island-04-snow-rock-04', assetKey: 'island-04-snow-rock', x: 2700, y: 3500, targetHeight: 330, collision: ellipse(-16, 86, 60) },
   { id: 'island-04-snow-rock-05', assetKey: 'island-04-snow-rock', x: 1200, y: 6000, targetHeight: 360, collision: ellipse(-16, 92, 64) },
 
-  { id: 'island-04-ice-well-01', assetKey: 'island-04-ice-well', x: 3020, y: 3590, targetHeight: 410, collision: ellipse(-20, 110, 76) },
-  { id: 'island-04-ice-well-02', assetKey: 'island-04-ice-well', x: 4980, y: 6480, targetHeight: 390, collision: ellipse(-20, 104, 72) },
-  { id: 'island-04-ice-well-03', assetKey: 'island-04-ice-well', x: 960, y: 6610, targetHeight: 370, collision: ellipse(-20, 100, 68) },
+  { id: 'island-04-ice-well-01', assetKey: 'island-04-ice-well', x: 3020, y: 3590, targetHeight: 230, collision: ellipse(-12, 62, 44) },
+  { id: 'island-04-ice-well-02', assetKey: 'island-04-ice-well', x: 4980, y: 6480, targetHeight: 230, collision: ellipse(-12, 62, 44) },
+  { id: 'island-04-ice-well-03', assetKey: 'island-04-ice-well', x: 960, y: 6610, targetHeight: 230, collision: ellipse(-12, 62, 44) },
+  { id: 'island-04-ice-well-04', assetKey: 'island-04-ice-well', x: 1900, y: 4700, targetHeight: 230, collision: ellipse(-12, 62, 44) },
+  { id: 'island-04-ice-well-05', assetKey: 'island-04-ice-well', x: 3900, y: 6100, targetHeight: 230, collision: ellipse(-12, 62, 44) },
 
   { id: 'island-04-crystal-l3-01', assetKey: 'island-04-crystal-l3', x: 3500, y: 4440, targetHeight: 490, collision: ellipse(-20, 80, 60) },
   { id: 'island-04-crystal-l3-02', assetKey: 'island-04-crystal-l3', x: 2190, y: 6220, targetHeight: 460, collision: ellipse(-20, 76, 56) }

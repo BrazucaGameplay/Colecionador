@@ -18,9 +18,27 @@ export function createIslandPortal(scene, config) {
   let portalImageHeight = 0;
 
   if (hasPortalAsset) {
-    const portalImage = scene.add.image(0, 0, asset.key)
-      .setOrigin(0.5, 1)
-      .setScale(Number(definition.visualScale) || 0.55);
+    let portalImage;
+    if (asset.frameWidth && asset.frameHeight && asset.frameCount > 1) {
+      const animationKey = asset.animationKey || config.id + '-portal-idle';
+      if (!scene.anims.exists(animationKey)) {
+        scene.anims.create({
+          key: animationKey,
+          frames: scene.anims.generateFrameNumbers(asset.key, { start: 0, end: asset.frameCount - 1 }),
+          frameRate: asset.frameRate || 9,
+          repeat: -1
+        });
+      }
+      portalImage = scene.add.sprite(0, 0, asset.key)
+        .setOrigin(0.5, 1)
+        .setScale(Number(definition.visualScale) || 0.55)
+        .play(animationKey);
+      container.setData('portalAnimationKey', animationKey);
+    } else {
+      portalImage = scene.add.image(0, 0, asset.key)
+        .setOrigin(0.5, 1)
+        .setScale(Number(definition.visualScale) || 0.55);
+    }
     portalImageHeight = portalImage.displayHeight;
     container.add(portalImage);
   }

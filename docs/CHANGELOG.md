@@ -1,4 +1,4 @@
-## 2.35.59 — Amplia o mar ao norte da Ilha Glacial (04/12/2026)
+## 2.35.60 — Adiciona portal animado e ajusta os poços da Ilha Glacial (04/12/2026)\n\n- Adiciona o portal `idle_strip9.png` como spritesheet de nove quadros de 192 × 192, animado em loop a 9 FPS e integrado à interação de viagem entre ilhas.\n- Acrescenta duas instâncias de poço de gelo, totalizando cinco.\n- Padroniza os cinco poços em altura visual 230 e reduz suas colisões para acompanhar a escala.\n- Atualiza o carregamento, a limpeza da animação, a validação de dimensões/quadros e o estado da Ilha Glacial.\n- Atualiza `cross-spawn` para 7.1.2, corrigindo a vulnerabilidade de alta severidade que bloqueava o workflow de publicação.\n- Versão PATCH: 2.35.59 → 2.35.60.\n\n## 2.35.59 — Amplia o mar ao norte da Ilha Glacial (04/12/2026)
 
 - Amplia o mundo da Ilha Glacial de 6000 × 6000 para 6000 × 8400, reservando 2400 unidades de oceano acima do terreno.
 - Preserva o terreno original em 6000 × 6000, reposicionado para Y=2400 sem deformação ou recompressão.

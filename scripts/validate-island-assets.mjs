@@ -6,6 +6,12 @@ import { getIslandCatalog, getIslandDefinition } from '../src/world/islands/Isla
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const publicRoot = resolve(projectRoot, 'public');
 
+function readPngInfo(buffer, label) {
+  const signature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
+  if (buffer.length < 24 || !buffer.subarray(0, 8).equals(signature)) throw new Error('Asset não é um PNG válido: ' + label);
+  return { width: buffer.readUInt32BE(16), height: buffer.readUInt32BE(20) };
+}
+
 function readWebpInfo(buffer, label) {
   if (buffer.toString('ascii', 0, 4) !== 'RIFF' || buffer.toString('ascii', 8, 12) !== 'WEBP') {
     throw new Error('Asset não é um WebP válido: ' + label);
@@ -43,6 +49,15 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
 
   const optionalAssets = [config.assets?.portal, ...(config.assets?.terrainExtensions || []), ...(config.assets?.structures || []), ...(config.assets?.trees || [])].filter(Boolean);
   for (const asset of optionalAssets) await requireAsset(asset, entry.id, 'asset complementar');
+  if (entry.id === 'island-04') {
+    const portal = config.assets?.portal;
+    const portalPath = await requireAsset(portal, entry.id, 'portal animado');
+    const portalInfo = readPngInfo(await readFile(portalPath), 'public/' + portal.path);
+    if (portalInfo.width !== 1728 || portalInfo.height !== 192 || portal.frameWidth !== 192 || portal.frameHeight !== 192 || portal.frameCount !== 9) {
+      throw new Error('O portal animado da Ilha Glacial deve ser uma spritesheet PNG de 1728 × 192, com nove quadros de 192 × 192.');
+    }
+    if (config.interactions?.islandHub?.type !== 'portal') throw new Error('A Ilha Glacial deve possuir interação configurada para o portal.');
+  }
 
   for (const extension of config.assets?.terrainExtensions || []) {
     const absolutePath = await requireAsset(extension, entry.id, 'extensão de terreno');
@@ -73,11 +88,11 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
       ['island-04-snow-log', 5],
       ['island-04-dry-bush', 5],
       ['island-04-snow-rock', 5],
-      ['island-04-ice-well', 3],
+      ['island-04-ice-well', 5],
       ['island-04-crystal-l3', 2]
     ]);
-    if (layout.length !== 27 || assetKeys.size !== expected.size) {
-      throw new Error('A Ilha 4 deve possuir 27 instâncias e nove assets decorativos registrados.');
+    if (layout.length !== 29 || assetKeys.size !== expected.size) {
+      throw new Error('A Ilha 4 deve possuir 29 instâncias e nove assets decorativos registrados.');
     }
     const placement = config.terrainPlacement;
     const dungeon = layout.find(item => item.id === 'island-04-dungeon');
@@ -98,6 +113,10 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
       if (!assetKeys.has(key) || layout.filter(item => item.assetKey === key).length !== count) {
         throw new Error('Quantidade de estruturas inválida na Ilha 4: ' + key);
       }
+    }
+    const wells = layout.filter(item => item.assetKey === 'island-04-ice-well');
+    if (wells.length !== 5 || wells.some(item => item.targetHeight !== 230 || item.collision?.radiusX !== 62 || item.collision?.radiusY !== 44)) {
+      throw new Error('Os cinco poços da Ilha Glacial devem usar altura visual 230 e colisões proporcionais 62 × 44.');
     }
   }
 

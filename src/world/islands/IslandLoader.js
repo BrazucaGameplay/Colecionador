@@ -43,7 +43,17 @@ export default class IslandLoader {
     };
     queueImage(config.assets.terrain.key, config.assets.terrain.path);
     for (const extension of config.assets.terrainExtensions || []) queueImage(extension.key, extension.path);
-    if (config.assets.portal) queueImage(config.assets.portal.key, config.assets.portal.path);
+    if (config.assets.portal) {
+      const portal = config.assets.portal;
+      if (portal.frameWidth && portal.frameHeight) {
+        if (scene.textures.exists(portal.key)) throw new Error('Chave de textura já ocupada: ' + portal.key);
+        loader.spritesheet(portal.key, base + portal.path + '?v=' + encodeURIComponent(config.assetVersion || config.id), {
+          frameWidth: portal.frameWidth,
+          frameHeight: portal.frameHeight
+        });
+        this.textureKeys.add(portal.key);
+      } else queueImage(portal.key, portal.path);
+    }
     for (const structure of config.assets.structures || []) queueImage(structure.key, structure.path);
     for (const tree of config.assets.trees) queueImage(tree.key, tree.path);
     const selection = resolveIslandAssetSelection(config);

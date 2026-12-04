@@ -7,13 +7,21 @@ export const ISLAND_04_CONFIG = Object.freeze({
   shape: Object.freeze({ centerX: 3000, centerY: 4200, coreRadius: 2051, baseRadius: 2889, inset: 47 }),
   oceanBounds: Object.freeze({ margin: 240, panBufferFactor: 1.02, minZoom: 0.18 }),
   terrainPlacement: Object.freeze({ x: 0, y: 2400, width: 6000, height: 6000 }),
-  assetVersion: '20261204-island-04-v9-north-ocean',
+  assetVersion: '20261204-island-04-v10-portal-wells',
   assets: Object.freeze({
     terrain: Object.freeze({
       key: 'island-04-terrain',
       path: 'assets/world/islands/island-04/terrain.webp'
     }),
     trees: Object.freeze([]),
+    portal: Object.freeze({
+      key: 'island-04-portal',
+      path: 'assets/world/islands/island-04/idle_strip9.png',
+      frameWidth: 192,
+      frameHeight: 192,
+      frameCount: 9,
+      frameRate: 9
+    }),
     structures: Object.freeze([
       Object.freeze({ key: 'island-04-dungeon', path: 'assets/world/islands/island-04/dungeon_glacial.webp' }),
       Object.freeze({ key: 'island-04-fortress', path: 'assets/world/islands/island-04/fortaleza_glacial.webp' }),
@@ -32,5 +40,19 @@ export const ISLAND_04_CONFIG = Object.freeze({
   validatedTreeIds: Object.freeze([]),
   treeTextureKeys: Object.freeze([]),
   spawnZones: Object.freeze([]),
-  spawn: Object.freeze({ x: 3000, y: 5400 })
+  spawn: Object.freeze({ x: 3000, y: 5400 }),
+  interactions: Object.freeze({
+    islandHub: Object.freeze({
+      id: 'island-04-return-portal',
+      type: 'portal',
+      x: 2800,
+      y: 6800,
+      radiusX: 180,
+      radiusY: 260,
+      activationRange: 360,
+      approach: Object.freeze({ x: 2800, y: 7000 }),
+      visualScale: 1.35,
+      discoveryLabelOffsetY: 330
+    })
+  })
 });

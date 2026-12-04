@@ -106,7 +106,9 @@ export default class WorldBootstrap {
     scene.worldObjects = [];
     scene.islandStatueLabel?.destroy();
     scene.islandStatueLabel = null;
+    const portalAnimationKey = scene.islandPortal?.getData?.('portalAnimationKey');
     scene.islandPortal?.destroy();
+    if (portalAnimationKey) scene.anims.remove(portalAnimationKey);
     scene.islandPortal = null;
     for (const ground of scene.groundObjects || []) ground.destroy();
     scene.groundObjects = [];
