@@ -115,8 +115,8 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
       }
     }
     const wells = layout.filter(item => item.assetKey === 'island-04-ice-well');
-    if (wells.length !== 5 || wells.some(item => item.targetHeight !== 230 || item.collision?.radiusX !== 62 || item.collision?.radiusY !== 44)) {
-      throw new Error('Os cinco poços da Ilha Glacial devem usar altura visual 230 e colisões proporcionais 62 × 44.');
+    if (wells.length !== 5 || wells.some(item => item.targetHeight !== 460 || item.collision?.offsetY !== -24 || item.collision?.radiusX !== 124 || item.collision?.radiusY !== 88)) {
+      throw new Error('Os cinco poços da Ilha Glacial devem usar altura visual 460 e colisões proporcionais 124 × 88.');
     }
   }
 

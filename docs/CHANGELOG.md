@@ -1,3 +1,11 @@
+## 2.35.61 — Amplia o portal e os poços de gelo da Ilha Glacial (04/12/2026)
+
+- Aumenta a escala visual do portal animado em 2,5×, de 1,35 para 3,375, e reposiciona a identificação acima da imagem ampliada.
+- Duplica a altura visual dos cinco poços de gelo de 230 para 460 unidades.
+- Duplica offset e raios de colisão dos poços para acompanhar a escala visual, sem alterar posições ou interação do portal.
+- Atualiza a versão de assets e o validador da Ilha Glacial.
+- Versão PATCH: 2.35.60 → 2.35.61.
+
 ## 2.35.60 — Adiciona portal animado e ajusta os poços da Ilha Glacial (04/12/2026)
 
 - Adiciona o portal `idle_strip9.png` como spritesheet de nove quadros de 192 × 192, animado em loop a 9 FPS e integrado à interação de viagem entre ilhas.

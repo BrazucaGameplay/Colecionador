@@ -7,7 +7,7 @@ export const ISLAND_04_CONFIG = Object.freeze({
   shape: Object.freeze({ centerX: 3000, centerY: 4200, coreRadius: 2051, baseRadius: 2889, inset: 47 }),
   oceanBounds: Object.freeze({ margin: 240, panBufferFactor: 1.02, minZoom: 0.18 }),
   terrainPlacement: Object.freeze({ x: 0, y: 2400, width: 6000, height: 6000 }),
-  assetVersion: '20261204-island-04-v10-portal-wells',
+  assetVersion: '20261204-island-04-v11-portal-wells-scale',
   assets: Object.freeze({
     terrain: Object.freeze({
       key: 'island-04-terrain',
@@ -51,8 +51,8 @@ export const ISLAND_04_CONFIG = Object.freeze({
       radiusY: 260,
       activationRange: 360,
       approach: Object.freeze({ x: 2800, y: 7000 }),
-      visualScale: 1.35,
-      discoveryLabelOffsetY: 330
+      visualScale: 3.375,
+      discoveryLabelOffsetY: 718
     })
   })
 });
