@@ -1,3 +1,10 @@
+## 2.35.52 — Aumenta a margem oceânica da Ilha Glacial (04/12/2026)
+
+- Aumenta a margem configurada do oceano de 120 para 240 unidades por lado (+120 unidades).
+- Mantém a Ilha Glacial centralizada em (3000, 3000), o mundo 6000 × 6000, zoom e terreno original.
+- Invalida o cache de navegação pela versão atualizada da configuração.
+- Versão PATCH: 2.35.51 → 2.35.52.
+
 ## 2.35.51 — Centraliza a Ilha Glacial com pouca margem oceânica (04/12/2026)
 
 - Ajusta o fundo do oceano e os limites da câmera para considerar o centro real da Ilha Glacial (3000, 3000) e o mundo de 6000 × 6000.
