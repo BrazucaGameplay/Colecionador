@@ -44,6 +44,17 @@ Antes de executar, o agente deve conseguir responder com base no documento atual
 
 Se alguma resposta essencial estiver desconhecida, fazer a consulta de leitura necessária ou interromper. Não transferir ao usuário a responsabilidade de apontar regras que já estão documentadas.
 
+
+### 0.6 Verificação do método de escrita e atomicidade do commit
+
+- Antes de qualquer gravação, identificar o comportamento real da ferramenta escolhida: se ela cria commits automaticamente, altera a branch imediatamente ou apenas prepara objetos Git.
+- Não usar uma operação de escrita por arquivo (como atualização individual via API de conteúdo) quando a tarefa exigir alterações em vários arquivos e a regra determinar um único commit. Cada chamada que cria commit automaticamente pode fragmentar a mesma tarefa.
+- Para alterações em vários arquivos, preparar todos os blobs, montar uma única árvore Git baseada na árvore do HEAD atual, criar um único commit com o HEAD atual como pai e atualizar a referência da `main` uma única vez, com verificação do SHA esperado. Não presumir nem inventar SHA de árvore ou de commit; obtê-los por consulta oficial de leitura.
+- Para alteração de um único arquivo, também verificar se a ferramenta escolhida respeita o versionamento e o agrupamento exigidos. Se a alteração de versão exigir atualizar `package.json` e `package-lock.json`, tratar os três arquivos (incluindo `agente.md`, quando aplicável) como uma única alteração lógica e um único commit.
+- Antes da primeira gravação, definir a sequência completa de operações e confirmar que ela produzirá exatamente um commit na `main`. Se as ferramentas disponíveis não permitirem garantir esse fluxo, interromper antes de gravar qualquer arquivo e informar a limitação.
+- Após gravar, conferir o HEAD da `main`, o commit criado e os arquivos alterados. Se mais de um commit tiver sido criado para a mesma tarefa, não tentar reescrever o histórico; informar o ocorrido e preservar a integridade da branch.
+- A leitura das regras não substitui esta conferência operacional: a escolha da ferramenta faz parte da conformidade e deve ser validada antes de executar.
+
 ### 0.5 Limite desta instrução
 Este protocolo orienta a execução do agente, mas não constitui bloqueio técnico imposto pelo GitHub ou pelo ambiente de ferramentas. Quando uma operação crítica exigir garantia que as instruções do modelo não podem oferecer, declarar essa limitação; não prometer que o texto, sozinho, impede violações.
 
