@@ -68,7 +68,7 @@ nem cria círculos ou outras imagens temporárias.
 
 ## WebP em atlas multidirecional
 
-A validação aceita WebP e confere dimensões, organização das células, linhas direcionais e, quando declarado, canal alfa. O Golem de Gelo usa quatro folhas independentes — `parado.webp`, `correndo.webp`, `combate.webp` e `morte.webp` — cada uma com 1024 × 1024 px, 8 colunas × 8 linhas e quadros de 128 × 128 px, sem margem ou espaçamento entre células.
+A validação aceita WebP e confere dimensões, organização das células, linhas direcionais e, quando declarado, canal alfa. O Gigante de Gelo usa quatro folhas independentes — `parado.webp`, `correndo.webp`, `combate.webp` e `morte.webp` — cada uma com 1024 × 1024 px, 8 colunas × 8 linhas e quadros de 128 × 128 px, sem margem ou espaçamento entre células.
 
 A ordem das linhas é compartilhada pelos quatro estados:
 - linha 0: sul (frente);

@@ -35,7 +35,7 @@ Cada entidade deve possuir estado próprio. Nunca compartilhar o mesmo objeto mu
 
 - A animação é opcional por espécie: alguns monstros terão sprites animados; outros podem usar uma imagem estática. A ausência de animação não impede spawn, perseguição ou combate.
 - Quando uma espécie tiver animações direcionais, o contrato previsto é de quatro direções visuais (cima, baixo, esquerda e direita); diagonais são mapeadas para a direção cardinal mais próxima. Não exigir atlas 4-way para espécies que não precisam dele.
-- **Espécies comuns registradas: Slime, Orc, Goblin e Golem de Gelo.** O Slime possui WebP por estado; o Orc usa spritesheet direcional combinado; o Goblin usa repouso estático e spritesheets direcionais separados para corrida, ataque e morte; o Golem usa pose de repouso por direção derivada do primeiro quadro da folha de caminhada, além dos atlas direcionais de caminhada, ataque e morte.
+- **Espécies comuns registradas: Slime, Orc, Goblin e Gigante de Gelo.** O Slime possui WebP por estado; o Orc usa spritesheet direcional combinado; o Goblin usa repouso estático e spritesheets direcionais separados para corrida, ataque e morte; o Gigante usa pose de repouso por direção derivada do primeiro quadro da folha de caminhada, além dos atlas direcionais de caminhada, ataque e morte.
 - Apenas ataque básico, respeitando `attackSpeed`.
 - Cada espécie referencia uma tabela de drops exclusiva em `src/data/monsters/drop-tables.js`; não há fallback compartilhado. O Slime usa a sua tabela e concede a carta Donzela Slime com 20% de chance.
 - Perseguição simples; sem árvore de decisão ou habilidades.
@@ -193,15 +193,15 @@ Exemplos são contratos, não conteúdo jogável. Zeros/nulls não são valores 
 
 ## 10. Estado real na versão 2.35.96
 
-**Já existe:** entidades Monster e Boss; quatro espécies comuns (Slime, Orc, Goblin e Golem de Gelo); três definições de Boss; spawner por zona; IA compartilhada; combate básico; navegação A*; renderizadores específicos; bestiário baseado nos catálogos.
+**Já existe:** entidades Monster e Boss; quatro espécies comuns (Slime, Orc, Goblin e Gigante de Gelo); três definições de Boss; spawner por zona; IA compartilhada; combate básico; navegação A*; renderizadores específicos; bestiário baseado nos catálogos.
 
 **Comportamento atual:** perseguição até 20 metros; ativação visual até 35 metros; histerese de saída do combate de 24 unidades além do alcance de ataque. Goblin usa alcance próprio de 10 metros; as demais espécies usam o alcance padrão de 2 metros. Zonas de spawn definem somente pontos de surgimento e população; não restringem o deslocamento de monstros já em perseguição.
 
-**Movimento e animação:** o Golem de Gelo usa norte na linha 4, leste na 2, sul na 0 e oeste na 6 em caminhada, ataque e morte; o repouso seleciona o primeiro quadro da mesma direção na folha de caminhada. A* valida a área ocupada pelo ator; rotas de alvos móveis são atualizadas após 48 unidades e intervalo mínimo de 400 ms; falhas permitem nova tentativa após 500 ms. A caminhada permanece ativa durante a rota; morte é terminal; duração da animação de ataque é independente do cooldown.
+**Movimento e animação:** o Gigante de Gelo usa norte na linha 4, leste na 2, sul na 0 e oeste na 6 em caminhada, ataque e morte; o repouso seleciona o primeiro quadro da mesma direção na folha de caminhada. A* valida a área ocupada pelo ator; rotas de alvos móveis são atualizadas após 48 unidades e intervalo mínimo de 400 ms; falhas permitem nova tentativa após 500 ms. A caminhada permanece ativa durante a rota; morte é terminal; duração da animação de ataque é independente do cooldown.
 
 **Desempenho:** ocupação de spawn considera espécies de todas as zonas do mesmo gerenciador; monstros em perseguição usam separação espacial. A navegação armazena caminhabilidade por raio de colisão.
 
-**Validação automatizada:** testes de comportamento cobrem a saída do Golem da zona de spawn, os limites de IA e as quatro linhas cardinais de seus sprites; o workflow executa a suíte Node e Playwright em cada push para main. **Pendente:** validação visual e de desempenho no Android.
+**Validação automatizada:** testes de comportamento cobrem a saída do Gigante da zona de spawn, os limites de IA e as quatro linhas cardinais de seus sprites; o workflow executa a suíte Node e Playwright em cada push para main. **Pendente:** validação visual e de desempenho no Android.
 
 ## 11. Processo de entrada de novas espécies — piloto Slime
 

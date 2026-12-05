@@ -57,7 +57,7 @@ const goblinAnimations = Object.freeze({
   death: goblinDirectionalSheet('dying', goblinDirections('morte'), 8, false, 1000)
 });
 
-// As quatro folhas do Golem de Gelo usam 8 direções × 8 quadros, em células 128 × 128.
+// As quatro folhas do Gigante de Gelo usam 8 direções × 8 quadros, em células 128 × 128.
 const ICE_GOLEM_DIRECTION_ROWS = Object.freeze({
   south: 0, southeast: 1, east: 2, northeast: 3,
   north: 4, northwest: 5, west: 6, southwest: 7
@@ -175,7 +175,7 @@ export const MONSTER_DEFINITIONS = Object.freeze({
   }),
 
   'ice-golem': Object.freeze({
-    id: 'ice-golem', name: 'Golem de Gelo', rarity: 'Comum', category: 'monster', spawnable: true,
+    id: 'ice-golem', name: 'Gigante de Gelo', rarity: 'Comum', category: 'monster', spawnable: true,
     maxHealth: 600, speed: 180, defense: 5,
     stats: Object.freeze({
       attack: 12, defense: 5, penetration: 1, attackSpeed: 0.65,
@@ -184,8 +184,8 @@ export const MONSTER_DEFINITIONS = Object.freeze({
     }),
     experience: 0, drops: getMonsterDropTable('ice-golem'),
     bestiary: Object.freeze({
-      description: 'Um guardião colossal de gelo que avança lentamente e golpeia com força devastadora.',
-      cardAsset: 'assets/cards/monsters/golem_de_gelo/golen_de_gelo.webp'
+      description: 'Um gigante colossal de gelo que avança lentamente e golpeia com força devastadora.',
+      cardAsset: 'assets/cards/monsters/golem_de_gelo/gigante_de_gelo.webp'
     }),
     collision: Object.freeze({ radius: 28 }), deathDurationMs: 667,
     visual: Object.freeze({

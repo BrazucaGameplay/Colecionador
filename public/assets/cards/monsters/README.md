@@ -7,6 +7,6 @@ Este diretório contém as cartas estáticas oficiais cadastradas no Bestiário,
 - Slime: `slime/slime.webp`
 - Orc: `orc/orc.webp`
 - Goblin: `goblin/globin.webp`
-- Golem de Gelo: `golem_de_gelo/golen_de_gelo.webp`
+- Gigante de Gelo: `golem_de_gelo/gigante_de_gelo.webp`
 
-Os nomes dos arquivos são preservados exatamente como estão na `main`. Os spritesheets de gameplay permanecem em `public/assets/monsters/`.
+A carta ativa do Gigante de Gelo usa `gigante_de_gelo.webp`; a carta antiga `golen_de_gelo.webp` foi removida. Os spritesheets de gameplay permanecem em `public/assets/monsters/`.

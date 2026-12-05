@@ -15,8 +15,8 @@
 - **Implementado:** mundo 6000 × 8400, terreno 6000 × 6000 em Y=2400, Dungeon na faixa oceânica norte e 29 estruturas independentes.
 - **Implementado:** cinco poços de gelo com altura visual de 460 unidades, sem colisão e renderizados na camada de chão, abaixo do jogador e dos monstros.
 - **Implementado:** portal de retorno com spritesheet de nove quadros e interação para abrir a seleção de ilhas.
-- **Implementado:** Golem de Gelo com zona de spawn e perseguição baseada no raio de IA, sem confinamento à zona de surgimento.
-- **Integrado no código:** repouso, caminhada, combate e morte do Golem de Gelo em folhas próprias 8 × 8, quadros 128 × 128 px e oito direções; a escala é aplicada diretamente ao quadro, sem ser recalculada usando o atlas completo.
+- **Implementado:** Gigante de Gelo com zona de spawn e perseguição baseada no raio de IA, sem confinamento à zona de surgimento.
+- **Integrado no código:** repouso, caminhada, combate e morte do Gigante de Gelo em folhas próprias 8 × 8, quadros 128 × 128 px e oito direções; a escala é aplicada diretamente ao quadro, sem ser recalculada usando o atlas completo.
 - **Pendente:** revisão visual de passagens, escala, animações e desempenho no Android; áudio regional exclusivo ainda não cadastrado.
 
 > Este documento descreve somente o estado atual. Decisões e marcos históricos ficam nos documentos especializados e em [CHANGELOG.md](CHANGELOG.md).

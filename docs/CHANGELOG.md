@@ -1,3 +1,10 @@
+## 2.35.112 — Renomeia o monstro comum e atualiza sua carta (05/12/2026)
+
+- Renomeia a espécie comum Golem de Gelo para Gigante de Gelo, preservando o ID técnico `ice-golem`, as animações, zonas de spawn e o Boss Gigante de Gelo Ancião.
+- Atualiza a carta do Bestiário para `gigante_de_gelo.webp` e remove a carta antiga `golen_de_gelo.webp`.
+- Atualiza as referências correntes na documentação da espécie e da Ilha Glacial.
+- Versão PATCH: 2.35.111 → 2.35.112.
+
 ## 2.35.111 — Amplia a aquisição automática de alvos do jogador (05/12/2026)
 
 - Aumenta a detecção automática de alvos de 5 m (375 unidades) para 10 m (750 unidades).
