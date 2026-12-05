@@ -1,3 +1,10 @@
+## 2.35.94 — Limpa recursos quando a inicialização falha (05/12/2026)
+
+- Centraliza o tratamento de falhas no carregamento da ilha, na montagem do mundo e na inicialização dos sistemas de gameplay.
+- Executa o encerramento dos sistemas já criados, destrói recursos parcialmente montados pelo WorldBootstrap e libera assets da ilha.
+- Evita flush de progresso durante inicialização incompleta e torna o shutdown idempotente para não executar a limpeza duas vezes quando a cena também emitir SHUTDOWN.
+- Versão PATCH: 2.35.93 → 2.35.94.
+
 ## 2.35.93 — Otimiza consultas de navegação e estado de movimento (05/12/2026)
 
 - Adiciona cache de caminhabilidade por raio de colisão, invalidado sempre que máscara do terreno ou obstáculos mudam; A* mantém a mesma validação de área do movimento sem repetir amostras para cada expansão.

@@ -41,6 +41,8 @@ export default class Game extends Phaser.Scene {
     this.initialized = false;
     this._deathFlowStarted = false;
     this._shutdownRequested = false;
+    this._shutdownCompleted = false;
+    this._initializationFailed = false;
     this._islandTransitionPending = false;
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, this.shutdown, this);
     // Preload e Game são cenas distintas. Reanexar os dados registrados ao contexto desta cena.
@@ -91,10 +93,11 @@ export default class Game extends Phaser.Scene {
         onProgress: (progress, message) => this.notifyLoadingProgress(progress, message)
       });
     } catch (error) {
-      this.islandLoader?.release();
-      this.islandLoader = null;
-      console.error('Não foi possível carregar a ilha ativa.', error);
-      window.dispatchEvent(new CustomEvent('colecionador:loading-error', { detail: { message: 'Falha ao carregar a ilha. Recarregue o jogo.' } }));
+      this.handleInitializationFailure(
+        error,
+        'Não foi possível carregar a ilha ativa.',
+        'Falha ao carregar a ilha. Recarregue o jogo.'
+      );
       return;
     }
     if (this._shutdownRequested) return;
@@ -171,8 +174,11 @@ export default class Game extends Phaser.Scene {
         onProgress: (progress, message) => this.notifyLoadingProgress(progress, message)
       });
     } catch (error) {
-      console.error('Não foi possível montar o mundo da ilha.', error);
-      window.dispatchEvent(new CustomEvent('colecionador:loading-error', { detail: { message: 'Falha ao preparar o mapa e suas estruturas. Recarregue o jogo.' } }));
+      this.handleInitializationFailure(
+        error,
+        'Não foi possível montar o mundo da ilha.',
+        'Falha ao preparar o mapa e suas estruturas. Recarregue o jogo.'
+      );
       return;
     }
     if (this._shutdownRequested) return;
@@ -281,17 +287,26 @@ export default class Game extends Phaser.Scene {
     }
 
     this.gameSystemsBootstrap = new GameSystemsBootstrap(this);
-    this.gameSystemsBootstrap.initialize({
-      player: this.player,
-      characterRenderer: this.characterRenderer,
-      camera: this.camera,
-      cameraController: this.cameraController,
-      monsterManager: this.monsterManager,
-      bossManager: this.bossManager,
-      showLevelUpNotice: level => this.showLevelUpNotice(level),
-      waifuEquipment: this.waifuEquipment,
-      getIntimacyLevel: instanceId => this.waifuIntimacy?.getProgress(instanceId)?.level || 1
-    });
+    try {
+      this.gameSystemsBootstrap.initialize({
+        player: this.player,
+        characterRenderer: this.characterRenderer,
+        camera: this.camera,
+        cameraController: this.cameraController,
+        monsterManager: this.monsterManager,
+        bossManager: this.bossManager,
+        showLevelUpNotice: level => this.showLevelUpNotice(level),
+        waifuEquipment: this.waifuEquipment,
+        getIntimacyLevel: instanceId => this.waifuIntimacy?.getProgress(instanceId)?.level || 1
+      });
+    } catch (error) {
+      this.handleInitializationFailure(
+        error,
+        'Não foi possível inicializar os sistemas de gameplay.',
+        'Falha ao inicializar os sistemas do jogo. Recarregue o jogo.'
+      );
+      return;
+    }
 
     // Game permanece ativo enquanto a interface é exibida em cena própria.
     this.scene.launch('GameUI');
@@ -622,13 +637,22 @@ export default class Game extends Phaser.Scene {
     this.tweens.add({targets:n,y:n.y-34,alpha:0,duration:1800,onComplete:()=>n.destroy()});
   }
 
+  handleInitializationFailure(error, logMessage, userMessage) {
+    console.error(logMessage, error);
+    this._initializationFailed = true;
+    this.shutdown();
+    window.dispatchEvent(new CustomEvent('colecionador:loading-error', { detail: { message: userMessage } }));
+  }
+
   shutdown() {
+    if (this._shutdownCompleted) return;
+    this._shutdownCompleted = true;
     if (window.__colecionadorE2E && window.__colecionadorE2E.getCombatState) {
       delete window.__colecionadorE2E;
     }
     this._shutdownRequested = true;
     this.initialized = false;
-    if (!this._islandTransitionPending) this.flushProgress();
+    if (!this._islandTransitionPending && !this._initializationFailed) this.flushProgress();
     this.audioManager?.destroy();
     this.audioManager = null;
     this.saveScheduler?.destroy();
