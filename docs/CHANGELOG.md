@@ -1,3 +1,10 @@
+## 2.35.114 — remove aviso redundante de validação Android (05/12/2026)
+
+- Ajusta as regras de comunicação para não repetir em relatórios a ressalva genérica de que o agente não realizou validação Android.
+- Orienta mencionar verificações em dispositivo somente quando houver uma etapa concreta necessária, pedido explícito ou resultado informado pelo usuário.
+- Remove a validação Android como item obrigatório do encerramento de toda tarefa.
+- Versão PATCH: 2.35.113 → 2.35.114.
+
 ## 2.35.113 — Reconstrói as regras normativas do agente (05/12/2026)
 
 - Reconstrói `agente.md` a partir do documento normativo anterior, preservando suas regras técnicas e operacionais não revogadas e incorporando as novas determinações do autor.

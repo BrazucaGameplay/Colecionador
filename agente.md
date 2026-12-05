@@ -70,7 +70,7 @@ Este protocolo orienta a execução do agente, mas não constitui bloqueio técn
 - Não pedir ao usuário tarefas técnicas que possam ser executadas com as ferramentas e permissões disponíveis.
 - Se uma ambiguidade alterar materialmente o resultado, fazer uma única pergunta objetiva. Caso contrário, registrar a suposição e seguir.
 - Não refatorar, renomear ou excluir arquivos fora do escopo, salvo quando a limpeza tiver sido solicitada ou a remoção for necessária e comprovada.
-- Nunca afirmar teste, build, auditoria, integração, validação Android ou publicação sem evidência do commit correspondente. Não é necessário repetir em todo relatório o que não foi executado; basta não fazer afirmações sem comprovação.
+- Nunca afirmar teste, build, auditoria, integração ou publicação sem evidência do commit correspondente. Não é necessário repetir em todo relatório o que não foi executado; basta não fazer afirmações sem comprovação.
 
 ## 2. Git, integração e publicação
 
@@ -193,7 +193,7 @@ Antes de corrigir:
 - Todo listener, tween, timer, observer ou elemento DOM criado deve ser liberado no shutdown correspondente.
 - Não alocar objetos desnecessários em `update()` ou em código executado por frame.
 - Controles do jogo são touch-only: toque define destino, arraste movimenta a câmera e pinça controla zoom. Não adicionar joystick virtual nem teclado.
-- Mudanças que afetem gestos, viewport, renderização ou carregamento em massa devem declarar o que ainda precisa ser medido no Android.
+- Quando uma mudança depender de conferência prática em dispositivo Android para sua aceitação, indicar apenas a verificação concreta que cabe ao usuário realizar; não incluir avisos genéricos sobre ausência de validação.
 
 ## 9. Catálogos e conteúdo de jogo
 
@@ -220,7 +220,7 @@ Antes de corrigir:
 - O workflow automático de publicação pode executar as etapas que já fazem parte de sua configuração. Não alterar esse workflow para remover etapas nem para produzir um status artificial.
 - Não afirmar que a alteração foi testada, validada ou aprovada quando essas ações não foram executadas.
 - Acompanhar o resultado do deploy automático para o SHA exato; se falhar, investigar e corrigir dentro do escopo até o workflow ficar verde. Informar claramente sucesso, falha ou ausência de confirmação.
-- Se o usuário validar no Android, registrar o resultado informado por ele; não alegar validação Android feita pelo agente.
+- Registrar resultados de validações em dispositivo somente quando o próprio usuário os informar.
 
 ## 12. Segurança e privacidade
 
@@ -241,16 +241,15 @@ Antes de corrigir:
 ## 14. Comunicação e encerramento
 
 - Responder em português, diretamente e de forma legível em tela de celular.
+- Não incluir em relatórios rotineiros a frase ou ressalva genérica de que a validação Android não foi feita pelo agente. Essa informação é óbvia e sua repetição é redundante. Mencionar uma etapa no Android somente quando houver uma verificação concreta necessária, uma solicitação explícita do usuário ou um resultado de teste informado por ele.
 - Relatar falhas, limitações e incertezas sem ocultá-las.
-- Encerrar cada tarefa em até cinco itens: (1) arquivos e comportamento alterados; (2) versão e commit; (3) validações executadas e resultados; (4) estado da publicação; (5) o que falta conferir no Android. Não declarar tarefa concluída enquanto o workflow do SHA correto estiver pendente ou com falha.
+- Encerrar cada tarefa em até quatro itens: (1) arquivos e comportamento alterados; (2) versão e commit; (3) validações executadas e resultados relevantes; (4) estado da publicação. Não declarar tarefa concluída enquanto o workflow do SHA correto estiver pendente ou com falha.
 - Estados de acompanhamento:
   - **Commitado; publicação pendente:** estado intermediário, não é encerramento da tarefa.
   - **Publicado e confirmado:** workflow de deploy do SHA atual concluído com sucesso.
   - **Bloqueado/não confirmado:** impossibilidade técnica real ou ausência de evidência suficiente; declarar a causa.
 - Não usar aprovação de CI ou testes como condição para gravar alterações na `main` ou para publicar. Um workflow antigo não comprova o deploy de uma alteração nova; confirmar o SHA exato publicado.
-- Após cada tarefa, acompanhar o deploy do commit correto e informar o hash curto. Não solicitar autorização adicional para executar o comando já concluído pelo usuário; não alegar validação Android feita pelo agente se ela não ocorreu.
-- Recap integral do jogo somente quando solicitado ou em marcos importantes; nas demais tarefas, atualizar apenas seções afetadas do estado atual.
-
+- Após cada tarefa, acompanhar o deploy do commit correto e informar o hash curto. Não solicitar autorização adicional para executar o comando já concluído pelo usuário.
 - Recap integral do jogo somente quando solicitado ou em marcos importantes; nas demais tarefas, atualizar apenas seções afetadas do estado atual.
 
 
