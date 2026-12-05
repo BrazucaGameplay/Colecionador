@@ -1,3 +1,9 @@
+## 2.35.98 — Corrige os caminhos do validador de sprites (05/12/2026)
+
+- Corrige as expressões de caminho do validador para usar o prefixo literal assets/monsters/, evitando erro de sintaxe no Node.
+- Mantém a validação de estados staticFrame, da spritesheet de origem, dimensões, quantidade de quadros e linhas direcionais.
+- Versão PATCH: 2.35.97 → 2.35.98.
+
 ## 2.35.97 — Valida repouso estático derivado de spritesheet (05/12/2026)
 
 - Corrige o prebuild: o validador de monstros agora reconhece estados staticFrame que reutilizam a textura de outro estado, sem exigir um caminho de imagem próprio.

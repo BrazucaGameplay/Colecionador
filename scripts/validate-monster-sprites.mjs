@@ -89,7 +89,7 @@ for (const definition of Object.values(MONSTER_DEFINITIONS)) {
           throw new Error('Linha direcional inválida no estado estático: ' + definition.id + '/' + direction);
         }
       }
-      const relative = sourcePack.path.replace(/^assets\\/monsters\\//, '');
+      const relative = sourcePack.path.replace('assets/monsters/', '');
       await validateSheet(relative, sourcePack);
       continue;
     }
@@ -98,7 +98,7 @@ for (const definition of Object.values(MONSTER_DEFINITIONS)) {
         throw new Error('Caminho ausente no pacote direcional: ' + definition.id + '/' + pack.id);
       }
       for (const file of Object.values(pack.directionFiles)) {
-        const relative = path.posix.join(pack.path.replace(/^assets\\/monsters\\//, ''), file);
+        const relative = path.posix.join(pack.path.replace('assets/monsters/', ''), file);
         await validateSheet(relative, pack);
         enabledAssets += 1;
       }
@@ -107,7 +107,7 @@ for (const definition of Object.values(MONSTER_DEFINITIONS)) {
     if (typeof pack.path !== 'string') {
       throw new Error('Caminho ausente no pacote de animação: ' + definition.id + '/' + pack.id);
     }
-    const relative = pack.path.replace(/^assets\\/monsters\\//, '');
+    const relative = pack.path.replace('assets/monsters/', '');
     const file = path.join(directory, relative);
     await access(file);
     if (pack.frameWidth && pack.frameHeight) await validateSheet(relative, pack);
