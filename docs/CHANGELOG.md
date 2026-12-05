@@ -1,3 +1,10 @@
+## 2.35.113 — Reconstrói as regras normativas do agente (05/12/2026)
+
+- Reconstrói `agente.md` a partir do documento normativo anterior, preservando suas regras técnicas e operacionais não revogadas e incorporando as novas determinações do autor.
+- Define expressamente a autoridade do autor, preservação de regras não revogadas, sugestões sem implementação não autorizada e acompanhamento do deploy até o sinal verde do SHA correto.
+- Sincroniza `package.json` e os dois campos de versão raiz do `package-lock.json`.
+- Versão PATCH: 2.35.112 → 2.35.113.
+
 ## 2.35.112 — Renomeia o monstro comum e atualiza sua carta (05/12/2026)
 
 - Renomeia a espécie comum Golem de Gelo para Gigante de Gelo, preservando o ID técnico `ice-golem`, as animações, zonas de spawn e o Boss Gigante de Gelo Ancião.
