@@ -7,7 +7,7 @@ export const ISLAND_04_CONFIG = Object.freeze({
   shape: Object.freeze({ centerX: 3000, centerY: 4200, coreRadius: 2051, baseRadius: 2889, inset: 47 }),
   oceanBounds: Object.freeze({ margin: 240, panBufferFactor: 1.02, minZoom: 0.18 }),
   terrainPlacement: Object.freeze({ x: 0, y: 2400, width: 6000, height: 6000 }),
-  assetVersion: '20261205-island-04-v12-ice-golem',
+  assetVersion: '20261205-island-04-v13-ice-golem-death',
   assets: Object.freeze({
     terrain: Object.freeze({
       key: 'island-04-terrain',
@@ -46,7 +46,7 @@ export const ISLAND_04_CONFIG = Object.freeze({
       x: 3000,
       y: 5400,
       radius: 1000,
-      maxAlive: 8,
+      maxAlive: 40,
       minPlayerDistance: 0,
       collisionRadius: 28,
       respawnMs: 15000,

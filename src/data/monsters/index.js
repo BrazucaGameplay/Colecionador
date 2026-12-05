@@ -162,12 +162,12 @@ export const MONSTER_DEFINITIONS = Object.freeze({
     rarity: 'Comum',
     category: 'monster',
     spawnable: true,
-    maxHealth: 120,
+    maxHealth: 600,
     speed: 42,
     defense: 5,
     stats: Object.freeze({
       attack: 12, defense: 5, penetration: 1, attackSpeed: 0.65,
-      movementSpeed: 0.62, maxHealth: 120, maxEnergy: 30,
+      movementSpeed: 0.62, maxHealth: 600, maxEnergy: 30,
       healthRegen: 0.15, energyRegen: 0.1, tenacity: 5
     }),
     experience: 0,
@@ -177,7 +177,7 @@ export const MONSTER_DEFINITIONS = Object.freeze({
       cardAsset: null
     }),
     collision: Object.freeze({ radius: 28 }),
-    deathDurationMs: 600,
+    deathDurationMs: 667,
     visual: Object.freeze({
       enabled: true, scale: 0.9, shadowScale: 2, originX: 0.5, originY: 0.92,
       attackDurationMs: 667,
@@ -191,6 +191,13 @@ export const MONSTER_DEFINITIONS = Object.freeze({
           path: 'assets/monsters/ice-golem/correndo.webp',
           frameWidth: 256, frameHeight: 256, frameCount: 8, sheetRows: 8,
           frameRate: 12, loop: true,
+          directionRows: Object.freeze({ south: 0, west: 6, east: 2, north: 4 })
+        }),
+        death: Object.freeze({
+          id: 'death', key: 'monster-ice-golem-death',
+          path: 'assets/monsters/ice-golem/morte.webp',
+          frameWidth: 256, frameHeight: 256, frameCount: 8, sheetRows: 8,
+          frameRate: 12, loop: false, durationMs: 667,
           directionRows: Object.freeze({ south: 0, west: 6, east: 2, north: 4 })
         }),
         attack: Object.freeze({

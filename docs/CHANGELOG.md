@@ -1,3 +1,12 @@
+## 2.35.70 — Integra a morte do Golem de Gelo e ajusta a população (05/12/2026)
+
+- Integra morte.webp como animação direcional de morte, 8 quadros por direção, 12 FPS e duração de 667 ms.
+- Aumenta a vida máxima do Golem de Gelo de 120 para 600.
+- Aumenta a população máxima da zona da Ilha Glacial de 8 para 40.
+- Registra a validação Android informada pelo usuário após a integração anterior.
+- Preserva os demais atributos, a ausência de drops/XP e a pendência da carta do Bestiário.
+- Versão PATCH: 2.35.69 → 2.35.70.
+
 ## 2.35.69 — Corrige a validação de atlas direcionais (05/12/2026)
 
 - Ajusta o validador para calcular a altura de atlas combinados usando o número de linhas direcionais quando sheetRows não é declarado.
