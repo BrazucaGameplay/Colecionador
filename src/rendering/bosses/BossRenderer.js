@@ -65,7 +65,7 @@ export default class BossRenderer {
     const assets = this.definition.assets?.[state] || {};
     return assets[direction] || assets.south || Object.values(assets)[0] || null;
   }
-  playBasicAttackEffect(durationMs) {
+  playBasicAttackEffect(durationMs, target = null) {
     const config = this.definition?.basicAttack?.animation;
     if (!config?.key || !Array.isArray(config.frames) || !config.frames.length || !this.scene.anims.exists(config.key)) return false;
     const firstFrameKey = config.key + '-' + config.frames[0];
@@ -76,12 +76,15 @@ export default class BossRenderer {
         .setScale(this.sprite.scaleX ?? 1, this.sprite.scaleY ?? 1);
     }
     this.attackEffectSprite.anims.stop();
+    const anchorX = Number.isFinite(target?.x) ? target.x : this.boss.x;
+    const anchorY = Number.isFinite(target?.y) ? target.y : this.boss.y;
     this.attackEffectSprite.setTexture(firstFrameKey).setFrame(0)
-      .setPosition(this.boss.x, this.boss.y)
+      .setPosition(anchorX, anchorY)
       .setOrigin(this.sprite.originX ?? 0.5, this.sprite.originY ?? 0.92)
       .setScale(this.sprite.scaleX ?? 1, this.sprite.scaleY ?? 1)
-      .setDepth((Number(this.sprite.depth) || 0) + 0.1)
       .setVisible(this.inView);
+    if (this.depthManager) this.depthManager.apply(this.attackEffectSprite, anchorY, 'actor');
+    else this.attackEffectSprite.setDepth(Number(this.sprite.depth) || 0);
     if (Number.isFinite(durationMs) && durationMs > 0) this.attackEffectSprite.anims.play({ key: config.key, duration: durationMs, repeat: 0 }, true);
     else this.attackEffectSprite.anims.play(config.key, true);
     return true;
@@ -121,7 +124,7 @@ export default class BossRenderer {
       this.currentAssetKey = asset.key; this.currentState = key === 'run' ? 'walking' : 'attack'; this.currentDirection = direction;
       this.actionDurationMs = attackDuration;
       this.actionUntil = key === 'run' ? 0 : now + attackDuration;
-      if (state === 'attack') this.playBasicAttackEffect(attackDuration);
+      if (state === 'attack') this.playBasicAttackEffect(attackDuration, _target);
     }
     this.sprite.setVisible(this.inView); this.nameLabel?.setVisible(this.inView); this.healthBar?.setVisible(this.inView);
     this.shadow?.setVisible(this.inView && this.shadowEnabled); return true;
@@ -131,7 +134,6 @@ export default class BossRenderer {
     this.lastX = x; this.lastY = y; this.sprite?.setPosition(x, y);
     this.nameLabel?.setPosition(x, y - BOSS_HUD_NAME_OFFSET); this.healthBar?.setPosition(x, y - BOSS_HUD_BAR_OFFSET);
     this.shadow?.setPosition(x, y - 2);
-    this.attackEffectSprite?.setPosition(x, y).setDepth((Number(this.sprite?.depth) || 0) + 0.1);
     if (this.shadow) this.depthManager?.apply(this.shadow, y, 'shadow');
     if (this.sprite) this.depthManager?.apply(this.sprite, y, 'actor');
     if (this.nameLabel) this.depthManager?.apply(this.nameLabel, y, 'foreground');
