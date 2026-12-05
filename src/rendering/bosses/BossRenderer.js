@@ -4,7 +4,7 @@ function getDirection(actor) {
   return y < 0 ? 'north' : 'south';
 }
 const HEALTH_BAR_WIDTH = 440, HEALTH_BAR_HEIGHT = 36;
-const BOSS_HUD_NAME_OFFSET = 620, BOSS_HUD_BAR_OFFSET = 596;
+const BOSS_HUD_NAME_GAP = 56, BOSS_HUD_BAR_GAP = 40;
 export default class BossRenderer {
   constructor(scene, boss, definition, depthManager) {
     this.scene = scene; this.depthManager = depthManager; this.sprite = null; this.shadow = null;
@@ -25,17 +25,25 @@ export default class BossRenderer {
     this.sprite.setOrigin(0.5, 0.92).setScale(scale).setFrame(definition.animation?.states?.idle?.frame ?? 0);
     this.frameBox = { width: width * scale, height: height * scale };
     const name = definition.bestiary?.name || definition.name;
-    if (!this.nameLabel) this.nameLabel = this.scene.add.text(boss.x, boss.y - BOSS_HUD_NAME_OFFSET, name, {
+    if (!this.nameLabel) this.nameLabel = this.scene.add.text(boss.x, boss.y, name, {
       fontFamily: 'Georgia, serif', fontSize: '64px', fontStyle: 'bold', color: '#fff0cf', stroke: '#35100b', strokeThickness: 12, align: 'center'
     }).setOrigin(0.5, 1);
-    else this.nameLabel.setText(name).setPosition(boss.x, boss.y - BOSS_HUD_NAME_OFFSET).setVisible(true);
+    else this.nameLabel.setText(name).setVisible(true);
     this.healthBar = this.healthBar || this.scene.add.graphics();
-    this.healthBar.setPosition(boss.x, boss.y - BOSS_HUD_BAR_OFFSET).setVisible(true);
+    this.healthBar.setVisible(true);
+    this.updateHudPosition(boss.x, boss.y);
     this.depthManager?.apply(this.sprite, boss.y, 'actor'); this.depthManager?.apply(this.nameLabel, boss.y, 'foreground');
     this.depthManager?.apply(this.healthBar, boss.y, 'foreground');
     this.lastHealthRatio = null; this.updateHealthBar();
     if (this.shadow) this.shadow.setPosition(boss.x, boss.y - 2).setVisible(false);
     this.play('idle', 0); return this;
+  }
+  updateHudPosition(x, y) {
+    if (!this.sprite || !this.frameBox) return;
+    const originY = Number.isFinite(this.sprite.originY) ? this.sprite.originY : 0.5;
+    const spriteTop = y - this.frameBox.height * originY;
+    this.nameLabel?.setPosition(x, spriteTop - BOSS_HUD_NAME_GAP);
+    this.healthBar?.setPosition(x, spriteTop - BOSS_HUD_BAR_GAP);
   }
   updateHealthBar() {
     if (!this.healthBar || !this.boss) return;
@@ -133,7 +141,7 @@ export default class BossRenderer {
   setTransform(x, y) {
     if (this.destroyed || (x === this.lastX && y === this.lastY)) return;
     this.lastX = x; this.lastY = y; this.sprite?.setPosition(x, y);
-    this.nameLabel?.setPosition(x, y - BOSS_HUD_NAME_OFFSET); this.healthBar?.setPosition(x, y - BOSS_HUD_BAR_OFFSET);
+    this.updateHudPosition(x, y);
     this.shadow?.setPosition(x, y - 2);
     if (this.shadow) this.depthManager?.apply(this.shadow, y, 'shadow');
     if (this.sprite) this.depthManager?.apply(this.sprite, y, 'actor');

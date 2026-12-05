@@ -1,3 +1,9 @@
+## 2.35.106 — Alinha o HUD do Boss ao sprite (05/12/2026)
+
+- Remove os deslocamentos fixos do nome e da barra de vida do Boss.
+- Calcula as posições a partir do limite superior real do quadro renderizado e mantém o HUD ancorado ao personagem durante o movimento e a reinicialização do renderer.
+- Versão PATCH: 2.35.105 → 2.35.106.
+
 ## 2.35.105 — Corrige a sintaxe do workflow de publicação (05/12/2026)
 
 - Remove a chave `if` duplicada da etapa de testes do job de validação; a condição `if: false` permanece, mantendo os testes pausados conforme solicitado.
