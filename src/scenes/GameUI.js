@@ -13,6 +13,9 @@ export default class GameUI extends Phaser.Scene {
   constructor() {
     super('GameUI');
     this.refreshElapsed = 0;
+    this.defeatOverlay = null;
+    this.defeatText = null;
+    this.defeatTimer = null;
   }
 
   preload() {
@@ -55,6 +58,32 @@ export default class GameUI extends Phaser.Scene {
     this.htmlUI?.refresh();
   }
 
+  showDefeatSequence(onComplete = () => {}) {
+    if (this.defeatOverlay) return;
+    this.htmlUI?.closePanel();
+    this.gameScene?.touchInput?.setInputBlocked(true);
+    const size = getCanvasLogicalSize(this.game);
+    this.defeatOverlay = this.add.rectangle(size.width / 2, size.height / 2, size.width, size.height, 0x000000, 1)
+      .setScrollFactor(0).setDepth(10000).setAlpha(0);
+    this.defeatText = this.add.text(size.width / 2, size.height / 2, 'FRACO', {
+      fontFamily: 'Georgia, serif', fontSize: `${Math.max(42, Math.min(72, size.width * 0.16))}px`,
+      fontStyle: 'bold', color: '#ffffff', stroke: '#240d0d', strokeThickness: 5, align: 'center'
+    }).setOrigin(0.5).setScrollFactor(0).setDepth(10001).setAlpha(0);
+    this.tweens.add({
+      targets: this.defeatOverlay, alpha: 1, duration: 420, ease: 'Sine.easeIn',
+      onComplete: () => {
+        this.defeatText?.setAlpha(1);
+        this.defeatTimer = this.time.delayedCall(1500, () => {
+          this.defeatText?.setAlpha(0);
+          onComplete();
+          this.defeatOverlay?.destroy(); this.defeatOverlay = null;
+          this.defeatText?.destroy(); this.defeatText = null;
+          this.gameScene?.touchInput?.setInputBlocked(false);
+        });
+      }
+    });
+  }
+
   openPanel(key) {
     this.htmlUI?.openPanel(key);
   }
@@ -70,6 +99,8 @@ export default class GameUI extends Phaser.Scene {
     const ratio = Number(pixelRatio) > 0 ? Number(pixelRatio) : getCanvasPixelRatio(this.game);
     const canvas = this.game.canvas;
     this.cameras.main.setViewport(0, 0, canvas.width, canvas.height);
+    if (this.defeatOverlay) this.defeatOverlay.setPosition(logicalWidth / 2, logicalHeight / 2).setSize(logicalWidth, logicalHeight);
+    if (this.defeatText) this.defeatText.setPosition(logicalWidth / 2, logicalHeight / 2);
     this.cameras.main.setOrigin(0, 0).setZoom(ratio).setScroll(0, 0);
     this.cameras.main.roundPixels = true;
     this.htmlUI?.layout();
@@ -84,6 +115,9 @@ export default class GameUI extends Phaser.Scene {
   }
 
   shutdown() {
+    this.defeatTimer?.remove?.(false);
+    this.defeatOverlay?.destroy(); this.defeatOverlay = null;
+    this.defeatText?.destroy(); this.defeatText = null;
     this.game.events.off('canvasresolutionchange', this.handleResize, this);
     this.htmlUI?.destroy();
     this.htmlUI = null;

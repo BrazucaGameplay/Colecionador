@@ -39,6 +39,7 @@ export default class Game extends Phaser.Scene {
 
   async create() {
     this.initialized = false;
+    this._deathFlowStarted = false;
     this._shutdownRequested = false;
     this._islandTransitionPending = false;
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, this.shutdown, this);
@@ -529,11 +530,19 @@ export default class Game extends Phaser.Scene {
     this.waifuAbilities?.retryPendingAppearanceSync(time);
     const updateStartedAt = performance.now();
     if (!this.player?.alive) {
-      this.movementEngine?.clearManualDestination();
-      if (this.characterRenderer?.activeAction !== 'dying') this.characterRenderer?.playAction('dying');
+      this.beginPlayerDefeat();
+      this.cameraController?.update(delta);
+      this.performanceMonitor?.update(delta, performance.now() - updateStartedAt, this.monsterManager?.metrics);
+      return;
     }
-    this.movementEngine?.setPaused(!this.player?.alive);
+    this.movementEngine?.setPaused(false);
     this.gameplaySimulation?.advance(delta, this.time.now, this.camera);
+    if (!this.player?.alive) {
+      this.beginPlayerDefeat();
+      this.cameraController?.update(delta);
+      this.performanceMonitor?.update(delta, performance.now() - updateStartedAt, this.monsterManager?.metrics);
+      return;
+    }
     this.abilityVfx?.update();
     const combatTarget = this.combatDirector?.target;
     const bossEncounter = Boolean(combatTarget?.isBoss || combatTarget?.definition?.category === 'boss');
@@ -542,6 +551,70 @@ export default class Game extends Phaser.Scene {
     this.cameraController?.update(delta);
     if (!this.movementEngine?.destination) this.destinationMarker?.setVisible(false);
     this.performanceMonitor?.update(delta, performance.now() - updateStartedAt, this.monsterManager?.metrics);
+  }
+
+
+  beginPlayerDefeat() {
+    if (this._deathFlowStarted || !this.player || this.player.alive) return;
+    this._deathFlowStarted = true;
+    this.movementEngine?.setPaused(true);
+    this.movementEngine?.clearManualDestination();
+    this.movementEngine?.resetIntent('player');
+    this.movementIntents?.clearAll();
+    this.gameplayCommands?.clear();
+    if (this.combatDirector) { this.combatDirector.target = null; this.combatDirector.targetId = null; }
+    this.combatResolver?.setTarget(null);
+    this.effectScheduler?.clear();
+    this.audioManager?.setCombat(false);
+    this.audioManager?.setLoopEffect('player.footsteps', false);
+    const startDefeatSequence = () => {
+      if (!this._deathFlowStarted || !this.player || this.player.alive) return;
+      if (this.uiScene?.showDefeatSequence) this.uiScene.showDefeatSequence(() => this.respawnPlayer());
+      else this.time.delayedCall(1900, () => this.respawnPlayer());
+    };
+    const started = this.characterRenderer?.playAction('dying');
+    const sprite = this.characterRenderer?.sprite;
+    if (started && sprite?.anims?.isPlaying) sprite.once('animationcomplete', startDefeatSequence);
+    else this.time.delayedCall(900, startDefeatSequence);
+  }
+
+  getPortalRespawnPoint() {
+    const interaction = this.islandConfig?.interactions?.islandHub;
+    if (!interaction) return this.navigation?.findNearestWalkablePoint(this.islandConfig?.spawn?.x ?? 0, this.islandConfig?.spawn?.y ?? 0) || { x: this.player.x, y: this.player.y };
+    const approach = interaction.approach;
+    const distance = approach ? Math.hypot(approach.x - interaction.x, approach.y - interaction.y) : Infinity;
+    const candidate = distance <= 500 && distance > 0 ? approach : { x: interaction.x, y: interaction.y + 180 };
+    return this.navigation?.findNearestWalkablePoint(candidate.x, candidate.y, 64)
+      || (approach ? this.navigation?.findNearestWalkablePoint(approach.x, approach.y, 64) : null)
+      || this.navigation?.findNearestWalkablePoint(this.islandConfig?.spawn?.x ?? 0, this.islandConfig?.spawn?.y ?? 0)
+      || { x: this.player.x, y: this.player.y };
+  }
+
+  respawnPlayer() {
+    if (!this._deathFlowStarted || !this.player || this.player.alive) return false;
+    const point = this.getPortalRespawnPoint();
+    this.player.setPosition(point.x, point.y);
+    this.player.alive = true;
+    this.player.health = this.player.maxHealth;
+    this.player.energy = this.player.maxEnergy;
+    this.player.moving = false;
+    this.player.stunnedUntil = 0;
+    this.player.inCombatUntil = 0;
+    this.player.invulnerableUntil = (this.gameplaySimulation?.getTime?.() ?? this.time.now) + 2000;
+    this.movementEngine?.resetIntent('player');
+    this.movementEngine?.setPaused(false);
+    this.movementIntents?.clearAll();
+    if (this.combatDirector) { this.combatDirector.target = null; this.combatDirector.targetId = null; }
+    this.combatResolver?.setTarget(null);
+    this.characterRenderer?.cancelAction({ force: true });
+    this.characterRenderer?.setTransform(point.x, point.y);
+    this.characterRenderer?.setMoving(false);
+    this.cameraController?.followPlayer();
+    this.cameraController?.clampToWorld();
+    this._deathFlowStarted = false;
+    this.persistProgress();
+    this.flushProgress();
+    return true;
   }
 
   showLevelUpNotice(level) {

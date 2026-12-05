@@ -12,10 +12,11 @@ export default class GameplaySimulation {
     if (this.simulationTime === null) this.simulationTime = Math.max(0, Number(now) || 0) - Math.max(0, Number(delta) || 0);
     this.accumulator += Math.min(MAX_FRAME_DELTA_MS, Math.max(0, Number(delta) || 0));
     let steps = 0;
-    while (this.accumulator >= FIXED_STEP_MS && steps < MAX_STEPS_PER_FRAME) {
+    while (this.accumulator >= FIXED_STEP_MS && steps < MAX_STEPS_PER_FRAME && this.player?.alive) {
       this.simulationTime += FIXED_STEP_MS;
       this.step(FIXED_STEP_MS, this.simulationTime, camera);
       this.accumulator -= FIXED_STEP_MS; steps += 1;
+      if (!this.player?.alive) this.accumulator = 0;
     }
     this.lastSteps = steps;
     return steps;
@@ -31,6 +32,7 @@ export default class GameplaySimulation {
     this.combatResolver.setTarget(this.combatDirector.targetId);
     this.movement.update(delta, now);
     this.combatResolver.update(now);
+    if (!this.player?.alive) return;
     this.player.update(delta, now);
     this.monsterManager.update(now, delta);
     this.bossManager?.update(now, delta);

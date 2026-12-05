@@ -75,6 +75,7 @@ export default class BossAbilitySystem {
       if (!this.player?.alive) return;
       const startX = state.orbX ?? boss.x, startY = state.orbY ?? boss.y - 500;
       const targetX = this.player.x, targetY = this.player.y;
+      const playerLifeToken = this.player.lifeToken;
       const projectile = this.scene.add.circle(startX, startY, 13, 0x55e85b, 1)
         .setStrokeStyle(3, 0xcaff9c, 1).setDepth(1205);
       const travelMs = Math.max(120, Math.hypot(targetX - startX, targetY - startY) / Math.max(1, ability.projectileSpeed) * 1000);
@@ -82,7 +83,7 @@ export default class BossAbilitySystem {
         targets: projectile, x: targetX, y: targetY, duration: travelMs, ease: 'Linear',
         onComplete: () => {
           projectile.destroy();
-          if (!this.player?.alive) return;
+          if (!this.player?.alive || this.player.lifeToken !== playerLifeToken) return;
           this.effectRuntime?.applyDamage({
             source: boss, target: this.player, amount: boss.stats?.attack || 1,
             penetration: boss.stats?.penetration || 0, now: this.scene?.time?.now ?? now,

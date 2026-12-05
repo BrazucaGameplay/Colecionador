@@ -37,6 +37,8 @@ export default class Player {
     this.energy = Math.min(this.maxEnergy, safe(initial.energy, this.maxEnergy));
     this.alive = this.health > 0;
     this.stunnedUntil = 0;
+    this.invulnerableUntil = 0;
+    this.lifeToken = 0;
     this.moving = false;
     this.inCombatUntil = 0;
     this.facing = { x: 0, y: 1 };
@@ -80,18 +82,19 @@ export default class Player {
 
   takeDamage(amount = 1, now = 0, penetration = 0) {
     if (!this.alive) return { applied: 0, health: this.health, dead: true };
+    if (Number(now) < this.invulnerableUntil) return { applied: 0, health: this.health, dead: false, invulnerable: true };
     const effectiveDefense = Math.max(0, this.stats.defense - Math.max(0, safe(penetration)));
     const applied = Math.max(0, safe(amount) - effectiveDefense);
     if (!applied) return { applied: 0, health: this.health, dead: false };
     this.markCombat(now);
     this.health = Math.max(0, this.health - applied);
-    if (!this.health) { this.alive = false; this.moving = false; }
+    if (!this.health) { this.alive = false; this.moving = false; this.lifeToken += 1; }
     return { applied, health: this.health, dead: !this.alive };
   }
 
   restoreHealth(amount = this.maxHealth) {
+    if (!this.alive) return this.health;
     this.health = Math.min(this.maxHealth, this.health + safe(amount));
-    this.alive = this.health > 0;
     return this.health;
   }
   restoreEnergy(amount = this.maxEnergy) {

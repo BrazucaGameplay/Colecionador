@@ -42,6 +42,7 @@ export default class CombatResolver {
       const apply = (amount, defensePenetration) => this.player.takeDamage(amount, now, defensePenetration);
       if (this.eventPipeline) this.eventPipeline.applyDamage({ source: monster, target: this.player, amount: incomingDamage, penetration, now, apply });
       else apply(incomingDamage, penetration);
+      if (!this.player?.alive) break;
       this.player.markCombat(now);
       entry.renderer?.play?.('attack', now, this.player, interval);
     }
