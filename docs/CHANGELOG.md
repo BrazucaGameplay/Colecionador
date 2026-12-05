@@ -1,3 +1,12 @@
+## 2.35.91 — Sincroniza animações e orientação no combate (05/12/2026)
+
+- Impede que estados de caminhada ou repouso substituam a animação terminal de morte, tanto em monstros quanto em Bosses.
+- Evita que um dano não letal force o renderer para repouso enquanto a entidade continua se movendo ou atacando.
+- Atualiza a direção lógica dos combatentes para acompanhar o jogador durante o combate, preservando a orientação durante a janela travada da animação de ataque.
+- Sincroniza a direção visual da protagonista mesmo quando está parada, respeitando ações que bloqueiam a troca direcional.
+- Separa a duração da animação de ataque do intervalo entre ataques: os renderers usam a duração configurada nos assets, enquanto o cooldown continua controlando a próxima ação.
+- Versão PATCH: 2.35.90 → 2.35.91.
+
 ## 2.35.90 — Estabiliza perseguição e navegação dos monstros (05/12/2026)
 
 - Aplica histerese somente na saída do modo de combate: o monstro já engajado permanece em combate até ultrapassar o alcance de ataque em 24 unidades, sem alterar o limite geral de perseguição de 20 metros.

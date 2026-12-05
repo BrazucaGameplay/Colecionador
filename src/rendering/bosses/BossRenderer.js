@@ -91,6 +91,7 @@ export default class BossRenderer {
   }
   play(state, now = 0, _target = null, durationMs = null) {
     if (this.destroyed || !this.sprite) return false;
+    if (this.currentState === 'death' && state !== 'death') return false;
     if ((state === 'idle' || state === 'walking' || state === 'hit') && this.currentState === 'attack' && now < this.actionUntil) return false;
     if (state === 'death') {
       const asset = this.resolveAsset('death', 'south');

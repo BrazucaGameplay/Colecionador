@@ -31,8 +31,9 @@ export default class CombatResolver {
       const monsterRange = Number.isFinite(monster.definition?.attackRangeMeters)
         ? Math.max(0, monster.definition.attackRangeMeters) * WORLD_UNITS_PER_METER
         : this.attackRangeSquared ** 0.5;
+      const attackAnimationLocked = entry.renderer?.currentState === 'attack' && now < entry.renderer.actionUntil;
+      if (!attackAnimationLocked) monster.setFacing?.(dx, dy);
       if (dx * dx + dy * dy > monsterRange * monsterRange || now < (monster.nextMonsterAttackAt || 0)) continue;
-      monster.setFacing?.(dx, dy);
       const interval = 1000 / Math.max(0.1, Number(monster.effectiveAttackSpeed ?? monster.stats?.attackSpeed) || 1);
       monster.nextMonsterAttackAt = now + interval;
       monster.markCombat(now);
@@ -44,7 +45,7 @@ export default class CombatResolver {
       else apply(incomingDamage, penetration);
       if (!this.player?.alive) break;
       this.player.markCombat(now);
-      entry.renderer?.play?.('attack', now, this.player, interval);
+      entry.renderer?.play?.('attack', now, this.player);
     }
   }
   getPlayerAttackCooldown(now = 0) {

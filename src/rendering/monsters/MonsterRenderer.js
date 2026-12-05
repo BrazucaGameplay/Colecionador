@@ -113,6 +113,7 @@ export default class MonsterRenderer {
 
   play(state, now = 0, target = null, durationMs = null) {
     if (this.destroyed || !this.sprite) return false;
+    if (this.currentState === 'death' && state !== 'death') return false;
     if ((state === 'idle' || state === 'walking') &&
         this.currentState === 'attack' && now < this.actionUntil) return false;
 

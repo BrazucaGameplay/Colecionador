@@ -5,7 +5,7 @@ export default class ActorRendererSync {
   update(delta, now, camera) {
     this.playerRenderer?.setTransform(this.player.x, this.player.y);
     this.playerRenderer?.setMoving(this.player.moving);
-    if (this.player.moving) this.playerRenderer?.setDirection(this.player.facing.x, this.player.facing.y);
+    this.playerRenderer?.setDirection(this.player.facing.x, this.player.facing.y);
     this.playerRenderer?.update(delta, camera);
     this.monsterManager?.syncActorRenderers?.(now);
     this.bossManager?.syncActorRenderers?.(now);

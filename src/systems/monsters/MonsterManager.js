@@ -181,7 +181,7 @@ export default class MonsterManager {
       ? this.combatEventPipeline.applyDamage({ source: this.player, target: entry.entity, amount, penetration, now, apply })
       : apply(amount, penetration);
     if (!result.dead) {
-      entry.renderer.play(entry.entity.isBoss ? 'hit' : 'idle', now);
+      // Dano não deve substituir a animação de locomoção ou um ataque em curso.
       return result;
     }
     // Mantém na coleção ativa até o fim da janela de morte para que a entrada
@@ -242,6 +242,11 @@ export default class MonsterManager {
     for (const entry of this.activeEntries) {
       const entity = entry.entity;
       entry.renderer.setTransform(entity.x, entity.y);
+      if (entity.dead) {
+        // A morte é terminal: nenhuma sincronização de locomoção pode substituí-la.
+        entry.renderer.update(now);
+        continue;
+      }
       if (entity.moving !== entry.lastMoving) {
         entry.lastMoving = entity.moving;
         entry.renderer.play(entity.moving ? 'walking' : 'idle', now);
