@@ -1,3 +1,12 @@
+## 2.35.99 — Corrige perseguição, poços de gelo e desbloqueio de áudio (05/12/2026)
+
+- Remove o vínculo entre zona de spawn e limite de movimento dos monstros em perseguição; o alcance de IA passa a ser o único limite de aquisição e perseguição. Corrige o Golem de Gelo sem alterar velocidade ou balanceamento.
+- Converte os cinco poços de gelo da Ilha 4 em decoração de chão: sem colisão e com profundidade fixa abaixo de atores e estruturas.
+- Substitui o desbloqueio manual de AudioContext pelo evento nativo `UNLOCKED` do Phaser; ambiente e loops aguardam a liberação do Sound Manager antes de iniciar.
+- Corrige testes desatualizados de raios de IA e catálogo de ilhas; adiciona cobertura de perseguição real do Golem, colisões/camada da Ilha 4 e áudio bloqueado.
+- O workflow de push executa testes Node, Playwright e build antes da publicação.
+- Versão PATCH: 2.35.98 → 2.35.99.
+
 ## 2.35.98 — Corrige os caminhos do validador de sprites (05/12/2026)
 
 - Corrige as expressões de caminho do validador para usar o prefixo literal assets/monsters/, evitando erro de sintaxe no Node.

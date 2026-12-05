@@ -349,6 +349,14 @@ export default class Game extends Phaser.Scene {
             targetY: point.y
           };
         },
+        getAudioState() {
+          return {
+            locked: Boolean(scene.sound?.locked),
+            contextState: scene.sound?.context?.state ?? null,
+            ambientKey: scene.audioManager?.currentAmbient?.key ?? null,
+            ambientPlaying: scene.audioManager?.currentAmbient?.isPlaying ?? false
+          };
+        },
         getCombatState(id) {
           const entry = scene.monsterManager.entries.get(id) || trackedCombatEntries.get(id);
           if (!entry?.entity) return null;

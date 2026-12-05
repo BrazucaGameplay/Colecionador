@@ -1,5 +1,4 @@
 import AudioSettings from './AudioSettings.js';
-import AudioUnlockController from './AudioUnlockController.js';
 import { AUDIO_ASSETS, MUSIC_TRACKS, SOUND_EFFECTS } from '../../data/audio/AudioCatalog.js';
 
 function findTrack(id) {
@@ -19,7 +18,8 @@ export default class AudioManager {
     this.scene = scene;
     this.sound = scene.sound;
     this.settings = settings;
-    this.unlockController = new AudioUnlockController(this.sound);
+    this.onSoundUnlocked = this.handleSoundUnlocked.bind(this);
+    this.sound.on?.('unlocked', this.onSoundUnlocked);
     this.regionId = null;
     this.inCombat = false;
     this.inBossFight = false;
@@ -35,6 +35,18 @@ export default class AudioManager {
       this.applyAmbientVolume();
       this.applyLoopEffectVolume();
     });
+  }
+
+  playManagedSound(sound) {
+    if (!sound || this.sound?.locked) return false;
+    return sound.play();
+  }
+
+  handleSoundUnlocked() {
+    if (this.disposed || this.sound?.locked) return;
+    for (const sound of [this.currentAmbient, this.currentMusic, this.currentLoopEffect]) {
+      if (sound && !sound.isPlaying && !sound.isPaused) sound.play();
+    }
   }
 
   static queueAssets(loader, baseUrl = import.meta.env?.BASE_URL ?? '/', assetKeys = null) {
@@ -85,7 +97,7 @@ export default class AudioManager {
     if (volume <= 0) { this.currentMusicId = id; return; }
     this.currentMusic = this.sound.add(track.key, { loop: track.loop !== false, volume });
     this.currentMusicId = id;
-    this.currentMusic.play();
+    this.playManagedSound(this.currentMusic);
   }
 
   syncAmbient() {
@@ -99,7 +111,7 @@ export default class AudioManager {
     if (volume <= 0) return;
     this.currentAmbient = this.sound.add(track.key, { loop: track.loop !== false, volume });
     this.currentAmbientId = id;
-    this.currentAmbient.play();
+    this.playManagedSound(this.currentAmbient);
   }
 
   applyAmbientVolume() {
@@ -136,7 +148,7 @@ export default class AudioManager {
     if (volume <= 0) return false;
     this.currentLoopEffect = this.sound.add(effect.key, { loop: true, volume });
     this.currentLoopEffectId = id;
-    this.currentLoopEffect.play();
+    this.playManagedSound(this.currentLoopEffect);
     return true;
   }
 
@@ -167,6 +179,7 @@ export default class AudioManager {
     const group = effect.group || 'effects';
     const effectiveVolume = this.settings.getEffectiveVolume(group, (effect.volume ?? 1) * volume);
     if (effectiveVolume <= 0) return false;
+    if (this.sound?.locked) return false;
     return this.sound.play(effect.key, { volume: effectiveVolume, detune, rate });
   }
 
@@ -198,8 +211,8 @@ export default class AudioManager {
     this.stopLoopEffect();
     this.unsubscribeSettings?.();
     this.unsubscribeSettings = null;
-    this.unlockController?.destroy();
-    this.unlockController = null;
+    this.sound?.off?.('unlocked', this.onSoundUnlocked);
+    this.onSoundUnlocked = null;
     this.settings?.destroy();
     this.settings = null;
     this.sound = null;

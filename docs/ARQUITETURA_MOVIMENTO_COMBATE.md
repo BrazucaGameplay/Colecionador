@@ -11,7 +11,7 @@ A simulação centraliza movimento e combate em sistemas de domínio independent
 - MovementIntentResolver: escolhe a intenção por ator; destino manual do jogador tem prioridade sobre perseguição automática.
 - NavigationService: encapsula WorldNavigation, valida áreas caminháveis e solicita rotas A*.
 - WorldNavigation: valida terreno, raio de colisão e obstáculos; mantém cache de caminhabilidade por raio, invalidado quando máscara ou obstáculos mudam.
-- MovementEngine: registra atores, executa rotas, aplica velocidade, respeita obstáculos e zona de origem; usa separação espacial para monstros em perseguição.
+- MovementEngine: registra atores, executa rotas, aplica velocidade e respeita obstáculos; usa separação espacial para monstros em perseguição.
 - CombatDirector: seleciona alvos e emite intenção de aproximação; não move o jogador diretamente.
 - CombatResolver: resolve alcance, cooldown, ataques, dano e ataques de monstros/Bosses.
 - MonsterAIController: reavalia estados a cada 300 ms dentro do raio de ativação e emite intenções de perseguição.
@@ -41,7 +41,7 @@ A simulação centraliza movimento e combate em sistemas de domínio independent
 - Falha de pathfinding ou bloqueio permite nova tentativa após 500 ms, mesmo sem mudança da célula de destino.
 - Deslizamento em parede escolhe o eixo válido que mais aproxima o ator do próximo ponto.
 - A caminhada permanece ativa enquanto a rota ainda tem pontos, inclusive quando um tick apenas consome pontos já alcançados.
-- Monstros em perseguição usam uma grade espacial para separação local; a força não inclui o jogador e continua sujeita à validação de terreno, colisão e zona de spawn.
+- Monstros em perseguição usam uma grade espacial para separação local; a força não inclui o jogador e continua sujeita à validação de terreno e colisão. A zona de spawn limita somente a criação das instâncias, não a perseguição.
 - O plugin Arcade não controla a posição lógica dos atores.
 
 ## Regras de IA e combate
@@ -63,4 +63,4 @@ GameSystemsBootstrap monta a simulação e seus adaptadores. Game.update avança
 
 O workflow de publicação executa instalação, auditoria configurada, build, verificações de assets, publicação no GitHub Pages e conferência de versão/integridade do SHA publicado. Essa aprovação não equivale a executar a suíte automatizada nem a validar o comportamento em Android.
 
-A versão 2.35.96 foi publicada. A validação visual, de colisões, perseguição, animações e desempenho em aparelho Android permanece pendente.
+A versão 2.35.99 separa a zona de surgimento da perseguição e corrige a camada de chão dos poços da Ilha 4. A validação visual e de desempenho em aparelho Android permanece pendente.

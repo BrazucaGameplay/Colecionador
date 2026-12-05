@@ -19,7 +19,7 @@ export default class WorldObjectManager{
    const image=this.scene.add.image(definition.x,definition.y,definition.assetKey,frame?'tree':undefined).setOrigin(definition.originX??0.5,definition.originY??1).setActive(false).setData('worldObjectId',definition.id);
    image.setScale(definition.targetHeight?definition.targetHeight/source.height:(definition.scale??1));
    if(Number.isFinite(definition.rotation))image.setRotation(definition.rotation);
-   this.depthManager.apply(image,definition.y,'structure');this.collisionManager.register(definition);this.objects.push(image);this.ids.add(definition.id);
+   this.depthManager.apply(image,definition.y,definition.depthRole||'structure');this.collisionManager.register(definition);this.objects.push(image);this.ids.add(definition.id);
   }
   this.created=true;return this.objects;
  }

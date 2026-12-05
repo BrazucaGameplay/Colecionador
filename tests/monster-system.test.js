@@ -11,12 +11,13 @@ import MovementEngine from '../src/systems/movement/MovementEngine.js';
 import CombatResolver from '../src/systems/combat/CombatResolver.js';
 import {
   PLAYER_ATTACK_RANGE_METERS, PLAYER_ATTACK_RANGE_WORLD_UNITS, WORLD_UNITS_PER_METER,
-  MONSTER_PURSUIT_DISTANCE_METERS, MONSTER_IDLE_DISTANCE_METERS,
-  MONSTER_PURSUIT_DISTANCE_WORLD_UNITS, MONSTER_IDLE_DISTANCE_WORLD_UNITS,
+  MONSTER_PURSUIT_DISTANCE_METERS, MONSTER_DISENGAGE_DISTANCE_METERS,
+  MONSTER_PURSUIT_DISTANCE_WORLD_UNITS, MONSTER_DISENGAGE_DISTANCE_WORLD_UNITS,
   MONSTER_ACTIVATION_DISTANCE_METERS, MONSTER_ACTIVATION_DISTANCE_WORLD_UNITS
 } from '../src/core/config/index.js';
 import { MONSTER_DEFINITIONS } from '../src/data/monsters/index.js';
 import { ISLAND_01_MONSTER_SPAWNS } from '../src/world/spawn-layout/island-01.js';
+import WorldNavigation from '../src/world/WorldNavigation.js';
 
 const definition = { id: 'test-monster', maxHealth: 2, speed: 100, defense: 0, collision: { radius: 8 } };
 
@@ -98,12 +99,12 @@ test('distâncias de ataque, perseguição, ociosidade e ativação são explíc
   assert.equal(WORLD_UNITS_PER_METER, 75);
   assert.equal(PLAYER_ATTACK_RANGE_METERS, 2);
   assert.equal(PLAYER_ATTACK_RANGE_WORLD_UNITS, 150);
-  assert.equal(MONSTER_PURSUIT_DISTANCE_METERS, 10);
-  assert.equal(MONSTER_IDLE_DISTANCE_METERS, 30);
-  assert.equal(MONSTER_PURSUIT_DISTANCE_WORLD_UNITS, 750);
-  assert.equal(MONSTER_IDLE_DISTANCE_WORLD_UNITS, 2250);
-  assert.equal(MONSTER_ACTIVATION_DISTANCE_METERS, 50);
-  assert.equal(MONSTER_ACTIVATION_DISTANCE_WORLD_UNITS, 3750);
+  assert.equal(MONSTER_PURSUIT_DISTANCE_METERS, 20);
+  assert.equal(MONSTER_DISENGAGE_DISTANCE_METERS, 20);
+  assert.equal(MONSTER_PURSUIT_DISTANCE_WORLD_UNITS, 1500);
+  assert.equal(MONSTER_DISENGAGE_DISTANCE_WORLD_UNITS, 1500);
+  assert.equal(MONSTER_ACTIVATION_DISTANCE_METERS, 35);
+  assert.equal(MONSTER_ACTIVATION_DISTANCE_WORLD_UNITS, 2625);
 });
 
 test('estados de IA são determinados por faixas de distância', () => {
@@ -113,11 +114,10 @@ test('estados de IA são determinados por faixas de distância', () => {
   assert.equal(modeAt(150), 'combat');
   assert.equal(modeAt(150.01), 'pursuit');
   assert.equal(modeAt(750), 'pursuit');
-  assert.equal(modeAt(750.01), 'idle');
-  assert.equal(modeAt(2250), 'idle');
-  assert.equal(modeAt(2250.01), 'visual');
-  assert.equal(modeAt(3750), 'visual');
-  assert.equal(modeAt(3750.01), 'dormant');
+  assert.equal(modeAt(1500), 'pursuit');
+  assert.equal(modeAt(1500.01), 'visual');
+  assert.equal(modeAt(2625), 'visual');
+  assert.equal(modeAt(2625.01), 'dormant');
 });
 
 test('IA envia intenção e o motor central move monstros por navegação', () => {
@@ -190,4 +190,58 @@ test('status do monstro é independente do jogador e mantém regeneração próp
   monster.update(100, 5100);
   assert.equal(monster.health, 1.1);
   assert.ok(Math.abs(monster.energy - 1.2) < 1e-9);
+});
+
+
+test('Golem de Gelo atravessa o limite da zona de spawn para alcançar o jogador', () => {
+  const golemDefinition = MONSTER_DEFINITIONS['ice-golem'];
+  const player = new Player({ x: 1100, y: 600 });
+  const monster = new Monster({
+    id: 'ice-golem-pursuit-test', speciesId: 'ice-golem',
+    x: 500, y: 600, definition: golemDefinition, spawnZoneId: 'ice-golem-northwest'
+  });
+  const entry = {
+    entity: monster,
+    zone: { id: 'ice-golem-northwest', x: 500, y: 600, radius: 420 },
+    mode: 'dormant'
+  };
+  const manager = {
+    entries: new Map([[monster.id, entry]]),
+    setEntryMode(item, mode) { item.mode = mode; }
+  };
+  const world = new WorldNavigation(1800, 1200);
+  world.setWalkableGrid(new Uint8Array(world.cols * world.rows).fill(1));
+  const intents = new MovementIntentResolver();
+  const movement = new MovementEngine({ navigation: new NavigationService(world), intents });
+  const ai = new MonsterAIController({ player, manager, movement, intents });
+
+  ai.update(0);
+  assert.equal(entry.mode, 'pursuit');
+  assert.equal(movement.actors.get(monster.id).zone, null,
+    'a zona de spawn não pode funcionar como limite de perseguição');
+
+  for (let now = 0; now < 25000; now += 50) {
+    ai.update(now);
+    movement.update(50, now);
+  }
+
+  assert.ok(monster.x > 920,
+    'o Golem deve ultrapassar o limite de 420 unidades da zona de surgimento');
+  assert.equal(entry.mode, 'combat',
+    'o Golem deve alcançar o alcance de ataque em vez de parar na borda da zona');
+  ai.destroy();
+  movement.destroy();
+});
+
+test('Golem mantém as quatro linhas cardinais consistentes entre repouso, caminhada, ataque e morte', () => {
+  const animations = MONSTER_DEFINITIONS['ice-golem'].visual.animations;
+  const expectedRows = { north: 4, west: 6, east: 2, south: 0 };
+  assert.equal(animations.idle.staticFrame, true);
+  assert.equal(animations.idle.key, animations.walking.key);
+  assert.deepEqual({ ...animations.idle.directionRows }, expectedRows);
+  for (const state of ['walking', 'attack', 'death']) {
+    assert.deepEqual({ ...animations[state].directionRows }, expectedRows, state);
+    assert.equal(animations[state].frameCount, 8, state);
+    assert.equal(animations[state].sheetRows, 8, state);
+  }
 });

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import WorldObjectManager from '../src/world/WorldObjectManager.js';
 import { ISLAND_01_LAYOUT } from '../src/world/map-layout/island-01.js';
+import { ISLAND_04_LAYOUT } from '../src/world/map-layout/island-04.js';
 
 function createHarness() {
   const created = [];
@@ -29,7 +30,7 @@ function createHarness() {
     }
   };
   const manager = new WorldObjectManager(scene, {
-    depthManager: { apply: (image, y) => image.setDepth(y * 100 + 10) },
+    depthManager: { apply: (image, y, role) => image.setDepth(role === 'ground' ? -900 : y * 100 + 10) },
     collisionManager: { register: definition => registered.push(definition.id) }
   });
   return { manager, created, registered, depths };
@@ -62,5 +63,15 @@ test('WorldObjectManager não permite instanciar o layout duas vezes', () => {
   const { manager } = createHarness();
   manager.create(ISLAND_01_LAYOUT);
   assert.throws(() => manager.create(ISLAND_01_LAYOUT), /já foi instanciado/);
+  manager.destroy();
+});
+
+
+test('WorldObjectManager respeita depthRole ground para decoração de chão', () => {
+  const well = ISLAND_04_LAYOUT.find(item => item.assetKey === 'island-04-ice-well');
+  assert.ok(well);
+  const { manager, created } = createHarness();
+  manager.create([well]);
+  assert.equal(created[0].depth, -900);
   manager.destroy();
 });

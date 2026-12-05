@@ -50,7 +50,8 @@ export default class MonsterAIController {
         if (!this.movement.actors.has(monster.id)) this.movement.registerActor(monster, {
           id: monster.id,
           radius: monster.definition.collision?.radius || 12,
-          zone: monster.isBoss ? null : entry.zone,
+          // A zona define somente onde a espécie nasce; a distância de IA controla a perseguição.
+          zone: null,
           separationGroup: 'monsters',
           separationPadding: 12
         });

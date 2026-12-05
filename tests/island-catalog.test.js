@@ -2,14 +2,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { getIslandCatalog, getIslandDefinition, isIslandAvailable } from '../src/world/islands/IslandCatalog.js';
 
-test('catálogo registra as duas ilhas disponíveis e mantém destinos futuros bloqueados', () => {
+test('catálogo registra as quatro ilhas disponíveis e mantém destinos futuros bloqueados', () => {
   const entries = getIslandCatalog();
-  assert.deepEqual(entries.slice(0, 2).map(({ id, name, available }) => [id, name, available]), [
+  assert.deepEqual(entries.slice(0, 4).map(({ id, name, available }) => [id, name, available]), [
     ['island-01', 'Floresta dos Novatos', true],
-    ['island-02', 'Cordilheira Nefasta', true]
+    ['island-02', 'Cordilheira Nefasta', true],
+    ['island-03', 'Nova Ilha', true],
+    ['island-04', 'Ilha Glacial', true]
   ]);
-  assert.equal(entries[2].available, false);
-  assert.equal(entries[2].placeholder, true);
+  assert.equal(entries[4].id, 'future-islands');
+  assert.equal(entries[4].available, false);
+  assert.equal(entries[4].placeholder, true);
   assert.equal(new Set(entries.map(entry => entry.id)).size, entries.length);
 });
 test('somente ilhas disponíveis possuem configuração carregável', () => {

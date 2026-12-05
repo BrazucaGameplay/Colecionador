@@ -13,7 +13,7 @@ export default defineConfig({
     browserName: 'chromium',
     headless: true,
     launchOptions: {
-      args: ['--use-gl=angle', '--use-angle=swiftshader']
+      args: ['--use-gl=angle', '--use-angle=swiftshader', '--autoplay-policy=document-user-activation-required']
     },
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure'

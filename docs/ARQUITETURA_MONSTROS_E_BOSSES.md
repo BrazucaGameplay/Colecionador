@@ -1,7 +1,7 @@
 # Arquitetura de monstros, Boss e bestiário
 
 **Projeto:** Conquistador de Waifu's  
-**Branch:** main · **Versão-base:** 2.35.96  
+**Branch:** main · **Versão-base:** 2.35.99  
 **Status:** quatro espécies comuns cadastradas; três definições de Boss; simulação compartilhada de IA, movimento, combate e renderização implementada. Validação visual e de desempenho em Android permanece pendente.
 
 Este documento separa estado atual, contratos aprovados e trabalho futuro. Estrutura preparada não significa mecânica concluída.
@@ -195,13 +195,13 @@ Exemplos são contratos, não conteúdo jogável. Zeros/nulls não são valores 
 
 **Já existe:** entidades Monster e Boss; quatro espécies comuns (Slime, Orc, Goblin e Golem de Gelo); três definições de Boss; spawner por zona; IA compartilhada; combate básico; navegação A*; renderizadores específicos; bestiário baseado nos catálogos.
 
-**Comportamento atual:** perseguição até 20 metros; ativação visual até 35 metros; histerese de saída do combate de 24 unidades além do alcance de ataque. Goblin usa alcance próprio de 10 metros; as demais espécies usam o alcance padrão de 2 metros.
+**Comportamento atual:** perseguição até 20 metros; ativação visual até 35 metros; histerese de saída do combate de 24 unidades além do alcance de ataque. Goblin usa alcance próprio de 10 metros; as demais espécies usam o alcance padrão de 2 metros. Zonas de spawn definem somente pontos de surgimento e população; não restringem o deslocamento de monstros já em perseguição.
 
 **Movimento e animação:** o Golem de Gelo usa norte na linha 4, leste na 2, sul na 0 e oeste na 6 em caminhada, ataque e morte; o repouso seleciona o primeiro quadro da mesma direção na folha de caminhada. A* valida a área ocupada pelo ator; rotas de alvos móveis são atualizadas após 48 unidades e intervalo mínimo de 400 ms; falhas permitem nova tentativa após 500 ms. A caminhada permanece ativa durante a rota; morte é terminal; duração da animação de ataque é independente do cooldown.
 
 **Desempenho:** ocupação de spawn considera espécies de todas as zonas do mesmo gerenciador; monstros em perseguição usam separação espacial. A navegação armazena caminhabilidade por raio de colisão.
 
-**Pendente:** testes automatizados não foram executados nesta tarefa; validação visual, comportamento de perseguição, colisões e desempenho continuam pendentes no Android.
+**Validação automatizada:** testes de comportamento cobrem a saída do Golem da zona de spawn, os limites de IA e as quatro linhas cardinais de seus sprites; o workflow executa a suíte Node e Playwright em cada push para main. **Pendente:** validação visual e de desempenho no Android.
 
 ## 11. Processo de entrada de novas espécies — piloto Slime
 
