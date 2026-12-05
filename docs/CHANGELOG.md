@@ -1,3 +1,10 @@
+## 2.35.67 — Renomeia a pasta para Golem de Gelo (05/12/2026)
+
+- Corrige a identificação da espécie: a pasta anteriormente criada como `frozen-warden` passa a ser `ice-golem`.
+- Atualiza os nomes dos arquivos previstos e o caminho de referência da carta para o ID `ice-golem`.
+- Mantém a espécie fora do catálogo; nenhum sprite binário foi enviado ou integrado nesta alteração.
+- Versão PATCH: 2.35.66 → 2.35.67.
+
 ## 2.35.66 — Prepara a pasta de sprites do Frozen Warden (04/12/2026)
 
 - Cria `public/assets/monsters/frozen-warden/` com instruções e nomes dos pares PNG/JSON esperados.

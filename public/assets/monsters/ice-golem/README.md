@@ -1,12 +1,12 @@
-# Frozen Warden — sprites de gameplay
+# Golem de Gelo — sprites de gameplay
 
-Pasta reservada aos sprites finais do Frozen Warden. A carta ilustrada do monstro deve permanecer em `public/assets/cards/monsters/frozen-warden/`.
+Pasta reservada aos sprites finais do Golem de Gelo. A carta ilustrada do monstro deve permanecer em `public/assets/cards/monsters/ice-golem/`.
 
 ## Arquivos previstos
 
-- `frozen-warden-idle.png` e `frozen-warden-idle.json`: quadro estático voltado para sul.
-- `frozen-warden-walk.png` e `frozen-warden-walk.json`: animação de caminhada.
-- `frozen-warden-attack.png` e `frozen-warden-attack.json`: animação de combate.
+- `ice-golem-idle.png` e `ice-golem-idle.json`: quadro estático voltado para sul.
+- `ice-golem-walk.png` e `ice-golem-walk.json`: animação de caminhada.
+- `ice-golem-attack.png` e `ice-golem-attack.json`: animação de combate.
 
 Os pares PNG/JSON devem seguir o schema `colecionador.sprite-atlas.v1` descrito em `docs/GUIA_DE_SPRITES_DE_MONSTROS.md`. Não adicionar animação de morte nem arquivos de direções que não existam na arte aprovada.
 
