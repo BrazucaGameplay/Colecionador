@@ -1,3 +1,10 @@
+## 2.35.107 — Corrige a escala dos spritesheets do Golem de Gelo (05/12/2026)
+
+- Calcula a caixa visual pelos quadros declarados (128 × 128), não pelo frame base do atlas inteiro.
+- Aplica diretamente a escala de mundo configurada aos spritesheets durante a troca de textura/animação, evitando reduzir o Golem ao tamanho do atlas inteiro.
+- Mantém a normalização existente para estados carregados como imagens estáticas.
+- Versão PATCH: 2.35.106 → 2.35.107.
+
 ## 2.35.106 — Alinha o HUD do Boss ao sprite (05/12/2026)
 
 - Remove os deslocamentos fixos do nome e da barra de vida do Boss.

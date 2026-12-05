@@ -67,11 +67,16 @@ export default class MonsterRenderer {
       this.sprite.setOrigin(visual.originX ?? 0.5, visual.originY ?? 0.92);
       const frame = this.sprite.frame;
       const baseScale = Number.isFinite(visual.scale) ? visual.scale : 1;
+      this.baseScale = baseScale;
+      // Spritesheets usam o tamanho declarado do quadro, nunca o __BASE do atlas inteiro.
+      const frameWidth = idle.frameWidth || frame.realWidth || frame.width;
+      const frameHeight = idle.frameHeight || frame.realHeight || frame.height;
       this.frameBox = {
-        width: Math.max(1, frame.realWidth || frame.width) * baseScale,
-        height: Math.max(1, frame.realHeight || frame.height) * baseScale
+        width: Math.max(1, frameWidth) * baseScale,
+        height: Math.max(1, frameHeight) * baseScale
       };
-      this.applyFrameScale();
+      this.currentPack = idle;
+      this.applyFrameScale(idle);
       this.depthManager?.apply(this.sprite, monster.y, 'actor');
       this.play('idle');
     } else if (this.sprite) this.sprite.setVisible(false);
@@ -83,8 +88,15 @@ export default class MonsterRenderer {
     return this;
   }
 
-  applyFrameScale() {
+  applyFrameScale(pack = this.currentPack) {
     if (!this.sprite || !this.frameBox) return;
+    // Quadros de spritesheet têm dimensões fixas: preserve a escala de mundo configurada.
+    // setTexture() pode deixar __BASE ativo até o primeiro frame da animação; não calcule
+    // a escala a partir desse frame transitório, que representa o atlas inteiro.
+    if (pack?.frameWidth && pack?.frameHeight) {
+      this.sprite.setScale(this.baseScale);
+      return;
+    }
     const frame = this.sprite.frame;
     this.sprite.setScale(fitMonsterFrameScale(
       frame.realWidth || frame.width, frame.realHeight || frame.height,
@@ -163,10 +175,10 @@ export default class MonsterRenderer {
       if (state === 'attack') this.sprite.anims.play({ key: directionalKey, duration: attackDuration, repeat: 0 }, true);
       else this.sprite.anims.play(directionalKey, true);
     }
-    this.applyFrameScale();
+    this.currentPack = requested;
+    this.applyFrameScale(requested);
     this.currentState = state;
     this.currentDirection = direction;
-    this.currentPack = requested;
     this.sprite.setVisible(this.inView);
     this.shadow?.setVisible(this.inView && this.shadowEnabled && state !== 'death');
 
@@ -281,6 +293,7 @@ export default class MonsterRenderer {
     this.monster = null;
     this.definition = null;
     this.frameBox = null;
+    this.baseScale = null;
   }
 
   destroy() {
@@ -292,6 +305,7 @@ export default class MonsterRenderer {
     this.sprite = null;
     this.shadow = null;
     this.frameBox = null;
+    this.baseScale = null;
     this.scene = null;
     this.monster = null;
     this.definition = null;
