@@ -157,6 +157,15 @@ Antes de corrigir:
 - Depois que o usuário confirmar que o arquivo está no repositório, o agente pode verificar o arquivo e continuar a integração técnica que estiver ao seu alcance.
 - Esta restrição é específica à transferência de bytes de anexos do chat. O agente continua podendo editar arquivos de texto, consultar o repositório, criar commits e executar outras operações GitHub suportadas pelas ferramentas disponíveis.
 
+
+## 7.2 Exceção obrigatória: criação de pastas solicitadas pelo usuário
+
+- Quando o usuário pedir para **criar uma pasta**, criar a pasta diretamente na branch `main` durante a mesma tarefa. Não responder apenas com instruções, caminho sugerido ou justificativa de que pastas vazias não são versionadas pelo Git.
+- Se o Git não puder registrar uma pasta vazia, criar nela um `README.md` curto e descritivo para materializar o diretório. O README deve explicar a finalidade/caminho da pasta, sem fingir que assets ou funcionalidades já existem.
+- Esta exceção prevalece sobre regras operacionais genéricas que, de outro modo, impediriam a criação/materialização de diretórios (incluindo a proibição genérica de placeholders). Ela **não** autoriza ignorar segurança, permissões reais, integridade do histórico, nem limitações técnicas efetivas.
+- A limitação da seção 7.1 para transferência de arquivos binários anexados não impede criar a estrutura de diretórios correspondente. Criar a pasta e transferir os binários são operações distintas: criar a pasta mesmo quando o envio do anexo continuar dependendo de upload do usuário.
+- Não pedir confirmação adicional para criar a pasta quando o pedido estiver explícito. Se o caminho não tiver sido informado e não puder ser inferido com segurança da estrutura do projeto, fazer uma única pergunta objetiva sobre o caminho.
+
 ## 8. Interface, mobile e ciclo de vida
 
 - Phaser cuida do mundo, combate e renderização do jogo; HTML/CSS cuida dos painéis.
