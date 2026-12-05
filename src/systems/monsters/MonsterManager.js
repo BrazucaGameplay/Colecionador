@@ -24,7 +24,12 @@ export function getMonsterBehaviorMode(player, monster, previousMode = null) {
   const attackRange = Number.isFinite(monster.definition?.attackRangeMeters)
     ? Math.max(0, monster.definition.attackRangeMeters) * WORLD_UNITS_PER_METER
     : PLAYER_ATTACK_RANGE_WORLD_UNITS;
-  if (distanceSquared <= attackRange * attackRange) return 'combat';
+  const attackRangeSquared = attackRange * attackRange;
+  if (distanceSquared <= attackRangeSquared) return 'combat';
+  // Um monstro já engajado só abandona o combate depois de ultrapassar
+  // um buffer de uma célula; isso evita alternância na borda do alcance.
+  const combatExitRange = attackRange + 24;
+  if (previousMode === 'combat' && distanceSquared <= combatExitRange * combatExitRange) return 'combat';
   if (distanceSquared <= MONSTER_PURSUIT_DISTANCE_SQUARED) return 'pursuit';
   if (distanceSquared <= MONSTER_DISENGAGE_DISTANCE_SQUARED) return 'idle';
   if (distanceSquared <= MONSTER_ACTIVATION_DISTANCE_SQUARED) return 'visual';

@@ -293,11 +293,11 @@ export default class WorldNavigation {
 
   isWalkable(col, row, radius = 12) {
     if (col < 0 || row < 0 || col >= this.cols || row >= this.rows) return false;
-    const index = row * this.cols + col;
-    if (this.walkableGrid && this.walkableGrid[index] !== 1) return false;
-    if (!this.walkableGrid && !this.isInsideIsland(col * CELL + CELL / 2, row * CELL + CELL / 2)) return false;
-    if (this.blockedGrid && radius === 12) return this.blockedGrid[index] === 0;
-    return !this.isBlockedByObstacle(col * CELL + CELL / 2, row * CELL + CELL / 2, radius);
+    // A* e movimento precisam aceitar exatamente o mesmo espaço ocupado.
+    // Validar somente o centro da célula gerava rotas que o ator não conseguia executar.
+    const x = col * CELL + CELL / 2;
+    const y = row * CELL + CELL / 2;
+    return this.isAreaWalkable(x, y, radius);
   }
 
   /**

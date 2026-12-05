@@ -1,3 +1,12 @@
+## 2.35.90 — Estabiliza perseguição e navegação dos monstros (05/12/2026)
+
+- Aplica histerese somente na saída do modo de combate: o monstro já engajado permanece em combate até ultrapassar o alcance de ataque em 24 unidades, sem alterar o limite geral de perseguição de 20 metros.
+- Faz o A* validar a área ocupada pelo ator com o mesmo critério usado pelo movimento, respeitando raio de colisão, máscara do terreno e obstáculos.
+- Limita a atualização da rota de alvos móveis a deslocamentos acumulados de 48 unidades e intervalo mínimo de 400 ms.
+- Permite nova tentativa de pathfinding 500 ms após falha, mesmo sem mudança na célula de destino.
+- Mantém a animação de caminhada enquanto ainda há pontos na rota e escolhe o deslizamento em eixo que mais aproxima o ator do próximo ponto.
+- Versão PATCH: 2.35.89 → 2.35.90.
+
 ## 2.35.89 — Corrige orientação e uniformiza perseguição do Golem de Gelo (05/12/2026)
 
 - Corrige a associação das linhas cardinais dos spritesheets do Golem: norte na linha 0, leste na 2, sul na 4 e oeste na 6.
