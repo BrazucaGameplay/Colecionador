@@ -1,3 +1,11 @@
+## 2.35.92 — Evita sobreposição e separa monstros em perseguição (05/12/2026)
+
+- A validação de ocupação do spawn passa a considerar todas as entidades vivas do MonsterManager, independentemente da zona, evitando que espécies de zonas coincidentes surjam na mesma posição.
+- Adiciona separação local entre monstros que estão em perseguição, usando uma grade espacial reutilizável e respeitando a navegação, o raio de colisão e a zona de spawn.
+- Mantém o jogador fora da força de separação e não introduz corpos de física Arcade.
+- Atualiza a documentação de população da Ilha 1 para 100 Slimes e 20 Orcs.
+- Versão PATCH: 2.35.91 → 2.35.92.
+
 ## 2.35.91 — Sincroniza animações e orientação no combate (05/12/2026)
 
 - Impede que estados de caminhada ou repouso substituam a animação terminal de morte, tanto em monstros quanto em Bosses.

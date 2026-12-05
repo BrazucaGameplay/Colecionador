@@ -15,7 +15,8 @@
 - Profundidade é recalculada, mas `setDepth` só é chamado se o valor mudou.
 - O renderer usa `Image` e só altera textura, visibilidade, posição e profundidade quando o estado/valor realmente muda.
 - As coleções de alvos e combatentes são estáveis; consultas por frame não criam arrays ou Sets.
-- Spawn usa contagem direta de população e ocupação, sem materializar listas temporárias.
+- Spawn usa contagem direta de população; a ocupação considera todas as espécies e zonas do mesmo MonsterManager, evitando sobreposição entre zonas coincidentes.
+- Monstros registrados em perseguição usam separação local por grade espacial reutilizável; a correção respeita obstáculos, raio de colisão e zona de spawn, sem adicionar física Arcade.
 
 ## Telemetria
 
@@ -31,7 +32,7 @@ Os tempos são amostras do custo dentro do update JavaScript da cena. Eles não 
 ## Limites preservados
 
 A otimização não altera:
-- máximo de 50 slimes na ilha;
+- máximo de 100 Slimes e 20 Orcs na Ilha 1 (120 monstros somados);
 - coordenadas e raio da zona de spawn;
 - intervalos de respawn;
 - alcances de combate, perseguição e desengajamento;

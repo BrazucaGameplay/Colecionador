@@ -102,9 +102,9 @@ export default class MonsterManager {
     else if (!include && index !== -1) this.targetEntities.splice(index, 1);
   }
 
-  isOccupied(point, radius, zoneId) {
+  isOccupied(point, radius) {
     for (const entry of this.entries.values()) {
-      if (!entry.entity.alive || entry.entity.spawnZoneId !== zoneId) continue;
+      if (!entry.entity.alive) continue;
       const otherRadius = Number(entry.entity.definition.collision?.radius) || 12;
       const minDistance = radius + otherRadius + 12;
       const dx = point.x - entry.entity.x;

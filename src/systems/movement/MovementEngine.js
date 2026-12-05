@@ -17,6 +17,11 @@ export default class MovementEngine {
     this.actors = new Map();
     this.states = new Map();
     this.paused = false;
+    this.separationCellSize = 96;
+    this.separationGrid = new Map();
+    this.separationBucketPool = [];
+    this.separationVector = { x: 0, y: 0 };
+    this.maxSeparationRadius = 0;
   }
 
   createActorState() {
@@ -26,9 +31,14 @@ export default class MovementEngine {
     };
   }
 
-  registerActor(actor, { id = actor?.id || this.playerId, radius = 10, zone = null } = {}) {
+  registerActor(actor, {
+    id = actor?.id || this.playerId, radius = 10, zone = null,
+    separationGroup = null, separationPadding = 12
+  } = {}) {
     if (!actor || !id) throw new TypeError('Ator e identificador são obrigatórios.');
-    this.actors.set(id, { actor, radius, zone });
+    const record = { id, actor, radius, zone, separationGroup, separationPadding };
+    this.actors.set(id, record);
+    if (separationGroup) this.maxSeparationRadius = Math.max(this.maxSeparationRadius, radius);
     this.states.set(id, this.createActorState());
     return id;
   }
@@ -73,9 +83,77 @@ export default class MovementEngine {
     if (this.paused) this.clearManualDestination();
   }
 
+  rebuildSeparationGrid() {
+    for (const bucket of this.separationGrid.values()) {
+      bucket.length = 0;
+      this.separationBucketPool.push(bucket);
+    }
+    this.separationGrid.clear();
+
+    const columns = Math.max(1, Math.ceil((this.navigation.world?.width || 0) / this.separationCellSize));
+    for (const record of this.actors.values()) {
+      if (!record.separationGroup || !record.actor?.alive) continue;
+      const col = Math.floor(record.actor.x / this.separationCellSize);
+      const row = Math.floor(record.actor.y / this.separationCellSize);
+      const key = row * columns + col;
+      let bucket = this.separationGrid.get(key);
+      if (!bucket) {
+        bucket = this.separationBucketPool.pop() || [];
+        this.separationGrid.set(key, bucket);
+      }
+      bucket.push(record);
+    }
+  }
+
+  getSeparationVector(record) {
+    const vector = this.separationVector;
+    vector.x = 0;
+    vector.y = 0;
+    if (!record.separationGroup) return vector;
+
+    const columns = Math.max(1, Math.ceil((this.navigation.world?.width || 0) / this.separationCellSize));
+    const col = Math.floor(record.actor.x / this.separationCellSize);
+    const row = Math.floor(record.actor.y / this.separationCellSize);
+    const neighborCells = Math.max(1, Math.ceil(
+      (record.radius + this.maxSeparationRadius + record.separationPadding) / this.separationCellSize
+    ));
+
+    for (let rowOffset = -neighborCells; rowOffset <= neighborCells; rowOffset++) {
+      for (let colOffset = -neighborCells; colOffset <= neighborCells; colOffset++) {
+        const bucket = this.separationGrid.get((row + rowOffset) * columns + col + colOffset);
+        if (!bucket) continue;
+        for (const other of bucket) {
+          if (other === record || other.separationGroup !== record.separationGroup) continue;
+          let dx = record.actor.x - other.actor.x;
+          let dy = record.actor.y - other.actor.y;
+          let distance = Math.hypot(dx, dy);
+          const minimumDistance = record.radius + other.radius +
+            Math.max(record.separationPadding, other.separationPadding);
+          if (distance >= minimumDistance) continue;
+          if (distance < 0.001) {
+            dx = String(record.id) < String(other.id) ? -1 : 1;
+            dy = 0;
+            distance = 1;
+          }
+          const strength = (minimumDistance - distance) / minimumDistance;
+          vector.x += dx / distance * strength;
+          vector.y += dy / distance * strength;
+        }
+      }
+    }
+
+    const length = Math.hypot(vector.x, vector.y);
+    if (length > 1) {
+      vector.x /= length;
+      vector.y /= length;
+    }
+    return vector;
+  }
+
   update(deltaMs, now = 0) {
     if (this.paused) return;
     const elapsed = Math.min(MAX_STEP_MS, Math.max(0, Number(deltaMs) || 0));
+    this.rebuildSeparationGrid();
 
     for (const [id, record] of this.actors) {
       const { actor, radius, zone } = record;
@@ -153,8 +231,16 @@ export default class MovementEngine {
         const step = Math.min(distance, remaining);
         const nx = dx / distance;
         const ny = dy / distance;
-        let nextX = actor.x + nx * step;
-        let nextY = actor.y + ny * step;
+        const separation = this.getSeparationVector(record);
+        let moveX = nx + separation.x * 0.55;
+        let moveY = ny + separation.y * 0.55;
+        const moveLength = Math.hypot(moveX, moveY);
+        if (moveLength > 0.0001) {
+          moveX /= moveLength;
+          moveY /= moveLength;
+        }
+        let nextX = actor.x + moveX * step;
+        let nextY = actor.y + moveY * step;
         const configuredZoneRadius = Number(zone?.radius);
         const zoneRadius = Number.isFinite(configuredZoneRadius)
           ? Math.max(0, configuredZoneRadius - radius)

@@ -47,7 +47,13 @@ export default class MonsterAIController {
       const mode = this.getBehaviorMode(this.player, monster, entry.mode);
       if (mode !== entry.mode) this.manager.setEntryMode(entry, mode, now);
       if (mode === 'pursuit') {
-        if (!this.movement.actors.has(monster.id)) this.movement.registerActor(monster, { id: monster.id, radius: monster.definition.collision?.radius || 12, zone: monster.isBoss ? null : entry.zone });
+        if (!this.movement.actors.has(monster.id)) this.movement.registerActor(monster, {
+          id: monster.id,
+          radius: monster.definition.collision?.radius || 12,
+          zone: monster.isBoss ? null : entry.zone,
+          separationGroup: 'monsters',
+          separationPadding: 12
+        });
         this.registered.add(monster.id);
         this.intents.submit(monster.id, { kind: 'ai', x: this.player.x, y: this.player.y, priority: 30, maxNodes: 6000 });
       } else {
