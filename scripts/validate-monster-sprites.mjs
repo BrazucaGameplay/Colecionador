@@ -7,7 +7,9 @@ let enabledAssets = 0;
 
 function imageDimensions(buffer, relative) {
   if (buffer.toString('ascii', 1, 4) === 'PNG') {
-    return { format: 'PNG', width: buffer.readUInt32BE(16), height: buffer.readUInt32BE(20) };
+    const colorType = buffer[25];
+    return { format: 'PNG', width: buffer.readUInt32BE(16), height: buffer.readUInt32BE(20),
+      hasAlpha: colorType === 4 || colorType === 6 };
   }
 
   if (buffer.toString('ascii', 0, 4) === 'RIFF' &&
@@ -23,7 +25,8 @@ function imageDimensions(buffer, relative) {
         return {
           format: 'WebP',
           width: 1 + buffer.readUIntLE(data + 4, 3),
-          height: 1 + buffer.readUIntLE(data + 7, 3)
+          height: 1 + buffer.readUIntLE(data + 7, 3),
+          hasAlpha: Boolean(buffer[data] & 0x10)
         };
       }
       if (type === 'VP8 ' && size >= 10 &&
@@ -53,13 +56,25 @@ async function validateSheet(relative, pack) {
   const file = path.join(directory, relative);
   await access(file);
   const dimensions = imageDimensions(await readFile(file), relative);
-  const expectedWidth = pack.frameWidth * pack.frameCount;
-  const expectedRows = pack.sheetRows || (pack.directionRows ? Object.keys(pack.directionRows).length : 1);
-  const expectedHeight = pack.frameHeight * expectedRows;
+  const margin = Number.isInteger(pack.margin) ? pack.margin : 0;
+  const spacing = Number.isInteger(pack.spacing) ? pack.spacing : 0;
+  const expectedWidth = margin * 2 + pack.frameWidth * pack.frameCount + spacing * (pack.frameCount - 1);
+  const expectedRows = pack.sheetRows || (pack.directionRows ? Math.max(...Object.values(pack.directionRows)) + 1 : 1);
+  const expectedHeight = margin * 2 + pack.frameHeight * expectedRows + spacing * (expectedRows - 1);
   if (dimensions.width !== expectedWidth || dimensions.height !== expectedHeight) {
     throw new Error('Dimensão inválida em ' + relative + ': esperado ' +
       expectedWidth + 'x' + expectedHeight + ', recebido ' +
       dimensions.width + 'x' + dimensions.height);
+  }
+  if (pack.requireAlpha && !dimensions.hasAlpha) throw new Error('Transparência alfa obrigatória ausente em ' + relative);
+  if (pack.directionRows) {
+    const rows = Object.values(pack.directionRows);
+    if (pack.directionCount && rows.length !== pack.directionCount) {
+      throw new Error('Quantidade de direções inválida em ' + relative);
+    }
+    if (new Set(rows).size !== rows.length || rows.some(row => !Number.isInteger(row) || row < 0 || row >= expectedRows)) {
+      throw new Error('Mapeamento de linhas direcionais inválido em ' + relative);
+    }
   }
 }
 
@@ -111,7 +126,10 @@ for (const definition of Object.values(MONSTER_DEFINITIONS)) {
     const file = path.join(directory, relative);
     await access(file);
     if (pack.frameWidth && pack.frameHeight) await validateSheet(relative, pack);
-    else imageDimensions(await readFile(file), relative);
+    else {
+      const dimensions = imageDimensions(await readFile(file), relative);
+      if (pack.requireAlpha && !dimensions.hasAlpha) throw new Error('Transparência alfa obrigatória ausente em ' + relative);
+    }
     enabledAssets += 1;
   }
 }

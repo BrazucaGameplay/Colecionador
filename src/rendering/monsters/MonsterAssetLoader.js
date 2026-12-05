@@ -10,15 +10,17 @@ export function queueMonsterAssets(loader, definitions = MONSTER_DEFINITIONS) {
         for (const [direction, file] of Object.entries(pack.directionFiles)) {
           loader.spritesheet(pack.key + '-' + direction, BASE + pack.path + file, {
             frameWidth: pack.frameWidth,
-            frameHeight: pack.frameHeight
-          });
+            frameHeight: pack.frameHeight,
+            margin: pack.margin ?? 0,
+            spacing: pack.spacing ?? 0          });
         }
       } else if (pack.path) {
         if (pack.frameWidth && pack.frameHeight) {
           loader.spritesheet(pack.key, BASE + pack.path, {
             frameWidth: pack.frameWidth,
-            frameHeight: pack.frameHeight
-          });
+            frameHeight: pack.frameHeight,
+            margin: pack.margin ?? 0,
+            spacing: pack.spacing ?? 0          });
         } else {
           loader.image(pack.key, BASE + pack.path);
         }

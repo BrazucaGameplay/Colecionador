@@ -68,4 +68,16 @@ nem cria círculos ou outras imagens temporárias.
 
 ## WebP em atlas multidirecional
 
-A validação de sprites de monstros também aceita WebP. Uma folha pode conter mais linhas do que direções consumidas pelo renderer, desde que declare `sheetRows` com o total real e `directionRows` com os índices efetivamente usados. O Golem de Gelo usa folhas 8 × 8 com quadros 256 × 256 px. A inspeção visual dos quadros confirma frente/sul na linha 0, perfil/leste na linha 2, costas/norte na linha 4 e perfil/oeste na linha 6. O renderer seleciona essas quatro linhas; as diagonais permanecem no arquivo e não são interpoladas. O repouso usa o primeiro quadro da linha direcional correspondente da folha de caminhada, evitando retornar à pose frontal única após ataques. As diagonais permanecem no arquivo e não são interpoladas.
+A validação aceita WebP e confere dimensões, organização das células, linhas direcionais e, quando declarado, canal alfa. O Golem de Gelo usa quatro folhas independentes — `parado.webp`, `correndo.webp`, `combate.webp` e `morte.webp` — cada uma com 1024 × 1024 px, 8 colunas × 8 linhas e quadros de 128 × 128 px, sem margem ou espaçamento entre células.
+
+A ordem das linhas é compartilhada pelos quatro estados:
+- linha 0: sul (frente);
+- linha 1: sudeste;
+- linha 2: leste (perfil);
+- linha 3: nordeste;
+- linha 4: norte (costas);
+- linha 5: noroeste;
+- linha 6: oeste (perfil);
+- linha 7: sudoeste.
+
+Cada linha contém oito quadros sequenciais. Repouso, caminhada, ataque e morte têm animações próprias; o renderer escolhe a linha conforme o vetor de orientação do monstro. O mapeamento cardinal continua sendo usado como fallback pelas espécies cujas folhas oferecem somente quatro direções.

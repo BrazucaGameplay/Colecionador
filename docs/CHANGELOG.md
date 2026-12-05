@@ -1,3 +1,12 @@
+## 2.35.104 — Refaz as animações direcionais do Golem de Gelo (05/12/2026)
+
+- Substitui a configuração antiga de quatro direções por quatro spritesheets independentes: repouso, caminhada, combate e morte.
+- Cada folha usa 8 colunas × 8 linhas, quadros de 128 × 128 px, canal alfa e mapeamento explícito sul, sudeste, leste, nordeste, norte, noroeste, oeste e sudoeste.
+- O renderer resolve oito setores direcionais quando o atlas oferece diagonais e mantém fallback cardinal para Orc e Goblin.
+- O loader configura margem/espaçamento explicitamente; o validador confere dimensões, quantidade/índices de direções e transparência declarada.
+- Preserva o tamanho visual do Golem ao ajustar a escala para a metade da dimensão dos novos quadros.
+- Versão PATCH: 2.35.103 → 2.35.104.
+
 ## 2.35.102 — Corrige o caminho da carta Slime no teste do Bestiário (05/12/2026)
 
 - Atualiza a expectativa do teste para `assets/cards/monsters/slime/slime.webp`, formato usado pelo catálogo ativo.

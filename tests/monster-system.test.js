@@ -233,15 +233,25 @@ test('Golem de Gelo atravessa o limite da zona de spawn para alcançar o jogador
   movement.destroy();
 });
 
-test('Golem mantém as quatro linhas cardinais consistentes entre repouso, caminhada, ataque e morte', () => {
+test('Golem usa oito direções e folhas independentes de 128 px nos quatro estados', () => {
   const animations = MONSTER_DEFINITIONS['ice-golem'].visual.animations;
-  const expectedRows = { north: 4, west: 6, east: 2, south: 0 };
-  assert.equal(animations.idle.staticFrame, true);
-  assert.equal(animations.idle.key, animations.walking.key);
+  const expectedRows = {
+    south: 0, southeast: 1, east: 2, northeast: 3,
+    north: 4, northwest: 5, west: 6, southwest: 7
+  };
+  assert.notEqual(animations.idle.key, animations.walking.key);
   assert.deepEqual({ ...animations.idle.directionRows }, expectedRows);
-  for (const state of ['walking', 'attack', 'death']) {
-    assert.deepEqual({ ...animations[state].directionRows }, expectedRows, state);
-    assert.equal(animations[state].frameCount, 8, state);
-    assert.equal(animations[state].sheetRows, 8, state);
+  for (const [state, file] of Object.entries({
+    idle: 'parado.webp', walking: 'correndo.webp', attack: 'combate.webp', death: 'morte.webp'
+  })) {
+    const pack = animations[state];
+    assert.equal(pack.path, 'assets/monsters/ice-golem/' + file, state);
+    assert.equal(pack.frameWidth, 128, state);
+    assert.equal(pack.frameHeight, 128, state);
+    assert.equal(pack.frameCount, 8, state);
+    assert.equal(pack.sheetRows, 8, state);
+    assert.equal(pack.directionCount, 8, state);
+    assert.equal(pack.requireAlpha, true, state);
+    assert.deepEqual({ ...pack.directionRows }, expectedRows, state);
   }
 });

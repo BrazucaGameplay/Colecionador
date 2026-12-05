@@ -1,6 +1,14 @@
-function getDirection(actor) {
+const OCTANT_DIRECTIONS = Object.freeze([
+  'east', 'southeast', 'south', 'southwest', 'west', 'northwest', 'north', 'northeast'
+]);
+
+function getDirection(actor, supportedDirections = null) {
   const x = Number(actor.facing?.x) || 0;
   const y = Number(actor.facing?.y) || 0;
+  if (x === 0 && y === 0) return 'south';
+  const octant = Math.round(Math.atan2(y, x) / (Math.PI / 4));
+  const direction = OCTANT_DIRECTIONS[(octant + OCTANT_DIRECTIONS.length) % OCTANT_DIRECTIONS.length];
+  if (!supportedDirections || supportedDirections.includes(direction)) return direction;
   if (Math.abs(x) > Math.abs(y)) return x >= 0 ? 'east' : 'west';
   return y < 0 ? 'north' : 'south';
 }
@@ -121,7 +129,10 @@ export default class MonsterRenderer {
     const requested = animations[state] || animations.idle;
     if (!requested) return false;
 
-    const direction = getDirection(this.monster);
+    const supportedDirections = requested.directionRows
+      ? Object.keys(requested.directionRows)
+      : requested.directionFiles ? Object.keys(requested.directionFiles) : null;
+    const direction = getDirection(this.monster, supportedDirections);
     const hasDirectionalRows = Boolean(requested.directionRows);
     const hasDirectionalFiles = Boolean(requested.directionFiles);
     const directionalKey = (hasDirectionalRows || hasDirectionalFiles) && !requested.staticFrame
@@ -245,7 +256,10 @@ export default class MonsterRenderer {
       return true;
     }
     if (this.currentState === 'walking' || this.currentState === 'idle' || this.currentState === 'attack') {
-      const direction = getDirection(this.monster);
+      const supportedDirections = this.currentPack?.directionRows
+        ? Object.keys(this.currentPack.directionRows)
+        : this.currentPack?.directionFiles ? Object.keys(this.currentPack.directionFiles) : null;
+      const direction = getDirection(this.monster, supportedDirections);
       if (direction !== this.currentDirection) this.play(this.currentState, now);
     }
     return false;

@@ -57,6 +57,24 @@ const goblinAnimations = Object.freeze({
   death: goblinDirectionalSheet('dying', goblinDirections('morte'), 8, false, 1000)
 });
 
+// As quatro folhas do Golem de Gelo usam 8 direções × 8 quadros, em células 128 × 128.
+const ICE_GOLEM_DIRECTION_ROWS = Object.freeze({
+  south: 0, southeast: 1, east: 2, northeast: 3,
+  north: 4, northwest: 5, west: 6, southwest: 7
+});
+const iceGolemSheet = (id, file, frameRate, loop, durationMs = 0) => Object.freeze({
+  id, key: 'monster-ice-golem-' + id, path: 'assets/monsters/ice-golem/' + file,
+  frameWidth: 128, frameHeight: 128, frameCount: 8, sheetRows: 8, directionCount: 8,
+  directionRows: ICE_GOLEM_DIRECTION_ROWS, frameRate, loop, durationMs,
+  margin: 0, spacing: 0, requireAlpha: true
+});
+const iceGolemAnimations = Object.freeze({
+  idle: iceGolemSheet('idle', 'parado.webp', 6, true),
+  walking: iceGolemSheet('walking', 'correndo.webp', 12, true),
+  attack: iceGolemSheet('attack', 'combate.webp', 12, false, 667),
+  death: iceGolemSheet('death', 'morte.webp', 12, false, 667)
+});
+
 export const MONSTER_DEFINITIONS = Object.freeze({
   slime: Object.freeze({
     id: 'slime', name: 'Slime', rarity: 'Comum', maxHealth: 1, speed: 60, defense: 1,
@@ -157,60 +175,22 @@ export const MONSTER_DEFINITIONS = Object.freeze({
   }),
 
   'ice-golem': Object.freeze({
-    id: 'ice-golem',
-    name: 'Golem de Gelo',
-    rarity: 'Comum',
-    category: 'monster',
-    spawnable: true,
-    maxHealth: 600,
-    speed: 42,
-    defense: 5,
+    id: 'ice-golem', name: 'Golem de Gelo', rarity: 'Comum', category: 'monster', spawnable: true,
+    maxHealth: 600, speed: 42, defense: 5,
     stats: Object.freeze({
       attack: 12, defense: 5, penetration: 1, attackSpeed: 0.65,
       movementSpeed: 0.62, maxHealth: 600, maxEnergy: 30,
       healthRegen: 0.15, energyRegen: 0.1, tenacity: 5
     }),
-    experience: 0,
-    drops: getMonsterDropTable('ice-golem'),
+    experience: 0, drops: getMonsterDropTable('ice-golem'),
     bestiary: Object.freeze({
       description: 'Um guardião colossal de gelo que avança lentamente e golpeia com força devastadora.',
       cardAsset: 'assets/cards/monsters/golem_de_gelo/golen_de_gelo.webp'
     }),
-    collision: Object.freeze({ radius: 28 }),
-    deathDurationMs: 667,
+    collision: Object.freeze({ radius: 28 }), deathDurationMs: 667,
     visual: Object.freeze({
-      enabled: true, scale: 0.9, shadowScale: 2, originX: 0.5, originY: 0.92,
-      attackDurationMs: 667,
-      animations: Object.freeze({
-        idle: Object.freeze({
-          id: 'idle',
-          key: 'monster-ice-golem-walking',
-          staticFrame: true,
-          frameCount: 8,
-          directionRows: Object.freeze({ north: 4, west: 6, east: 2, south: 0 })
-        }),
-        walking: Object.freeze({
-          id: 'walking', key: 'monster-ice-golem-walking',
-          path: 'assets/monsters/ice-golem/correndo.webp',
-          frameWidth: 256, frameHeight: 256, frameCount: 8, sheetRows: 8,
-          frameRate: 12, loop: true,
-          directionRows: Object.freeze({ north: 4, west: 6, east: 2, south: 0 })
-        }),
-        death: Object.freeze({
-          id: 'death', key: 'monster-ice-golem-death',
-          path: 'assets/monsters/ice-golem/morte.webp',
-          frameWidth: 256, frameHeight: 256, frameCount: 8, sheetRows: 8,
-          frameRate: 12, loop: false, durationMs: 667,
-          directionRows: Object.freeze({ north: 4, west: 6, east: 2, south: 0 })
-        }),
-        attack: Object.freeze({
-          id: 'attack', key: 'monster-ice-golem-attack',
-          path: 'assets/monsters/ice-golem/combate.webp',
-          frameWidth: 256, frameHeight: 256, frameCount: 8, sheetRows: 8,
-          frameRate: 12, loop: false, durationMs: 667,
-          directionRows: Object.freeze({ north: 4, west: 6, east: 2, south: 0 })
-        })
-      })
+      enabled: true, scale: 1.8, shadowScale: 2, originX: 0.5, originY: 0.92,
+      attackDurationMs: 667, animations: iceGolemAnimations
     })
   })
 });
