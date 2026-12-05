@@ -2,51 +2,64 @@
 
 ## Objetivo
 
-Substituir a movimentação e o combate acoplados por uma simulação central, com regras de domínio independentes da cena Phaser. A nova arquitetura usa um único motor cinemático para jogador e monstros; o Phaser permanece responsável por cena, entrada, câmera, animações e renderização.
+A simulação centraliza movimento e combate em sistemas de domínio independentes da cena Phaser. O Phaser permanece responsável por entrada, câmera, ciclo da cena, efeitos e renderização. A posição lógica das entidades é a fonte única de verdade; não existe corpo Arcade paralelo para os atores.
 
-## Componentes
+## Componentes ativos
 
-- `GameplayCommandQueue`: recebe comandos de toque e os entrega à simulação.
-- `GameplaySimulation`: executa o ciclo de gameplay em passo fixo de 60 Hz, com limite de recuperação por frame.
-- `MovementIntentResolver`: escolhe uma intenção por ator. Movimento manual tem prioridade sobre perseguição automática; a IA dos monstros usa prioridade própria.
-- `NavigationService`: encapsula a navegação do mundo, valida áreas caminháveis e solicita rotas A*.
-- `MovementEngine`: registra atores, calcula/acompanhada rotas, aplica velocidade, respeita obstáculos, terreno e zona de origem.
-- `CombatDirector`: seleciona alvos e solicita aproximação por intenção. Não move o jogador diretamente.
-- `CombatResolver`: resolve alcance, cooldown, ataques, dano e ataques dos monstros.
-- `MonsterAIController`: atualiza estados dos monstros e emite intenções de perseguição no intervalo de decisão.
-- `ActorRendererSync`: sincroniza estado lógico com sprites e animações.
+- GameplayCommandQueue: recebe comandos de toque e os entrega à simulação.
+- GameplaySimulation: avança a simulação em passo fixo de 60 Hz, com limite de recuperação por frame.
+- MovementIntentResolver: escolhe a intenção por ator; destino manual do jogador tem prioridade sobre perseguição automática.
+- NavigationService: encapsula WorldNavigation, valida áreas caminháveis e solicita rotas A*.
+- WorldNavigation: valida terreno, raio de colisão e obstáculos; mantém cache de caminhabilidade por raio, invalidado quando máscara ou obstáculos mudam.
+- MovementEngine: registra atores, executa rotas, aplica velocidade, respeita obstáculos e zona de origem; usa separação espacial para monstros em perseguição.
+- CombatDirector: seleciona alvos e emite intenção de aproximação; não move o jogador diretamente.
+- CombatResolver: resolve alcance, cooldown, ataques, dano e ataques de monstros/Bosses.
+- MonsterAIController: reavalia estados a cada 300 ms dentro do raio de ativação e emite intenções de perseguição.
+- ActorRendererSync: sincroniza estado lógico com sprites, orientação e animações.
 
-## Ordem de simulação
+## Ordem real da simulação
 
 1. Consumir comandos pendentes.
-2. Atualizar decisões de IA dos monstros.
-3. Selecionar alvo e emitir intenção de aproximação do jogador.
-4. Resolver e executar movimento de todos os atores.
-5. Resolver ataques e aplicar dano.
-6. Atualizar recursos, spawner e ciclo de vida dos monstros.
-7. Sincronizar renderizadores.
+2. Atualizar o scheduler de efeitos.
+3. Atualizar IA comum.
+4. Atualizar habilidades e IA de Boss.
+5. Selecionar alvo e emitir intenção de aproximação do jogador.
+6. Atualizar movimento.
+7. Resolver combate e aplicar dano.
+8. Atualizar jogador, monstros e Bosses.
+9. Sincronizar renderizadores.
 
-## Regras de movimento
+## Regras de navegação e movimento
 
-- O estado lógico do ator é a fonte única de posição.
-- Jogador e monstros usam o mesmo motor e o mesmo serviço de navegação.
+- Jogador e monstros usam o mesmo motor e serviço de navegação.
 - O jogador recebe destinos por toque; arraste e pinça continuam sob o controlador de entrada e câmera.
 - Uma intenção manual substitui a perseguição automática.
-- Monstros em perseguição usam A* e respeitam obstáculos e a zona de surgimento.
-- Rotas sem solução não são recalculadas em todos os frames; o alvo do jogador pode ser temporariamente descartado para selecionar outro.
-- O plugin Arcade foi removido da configuração do Phaser. A posição lógica do ator é a única fonte de verdade; não existe corpo físico paralelo.
+- A* e movimento validam a mesma área ocupada pelo ator, considerando raio de colisão, máscara do terreno e obstáculos.
+- A caminhabilidade de cada célula é armazenada em cache por raio de colisão; mudanças no terreno ou obstáculos invalidam o cache.
+- Rotas para alvos móveis são recalculadas quando o alvo se desloca pelo menos 48 unidades e o intervalo mínimo de 400 ms passou.
+- Falha de pathfinding ou bloqueio permite nova tentativa após 500 ms, mesmo sem mudança da célula de destino.
+- Deslizamento em parede escolhe o eixo válido que mais aproxima o ator do próximo ponto.
+- A caminhada permanece ativa enquanto a rota ainda tem pontos, inclusive quando um tick apenas consome pontos já alcançados.
+- Monstros em perseguição usam uma grade espacial para separação local; a força não inclui o jogador e continua sujeita à validação de terreno, colisão e zona de spawn.
+- O plugin Arcade não controla a posição lógica dos atores.
 
-## Regras de combate
+## Regras de IA e combate
 
-- O diretor de combate decide alvo e aproximação; o resolvedor decide ataques.
-- Jogador e monstros atacam por alcance e cooldown no mesmo ciclo fixo.
-- A morte e a aplicação de dano continuam nas entidades/gerenciador de monstros.
-- A movimentação automática nunca sobrepõe um destino manual.
+- Perseguição padrão: até 20 metros; ativação visual: até 35 metros.
+- A saída de combat usa histerese de 24 unidades além do alcance de ataque, preservando o limite geral de perseguição.
+- O Goblin declara alcance de ataque de 10 metros; as demais espécies usam o alcance padrão de 2 metros, salvo configuração específica.
+- O diretor decide alvo e aproximação; o resolvedor decide ataques.
+- Cooldown determina quando o próximo ataque pode ocorrer. A duração visual da animação é a configurada no asset e não é esticada para preencher o cooldown.
+- A direção de monstros acompanha o jogador durante o combate, mas fica bloqueada durante a animação de ataque.
+- Dano não letal não força o renderer para repouso. A animação de morte é terminal e não pode ser substituída por caminhada/repouso.
+- A direção visual do jogador é sincronizada mesmo parado, respeitando ações que bloqueiam mudança direcional.
 
 ## Ciclo de vida
 
-`GameSystemsBootstrap` monta a simulação e os adaptadores. `Game.update` apenas avança a simulação, atualiza câmera, marcador e monitor. O encerramento da cena destrói a simulação, listeners de toque e recursos associados.
+GameSystemsBootstrap monta a simulação e seus adaptadores. Game.update avança a simulação, atualiza câmera, marcador e monitor. WorldBootstrap.destroy limpa recursos parcialmente criados; falhas de carregamento/montagem encerram sistemas já inicializados sem gravar progresso incompleto. O shutdown é idempotente.
 
-## Estado da migração
+## Estado da validação
 
-Implementação estrutural realizada na branch `refactor/gameplay-simulation-architecture`, baseada na `main` em `ac5df0146bfc2f5738e33fb8a0fed97e4068007b`. CI aprovado: 249 testes automatizados, 4 testes de navegador Chromium e build de produção concluídos com sucesso. Publicação e validação Android permanecem pendentes; o funcionamento final no aparelho só será confirmado após essas etapas.
+O workflow de publicação executa instalação, auditoria configurada, build, verificações de assets, publicação no GitHub Pages e conferência de versão/integridade do SHA publicado. Essa aprovação não equivale a executar a suíte automatizada nem a validar o comportamento em Android.
+
+A versão 2.35.95 foi publicada. A validação visual, de colisões, perseguição, animações e desempenho em aparelho Android permanece pendente.

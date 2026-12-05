@@ -1,8 +1,8 @@
 # Arquitetura de monstros, Boss e bestiário
 
 **Projeto:** Conquistador de Waifu's  
-**Branch:** main · **Versão-base:** 2.24.33  
-**Status:** arquitetura aprovada e scaffolding de catálogo criado. IA de Boss, animações direcionais completas, descoberta persistente e validação visual em Android ainda não confirmadas.
+**Branch:** main · **Versão-base:** 2.35.95  
+**Status:** quatro espécies comuns cadastradas; três definições de Boss; simulação compartilhada de IA, movimento, combate e renderização implementada. Validação visual e de desempenho em Android permanece pendente.
 
 Este documento separa estado atual, contratos aprovados e trabalho futuro. Estrutura preparada não significa mecânica concluída.
 
@@ -35,7 +35,7 @@ Cada entidade deve possuir estado próprio. Nunca compartilhar o mesmo objeto mu
 
 - A animação é opcional por espécie: alguns monstros terão sprites animados; outros podem usar uma imagem estática. A ausência de animação não impede spawn, perseguição ou combate.
 - Quando uma espécie tiver animações direcionais, o contrato previsto é de quatro direções visuais (cima, baixo, esquerda e direita); diagonais são mapeadas para a direção cardinal mais próxima. Não exigir atlas 4-way para espécies que não precisam dele.
-- **Espécies comuns registradas: Slime, Orc e Goblin.** O Slime usa apresentação estática; o Orc usa atlas direcionais combinados; o Goblin usa imagem estática no repouso e spritesheets direcionais separados para corrida, ataque e morte.
+- **Espécies comuns registradas: Slime, Orc, Goblin e Golem de Gelo.** O Slime possui WebP por estado; o Orc usa spritesheet direcional combinado; o Goblin usa repouso estático e spritesheets direcionais separados para corrida, ataque e morte; o Golem usa atlas direcional para repouso, caminhada, ataque e morte.
 - Apenas ataque básico, respeitando `attackSpeed`.
 - Cada espécie referencia uma tabela de drops exclusiva em `src/data/monsters/drop-tables.js`; não há fallback compartilhado. O Slime usa a sua tabela e concede a carta Donzela Slime com 20% de chance.
 - Perseguição simples; sem árvore de decisão ou habilidades.
@@ -45,17 +45,18 @@ Cada entidade deve possuir estado próprio. Nunca compartilhar o mesmo objeto mu
 
 ### Raios atuais — preservar
 
-Escala atual: 75 unidades de mundo por metro. Valores vigentes em `src/core/config/index.js` e `MonsterManager.js`:
+Escala atual: 75 unidades de mundo por metro. Valores vigentes em src/core/config/index.js e MonsterManager.js:
 
-| Estado | Raio |
+| Estado/limite | Raio |
 |---|---:|
-| Combate/ataque | 2 m / 150 unidades |
-| Perseguição | 10 m / 750 unidades |
-| Ocioso | 30 m / 2.250 unidades |
-| Ativação visual | 50 m / 3.750 unidades |
-| Dormant | além de 50 m |
+| Ataque padrão | 2 m / 150 unidades |
+| Ataque do Goblin | 10 m / 750 unidades |
+| Perseguição | 20 m / 1.500 unidades |
+| Ativação visual | 35 m / 2.625 unidades |
+| Dormant | além de 35 m |
+| Saída do combate | alcance de ataque + 24 unidades, somente se o modo anterior era combat |
 
-Não alterar estes valores ao adicionar espécies sem decisão de balanceamento separada. Se o alcance de ataque do monstro divergir do alcance do jogador, configurar os dois parâmetros explicitamente.
+A transição de combat para pursuit usa histerese de 24 unidades; ela não altera o limite geral de perseguição de 20 metros. MONSTER_DISENGAGE_DISTANCE_METERS atualmente é igual ao limite de perseguição, portanto não existe uma faixa idle separada na classificação padrão. Não alterar valores de balanceamento sem decisão separada.
 
 ## 4. Boss
 
@@ -69,7 +70,7 @@ Não alterar estes valores ao adicionar espécies sem decisão de balanceamento 
 - Respeitar navegação, colisão, ciclo de vida e limpeza de recursos.
 - IA avançada não roda fora da área de atividade configurada.
 
-Boss não deve virar conjunto de exceções dentro de `MonsterManager`. Deve ter controlador e ciclo de atualização próprios, compartilhando somente contratos de domínio que forem realmente comuns.
+A implementação atual usa BossManager, que estende MonsterManager e compartilha o ciclo genérico de spawn, atividade, coleções de combate e remoção. BossFactory e BossRenderer mantêm identidade e apresentação específicas; MonsterAIController e MovementEngine são compartilhados. BossAbilitySystem mantém as habilidades de Boss em um sistema separado.
 
 ### Identidade do Boss e aparições reutilizáveis
 
@@ -82,7 +83,7 @@ A definição do Boss é global e independente do local. Cada aparição é uma 
 - O ponto de spawn e a ativação são dados do encontro; nunca devem ser gravados na definição global do Boss.
 - Assets ficam em `public/assets/bosses/<boss-id>/` e são compartilhados por todas as aparições.
 
-Os Bosses registrados são o Sentinela Caído (`sentinela-caido`), com quatro direções de repouso/corrida/combate, e o Guardião da Floresta (`guardiao-da-floresta`), com repouso estático compartilhado, corrida em quatro direções e combate somente para sul. Os assets do Guardião ficam em `public/assets/bosses/guardiao-da-floresta/`; seu encontro ativo fica na pequena ilha isolada ao norte da Nova Ilha (Ilha 3).
+Os Bosses registrados são o Sentinela Caído (`sentinela-caido`), o Guardião da Floresta (`guardiao-da-floresta`) e o Gigante de Gelo Ancião (`gigante-de-gelo-anciao`). O Gigante de Gelo Ancião declara alcance de ataque de 8 metros. O Guardião mantém repouso estático compartilhado, corrida em quatro direções e combate somente para sul; seus assets ficam em `public/assets/bosses/guardiao-da-floresta/`, com encontro na pequena ilha isolada ao norte da Nova Ilha (Ilha 3).
 
 ## 5. Bestiário e cartas
 
@@ -140,9 +141,9 @@ Espécie comum:
   stats: { /* dez chaves compartilhadas */ },
   activity: {
     combatRadius: 150,
-    pursuitRadius: 750,
-    idleRadius: 2250,
-    activationRadius: 3750
+    pursuitRadius: 1500,
+    combatExitBuffer: 24,
+    activationRadius: 2625
   },
   behavior: { kind: 'basic-melee' },
   animation: null, // opcional; usar somente quando a espécie tiver animações reais
@@ -190,20 +191,20 @@ Exemplos são contratos, não conteúdo jogável. Zeros/nulls não são valores 
 - Bestiário apresenta uma carta por definição e mantém descoberta após reiniciar.
 - Build e testes de carga validam o pacote final.
 
-## 10. Estado real na versão 2.10.30
+## 10. Estado real na versão 2.35.95
 
-**Já existe:** entidade lógica Monster, catálogo comum com Slime (única espécie registrada), spawner por zona, perseguição simples, combate básico, renderer e loader por estado; raios documentados na seção 3.
+**Já existe:** entidades Monster e Boss; quatro espécies comuns (Slime, Orc, Goblin e Golem de Gelo); três definições de Boss; spawner por zona; IA compartilhada; combate básico; navegação A*; renderizadores específicos; bestiário baseado nos catálogos.
 
-**Regra visual atual:** o Slime é uma bola azul simples e não requer animação direcional. A animação será definida individualmente por espécie; conteúdo sem animação usa sprite estático. Não presumir que todos os monstros terão atlas animado.
+**Comportamento atual:** perseguição até 20 metros; ativação visual até 35 metros; histerese de saída do combate de 24 unidades além do alcance de ataque. Goblin usa alcance próprio de 10 metros; as demais espécies usam o alcance padrão de 2 metros.
 
-**Estado atual:** definição reutilizável do Sentinela Caído (`sentinela-caido`) no catálogo de Boss; encontro ativo junto à Caverna de Musgo, na Ilha 2; bestiário projeta a definição uma única vez.
+**Movimento e animação:** A* valida a área ocupada pelo ator; rotas de alvos móveis são atualizadas após 48 unidades e intervalo mínimo de 400 ms; falhas permitem nova tentativa após 500 ms. A caminhada permanece ativa durante a rota; morte é terminal; duração da animação de ataque é independente do cooldown.
 
-**Já implementado nesta versão:** resolução isolada de drops por espécie; rolagem única de carta e qualidade condicional; aquisição persistida no save. O Slime tem 20% de chance de carta Donzela Slime, com qualidades S 1%, A 2%, B 3%, C 4%, D 90%.
+**Desempenho:** ocupação de spawn considera espécies de todas as zonas do mesmo gerenciador; monstros em perseguição usam separação espacial. A navegação armazena caminhabilidade por raio de colisão.
 
-**Ainda não implementado:** catálogo de outras espécies (cada uma poderá ter animação ou imagem estática), Boss jogável/IA/habilidades, otimização espacial por células, descoberta persistente e validação visual final em Android.
+**Pendente:** testes automatizados não foram executados nesta tarefa; validação visual, comportamento de perseguição, colisões e desempenho continuam pendentes no Android.
 
 ## 11. Processo de entrada de novas espécies — piloto Slime
 
 O Slime é a implementação de referência. Toda nova espécie comum deve seguir, sem exceção, o [processo oficial para adicionar um monstro](PROCESSO_ADICIONAR_MONSTRO.md): colocar a carta original na pasta da espécie, criar sua definição no catálogo, declarar `bestiary.cardAsset`, cadastrar atributos e dados reais e adicionar testes/validar.
 
-As outras cartas atualmente arquivadas em `public/assets/cards/monsters/<id>/card.jpg` não representam espécies cadastradas. Não as importar, exibir ou associar a dados até que cada monstro seja implementado individualmente.
+As cartas arquivadas que não estejam referenciadas no catálogo continuam fora do conteúdo jogável. Não as importar, exibir ou associar a dados até que cada monstro seja implementado individualmente.

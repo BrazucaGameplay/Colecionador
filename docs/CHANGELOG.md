@@ -1,3 +1,11 @@
+## 2.35.95 — Sincroniza documentos de arquitetura com a implementação (05/12/2026)
+
+- Atualiza o contrato de monstros e Bosses para as quatro espécies comuns e três definições de Boss registradas.
+- Corrige os raios documentados: perseguição 20 m, ativação 35 m, saída de combate com buffer de 24 unidades e alcance próprio de 10 m do Goblin.
+- Documenta o compartilhamento de MonsterManager/MonsterAIController/MovementEngine com BossManager e o ciclo real de GameplaySimulation.
+- Registra as regras atuais de pathfinding, cache por raio, retentativa, separação espacial e sincronização de animações.
+- Versão PATCH: 2.35.94 → 2.35.95.
+
 ## 2.35.94 — Limpa recursos quando a inicialização falha (05/12/2026)
 
 - Centraliza o tratamento de falhas no carregamento da ilha, na montagem do mundo e na inicialização dos sistemas de gameplay.
