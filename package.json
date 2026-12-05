@@ -1,6 +1,6 @@
 {
   "name": "colecionador",
-  "version": "2.35.64",
+  "version": "2.35.65",
   "private": true,
   "type": "module",
   "packageManager": "npm@11.20.0",
@@ -33,6 +33,7 @@
   },
   "overrides": {
     "cross-spawn": "7.1.2",
-    "tar": "8.0.4"
+    "tar": "8.0.4",
+    "minimatch": "11.0.10"
   }
 }

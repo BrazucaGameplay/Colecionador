@@ -1,3 +1,11 @@
+## 2.35.65 — Corrige a dependência vulnerável minimatch (04/12/2026)
+
+- Identifica glob como dependência que introduzia minimatch 11.0.9.
+- Fixa minimatch em 11.0.10 por override, versão que contém a correção do aviso GHSA-3924-r96c-gp9w.
+- Atualiza a entrada correspondente no lockfile e sincroniza as versões raiz.
+- Mantém a auditoria de dependências e o workflow de publicação sem alterações.
+- Versão PATCH: 2.35.64 → 2.35.65.
+
 ## 2.35.64 — Aplica as coordenadas da Ilha Glacial (04/12/2026)
 
 - Atualiza as posições das 29 estruturas decorativas e funcionais conforme as coordenadas fornecidas.
