@@ -1,3 +1,11 @@
+## 2.35.97 — Valida repouso estático derivado de spritesheet (05/12/2026)
+
+- Corrige o prebuild: o validador de monstros agora reconhece estados staticFrame que reutilizam a textura de outro estado, sem exigir um caminho de imagem próprio.
+- Confere se existe spritesheet de origem com a mesma chave, se a quantidade de quadros coincide e se cada linha direcional está dentro da altura declarada.
+- Em pacotes comuns sem caminho, apresenta erro explícito com a espécie e o estado, em vez de falhar ao acessar replace de undefined.
+- Mantém a validação integral dos arquivos e dimensões dos spritesheets reais.
+- Versão PATCH: 2.35.96 → 2.35.97.
+
 ## 2.35.96 — Corrige direções do Golem e reduz perseguição automática do jogador (05/12/2026)
 
 - Corrige o mapeamento das linhas cardinais do Golem de Gelo em caminhada, combate e morte: sul 0, leste 2, norte 4 e oeste 6.

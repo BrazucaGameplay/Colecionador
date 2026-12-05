@@ -65,16 +65,49 @@ async function validateSheet(relative, pack) {
 
 for (const definition of Object.values(MONSTER_DEFINITIONS)) {
   if (!definition.visual?.enabled) continue;
-  for (const pack of Object.values(definition.visual.animations || {})) {
+  const animations = Object.values(definition.visual.animations || {});
+  for (const pack of animations) {
+    if (pack.staticFrame) {
+      const sourcePack = animations.find(candidate =>
+        candidate !== pack &&
+        candidate.key === pack.key &&
+        typeof candidate.path === 'string' &&
+        candidate.frameWidth > 0 &&
+        candidate.frameHeight > 0 &&
+        candidate.frameCount > 0
+      );
+      if (!sourcePack) {
+        throw new Error('Quadro estático sem spritesheet de origem: ' + definition.id + '/' + pack.id);
+      }
+      if (pack.frameCount !== sourcePack.frameCount) {
+        throw new Error('Quantidade de quadros incompatível no estado estático: ' + definition.id + '/' + pack.id);
+      }
+      const sourceRows = sourcePack.sheetRows ||
+        (sourcePack.directionRows ? Math.max(...Object.values(sourcePack.directionRows)) + 1 : 1);
+      for (const [direction, row] of Object.entries(pack.directionRows || {})) {
+        if (!Number.isInteger(row) || row < 0 || row >= sourceRows) {
+          throw new Error('Linha direcional inválida no estado estático: ' + definition.id + '/' + direction);
+        }
+      }
+      const relative = sourcePack.path.replace(/^assets\\/monsters\\//, '');
+      await validateSheet(relative, sourcePack);
+      continue;
+    }
     if (pack.directionFiles) {
+      if (typeof pack.path !== 'string') {
+        throw new Error('Caminho ausente no pacote direcional: ' + definition.id + '/' + pack.id);
+      }
       for (const file of Object.values(pack.directionFiles)) {
-        const relative = path.posix.join(pack.path.replace(/^assets\/monsters\//, ''), file);
+        const relative = path.posix.join(pack.path.replace(/^assets\\/monsters\\//, ''), file);
         await validateSheet(relative, pack);
         enabledAssets += 1;
       }
       continue;
     }
-    const relative = pack.path.replace(/^assets\/monsters\//, '');
+    if (typeof pack.path !== 'string') {
+      throw new Error('Caminho ausente no pacote de animação: ' + definition.id + '/' + pack.id);
+    }
+    const relative = pack.path.replace(/^assets\\/monsters\\//, '');
     const file = path.join(directory, relative);
     await access(file);
     if (pack.frameWidth && pack.frameHeight) await validateSheet(relative, pack);
