@@ -1,3 +1,10 @@
+## 2.35.108 — Amplia o Gigante de Gelo Ancião e acelera as animações (05/12/2026)
+
+- Duplica a escala visual do Gigante de Gelo Ancião, incluindo a sombra e o espaço calculado para o HUD, sem alterar sua colisão.
+- Aplica multiplicador global de 1,5× ao FPS de todas as animações de sprites registradas: protagonista (ambas as skins), monstros, Bosses, efeitos animados de habilidades e portais.
+- Ajusta a duração efetiva de ataques e mortes animados para acompanhar o novo FPS, sem acelerar estados estáticos nem alterar cooldowns de combate.
+- Versão PATCH: 2.35.107 → 2.35.108.
+
 ## 2.35.107 — Corrige a escala dos spritesheets do Golem de Gelo (05/12/2026)
 
 - Calcula a caixa visual pelos quadros declarados (128 × 128), não pelo frame base do atlas inteiro.

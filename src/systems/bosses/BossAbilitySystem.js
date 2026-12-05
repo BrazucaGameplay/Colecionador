@@ -1,3 +1,4 @@
+import { ANIMATION_SPEED_MULTIPLIER } from '../../core/config/animation.js';
 export default class BossAbilitySystem {
   constructor(scene, { manager, player, movement, effectRuntime = null } = {}) {
     if (!scene || !manager || !player || !movement) throw new TypeError('BossAbilitySystem exige cena, BossManager, jogador e movimento.');
@@ -158,7 +159,7 @@ export default class BossAbilitySystem {
     const animationKey = 'boss-guardiao-pantano-swamp-field';
     if (!this.scene.anims.exists(animationKey)) {
       const frames = [{ key: 'boss-guardiao-pantano-field-004' }, { key: 'boss-guardiao-pantano-field-005' }, { key: 'boss-guardiao-pantano-field-006' }, { key: 'boss-guardiao-pantano-field-007' }, { key: 'boss-guardiao-pantano-field-008' }, { key: 'boss-guardiao-pantano-field-012' }, { key: 'boss-guardiao-pantano-field-014' }, { key: 'boss-guardiao-pantano-field-015' }, { key: 'boss-guardiao-pantano-field-016' }, { key: 'boss-guardiao-pantano-field-017' }, { key: 'boss-guardiao-pantano-field-020' }, { key: 'boss-guardiao-pantano-field-021' }, { key: 'boss-guardiao-pantano-field-022' }, { key: 'boss-guardiao-pantano-field-023' }, { key: 'boss-guardiao-pantano-field-025' }, { key: 'boss-guardiao-pantano-field-027' }, { key: 'boss-guardiao-pantano-field-028' }, { key: 'boss-guardiao-pantano-field-030' }, { key: 'boss-guardiao-pantano-field-031' }];
-      this.scene.anims.create({ key: animationKey, frames, frameRate: 12, repeat: -1 });
+      this.scene.anims.create({ key: animationKey, frames, frameRate: 12 * ANIMATION_SPEED_MULTIPLIER, repeat: -1 });
     }
     state.areaSprite?.destroy();
     state.areaTimer?.remove?.(false);

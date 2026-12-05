@@ -1,3 +1,4 @@
+import { ANIMATION_SPEED_MULTIPLIER } from '../../core/config/animation.js';
 const OCTANT_DIRECTIONS = Object.freeze([
   'east', 'southeast', 'south', 'southwest', 'west', 'northwest', 'north', 'northeast'
 ]);
@@ -154,11 +155,12 @@ export default class MonsterRenderer {
     const textureKey = hasDirectionalFiles ? directionalKey : requested.key;
     if (!this.scene.textures.exists(textureKey)) return false;
     const attackDuration = state === 'attack'
-      ? (Number.isFinite(durationMs) && durationMs > 0
+      ? ((Number.isFinite(durationMs) && durationMs > 0
           ? durationMs
           : (this.currentState === 'attack' && this.actionDurationMs > 0
               ? this.actionDurationMs
-              : Number(requested.durationMs) || Number(this.definition.visual?.attackDurationMs) || 350))
+              : Number(requested.durationMs) || Number(this.definition.visual?.attackDurationMs) || 350)) /
+          (requested.frameRate ? ANIMATION_SPEED_MULTIPLIER : 1))
       : 0;
     const changed = state === 'attack' || this.currentState !== state ||
       this.sprite.texture?.key !== textureKey ||
@@ -187,7 +189,8 @@ export default class MonsterRenderer {
       this.actionUntil = now + attackDuration;
     } else if (state === 'death') {
       this.actionDurationMs = 0;
-      this.actionUntil = now + (Number(requested.durationMs) || Number(this.definition.deathDurationMs) || 600);
+      const deathDuration = Number(requested.durationMs) || Number(this.definition.deathDurationMs) || 600;
+      this.actionUntil = now + deathDuration / (requested.frameRate ? ANIMATION_SPEED_MULTIPLIER : 1);
     } else {
       this.actionDurationMs = 0;
       this.actionUntil = 0;

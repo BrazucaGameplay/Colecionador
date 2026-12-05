@@ -1,4 +1,5 @@
 import * as Phaser from 'phaser';
+import { ANIMATION_SPEED_MULTIPLIER } from '../core/config/animation.js';
 import Player from '../entities/Player.js';
 import CharacterSpriteRenderer from '../rendering/characters/CharacterSpriteRenderer.js';
 import { attachPlayerSpriteRegistry } from '../rendering/characters/CharacterSpriteAssetLoader.js';
@@ -104,19 +105,19 @@ export default class Game extends Phaser.Scene {
     this.anims.create({
       key: 'hecathria-decree-vfx',
       frames: Array.from({ length: 25 }, (_, index) => ({ key: 'hecathria-decree-vfx-' + String(index).padStart(3, '0') })),
-      frameRate: 12,
+      frameRate: 12 * ANIMATION_SPEED_MULTIPLIER,
       repeat: -1
     });
     this.anims.create({
       key: 'azrathia-seismic-fist-impact',
       frames: Array.from({ length: 12 }, (_, index) => ({ key: 'azrathia-seismic-fist-impact-' + String(index).padStart(3, '0') })),
-      frameRate: 15,
+      frameRate: 15 * ANIMATION_SPEED_MULTIPLIER,
       repeat: 0
     });
     this.anims.create({
       key: 'ogra-healing-vfx',
       frames: Array.from({ length: 16 }, (_, index) => ({ key: 'ogra-healing-vfx-' + String(index).padStart(3, '0') })),
-      frameRate: 8,
+      frameRate: 8 * ANIMATION_SPEED_MULTIPLIER,
       repeat: 0
     });
     this.audioManager = new AudioManager(this);

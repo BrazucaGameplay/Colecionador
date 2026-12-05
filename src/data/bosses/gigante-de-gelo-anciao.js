@@ -3,7 +3,7 @@ const directional = (state, files) => Object.freeze(Object.fromEntries(Object.en
 const runSouth = asset('run', 'south', 'corrida_frente.png');
 const stats = Object.freeze({ attack: 35, defense: 25, penetration: 12, attackSpeed: 1.5, movementSpeed: 0.8, maxHealth: 1000, maxEnergy: 100, healthRegen: 2, energyRegen: 1, tenacity: 80 });
 export const GIGANTE_DE_GELO_ANCIAO_BOSS = Object.freeze({
-  id: 'gigante-de-gelo-anciao', category: 'boss', name: 'Gigante de Gelo Ancião', unique: true, speed: 75, attackRangeMeters: 8,
+  id: 'gigante-de-gelo-anciao', category: 'boss', name: 'Gigante de Gelo Ancião', unique: true, speed: 75, attackRangeMeters: 8, visualScaleMultiplier: 2,
   bestiary: Object.freeze({ name: 'Gigante de Gelo Ancião', description: 'Um gigante ancestral que habita a Ilha Glacial.', cardAsset: null }),
   stats, collision: Object.freeze({ radius: 48 }), deathDurationMs: 667,
   behavior: Object.freeze({ kind: 'basic-melee', attacks: Object.freeze(['basic-attack']) }),

@@ -1,3 +1,4 @@
+import { ANIMATION_SPEED_MULTIPLIER } from '../../core/config/animation.js';
 import {
   PLAYER_ATTACK_RANGE_WORLD_UNITS,
   WORLD_UNITS_PER_METER,
@@ -191,7 +192,10 @@ export default class MonsterManager {
     this.updateTargetMembership(entry, false);
     entry.renderer.setShadowEnabled(false);
     entry.renderer.play('death', now);
-    entry.removeAt = now + (Number(entry.entity.definition.deathDurationMs) || 600);
+    const definition = entry.entity.definition;
+    const deathDuration = Number(definition.deathDurationMs) || 600;
+    const deathFrameRate = Number(definition.visual?.animations?.death?.frameRate ?? definition.animation?.states?.death?.frameRate);
+    entry.removeAt = now + deathDuration / (deathFrameRate > 0 ? ANIMATION_SPEED_MULTIPLIER : 1);
     this.spawner.notifyDeath(entry.entity.spawnZoneId, now);
     this.onKill({
       monster: entry.entity,

@@ -1,3 +1,4 @@
+import { ANIMATION_SPEED_MULTIPLIER } from '../../core/config/animation.js';
 import Monster from '../../entities/Monster.js';
 import MonsterFactory from '../monsters/MonsterFactory.js';
 import BossRenderer from '../../rendering/bosses/BossRenderer.js';
@@ -11,7 +12,7 @@ export default class BossFactory extends MonsterFactory {
     if (!asset?.key || !this.scene.textures.exists(asset.key)) continue;
     const key = asset.key + '-animation';
     if (this.scene.anims.exists(key)) continue;
-    this.scene.anims.create({ key, frames: this.scene.anims.generateFrameNumbers(asset.key, { start: 0, end: config.frames - 1 }), frameRate: config.frameRate, repeat: config.repeat ?? (state === 'run' ? -1 : 0) });
+    this.scene.anims.create({ key, frames: this.scene.anims.generateFrameNumbers(asset.key, { start: 0, end: config.frames - 1 }), frameRate: config.frameRate * ANIMATION_SPEED_MULTIPLIER, repeat: config.repeat ?? (state === 'run' ? -1 : 0) });
    }
   }
   const attackAnimation = definition.basicAttack?.animation;
@@ -19,7 +20,7 @@ export default class BossFactory extends MonsterFactory {
    const key = attackAnimation.key;
    const frames = attackAnimation.frames.map(frame => ({ key: key + '-' + frame }));
    if (frames.every(frame => this.scene.textures.exists(frame.key)) && !this.scene.anims.exists(key)) {
-    this.scene.anims.create({ key, frames, frameRate: attackAnimation.frameRate || 12, repeat: attackAnimation.repeat ?? 0 });
+    this.scene.anims.create({ key, frames, frameRate: (attackAnimation.frameRate || 12) * ANIMATION_SPEED_MULTIPLIER, repeat: attackAnimation.repeat ?? 0 });
    }
   }
  }

@@ -1,3 +1,4 @@
+import { ANIMATION_SPEED_MULTIPLIER } from '../../core/config/animation.js';
 import { getCharacterAnimationsForSkin } from '../../data/characters/CharacterAnimationCatalog.js';
 import { CHARACTER_SKINS, DEFAULT_CHARACTER_SKIN } from '../../data/characters/CharacterSkinCatalog.js';
 
@@ -87,7 +88,7 @@ function registerGrab3DAtlas(scene, skin, item, metadata, texture) {
     if (!Number.isInteger(direction)) throw new Error('Direção Grab3D desconhecida: ' + directionName);
     const key = item.key + '-d' + direction;
     if (!scene.anims.exists(key)) scene.anims.create({
-      key, frames, frameRate: clip.fps, repeat: item.loop ? -1 : 0
+      key, frames, frameRate: clip.fps * ANIMATION_SPEED_MULTIPLIER, repeat: item.loop ? -1 : 0
     });
   }
   if (pivotValues.size !== 1 || !Number.isFinite([...pivotValues][0])) {
@@ -131,7 +132,7 @@ function registerLegacyAtlas(scene, skin, item, metadata, texture) {
     const key = item.key + '-d' + direction;
     if (!scene.anims.exists(key)) scene.anims.create({
       key, frames: frames.map(({ frame }) => ({ key: item.key, frame })),
-      frameRate: metadata.fps || 12, repeat: item.loop ? -1 : 0
+      frameRate: (metadata.fps || 12) * ANIMATION_SPEED_MULTIPLIER, repeat: item.loop ? -1 : 0
     });
   }
   scene.playerAtlasPivots.set(item.key, metadata.pivot?.y ?? 0.9375);

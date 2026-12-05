@@ -1,3 +1,4 @@
+import { ANIMATION_SPEED_MULTIPLIER } from '../../core/config/animation.js';
 function getDirection(actor) {
   const x = Number(actor.facing?.x) || 0, y = Number(actor.facing?.y) || 0;
   if (Math.abs(x) > Math.abs(y)) return x >= 0 ? 'east' : 'west';
@@ -21,7 +22,7 @@ export default class BossRenderer {
     if (!this.sprite) this.sprite = this.scene.add.sprite(boss.x, boss.y, idle.key);
     else this.sprite.setTexture(idle.key).setPosition(boss.x, boss.y).setVisible(true);
     const width = definition.animation?.frameSize?.width || 68, height = definition.animation?.frameSize?.height || width;
-    const scale = 6 * (68 / width);
+    const scale = 6 * (68 / width) * (Number(this.definition.visualScaleMultiplier) || 1);
     this.sprite.setOrigin(0.5, 0.92).setScale(scale).setFrame(definition.animation?.states?.idle?.frame ?? 0);
     this.frameBox = { width: width * scale, height: height * scale };
     const name = definition.bestiary?.name || definition.name;
@@ -64,7 +65,8 @@ export default class BossRenderer {
   setShadowEnabled(enabled) {
     if (this.destroyed || !this.scene) return; this.shadowEnabled = Boolean(enabled);
     if (this.shadowEnabled && !this.shadow) {
-      this.shadow = this.scene.add.ellipse(this.boss.x, this.boss.y - 8, 136, 48, 0x101522, 0.28);
+      const shadowScale = Number(this.definition.visualScaleMultiplier) || 1;
+      this.shadow = this.scene.add.ellipse(this.boss.x, this.boss.y - 8, 136 * shadowScale, 48 * shadowScale, 0x101522, 0.28);
       this.depthManager?.apply(this.shadow, this.boss.y, 'shadow');
     }
     this.shadow?.setVisible(this.inView && this.shadowEnabled);
@@ -107,7 +109,8 @@ export default class BossRenderer {
       const config = this.definition.animation?.states?.death;
       this.sprite.anims.stop(); this.sprite.setTexture(asset.key).setFrame(0); this.sprite.anims.play(asset.key + '-animation', true);
       this.currentAssetKey = asset.key; this.currentState = 'death'; this.currentDirection = 'south';
-      this.actionUntil = now + ((config?.frames || 1) / Math.max(1, config?.frameRate || 1)) * 1000;
+      const deathRate = Math.max(1, Number(config?.frameRate) || 1) * (config?.frameRate ? ANIMATION_SPEED_MULTIPLIER : 1);
+      this.actionUntil = now + ((config?.frames || 1) / deathRate) * 1000;
     } else if (state === 'idle' || state === 'hit') {
       const asset = this.resolveAsset('idle', getDirection(this.boss));
       if (!asset?.key || !this.scene.textures.exists(asset.key)) return false;
@@ -118,10 +121,11 @@ export default class BossRenderer {
       const direction = getDirection(this.boss), asset = this.resolveAsset(key, direction);
       if (!asset?.key || !this.scene.textures.exists(asset.key)) return false;
       const config = this.definition.animation?.states?.[key];
-      const configuredDuration = ((config?.frames || 1) / Math.max(1, config?.frameRate || 1)) * 1000;
+      const configuredRate = Math.max(1, Number(config?.frameRate) || 1) * (config?.frameRate ? ANIMATION_SPEED_MULTIPLIER : 1);
+      const configuredDuration = ((config?.frames || 1) / configuredRate) * 1000;
       const attackDuration = key === 'run' ? 0 : (
         Number.isFinite(durationMs) && durationMs > 0
-          ? durationMs
+          ? durationMs / (config?.frameRate ? ANIMATION_SPEED_MULTIPLIER : 1)
           : (this.currentState === 'attack' && this.actionDurationMs > 0 ? this.actionDurationMs : configuredDuration)
       );
       if (state === 'attack' || this.currentAssetKey !== asset.key || !this.sprite.anims.isPlaying) {

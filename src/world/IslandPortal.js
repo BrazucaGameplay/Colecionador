@@ -1,3 +1,4 @@
+import { ANIMATION_SPEED_MULTIPLIER } from '../core/config/animation.js';
 /**
  * Renderiza o portal regional e sua orientação explícita de uso.
  * A indicação acompanha o objeto no mundo e utiliza o fluxo de toque existente
@@ -25,7 +26,7 @@ export function createIslandPortal(scene, config) {
         scene.anims.create({
           key: animationKey,
           frames: scene.anims.generateFrameNumbers(asset.key, { start: 0, end: asset.frameCount - 1 }),
-          frameRate: asset.frameRate || 9,
+          frameRate: (asset.frameRate || 9) * ANIMATION_SPEED_MULTIPLIER,
           repeat: -1
         });
       }
