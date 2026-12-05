@@ -1,3 +1,9 @@
+## 2.35.111 — Amplia a aquisição automática de alvos do jogador (05/12/2026)
+
+- Aumenta a detecção automática de alvos de 5 m (375 unidades) para 10 m (750 unidades).
+- Mantém o alcance de ataque do jogador em 2 m (150 unidades) e a perseguição dos monstros em 20 m (1.500 unidades).
+- Versão PATCH: 2.35.110 → 2.35.111.
+
 ## 2.35.110 — Define velocidades-base de monstros e Bosses (05/12/2026)
 
 - Define velocidade-base de 180 u/s para monstros comuns e 200 u/s para Bosses.
