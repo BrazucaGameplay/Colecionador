@@ -13,7 +13,7 @@ export default class BossRenderer {
   }
   reset(boss, definition) {
     this.boss = boss; this.definition = definition; this.currentState = null; this.currentAssetKey = null;
-    this.actionUntil = 0; this.inView = true; this.shadowEnabled = false; this.currentDirection = null;
+    this.actionUntil = 0; this.actionDurationMs = 0; this.inView = true; this.shadowEnabled = false; this.currentDirection = null;
     this.lastX = boss.x; this.lastY = boss.y;
     const idle = definition.assets?.idle?.south || Object.values(definition.assets?.idle || {})[0];
     if (!idle?.key || !this.scene.textures.exists(idle.key)) throw new Error('Sprite de repouso do Boss não carregado: ' + (idle?.path || definition.id));
@@ -63,9 +63,9 @@ export default class BossRenderer {
     const assets = this.definition.assets?.[state] || {};
     return assets[direction] || assets.south || Object.values(assets)[0] || null;
   }
-  play(state, now = 0) {
+  play(state, now = 0, _target = null, durationMs = null) {
     if (this.destroyed || !this.sprite) return false;
-    if ((state === 'idle' || state === 'walking') && this.currentState === 'attack' && now < this.actionUntil) return false;
+    if ((state === 'idle' || state === 'walking' || state === 'hit') && this.currentState === 'attack' && now < this.actionUntil) return false;
     if (state === 'death') {
       const asset = this.resolveAsset('death', 'south');
       if (!asset?.key || !this.scene.textures.exists(asset.key)) return false;
@@ -82,12 +82,22 @@ export default class BossRenderer {
       const key = state === 'walking' || state === 'run' ? 'run' : 'combat';
       const direction = getDirection(this.boss), asset = this.resolveAsset(key, direction);
       if (!asset?.key || !this.scene.textures.exists(asset.key)) return false;
-      if (this.currentAssetKey !== asset.key || !this.sprite.anims.isPlaying) {
-        this.sprite.anims.stop(); this.sprite.setTexture(asset.key).setFrame(0); this.sprite.anims.play(asset.key + '-animation', true);
+      const config = this.definition.animation?.states?.[key];
+      const configuredDuration = ((config?.frames || 1) / Math.max(1, config?.frameRate || 1)) * 1000;
+      const attackDuration = key === 'run' ? 0 : (
+        Number.isFinite(durationMs) && durationMs > 0
+          ? durationMs
+          : (this.currentState === 'attack' && this.actionDurationMs > 0 ? this.actionDurationMs : configuredDuration)
+      );
+      if (state === 'attack' || this.currentAssetKey !== asset.key || !this.sprite.anims.isPlaying) {
+        this.sprite.anims.stop();
+        this.sprite.setTexture(asset.key).setFrame(0);
+        if (key === 'run') this.sprite.anims.play(asset.key + '-animation', true);
+        else this.sprite.anims.play({ key: asset.key + '-animation', duration: attackDuration, repeat: 0 }, true);
       }
       this.currentAssetKey = asset.key; this.currentState = key === 'run' ? 'walking' : 'attack'; this.currentDirection = direction;
-      const config = this.definition.animation?.states?.[key];
-      this.actionUntil = key === 'run' ? 0 : now + ((config?.frames || 1) / Math.max(1, config?.frameRate || 1)) * 1000;
+      this.actionDurationMs = attackDuration;
+      this.actionUntil = key === 'run' ? 0 : now + attackDuration;
     }
     this.sprite.setVisible(this.inView); this.nameLabel?.setVisible(this.inView); this.healthBar?.setVisible(this.inView);
     this.shadow?.setVisible(this.inView && this.shadowEnabled); return true;
@@ -106,14 +116,14 @@ export default class BossRenderer {
     this.updateHealthBar(); const direction = getDirection(this.boss);
     if (direction !== this.currentDirection && (this.currentState === 'walking' || this.currentState === 'attack')) this.play(this.currentState, now);
     if (this.currentState === 'attack' && now >= this.actionUntil && !this.sprite?.anims?.isPlaying) {
-      this.currentState = null; this.currentAssetKey = null; return true;
+      this.currentState = null; this.currentAssetKey = null; this.actionDurationMs = 0; return true;
     }
     return false;
   }
   release() {
     if (this.destroyed) return; this.sprite?.anims?.stop(); this.sprite?.setVisible(false);
     this.nameLabel?.setVisible(false); this.healthBar?.setVisible(false); this.shadow?.setVisible(false);
-    this.currentState = null; this.currentAssetKey = null; this.actionUntil = 0; this.inView = false;
+    this.currentState = null; this.currentAssetKey = null; this.actionUntil = 0; this.actionDurationMs = 0; this.inView = false;
     this.shadowEnabled = false; this.currentDirection = null; this.lastHealthRatio = null;
     this.boss = null; this.definition = null; this.frameBox = null;
   }

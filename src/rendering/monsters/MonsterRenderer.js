@@ -42,6 +42,7 @@ export default class MonsterRenderer {
     this.currentDirection = null;
     this.currentPack = null;
     this.actionUntil = 0;
+    this.actionDurationMs = 0;
     this.inView = true;
     this.shadowEnabled = false;
     this.lastX = monster.x;
@@ -110,7 +111,7 @@ export default class MonsterRenderer {
     this.shadow.setVisible(this.inView && this.currentState !== 'death');
   }
 
-  play(state, now = 0, target = null) {
+  play(state, now = 0, target = null, durationMs = null) {
     if (this.destroyed || !this.sprite) return false;
     if ((state === 'idle' || state === 'walking') &&
         this.currentState === 'attack' && now < this.actionUntil) return false;
@@ -128,7 +129,14 @@ export default class MonsterRenderer {
     // Atlas 4-way mantém uma única textura; folhas separadas usam uma textura por direção.
     const textureKey = hasDirectionalFiles ? directionalKey : requested.key;
     if (!this.scene.textures.exists(textureKey)) return false;
-    const changed = this.currentState !== state ||
+    const attackDuration = state === 'attack'
+      ? (Number.isFinite(durationMs) && durationMs > 0
+          ? durationMs
+          : (this.currentState === 'attack' && this.actionDurationMs > 0
+              ? this.actionDurationMs
+              : Number(requested.durationMs) || Number(this.definition.visual?.attackDurationMs) || 350))
+      : 0;
+    const changed = state === 'attack' || this.currentState !== state ||
       this.sprite.texture?.key !== textureKey ||
       (directionalKey && this.currentDirection !== direction);
     if (!changed) return true;
@@ -137,7 +145,8 @@ export default class MonsterRenderer {
     this.sprite.setTexture(textureKey);
     this.applyFrameScale();
     if (directionalKey && this.scene.anims.exists(directionalKey)) {
-      this.sprite.anims.play(directionalKey, true);
+      if (state === 'attack') this.sprite.anims.play({ key: directionalKey, duration: attackDuration, repeat: 0 }, true);
+      else this.sprite.anims.play(directionalKey, true);
     }
     this.currentState = state;
     this.currentDirection = direction;
@@ -145,9 +154,16 @@ export default class MonsterRenderer {
     this.sprite.setVisible(this.inView);
     this.shadow?.setVisible(this.inView && this.shadowEnabled && state !== 'death');
 
-    if (state === 'attack') this.actionUntil = now + (Number(requested.durationMs) || Number(this.definition.visual?.attackDurationMs) || 350);
-    else if (state === 'death') this.actionUntil = now + (Number(requested.durationMs) || Number(this.definition.deathDurationMs) || 600);
-    else this.actionUntil = 0;
+    if (state === 'attack') {
+      this.actionDurationMs = attackDuration;
+      this.actionUntil = now + attackDuration;
+    } else if (state === 'death') {
+      this.actionDurationMs = 0;
+      this.actionUntil = now + (Number(requested.durationMs) || Number(this.definition.deathDurationMs) || 600);
+    } else {
+      this.actionDurationMs = 0;
+      this.actionUntil = 0;
+    }
     if (state === 'attack' && this.monster.speciesId === 'goblin') this.throwDaggerAt(target);
     return true;
   }
@@ -220,6 +236,7 @@ export default class MonsterRenderer {
       this.currentState = null;
       this.currentPack = null;
       this.actionUntil = 0;
+      this.actionDurationMs = 0;
       return true;
     }
     if (this.currentState === 'walking' || this.currentState === 'idle' || this.currentState === 'attack') {
@@ -237,6 +254,7 @@ export default class MonsterRenderer {
     this.currentDirection = null;
     this.currentPack = null;
     this.actionUntil = 0;
+    this.actionDurationMs = 0;
     this.inView = false;
     this.shadowEnabled = false;
     this.sprite?.setVisible(false);

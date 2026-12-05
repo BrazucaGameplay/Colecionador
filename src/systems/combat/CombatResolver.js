@@ -42,7 +42,7 @@ export default class CombatResolver {
       if (this.eventPipeline) this.eventPipeline.applyDamage({ source: monster, target: this.player, amount: incomingDamage, penetration, now, apply });
       else apply(incomingDamage, penetration);
       this.player.markCombat(now);
-      entry.renderer?.play?.('attack', now, this.player);
+      entry.renderer?.play?.('attack', now, this.player, interval);
     }
   }
   getPlayerAttackCooldown(now = 0) {
