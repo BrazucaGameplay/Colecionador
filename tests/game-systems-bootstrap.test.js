@@ -39,6 +39,7 @@ function harness() {
       isAreaWalkable: () => true
     },
     add: { circle: () => marker, layer: () => monitorLayer, rectangle: () => displayObject(), text: () => displayObject() },
+    tweens: { add() {}, killTweensOf() {} },
     scale: { width: 960, height: 540, on: (event, callback, context) => scaleHandlers.set(event, { callback, context }), off: event => scaleHandlers.delete(event) }
   };
   const player = {

@@ -9,7 +9,7 @@ function sequence(...values) {
 }
 
 test('cada espécie possui tabela própria e espécie sem cadastro não herda drops', () => {
-  assert.deepEqual(Object.keys(MONSTER_DROP_TABLES), ['slime', 'orc']);
+  assert.deepEqual(Object.keys(MONSTER_DROP_TABLES), ['slime', 'orc', 'ice-golem', 'goblin']);
   assert.equal(getMonsterDropTable('slime').length, 2);
   assert.deepEqual(getMonsterDropTable('wolf'), []);
 });

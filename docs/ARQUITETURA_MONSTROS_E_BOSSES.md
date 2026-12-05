@@ -1,7 +1,7 @@
 # Arquitetura de monstros, Boss e bestiário
 
 **Projeto:** Conquistador de Waifu's  
-**Branch:** main · **Versão-base:** 2.35.99  
+**Branch:** main · **Versão-base:** 2.35.100  
 **Status:** quatro espécies comuns cadastradas; três definições de Boss; simulação compartilhada de IA, movimento, combate e renderização implementada. Validação visual e de desempenho em Android permanece pendente.
 
 Este documento separa estado atual, contratos aprovados e trabalho futuro. Estrutura preparada não significa mecânica concluída.

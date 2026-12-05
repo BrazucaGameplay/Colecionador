@@ -176,8 +176,8 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
     assert.equal(saves, 1, 'todas as alterações são salvas em uma única confirmação');
     assert.equal(findAllByClass(panel.statsPage, 'html-game-ui__profile-section-title').map(node => node.textContent).join('|'),
       'ATRIBUTOS|OFENSIVO|DEFENSIVO|RECURSOS E MOBILIDADE');
-    assert.equal(findAllByClass(panel.statsPage, 'html-game-ui__derived-stat').length, 10,
-      'os dez status derivados aparecem uma única vez, distribuídos por categoria');
+    assert.equal(findAllByClass(panel.statsPage, 'html-game-ui__derived-stat').length, 11,
+      'os onze status derivados aparecem uma única vez, distribuídos por categoria');
     assert.equal(findAllByClass(panel.statsPage, 'html-game-ui__stat-row').length, 4,
       'somente os quatro atributos evolutivos recebem controles de distribuição');
     assert.equal(findAllByClass(panel.statsPage, 'html-game-ui__vital-row').length, 2,
@@ -548,7 +548,7 @@ test('Bestiário não mostra moldura externa nem nome duplicado abaixo da carta'
     monstersCategory.click();
     const gallery = ui.activePanel.cardGallery;
     const tiles = findAllByClass(gallery.gallery, 'html-game-ui__card-tile');
-    assert.equal(tiles.length, 2);
+    assert.equal(tiles.length, 4);
     const slimeTile = tiles[0];
     assert.equal(findByClass(slimeTile, 'html-game-ui__card-name'), null);
     assert.equal(slimeTile.getAttribute('aria-label'), 'Carta de Slime');
@@ -678,14 +678,14 @@ test('a Casa não repete a qualidade em texto: o símbolo é seu único indicado
 
 
 test('detalhes da carta na Casa exibem valores-base e bônus de intimidade em campos separados', () => {
- const source=readHtmlGameUISource();
- const css=readHtmlGameUICss();
- assert.match(source,/html-game-ui__house-action-skills/);assert.match(source,/html-game-ui__house-action-skill-base/);
+ const source = readFileSync(new URL('../src/ui/HtmlPanel.js', import.meta.url), 'utf8');
+ const css = readHtmlGameUICss();
+ assert.match(source,/html-game-ui__house-action-skills/);
+ assert.match(source,/html-game-ui__house-action-skill-base/);
  assert.match(source,/html-game-ui__house-action-skill-bonus/);
- assert.match(source,/const base = scaleWaifuBaseValue\(ability\[statKey\], qualityId\);[\s\S]*?getIntimacyScaledValue\(base, ability\.intimacyDamagePerLevel, intimacy\.level\)/);
+ assert.match(source,/const base = scaleWaifuBaseValue\(ability\.damage, qualityId\);[\s\S]*?getIntimacyScaledValue\(base, ability\.intimacyDamagePerLevel, intimacy\.level\)/);
  assert.match(css,/html-game-ui__house-action-skill-bonus[\s\S]*?color:\s*#65D9FF/);
 });
-
 
 test('painel de detalhes da carta na Casa renderiza habilidade, passivas e ações', () => {
   const dom = installFakeDom();
@@ -715,11 +715,10 @@ test('painel de detalhes da carta na Casa renderiza habilidade, passivas e açõ
 });
 
 test('renderização dos detalhes não usa métodos de Array em HTMLCollection', () => {
-  const source = readHtmlGameUISource();
-  assert.doesNotMatch(source, /skills\.children\.at\(/);
-  assert.match(source, /let activeSkill;[\s\S]*?activeSkill = appendSkill[\s\S]*?activeSkill\.append\(/);
+  const source = readFileSync(new URL('../src/ui/HtmlPanel.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(source, /\.children\.(?:at|map|filter|find|forEach)\(/);
+  assert.match(source, /const activeSkill = appendSkill\([\s\S]*?activeSkill\.append\(/);
 });
-
 
 test('inventário mostra apenas rosa e quantidade até selecionar o item; detalhes aparecem sem caixas', () => {
   const dom = installFakeDom();
@@ -785,12 +784,14 @@ test('intimidade remove interação, mantém rosa com uso e conserva navegação
 
 test('painel da estátua mantém título separado da carta e hierarquia tipográfica', () => {
   const panelCss = readFileSync(new URL('../src/ui/styles/html-game-ui/statue-exchange.css', import.meta.url), 'utf8');
-  const rewardStart = panelCss.indexOf('.html-game-ui__statue-exchange-reward {');
+  const rewardStart = panelCss.indexOf('.html-game-ui__statue-exchange-reward > .html-game-ui__waifu-card-art {');
   const rewardEnd = panelCss.indexOf('}', rewardStart);
   const reward = panelCss.slice(rewardStart, rewardEnd);
   assert.ok(reward.includes('height: auto'));
+  assert.ok(reward.includes('aspect-ratio: 2 / 3'));
   assert.ok(!reward.includes('height: 100%'));
-  assert.ok(panelCss.includes('width: clamp(78px, 22vw, 102px)'));
+  assert.ok(panelCss.includes('width: clamp(104px, 29vw, 132px)'));
   assert.ok(panelCss.includes('Cormorant Garamond'));
-  assert.ok(panelCss.includes('grid-template-rows: repeat(7, min-content)'));
+  assert.ok(panelCss.includes('grid-template-rows: min-content min-content min-content min-content min-content'));
 });
+

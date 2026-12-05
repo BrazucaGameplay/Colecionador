@@ -9,7 +9,8 @@ test('bestiário separa catálogo de espécies comuns e catálogo de Boss único
   assert.ok(Array.isArray(catalog.bosses));
   assert.ok(catalog.monsters.some(entry => entry.id === 'slime' && entry.category === 'monster' && entry.rarity === 'Comum'));
   assert.ok(catalog.monsters.every(entry => ['Comum', 'Incomum', 'Raro', 'Épico', 'Lendário'].includes(entry.rarity)));
-  assert.equal(catalog.bosses.length, 1);
+  assert.equal(catalog.bosses.length, 3);
+  assert.deepEqual(catalog.bosses.map(entry => entry.id), ['sentinela-caido', 'guardiao-da-floresta', 'gigante-de-gelo-anciao']);
   assert.equal(catalog.bosses[0].id, 'sentinela-caido');
   assert.equal(catalog.bosses[0].category, 'boss');
   assert.equal(BOSS_DEFINITIONS['sentinela-caido'], getBossDefinition('sentinela-caido'));
@@ -20,18 +21,18 @@ test('consulta do bestiário retorna uma entrada por definição, não por inst�
   const monsters = getBestiaryEntries('monsters');
   const all = getBestiaryEntries('all');
   assert.equal(monsters.filter(entry => entry.id === 'slime').length, 1);
-  assert.equal(all.length, monsters.length + 1);
+  assert.equal(all.length, monsters.length + 3);
   assert.equal(getBestiaryEntries('unknown').length, 0);
-  assert.equal(getBestiaryEntries('bosses').length, 1);
+  assert.equal(getBestiaryEntries('bosses').length, 3);
 });
 
 
 test('Slime é a primeira carta conectada; imagens arquivadas não viram registros automaticamente', () => {
   const catalog = getBestiaryCatalog();
-  assert.equal(catalog.monsters.length, 2);
-  assert.deepEqual(catalog.monsters.map(entry => entry.id), ['slime', 'orc']);
+  assert.equal(catalog.monsters.length, 4);
+  assert.deepEqual(catalog.monsters.map(entry => entry.id), ['slime', 'orc', 'ice-golem', 'goblin']);
   assert.equal(catalog.monsters[0].cardAsset, 'assets/cards/monsters/slime/slime.jpg');
-  assert.equal(catalog.bosses.length, 1);
+  assert.equal(catalog.bosses.length, 3);
   assert.equal(catalog.bosses[0].name, 'Sentinela Caído');
   assert.match(catalog.bosses[0].description, /Impacto Sísmico/);
   assert.equal(catalog.bosses[0].cardAsset, 'assets/cards/bosses/sentinela_caido.jpg');

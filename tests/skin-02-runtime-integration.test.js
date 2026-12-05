@@ -105,7 +105,7 @@ test('Skin 02 registra as quatro animações Grab3D e fica selecionável no runt
       create: config => createdAnimations.set(config.key, config)
     }
   };
-  registerPlayerSpriteAnimations(scene);
+  registerPlayerSpriteAnimations(scene, ['skin_2']);
   assert.ok(scene.characterAnimationsBySkin.has('skin_2'));
   assert.equal(createdAnimations.size, 32);
   for (const config of createdAnimations.values()) assert.equal(config.frames.length, 12);

@@ -21,7 +21,7 @@ export default class BossRenderer {
     if (!this.sprite) this.sprite = this.scene.add.sprite(boss.x, boss.y, idle.key);
     else this.sprite.setTexture(idle.key).setPosition(boss.x, boss.y).setVisible(true);
     const width = definition.animation?.frameSize?.width || 68, height = definition.animation?.frameSize?.height || width;
-    const scale = 12 * (68 / width);
+    const scale = 6 * (68 / width);
     this.sprite.setOrigin(0.5, 0.92).setScale(scale).setFrame(definition.animation?.states?.idle?.frame ?? 0);
     this.frameBox = { width: width * scale, height: height * scale };
     const name = definition.bestiary?.name || definition.name;

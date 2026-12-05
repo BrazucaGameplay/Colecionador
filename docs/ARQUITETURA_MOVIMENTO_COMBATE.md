@@ -36,6 +36,7 @@ A simulação centraliza movimento e combate em sistemas de domínio independent
 - O jogador recebe destinos por toque; arraste e pinça continuam sob o controlador de entrada e câmera.
 - Uma intenção manual substitui a perseguição automática.
 - A* e movimento validam a mesma área ocupada pelo ator, considerando raio de colisão, máscara do terreno e obstáculos.
+- Ao ajustar um ponto inicial que não seja caminhável, a busca local não pode saltar diagonalmente entre dois bloqueios ortogonais; o destino pode ser ajustado para a célula caminhável mais próxima.
 - A caminhabilidade de cada célula é armazenada em cache por raio de colisão; mudanças no terreno ou obstáculos invalidam o cache.
 - Rotas para alvos móveis são recalculadas quando o alvo se desloca pelo menos 48 unidades e o intervalo mínimo de 400 ms passou.
 - Falha de pathfinding ou bloqueio permite nova tentativa após 500 ms, mesmo sem mudança da célula de destino.
@@ -61,6 +62,6 @@ GameSystemsBootstrap monta a simulação e seus adaptadores. Game.update avança
 
 ## Estado da validação
 
-O workflow de publicação executa instalação, auditoria configurada, build, verificações de assets, publicação no GitHub Pages e conferência de versão/integridade do SHA publicado. Essa aprovação não equivale a executar a suíte automatizada nem a validar o comportamento em Android.
+O workflow de publicação executa instalação, auditoria configurada, suíte Node, testes de navegador Playwright, build, verificações de assets, publicação no GitHub Pages e conferência de versão/integridade do SHA publicado. Essa aprovação não equivale a validar o comportamento visual e tátil em Android.
 
-A versão 2.35.99 separa a zona de surgimento da perseguição e corrige a camada de chão dos poços da Ilha 4. A validação visual e de desempenho em aparelho Android permanece pendente.
+A versão 2.35.100 também impede que a correção de um ponto inicial do A* atravesse cantos bloqueados e restaura a escala 6× do Sentinela Caído. A versão 2.35.99 separa a zona de surgimento da perseguição e corrige a camada de chão dos poços da Ilha 4. A validação visual e de desempenho em aparelho Android permanece pendente.

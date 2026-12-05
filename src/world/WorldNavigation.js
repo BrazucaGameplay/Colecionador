@@ -361,12 +361,17 @@ export default class WorldNavigation {
     return true;
   }
 
-  nearestWalkable(col, row, actorRadius = 12) {
+  nearestWalkable(col, row, actorRadius = 12, maxSearchRadius = 20) {
     if (this.isWalkable(col, row, actorRadius)) return { col, row };
-    for (let searchRadius = 1; searchRadius < 20; searchRadius++) {
+    for (let searchRadius = 1; searchRadius <= maxSearchRadius; searchRadius++) {
       for (let y = -searchRadius; y <= searchRadius; y++) {
         for (let x = -searchRadius; x <= searchRadius; x++) {
           if (Math.max(Math.abs(x), Math.abs(y)) !== searchRadius) continue;
+          // Ao corrigir a posição inicial do ator, não o reposiciona diagonalmente
+          // através de dois bloqueios ortogonais. O A* aplica a mesma regra.
+          if (maxSearchRadius === 1 && x && y &&
+              (!this.isWalkable(col + x, row, actorRadius) ||
+               !this.isWalkable(col, row + y, actorRadius))) continue;
           if (this.isWalkable(col + x, row + y, actorRadius)) return { col: col + x, row: row + y };
         }
       }
@@ -378,7 +383,7 @@ export default class WorldNavigation {
     const requestedLimit = Number.isFinite(maxNodes) ? Math.floor(maxNodes) : MAX_SEARCH_NODES;
     const nodeLimit = Math.max(1, Math.min(MAX_SEARCH_NODES, requestedLimit));
     const radius = Math.max(0, Number(actorRadius) || 12);
-    const start = this.nearestWalkable(Math.floor(startX / CELL), Math.floor(startY / CELL), radius);
+    const start = this.nearestWalkable(Math.floor(startX / CELL), Math.floor(startY / CELL), radius, 1);
     const end = this.nearestWalkable(Math.floor(endX / CELL), Math.floor(endY / CELL), radius);
     if (!start || !end) return [];
     const key = (col, row) => row * this.cols + col;

@@ -8,15 +8,16 @@ import CombatEventPipeline, { COMBAT_EVENTS } from '../src/systems/combat/Combat
 
 const card = (waifuId, instanceId = waifuId) => ({ waifuId, instanceId, name: getWaifuDefinition(waifuId).name });
 
-test('as quatro cartas mantêm os parâmetros atuais das habilidades ativas', () => {
+test('as cinco cartas mantêm os parâmetros atuais das habilidades ativas', () => {
   const expected = {
     hecathria: ['area-damage-over-time', 10000, 30],
     orca: ['heal-over-time', 15000, 0],
     azrathia: ['area-stun', 12000, 25],
-    'slime-maiden': ['projectile', 10000, 10]
+    'slime-maiden': ['projectile', 10000, 10],
+    globina: ['projectile', 12000, 12]
   };
 
-  assert.equal(WAIFU_CATALOG.length, 4);
+  assert.equal(WAIFU_CATALOG.length, 5);
   for (const [waifuId, [kind, cooldownMs, energyCost]] of Object.entries(expected)) {
     const ability = getWaifuDefinition(waifuId).activeAbility;
     assert.equal(ability.kind, kind);

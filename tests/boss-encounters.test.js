@@ -9,17 +9,18 @@ import {
   getBossEncountersForIsland
 } from '../src/world/boss-encounters/index.js';
 
-test('Sentinela Caído é uma definição independente de ilha e usa os nove atributos compartilhados', () => {
+test('Sentinela Caído é uma definição independente de ilha e usa os dez status compartilhados', () => {
   const sentinela = getBossDefinition('sentinela-caido');
   assert.ok(sentinela);
   assert.equal(sentinela.id, 'sentinela-caido');
   assert.equal(sentinela.unique, true);
   assert.deepEqual(Object.keys(sentinela.stats).sort(), [
     'attack', 'attackSpeed', 'defense', 'energyRegen', 'healthRegen',
-    'maxEnergy', 'maxHealth', 'movementSpeed', 'penetration'
+    'maxEnergy', 'maxHealth', 'movementSpeed', 'penetration', 'tenacity'
   ].sort());
   assert.equal(sentinela.stats.maxHealth, 400);
-  assert.ok(Object.entries(sentinela.stats).filter(([key]) => key !== 'maxHealth').every(([, value]) => value === 1));
+  assert.equal(sentinela.stats.tenacity, 70);
+  assert.ok(Object.entries(sentinela.stats).filter(([key]) => key !== 'maxHealth' && key !== 'tenacity').every(([, value]) => value === 1));
   const entity = new Monster({ id: 'boss-test', speciesId: sentinela.id, x: 0, y: 0, definition: sentinela, spawnZoneId: 'test' });
   assert.equal(entity.maxHealth, 400);
   assert.equal(entity.health, 400);
@@ -34,7 +35,7 @@ test('Sentinela Caído é uma definição independente de ilha e usa os nove atr
   assert.equal(sentinela.assets.combat.west.path, 'assets/bosses/sentinela-caido/combat/combate_oeste.png');
   assert.equal(sentinela.activity.combatRadius, 750);
   assert.equal(getBossDefinition('missing'), null);
-  assert.equal(Object.keys(BOSS_DEFINITIONS).length, 1);
+  assert.equal(Object.keys(BOSS_DEFINITIONS).length, 3);
 });
 
 test('encontro do Sentinela Caído é ativo junto à caverna da Ilha 2 e respawna em 10 segundos', () => {
@@ -48,7 +49,7 @@ test('encontro do Sentinela Caído é ativo junto à caverna da Ilha 2 e respawn
   assert.equal(encounter.encounter.respawnMs, 10000);
   assert.equal(encounter.encounter.maxAlive, 1);
   assert.deepEqual(getBossEncountersForIsland('island-02', { enabledOnly: true }).map(item => item.id), ['island-02-cave-sentinela-caido']);
-  assert.equal(BOSS_ENCOUNTERS.length, 1);
+  assert.equal(BOSS_ENCOUNTERS.length, 3);
 });
 
 test('o mesmo Boss pode ser referenciado por encontros diferentes sem duplicar sua definição', () => {

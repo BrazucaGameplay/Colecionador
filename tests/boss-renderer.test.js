@@ -10,6 +10,7 @@ test('Sentinela Caído mantém escala 6× em repouso, corrida e combate', () => 
     setOrigin() { return this; },
     setScale(value) { this.scale = value; return this; },
     setTexture(key) { this.textureKey = key; return this; },
+    setFrame() { return this; },
     setPosition() { return this; },
     setVisible() { return this; },
     destroy() { this.destroyed = true; }
@@ -51,6 +52,7 @@ test('sprites direcionais acompanham o vetor de movimento da IA', () => {
       setOrigin() { return this; },
       setScale() { return this; },
       setTexture(key) { this.textureKey = key; return this; },
+      setFrame() { return this; },
       setPosition() { return this; },
       setVisible() { return this; },
       destroy() { this.destroyed = true; }

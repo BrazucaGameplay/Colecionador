@@ -30,7 +30,8 @@ test('diretor emite intenção de perseguição e o motor calcula uma rota', () 
   f.director.update(0);
   f.resolver.setTarget(f.director.targetId);
   f.movement.update(16.67);
-  assert.deepEqual(f.movement.destination, { x: 300, y: 0 });
+  assert.equal(f.intents.resolve('player')?.kind, 'pursuit');
+  assert.ok(f.movement.states.get('player').route.length > 0);
   assert.ok(f.player.x > 0);
   assert.equal(f.attacks.length, 0);
 });

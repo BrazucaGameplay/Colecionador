@@ -225,7 +225,7 @@ test('falha ao restaurar asset preserva o save e permite sincronizar depois do c
   });
 
   assert.deepEqual(abilities.restoreSkins(), {
-    restored: [], discarded: [], pending: ['slime-skin-transformation'], reason: 'skin-not-ready'
+    restored: [], discarded: [], pending: ['slime-skin-transformation'], reason: 'skin-loading'
   });
   assert.deepEqual(abilities.getActiveSkinIds(), ['slime-skin-transformation']);
   assert.deepEqual(savedStates, []);

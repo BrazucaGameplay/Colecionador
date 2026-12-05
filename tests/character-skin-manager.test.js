@@ -24,7 +24,7 @@ test('contrato exige exatamente quatro animações por skin',()=>{
 });
 test('seleção exige assets validados',()=>{
  const manager=new SkinManager({assetValidator:id=>id==='skin_01'});
- assert.equal(manager.selectSkin('skin_2').reason,'skin-not-ready');
+ assert.equal(manager.selectSkin('skin_2').reason,'skin-loading');
  assert.equal(manager.getSelectedSkin(),DEFAULT_CHARACTER_SKIN);
 });
 test('renderer pode recusar troca sem alterar seleção',()=>{

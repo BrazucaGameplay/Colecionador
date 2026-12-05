@@ -1,3 +1,10 @@
+## 2.35.100 — Corrige A* em cantos bloqueados e escala do Sentinela (05/12/2026)
+
+- Corrige a busca da célula inicial do A*: o ajuste local do ponto de partida não pode escolher uma célula diagonal atravessando dois bloqueios ortogonais. O destino mantém busca ampliada para encontrar a posição caminhável mais próxima.
+- Restaura a escala 6× do Sentinela Caído, conforme a definição aprovada na versão 2.30.14; a fórmula anterior aplicava 12× por engano.
+- Atualiza a suíte para os quatro monstros, três Bosses, cinco waifus e onze status derivados atuais; corrige fixtures e expectativas que ficaram desatualizados após as integrações.
+- Versão PATCH: 2.35.99 → 2.35.100.
+
 ## 2.35.99 — Corrige perseguição, poços de gelo e desbloqueio de áudio (05/12/2026)
 
 - Remove o vínculo entre zona de spawn e limite de movimento dos monstros em perseguição; o alcance de IA passa a ser o único limite de aquisição e perseguição. Corrige o Golem de Gelo sem alterar velocidade ou balanceamento.
