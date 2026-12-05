@@ -1,3 +1,10 @@
+## 2.35.64 — Aplica as coordenadas da Ilha Glacial (04/12/2026)
+
+- Atualiza as posições das 29 estruturas decorativas e funcionais conforme as coordenadas fornecidas.
+- Reposiciona o portal de retorno para (4623, 7998), mantendo sua interação vinculada ao mesmo ponto.
+- Preserva escalas, colisões e dimensões do mundo; somente as posições foram alteradas.
+- Versão PATCH: 2.35.63 → 2.35.64.
+
 ## 2.35.63 — Disponibiliza o editor de posicionamento na Ilha Glacial (04/12/2026)
 
 - Restringe o modo `?layoutEditor=1` à Ilha Glacial (Ilha 4), sem ativá-lo nas Ilhas 2 e 3.

@@ -45,8 +45,8 @@ export const ISLAND_04_CONFIG = Object.freeze({
     islandHub: Object.freeze({
       id: 'island-04-return-portal',
       type: 'portal',
-      x: 2800,
-      y: 6800,
+      x: 4623,
+      y: 7998,
       radiusX: 180,
       radiusY: 260,
       activationRange: 360,

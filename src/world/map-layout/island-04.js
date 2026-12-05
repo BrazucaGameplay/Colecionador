@@ -8,18 +8,18 @@ const ellipse = (offsetY, radiusX, radiusY) => Object.freeze({
 });
 
 export const ISLAND_04_LAYOUT = Object.freeze([
-  { id: 'island-04-dungeon', assetKey: 'island-04-dungeon', x: 2820, y: 2300, targetHeight: 2160, collision: ellipse(-84, 500, 210) },
-  { id: 'island-04-fortress', assetKey: 'island-04-fortress', x: 4470, y: 4310, targetHeight: 820, collision: ellipse(-36, 205, 90) },
-  { id: 'island-04-ice-hand', assetKey: 'island-04-ice-hand', x: 1510, y: 6540, targetHeight: 1300, collision: ellipse(-56, 250, 140) },
+  { id: 'island-04-dungeon', assetKey: 'island-04-dungeon', x: 3265, y: 2380, targetHeight: 2160, collision: ellipse(-84, 500, 210) },
+  { id: 'island-04-fortress', assetKey: 'island-04-fortress', x: 3237, y: 2759, targetHeight: 820, collision: ellipse(-36, 205, 90) },
+  { id: 'island-04-ice-hand', assetKey: 'island-04-ice-hand', x: 1227, y: 3370, targetHeight: 1300, collision: ellipse(-56, 250, 140) },
 
-  { id: 'island-04-snow-pine-01', assetKey: 'island-04-snow-pine', x: 1190, y: 3980, targetHeight: 660, collision: ellipse(-36, 68, 48) },
-  { id: 'island-04-snow-pine-02', assetKey: 'island-04-snow-pine', x: 4650, y: 3680, targetHeight: 700, collision: ellipse(-36, 72, 50) },
-  { id: 'island-04-snow-pine-03', assetKey: 'island-04-snow-pine', x: 4310, y: 6920, targetHeight: 640, collision: ellipse(-36, 66, 46) },
+  { id: 'island-04-snow-pine-01', assetKey: 'island-04-snow-pine', x: 2581, y: 4759, targetHeight: 660, collision: ellipse(-36, 68, 48) },
+  { id: 'island-04-snow-pine-02', assetKey: 'island-04-snow-pine', x: 5460, y: 3650, targetHeight: 700, collision: ellipse(-36, 72, 50) },
+  { id: 'island-04-snow-pine-03', assetKey: 'island-04-snow-pine', x: 4312, y: 6985, targetHeight: 640, collision: ellipse(-36, 66, 46) },
   { id: 'island-04-snow-pine-04', assetKey: 'island-04-snow-pine', x: 1510, y: 7220, targetHeight: 720, collision: ellipse(-36, 72, 50) },
 
-  { id: 'island-04-snow-log-01', assetKey: 'island-04-snow-log', x: 2290, y: 3980, targetHeight: 380, collision: ellipse(-24, 110, 56) },
-  { id: 'island-04-snow-log-02', assetKey: 'island-04-snow-log', x: 3650, y: 5420, targetHeight: 420, collision: ellipse(-24, 120, 60) },
-  { id: 'island-04-snow-log-03', assetKey: 'island-04-snow-log', x: 2490, y: 6950, targetHeight: 360, collision: ellipse(-24, 104, 52) },
+  { id: 'island-04-snow-log-01', assetKey: 'island-04-snow-log', x: 2338, y: 3031, targetHeight: 380, collision: ellipse(-24, 110, 56) },
+  { id: 'island-04-snow-log-02', assetKey: 'island-04-snow-log', x: 3891, y: 8029, targetHeight: 420, collision: ellipse(-24, 120, 60) },
+  { id: 'island-04-snow-log-03', assetKey: 'island-04-snow-log', x: 1083, y: 7918, targetHeight: 360, collision: ellipse(-24, 104, 52) },
   { id: 'island-04-snow-log-04', assetKey: 'island-04-snow-log', x: 3180, y: 4200, targetHeight: 380, collision: ellipse(-24, 110, 56) },
   { id: 'island-04-snow-log-05', assetKey: 'island-04-snow-log', x: 4500, y: 5700, targetHeight: 420, collision: ellipse(-24, 120, 60) },
 
