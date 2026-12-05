@@ -35,9 +35,6 @@ function createMonsterCardArt(entry, imageClass, alt) {
   image.alt = alt;
   image.draggable = false;
   wrapper.append(image);
-  const inscription = node('span', 'html-game-ui__waifu-card-inscription');
-  inscription.append(node('span', 'html-game-ui__waifu-card-inscription-name', entry.name || 'Monstro'));
-  wrapper.append(inscription);
   return { node: wrapper, image, rarity };
 }
 function passiveValue(passive) {

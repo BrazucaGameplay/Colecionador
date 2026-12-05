@@ -1,3 +1,12 @@
+## 2.35.75 — Atualiza as cartas WebP dos monstros (05/12/2026)
+
+- Corrige os caminhos das cartas de Slime, Orc, Goblin e Golem de Gelo para os arquivos WebP existentes na `main`.
+- Remove a inscrição HTML sobreposta das cartas de monstros; a arte original, que já contém o nome, é exibida integralmente.
+- Mantém a inscrição e as camadas específicas das cartas de waifu sem alterações.
+- Atualiza o validador do Bestiário para conferir automaticamente todas as cartas WebP cadastradas, existência, dimensões 2:3 e limite de tamanho.
+- Corrige a falha do build causada pela referência antiga a `goblin.jpg`.
+- Versão PATCH: 2.35.74 → 2.35.75.
+
 ## 2.35.74 — Ajusta tenacidade e reaparecimento do Gigante de Gelo Ancião (05/12/2026)
 
 - Aumenta a tenacidade do Gigante de Gelo Ancião de 40 para 80.

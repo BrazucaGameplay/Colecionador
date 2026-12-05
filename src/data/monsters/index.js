@@ -66,7 +66,7 @@ export const MONSTER_DEFINITIONS = Object.freeze({
       healthRegen: 1, energyRegen: 1
     }),
     experience: 25, drops: getMonsterDropTable('slime'),
-    bestiary: Object.freeze({ description: 'Uma pequena criatura gelatinosa que percorre o mundo em busca de alimento. Seu corpo instável permite que se mova e ataque de maneiras imprevisíveis.', cardAsset: 'assets/cards/monsters/slime/slime.jpg' }),
+    bestiary: Object.freeze({ description: 'Uma pequena criatura gelatinosa que percorre o mundo em busca de alimento. Seu corpo instável permite que se mova e ataque de maneiras imprevisíveis.', cardAsset: 'assets/cards/monsters/slime/slime.webp' }),
     collision: Object.freeze({ radius: 18 }), deathDurationMs: 600,
     visual: Object.freeze({
       enabled: true, scale: 0.72, shadowScale: 1.5, originX: 0.5, originY: 0.92,
@@ -100,7 +100,7 @@ export const MONSTER_DEFINITIONS = Object.freeze({
     drops: getMonsterDropTable('orc'),
     bestiary: Object.freeze({
       description: 'Um guerreiro orc das regiões selvagens que empunha uma clava pesada. Sua força física representa uma ameaça para aventureiros que se aproximam demais.',
-      cardAsset: 'assets/cards/monsters/orc/orc.jpg'
+      cardAsset: 'assets/cards/monsters/orc/orc.webp'
     }),
     collision: Object.freeze({ radius: 22 }),
     deathDurationMs: 1000,
@@ -140,7 +140,7 @@ export const MONSTER_DEFINITIONS = Object.freeze({
     drops: getMonsterDropTable('goblin'),
     bestiary: Object.freeze({
       description: 'Um goblin ágil que percorre o pântano armado com adagas. Ataca aventureiros que invadem seu território.',
-      cardAsset: 'assets/cards/monsters/goblin/goblin.jpg'
+      cardAsset: 'assets/cards/monsters/goblin/globin.webp'
     }),
     collision: Object.freeze({ radius: 22 }),
     attackRangeMeters: 10,
@@ -174,7 +174,7 @@ export const MONSTER_DEFINITIONS = Object.freeze({
     drops: getMonsterDropTable('ice-golem'),
     bestiary: Object.freeze({
       description: 'Um guardião colossal de gelo que avança lentamente e golpeia com força devastadora.',
-      cardAsset: null
+      cardAsset: 'assets/cards/monsters/golem_de_gelo/golen_de_gelo.webp'
     }),
     collision: Object.freeze({ radius: 28 }),
     deathDurationMs: 667,

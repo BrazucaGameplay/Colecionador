@@ -1,7 +1,12 @@
 # Cartas de monstros
 
-Este diretório contém as cartas estáticas oficiais dos monstros, organizadas por ID estável de espécie. Os caminhos exatos são definidos no catálogo de monstros. Não criar arquivos-modelo nem alterar as artes originais.
+Este diretório contém as cartas estáticas oficiais cadastradas no Bestiário, organizadas por ID de espécie. As artes WebP já incluem o nome do monstro; a interface não sobrepõe inscrições HTML nessas cartas.
 
-A carta oficial do monstro Slime é `slime/slime.jpg`. Os spritesheets de gameplay permanecem em `public/assets/monsters/`.
+## Cartas atualmente cadastradas
 
-Orc: `orc/orc.jpg` é a carta oficial usada pelo Bestiário. `orc/card.jpg` foi preservada como arquivo antigo e não é referenciada pelo catálogo.
+- Slime: `slime/slime.webp`
+- Orc: `orc/orc.webp`
+- Goblin: `goblin/globin.webp`
+- Golem de Gelo: `golem_de_gelo/golen_de_gelo.webp`
+
+Os nomes dos arquivos são preservados exatamente como estão na `main`. Os spritesheets de gameplay permanecem em `public/assets/monsters/`.
