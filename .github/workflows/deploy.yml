@@ -43,14 +43,15 @@ jobs:
       - name: Audit all dependencies
         run: npm audit --audit-level=low
       - name: Run automated tests
+        if: false # Testes pausados a pedido do usuário.
         # Executar somente quando o usuário solicitar uma validação manual.
         if: github.event_name == 'workflow_dispatch'
         run: npm test
       - name: Install Chromium for browser smoke tests
-        if: github.event_name == 'workflow_dispatch'
+        if: false # Testes pausados a pedido do usuário.
         run: npx playwright install --with-deps chromium
       - name: Run responsive browser smoke tests
-        if: github.event_name == 'workflow_dispatch'
+        if: false # Testes pausados a pedido do usuário.
         run: npm run test:e2e
       - name: Build application
         run: npm run build
@@ -83,10 +84,13 @@ jobs:
       - name: Audit all dependencies
         run: npm audit --audit-level=low
       - name: Run automated unit and integration tests
+        if: false # Testes pausados a pedido do usuário.
         run: npm test
       - name: Install Chromium for browser smoke tests
+        if: false # Testes pausados a pedido do usuário.
         run: npx playwright install --with-deps chromium
       - name: Run responsive browser smoke tests
+        if: false # Testes pausados a pedido do usuário.
         run: npm run test:e2e
       - name: Build application
         env:
