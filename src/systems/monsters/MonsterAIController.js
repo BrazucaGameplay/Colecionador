@@ -29,7 +29,7 @@ export default class MonsterAIController {
         continue;
       }
       if (monster.isCasting) { this.intents.clear(monster.id); this.movement.unregisterActor(monster.id); this.registered.delete(monster.id); monster.setMoving(false); continue; }
-      const mode = this.getBehaviorMode(this.player, monster);
+      const mode = this.getBehaviorMode(this.player, monster, entry.mode);
       if (mode !== entry.mode) this.manager.setEntryMode(entry, mode, now);
       if (mode === 'pursuit') {
         if (!this.movement.actors.has(monster.id)) this.movement.registerActor(monster, { id: monster.id, radius: monster.definition.collision?.radius || 12, zone: monster.isBoss ? null : entry.zone });

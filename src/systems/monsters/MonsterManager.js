@@ -2,7 +2,7 @@ import {
   PLAYER_ATTACK_RANGE_WORLD_UNITS,
   WORLD_UNITS_PER_METER,
   MONSTER_PURSUIT_DISTANCE_WORLD_UNITS,
-  MONSTER_IDLE_DISTANCE_WORLD_UNITS,
+  MONSTER_DISENGAGE_DISTANCE_WORLD_UNITS,
   MONSTER_ACTIVATION_DISTANCE_WORLD_UNITS
 } from '../../core/config/index.js';
 import { MONSTER_DEFINITIONS } from '../../data/monsters/index.js';
@@ -12,10 +12,10 @@ import MonsterSpawner from './MonsterSpawner.js';
 
 export const PLAYER_ATTACK_RANGE_SQUARED = PLAYER_ATTACK_RANGE_WORLD_UNITS ** 2;
 export const MONSTER_PURSUIT_DISTANCE_SQUARED = MONSTER_PURSUIT_DISTANCE_WORLD_UNITS ** 2;
-export const MONSTER_IDLE_DISTANCE_SQUARED = MONSTER_IDLE_DISTANCE_WORLD_UNITS ** 2;
+export const MONSTER_DISENGAGE_DISTANCE_SQUARED = MONSTER_DISENGAGE_DISTANCE_WORLD_UNITS ** 2;
 export const MONSTER_ACTIVATION_DISTANCE_SQUARED = MONSTER_ACTIVATION_DISTANCE_WORLD_UNITS ** 2;
 
-export function getMonsterBehaviorMode(player, monster) {
+export function getMonsterBehaviorMode(player, monster, previousMode = null) {
   if (!player || !monster || !Number.isFinite(player.x) || !Number.isFinite(player.y) ||
       !Number.isFinite(monster.x) || !Number.isFinite(monster.y)) return 'visual';
   const dx = monster.x - player.x;
@@ -25,8 +25,10 @@ export function getMonsterBehaviorMode(player, monster) {
     ? Math.max(0, monster.definition.attackRangeMeters) * WORLD_UNITS_PER_METER
     : PLAYER_ATTACK_RANGE_WORLD_UNITS;
   if (distanceSquared <= attackRange * attackRange) return 'combat';
-  if (distanceSquared <= MONSTER_PURSUIT_DISTANCE_SQUARED) return 'pursuit';
-  if (distanceSquared <= MONSTER_IDLE_DISTANCE_SQUARED) return 'idle';
+  const alreadyEngaged = previousMode === 'pursuit' || previousMode === 'combat';
+  const pursuitLimit = alreadyEngaged ? MONSTER_DISENGAGE_DISTANCE_SQUARED : MONSTER_PURSUIT_DISTANCE_SQUARED;
+  if (distanceSquared <= pursuitLimit) return 'pursuit';
+  if (distanceSquared <= MONSTER_DISENGAGE_DISTANCE_SQUARED) return 'idle';
   if (distanceSquared <= MONSTER_ACTIVATION_DISTANCE_SQUARED) return 'visual';
   return 'dormant';
 }
