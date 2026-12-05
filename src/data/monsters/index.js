@@ -77,7 +77,7 @@ const iceGolemAnimations = Object.freeze({
 
 export const MONSTER_DEFINITIONS = Object.freeze({
   slime: Object.freeze({
-    id: 'slime', name: 'Slime', rarity: 'Comum', maxHealth: 1, speed: 60, defense: 1,
+    id: 'slime', name: 'Slime', rarity: 'Comum', maxHealth: 1, speed: 180, defense: 1,
     stats: Object.freeze({
       attack: 1, defense: 1, penetration: 1, attackSpeed: 1,
       movementSpeed: 1, maxHealth: 1, maxEnergy: 1,
@@ -100,7 +100,7 @@ export const MONSTER_DEFINITIONS = Object.freeze({
     category: 'monster',
     spawnable: true,
     maxHealth: 35,
-    speed: 65,
+    speed: 180,
     defense: 1,
     stats: Object.freeze({
       attack: 8,
@@ -176,7 +176,7 @@ export const MONSTER_DEFINITIONS = Object.freeze({
 
   'ice-golem': Object.freeze({
     id: 'ice-golem', name: 'Golem de Gelo', rarity: 'Comum', category: 'monster', spawnable: true,
-    maxHealth: 600, speed: 42, defense: 5,
+    maxHealth: 600, speed: 180, defense: 5,
     stats: Object.freeze({
       attack: 12, defense: 5, penetration: 1, attackSpeed: 0.65,
       movementSpeed: 0.62, maxHealth: 600, maxEnergy: 30,

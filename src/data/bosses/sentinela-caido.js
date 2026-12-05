@@ -10,7 +10,7 @@ const freezeStats = Object.freeze({
   movementSpeed: 1, maxHealth: 400, maxEnergy: 1, healthRegen: 1, energyRegen: 1, tenacity: 70
 });
 export const SENTINELA_CAIDO_BOSS = Object.freeze({
-  id: 'sentinela-caido', category: 'boss', name: 'Sentinela Caído', unique: true, speed: 60,
+  id: 'sentinela-caido', category: 'boss', name: 'Sentinela Caído', unique: true, speed: 200,
   bestiary: Object.freeze({
     name: 'Sentinela Caído',
     description: 'Antigo guardião da Caverna de Musgo, na Cordilheira Nefasta. Seu Impacto Sísmico atordoa quem permanece em sua área de ataque; quando enfraquecido, entra em fúria.',

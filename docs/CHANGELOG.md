@@ -1,3 +1,9 @@
+## 2.35.110 — Define velocidades-base de monstros e Bosses (05/12/2026)
+
+- Define velocidade-base de 180 u/s para monstros comuns e 200 u/s para Bosses.
+- Preserva os multiplicadores `movementSpeed` individuais; a velocidade efetiva continua sendo `speed × movementSpeed`.
+- Versão PATCH: 2.35.109 → 2.35.110.
+
 ## 2.35.109 — Corrige erro de sintaxe no registro das animações de monstros (05/12/2026)
 
 - Restaura as vírgulas ausentes nos objetos de configuração das animações direcionais e 4-way dos monstros, corrigindo a falha de parsing que interrompia o build.
