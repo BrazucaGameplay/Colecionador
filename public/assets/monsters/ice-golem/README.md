@@ -11,9 +11,9 @@ Sprites finais em public/assets/monsters/ice-golem/:
 
 As folhas animadas preservam oito orientações. O renderer seleciona as quatro direções cardinais:
 
-- Sul: linha 0.
+- Norte: linha 0.
 - Leste: linha 2.
-- Norte: linha 4.
+- Sul: linha 4.
 - Oeste: linha 6.
 
 As quatro linhas diagonais permanecem preservadas no asset, mas não são consumidas pelo renderer atual. Os arquivos originais não foram recortados, redimensionados ou recomprimidos.

@@ -191,21 +191,21 @@ export const MONSTER_DEFINITIONS = Object.freeze({
           path: 'assets/monsters/ice-golem/correndo.webp',
           frameWidth: 256, frameHeight: 256, frameCount: 8, sheetRows: 8,
           frameRate: 12, loop: true,
-          directionRows: Object.freeze({ south: 0, west: 6, east: 2, north: 4 })
+          directionRows: Object.freeze({ north: 0, west: 6, east: 2, south: 4 })
         }),
         death: Object.freeze({
           id: 'death', key: 'monster-ice-golem-death',
           path: 'assets/monsters/ice-golem/morte.webp',
           frameWidth: 256, frameHeight: 256, frameCount: 8, sheetRows: 8,
           frameRate: 12, loop: false, durationMs: 667,
-          directionRows: Object.freeze({ south: 0, west: 6, east: 2, north: 4 })
+          directionRows: Object.freeze({ north: 0, west: 6, east: 2, south: 4 })
         }),
         attack: Object.freeze({
           id: 'attack', key: 'monster-ice-golem-attack',
           path: 'assets/monsters/ice-golem/combate.webp',
           frameWidth: 256, frameHeight: 256, frameCount: 8, sheetRows: 8,
           frameRate: 12, loop: false, durationMs: 667,
-          directionRows: Object.freeze({ south: 0, west: 6, east: 2, north: 4 })
+          directionRows: Object.freeze({ north: 0, west: 6, east: 2, south: 4 })
         })
       })
     })

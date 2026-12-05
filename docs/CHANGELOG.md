@@ -1,3 +1,11 @@
+## 2.35.89 — Corrige orientação e uniformiza perseguição do Golem de Gelo (05/12/2026)
+
+- Corrige a associação das linhas cardinais dos spritesheets do Golem: norte na linha 0, leste na 2, sul na 4 e oeste na 6.
+- Remove a histerese de perseguição que fazia monstros já engajados continuarem até 30 metros enquanto os demais só iniciavam aos 20 metros.
+- Usa um limite uniforme de 20 metros para iniciar e encerrar a perseguição, mantendo a ativação de IA limitada a 35 metros.
+- Preserva os arquivos WebP originais e a sequência correta de caminhada, ataque e morte.
+- Versão PATCH: 2.35.88 → 2.35.89.
+
 ## 2.35.75 — Atualiza as cartas WebP dos monstros (05/12/2026)
 
 - Corrige os caminhos das cartas de Slime, Orc, Goblin e Golem de Gelo para os arquivos WebP existentes na `main`.

@@ -25,9 +25,7 @@ export function getMonsterBehaviorMode(player, monster, previousMode = null) {
     ? Math.max(0, monster.definition.attackRangeMeters) * WORLD_UNITS_PER_METER
     : PLAYER_ATTACK_RANGE_WORLD_UNITS;
   if (distanceSquared <= attackRange * attackRange) return 'combat';
-  const alreadyEngaged = previousMode === 'pursuit' || previousMode === 'combat';
-  const pursuitLimit = alreadyEngaged ? MONSTER_DISENGAGE_DISTANCE_SQUARED : MONSTER_PURSUIT_DISTANCE_SQUARED;
-  if (distanceSquared <= pursuitLimit) return 'pursuit';
+  if (distanceSquared <= MONSTER_PURSUIT_DISTANCE_SQUARED) return 'pursuit';
   if (distanceSquared <= MONSTER_DISENGAGE_DISTANCE_SQUARED) return 'idle';
   if (distanceSquared <= MONSTER_ACTIVATION_DISTANCE_SQUARED) return 'visual';
   return 'dormant';

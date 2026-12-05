@@ -7,7 +7,7 @@
 - Somente `pursuit` e `combat` entram nas coleções de simulação/alvo.
 - O controlador reavalia os estados dos monstros em intervalos de 300 ms e só consulta decisões de comportamento dentro de 35 metros do jogador.
 - Além de 35 metros, o monstro passa para `dormant`: não recebe decisões de IA, não mantém intenção de movimento e não entra na simulação ativa.
-- A perseguição começa em 20 metros e, depois de iniciada, continua até a distância ultrapassar 30 metros.
+- A perseguição usa um único limite de 20 metros para todas as instâncias: entra em `pursuit` ao alcançar 20 metros e sai ao ultrapassar 20 metros. Não há persistência individual que faça alguns monstros perseguirem mais longe que outros.
 - A movimentação continua validando a máscara caminhável e os obstáculos por `WorldNavigation`.
 - Não usar Arcade Physics para os monstros enquanto o jogo não depender de colisores, overlap ou resposta física do Arcade.
 - Profundidade é recalculada, mas `setDepth` só é chamado se o valor mudou.
