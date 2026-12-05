@@ -64,3 +64,8 @@ nem cria círculos ou outras imagens temporárias.
 - Não inserir nome, moldura ou texto no spritesheet.
 - Não usar carta ilustrada 2:3 como spritesheet de gameplay.
 - Manter o ponto de apoio coerente com a perspectiva e com o chão da ilha.
+
+
+## WebP em atlas multidirecional
+
+A validação de sprites de monstros também aceita WebP. Uma folha pode conter mais linhas do que direções consumidas pelo renderer, desde que declare `sheetRows` com o total real e `directionRows` com os índices efetivamente usados. O Golem de Gelo usa folhas 8 × 8 com quadros 256 × 256 px; o renderer atual seleciona as linhas cardinais 0 (sul), 2 (leste), 4 (norte) e 6 (oeste). As diagonais permanecem no arquivo e não são interpoladas.

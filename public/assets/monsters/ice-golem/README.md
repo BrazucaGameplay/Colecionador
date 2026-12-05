@@ -1,19 +1,29 @@
 # Golem de Gelo — sprites de gameplay
 
-Pasta reservada aos sprites finais do Golem de Gelo. A carta ilustrada do monstro deve permanecer em `public/assets/cards/monsters/ice-golem/`.
+Sprites finais versionados em public/assets/monsters/ice-golem/:
 
-## Arquivos previstos
+- parado.webp — imagem estática de repouso, 256 × 256 px.
+- correndo.webp — spritesheet 2048 × 2048 px, grade 8 × 8, quadros de 256 × 256 px.
+- combate.webp — spritesheet 2048 × 2048 px, grade 8 × 8, quadros de 256 × 256 px.
 
-- `ice-golem-idle.png` e `ice-golem-idle.json`: quadro estático voltado para sul.
-- `ice-golem-walk.png` e `ice-golem-walk.json`: animação de caminhada.
-- `ice-golem-attack.png` e `ice-golem-attack.json`: animação de combate.
+## Orientações usadas no renderer
 
-Os pares PNG/JSON devem seguir o schema `colecionador.sprite-atlas.v1` descrito em `docs/GUIA_DE_SPRITES_DE_MONSTROS.md`. Não adicionar animação de morte nem arquivos de direções que não existam na arte aprovada.
+As oito linhas da folha animada representam oito orientações. O jogo usa as quatro direções cardinais existentes no contrato do renderer:
 
-## Caminhada recebida
+- Sul: linha 0.
+- Leste: linha 2.
+- Norte: linha 4.
+- Oeste: linha 6.
 
-A folha de caminhada apresentada tem grade de 8 colunas × 8 linhas, com quadros de 256 × 256 px (2048 × 2048 px no total). As linhas representam as oito orientações presentes na imagem. Preservar a arte original; não recortar, redimensionar ou recomprimir.
+As linhas diagonais permanecem preservadas no arquivo original, mas não são selecionadas pelo renderer atual. Os arquivos não são recortados, redimensionados ou recomprimidos.
 
-## Estado
+## Animações habilitadas
 
-Esta pasta contém apenas as instruções de integração. Os arquivos binários PNG ainda precisam ser enviados pelo usuário ao GitHub; não há sprites de gameplay nesta pasta até esse envio. Depois do upload, conferir o mapeamento das oito orientações no renderer antes de habilitar o visual no catálogo.
+- Repouso: imagem estática.
+- Caminhada: 8 quadros por direção, 12 FPS.
+- Ataque: 8 quadros por direção, 12 FPS.
+- Morte: não há sprites fornecidos. O renderer mantém a imagem de repouso durante a janela de remoção; nenhuma animação de morte foi simulada.
+
+## Integração pendente
+
+A espécie está cadastrada com atributos provisórios e spawn na Ilha Glacial. A carta original ainda não foi enviada; por isso bestiary.cardAsset permanece null. A espécie não concede experiência nem drops nesta etapa.

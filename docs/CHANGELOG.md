@@ -1,3 +1,13 @@
+## 2.35.68 — Integra os sprites do Golem de Gelo (05/12/2026)
+
+- Cadastra a espécie Golem de Gelo com atributos provisórios autorizados, raridade Comum e comportamento básico de monstro.
+- Integra repouso estático, caminhada e ataque a partir dos três WebP existentes, usando as quatro direções cardinais das folhas 8 × 8.
+- Habilita uma zona provisória de surgimento na Ilha Glacial.
+- Não define drops nem recompensa de experiência nesta etapa.
+- Mantém a carta fora do Bestiário visual até o envio da arte original (cardAsset: null).
+- Não cria animação de morte ausente nos assets.
+- Versão PATCH: 2.35.67 → 2.35.68.
+
 ## 2.35.67 — Renomeia a pasta para Golem de Gelo (05/12/2026)
 
 - Corrige a identificação da espécie: a pasta anteriormente criada como `frozen-warden` passa a ser `ice-golem`.

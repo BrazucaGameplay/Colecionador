@@ -154,6 +154,54 @@ export const MONSTER_DEFINITIONS = Object.freeze({
       attackDurationMs: 667,
       animations: goblinAnimations
     })
+  }),
+
+  'ice-golem': Object.freeze({
+    id: 'ice-golem',
+    name: 'Golem de Gelo',
+    rarity: 'Comum',
+    category: 'monster',
+    spawnable: true,
+    maxHealth: 120,
+    speed: 42,
+    defense: 5,
+    stats: Object.freeze({
+      attack: 12, defense: 5, penetration: 1, attackSpeed: 0.65,
+      movementSpeed: 0.62, maxHealth: 120, maxEnergy: 30,
+      healthRegen: 0.15, energyRegen: 0.1, tenacity: 5
+    }),
+    experience: 0,
+    drops: getMonsterDropTable('ice-golem'),
+    bestiary: Object.freeze({
+      description: 'Um guardião colossal de gelo que avança lentamente e golpeia com força devastadora.',
+      cardAsset: null
+    }),
+    collision: Object.freeze({ radius: 28 }),
+    deathDurationMs: 600,
+    visual: Object.freeze({
+      enabled: true, scale: 0.9, shadowScale: 2, originX: 0.5, originY: 0.92,
+      attackDurationMs: 667,
+      animations: Object.freeze({
+        idle: Object.freeze({
+          id: 'idle', key: 'monster-ice-golem-idle',
+          path: 'assets/monsters/ice-golem/parado.webp', loop: true
+        }),
+        walking: Object.freeze({
+          id: 'walking', key: 'monster-ice-golem-walking',
+          path: 'assets/monsters/ice-golem/correndo.webp',
+          frameWidth: 256, frameHeight: 256, frameCount: 8, sheetRows: 8,
+          frameRate: 12, loop: true,
+          directionRows: Object.freeze({ south: 0, west: 6, east: 2, north: 4 })
+        }),
+        attack: Object.freeze({
+          id: 'attack', key: 'monster-ice-golem-attack',
+          path: 'assets/monsters/ice-golem/combate.webp',
+          frameWidth: 256, frameHeight: 256, frameCount: 8, sheetRows: 8,
+          frameRate: 12, loop: false, durationMs: 667,
+          directionRows: Object.freeze({ south: 0, west: 6, east: 2, north: 4 })
+        })
+      })
+    })
   })
 });
 
