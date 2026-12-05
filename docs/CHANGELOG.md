@@ -1,3 +1,9 @@
+## 2.35.109 — Corrige erro de sintaxe no registro das animações de monstros (05/12/2026)
+
+- Restaura as vírgulas ausentes nos objetos de configuração das animações direcionais e 4-way dos monstros, corrigindo a falha de parsing que interrompia o build.
+- Preserva o multiplicador de 1,5× do FPS e a ampliação visual 2× do Gigante de Gelo Ancião introduzidos na versão anterior.
+- Versão PATCH: 2.35.108 → 2.35.109.
+
 ## 2.35.108 — Amplia o Gigante de Gelo Ancião e acelera as animações (05/12/2026)
 
 - Duplica a escala visual do Gigante de Gelo Ancião, incluindo a sombra e o espaço calculado para o HUD, sem alterar sua colisão.

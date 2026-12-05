@@ -45,7 +45,7 @@ export function registerMonsterAnimations(scene, definitions = MONSTER_DEFINITIO
           scene.anims.create({
             key,
             frames: scene.anims.generateFrameNumbers(key, { start: 0, end: pack.frameCount - 1 }),
-            frameRate: (pack.frameRate || 12) * ANIMATION_SPEED_MULTIPLIER
+            frameRate: (pack.frameRate || 12) * ANIMATION_SPEED_MULTIPLIER,
             repeat: pack.loop ? -1 : 0
           });
         }
@@ -60,7 +60,7 @@ export function registerMonsterAnimations(scene, definitions = MONSTER_DEFINITIO
         scene.anims.create({
           key,
           frames: scene.anims.generateFrameNumbers(pack.key, { start, end: start + pack.frameCount - 1 }),
-          frameRate: (pack.frameRate || 12) * ANIMATION_SPEED_MULTIPLIER
+          frameRate: (pack.frameRate || 12) * ANIMATION_SPEED_MULTIPLIER,
           repeat: pack.loop ? -1 : 0
         });
       }
