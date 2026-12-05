@@ -2,31 +2,25 @@ import Monster from '../../entities/Monster.js';
 import MonsterFactory from '../monsters/MonsterFactory.js';
 import BossRenderer from '../../rendering/bosses/BossRenderer.js';
 export default class BossFactory extends MonsterFactory {
-  constructor(scene, { depthManager } = {}) { super(scene, { depthManager }); }
-  registerAnimations(definition) {
-    for (const state of ['run', 'combat']) {
-      const config = definition.animation?.states?.[state];
-      if (!config || config.kind !== 'spritesheet') continue;
-      for (const asset of Object.values(definition.assets?.[state] || {})) {
-        if (!asset?.key || !this.scene.textures.exists(asset.key)) continue;
-        const key = asset.key + '-animation';
-        if (this.scene.anims.exists(key)) continue;
-        this.scene.anims.create({
-          key,
-          frames: this.scene.anims.generateFrameNumbers(asset.key, { start: 0, end: config.frames - 1 }),
-          frameRate: config.frameRate,
-          repeat: config.repeat ?? (state === 'run' ? -1 : 0)
-        });
-      }
-    }
+ constructor(scene, { depthManager } = {}) { super(scene, { depthManager }); }
+ registerAnimations(definition) {
+  for (const state of ['run','combat','death']) {
+   const config = definition.animation?.states?.[state];
+   if (!config || config.kind !== 'spritesheet') continue;
+   for (const asset of Object.values(definition.assets?.[state] || {})) {
+    if (!asset?.key || !this.scene.textures.exists(asset.key)) continue;
+    const key = asset.key + '-animation';
+    if (this.scene.anims.exists(key)) continue;
+    this.scene.anims.create({ key, frames: this.scene.anims.generateFrameNumbers(asset.key, { start: 0, end: config.frames - 1 }), frameRate: config.frameRate, repeat: config.repeat ?? (state === 'run' ? -1 : 0) });
+   }
   }
-  create(definition, point, zone) {
-    this.registerAnimations(definition);
-    const id = 'boss-' + definition.id + '-' + zone.id + '-' + (++this.sequence);
-    const entity = new Monster({ id, speciesId: definition.id, x: point.x, y: point.y, definition, spawnZoneId: zone.id });
-    entity.isBoss = true;
-    const renderer = this.rendererPool.pop()?.reset(entity, definition)
-      || new BossRenderer(this.scene, entity, definition, this.depthManager);
-    return { entity, renderer, zone, mode: 'dormant', removeAt: null, lastMoving: false };
-  }
+ }
+ create(definition, point, zone) {
+  this.registerAnimations(definition);
+  const id = 'boss-' + definition.id + '-' + zone.id + '-' + (++this.sequence);
+  const entity = new Monster({ id, speciesId: definition.id, x: point.x, y: point.y, definition, spawnZoneId: zone.id });
+  entity.isBoss = true;
+  const renderer = this.rendererPool.pop()?.reset(entity, definition) || new BossRenderer(this.scene, entity, definition, this.depthManager);
+  return { entity, renderer, zone, mode: 'dormant', removeAt: null, lastMoving: false };
+ }
 }

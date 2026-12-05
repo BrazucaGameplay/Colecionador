@@ -1,0 +1,6 @@
+/** Encontro único; o centro e o raio abrangem a área caminhável da Ilha Glacial. */
+export const ISLAND_04_ANCIENT_ICE_GIANT_ENCOUNTER = Object.freeze({
+ id: 'island-04-gigante-de-gelo-anciao', bossId: 'gigante-de-gelo-anciao', islandId: 'island-04',
+ locationId: 'glacial-island-open-terrain', enabled: true,
+ spawnPoint: Object.freeze({ x: 3000, y: 5400 }), spawnRadius: 4200, respawnMs: 10000, maxAlive: 1
+});

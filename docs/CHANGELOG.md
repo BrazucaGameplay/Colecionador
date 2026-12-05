@@ -1,3 +1,10 @@
+## 2.35.72 — Integração do Gigante de Gelo Ancião (05/12/2026)
+
+- Cadastro do Boss e encontro único na Ilha Glacial, com ponto sorteado em área caminhável.
+- Repouso estático sul, corrida e combate direcionais, morte animada sul.
+- Escala visual 2× para personagem, nome e barra de vida.
+- Carta do Bestiário, habilidades, drops e XP permanecem pendentes.
+
 ## 2.35.71 — Prepara a pasta do Gigante de Gelo Ancião (05/12/2026)
 
 - Cria `public/assets/bosses/gigante-de-gelo-anciao/` com instruções para receber os sprites finais.

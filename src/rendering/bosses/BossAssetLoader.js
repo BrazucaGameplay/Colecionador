@@ -1,22 +1,19 @@
 import { SENTINELA_CAIDO_BOSS } from '../../data/bosses/sentinela-caido.js';
 const BASE = import.meta.env?.BASE_URL ?? '/';
 export function queueBossAssets(loader, definitions = { 'sentinela-caido': SENTINELA_CAIDO_BOSS }) {
-  const queued = new Set();
-  for (const definition of Object.values(definitions)) {
-    for (const asset of Object.values(definition.assets?.idle || {})) {
-      if (!asset?.key || !asset.path || queued.has(asset.key)) continue;
-      loader.image(asset.key, BASE + asset.path); queued.add(asset.key);
-    }
-    for (const state of ['run', 'combat']) {
-      for (const asset of Object.values(definition.assets?.[state] || {})) {
-        if (!asset?.key || !asset.path || queued.has(asset.key)) continue;
-        loader.spritesheet(asset.key, BASE + asset.path, {
-          frameWidth: definition.animation.frameSize.width,
-          frameHeight: definition.animation.frameSize.height
-        });
-        queued.add(asset.key);
-      }
-    }
+ const queued = new Set();
+ for (const definition of Object.values(definitions)) {
+  for (const asset of Object.values(definition.assets?.idle || {})) {
+   if (!asset?.key || !asset.path || queued.has(asset.key)) continue;
+   loader.image(asset.key, BASE + asset.path); queued.add(asset.key);
   }
-  return queued;
+  for (const state of ['run','combat','death']) {
+   for (const asset of Object.values(definition.assets?.[state] || {})) {
+    if (!asset?.key || !asset.path || queued.has(asset.key)) continue;
+    loader.spritesheet(asset.key, BASE + asset.path, { frameWidth: definition.animation.frameSize.width, frameHeight: definition.animation.frameSize.height });
+    queued.add(asset.key);
+   }
+  }
+ }
+ return queued;
 }

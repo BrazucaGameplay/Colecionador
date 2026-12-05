@@ -1,15 +1,9 @@
 import { SENTINELA_CAIDO_BOSS } from './sentinela-caido.js';
 import { GUARDIAO_DA_FLORESTA_BOSS } from './guardiao-da-floresta.js';
-
-/**
- * Catálogo de definições reutilizáveis de Boss.
- * Locais e aparições pertencem a src/world/boss-encounters.
- */
+import { GIGANTE_DE_GELO_ANCIAO_BOSS } from './gigante-de-gelo-anciao.js';
 export const BOSS_DEFINITIONS = Object.freeze({
-  [SENTINELA_CAIDO_BOSS.id]: SENTINELA_CAIDO_BOSS,
-  [GUARDIAO_DA_FLORESTA_BOSS.id]: GUARDIAO_DA_FLORESTA_BOSS
+ [SENTINELA_CAIDO_BOSS.id]: SENTINELA_CAIDO_BOSS,
+ [GUARDIAO_DA_FLORESTA_BOSS.id]: GUARDIAO_DA_FLORESTA_BOSS,
+ [GIGANTE_DE_GELO_ANCIAO_BOSS.id]: GIGANTE_DE_GELO_ANCIAO_BOSS
 });
-
-export function getBossDefinition(id) {
-  return BOSS_DEFINITIONS[id] || null;
-}
+export function getBossDefinition(id) { return BOSS_DEFINITIONS[id] || null; }
