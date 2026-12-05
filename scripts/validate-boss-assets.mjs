@@ -88,5 +88,12 @@ for (const [state, directions] of [
     }
   }
 }
+const basicAttackFrames = iceGiant.basicAttack?.animation?.frames || [];
+if (basicAttackFrames.length !== 14) throw new Error('O AA do Gigante de Gelo Ancião deve referenciar os 14 frames enviados.');
+for (const frame of basicAttackFrames) {
+  const path = base + iceGiant.basicAttack.animation.path + 'frame_' + frame + '.png';
+  const info = pngInfo(await readFile(path), path);
+  if (info.width !== 256 || info.height !== 256) throw new Error('Cada frame do AA do Gigante de Gelo Ancião deve medir 256 × 256: ' + path);
+}
 if (iceGiant.stats.maxHealth !== 1000) throw new Error('O Gigante de Gelo Ancião deve ter 1000 de vida máxima.');
 console.log('Cartas, sprites e habilidades dos Bosses válidos.');

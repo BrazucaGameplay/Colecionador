@@ -10,6 +10,15 @@ export function queueBossAssets(loader, definitions = { 'sentinela-caido': SENTI
         queued.add(asset.key);
       }
     }
+    const attackAnimation = definition.basicAttack?.animation;
+    if (attackAnimation?.key && attackAnimation.path && Array.isArray(attackAnimation.frames)) {
+      for (const frame of attackAnimation.frames) {
+        const key = attackAnimation.key + '-' + frame;
+        if (queued.has(key)) continue;
+        loader.image(key, BASE + attackAnimation.path + 'frame_' + frame + '.png');
+        queued.add(key);
+      }
+    }
     for (const asset of Object.values(definition.assets?.idle || {})) {
       if (!asset?.key || !asset.path || queued.has(asset.key)) continue;
       loader.image(asset.key, BASE + asset.path);

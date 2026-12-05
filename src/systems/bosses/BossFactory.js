@@ -14,6 +14,14 @@ export default class BossFactory extends MonsterFactory {
     this.scene.anims.create({ key, frames: this.scene.anims.generateFrameNumbers(asset.key, { start: 0, end: config.frames - 1 }), frameRate: config.frameRate, repeat: config.repeat ?? (state === 'run' ? -1 : 0) });
    }
   }
+  const attackAnimation = definition.basicAttack?.animation;
+  if (attackAnimation?.key && Array.isArray(attackAnimation.frames) && attackAnimation.frames.length) {
+   const key = attackAnimation.key;
+   const frames = attackAnimation.frames.map(frame => ({ key: key + '-' + frame }));
+   if (frames.every(frame => this.scene.textures.exists(frame.key)) && !this.scene.anims.exists(key)) {
+    this.scene.anims.create({ key, frames, frameRate: attackAnimation.frameRate || 12, repeat: attackAnimation.repeat ?? 0 });
+   }
+  }
  }
  create(definition, point, zone) {
   this.registerAnimations(definition);

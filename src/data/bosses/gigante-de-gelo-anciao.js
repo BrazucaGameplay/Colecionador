@@ -7,6 +7,12 @@ export const GIGANTE_DE_GELO_ANCIAO_BOSS = Object.freeze({
   bestiary: Object.freeze({ name: 'Gigante de Gelo Ancião', description: 'Um gigante ancestral que habita a Ilha Glacial.', cardAsset: null }),
   stats, collision: Object.freeze({ radius: 48 }), deathDurationMs: 667,
   behavior: Object.freeze({ kind: 'basic-melee', attacks: Object.freeze(['basic-attack']) }),
+  basicAttack: Object.freeze({ id: 'basic-attack', kind: 'melee', animation: Object.freeze({
+    key: 'boss-gigante-de-gelo-anciao-basic-attack',
+    path: 'assets/bosses/gigante-de-gelo-anciao/skills/ataque-basico/',
+    frames: Object.freeze(['003', '004', '005', '006', '007', '008', '009', '010', '011', '012', '013', '014', '015', '016']),
+    frameSize: Object.freeze({ width: 256, height: 256 }), frameRate: 12, repeat: 0
+  }) }),
   activity: Object.freeze({ activation: 'within-combat-radius', combatRadius: 900, aiEnabledOutsideCombatRadius: false }),
   animation: Object.freeze({
     directions: 4, directionNames: Object.freeze(['north', 'south', 'east', 'west']),
