@@ -31,7 +31,7 @@ test('Slime é a primeira carta conectada; imagens arquivadas não viram registr
   const catalog = getBestiaryCatalog();
   assert.equal(catalog.monsters.length, 4);
   assert.deepEqual(catalog.monsters.map(entry => entry.id), ['slime', 'orc', 'goblin', 'ice-golem']);
-  assert.equal(catalog.monsters[0].cardAsset, 'assets/cards/monsters/slime/slime.jpg');
+  assert.equal(catalog.monsters[0].cardAsset, 'assets/cards/monsters/slime/slime.webp');
   assert.equal(catalog.bosses.length, 3);
   assert.equal(catalog.bosses[0].name, 'Sentinela Caído');
   assert.match(catalog.bosses[0].description, /Impacto Sísmico/);

@@ -1,3 +1,8 @@
+## 2.35.102 — Corrige o caminho da carta Slime no teste do Bestiário (05/12/2026)
+
+- Atualiza a expectativa do teste para `assets/cards/monsters/slime/slime.webp`, formato usado pelo catálogo ativo.
+- Versão PATCH: 2.35.101 → 2.35.102.
+
 ## 2.35.101 — Sincroniza os testes do Bestiário com as cartas finais (05/12/2026)
 
 - Corrige a ordem esperada das quatro espécies no catálogo do Bestiário.
