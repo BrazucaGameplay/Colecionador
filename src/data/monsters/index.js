@@ -183,29 +183,32 @@ export const MONSTER_DEFINITIONS = Object.freeze({
       attackDurationMs: 667,
       animations: Object.freeze({
         idle: Object.freeze({
-          id: 'idle', key: 'monster-ice-golem-idle',
-          path: 'assets/monsters/ice-golem/parado.webp', loop: true
+          id: 'idle',
+          key: 'monster-ice-golem-walking',
+          staticFrame: true,
+          frameCount: 8,
+          directionRows: Object.freeze({ north: 4, west: 6, east: 2, south: 0 })
         }),
         walking: Object.freeze({
           id: 'walking', key: 'monster-ice-golem-walking',
           path: 'assets/monsters/ice-golem/correndo.webp',
           frameWidth: 256, frameHeight: 256, frameCount: 8, sheetRows: 8,
           frameRate: 12, loop: true,
-          directionRows: Object.freeze({ north: 0, west: 6, east: 2, south: 4 })
+          directionRows: Object.freeze({ north: 4, west: 6, east: 2, south: 0 })
         }),
         death: Object.freeze({
           id: 'death', key: 'monster-ice-golem-death',
           path: 'assets/monsters/ice-golem/morte.webp',
           frameWidth: 256, frameHeight: 256, frameCount: 8, sheetRows: 8,
           frameRate: 12, loop: false, durationMs: 667,
-          directionRows: Object.freeze({ north: 0, west: 6, east: 2, south: 4 })
+          directionRows: Object.freeze({ north: 4, west: 6, east: 2, south: 0 })
         }),
         attack: Object.freeze({
           id: 'attack', key: 'monster-ice-golem-attack',
           path: 'assets/monsters/ice-golem/combate.webp',
           frameWidth: 256, frameHeight: 256, frameCount: 8, sheetRows: 8,
           frameRate: 12, loop: false, durationMs: 667,
-          directionRows: Object.freeze({ north: 0, west: 6, east: 2, south: 4 })
+          directionRows: Object.freeze({ north: 4, west: 6, east: 2, south: 0 })
         })
       })
     })

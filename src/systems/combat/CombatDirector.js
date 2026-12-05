@@ -1,6 +1,9 @@
-import { PLAYER_ATTACK_RANGE_WORLD_UNITS, MONSTER_PURSUIT_DISTANCE_WORLD_UNITS } from '../../core/config/index.js';
+import {
+  PLAYER_ATTACK_RANGE_WORLD_UNITS,
+  PLAYER_COMBAT_DETECTION_DISTANCE_WORLD_UNITS
+} from '../../core/config/index.js';
 export default class CombatDirector {
-  constructor({ player, movement, intents, getTargets, attackRange = PLAYER_ATTACK_RANGE_WORLD_UNITS, detectionRange = MONSTER_PURSUIT_DISTANCE_WORLD_UNITS } = {}) {
+  constructor({ player, movement, intents, getTargets, attackRange = PLAYER_ATTACK_RANGE_WORLD_UNITS, detectionRange = PLAYER_COMBAT_DETECTION_DISTANCE_WORLD_UNITS } = {}) {
     if (!player || !movement || !intents || typeof getTargets !== 'function') throw new TypeError('CombatDirector exige jogador, movimento, intenções e alvos.');
     this.player = player; this.movement = movement; this.intents = intents; this.getTargets = getTargets;
     this.attackRange = attackRange; this.detectionRange = detectionRange; this.target = null; this.targetId = null;

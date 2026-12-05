@@ -1,3 +1,11 @@
+## 2.35.96 — Corrige direções do Golem e reduz perseguição automática do jogador (05/12/2026)
+
+- Corrige o mapeamento das linhas cardinais do Golem de Gelo em caminhada, combate e morte: sul 0, leste 2, norte 4 e oeste 6.
+- O repouso passa a usar o primeiro quadro da linha correspondente da spritesheet de caminhada, preservando a direção depois de um ataque sem inventar uma animação de combate em loop.
+- Separa a aquisição automática de alvos da protagonista da perseguição dos monstros: jogador 5 m (375 unidades), monstros 20 m (1.500 unidades); o alcance de ataque continua 2 m.
+- Atualiza o guia de sprites e os documentos de arquitetura/estado para refletir os quadros reais e os limites independentes.
+- Versão PATCH: 2.35.95 → 2.35.96.
+
 ## 2.35.95 — Sincroniza documentos de arquitetura com a implementação (05/12/2026)
 
 - Atualiza o contrato de monstros e Bosses para as quatro espécies comuns e três definições de Boss registradas.

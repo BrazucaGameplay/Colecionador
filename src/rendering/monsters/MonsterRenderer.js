@@ -124,7 +124,7 @@ export default class MonsterRenderer {
     const direction = getDirection(this.monster);
     const hasDirectionalRows = Boolean(requested.directionRows);
     const hasDirectionalFiles = Boolean(requested.directionFiles);
-    const directionalKey = hasDirectionalRows || hasDirectionalFiles
+    const directionalKey = (hasDirectionalRows || hasDirectionalFiles) && !requested.staticFrame
       ? requested.key + '-' + direction
       : null;
     // Atlas 4-way mantém uma única textura; folhas separadas usam uma textura por direção.
@@ -139,16 +139,20 @@ export default class MonsterRenderer {
       : 0;
     const changed = state === 'attack' || this.currentState !== state ||
       this.sprite.texture?.key !== textureKey ||
-      (directionalKey && this.currentDirection !== direction);
+      ((directionalKey || requested.staticFrame) && this.currentDirection !== direction);
     if (!changed) return true;
 
     this.sprite.anims?.stop();
     this.sprite.setTexture(textureKey);
-    this.applyFrameScale();
-    if (directionalKey && this.scene.anims.exists(directionalKey)) {
+    if (requested.staticFrame) {
+      const row = requested.directionRows?.[direction];
+      if (!Number.isInteger(row) || !Number.isInteger(requested.frameCount) || requested.frameCount < 1) return false;
+      this.sprite.setFrame(row * requested.frameCount);
+    } else if (directionalKey && this.scene.anims.exists(directionalKey)) {
       if (state === 'attack') this.sprite.anims.play({ key: directionalKey, duration: attackDuration, repeat: 0 }, true);
       else this.sprite.anims.play(directionalKey, true);
     }
+    this.applyFrameScale();
     this.currentState = state;
     this.currentDirection = direction;
     this.currentPack = requested;

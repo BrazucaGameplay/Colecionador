@@ -7,6 +7,11 @@ export const PLAYER_ATTACK_RANGE_METERS = 2;
 export const PLAYER_ATTACK_RANGE_WORLD_UNITS = 150;
 export const WORLD_UNITS_PER_METER = PLAYER_ATTACK_RANGE_WORLD_UNITS / PLAYER_ATTACK_RANGE_METERS;
 
+// Aquisição automática de alvos do jogador é independente da perseguição dos monstros.
+export const PLAYER_COMBAT_DETECTION_DISTANCE_METERS = 5;
+export const PLAYER_COMBAT_DETECTION_DISTANCE_WORLD_UNITS =
+  PLAYER_COMBAT_DETECTION_DISTANCE_METERS * WORLD_UNITS_PER_METER;
+
 // Faixas de comportamento dos monstros, todas derivadas da mesma escala.
 export const MONSTER_PURSUIT_DISTANCE_METERS = 20;
 export const MONSTER_DISENGAGE_DISTANCE_METERS = MONSTER_PURSUIT_DISTANCE_METERS;

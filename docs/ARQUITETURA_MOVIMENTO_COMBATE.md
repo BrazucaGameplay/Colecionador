@@ -32,6 +32,7 @@ A simulação centraliza movimento e combate em sistemas de domínio independent
 ## Regras de navegação e movimento
 
 - Jogador e monstros usam o mesmo motor e serviço de navegação.
+- A aquisição automática de alvos pela protagonista ocorre até 5 metros (375 unidades); esse limite é independente da perseguição dos monstros, que permanece em 20 metros.
 - O jogador recebe destinos por toque; arraste e pinça continuam sob o controlador de entrada e câmera.
 - Uma intenção manual substitui a perseguição automática.
 - A* e movimento validam a mesma área ocupada pelo ator, considerando raio de colisão, máscara do terreno e obstáculos.
@@ -62,4 +63,4 @@ GameSystemsBootstrap monta a simulação e seus adaptadores. Game.update avança
 
 O workflow de publicação executa instalação, auditoria configurada, build, verificações de assets, publicação no GitHub Pages e conferência de versão/integridade do SHA publicado. Essa aprovação não equivale a executar a suíte automatizada nem a validar o comportamento em Android.
 
-A versão 2.35.95 foi publicada. A validação visual, de colisões, perseguição, animações e desempenho em aparelho Android permanece pendente.
+A versão 2.35.96 foi publicada. A validação visual, de colisões, perseguição, animações e desempenho em aparelho Android permanece pendente.
