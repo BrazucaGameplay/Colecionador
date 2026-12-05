@@ -258,10 +258,10 @@
 - Alcance de combate/ataque: 1.500 unidades (20 metros). Campo da Cordilheira: raio de 700 unidades e ativação até 1.500 unidades.
 
 
-## Gigante de Gelo Ancião — Ilha Glacial (2.35.73)
+## Gigante de Gelo Ancião — Ilha Glacial (2.35.74)
 
 - **Integrado no código:** Boss cadastrado no catálogo global e encontro ativo na Ilha 4, limitado a uma instância por vez.
-- **Atributos:** 1.000 de vida máxima; ataque 35, defesa 25, penetração 12, velocidade de ataque 0,9, movimento 0,8, energia máxima 100, regeneração de vida 2, regeneração de energia 1 e tenacidade 40. Usa ataque corpo a corpo básico.
+- **Atributos:** 1.000 de vida máxima; ataque 35, defesa 25, penetração 12, velocidade de ataque 0,9, movimento 0,8, energia máxima 100, regeneração de vida 2, regeneração de energia 1 e tenacidade 80. Usa ataque corpo a corpo básico.
 - **Nascimento:** posição sorteada em raio de 2.200 unidades a partir da área central da ilha; cada tentativa exige área caminhável e livre. Reaparecimento configurado para 120 segundos.
 - **Animações:** quatro direções de corrida e combate, morte frontal e repouso pelo quadro inicial da corrida frontal. Cada spritesheet mede 2048 × 256 px e contém oito quadros de 256 × 256 px.
 - **Pendente:** carta de Bestiário, habilidades especiais, drops/experiência e validação visual/tátil no Android.

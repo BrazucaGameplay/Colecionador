@@ -1,3 +1,9 @@
+## 2.35.74 — Ajusta tenacidade e reaparecimento do Gigante de Gelo Ancião (05/12/2026)
+
+- Aumenta a tenacidade do Gigante de Gelo Ancião de 40 para 80.
+- Reduz o tempo de reaparecimento após a morte de 120 para 10 segundos.
+- Versão PATCH: 2.35.73 → 2.35.74.
+
 ## 2.35.73 — Integra o Gigante de Gelo Ancião na Ilha Glacial (05/12/2026)
 
 - Corrige a integração para usar os nove spritesheets existentes, cada um com 8 quadros de 256 × 256 px, sem alterar os arquivos de arte.
