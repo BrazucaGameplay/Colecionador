@@ -1,3 +1,10 @@
+## 2.35.71 — Prepara a pasta do Gigante de Gelo Ancião (05/12/2026)
+
+- Cria `public/assets/bosses/gigante-de-gelo-anciao/` com instruções para receber os sprites finais.
+- Não cadastra o Boss nem define atributos, habilidades, animações ou spawn nesta etapa.
+- O encontro será vinculado à Ilha 4; a posição de nascimento será livre, sem ponto fixo, na futura configuração.
+- Versão PATCH: 2.35.70 → 2.35.71.
+
 ## 2.35.70 — Integra a morte do Golem de Gelo e ajusta a população (05/12/2026)
 
 - Integra morte.webp como animação direcional de morte, 8 quadros por direção, 12 FPS e duração de 667 ms.
