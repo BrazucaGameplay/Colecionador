@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { SENTINELA_CAIDO_BOSS } from '../src/data/bosses/sentinela-caido.js';
 import { GUARDIAO_DA_FLORESTA_BOSS } from '../src/data/bosses/guardiao-da-floresta.js';
+import { GIGANTE_DE_GELO_ANCIAO_BOSS } from '../src/data/bosses/gigante-de-gelo-anciao.js';
 function pngInfo(buffer, label) {
   if (buffer.toString('hex', 0, 8) !== '89504e470d0a1a0a') throw new Error('PNG inválido: ' + label);
   const width = buffer.readUInt32BE(16), height = buffer.readUInt32BE(20), colorType = buffer[25];
@@ -69,4 +70,23 @@ for (const frame of swampSkillFrames) {
 }
 if (swampSkillFrames.length !== 19) throw new Error('A habilidade do Guardião do Pântano deve conter os 19 quadros enviados.');
 
-console.log('Cartas, sprites e habilidade do Guardião do Pântano válidos.');
+const iceGiant = GIGANTE_DE_GELO_ANCIAO_BOSS;
+for (const [state, directions] of [
+  ['run', ['north', 'south', 'east', 'west']],
+  ['combat', ['north', 'south', 'east', 'west']],
+  ['death', ['south']]
+]) {
+  for (const direction of directions) {
+    const asset = iceGiant.assets[state][direction];
+    if (!asset) throw new Error('Sprite ausente do Gigante de Gelo Ancião: ' + state + '/' + direction);
+    const path = base + asset.path;
+    const info = pngInfo(await readFile(path), path);
+    if (info.width !== 2048 || info.height !== 256 ||
+        iceGiant.animation.frameSize.width !== 256 || iceGiant.animation.frameSize.height !== 256 ||
+        iceGiant.animation.states[state].frames !== 8) {
+      throw new Error(state + '/' + direction + ' do Gigante de Gelo Ancião deve conter 8 quadros 256 × 256 em faixa horizontal.');
+    }
+  }
+}
+if (iceGiant.stats.maxHealth !== 1000) throw new Error('O Gigante de Gelo Ancião deve ter 1000 de vida máxima.');
+console.log('Cartas, sprites e habilidades dos Bosses válidos.');

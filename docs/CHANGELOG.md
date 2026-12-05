@@ -1,3 +1,12 @@
+## 2.35.73 — Integra o Gigante de Gelo Ancião na Ilha Glacial (05/12/2026)
+
+- Corrige a integração para usar os nove spritesheets existentes, cada um com 8 quadros de 256 × 256 px, sem alterar os arquivos de arte.
+- Implementa repouso pelo primeiro quadro da corrida frontal; corrida e combate nas quatro direções; morte animada frontal.
+- Define 1.000 de vida máxima e atributos de combate próprios; mantém ataque corpo a corpo básico, sem habilidades ou drops inventados.
+- Ativa um único Boss por encontro, com nascimento sorteado em pontos caminháveis dentro da área da Ilha Glacial e reaparecimento após 120 segundos.
+- Amplia o validador de assets para conferir dimensões, transparência, quantidade de quadros e vida máxima do Boss.
+- Versão PATCH: 2.35.72 → 2.35.73.
+
 ## 2.35.72 — Integração do Gigante de Gelo Ancião (05/12/2026)
 
 - Cadastro do Boss e encontro único na Ilha Glacial, com ponto sorteado em área caminhável.

@@ -1,19 +1,12 @@
 # Gigante de Gelo Ancião — sprites do Boss
 
-Adicione os arquivos finais deste Boss nesta pasta: `public/assets/bosses/gigante-de-gelo-anciao/`.
+Assets finais já cadastrados em `public/assets/bosses/gigante-de-gelo-anciao/`.
 
-## Organização recomendada
+- `corrida_*.png`: quatro direções, 8 quadros de 256 × 256 px.
+- `combate_*.png`: quatro direções, 8 quadros de 256 × 256 px.
+- `morte_frente.png`: morte frontal, 8 quadros de 256 × 256 px.
+- Não há imagem separada de repouso: o renderer usa o quadro 0 de `corrida_frente.png`, sem gerar ou alterar arte.
 
-- `idle/` — repouso.
-- `run/` — movimento.
-- `combat/` — ataques.
-- `death/` — morte.
-- `skills/` — efeitos visuais das habilidades.
+O validador `scripts/validate-boss-assets.mjs` confere as dimensões e a transparência dos nove spritesheets.
 
-Mantenha os arquivos originais, com transparência. Não recorte, redimensione nem recomprima os sprites. Envie apenas artes finais, sem placeholders.
-
-As dimensões, quantidade de quadros, FPS e direções serão conferidos a partir dos arquivos recebidos; não presuma grade ou tamanho antes da análise. O contrato de Boss do projeto utiliza direções cardinais.
-
-A carta do Bestiário, se houver, deve ser enviada separadamente em `public/assets/cards/bosses/`.
-
-**Estado atual:** pasta preparada. O Boss ainda não está cadastrado. Na integração, o encontro será habilitado na Ilha 4 com posição de nascimento livre, sem coordenada fixa.
+**Estado:** Boss integrado ao catálogo e encontro ativo na Ilha 4. Carta do Bestiário e conteúdo especial permanecem pendentes.
