@@ -2,7 +2,7 @@ import { getMonsterBehaviorMode } from './MonsterManager.js';
 export default class MonsterAIController {
   constructor({ player, manager, movement, intents, getBehaviorMode = getMonsterBehaviorMode } = {}) {
     this.player = player; this.manager = manager; this.movement = movement; this.intents = intents; this.getBehaviorMode = getBehaviorMode;
-    this.nextDecisionAt = 0; this.decisionIntervalMs = 100; this.registered = new Set();
+    this.nextDecisionAt = 0; this.decisionIntervalMs = 300; this.registered = new Set();
   }
   update(now) {
     if (now < this.nextDecisionAt) return;

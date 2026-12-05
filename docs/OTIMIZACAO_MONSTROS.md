@@ -5,7 +5,7 @@
 - A entidade lógica pode existir sem corpo de física ou controlador de IA.
 - `dormant`, `visual` e `idle` são estados de apresentação estática; não executam IA nem criam corpos Arcade.
 - Somente `pursuit` e `combat` entram nas coleções de simulação/alvo.
-- A perseguição é escalonada em ticks de 33 ms com fase determinística por entidade, distribuindo o trabalho entre frames.
+- O controlador reavalia os estados dos monstros em intervalos de 300 ms. Somente monstros em `pursuit` e `combat` entram na simulação ativa.
 - A movimentação continua validando a máscara caminhável e os obstáculos por `WorldNavigation`.
 - Não usar Arcade Physics para os monstros enquanto o jogo não depender de colisores, overlap ou resposta física do Arcade.
 - Profundidade é recalculada, mas `setDepth` só é chamado se o valor mudou.
