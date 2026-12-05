@@ -1,3 +1,10 @@
+## 2.35.69 — Corrige a validação de atlas direcionais (05/12/2026)
+
+- Ajusta o validador para calcular a altura de atlas combinados usando o número de linhas direcionais quando sheetRows não é declarado.
+- Preserva a validação de folhas separadas por direção e de atlas WebP com número explícito de linhas.
+- Corrige a falha do build 2.35.68 identificada pelo workflow automático.
+- Versão PATCH: 2.35.68 → 2.35.69.
+
 ## 2.35.68 — Integra os sprites do Golem de Gelo (05/12/2026)
 
 - Cadastra a espécie Golem de Gelo com atributos provisórios autorizados, raridade Comum e comportamento básico de monstro.

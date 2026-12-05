@@ -54,7 +54,8 @@ async function validateSheet(relative, pack) {
   await access(file);
   const dimensions = imageDimensions(await readFile(file), relative);
   const expectedWidth = pack.frameWidth * pack.frameCount;
-  const expectedHeight = pack.frameHeight * (pack.sheetRows || 1);
+  const expectedRows = pack.sheetRows || (pack.directionRows ? Object.keys(pack.directionRows).length : 1);
+  const expectedHeight = pack.frameHeight * expectedRows;
   if (dimensions.width !== expectedWidth || dimensions.height !== expectedHeight) {
     throw new Error('Dimensão inválida em ' + relative + ': esperado ' +
       expectedWidth + 'x' + expectedHeight + ', recebido ' +
