@@ -1,3 +1,10 @@
+## 2.35.66 — Prepara a pasta de sprites do Frozen Warden (04/12/2026)
+
+- Cria `public/assets/monsters/frozen-warden/` com instruções e nomes dos pares PNG/JSON esperados.
+- Registra as especificações da folha de caminhada recebida: grade 8 × 8, quadros de 256 × 256 px.
+- Não cadastra a espécie nem habilita animações; a integração depende do envio dos arquivos binários e da conferência do renderer.
+- Versão PATCH: 2.35.65 → 2.35.66.
+
 ## 2.35.65 — Corrige a dependência vulnerável minimatch (04/12/2026)
 
 - Identifica glob como dependência que introduzia minimatch 11.0.9.
