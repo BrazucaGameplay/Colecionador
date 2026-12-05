@@ -73,11 +73,13 @@ export default class WorldNavigation {
     this.maskHeight = 0;
     this.walkableGrid = null;
     this.blockedGrid = null;
+    this.walkabilityCache = new Map();
     this.circleMask = null;
     this.shapeMask = null;
   }
 
   setCircleMask(centerX, centerY, radius) {
+    this.walkabilityCache.clear();
     this.shapeMask = null;
     this.alphaMask = null;
     this.circleMask = { centerX, centerY, radius };
@@ -95,6 +97,7 @@ export default class WorldNavigation {
   }
 
   setIslandMask(centerX, centerY, shape = ISLAND_SHAPE) {
+    this.walkabilityCache.clear();
     this.alphaMask = null; this.circleMask = null;
     this.shapeMask = { centerX, centerY, coreRadius: shape.coreRadius, inset: shape.inset };
     this.walkableGrid = new Uint8Array(this.cols * this.rows);
@@ -109,6 +112,7 @@ export default class WorldNavigation {
     if (!(grid instanceof Uint8Array) || grid.length !== this.cols * this.rows) {
       throw new TypeError('Grade caminhável inválida.');
     }
+    this.walkabilityCache.clear();
     this.shapeMask = null;
     this.circleMask = null;
     this.alphaMask = null;
@@ -119,6 +123,7 @@ export default class WorldNavigation {
   }
 
   setAlphaMask(rgbaPixels, width, height, threshold = 150) {
+    this.walkabilityCache.clear();
     this.shapeMask = null;
     this.alphaMask = new Uint8Array(width * height);
     this.maskWidth = width;
@@ -200,6 +205,7 @@ export default class WorldNavigation {
   }
 
   addObstacle(x, y, radiusX, radiusY = radiusX) {
+    this.walkabilityCache.clear();
     const obstacle = { x, y, radiusX, radiusY };
     this.blockers.push(obstacle);
     this.blockedGrid = null;
@@ -218,6 +224,7 @@ export default class WorldNavigation {
     if (!(halfWidth > 0) || !(halfHeight > 0)) {
       throw new TypeError('Dimensões inválidas para obstáculo retangular.');
     }
+    this.walkabilityCache.clear();
     const obstacle = { type: 'rectangle', x, y, halfWidth, halfHeight, radiusX: halfWidth, radiusY: halfHeight };
     this.blockers.push(obstacle);
     this.blockedGrid = null;
@@ -293,11 +300,23 @@ export default class WorldNavigation {
 
   isWalkable(col, row, radius = 12) {
     if (col < 0 || row < 0 || col >= this.cols || row >= this.rows) return false;
-    // A* e movimento precisam aceitar exatamente o mesmo espaço ocupado.
-    // Validar somente o centro da célula gerava rotas que o ator não conseguia executar.
+    const safeRadius = Number.isFinite(radius) ? Math.max(0, radius) : 12;
+    let cache = this.walkabilityCache.get(safeRadius);
+    if (!cache) {
+      cache = new Uint8Array(this.cols * this.rows);
+      this.walkabilityCache.set(safeRadius, cache);
+    }
+    const index = row * this.cols + col;
+    const cached = cache[index];
+    if (cached) return cached === 1;
+
+    // Cache por raio mantém a mesma validação de área do movimento sem repetir
+    // nove amostras de terreno e consultas de obstáculos a cada expansão do A*.
     const x = col * CELL + CELL / 2;
     const y = row * CELL + CELL / 2;
-    return this.isAreaWalkable(x, y, radius);
+    const walkable = this.isAreaWalkable(x, y, safeRadius);
+    cache[index] = walkable ? 1 : 2;
+    return walkable;
   }
 
   /**
@@ -386,10 +405,11 @@ export default class WorldNavigation {
         while (cursor !== startKey) {
           const row = Math.floor(cursor / this.cols);
           const col = cursor - row * this.cols;
-          path.unshift({ x: col * CELL + CELL / 2, y: row * CELL + CELL / 2 });
+          path.push({ x: col * CELL + CELL / 2, y: row * CELL + CELL / 2 });
           cursor = cameFrom.get(cursor);
           if (cursor === undefined) return [];
         }
+        path.reverse();
         return path;
       }
       closed.add(current.key);

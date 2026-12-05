@@ -1,3 +1,11 @@
+## 2.35.93 — Otimiza consultas de navegação e estado de movimento (05/12/2026)
+
+- Adiciona cache de caminhabilidade por raio de colisão, invalidado sempre que máscara do terreno ou obstáculos mudam; A* mantém a mesma validação de área do movimento sem repetir amostras para cada expansão.
+- Reconstrói a rota com inserção linear e inversão final, evitando o custo quadrático de inserir cada ponto no início do array.
+- Remove a consolidação de uma grade de bloqueio que deixou de ser consultada após a unificação da validação de área.
+- Reutiliza o estado de destino e a estrutura de rota; elimina alocações temporárias de arrays/objetos na escolha de deslizamento por eixo e libera a grade espacial no encerramento.
+- Versão PATCH: 2.35.92 → 2.35.93.
+
 ## 2.35.92 — Evita sobreposição e separa monstros em perseguição (05/12/2026)
 
 - A validação de ocupação do spawn passa a considerar todas as entidades vivas do MonsterManager, independentemente da zona, evitando que espécies de zonas coincidentes surjam na mesma posição.

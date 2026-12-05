@@ -9,6 +9,8 @@
 - Além de 35 metros, o monstro passa para `dormant`: não recebe decisões de IA, não mantém intenção de movimento e não entra na simulação ativa.
 - A perseguição usa um único limite de 20 metros para todas as instâncias: entra em `pursuit` ao alcançar 20 metros e sai ao ultrapassar 20 metros. Não há persistência individual que faça alguns monstros perseguirem mais longe que outros.
 - A* e movimento usam a mesma validação da área ocupada pelo ator, incluindo máscara caminhável, raio de colisão e obstáculos por `WorldNavigation`.
+- A* mantém um cache de caminhabilidade por raio de colisão; alterações de máscara ou obstáculos invalidam o cache. A reconstrução do caminho usa `push` seguido de `reverse`, sem inserções repetidas no início do array.
+- O movimento reutiliza o estado de destino e escolhe o deslizamento em eixo sem criar arrays/objetos temporários por tick; a grade de separação reaproveita buckets.
 - Rotas para alvos móveis só são recalculadas após deslocamento acumulado de 48 unidades e intervalo mínimo de 400 ms; uma falha de busca ou bloqueio permite nova tentativa após 500 ms, mesmo sem mudança de célula.
 - A animação de caminhada permanece ativa enquanto a rota ainda possui pontos, inclusive nos ticks que apenas consomem pontos já alcançados.
 - Não usar Arcade Physics para os monstros enquanto o jogo não depender de colisores, overlap ou resposta física do Arcade.

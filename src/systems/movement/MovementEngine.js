@@ -26,9 +26,26 @@ export default class MovementEngine {
 
   createActorState() {
     return {
-      route: [], destination: null, intentKey: '', manual: false, failed: false,
-      retryAt: 0, nextRepathAt: 0, pathTargetX: null, pathTargetY: null
+      route: [], destination: { x: 0, y: 0 }, destinationActive: false,
+      intentKey: '', manual: false, failed: false, retryAt: 0,
+      nextRepathAt: 0, pathTargetX: null, pathTargetY: null
     };
+  }
+
+  resetActorState(state, manual = false, destination = null) {
+    state.route.length = 0;
+    state.destinationActive = Boolean(destination);
+    if (destination) {
+      state.destination.x = destination.x;
+      state.destination.y = destination.y;
+    }
+    state.intentKey = '';
+    state.manual = manual;
+    state.failed = false;
+    state.retryAt = 0;
+    state.nextRepathAt = 0;
+    state.pathTargetX = null;
+    state.pathTargetY = null;
   }
 
   registerActor(actor, {
@@ -53,7 +70,7 @@ export default class MovementEngine {
 
   resetIntent(id) {
     const state = this.states.get(id);
-    if (state) Object.assign(state, this.createActorState());
+    if (state) this.resetActorState(state);
     this.intents.clear(id);
   }
 
@@ -62,20 +79,23 @@ export default class MovementEngine {
     const point = this.navigation.findWalkablePoint(x, y, this.actors.get(this.playerId)?.radius ?? 10);
     if (!point) { this.clearManualDestination(); return false; }
     const state = this.states.get(this.playerId);
-    Object.assign(state, this.createActorState(), { manual: true, destination: point });
+    this.resetActorState(state, true, point);
     return this.submitIntent(this.playerId, { kind: 'manual', x: point.x, y: point.y });
   }
 
   clearManualDestination() {
     const state = this.states.get(this.playerId);
-    if (state) Object.assign(state, this.createActorState());
+    if (state) this.resetActorState(state);
     this.intents.clear(this.playerId);
     this.actors.get(this.playerId)?.actor?.setMoving(false);
   }
 
   get hasManualDestination() { return Boolean(this.states.get(this.playerId)?.manual); }
   hasFailedIntent(id = this.playerId) { return Boolean(this.states.get(id)?.failed); }
-  get destination() { return this.states.get(this.playerId)?.destination || null; }
+  get destination() {
+    const state = this.states.get(this.playerId);
+    return state?.destinationActive ? state.destination : null;
+  }
   get route() { return this.states.get(this.playerId)?.route || []; }
 
   setPaused(value) {
@@ -166,7 +186,7 @@ export default class MovementEngine {
       }
       if (!actor?.alive || !intent) {
         actor?.setMoving(false);
-        if (state && !state.manual) Object.assign(state, this.createActorState());
+        if (state && !state.manual) this.resetActorState(state);
         continue;
       }
       if (id === this.playerId && state.manual && intent.kind !== 'manual') continue;
@@ -182,6 +202,7 @@ export default class MovementEngine {
         state.retryAt = 0;
         state.pathTargetX = null;
         state.pathTargetY = null;
+        if (!state.manual) state.destinationActive = false;
       }
 
       const targetMoved = !Number.isFinite(state.pathTargetX) ||
@@ -206,12 +227,12 @@ export default class MovementEngine {
           state.failed = true;
           state.retryAt = now + FAILED_PATH_RETRY_MS;
           state.route.length = 0;
-          state.destination = null;
+          state.destinationActive = false;
           if (id === this.playerId && intent.kind === 'manual') this.clearManualDestination();
           continue;
         }
         state.route = path;
-        state.destination = { x: intent.x, y: intent.y };
+        if (id === this.playerId && state.manual) state.destinationActive = true;
       }
 
       let remaining = (Number(actor.speed) || 0) * elapsed / 1000;
@@ -249,27 +270,25 @@ export default class MovementEngine {
           this.navigation.isWalkable(nextX, nextY, radius);
 
         if (!validDestination) {
-          const options = [];
           const canX = isWithinZone(nextX, actor.y, zone, zoneRadius) &&
             this.navigation.isWalkable(nextX, actor.y, radius);
           const canY = isWithinZone(actor.x, nextY, zone, zoneRadius) &&
             this.navigation.isWalkable(actor.x, nextY, radius);
-          if (canX) options.push({ x: nextX, y: actor.y });
-          if (canY) options.push({ x: actor.x, y: nextY });
-          if (!options.length) {
+          if (!canX && !canY) {
             state.route.length = 0;
-            state.destination = null;
+            state.destinationActive = false;
             state.failed = true;
             state.retryAt = now + FAILED_PATH_RETRY_MS;
             state.intentKey = key;
             break;
           }
-          options.sort((a, b) =>
-            Math.hypot(point.x - a.x, point.y - a.y) -
-            Math.hypot(point.x - b.x, point.y - b.y)
-          );
-          nextX = options[0].x;
-          nextY = options[0].y;
+          if (canX && canY) {
+            const distanceX = Math.hypot(point.x - nextX, point.y - actor.y);
+            const distanceY = Math.hypot(point.x - actor.x, point.y - nextY);
+            if (distanceX <= distanceY) nextY = actor.y;
+            else nextX = actor.x;
+          } else if (canX) nextY = actor.y;
+          else nextX = actor.x;
         }
 
         const actualX = nextX - actor.x;
@@ -277,7 +296,7 @@ export default class MovementEngine {
         const actualDistance = Math.hypot(actualX, actualY);
         if (actualDistance <= 0.0001) {
           state.route.length = 0;
-          state.destination = null;
+          state.destinationActive = false;
           state.failed = true;
           state.retryAt = now + FAILED_PATH_RETRY_MS;
           break;
@@ -299,7 +318,7 @@ export default class MovementEngine {
 
       if (!state.route.length) {
         actor.setMoving(false);
-        state.destination = null;
+        state.destinationActive = false;
         if (!tracksMovingTarget) {
           state.intentKey = '';
           state.failed = false;

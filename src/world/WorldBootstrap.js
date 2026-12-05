@@ -79,8 +79,7 @@ export default class WorldBootstrap {
     }
 
 
-    // Troncos são estáticos: consolida a grade de bloqueio uma única vez após registrá-los.
-    scene.navigation.rebuildBlockedGrid();
+    // A navegabilidade por raio é armazenada sob demanda pelo próprio WorldNavigation.
     onProgress?.(0.96, 'Finalizando colisões e navegação...');
 
     onProgress?.(0.99, 'Preparando ponto de entrada...');
