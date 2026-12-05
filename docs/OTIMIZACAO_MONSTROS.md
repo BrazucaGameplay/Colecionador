@@ -5,7 +5,9 @@
 - A entidade lógica pode existir sem corpo de física ou controlador de IA.
 - `dormant`, `visual` e `idle` são estados de apresentação estática; não executam IA nem criam corpos Arcade.
 - Somente `pursuit` e `combat` entram nas coleções de simulação/alvo.
-- O controlador reavalia os estados dos monstros em intervalos de 300 ms. Somente monstros em `pursuit` e `combat` entram na simulação ativa.
+- O controlador reavalia os estados dos monstros em intervalos de 300 ms e só consulta decisões de comportamento dentro de 35 metros do jogador.
+- Além de 35 metros, o monstro passa para `dormant`: não recebe decisões de IA, não mantém intenção de movimento e não entra na simulação ativa.
+- A perseguição começa em 20 metros e, depois de iniciada, continua até a distância ultrapassar 30 metros.
 - A movimentação continua validando a máscara caminhável e os obstáculos por `WorldNavigation`.
 - Não usar Arcade Physics para os monstros enquanto o jogo não depender de colisores, overlap ou resposta física do Arcade.
 - Profundidade é recalculada, mas `setDepth` só é chamado se o valor mudou.
@@ -30,7 +32,7 @@ A otimização não altera:
 - máximo de 50 slimes na ilha;
 - coordenadas e raio da zona de spawn;
 - intervalos de respawn;
-- alcances de combate, perseguição, ociosidade e ativação;
+- alcances de combate, perseguição e desengajamento;
 - dano, atributos, recompensa, drops e validação de terreno.
 
 ## Próxima validação de desempenho

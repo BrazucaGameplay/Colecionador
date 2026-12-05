@@ -1,4 +1,8 @@
 import { getMonsterBehaviorMode } from './MonsterManager.js';
+import { MONSTER_ACTIVATION_DISTANCE_WORLD_UNITS } from '../../core/config/index.js';
+
+const MONSTER_AI_DISTANCE_SQUARED = MONSTER_ACTIVATION_DISTANCE_WORLD_UNITS ** 2;
+
 export default class MonsterAIController {
   constructor({ player, manager, movement, intents, getBehaviorMode = getMonsterBehaviorMode } = {}) {
     this.player = player; this.manager = manager; this.movement = movement; this.intents = intents; this.getBehaviorMode = getBehaviorMode;
@@ -21,6 +25,17 @@ export default class MonsterAIController {
     for (const entry of this.manager.entries.values()) {
       const monster = entry.entity;
       if (!monster?.alive) { this.intents.clear(monster?.id); this.movement.unregisterActor(monster?.id); this.registered.delete(monster?.id); continue; }
+
+      const dx = monster.x - this.player.x;
+      const dy = monster.y - this.player.y;
+      if (dx * dx + dy * dy > MONSTER_AI_DISTANCE_SQUARED) {
+        if (entry.mode !== 'dormant') this.manager.setEntryMode(entry, 'dormant', now);
+        this.intents.clear(monster.id);
+        this.movement.unregisterActor(monster.id);
+        this.registered.delete(monster.id);
+        continue;
+      }
+
       if (monster.isStunned?.(now)) {
         this.intents.clear(monster.id);
         this.movement.unregisterActor(monster.id);
