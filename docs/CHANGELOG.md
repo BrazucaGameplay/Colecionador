@@ -1,3 +1,9 @@
+## 2.35.101 — Sincroniza os testes do Bestiário com as cartas finais (05/12/2026)
+
+- Corrige a ordem esperada das quatro espécies no catálogo do Bestiário.
+- Ajusta a regressão visual para confirmar que cartas de monstros não recebem nomes HTML sobrepostos ou duplicados; o nome permanece incorporado à arte original.
+- Versão PATCH: 2.35.100 → 2.35.101.
+
 ## 2.35.100 — Corrige A* em cantos bloqueados e escala do Sentinela (05/12/2026)
 
 - Corrige a busca da célula inicial do A*: o ajuste local do ponto de partida não pode escolher uma célula diagonal atravessando dois bloqueios ortogonais. O destino mantém busca ampliada para encontrar a posição caminhável mais próxima.

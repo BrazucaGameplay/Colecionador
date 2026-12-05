@@ -30,7 +30,7 @@ test('consulta do bestiário retorna uma entrada por definição, não por inst�
 test('Slime é a primeira carta conectada; imagens arquivadas não viram registros automaticamente', () => {
   const catalog = getBestiaryCatalog();
   assert.equal(catalog.monsters.length, 4);
-  assert.deepEqual(catalog.monsters.map(entry => entry.id), ['slime', 'orc', 'ice-golem', 'goblin']);
+  assert.deepEqual(catalog.monsters.map(entry => entry.id), ['slime', 'orc', 'goblin', 'ice-golem']);
   assert.equal(catalog.monsters[0].cardAsset, 'assets/cards/monsters/slime/slime.jpg');
   assert.equal(catalog.bosses.length, 3);
   assert.equal(catalog.bosses[0].name, 'Sentinela Caído');

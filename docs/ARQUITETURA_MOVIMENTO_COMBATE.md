@@ -64,4 +64,4 @@ GameSystemsBootstrap monta a simulação e seus adaptadores. Game.update avança
 
 O workflow de publicação executa instalação, auditoria configurada, suíte Node, testes de navegador Playwright, build, verificações de assets, publicação no GitHub Pages e conferência de versão/integridade do SHA publicado. Essa aprovação não equivale a validar o comportamento visual e tátil em Android.
 
-A versão 2.35.100 também impede que a correção de um ponto inicial do A* atravesse cantos bloqueados e restaura a escala 6× do Sentinela Caído. A versão 2.35.99 separa a zona de surgimento da perseguição e corrige a camada de chão dos poços da Ilha 4. A validação visual e de desempenho em aparelho Android permanece pendente.
+A versão 2.35.101 alinha os testes do Bestiário à ordem do catálogo e à arte final sem inscrição HTML duplicada. A versão 2.35.100 também impede que a correção de um ponto inicial do A* atravesse cantos bloqueados e restaura a escala 6× do Sentinela Caído. A versão 2.35.99 separa a zona de surgimento da perseguição e corrige a camada de chão dos poços da Ilha 4. A validação visual e de desempenho em aparelho Android permanece pendente.

@@ -555,12 +555,12 @@ test('Bestiário não mostra moldura externa nem nome duplicado abaixo da carta'
     const slimeArt = findByClass(slimeTile, 'html-game-ui__waifu-card-art');
     assert.ok(slimeArt);
     assert.equal(slimeArt.getAttribute('data-presentation'), 'encyclopedia');
-    assert.equal(findByClass(slimeTile, 'html-game-ui__waifu-card-inscription-name').textContent, 'Slime');
+    assert.equal(findByClass(slimeTile, 'html-game-ui__waifu-card-inscription-name'), null);
     assert.equal(findByClass(slimeTile, 'html-game-ui__monster-card-inscription'), null);
 
     const orcTile = tiles[1];
     assert.equal(orcTile.getAttribute('aria-label'), 'Carta de Orc');
-    assert.equal(findByClass(orcTile, 'html-game-ui__waifu-card-inscription-name').textContent, 'Orc');
+    assert.equal(findByClass(orcTile, 'html-game-ui__waifu-card-inscription-name'), null);
     orcTile.click();
     const flip = findByClass(gallery.gallery, 'html-game-ui__card-flip');
     assert.ok(flip);
