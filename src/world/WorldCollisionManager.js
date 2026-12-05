@@ -24,8 +24,9 @@ export default class WorldCollisionManager {
     const shapes = Array.isArray(collision.shapes) ? collision.shapes : [collision];
     if (!shapes.length) throw new Error('Conjunto de colisões vazio na estrutura: ' + definition.id);
 
-    const baseX = definition.x + (Number(collision.offsetX) || 0);
-    const baseY = definition.y + (Number(collision.offsetY) || 0);
+    const hasCompoundShapes = Array.isArray(collision.shapes);
+    const baseX = definition.x + (hasCompoundShapes ? (Number(collision.offsetX) || 0) : 0);
+    const baseY = definition.y + (hasCompoundShapes ? (Number(collision.offsetY) || 0) : 0);
     const normalized = shapes.map((shape, index) => {
       const x = baseX + (Number(shape.offsetX) || 0);
       const y = baseY + (Number(shape.offsetY) || 0);
