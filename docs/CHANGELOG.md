@@ -1,3 +1,9 @@
+## 2.35.105 — Corrige a sintaxe do workflow de publicação (05/12/2026)
+
+- Remove a chave `if` duplicada da etapa de testes do job de validação; a condição `if: false` permanece, mantendo os testes pausados conforme solicitado.
+- Preserva o job de build, os validadores de assets/sprites, a geração do artefato e a publicação no GitHub Pages.
+- Incrementa a versão PATCH: 2.35.104 → 2.35.105.
+
 ## 2.35.104 — Refaz as animações direcionais do Golem de Gelo (05/12/2026)
 
 - Substitui a configuração antiga de quatro direções por quatro spritesheets independentes: repouso, caminhada, combate e morte.
