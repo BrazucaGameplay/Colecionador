@@ -7,7 +7,7 @@ export const ISLAND_04_CONFIG = Object.freeze({
   shape: Object.freeze({ centerX: 3000, centerY: 4200, coreRadius: 2051, baseRadius: 2889, inset: 47 }),
   oceanBounds: Object.freeze({ margin: 240, panBufferFactor: 1.02, minZoom: 0.18 }),
   terrainPlacement: Object.freeze({ x: 0, y: 2400, width: 6000, height: 6000 }),
-  assetVersion: '20261205-island-04-v13-ice-golem-death',
+  assetVersion: '20261207-island-04-frozen-skeleton-decoration',
   assets: Object.freeze({
     terrain: Object.freeze({
       key: 'island-04-terrain',
@@ -31,7 +31,8 @@ export const ISLAND_04_CONFIG = Object.freeze({
       Object.freeze({ key: 'island-04-dry-bush', path: 'assets/world/islands/island-04/arbustos_secos_neve.webp' }),
       Object.freeze({ key: 'island-04-snow-rock', path: 'assets/world/islands/island-04/rochas_neve.webp' }),
       Object.freeze({ key: 'island-04-ice-well', path: 'assets/world/islands/island-04/poco_gelo_neve.webp' }),
-      Object.freeze({ key: 'island-04-crystal-l3', path: 'assets/world/islands/island-04/cristal_L3.webp' })
+      Object.freeze({ key: 'island-04-crystal-l3', path: 'assets/world/islands/island-04/cristal_L3.webp' }),
+      Object.freeze({ key: 'island-04-frozen-skeleton', path: 'assets/world/islands/island-04/attack3.png', frameWidth: 128, frameHeight: 128, frameCount: 9, frameRate: 9, animationKey: 'island-04-frozen-skeleton-attack-loop', repeat: -1 })
     ])
   }),
   treeKeyMap: Object.freeze({}),

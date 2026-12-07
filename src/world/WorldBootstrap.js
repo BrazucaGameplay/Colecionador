@@ -45,7 +45,8 @@ export default class WorldBootstrap {
     scene.collisionManager = new WorldCollisionManager(scene.navigation);
     scene.worldObjectManager = new WorldObjectManager(scene, {
       depthManager: scene.depthManager,
-      collisionManager: scene.collisionManager
+      collisionManager: scene.collisionManager,
+      assets: config.assets.structures || []
     });
 
     const validatedTreeIds = new Set(config.validatedTreeIds || config.treeLayout.map(item => item.id));

@@ -1,3 +1,10 @@
+## 2.35.118 — integra decoração animada de esqueleto na Ilha Glacial (07/12/2026)
+
+- Registra `attack3.png` como spritesheet decorativa de nove quadros (128 × 128) e a reproduz em loop no mapa da Ilha 4.
+- Estende o carregador e o gerenciador de estruturas para carregar, exibir e liberar spritesheets decorativas sem transformá-las em entidades de combate.
+- Adiciona a estrutura animada ao layout da Ilha Glacial e amplia o validador para conferir dimensões, FPS e transparência do PNG.
+- Versão PATCH: 2.35.117 → 2.35.118.
+
 ## 2.35.117 — substitui a carta do Boss Gigante de Gelo Ancião (07/12/2026)
 
 - Atualiza o Bestiário para usar a carta enviada com o nome correto `gigante_de_gelo_anciao.webp`.
