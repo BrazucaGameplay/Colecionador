@@ -1,3 +1,8 @@
+## 2.35.121 — corrige a separação da nova estrutura no layout glacial (07/12/2026)
+
+- Corrige a separação entre a última estrutura existente e a nova instância animada no array do layout.
+- Versão PATCH: 2.35.120 → 2.35.121.
+
 ## 2.35.120 — posiciona a estrutura animada no layout da Ilha Glacial (07/12/2026)
 
 - Inclui a instância decorativa animada no layout da Ilha 4, completando o cadastro de 30 estruturas e dez assets e alinhando-o ao validador.
