@@ -5,7 +5,7 @@ function getDirection(actor) {
   return y < 0 ? 'north' : 'south';
 }
 const HEALTH_BAR_WIDTH = 440, HEALTH_BAR_HEIGHT = 36;
-const BOSS_HUD_NAME_GAP = 24, BOSS_HUD_BAR_GAP = 8;
+const BOSS_HUD_NAME_GAP = 56, BOSS_HUD_BAR_GAP = 40;
 export default class BossRenderer {
   constructor(scene, boss, definition, depthManager) {
     this.scene = scene; this.depthManager = depthManager; this.sprite = null; this.shadow = null;

@@ -1,3 +1,10 @@
+## 2.35.116 — integra a carta do Boss Gigante de Gelo Ancião (07/12/2026)
+
+- Vincula a arte WebP existente em `assets/cards/bosses/golem_gelo_anciao.webp` ao catálogo do Gigante de Gelo Ancião, fazendo a carta aparecer na galeria de Bosses do Bestiário.
+- Amplia o validador de Bosses para conferir a existência, o formato WebP e o limite de tamanho da carta.
+- Preserva o arquivo original e o nome oficial do Boss no catálogo.
+- Versão PATCH: 2.35.115 → 2.35.116.
+
 ## 2.35.115 — aproxima o nome e a barra de vida do Gigante de Gelo Ancião (07/12/2026)
 
 - Reduz o afastamento vertical do nome do Boss de 56 para 24 unidades e da barra de vida de 40 para 8 unidades, mantendo o espaçamento entre os elementos.

@@ -71,6 +71,14 @@ for (const frame of swampSkillFrames) {
 if (swampSkillFrames.length !== 19) throw new Error('A habilidade do Guardião do Pântano deve conter os 19 quadros enviados.');
 
 const iceGiant = GIGANTE_DE_GELO_ANCIAO_BOSS;
+const iceGiantCardPath = base + iceGiant.bestiary.cardAsset;
+const iceGiantCard = await readFile(iceGiantCardPath);
+if (iceGiantCard.toString('ascii', 0, 4) !== 'RIFF' || iceGiantCard.toString('ascii', 8, 12) !== 'WEBP') {
+  throw new Error('Carta do Gigante de Gelo Ancião precisa ser um WebP válido: ' + iceGiantCardPath);
+}
+if (iceGiantCard.length > 1024 * 1024) {
+  throw new Error('Carta do Gigante de Gelo Ancião excede 1 MiB: ' + iceGiantCardPath);
+}
 for (const [state, directions] of [
   ['run', ['north', 'south', 'east', 'west']],
   ['combat', ['north', 'south', 'east', 'west']],
