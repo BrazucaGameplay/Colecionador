@@ -42,7 +42,5 @@ export const ISLAND_04_LAYOUT = Object.freeze([
   { id: 'island-04-ice-well-05', assetKey: 'island-04-ice-well', x: 3900, y: 6100, targetHeight: 460, depthRole: 'ground' },
 
   { id: 'island-04-crystal-l3-01', assetKey: 'island-04-crystal-l3', x: 3500, y: 4440, targetHeight: 490, collision: ellipse(-20, 80, 60) },
-  { id: 'island-04-crystal-l3-02', assetKey: 'island-04-crystal-l3', x: 2190, y: 6220, targetHeight: 460, collision: ellipse(-20, 76, 56) },
-
-  { id: 'island-04-frozen-skeleton', assetKey: 'island-04-frozen-skeleton', x: 4700, y: 4800, targetHeight: 560 }
+  { id: 'island-04-crystal-l3-02', assetKey: 'island-04-crystal-l3', x: 2190, y: 6220, targetHeight: 460, collision: ellipse(-20, 76, 56) }
 ]);

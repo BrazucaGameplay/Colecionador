@@ -9,8 +9,7 @@ const publicRoot = resolve(projectRoot, 'public');
 function readPngInfo(buffer, label) {
   const signature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
   if (buffer.length < 24 || !buffer.subarray(0, 8).equals(signature)) throw new Error('Asset não é um PNG válido: ' + label);
-  const colorType = buffer[25];
-  return { width: buffer.readUInt32BE(16), height: buffer.readUInt32BE(20), hasAlpha: colorType === 4 || colorType === 6 };
+  return { width: buffer.readUInt32BE(16), height: buffer.readUInt32BE(20) };
 }
 
 function readWebpInfo(buffer, label) {
@@ -92,9 +91,8 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
       ['island-04-ice-well', 5],
       ['island-04-crystal-l3', 2]
     ]);
-    expected.set('island-04-frozen-skeleton', 1);
-    if (layout.length !== 30 || assetKeys.size !== expected.size) {
-      throw new Error('A Ilha 4 deve possuir 30 instâncias e dez assets decorativos registrados.');
+    if (layout.length !== 29 || assetKeys.size !== expected.size) {
+      throw new Error('A Ilha 4 deve possuir 29 instâncias e nove assets decorativos registrados.');
     }
     const placement = config.terrainPlacement;
     const dungeon = layout.find(item => item.id === 'island-04-dungeon');
@@ -140,17 +138,9 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
 
   for (const asset of config.assets?.structures || []) {
     const absolutePath = await requireAsset(asset, entry.id, 'estrutura');
-    if (asset.frameWidth && asset.frameHeight && asset.frameCount > 1) {
-      const info = readPngInfo(await readFile(absolutePath), 'public/' + asset.path);
-      if (!info.hasAlpha) throw new Error('Spritesheet decorativa sem canal alfa em ' + entry.id + ': ' + asset.path);
-      if (info.width !== asset.frameWidth * asset.frameCount || info.height !== asset.frameHeight || !(asset.frameRate > 0)) {
-        throw new Error('Spritesheet decorativa com dimensões ou FPS incompatíveis em ' + entry.id + ': ' + asset.path);
-      }
-    } else {
-      const info = readWebpInfo(await readFile(absolutePath), 'public/' + asset.path);
-      if (!info.hasAlpha) throw new Error('Estrutura sem canal alfa em ' + entry.id + ': ' + asset.path);
-      if (entry.id === 'island-03' && (info.width !== 256 || info.height !== 256)) throw new Error('Os assets decorativos da Ilha 3 devem medir 256 × 256: ' + asset.path);
-    }
+    const info = readWebpInfo(await readFile(absolutePath), 'public/' + asset.path);
+    if (!info.hasAlpha) throw new Error('Estrutura sem canal alfa em ' + entry.id + ': ' + asset.path);
+    if (entry.id === 'island-03' && (info.width !== 256 || info.height !== 256)) throw new Error('Os assets decorativos da Ilha 3 devem medir 256 × 256: ' + asset.path);
   }
 
   if (entry.id === 'island-04' && (terrain.width !== 1500 || terrain.height !== 1500)) {

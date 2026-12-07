@@ -1,3 +1,9 @@
+## 2.35.122 — remove a decoração animada de esqueleto da Ilha Glacial (07/12/2026)
+
+- Remove a instância rejeitada do mapa, suas referências de carregamento/animação e o arquivo `attack3.png`, que deixou de ter uso.
+- Restaura o gerenciador de estruturas, o carregador, a configuração, o layout e o validador ao estado anterior à inclusão; a Ilha 4 volta a 29 instâncias de nove assets decorativos.
+- Versão PATCH: 2.35.121 → 2.35.122.
+
 ## 2.35.121 — corrige a separação da nova estrutura no layout glacial (07/12/2026)
 
 - Corrige a separação entre a última estrutura existente e a nova instância animada no array do layout.
