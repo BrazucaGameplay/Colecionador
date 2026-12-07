@@ -1,3 +1,8 @@
+## 2.35.120 — posiciona a estrutura animada no layout da Ilha Glacial (07/12/2026)
+
+- Inclui a instância decorativa animada no layout da Ilha 4, completando o cadastro de 30 estruturas e dez assets e alinhando-o ao validador.
+- Versão PATCH: 2.35.119 → 2.35.120.
+
 ## 2.35.119 — sincroniza a contagem da decoração da Ilha Glacial na arquitetura (07/12/2026)
 
 - Corrige a documentação arquitetural para registrar as 30 instâncias e dez assets decorativos após a integração do esqueleto animado.
