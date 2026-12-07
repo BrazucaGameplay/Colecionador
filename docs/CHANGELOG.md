@@ -1,3 +1,9 @@
+## 2.35.123 — prepara as pastas de assets do Lobo de Gelo (07/12/2026)
+
+- Cria pastas separadas para os sprites de gameplay e a futura carta do Lobo de Gelo, com instruções para os arquivos.
+- Não cadastra a espécie, não habilita animações e não adiciona o mob à Ilha 4.
+- Versão PATCH: 2.35.122 → 2.35.123.
+
 ## 2.35.122 — remove a decoração animada de esqueleto da Ilha Glacial (07/12/2026)
 
 - Remove a instância rejeitada do mapa, suas referências de carregamento/animação e o arquivo `attack3.png`, que deixou de ter uso.

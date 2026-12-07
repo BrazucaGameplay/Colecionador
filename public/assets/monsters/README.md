@@ -17,3 +17,7 @@ Os spritesheets direcionais originais ficam em `orc/`:
 - `dying_sheet.png` — morte
 
 Cada spritesheet do Orc mede 3072 × 1536 px, com 8 colunas × 4 linhas de quadros de 384 × 384 px. As linhas são registradas como norte, leste, oeste e sul. O loader cria uma animação por direção diretamente do spritesheet, sem exigir arquivos JSON auxiliares.
+
+## Lobo de Gelo
+
+Os sprites de gameplay desta espécie ficam em `lobo-de-gelo/`, separados por espécie. A pasta foi preparada para receber os arquivos direcionais de repouso, corrida e ataque; o cadastro da espécie e sua integração no mapa serão feitos posteriormente.
