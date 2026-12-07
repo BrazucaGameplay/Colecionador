@@ -1,3 +1,8 @@
+## 2.35.119 — sincroniza a contagem da decoração da Ilha Glacial na arquitetura (07/12/2026)
+
+- Corrige a documentação arquitetural para registrar as 30 instâncias e dez assets decorativos após a integração do esqueleto animado.
+- Versão PATCH: 2.35.118 → 2.35.119.
+
 ## 2.35.118 — integra decoração animada de esqueleto na Ilha Glacial (07/12/2026)
 
 - Registra `attack3.png` como spritesheet decorativa de nove quadros (128 × 128) e a reproduz em loop no mapa da Ilha 4.
