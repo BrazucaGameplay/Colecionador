@@ -1,3 +1,10 @@
+## 2.35.115 — aproxima o nome e a barra de vida do Gigante de Gelo Ancião (07/12/2026)
+
+- Reduz o afastamento vertical do nome do Boss de 56 para 24 unidades e da barra de vida de 40 para 8 unidades, mantendo o espaçamento entre os elementos.
+- Mantém o HUD ancorado ao limite superior calculado do sprite e acompanhando o Boss durante o movimento.
+- Preserva escala visual, dimensões da barra, colisão e comportamento de combate.
+- Versão PATCH: 2.35.114 → 2.35.115.
+
 ## 2.35.114 — remove aviso redundante de validação Android (05/12/2026)
 
 - Ajusta as regras de comunicação para não repetir em relatórios a ressalva genérica de que o agente não realizou validação Android.
