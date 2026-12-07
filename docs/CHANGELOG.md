@@ -1,3 +1,10 @@
+## 2.35.117 — substitui a carta do Boss Gigante de Gelo Ancião (07/12/2026)
+
+- Atualiza o Bestiário para usar a carta enviada com o nome correto `gigante_de_gelo_anciao.webp`.
+- Remove do repositório a carta antiga `golem_gelo_anciao.webp`, mantendo intacto o novo arquivo WebP enviado.
+- Mantém a validação de formato WebP e limite máximo de 1 MiB para a carta.
+- Versão PATCH: 2.35.116 → 2.35.117.
+
 ## 2.35.116 — integra a carta do Boss Gigante de Gelo Ancião (07/12/2026)
 
 - Vincula a arte WebP existente em `assets/cards/bosses/golem_gelo_anciao.webp` ao catálogo do Gigante de Gelo Ancião, fazendo a carta aparecer na galeria de Bosses do Bestiário.
