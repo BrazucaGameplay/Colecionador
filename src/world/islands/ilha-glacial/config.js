@@ -7,7 +7,7 @@ export const ISLAND_04_CONFIG = Object.freeze({
   shape: Object.freeze({ centerX: 3000, centerY: 4200, coreRadius: 2051, baseRadius: 2889, inset: 47 }),
   oceanBounds: Object.freeze({ margin: 240, panBufferFactor: 1.02, minZoom: 0.18 }),
   terrainPlacement: Object.freeze({ x: 0, y: 2400, width: 6000, height: 6000 }),
-  assetVersion: '20261207-island-04-v14-lobo-invernal',
+  assetVersion: '20261207-island-04-v15-lobo-invernal-spread',
   assets: Object.freeze({
     terrain: Object.freeze({
       key: 'island-04-terrain',
@@ -48,12 +48,7 @@ export const ISLAND_04_CONFIG = Object.freeze({
     Object.freeze({ id: 'ice-golem-northeast', speciesId: 'ice-golem', x: 4800, y: 4250, radius: 420, maxAlive: 5, minPlayerDistance: 0, collisionRadius: 28, respawnMs: 15000, retryMs: 2500, spawnIntervalMs: 1000, enabled: true }),
     Object.freeze({ id: 'ice-golem-east', speciesId: 'ice-golem', x: 4950, y: 5700, radius: 420, maxAlive: 5, minPlayerDistance: 0, collisionRadius: 28, respawnMs: 15000, retryMs: 2500, spawnIntervalMs: 1000, enabled: true }),
     Object.freeze({ id: 'ice-golem-southeast', speciesId: 'ice-golem', x: 4200, y: 6750, radius: 420, maxAlive: 5, minPlayerDistance: 0, collisionRadius: 28, respawnMs: 15000, retryMs: 2500, spawnIntervalMs: 1000, enabled: true }),
-    Object.freeze({ id: 'lobo-invernal-west', speciesId: 'lobo-invernal', x: 700, y: 4450, radius: 300, maxAlive: 5, minPlayerDistance: 0, collisionRadius: 20, respawnMs: 1000, retryMs: 1000, spawnIntervalMs: 1000, enabled: true }),
-    Object.freeze({ id: 'lobo-invernal-southwest', speciesId: 'lobo-invernal', x: 950, y: 6250, radius: 300, maxAlive: 5, minPlayerDistance: 0, collisionRadius: 20, respawnMs: 1000, retryMs: 1000, spawnIntervalMs: 1000, enabled: true }),
-    Object.freeze({ id: 'lobo-invernal-south', speciesId: 'lobo-invernal', x: 2700, y: 7650, radius: 300, maxAlive: 5, minPlayerDistance: 0, collisionRadius: 20, respawnMs: 1000, retryMs: 1000, spawnIntervalMs: 1000, enabled: true }),
-    Object.freeze({ id: 'lobo-invernal-southeast', speciesId: 'lobo-invernal', x: 5100, y: 7100, radius: 300, maxAlive: 5, minPlayerDistance: 0, collisionRadius: 20, respawnMs: 1000, retryMs: 1000, spawnIntervalMs: 1000, enabled: true }),
-    Object.freeze({ id: 'lobo-invernal-east', speciesId: 'lobo-invernal', x: 5450, y: 4750, radius: 300, maxAlive: 5, minPlayerDistance: 0, collisionRadius: 20, respawnMs: 1000, retryMs: 1000, spawnIntervalMs: 1000, enabled: true }),
-    Object.freeze({ id: 'lobo-invernal-north', speciesId: 'lobo-invernal', x: 3650, y: 3250, radius: 300, maxAlive: 5, minPlayerDistance: 0, collisionRadius: 20, respawnMs: 1000, retryMs: 1000, spawnIntervalMs: 1000, enabled: true })
+    Object.freeze({ id: 'lobo-invernal-island-wide', speciesId: 'lobo-invernal', x: 3000, y: 4200, radius: 2700, maxAlive: 30, minPlayerDistance: 0, collisionRadius: 20, respawnMs: 1000, retryMs: 1000, spawnIntervalMs: 1000, enabled: true })
   ]),
   spawn: Object.freeze({ x: 3000, y: 5400 }),
   interactions: Object.freeze({

@@ -1,3 +1,10 @@
+## 2.35.125 — corrige ancoragem e distribuição do Lobo Invernal (07/12/2026)
+
+- Ajusta o ponto de origem vertical do sprite para alinhar os pés do Lobo Invernal à coordenada do chão, removendo o efeito de flutuação causado pelo pivô genérico.
+- Substitui seis zonas fixas por uma única área ampla de distribuição aleatória, com posições verificadas pela navegação da Ilha Glacial.
+- Mantém a população máxima em 30 Lobos Invernais e o respawn de 1 segundo, sem alterar as zonas do Gigante de Gelo.
+- Incrementa a versão PATCH: 2.35.124 → 2.35.125.
+
 ## 2.35.124 — integra o Lobo Invernal à Ilha Glacial (07/12/2026)
 
 - Cadastra o Lobo Invernal como monstro comum, com atributos próprios e comportamento de combate corpo a corpo padrão.

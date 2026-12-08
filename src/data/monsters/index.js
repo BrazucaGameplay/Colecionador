@@ -205,7 +205,7 @@ export const MONSTER_DEFINITIONS = Object.freeze({
     deathDurationMs: 600,
     visual: Object.freeze({
       enabled: true, scale: 1, shadowScale: 1.6,
-      originX: 0.5, originY: 0.92, attackDurationMs: 1000,
+      originX: 0.5, originY: 0.75, attackDurationMs: 1000,
       animations: loboInvernalAnimations
     })
   }),
