@@ -1,6 +1,6 @@
 {
   "name": "colecionador",
-  "version": "2.35.123",
+  "version": "2.35.124",
   "private": true,
   "type": "module",
   "packageManager": "npm@11.20.0",

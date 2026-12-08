@@ -28,8 +28,9 @@ function webpDimensions(buffer, label) {
 
 let validated=0;
 for (const definition of Object.values(MONSTER_DEFINITIONS)) {
-  const relative=definition.bestiary?.cardAsset;
-  if(!relative) throw new Error('Monstro sem carta cadastrada no Bestiário: '+definition.id);
+  if(!definition.bestiary) continue;
+  const relative=definition.bestiary.cardAsset;
+  if(!relative) throw new Error('Entrada de Bestiário sem carta cadastrada: '+definition.id);
   if(!relative.toLowerCase().endsWith('.webp')) throw new Error('A carta do monstro deve usar WebP: '+relative);
   const file='public/'+relative;
   const card=await readFile(file);

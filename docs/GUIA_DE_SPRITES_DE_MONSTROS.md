@@ -81,3 +81,23 @@ A ordem das linhas é compartilhada pelos quatro estados:
 - linha 7: sudoeste.
 
 Cada linha contém oito quadros sequenciais. Repouso, caminhada, ataque e morte têm animações próprias; o renderer escolhe a linha conforme o vetor de orientação do monstro. O mapeamento cardinal continua sendo usado como fallback pelas espécies cujas folhas oferecem somente quatro direções.
+
+
+## Lobo Invernal — folhas direcionais WebP
+
+O Lobo Invernal usa arquivos independentes por estado e direção, em
+`public/assets/monsters/lobo-de-gelo/`. Cada arquivo é uma tira horizontal
+de 11 quadros de 128 × 128 px, com transparência alfa, sem margem ou
+espaçamento entre quadros.
+
+| Estado no jogo | Prefixo dos arquivos | Loop |
+|---|---|---|
+| Parado | `Idle_<direção>.webp` | Sim |
+| Correndo | `Running_<direção>.webp` | Sim |
+| Combate | `Frost_Lunge_<direção>.webp` | Não |
+
+Cada estado possui quatro arquivos: `south`, `west`, `east` e `north`.
+Não combinar essas folhas em um atlas 8 × 8 nem reutilizar a escala ou o
+mapeamento de quadros do Gigante de Gelo. O cadastro usa diretamente
+`directionFiles`, `frameWidth: 128`, `frameHeight: 128` e
+`frameCount: 11`.

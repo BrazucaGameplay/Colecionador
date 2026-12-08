@@ -19,7 +19,7 @@ function toEntry(definition, category) {
  */
 export function getBestiaryCatalog() {
   return Object.freeze({
-    monsters: Object.freeze(Object.values(MONSTER_DEFINITIONS).map(item => toEntry(item, 'monster'))),
+    monsters: Object.freeze(Object.values(MONSTER_DEFINITIONS).filter(item => item.bestiary?.cardAsset).map(item => toEntry(item, 'monster'))),
     bosses: Object.freeze(Object.values(BOSS_DEFINITIONS).map(item => toEntry(item, 'boss')))
   });
 }

@@ -1,3 +1,11 @@
+## 2.35.124 — integra o Lobo Invernal à Ilha Glacial (07/12/2026)
+
+- Cadastra o Lobo Invernal como monstro comum, com atributos próprios e comportamento de combate corpo a corpo padrão.
+- Integra as 12 folhas WebP enviadas: parado, corrida e Frost Lunge, cada estado com quatro direções e 11 quadros de 128 × 128 px.
+- Adiciona seis zonas de surgimento na Ilha 4, com cinco lobos por zona (limite de 30 da espécie) e respawn de 1 segundo.
+- Mantém XP e drops zerados/vazios e não inclui carta nem entrada visual no Bestiário; essa etapa fica para quando a arte original for enviada.
+- Incrementa a versão PATCH: 2.35.123 → 2.35.124.
+
 ## 2.35.123 — prepara as pastas de assets do Lobo de Gelo (07/12/2026)
 
 - Cria pastas separadas para os sprites de gameplay e a futura carta do Lobo de Gelo, com instruções para os arquivos.

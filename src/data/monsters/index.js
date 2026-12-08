@@ -57,6 +57,22 @@ const goblinAnimations = Object.freeze({
   death: goblinDirectionalSheet('dying', goblinDirections('morte'), 8, false, 1000)
 });
 
+// O Lobo Invernal usa 3 estados em tiras horizontais independentes: 11 quadros de 128 × 128 por direção.
+const loboInvernalSheet = (id, files, frameRate, loop, durationMs = 0) => Object.freeze({
+  id, key: 'monster-lobo-invernal-' + id, path: 'assets/monsters/lobo-de-gelo/',
+  frameWidth: 128, frameHeight: 128, frameCount: 11, frameRate, loop, durationMs,
+  requireAlpha: true, directionFiles: Object.freeze(files)
+});
+const loboInvernalDirections = prefix => Object.freeze({
+  south: prefix + '_south.webp', west: prefix + '_west.webp',
+  east: prefix + '_east.webp', north: prefix + '_north.webp'
+});
+const loboInvernalAnimations = Object.freeze({
+  idle: loboInvernalSheet('idle', loboInvernalDirections('Idle'), 8, true),
+  walking: loboInvernalSheet('running', loboInvernalDirections('Running'), 12, true),
+  attack: loboInvernalSheet('frost-lunge', loboInvernalDirections('Frost_Lunge'), 11, false, 1000)
+});
+
 // As quatro folhas do Gigante de Gelo usam 8 direções × 8 quadros, em células 128 × 128.
 const ICE_GOLEM_DIRECTION_ROWS = Object.freeze({
   south: 0, southeast: 1, east: 2, northeast: 3,
@@ -171,6 +187,26 @@ export const MONSTER_DEFINITIONS = Object.freeze({
       originY: 0.92,
       attackDurationMs: 667,
       animations: goblinAnimations
+    })
+  }),
+
+  'lobo-invernal': Object.freeze({
+    id: 'lobo-invernal', name: 'Lobo Invernal', rarity: 'Comum',
+    category: 'monster', spawnable: true,
+    maxHealth: 90, speed: 180, defense: 2,
+    stats: Object.freeze({
+      attack: 10, defense: 2, penetration: 1, attackSpeed: 1.05,
+      movementSpeed: 1.1, maxHealth: 90, maxEnergy: 20,
+      healthRegen: 0.2, energyRegen: 0
+    }),
+    experience: 0,
+    drops: getMonsterDropTable('lobo-invernal'),
+    collision: Object.freeze({ radius: 20 }),
+    deathDurationMs: 600,
+    visual: Object.freeze({
+      enabled: true, scale: 1, shadowScale: 1.6,
+      originX: 0.5, originY: 0.92, attackDurationMs: 1000,
+      animations: loboInvernalAnimations
     })
   }),
 
