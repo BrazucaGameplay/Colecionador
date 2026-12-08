@@ -1,3 +1,11 @@
+## 2.35.131 — corrige as colisões das estruturas da Ilha Glacial (08/12/2026)
+
+- Amplia em 50% as áreas de bloqueio das estruturas já configuradas, para que o personagem não atravesse suas bases.
+- Adiciona colisões aos cinco arbustos secos, que não possuíam obstáculos de navegação.
+- Mantém os cinco poços de gelo como decoração de chão sem colisão, permitindo caminhar sobre eles.
+- Atualiza a versão do layout da Ilha Glacial para invalidar o cache de navegação anterior.
+- Incrementa a versão PATCH: 2.35.130 → 2.35.131.
+
 ## 2.35.130 — corrige a renderização e o recebimento de dano do Lobo Invernal (08/12/2026)
 
 - Inicializa sprites de animações com arquivos direcionais usando a textura correspondente à orientação atual, em vez de procurar uma chave genérica inexistente.
