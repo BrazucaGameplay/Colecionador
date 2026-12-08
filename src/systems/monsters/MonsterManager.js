@@ -176,7 +176,9 @@ export default class MonsterManager {
 
   damage(id, amount = 1, now = this.scene.time.now, penetration = 0, { allowDormant = false } = {}) {
     const entry = this.entries.get(id);
-    if (!entry || !entry.entity.alive || (entry.mode === 'dormant' && !allowDormant)) return { applied: 0, dead: false };
+    // A atividade da IA controla movimento e seleção de alvos, não a resistência
+    // da entidade. Um alvo válido pode receber dano durante a transição para dormant.
+    if (!entry || !entry.entity.alive) return { applied: 0, dead: false };
     const apply = (value, defensePenetration) => entry.entity.takeDamage(value, defensePenetration, now);
     const result = this.combatEventPipeline
       ? this.combatEventPipeline.applyDamage({ source: this.player, target: entry.entity, amount, penetration, now, apply })

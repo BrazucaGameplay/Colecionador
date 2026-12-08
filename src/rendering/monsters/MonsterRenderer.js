@@ -58,12 +58,18 @@ export default class MonsterRenderer {
     this.lastY = monster.y;
     const visual = definition.visual;
     const idle = visual?.enabled ? visual.animations?.idle : null;
+    const idleDirection = idle?.directionFiles
+      ? getDirection(monster, Object.keys(idle.directionFiles))
+      : null;
+    const idleTextureKey = idle?.directionFiles
+      ? idle.key + '-' + idleDirection
+      : idle?.key;
 
-    if (idle && this.scene.textures.exists(idle.key)) {
-      if (!this.sprite) this.sprite = this.scene.add.sprite(monster.x, monster.y, idle.key);
+    if (idle && idleTextureKey && this.scene.textures.exists(idleTextureKey)) {
+      if (!this.sprite) this.sprite = this.scene.add.sprite(monster.x, monster.y, idleTextureKey);
       else {
         this.sprite.anims?.stop();
-        this.sprite.setTexture(idle.key).setPosition(monster.x, monster.y).setVisible(true);
+        this.sprite.setTexture(idleTextureKey).setPosition(monster.x, monster.y).setVisible(true);
       }
       this.sprite.setOrigin(visual.originX ?? 0.5, visual.originY ?? 0.92);
       const frame = this.sprite.frame;

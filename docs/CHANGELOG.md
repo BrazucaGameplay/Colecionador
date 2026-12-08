@@ -1,3 +1,10 @@
+## 2.35.130 — corrige a renderização e o recebimento de dano do Lobo Invernal (08/12/2026)
+
+- Inicializa sprites de animações com arquivos direcionais usando a textura correspondente à orientação atual, em vez de procurar uma chave genérica inexistente.
+- O Lobo Invernal volta a criar e exibir o sprite; a escala visual configurada de 3× passa a ser aplicada normalmente, inclusive ao reutilizar renderers.
+- A aplicação de dano deixa de depender do modo de atividade da IA: monstros vivos continuam recebendo dano durante transições para dormant. O modo dormant continua controlando movimento e seleção de alvos.
+- Incrementa a versão PATCH: 2.35.129 → 2.35.130.
+
 ## 2.35.129 — corrige inicialização da Ilha Glacial e retomada de viagens (08/12/2026)
 
 - Remove a posição vazia introduzida entre as zonas de spawn do Gigante de Gelo e do Lobo Invernal. O MonsterSpawner volta a percorrer duas zonas válidas sem acessar `undefined` durante a criação do MonsterManager.
