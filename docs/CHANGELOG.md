@@ -1,3 +1,10 @@
+## 2.35.129 — corrige inicialização da Ilha Glacial e retomada de viagens (08/12/2026)
+
+- Remove a posição vazia introduzida entre as zonas de spawn do Gigante de Gelo e do Lobo Invernal. O MonsterSpawner volta a percorrer duas zonas válidas sem acessar `undefined` durante a criação do MonsterManager.
+- Restaura a seleção da ilha salva/selecionada na transição; novos jogos continuam iniciando na Ilha 1 como fallback.
+- Mantém o ponto de entrada configurado de cada ilha e a posição individual salva do jogador.
+- Incrementa a versão PATCH: 2.35.128 → 2.35.129.
+
 ## 2.35.128 — inicia o jogador na primeira ilha (08/12/2026)
 
 - Define a Floresta dos Novatos (Ilha 1) como destino de inicialização, evitando a etapa de preparação de entrada da Ilha Glacial.

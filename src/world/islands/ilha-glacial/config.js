@@ -41,7 +41,6 @@ export const ISLAND_04_CONFIG = Object.freeze({
   treeTextureKeys: Object.freeze([]),
   spawnZones: Object.freeze([
     Object.freeze({ id: 'ice-golem-island-wide', speciesId: 'ice-golem', x: 3000, y: 4200, radius: 2700, maxAlive: 40, minPlayerDistance: 0, collisionRadius: 28, respawnMs: 15000, retryMs: 2500, spawnIntervalMs: 1000, enabled: true }),
-,
     Object.freeze({ id: 'lobo-invernal-island-wide', speciesId: 'lobo-invernal', x: 3000, y: 4200, radius: 2700, maxAlive: 30, minPlayerDistance: 0, collisionRadius: 20, respawnMs: 1000, retryMs: 1000, spawnIntervalMs: 1000, enabled: true })
   ]),
   spawn: Object.freeze({ x: 3000, y: 5400 }),

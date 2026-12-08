@@ -85,11 +85,8 @@ export default class Game extends Phaser.Scene {
         console.warn('A posição antiga da Ilha Glacial será migrada novamente após uma gravação bem-sucedida.');
       }
     }
-    // Retoma a inicialização na primeira ilha até que a Ilha Glacial seja corrigida.
-    const requestedIslandId = 'island-01';
-    if (this.savedProgress.currentIslandId !== requestedIslandId) {
-      this.saveManager.save({ currentIslandId: requestedIslandId });
-    }
+    // Novos jogos começam na Ilha 1; viagens retomam a ilha salva ou selecionada no registro.
+    const requestedIslandId = this.savedProgress.currentIslandId || this.registry.get('activeIslandId') || 'island-01';
     this.islandConfig = getIslandDefinition(requestedIslandId) || getIslandDefinition('island-01');
     this.activeIslandId = this.islandConfig.id;
     this.islandLoader = new IslandLoader(this);
