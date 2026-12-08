@@ -4,11 +4,6 @@ import PlayerHUD from '../ui/HUD/PlayerHUD.js';
 import HtmlGameUI from '../ui/HtmlGameUI.js';
 import { getCanvasLogicalSize, getCanvasPixelRatio } from '../core/rendering/CanvasResolutionController.js';
 
-const UI_ASSETS = [
-  ['ui-button-menu', 'buttons/botao_menu_400x100_transparente.webp'],
-  ['ui-hud-status', 'hud/moldura_hp_energia_sem_barras_600px.webp']
-];
-
 export default class GameUI extends Phaser.Scene {
   constructor() {
     super('GameUI');
@@ -16,14 +11,6 @@ export default class GameUI extends Phaser.Scene {
     this.defeatOverlay = null;
     this.defeatText = null;
     this.defeatTimer = null;
-  }
-
-  preload() {
-    const base = import.meta.env.BASE_URL + 'assets/ui/';
-    for (const [key, path] of UI_ASSETS) {
-      this.load.image(key, base + path + '?v=20261127-html-ui-v1');
-    }
-    this.load.on('loaderror', file => console.error('Falha ao carregar arte da HUD:', file.key, file.src));
   }
 
   create() {

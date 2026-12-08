@@ -6,7 +6,11 @@ import { SAVE_KEY } from '../core/config/index.js';
 import { getWaifuDefinition } from '../data/waifus/catalog.js';
 import { DEFAULT_CHARACTER_SKIN } from '../data/characters/CharacterSkinCatalog.js';
 
-const WORLD_ASSETS=[['ocean-pattern','assets/world/terrain/ocean-pattern-seamless-512.webp']];
+const WORLD_ASSETS=[
+ ['ocean-pattern','assets/world/terrain/ocean-pattern-seamless-512.webp'],
+ ['ui-button-menu','assets/ui/buttons/botao_menu_400x100_transparente.webp'],
+ ['ui-hud-status','assets/ui/hud/moldura_hp_energia_sem_barras_600px.webp']
+];
 function notifyLoading(progress,message){window.dispatchEvent(new CustomEvent('colecionador:loading-progress',{detail:{progress,message}}));}
 function getSavedSkinId(){
  try{
@@ -23,7 +27,7 @@ function getSavedSkinId(){
  return DEFAULT_CHARACTER_SKIN;
 }
 export default class Preload extends Phaser.Scene{
- constructor(){super('Preload');}
+ constructor(){super('Preload');this.assetLoadFailures=[];this.handleAssetLoadError=file=>{this.assetLoadFailures.push(file);console.error('Falha ao carregar asset obrigatório:',file.key,file.src);};}
  preload(){
   this.initialSkinId=getSavedSkinId();
   this.registry.set('initialCharacterSkinId',this.initialSkinId);
@@ -34,12 +38,19 @@ export default class Preload extends Phaser.Scene{
    this.registry.set('assetLoadPercent',Math.round(progress*20));
    notifyLoading(progress*.2,'Carregando a skin do personagem...');
   });
-  this.load.on('loaderror',file=>console.error('Falha ao carregar asset final:',file.key,file.src));
+  this.load.on('loaderror',this.handleAssetLoadError);
   queuePlayerSpriteAssets(this.load,[this.initialSkinId]);
  }
  async create(){
   const started=performance.now();
+  if(this.assetLoadFailures.length){
+   const failed=this.assetLoadFailures.map(file=>file.key).join(', ');
+   this.load.off('loaderror',this.handleAssetLoadError);
+   window.dispatchEvent(new CustomEvent('colecionador:loading-error',{detail:{message:'Não foi possível carregar recursos essenciais: '+failed+'. Verifique sua conexão e recarregue o jogo.'}}));
+   return;
+  }
   notifyLoading(.2,'Carregando recursos do mundo...');
+  const failureCountBeforeWorldAssets=this.assetLoadFailures.length;
   await new Promise(resolve=>{
    this.load.off('progress');
    this.load.on('progress',progress=>{
@@ -66,6 +77,12 @@ export default class Preload extends Phaser.Scene{
    this.load.start();
   });
   this.load.off('progress');
+  if(this.assetLoadFailures.length>failureCountBeforeWorldAssets){
+   const failed=this.assetLoadFailures.slice(failureCountBeforeWorldAssets).map(file=>file.key).join(', ');
+   this.load.off('loaderror',this.handleAssetLoadError);
+   window.dispatchEvent(new CustomEvent('colecionador:loading-error',{detail:{message:'Não foi possível carregar recursos do mundo: '+failed+'. Verifique sua conexão e recarregue o jogo.'}}));
+   return;
+  }
   this.registry.set('assetLoadPercent',80);
   this.registry.set('assetLoadDurationMs',performance.now()-started);
   this.registry.set('htmlUiAssetsReady',false);
@@ -83,6 +100,7 @@ export default class Preload extends Phaser.Scene{
   }
   const graphics=this.make.graphics({add:false});graphics.fillStyle(0xffffff,0);graphics.fillRect(0,0,2,2);graphics.generateTexture('player',2,2);graphics.destroy();
   registerPlayerSpriteAnimations(this,[this.initialSkinId]);
+  this.load.off('loaderror',this.handleAssetLoadError);
   this.scene.start('Game');
  }
 }

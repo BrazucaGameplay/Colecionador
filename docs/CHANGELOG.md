@@ -1,3 +1,10 @@
+## 2.35.127 — unifica o carregamento dos assets da HUD (08/12/2026)
+
+- Move os assets de menu e moldura da HUD para a fila principal do Preload, com o restante dos recursos essenciais do jogo.
+- Remove o carregador independente da cena GameUI, que era iniciado depois da montagem do mundo e deixava a tela estacionada em 99% enquanto aguardava a criação da HUD.
+- O Preload agora verifica falhas de recursos obrigatórios antes de avançar e apresenta erro específico em vez de deixar a inicialização incompleta sem diagnóstico.
+- Incrementa a versão PATCH: 2.35.126 → 2.35.127.
+
 ## 2.35.126 — amplia o Lobo Invernal e espalha os Gigantes de Gelo (08/12/2026)
 
 - Triplica a escala visual do Lobo Invernal de 1× para 3×, preservando o ponto de apoio e os dados de colisão.
