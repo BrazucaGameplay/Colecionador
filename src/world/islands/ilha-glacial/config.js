@@ -7,7 +7,7 @@ export const ISLAND_04_CONFIG = Object.freeze({
   shape: Object.freeze({ centerX: 3000, centerY: 4200, coreRadius: 2051, baseRadius: 2889, inset: 47 }),
   oceanBounds: Object.freeze({ margin: 240, panBufferFactor: 1.02, minZoom: 0.18 }),
   terrainPlacement: Object.freeze({ x: 0, y: 2400, width: 6000, height: 6000 }),
-  assetVersion: '20261207-island-04-v15-lobo-invernal-spread',
+  assetVersion: '20261208-island-04-v16-random-spawns',
   assets: Object.freeze({
     terrain: Object.freeze({
       key: 'island-04-terrain',
@@ -40,14 +40,8 @@ export const ISLAND_04_CONFIG = Object.freeze({
   validatedTreeIds: Object.freeze([]),
   treeTextureKeys: Object.freeze([]),
   spawnZones: Object.freeze([
-    Object.freeze({ id: 'ice-golem-northwest', speciesId: 'ice-golem', x: 1450, y: 4050, radius: 420, maxAlive: 5, minPlayerDistance: 0, collisionRadius: 28, respawnMs: 15000, retryMs: 2500, spawnIntervalMs: 1000, enabled: true }),
-    Object.freeze({ id: 'ice-golem-west', speciesId: 'ice-golem', x: 900, y: 5350, radius: 420, maxAlive: 5, minPlayerDistance: 0, collisionRadius: 28, respawnMs: 15000, retryMs: 2500, spawnIntervalMs: 1000, enabled: true }),
-    Object.freeze({ id: 'ice-golem-southwest', speciesId: 'ice-golem', x: 1750, y: 6500, radius: 420, maxAlive: 5, minPlayerDistance: 0, collisionRadius: 28, respawnMs: 15000, retryMs: 2500, spawnIntervalMs: 1000, enabled: true }),
-    Object.freeze({ id: 'ice-golem-north', speciesId: 'ice-golem', x: 2600, y: 3150, radius: 380, maxAlive: 5, minPlayerDistance: 0, collisionRadius: 28, respawnMs: 15000, retryMs: 2500, spawnIntervalMs: 1000, enabled: true }),
-    Object.freeze({ id: 'ice-golem-center', speciesId: 'ice-golem', x: 3250, y: 5200, radius: 450, maxAlive: 5, minPlayerDistance: 0, collisionRadius: 28, respawnMs: 15000, retryMs: 2500, spawnIntervalMs: 1000, enabled: true }),
-    Object.freeze({ id: 'ice-golem-northeast', speciesId: 'ice-golem', x: 4800, y: 4250, radius: 420, maxAlive: 5, minPlayerDistance: 0, collisionRadius: 28, respawnMs: 15000, retryMs: 2500, spawnIntervalMs: 1000, enabled: true }),
-    Object.freeze({ id: 'ice-golem-east', speciesId: 'ice-golem', x: 4950, y: 5700, radius: 420, maxAlive: 5, minPlayerDistance: 0, collisionRadius: 28, respawnMs: 15000, retryMs: 2500, spawnIntervalMs: 1000, enabled: true }),
-    Object.freeze({ id: 'ice-golem-southeast', speciesId: 'ice-golem', x: 4200, y: 6750, radius: 420, maxAlive: 5, minPlayerDistance: 0, collisionRadius: 28, respawnMs: 15000, retryMs: 2500, spawnIntervalMs: 1000, enabled: true }),
+    Object.freeze({ id: 'ice-golem-island-wide', speciesId: 'ice-golem', x: 3000, y: 4200, radius: 2700, maxAlive: 40, minPlayerDistance: 0, collisionRadius: 28, respawnMs: 15000, retryMs: 2500, spawnIntervalMs: 1000, enabled: true }),
+,
     Object.freeze({ id: 'lobo-invernal-island-wide', speciesId: 'lobo-invernal', x: 3000, y: 4200, radius: 2700, maxAlive: 30, minPlayerDistance: 0, collisionRadius: 20, respawnMs: 1000, retryMs: 1000, spawnIntervalMs: 1000, enabled: true })
   ]),
   spawn: Object.freeze({ x: 3000, y: 5400 }),

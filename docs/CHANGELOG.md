@@ -1,3 +1,10 @@
+## 2.35.126 — amplia o Lobo Invernal e espalha os Gigantes de Gelo (08/12/2026)
+
+- Triplica a escala visual do Lobo Invernal de 1× para 3×, preservando o ponto de apoio e os dados de colisão.
+- Substitui as oito zonas fixas do Gigante de Gelo por uma área ampla única; cada surgimento sorteia posição caminhável em toda a Ilha Glacial.
+- Preserva o limite anterior de 40 Gigantes de Gelo e o intervalo de respawn de 15 segundos, sem alterar os atributos nem as animações da espécie.
+- Incrementa a versão PATCH: 2.35.125 → 2.35.126.
+
 ## 2.35.125 — corrige ancoragem e distribuição do Lobo Invernal (07/12/2026)
 
 - Ajusta o ponto de origem vertical do sprite para alinhar os pés do Lobo Invernal à coordenada do chão, removendo o efeito de flutuação causado pelo pivô genérico.

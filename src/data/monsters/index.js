@@ -204,7 +204,7 @@ export const MONSTER_DEFINITIONS = Object.freeze({
     collision: Object.freeze({ radius: 20 }),
     deathDurationMs: 600,
     visual: Object.freeze({
-      enabled: true, scale: 1, shadowScale: 1.6,
+      enabled: true, scale: 3, shadowScale: 1.6,
       originX: 0.5, originY: 0.75, attackDurationMs: 1000,
       animations: loboInvernalAnimations
     })
