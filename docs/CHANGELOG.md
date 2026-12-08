@@ -1,3 +1,9 @@
+## 2.35.128 — inicia o jogador na primeira ilha (08/12/2026)
+
+- Define a Floresta dos Novatos (Ilha 1) como destino de inicialização, evitando a etapa de preparação de entrada da Ilha Glacial.
+- Atualiza o destino atual salvo para a Ilha 1 sem apagar o restante do progresso; as viagens entre ilhas continuam disponíveis durante a sessão.
+- Incrementa a versão PATCH: 2.35.127 → 2.35.128.
+
 ## 2.35.127 — unifica o carregamento dos assets da HUD (08/12/2026)
 
 - Move os assets de menu e moldura da HUD para a fila principal do Preload, com o restante dos recursos essenciais do jogo.
