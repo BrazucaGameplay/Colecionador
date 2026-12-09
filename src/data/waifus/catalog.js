@@ -197,7 +197,39 @@ export const WAIFU_CATALOG = Object.freeze([
     name: 'Diana',
     displaySpeciesName: 'Diana',
     rarity: 'Incomum',
-    cardAsset: 'assets/cards/waifus/diana.webp'
+    cardAsset: 'assets/cards/waifus/diana.webp',
+    description: 'Uma guerreira de força colossal, marcada pelo poder do Gigante de Gelo que a protegeu.',
+    activeAbility: Object.freeze({
+      id: 'diana-golpe-esmagador',
+      name: 'Golpe Esmagador',
+      description: 'Dano: 20 | Recarga: 10 s',
+      flavorDescription: 'Diana concentra sua força e desfere um golpe pesado contra um único inimigo.',
+      kind: 'single-target-damage',
+      damage: 20,
+      cooldownMs: 10000,
+      energyCost: 0,
+      cost: Object.freeze({ energy: 0 }),
+      targeting: Object.freeze({ type: 'current-target' }),
+      effects: Object.freeze([Object.freeze({ type: 'damage', target: 'target', value: 20 })])
+    }),
+    passiveAbilities: Object.freeze([
+      Object.freeze({
+        id: 'diana-forca-colossal',
+        name: 'Força Colossal',
+        description: 'Ataque: +5',
+        valueDescription: 'Ataque',
+        flavorDescription: 'A força herdada do gigante amplia o poder dos golpes da protagonista.',
+        effect: Object.freeze({ stat: 'attack', mode: 'flat', value: 5 })
+      }),
+      Object.freeze({
+        id: 'diana-pele-resistente',
+        name: 'Pele Resistente',
+        description: 'Defesa: +4',
+        valueDescription: 'Defesa',
+        flavorDescription: 'A resistência de Diana reforça a defesa da protagonista.',
+        effect: Object.freeze({ stat: 'defense', mode: 'flat', value: 4 })
+      })
+    ])
   }),
   Object.freeze({
     id: 'thea',

@@ -1,3 +1,10 @@
+## 2.37.0 — integra as habilidades da Diana ao combate (09/12/2026)
+
+- Adiciona Golpe Esmagador: 20 de dano a um alvo, sem custo de energia e com recarga de 10 segundos.
+- Adiciona Força Colossal (+5 de ataque) e Pele Resistente (+4 de defesa), com escalonamento normal pela qualidade da carta.
+- Mantém Diana como waifu Incomum obtida pelo drop do Gigante de Gelo; não altera chance, origem ou tabela de drops.
+- Incrementa a versão MINOR: 2.36.0 → 2.37.0.
+
 ## 2.36.0 — integra as habilidades da Yuki ao combate (09/12/2026)
 
 - Adiciona Mordida Congelante: 12 de dano, redução de 25% da velocidade do alvo por 2 segundos, custo de 12 de energia e recarga de 10 segundos.
