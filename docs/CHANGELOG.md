@@ -1,3 +1,12 @@
+## 2.39.5 — unifica o posicionamento e a identificação visual de monstros e Bosses (09/12/2026)
+
+- Monstros comuns mantêm o nível acima do sprite com tipografia de 48 px e cor creme; o espaçamento passa a ser uniforme em 12 unidades de mundo e calculado pela altura efetivamente renderizada do sprite e sua origem.
+- Bosses passam a usar um único texto centralizado para nome, separador e nível, todo em vermelho, eliminando composição por múltiplos objetos e diferenças de largura/alinhamento.
+- O HUD dos Bosses e os níveis dos monstros usam a altura efetiva exibida do sprite, respeitando escala, origem e variações entre espécies.
+- Adiciona cobertura de regressão para estilo, posição e apresentação dos rótulos dos monstros e dos três Bosses.
+- Não altera níveis, XP, atributos, spawn ou balanceamento.
+- Incrementa a versão PATCH: 2.39.4 → 2.39.5.
+
 ## 2.39.4 — corrige a apresentação dos níveis de monstros e Bosses (09/12/2026)
 
 - Monstros mantêm o número ampliado em 48 px, restauram a cor creme original e aproximam o rótulo do topo do sprite.

@@ -1,4 +1,5 @@
 import { ANIMATION_SPEED_MULTIPLIER } from '../../core/config/animation.js';
+const MONSTER_LEVEL_LABEL_GAP = 12;
 const OCTANT_DIRECTIONS = Object.freeze([
   'east', 'southeast', 'south', 'southwest', 'west', 'northwest', 'north', 'northeast'
 ]);
@@ -109,12 +110,15 @@ export default class MonsterRenderer {
 
   updateLevelLabelPosition(x, y) {
     if (!this.levelLabel || !this.monster) return;
-    const frameHeight = this.frameBox?.height || 32;
+    const displayHeight = Number(this.sprite?.displayHeight);
+    const frameHeight = Number.isFinite(displayHeight) && displayHeight > 0
+      ? displayHeight
+      : this.frameBox?.height || 32;
     const originY = Number.isFinite(this.sprite?.originY)
       ? this.sprite.originY
       : Number(this.definition?.visual?.originY ?? 0.92);
     const spriteTop = y - frameHeight * originY;
-    this.levelLabel.setPosition(x, spriteTop - 2);
+    this.levelLabel.setPosition(x, spriteTop - MONSTER_LEVEL_LABEL_GAP);
     this.depthManager?.apply(this.levelLabel, y, 'foreground');
   }
 
