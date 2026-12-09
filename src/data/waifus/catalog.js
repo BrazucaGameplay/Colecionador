@@ -1,4 +1,11 @@
+import EffectRegistry from '../../systems/abilities/EffectRegistry.js';
+import { buildActiveAbilityDescription } from './DescriptionBuilder.js';
+
 /** Catálogo único de cartas. Cada carta concede no máximo uma habilidade automática, cinco passivas e uma skin. */
+function createActiveAbility(definition) {
+  return Object.freeze({ ...definition, description: buildActiveAbilityDescription(definition) });
+}
+
 export const WAIFU_CATALOG = Object.freeze([ 
   Object.freeze({
     id: 'hecathria',
@@ -7,7 +14,7 @@ export const WAIFU_CATALOG = Object.freeze([
     rarity: 'Lendário',
     description: 'Uma presença abissal que domina a ruína e transforma a resistência dos inimigos em vantagem para sua invocadora.',
     cardAsset: 'assets/cards/waifus/Hécathria.webp',
-    activeAbility: Object.freeze({
+    activeAbility: createActiveAbility({
       id: 'hecathria-decreto-da-ruina',
       name: 'Decreto da Ruína',
       description: 'Área: 450 | Dano: 3/s | Duração: 8 s | Recarga: 10 s | Energia: 30',
@@ -68,18 +75,18 @@ export const WAIFU_CATALOG = Object.freeze([
     rarity: 'Incomum',
     cardAsset: 'assets/cards/waifus/ogra.webp',
     description: 'Uma guerreira orc de força impressionante e espírito resiliente. Sua presença firme inspira resistência diante dos perigos.',
-    activeAbility: Object.freeze({
+    activeAbility: createActiveAbility({
       id: 'orca-regeneracao-orca',
       name: 'Regeneração Orca',
       iconAsset: 'assets/ui/abilities/ogra-regeneration.svg',
-      description: 'Cura: 10 de vida/s | Duração: 3 s | Recarga: 15 s',
+
       flavorDescription: 'A vitalidade da Orca restaura gradualmente a vida do protagonista.',
       kind: 'heal-over-time',
-      healPerSecond: 10, tickIntervalMs: 1000, durationMs: 3000, cooldownMs: 15000,
-      energyCost: 0,
+      cooldownMs: 15000,
       cost: Object.freeze({ energy: 0 }),
       targeting: Object.freeze({ type: 'self' }),
-      effects: Object.freeze([Object.freeze({ type: 'orca-regeneration' })])
+      vfx: Object.freeze({ animationKey: 'ogra-healing-vfx', frameKey: 'ogra-healing-vfx-000', size: 96, alpha: 0.86, target: 'self' }),
+      effects: Object.freeze([Object.freeze({ type: 'heal-over-time', value: 10, intervalMs: 1000, durationMs: 3000 })])
     }),
     passiveAbilities: Object.freeze([
       Object.freeze({ id: 'orca-regeneracao-brutal', name: 'Regeneração Brutal',
@@ -95,18 +102,18 @@ export const WAIFU_CATALOG = Object.freeze([
     rarity: 'Épico',
     cardAsset: 'assets/cards/waifus/azrathia.webp',
     description: 'Uma guardiã ligada ao poder do Sentinela Caído. Azrathia domina a força sísmica e carrega a determinação de proteger aqueles que lutam ao seu lado.',
-    activeAbility: Object.freeze({
+    activeAbility: createActiveAbility({
       id: 'azrathia-seismic-rupture',
       name: 'Ruptura Sísmica',
-      description: 'Dano: 28 | Área: 3 m | Atordoamento: 1,5 s | Recarga: 12 s | Energia: 25',
+
       flavorDescription: 'Canaliza a força do Sentinela Caído no solo, liberando uma onda sísmica que fere e atordoa os inimigos próximos.',
       kind: 'area-stun',
       iconAsset: 'assets/ui/abilities/azrathia-seismic-impact.webp',
-      damage: 28, intimacyDamagePerLevel: 2, radius: 225, castMs: 650,
-      stunMs: 1500, cooldownMs: 12000, energyCost: 25,
+      intimacyDamagePerLevel: 2, cooldownMs: 12000,
       cost: Object.freeze({ energy: 25 }),
       targeting: Object.freeze({ type: 'current-target' }),
-      effects: Object.freeze([Object.freeze({ type: 'azrathia-rupture' })])
+      vfx: Object.freeze({ animationKey: 'azrathia-seismic-fist-impact', frameKey: 'azrathia-seismic-fist-impact-000', size: 450 }),
+      effects: Object.freeze([Object.freeze({ type: 'delay', durationMs: 650, effects: Object.freeze([Object.freeze({ type: 'area', radius: 225, effects: Object.freeze([Object.freeze({ type: 'damage', target: 'area', value: 28 }), Object.freeze({ type: 'stun', target: 'area', durationMs: 1500 })]) })]) })])
     }),
     passiveAbilities: Object.freeze([
       Object.freeze({ id: 'azrathia-sentinel-armor', name: 'Couraça do Sentinela',
@@ -127,7 +134,7 @@ export const WAIFU_CATALOG = Object.freeze([
     rarity: 'Comum',
     cardAsset: 'assets/cards/waifus/card_slime.webp',
     description: 'Uma criatura gelatinosa que aprendeu a assumir uma forma humanoide. Sua resistência incomum protege quem a equipa, enquanto sua gosma azul atinge os inimigos à distância.',
-    activeAbility: Object.freeze({ id: 'blue-slime-projectile', name: 'Gosma Azul', description: 'Dano: 10 | Recarga: 10 s | Energia: 10', flavorDescription: 'Dispara um projétil de gosma azul contra o inimigo.', kind: 'projectile', iconAsset: 'assets/ui/abilities/blue-slime-skill-final.png', damage: 10, intimacyDamagePerLevel: 1, cooldownMs: 10000, energyCost: 10, projectileSpeed: 520, cost: Object.freeze({ energy: 10 }), targeting: Object.freeze({ type: 'current-target' }), effects: Object.freeze([Object.freeze({ type: 'blue-slime-projectile' })]) }),
+    activeAbility: createActiveAbility({ id: 'blue-slime-projectile', name: 'Gosma Azul', description: 'Dano: 10 | Recarga: 10 s | Energia: 10', flavorDescription: 'Dispara um projétil de gosma azul contra o inimigo.', kind: 'projectile', iconAsset: 'assets/ui/abilities/blue-slime-skill-final.png', intimacyDamagePerLevel: 1, cooldownMs: 10000, cost: Object.freeze({ energy: 10 }), targeting: Object.freeze({ type: 'current-target' }), effects: Object.freeze([Object.freeze({ type: 'projectile', speed: 520, onHit: Object.freeze([Object.freeze({ type: 'damage', target: 'target', value: 10 })]) })]) }),
     passiveAbilities: Object.freeze([
       Object.freeze({ id: 'slime-vitality', name: 'Vitalidade Gelatinosa', description: 'Vida máxima: +100', flavorDescription: 'A constituição gelatinosa aumenta a resistência e a vida máxima.', valueDescription: 'Vida máxima', effect: Object.freeze({ stat: 'maxHealth', mode: 'flat', value: 100, intimacyPerLevel: 5 }) }),
       Object.freeze({ id: 'slime-natural-defense', name: 'Defesa Natural', description: 'Defesa: +5', flavorDescription: 'A camada gelatinosa reforça a defesa contra ataques.', valueDescription: 'Defesa', effect: Object.freeze({ stat: 'defense', mode: 'flat', value: 5, intimacyPerLevel: 0.5 }) })
@@ -138,17 +145,15 @@ export const WAIFU_CATALOG = Object.freeze([
     id: 'globina', name: 'Globina', displaySpeciesName: 'Globina', rarity: 'Comum',
     cardAsset: 'assets/cards/waifus/globina.webp',
     description: 'Uma ladina goblin ágil e astuta. Suas adagas envenenadas enfraquecem os inimigos, enquanto sua precisão e mobilidade favorecem ataques rápidos.',
-    activeAbility: Object.freeze({
+    activeAbility: createActiveAbility({
       id: 'globina-adaga-envenenada', name: 'Adaga Envenenada',
-      description: 'Dano inicial: 8 | Veneno: 2/s por 3 s | Recarga: 12 s | Energia: 12',
+
       flavorDescription: 'Lança uma adaga envenenada contra o alvo, causando dano no impacto e dano contínuo por veneno.',
       kind: 'projectile', iconAsset: 'assets/ui/abilities/globina-poison-dagger.svg',
-      damage: 8, intimacyDamagePerLevel: 1, poisonDamagePerTick: 2,
-      poisonIntervalMs: 1000, poisonDurationMs: 3000, cooldownMs: 12000,
-      energyCost: 12, projectileSpeed: 560,
+      intimacyDamagePerLevel: 1, cooldownMs: 12000,
       cost: Object.freeze({ energy: 12 }),
       targeting: Object.freeze({ type: 'current-target' }),
-      effects: Object.freeze([Object.freeze({ type: 'globina-poison-dagger' })])
+      effects: Object.freeze([Object.freeze({ type: 'projectile', speed: 560, onHit: Object.freeze([Object.freeze({ type: 'damage-over-time', statusId: 'globina-poison', descriptionLabel: 'Veneno', value: 2, intervalMs: 1000, durationMs: 3000 }), Object.freeze({ type: 'damage', target: 'target', value: 8 })]) })])
     }),
     passiveAbilities: Object.freeze([
       Object.freeze({ id: 'globina-precisao-goblin', name: 'Precisão Goblin',
@@ -167,18 +172,18 @@ export const WAIFU_CATALOG = Object.freeze([
     rarity: 'Comum',
     cardAsset: 'assets/cards/waifus/yuki.webp',
     description: 'Uma loba das neves ágil e resistente, capaz de enfraquecer inimigos com ataques congelantes.',
-    activeAbility: Object.freeze({
+    activeAbility: createActiveAbility({
       id: 'yuki-mordida-congelante',
       name: 'Mordida Congelante',
-      description: 'Dano: 12 | Lentidão: 25% por 2 s | Recarga: 10 s | Energia: 12',
+
       flavorDescription: 'Uma mordida envolta em gelo causa dano e reduz temporariamente a velocidade do alvo.',
       kind: 'single-target-control',
-      damage: 12, cooldownMs: 10000, energyCost: 12,
+      cooldownMs: 10000,
       cost: Object.freeze({ energy: 12 }),
       targeting: Object.freeze({ type: 'current-target' }),
       effects: Object.freeze([
         Object.freeze({ type: 'damage', target: 'target', value: 12 }),
-        Object.freeze({ type: 'apply-status', target: 'target', status: 'yuki-frost-slow', durationMs: 2000, control: true, metadata: Object.freeze({ speedMultiplier: 0.75 }) })
+        Object.freeze({ type: 'apply-status', target: 'target', status: 'yuki-frost-slow', descriptionLabel: 'Lentidão', durationMs: 2000, control: true, metadata: Object.freeze({ speedMultiplier: 0.75 }) })
       ])
     }),
     passiveAbilities: Object.freeze([
@@ -199,15 +204,13 @@ export const WAIFU_CATALOG = Object.freeze([
     rarity: 'Incomum',
     cardAsset: 'assets/cards/waifus/diana.webp',
     description: 'Uma guerreira de grande força e resistência, especializada em golpes pesados.',
-    activeAbility: Object.freeze({
+    activeAbility: createActiveAbility({
       id: 'diana-golpe-esmagador',
       name: 'Golpe Esmagador',
-      description: 'Dano: 20 | Recarga: 10 s',
+
       flavorDescription: 'Desfere um golpe pesado contra um único inimigo.',
       kind: 'single-target-damage',
-      damage: 20,
       cooldownMs: 10000,
-      energyCost: 0,
       cost: Object.freeze({ energy: 0 }),
       targeting: Object.freeze({ type: 'current-target' }),
       effects: Object.freeze([Object.freeze({ type: 'damage', target: 'target', value: 20 })])
@@ -235,15 +238,16 @@ export const WAIFU_CATALOG = Object.freeze([
     id: 'thea', name: 'Thea', displaySpeciesName: 'Thea', rarity: 'Raro',
     cardAsset: 'assets/cards/waifus/thea.webp',
     description: 'Uma especialista em magia glacial, capaz de erguer pilares de gelo e resistir ao frio extremo.',
-    activeAbility: Object.freeze({
+    activeAbility: createActiveAbility({
       id: 'thea-pilar-de-gelo', name: 'Pilar de Gelo',
-      description: 'Dano: 24 | Recarga: 12 s | Energia: 18',
+
       flavorDescription: 'Ergue um pilar de gelo sob os pés do inimigo, causando dano.',
-      kind: 'single-target-damage', damage: 24, castMs: 800, cooldownMs: 12000, energyCost: 18,
+      kind: 'single-target-damage', cooldownMs: 12000,
       iconAsset: 'assets/ui/abilities/thea-ice-pillar.svg',
       cost: Object.freeze({ energy: 18 }),
       targeting: Object.freeze({ type: 'current-target' }),
-      effects: Object.freeze([Object.freeze({ type: 'thea-ice-pillar' })])
+      vfx: Object.freeze({ animationKey: 'thea-ice-pillar', frameKey: 'thea-ice-pillar-003', width: 330, height: 390, originX: 0.5, originY: 1 }),
+      effects: Object.freeze([Object.freeze({ type: 'delay', durationMs: 800, requireTargetAlive: true, effects: Object.freeze([Object.freeze({ type: 'damage', target: 'target', value: 24 })]) })])
     }),
     passiveAbilities: Object.freeze([
       Object.freeze({
@@ -271,12 +275,39 @@ export const WAIFU_CATALOG = Object.freeze([
 
 ]);
 const PASSIVE_STATS = new Set(['attack','defense','penetration','attackSpeed','movementSpeed','maxHealth','maxEnergy','healthRegen','energyRegen','tenacity']);
+const REGISTERED_EFFECT_TYPES = new Set(EffectRegistry.getRegisteredTypes());
+const NESTED_EFFECT_LISTS = new Set(['effects','onHit','onTick','onExpire']);
+function validateFiniteNonNegative(value) {
+  if (typeof value === 'number') return Number.isFinite(value) && value >= 0;
+  if (Array.isArray(value)) return value.every(validateFiniteNonNegative);
+  if (value && typeof value === 'object') return Object.values(value).every(validateFiniteNonNegative);
+  return true;
+}
+function validateEffectDescriptor(effect) {
+  if (!effect || typeof effect !== 'object' || !REGISTERED_EFFECT_TYPES.has(effect.type)) return false;
+  for (const [key, value] of Object.entries(effect)) {
+    if (NESTED_EFFECT_LISTS.has(key)) {
+      if (!Array.isArray(value) || !value.every(validateEffectDescriptor)) return false;
+    } else if (!validateFiniteNonNegative(value)) return false;
+  }
+  return true;
+}
 export function validateWaifuDefinition(definition) {
   if (!definition || typeof definition.id !== 'string' || !definition.id || typeof definition.cardAsset !== 'string' || !definition.cardAsset || typeof definition.displaySpeciesName !== 'string' || !definition.displaySpeciesName.trim()) return false;
-  if (definition.activeAbility && (!definition.activeAbility.id || !definition.activeAbility.kind ||
-      !Number.isFinite(definition.activeAbility.cost?.energy) ||
-      !['self','current-target','area-around-caster'].includes(definition.activeAbility.targeting?.type) ||
-      !Array.isArray(definition.activeAbility.effects) || !definition.activeAbility.effects.length)) return false;
+  const ability = definition.activeAbility;
+  if (ability) {
+    if (!ability.id || !ability.kind || !Number.isFinite(ability.cost?.energy) || ability.cost.energy < 0 ||
+        !Number.isFinite(ability.cooldownMs) || ability.cooldownMs < 0 ||
+        !['self','current-target','area-around-caster'].includes(ability.targeting?.type) ||
+        (ability.targeting.type === 'area-around-caster' && (!Number.isFinite(ability.targeting.radius) || ability.targeting.radius < 0)) ||
+        !Array.isArray(ability.effects) || !ability.effects.length ||
+        !ability.effects.every(validateEffectDescriptor)) return false;
+    for (const [key, value] of Object.entries(ability)) {
+      if (key === 'effects' || key === 'targeting' || key === 'cost' || key === 'vfx') continue;
+      if (!validateFiniteNonNegative(value)) return false;
+    }
+    if (!validateFiniteNonNegative(ability.targeting) || !validateFiniteNonNegative(ability.cost) || !validateFiniteNonNegative(ability.vfx)) return false;
+  }
   const passives = definition.passiveAbilities ?? [];
   if (!Array.isArray(passives) || passives.length > 5) return false;
   const ids = new Set();
