@@ -17,7 +17,6 @@ export const WAIFU_CATALOG = Object.freeze([
     activeAbility: createActiveAbility({
       id: 'hecathria-decreto-da-ruina',
       name: 'Decreto da Ruína',
-      description: 'Área: 450 | Dano: 3/s | Duração: 8 s | Recarga: 10 s | Energia: 30',
       flavorDescription: 'Cria um campo centrado na protagonista que causa dano contínuo aos inimigos próximos.',
       kind: 'area-damage-over-time',
       iconAsset: 'assets/ui/abilities/hecathria-decree-of-ruin.svg',
@@ -113,7 +112,7 @@ export const WAIFU_CATALOG = Object.freeze([
       cost: Object.freeze({ energy: 25 }),
       targeting: Object.freeze({ type: 'current-target' }),
       vfx: Object.freeze({ animationKey: 'azrathia-seismic-fist-impact', frameKey: 'azrathia-seismic-fist-impact-000', size: 450, followTarget: false }),
-      effects: Object.freeze([Object.freeze({ type: 'delay', durationMs: 650, effects: Object.freeze([Object.freeze({ type: 'area', radius: 225, effects: Object.freeze([Object.freeze({ type: 'damage', target: 'area', value: 28 }), Object.freeze({ type: 'stun', target: 'area', durationMs: 1500 })]) })]) })])
+      effects: Object.freeze([Object.freeze({ type: 'delay', durationMs: 650, effects: Object.freeze([Object.freeze({ type: 'area', radius: 225, effects: Object.freeze([Object.freeze({ type: 'damage', target: 'area', value: 28, multiplier: Object.freeze({ stat: 'skillPower' }) }), Object.freeze({ type: 'stun', target: 'area', durationMs: 1500 })]) })]) })])
     }),
     passiveAbilities: Object.freeze([
       Object.freeze({ id: 'azrathia-sentinel-armor', name: 'Couraça do Sentinela',
@@ -134,7 +133,7 @@ export const WAIFU_CATALOG = Object.freeze([
     rarity: 'Comum',
     cardAsset: 'assets/cards/waifus/card_slime.webp',
     description: 'Uma criatura gelatinosa que aprendeu a assumir uma forma humanoide. Sua resistência incomum protege quem a equipa, enquanto sua gosma azul atinge os inimigos à distância.',
-    activeAbility: createActiveAbility({ id: 'blue-slime-projectile', name: 'Gosma Azul', description: 'Dano: 10 | Recarga: 10 s | Energia: 10', flavorDescription: 'Dispara um projétil de gosma azul contra o inimigo.', kind: 'projectile', iconAsset: 'assets/ui/abilities/blue-slime-skill-final.png', intimacyDamagePerLevel: 1, cooldownMs: 10000, cost: Object.freeze({ energy: 10 }), targeting: Object.freeze({ type: 'current-target' }), effects: Object.freeze([Object.freeze({ type: 'projectile', speed: 520, onHit: Object.freeze([Object.freeze({ type: 'damage', target: 'target', value: 10 })]) })]) }),
+    activeAbility: createActiveAbility({ id: 'blue-slime-projectile', name: 'Gosma Azul', flavorDescription: 'Dispara um projétil de gosma azul contra o inimigo.', kind: 'projectile', iconAsset: 'assets/ui/abilities/blue-slime-skill-final.png', intimacyDamagePerLevel: 1, cooldownMs: 10000, cost: Object.freeze({ energy: 10 }), targeting: Object.freeze({ type: 'current-target' }), effects: Object.freeze([Object.freeze({ type: 'projectile', speed: 520, onHit: Object.freeze([Object.freeze({ type: 'damage', target: 'target', value: 10, multiplier: Object.freeze({ stat: 'skillPower' }) })]) })]) }),
     passiveAbilities: Object.freeze([
       Object.freeze({ id: 'slime-vitality', name: 'Vitalidade Gelatinosa', description: 'Vida máxima: +100', flavorDescription: 'A constituição gelatinosa aumenta a resistência e a vida máxima.', valueDescription: 'Vida máxima', effect: Object.freeze({ stat: 'maxHealth', mode: 'flat', value: 100, intimacyPerLevel: 5 }) }),
       Object.freeze({ id: 'slime-natural-defense', name: 'Defesa Natural', description: 'Defesa: +5', flavorDescription: 'A camada gelatinosa reforça a defesa contra ataques.', valueDescription: 'Defesa', effect: Object.freeze({ stat: 'defense', mode: 'flat', value: 5, intimacyPerLevel: 0.5 }) })
@@ -153,7 +152,7 @@ export const WAIFU_CATALOG = Object.freeze([
       intimacyDamagePerLevel: 1, cooldownMs: 12000,
       cost: Object.freeze({ energy: 12 }),
       targeting: Object.freeze({ type: 'current-target' }),
-      effects: Object.freeze([Object.freeze({ type: 'projectile', speed: 560, onHit: Object.freeze([Object.freeze({ type: 'damage-over-time', statusId: 'globina-poison', descriptionLabel: 'Veneno', value: 2, intervalMs: 1000, durationMs: 3000 }), Object.freeze({ type: 'damage', target: 'target', value: 8, damageType: 'skill' })]) })])
+      effects: Object.freeze([Object.freeze({ type: 'projectile', speed: 560, onHit: Object.freeze([Object.freeze({ type: 'damage-over-time', statusId: 'globina-poison', descriptionLabel: 'Veneno', value: 2, intervalMs: 1000, durationMs: 3000 }), Object.freeze({ type: 'damage', target: 'target', value: 8, damageType: 'skill', multiplier: Object.freeze({ stat: 'skillPower' }) })]) })])
     }),
     passiveAbilities: Object.freeze([
       Object.freeze({ id: 'globina-precisao-goblin', name: 'Precisão Goblin',
@@ -247,7 +246,7 @@ export const WAIFU_CATALOG = Object.freeze([
       cost: Object.freeze({ energy: 18 }),
       targeting: Object.freeze({ type: 'current-target' }),
       vfx: Object.freeze({ animationKey: 'thea-ice-pillar', frameKey: 'thea-ice-pillar-003', width: 330, height: 390, originX: 0.5, originY: 1 }),
-      effects: Object.freeze([Object.freeze({ type: 'delay', durationMs: 800, requireTargetAlive: true, effects: Object.freeze([Object.freeze({ type: 'damage', target: 'target', value: 24 })]) })])
+      effects: Object.freeze([Object.freeze({ type: 'delay', durationMs: 800, requireTargetAlive: true, effects: Object.freeze([Object.freeze({ type: 'damage', target: 'target', value: 24, multiplier: Object.freeze({ stat: 'skillPower' }) })]) })])
     }),
     passiveAbilities: Object.freeze([
       Object.freeze({
