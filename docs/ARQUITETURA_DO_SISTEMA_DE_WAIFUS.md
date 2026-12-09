@@ -1,6 +1,6 @@
 # Arquitetura do sistema de waifus
 
-**Status:** coleção e equipamento de até três cartas; cada carta usa arte final com moldura fixa incorporada e símbolo de qualidade individual, além de uma habilidade ativa manual, até cinco passivas e uma skin.
+**Status:** coleção e equipamento de até três cartas; cada carta usa arte final com moldura fixa incorporada e símbolo de qualidade individual, até uma habilidade ativa, cinco passivas e uma skin. Habilidades ativas podem ser acionadas manualmente pela HUD e automaticamente pelo ciclo de combate quando prontas.
 
 ## Regra central
 A carta é a única fonte de habilidades, passivas e skin. Não existe catálogo independente de habilidades nem equipamento separado de skills. Toda definição fica em `src/data/waifus/catalog.js`.
@@ -12,8 +12,8 @@ Cada definição de waifu declara `rarity` (raridade fixa da carta) e pode decla
 A escala oficial de qualidade é Plebeia, Nobre, Dama, Princesa e Rainha. Os códigos internos D/C/B/A/S continuam identificando, nesta ordem, as cinco qualidades e seus símbolos, mas não são nomes de rank. O catálogo declara `displaySpeciesName` separadamente da qualidade individual sorteada em cada aquisição. A inscrição combina o título oficial da qualidade com o nome da espécie. Exemplos: qualidade Rainha + Slime = “Rainha Slime”; qualidade Dama + Slime = “Dama Slime”. A qualidade é recalculada por instância e não altera a raridade fixa.
 
 ## Contrato único de cada carta
-- `activeAbility`: zero ou uma habilidade de combate por carta. Concede uma habilidade manual de combate, com tipo, parâmetros, dano, custo de energia e cooldown, acionada pelo slot da carta equipada.
-- `passiveAbilities`: lista de zero a cinco passivas, cada uma com `id`, `name`, `description` e `effect`.
+- `activeAbility`: zero ou uma habilidade de combate por carta. Define tipo, parâmetros, dano, custo de energia, recarga, alvo e efeitos. O slot da HUD permite acionamento manual; o `CombatResolver` também solicita a próxima habilidade elegível quando o combate automático está ativo.
+- `passiveAbilities`: lista de zero a cinco passivas, cada uma com `id`, `name`, `description` e uma definição por `effect`, `effects` ou `modifiers`, conforme o tipo de efeito.
 - `skin`: zero ou uma skin concedida pela carta, com `id`, `name`, `description` e `skinId`. Não ocupa slot de habilidade ou passiva.
 
 ### Efeitos passivos
@@ -33,7 +33,7 @@ passiveAbilities: Object.freeze([
 Não cadastrar passivas fictícias: cada carta recebe somente os efeitos aprovados. A Donzela Slime possui Vitalidade Gelatinosa (+100 vida máxima) e Defesa Natural (+5 defesa). Orca possui Regeneração Brutal (+1,5 regeneração de vida por segundo) e Vitalidade Colossal (+150 vida máxima). Azrathia concede Couraça do Sentinela (+8 defesa, +0,5 por nível de intimidade), Fúria Ancestral (+15% velocidade de ataque, +1% por nível de intimidade) e Resistência Colossal (+100 vida máxima, +5 por nível de intimidade).
 
 ## Habilidade ativa manual
-`activeAbility` é acionada pelo jogador no botão correspondente à carta equipada, por `AbilityRuntime.activate()`. Cada uma das três posições de equipamento alimenta o slot de habilidade correspondente na HUD. Gosma Azul causa 10 de dano, consome 10 de energia por disparo e possui recarga de 10 segundos por instância equipada. Se o jogador não tiver energia suficiente, o projétil não é lançado e a recarga não começa. O autoataque permanece automático e independente; sua recarga é apenas exibida por um indicador não interativo. A descrição da habilidade exibe somente seus parâmetros de combate. Gosma Azul exibe `Dano: 10 | Recarga: 10 s | Energia: 10`. Ruptura Sísmica exibe `Dano: 28 | Área: 3 m | Atordoamento: 1,5 s | Recarga: 12 s | Energia: 25`; seu efeito usa raio de 225 unidades, uma onda de choque visual e aplica dano/atordoamento em monstros e Bosses vivos dentro da área. Regeneração Orca restaura 10 pontos de vida por segundo durante 3 segundos (30 no total), sem custo de energia e com recarga de 15 segundos; é acionada manualmente, não exige alvo e não é consumida pelo autoataque. As descrições das passivas mostram somente os atributos e valores. Uma carta sem habilidade deixa o campo ausente.
+`activeAbility` é acionada pelo botão correspondente à carta equipada, por `AbilityRuntime.activate()`, ou pelo ciclo automático via `activateNextReadyAbility()` quando uma habilidade elegível está pronta. Cada uma das três posições de equipamento alimenta o slot correspondente na HUD. O runtime valida alvo, energia e recarga antes de executar efeitos; falha de execução restaura a energia e não inicia a recarga. O autoataque continua sendo o caminho alternativo quando não há habilidade elegível pronta. A descrição da habilidade exibe somente seus parâmetros de combate. Gosma Azul exibe `Dano: 10 | Recarga: 10 s | Energia: 10`. Ruptura Sísmica exibe `Dano: 28 | Área: 3 m | Atordoamento: 1,5 s | Recarga: 12 s | Energia: 25`; seu efeito usa raio de 225 unidades, uma onda de choque visual e aplica dano/atordoamento em monstros e Bosses vivos dentro da área. Regeneração Orca restaura 10 pontos de vida por segundo durante 3 segundos (30 no total), sem custo de energia e com recarga de 15 segundos; é acionada manualmente, não exige alvo e não é consumida pelo autoataque. As descrições das passivas mostram somente os atributos e valores. Uma carta sem habilidade deixa o campo ausente.
 
 ## Skin
 `skin` é um vínculo de aparência separado da habilidade de combate. O sistema valida que a carta que concede a skin continua equipada, aplica via `SkinManager` e só confirma/persiste a alternância depois do sucesso do renderer. Ao desequipar a carta, a aparência padrão é restaurada. O estado é salvo exclusivamente em `activeWaifuSkinIds`.
@@ -86,14 +86,14 @@ Na interface, **Jaula** é o nome do painel de coleção; **Casa** é o painel s
 - `src/scenes/Game.js`: integração, persistência e aplicação de modificadores.
 
 ## Estado atual e limites
-- Globina: Adaga Envenenada (8 dano inicial e 2 dano/s por 3 s, recarga de 12 s e custo de 12 energia), Precisão Goblin (+4 penetração, +0,5 por nível de intimidade) e Agilidade Sombria (+10% velocidade de movimento, +0,5 por nível de intimidade).
+- Globina: Adaga Envenenada (8 dano inicial e 2 dano/s por 3 s, recarga de 12 s e custo de 12 energia), Precisão Goblin (+4 penetração) e Agilidade Sombria (+10% velocidade de movimento).
 - Donzela Slime: uma habilidade ativa manual (Gosma Azul: 10 dano, 10 energia, 10 s de recarga), duas passivas (+100 vida máxima e +5 defesa) e uma skin (Skin 2).
 - Orca: Regeneração Orca (10 de vida/s por 3 s, 30 no total, recarga de 15 s), Regeneração Brutal (+1,5 regeneração de vida/s fora de combate) e Vitalidade Colossal (+150 vida máxima).
 - Azrathia: Ruptura Sísmica (28 dano, área de 3 m, atordoamento de 1,5 s, 25 energia e 12 s de recarga), Couraça do Sentinela (+8 defesa), Fúria Ancestral (+15% velocidade de ataque) e Resistência Colossal (+100 vida máxima). A habilidade escala +2 de dano por nível de intimidade; as passivas escalam conforme seus campos `intimacyPerLevel`.
 - Nenhum bônus passivo fictício ou alteração de balanceamento foi adicionado.
 - Yuki (Comum): Mordida Congelante (12 de dano, lentidão de 25% por 2 s, recarga de 10 s e custo de 12 de energia), Instinto Invernal (+5% velocidade de movimento) e Pelagem Espessa (+3 defesa). A lentidão usa o status de controle compartilhado e respeita tenacidade; valores iniciais sujeitos a rebalanceamento.
-- Outras cartas serão preenchidas no catálogo quando seus efeitos forem definidos.
-- Presentes, evolução de nível e balanceamento das passivas permanecem pendentes.
+- Yuki: Mordida Congelante (12 dano, lentidão de 25% por 2 s, recarga 10 s, energia 12), Instinto Invernal (+5% movimento) e Pelagem Espessa (+3 defesa). Diana: Golpe Esmagador (20 dano, recarga 10 s, sem energia), Força Colossal (+5 ataque) e Pele Resistente (+4 defesa). Thea: Pilar de Gelo (24 dano, conjuração 800 ms, recarga 12 s, energia 18), Resistência Glacial (-3 dano recebido de criaturas de gelo, mínimo 1), Força Glacial (+4 ataque) e Vitalidade Invernal (+50 vida máxima).
+- Presentes adicionais e evolução de intimidade além da Rosa permanecem pendentes; balanceamento futuro não deve alterar valores funcionais sem decisão específica.
 - Slime e Orc possuem tabelas de drop implementadas; Orca é drop do Orc com chance de 20%, e Azrathia permanece como drop do Sentinela Caído.
 
 

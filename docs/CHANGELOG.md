@@ -1,3 +1,11 @@
+## 2.38.3 — corrige a documentação do sistema de habilidades e combate (09/12/2026)
+
+- Atualiza o estado do projeto para refletir as oito waifus e seus efeitos atuais.
+- Corrige descrições antigas de Hécathria, Thea e da arquitetura de ativação automática/manual.
+- Registra a separação de responsabilidades entre `AbilityRuntime`, `DamagePipeline`, `StatusSystem` e `EffectRuntime`.
+- Não altera código de gameplay nem valores de balanceamento.
+- Incrementa a versão PATCH: 2.38.2 → 2.38.3.
+
 ## 2.38.2 — corrige caracterização das habilidades e remove parâmetro obsoleto (09/12/2026)
 
 - Atualiza a caracterização das habilidades para as oito waifus cadastradas, incluindo Yuki, Diana e Thea.
