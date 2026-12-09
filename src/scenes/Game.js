@@ -1,5 +1,4 @@
 import * as Phaser from 'phaser';
-import { ANIMATION_SPEED_MULTIPLIER } from '../core/config/animation.js';
 import Player from '../entities/Player.js';
 import CharacterSpriteRenderer from '../rendering/characters/CharacterSpriteRenderer.js';
 import { attachPlayerSpriteRegistry } from '../rendering/characters/CharacterSpriteAssetLoader.js';
@@ -103,30 +102,6 @@ export default class Game extends Phaser.Scene {
       return;
     }
     if (this._shutdownRequested) return;
-    this.anims.create({
-      key: 'hecathria-decree-vfx',
-      frames: Array.from({ length: 25 }, (_, index) => ({ key: 'hecathria-decree-vfx-' + String(index).padStart(3, '0') })),
-      frameRate: 12 * ANIMATION_SPEED_MULTIPLIER,
-      repeat: -1
-    });
-    this.anims.create({
-      key: 'azrathia-seismic-fist-impact',
-      frames: Array.from({ length: 12 }, (_, index) => ({ key: 'azrathia-seismic-fist-impact-' + String(index).padStart(3, '0') })),
-      frameRate: 15 * ANIMATION_SPEED_MULTIPLIER,
-      repeat: 0
-    });
-    this.anims.create({
-      key: 'thea-ice-pillar',
-      frames: ['003','004','005','006','007','008','009','010','011','012','013','014','015','016'].map(frame => ({ key: 'thea-ice-pillar-' + frame })),
-      frameRate: 12 * ANIMATION_SPEED_MULTIPLIER,
-      repeat: 0
-    });
-    this.anims.create({
-      key: 'ogra-healing-vfx',
-      frames: Array.from({ length: 16 }, (_, index) => ({ key: 'ogra-healing-vfx-' + String(index).padStart(3, '0') })),
-      frameRate: 8 * ANIMATION_SPEED_MULTIPLIER,
-      repeat: 0
-    });
     this.audioManager = new AudioManager(this);
     this.audioManager.setRegion(this.islandConfig.audioRegionId || this.activeIslandId);
     this.worldTransition = new WorldTransition(this);
@@ -679,7 +654,6 @@ export default class Game extends Phaser.Scene {
     this.game.events.off(Phaser.Core.Events.PAUSE, this._flushOnNativePause);
 
     if (this.scene.isActive('GameUI')) this.scene.stop('GameUI');
-    this.anims?.remove('hecathria-decree-vfx');
     this.layoutEditor?.destroy();
     this.layoutEditor = null;
     this.cameraController?.destroy();
