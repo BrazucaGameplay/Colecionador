@@ -1,3 +1,10 @@
+## 2.38.1 — amplia o Pilar de Gelo e adiciona seu ícone (09/12/2026)
+
+- Aumenta em 50% a largura e a altura da animação do Pilar de Gelo: 330 × 390 unidades.
+- Cria o ícone vetorial azul-glacial do Pilar de Gelo e o associa ao slot de habilidade da Thea.
+- Mantém dano, tempo de conjuração, recarga, custo e passivas sem alteração.
+- Incrementa a versão PATCH: 2.38.0 → 2.38.1.
+
 ## 2.38.0 — integra as habilidades da Thea (09/12/2026)
 
 - Adiciona Pilar de Gelo: 24 de dano a um único alvo, reutiliza os 14 quadros do ataque do Boss Gigante de Gelo Ancião e surge aos pés do alvo; recarga de 12 s e custo de 18 de energia.

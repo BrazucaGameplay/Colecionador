@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="ice-bg" cx="35%" cy="25%" r="85%">
+      <stop offset="0" stop-color="#315f83"/>
+      <stop offset=".58" stop-color="#102b49"/>
+      <stop offset="1" stop-color="#071322"/>
+    </radialGradient>
+    <linearGradient id="crystal" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f4ffff"/>
+      <stop offset=".32" stop-color="#9cecff"/>
+      <stop offset=".68" stop-color="#3da9e0"/>
+      <stop offset="1" stop-color="#17609d"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#fff8d8"/>
+      <stop offset=".5" stop-color="#d9b66d"/>
+      <stop offset="1" stop-color="#805329"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <circle cx="64" cy="64" r="60" fill="#07111e" stroke="url(#edge)" stroke-width="3.5"/>
+  <circle cx="64" cy="64" r="54" fill="url(#ice-bg)" stroke="#78cce9" stroke-opacity=".55" stroke-width="1.5"/>
+  <path d="M64 12 73 27 64 38 55 27Z M116 64 101 73 90 64 101 55Z M64 116 55 101 64 90 73 101Z M12 64 27 55 38 64 27 73Z" fill="#bdefff" opacity=".7"/>
+  <g filter="url(#glow)">
+    <path d="M64 20 78 43 74 91 64 108 54 91 50 43Z" fill="url(#crystal)" stroke="#e4fbff" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M64 20 64 108 54 91 50 43Z" fill="#d9f8ff" opacity=".72"/>
+    <path d="M64 20 78 43 64 56 50 43Z" fill="#f4ffff" opacity=".9"/>
+    <path d="M50 43 64 56 54 91Z" fill="#4bb8e8" opacity=".82"/>
+    <path d="M78 43 64 56 74 91Z" fill="#1b78b7" opacity=".9"/>
+    <path d="M45 69 34 84 50 82 54 91Z" fill="#7ddfff" stroke="#d8f8ff" stroke-width="1.5"/>
+    <path d="M83 69 94 84 78 82 74 91Z" fill="#65c8ef" stroke="#d8f8ff" stroke-width="1.5"/>
+    <path d="M42 96 86 96 76 105 52 105Z" fill="#2e8fc3" stroke="#bcefff" stroke-width="1.5"/>
+  </g>
+  <path d="M28 103 39 98M100 103 89 98M32 34l8 5M96 34l-8 5" stroke="#e9fbff" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+</svg>

@@ -240,6 +240,7 @@ export const WAIFU_CATALOG = Object.freeze([
       description: 'Dano: 24 | Recarga: 12 s | Energia: 18',
       flavorDescription: 'Ergue um pilar de gelo sob os pés do inimigo, causando dano.',
       kind: 'single-target-damage', damage: 24, castMs: 800, cooldownMs: 12000, energyCost: 18,
+      iconAsset: 'assets/ui/abilities/thea-ice-pillar.svg',
       cost: Object.freeze({ energy: 18 }),
       targeting: Object.freeze({ type: 'current-target' }),
       effects: Object.freeze([Object.freeze({ type: 'thea-ice-pillar' })])

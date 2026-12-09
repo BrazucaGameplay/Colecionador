@@ -4,7 +4,7 @@ export default function theaIcePillar(context) {
   const castMs = Math.max(0, Number(ability?.castMs) || 800);
   const animation = services.vfx.playAt({
     animationKey: 'thea-ice-pillar', frameKey: 'thea-ice-pillar-003',
-    x: target.x, y: target.y, width: 220, height: 260, originX: 0.5, originY: 1, follow: target
+    x: target.x, y: target.y, width: 330, height: 390, originX: 0.5, originY: 1, follow: target
   });
   if (!animation) return false;
   services.scheduler.schedule({
