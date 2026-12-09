@@ -40,6 +40,8 @@ export const ISLAND_03_CONFIG = Object.freeze({
     Object.freeze({
       id: 'orc-island-03',
       speciesId: 'orc',
+      minLevel: 10,
+      maxLevel: 20,
       x: 1536,
       y: 1536 + ISLAND_03_VERTICAL_OFFSET,
       radius: 1000,

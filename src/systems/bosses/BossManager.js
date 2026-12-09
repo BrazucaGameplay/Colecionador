@@ -25,6 +25,9 @@ export default class BossManager extends MonsterManager {
     const zone = {
       id: encounter.id, speciesId: definition.id, x: spawnPoint.x, y: spawnPoint.y,
       radius: encounter.spawnRadius ?? 0, maxAlive: encounter.maxAlive ?? 1,
+      baseLevel: encounter.baseLevel ?? encounter.minLevel ?? definition.level ?? 1,
+      minLevel: encounter.minLevel ?? encounter.baseLevel ?? definition.level ?? 1,
+      maxLevel: encounter.maxLevel,
       respawnMs, retryMs: 2500, enabled: false
     };
     super(scene, {

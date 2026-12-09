@@ -1,3 +1,11 @@
+## 2.39.0 — implementa níveis dinâmicos de monstros e XP proporcional (09/12/2026)
+
+- Cada aparição recebe nível individual ao nascer, com faixa configurada por zona e ajuste de 25% baseado no nível atual do jogador.
+- Ilha 1 usa níveis 1–5; Ilha 3 usa 10–20; Ilha 4 começa no nível 20 e escala sem limite máximo. O Sentinela Caído da Ilha 2 começa no nível 15 e escala para cima.
+- Vida máxima, ataque e defesa crescem 5% por nível acima do nível 1; a recompensa de morte é calculada como XP-base da espécie multiplicado pelo nível efetivo.
+- XP de Boss passa pelo sistema de progressão. Valores-base ausentes permanecem zero; níveis dos Bosses das Ilhas 3 e 4 ficam pendentes de definição.
+- Incrementa a versão MINOR: 2.38.4 → 2.39.0.
+
 ## 2.38.4 — unifica a estrutura de efeitos das habilidades (09/12/2026)
 
 - Corrige o registro e a remoção de múltiplos modificadores de dano por passiva, sem duplicação ao reconciliar equipamento.

@@ -2,7 +2,7 @@
  * Estado lógico puro de um monstro. Não importa Phaser, física, input ou arte.
  */
 export default class Monster {
-  constructor({ id, speciesId, x, y, definition, spawnZoneId }) {
+  constructor({ id, speciesId, x, y, definition, spawnZoneId, level = 1, stats = null, experienceReward = null }) {
     if (!id || !speciesId || !definition) {
       throw new TypeError('Monster exige id, speciesId e definition.');
     }
@@ -17,7 +17,11 @@ export default class Monster {
     this.x = x;
     this.y = y;
     // Mesmo contrato de atributos do Player, mas com estado próprio e valores-base 1.
-    const configuredStats = definition.stats && typeof definition.stats === 'object' ? definition.stats : {};
+    this.level = Math.max(1, Math.floor(Number(level) || 1));
+    this.experienceReward = Math.max(0, Math.floor(Number(experienceReward ?? (Number(definition.experience) || 0) * this.level) || 0));
+    const configuredStats = stats && typeof stats === 'object'
+      ? stats
+      : definition.stats && typeof definition.stats === 'object' ? definition.stats : {};
     const defaultStats = {
       attack: 1, defense: 1, penetration: 1, attackSpeed: 1,
       movementSpeed: 1, maxHealth: 1, maxEnergy: 1,

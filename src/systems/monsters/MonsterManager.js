@@ -39,7 +39,8 @@ export function getMonsterBehaviorMode(player, monster, previousMode = null) {
 
 export default class MonsterManager {
   constructor(scene, { navigation, player, depthManager, spawnZones,
-    definitions = MONSTER_DEFINITIONS, onKill = () => {}, factoryClass = MonsterFactory } = {}) {
+    definitions = MONSTER_DEFINITIONS, onKill = () => {}, factoryClass = MonsterFactory,
+    random = Math.random } = {}) {
     if (!scene || !navigation || !player || !Array.isArray(spawnZones)) {
       throw new TypeError('MonsterManager exige Scene, navegação, jogador e zonas.');
     }
@@ -50,7 +51,7 @@ export default class MonsterManager {
     this.onKill = onKill;
     this.combatEventPipeline = null;
     this.entries = new Map();
-    this.factory = new factoryClass(scene, { depthManager });
+    this.factory = new factoryClass(scene, { depthManager, random });
     this.destroyed = false;
 
     // Coleções estáveis: consultas de combate não alocam arrays/sets por frame.
@@ -73,7 +74,8 @@ export default class MonsterManager {
       createMonster: (definition, point, zone) => this.createMonster(definition, point, zone),
       getAliveCount: zoneId => this.countAliveInZone(zoneId),
       getPlayerPosition: () => this.player,
-      isOccupied: (point, radius, zoneId) => this.isOccupied(point, radius, zoneId)
+      isOccupied: (point, radius, zoneId) => this.isOccupied(point, radius, zoneId),
+      random
     });
     const initialNow = scene.time?.now || 0;
     this.spawner.update(initialNow);
@@ -81,7 +83,7 @@ export default class MonsterManager {
   }
 
   createMonster(definition, point, zone) {
-    const entry = this.factory.create(definition, point, zone);
+    const entry = this.factory.create(definition, point, zone, this.player?.level || 1);
     this.entries.set(entry.entity.id, entry);
     return entry;
   }
@@ -201,7 +203,7 @@ export default class MonsterManager {
     this.spawner.notifyDeath(entry.entity.spawnZoneId, now);
     this.onKill({
       monster: entry.entity,
-      experience: entry.entity.definition.experience,
+      experience: entry.entity.experienceReward,
       drops: entry.entity.definition.drops
     });
     return result;

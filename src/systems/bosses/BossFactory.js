@@ -3,7 +3,9 @@ import Monster from '../../entities/Monster.js';
 import MonsterFactory from '../monsters/MonsterFactory.js';
 import BossRenderer from '../../rendering/bosses/BossRenderer.js';
 export default class BossFactory extends MonsterFactory {
- constructor(scene, { depthManager } = {}) { super(scene, { depthManager }); }
+ constructor(scene, { depthManager, random = Math.random, levelResolver = null } = {}) {
+  super(scene, { depthManager, random, levelResolver });
+ }
  registerAnimations(definition) {
   for (const state of ['run','combat','death']) {
    const config = definition.animation?.states?.[state];
@@ -24,10 +26,14 @@ export default class BossFactory extends MonsterFactory {
    }
   }
  }
- create(definition, point, zone) {
+ create(definition, point, zone, playerLevel = 1) {
   this.registerAnimations(definition);
   const id = 'boss-' + definition.id + '-' + zone.id + '-' + (++this.sequence);
-  const entity = new Monster({ id, speciesId: definition.id, x: point.x, y: point.y, definition, spawnZoneId: zone.id });
+  const resolved = this.levelResolver.resolve(definition, zone, playerLevel);
+  const entity = new Monster({
+   id, speciesId: definition.id, x: point.x, y: point.y, definition, spawnZoneId: zone.id,
+   level: resolved.level, stats: resolved.stats, experienceReward: resolved.experience
+  });
   entity.isBoss = true;
   const renderer = this.rendererPool.pop()?.reset(entity, definition) || new BossRenderer(this.scene, entity, definition, this.depthManager);
   return { entity, renderer, zone, mode: 'dormant', removeAt: null, lastMoving: false };

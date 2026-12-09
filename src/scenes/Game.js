@@ -243,7 +243,8 @@ export default class Game extends Phaser.Scene {
       depthManager: this.depthManager,
       encounter: bossEncounter,
       definition: this.islandLoader.bossDefinitions[bossEncounter.bossId],
-      onKill: ({ monster } = {}) => {
+      onKill: ({ monster, experience = 0 } = {}) => {
+        this.progression.award(this.player, experience);
         for (const drop of rollBossDrops(monster?.definition?.id)) {
           if (drop.kind !== 'waifu-card') continue;
           const acquisition = {

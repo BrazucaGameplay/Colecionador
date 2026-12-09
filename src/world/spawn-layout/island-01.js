@@ -8,6 +8,8 @@ export const ISLAND_01_MONSTER_SPAWNS = Object.freeze([
   Object.freeze({
     id: 'slime-island',
     speciesId: 'slime',
+    minLevel: 1,
+    maxLevel: 5,
     x: 2048,
     y: 2048,
     radius: 2010,
@@ -22,6 +24,8 @@ export const ISLAND_01_MONSTER_SPAWNS = Object.freeze([
   Object.freeze({
     id: 'orc-island',
     speciesId: 'orc',
+    minLevel: 1,
+    maxLevel: 5,
     x: 2048,
     y: 2048,
     radius: 2010,
