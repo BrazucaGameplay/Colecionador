@@ -85,7 +85,7 @@ export const WAIFU_CATALOG = Object.freeze([
       cooldownMs: 15000,
       cost: Object.freeze({ energy: 0 }),
       targeting: Object.freeze({ type: 'self' }),
-      vfx: Object.freeze({ animationKey: 'ogra-healing-vfx', frameKey: 'ogra-healing-vfx-000', size: 96, alpha: 0.86, target: 'self' }),
+      vfx: Object.freeze({ animationKey: 'ogra-healing-vfx', frameKey: 'ogra-healing-vfx-000', size: 96, alpha: 0.86, target: 'self', followTarget: false }),
       effects: Object.freeze([Object.freeze({ type: 'heal-over-time', value: 10, intervalMs: 1000, durationMs: 3000 })])
     }),
     passiveAbilities: Object.freeze([
@@ -112,7 +112,7 @@ export const WAIFU_CATALOG = Object.freeze([
       intimacyDamagePerLevel: 2, cooldownMs: 12000,
       cost: Object.freeze({ energy: 25 }),
       targeting: Object.freeze({ type: 'current-target' }),
-      vfx: Object.freeze({ animationKey: 'azrathia-seismic-fist-impact', frameKey: 'azrathia-seismic-fist-impact-000', size: 450 }),
+      vfx: Object.freeze({ animationKey: 'azrathia-seismic-fist-impact', frameKey: 'azrathia-seismic-fist-impact-000', size: 450, followTarget: false }),
       effects: Object.freeze([Object.freeze({ type: 'delay', durationMs: 650, effects: Object.freeze([Object.freeze({ type: 'area', radius: 225, effects: Object.freeze([Object.freeze({ type: 'damage', target: 'area', value: 28 }), Object.freeze({ type: 'stun', target: 'area', durationMs: 1500 })]) })]) })])
     }),
     passiveAbilities: Object.freeze([
@@ -153,7 +153,7 @@ export const WAIFU_CATALOG = Object.freeze([
       intimacyDamagePerLevel: 1, cooldownMs: 12000,
       cost: Object.freeze({ energy: 12 }),
       targeting: Object.freeze({ type: 'current-target' }),
-      effects: Object.freeze([Object.freeze({ type: 'projectile', speed: 560, onHit: Object.freeze([Object.freeze({ type: 'damage-over-time', statusId: 'globina-poison', descriptionLabel: 'Veneno', value: 2, intervalMs: 1000, durationMs: 3000 }), Object.freeze({ type: 'damage', target: 'target', value: 8 })]) })])
+      effects: Object.freeze([Object.freeze({ type: 'projectile', speed: 560, onHit: Object.freeze([Object.freeze({ type: 'damage-over-time', statusId: 'globina-poison', descriptionLabel: 'Veneno', value: 2, intervalMs: 1000, durationMs: 3000 }), Object.freeze({ type: 'damage', target: 'target', value: 8, damageType: 'skill' })]) })])
     }),
     passiveAbilities: Object.freeze([
       Object.freeze({ id: 'globina-precisao-goblin', name: 'Precisão Goblin',
