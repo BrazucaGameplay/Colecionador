@@ -23,11 +23,11 @@ export const ISLAND_04_LAYOUT = Object.freeze([
   { id: 'island-04-snow-log-04', assetKey: 'island-04-snow-log', x: 3180, y: 4200, targetHeight: 380, collision: ellipse(-24, 110, 56) },
   { id: 'island-04-snow-log-05', assetKey: 'island-04-snow-log', x: 4500, y: 5700, targetHeight: 420, collision: ellipse(-24, 120, 60) },
 
-  { id: 'island-04-dry-bush-01', assetKey: 'island-04-dry-bush', x: 920, y: 5100, targetHeight: 290, collision: ellipse(-14, 52, 28) },
-  { id: 'island-04-dry-bush-02', assetKey: 'island-04-dry-bush', x: 5100, y: 5400, targetHeight: 310, collision: ellipse(-15, 56, 30) },
-  { id: 'island-04-dry-bush-03', assetKey: 'island-04-dry-bush', x: 3510, y: 7470, targetHeight: 280, collision: ellipse(-14, 50, 27) },
-  { id: 'island-04-dry-bush-04', assetKey: 'island-04-dry-bush', x: 2500, y: 5000, targetHeight: 290, collision: ellipse(-14, 52, 28) },
-  { id: 'island-04-dry-bush-05', assetKey: 'island-04-dry-bush', x: 4800, y: 7100, targetHeight: 310, collision: ellipse(-15, 56, 30) },
+  { id: 'island-04-dry-bush-01', assetKey: 'island-04-dry-bush', x: 920, y: 5100, targetHeight: 290, collision: ellipse(-28, 82, 50) },
+  { id: 'island-04-dry-bush-02', assetKey: 'island-04-dry-bush', x: 5100, y: 5400, targetHeight: 310, collision: ellipse(-30, 88, 56) },
+  { id: 'island-04-dry-bush-03', assetKey: 'island-04-dry-bush', x: 3510, y: 7470, targetHeight: 280, collision: ellipse(-28, 80, 48) },
+  { id: 'island-04-dry-bush-04', assetKey: 'island-04-dry-bush', x: 2500, y: 5000, targetHeight: 290, collision: ellipse(-28, 82, 50) },
+  { id: 'island-04-dry-bush-05', assetKey: 'island-04-dry-bush', x: 4800, y: 7100, targetHeight: 310, collision: ellipse(-30, 88, 56) },
 
   { id: 'island-04-snow-rock-01', assetKey: 'island-04-snow-rock', x: 1790, y: 5790, targetHeight: 330, collision: ellipse(-16, 86, 60) },
   { id: 'island-04-snow-rock-02', assetKey: 'island-04-snow-rock', x: 4170, y: 5000, targetHeight: 360, collision: ellipse(-16, 92, 64) },

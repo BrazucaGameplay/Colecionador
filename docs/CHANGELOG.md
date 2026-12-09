@@ -1,3 +1,11 @@
+## 2.35.132 — impede o jogador de atravessar os arbustos da Ilha Glacial (08/12/2026)
+
+- Amplia as áreas físicas dos cinco arbustos secos para cobrir melhor sua base visual.
+- Aumenta o raio de ocupação do jogador de 10 para 24 unidades, aplicando a mesma margem no caminho calculado e no deslocamento por quadro.
+- Mantém os poços de gelo sem colisão e caminháveis.
+- Atualiza a versão do layout da Ilha Glacial para invalidar o cache de navegação anterior.
+- Incrementa a versão PATCH: 2.35.131 → 2.35.132.
+
 ## 2.35.131 — corrige as colisões das estruturas da Ilha Glacial (08/12/2026)
 
 - Amplia em 50% as áreas de bloqueio das estruturas já configuradas, para que o personagem não atravesse suas bases.
