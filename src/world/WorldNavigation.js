@@ -206,7 +206,7 @@ export default class WorldNavigation {
 
   addObstacle(x, y, radiusX, radiusY = radiusX) {
     this.walkabilityCache.clear();
-    const obstacle = { x, y, radiusX, radiusY };
+    const obstacle = { type: 'ellipse', x, y, radiusX, radiusY };
     this.blockers.push(obstacle);
     this.blockedGrid = null;
     this.maxObstacleRadiusX = Math.max(this.maxObstacleRadiusX, radiusX);

@@ -55,7 +55,7 @@ export default class GameSystemsBootstrap {
     scene.movementEngine = new MovementEngine({
       navigation: scene.navigationService, intents: scene.movementIntents
     });
-    scene.movementEngine.registerActor(player, { id: 'player', radius: 24 });
+    scene.movementEngine.registerActor(player, { id: 'player', radius: 10 });
     const targetBuffer = [], attackerBuffer = [];
     const collectTargets = () => { targetBuffer.length = 0; for (const target of monsterManager.getAliveEntities()) targetBuffer.push(target); for (const target of bossManager?.getAliveEntities?.() || []) targetBuffer.push(target); return targetBuffer; };
     const collectAttackers = () => { attackerBuffer.length = 0; for (const entry of monsterManager.getCombatEntries()) attackerBuffer.push(entry); for (const entry of bossManager?.getCombatEntries?.() || []) attackerBuffer.push(entry); return attackerBuffer; };

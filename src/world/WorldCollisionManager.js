@@ -28,22 +28,24 @@ export default class WorldCollisionManager {
     const baseX = definition.x + (hasCompoundShapes ? (Number(collision.offsetX) || 0) : 0);
     const baseY = definition.y + (hasCompoundShapes ? (Number(collision.offsetY) || 0) : 0);
     const normalized = shapes.map((shape, index) => {
+      const type = shape.type || 'ellipse';
+      if (type !== 'ellipse' && type !== 'rectangle') throw new Error('Tipo de colisão desconhecido na estrutura: ' + definition.id + ' (' + index + ')');
       const x = baseX + (Number(shape.offsetX) || 0);
       const y = baseY + (Number(shape.offsetY) || 0);
-      if (shape.type === 'rectangle') {
+      if (type === 'rectangle') {
         const halfWidth = Number(shape.halfWidth);
         const halfHeight = Number(shape.halfHeight);
         if (!(halfWidth > 0) || !(halfHeight > 0)) {
           throw new Error('Colisão retangular inválida na estrutura: ' + definition.id + ' (' + index + ')');
         }
-        return { id: definition.id, type: 'rectangle', x, y, halfWidth, halfHeight };
+        return { id: definition.id, type, x, y, halfWidth, halfHeight };
       }
       const radiusX = Number(shape.radiusX);
       const radiusY = Number(shape.radiusY ?? shape.radiusX);
       if (!(radiusX > 0) || !(radiusY > 0)) {
         throw new Error('Colisão elíptica inválida na estrutura: ' + definition.id + ' (' + index + ')');
       }
-      return { id: definition.id, type: 'ellipse', x, y, radiusX, radiusY };
+      return { id: definition.id, type, x, y, radiusX, radiusY };
     });
 
     for (const shape of normalized) {

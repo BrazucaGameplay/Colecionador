@@ -1,3 +1,13 @@
+## 2.35.133 — corrige a geometria das colisões dos arbustos da Ilha Glacial (09/12/2026)
+
+- Substitui a colisão concentrada na base por uma elipse alinhada à área visual completa de cada arbusto, usando a altura real de exibição como referência.
+- Remove o multiplicador implícito de 1,5 das colisões da Ilha Glacial e declara explicitamente os raios finais das demais estruturas, preservando suas áreas físicas anteriores.
+- Torna o tipo elíptico explícito no registro dos obstáculos e rejeita tipos de colisão desconhecidos.
+- Remove o aumento global temporário do raio do jogador; a colisão passa a depender da geometria correta dos objetos.
+- Adiciona regressão que verifica o registro dos 24 obstáculos, a cobertura dos cinco arbustos e a ausência de colisão nos poços de gelo.
+- Atualiza a versão do layout da Ilha Glacial para invalidar o cache de navegação anterior.
+- Incrementa a versão PATCH: 2.35.132 → 2.35.133.
+
 ## 2.35.132 — impede o jogador de atravessar os arbustos da Ilha Glacial (08/12/2026)
 
 - Amplia as áreas físicas dos cinco arbustos secos para cobrir melhor sua base visual.
