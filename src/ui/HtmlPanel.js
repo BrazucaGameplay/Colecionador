@@ -464,57 +464,7 @@ export default class HtmlPanel {
         name: ability.name,
         description: ability.flavorDescription || ability.description
       });
-      if (ability.kind === 'area-mark' && Number.isFinite(ability.damagePerMark)) {
-        const perMark = scaleWaifuBaseValue(ability.damagePerMark, qualityId);
-        const maxMarks = Math.max(1, Number(ability.maxMarks) || 1);
-        activeSkill.append(element('div', 'html-game-ui__house-action-skill-value',
-          'Dano: ' + formatNumber(perMark) + ' por marca · até ' + maxMarks +
-          ' marcas (' + formatNumber(perMark * maxMarks) + ' no máximo)'));
-      } else {
-        if (Number.isFinite(ability.damage)) {
-          const base = scaleWaifuBaseValue(ability.damage, qualityId);
-          const scaled = getIntimacyScaledValue(base, ability.intimacyDamagePerLevel, intimacy.level);
-          const value = element('div', 'html-game-ui__house-action-skill-value');
-          value.append(element('span', 'html-game-ui__house-action-skill-label', 'Dano inicial: '),
-            element('span', 'html-game-ui__house-action-skill-base', formatNumber(scaled.base)));
-          if (scaled.bonus !== 0) value.append(
-            element('span', 'html-game-ui__house-action-skill-plus', ' '),
-            element('span', 'html-game-ui__house-action-skill-bonus', formatSigned(scaled.bonus)));
-          activeSkill.append(value);
-        }
-        if (Number.isFinite(ability.damagePerTick)) {
-          const tick = scaleWaifuBaseValue(ability.damagePerTick, qualityId);
-          const intervalMs = Math.max(1, Number(ability.tickIntervalMs) || 1000);
-          const rate = tick * 1000 / intervalMs;
-          const label = intervalMs === 1000
-            ? 'Dano contínuo: ' + formatNumber(rate) + '/s'
-            : 'Dano contínuo: ' + formatNumber(tick) + ' a cada ' + formatNumber(intervalMs / 1000) + ' s';
-          activeSkill.append(element('div', 'html-game-ui__house-action-skill-value', label));
-        }
-        if (Number.isFinite(ability.poisonDamagePerTick)) {
-          const tick = Number(ability.poisonDamagePerTick);
-          const intervalMs = Math.max(1, Number(ability.poisonIntervalMs) || 1000);
-          const rate = tick * 1000 / intervalMs;
-          const duration = Math.max(0, Number(ability.poisonDurationMs) || 0) / 1000;
-          const label = intervalMs === 1000
-            ? 'Veneno: ' + formatNumber(rate) + '/s por ' + formatNumber(duration) + ' s'
-            : 'Veneno: ' + formatNumber(tick) + ' a cada ' + formatNumber(intervalMs / 1000) +
-              ' s por ' + formatNumber(duration) + ' s';
-          activeSkill.append(element('div', 'html-game-ui__house-action-skill-value', label));
-        }
-        if (Number.isFinite(ability.healPerSecond)) {
-          const healing = scaleWaifuBaseValue(ability.healPerSecond, qualityId);
-          activeSkill.append(element('div', 'html-game-ui__house-action-skill-value',
-            'Cura: ' + formatNumber(healing) + '/s'));
-        }
-      }
-      const meta = [];
-      if (Number.isFinite(ability.radius)) meta.push('Área: raio ' + formatNumber(ability.radius));
-      if (Number.isFinite(ability.durationMs)) meta.push('Duração: ' + formatNumber(ability.durationMs / 1000) + ' s');
-      if (Number.isFinite(ability.cooldownMs)) meta.push('Recarga: ' + formatNumber(ability.cooldownMs / 1000) + ' s');
-      const energyCost = ability.cost?.energy ?? ability.energyCost;
-      if (Number.isFinite(energyCost)) meta.push('Energia: ' + formatNumber(energyCost));
-      if (meta.length) activeSkill.append(element('div', 'html-game-ui__house-action-skill-meta', meta.join(' · ')));
+      if (ability.description) activeSkill.append(element('div', 'html-game-ui__house-action-skill-meta', ability.description));
     }
     const describePassiveDescriptor = descriptor => {
       if (descriptor.type === 'damage-modifier' && Number.isFinite(descriptor.value)) {
