@@ -18,10 +18,16 @@ export default class AbilityRuntime {
     this.equippedInstances = new Set();
     this.destroyed = false;
     this.damageListener = event => {
-      if (event.source !== this.services.caster || !this.services.damagePipeline) return;
-      event.amount = this.services.damagePipeline.compute(event.amount, {
-        caster: this.services.caster, target: event.target
-      });
+      if (!this.services.damagePipeline) return;
+      if (event.source === this.services.caster) {
+        event.amount = this.services.damagePipeline.compute(event.amount, {
+          caster: this.services.caster, target: event.target, source: event.source, direction: 'outgoing'
+        });
+      } else if (event.target === this.services.caster) {
+        event.amount = this.services.damagePipeline.compute(event.amount, {
+          caster: this.services.caster, target: event.target, source: event.source, direction: 'incoming'
+        });
+      }
     };
     this.services.bus?.on?.(COMBAT_EVENTS.BEFORE_DAMAGE, this.damageListener, 'ability-runtime');
     this.reconcileEquipment();

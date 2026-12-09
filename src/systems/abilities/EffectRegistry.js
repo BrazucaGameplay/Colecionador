@@ -11,6 +11,7 @@ import orcaRegeneration from './effects/orca-regeneration.js';
 import azrathiaRupture from './effects/azrathia-rupture.js';
 import blueSlimeProjectile from './effects/blue-slime-projectile.js';
 import globinaPoisonDagger from './effects/globina-poison-dagger.js';
+import theaIcePillar from './effects/thea-ice-pillar.js';
 
 /** Registro de executores de efeitos declarativos. */
 export default class EffectRegistry {
@@ -30,6 +31,7 @@ export default class EffectRegistry {
     this.register('azrathia-rupture', azrathiaRupture);
     this.register('blue-slime-projectile', blueSlimeProjectile);
     this.register('globina-poison-dagger', globinaPoisonDagger);
+    this.register('thea-ice-pillar', theaIcePillar);
   }
 
   register(type, handler) {

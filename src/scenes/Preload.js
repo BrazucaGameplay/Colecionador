@@ -70,6 +70,9 @@ export default class Preload extends Phaser.Scene{
     const index=String(frame).padStart(3,'0');
     this.load.image('azrathia-seismic-fist-impact-'+index,import.meta.env.BASE_URL+'assets/effects/waifus/azrathia/seismic-fist-impact/frame_'+index+'.png?v=2.32.10');
    }
+   for (const frame of ['003','004','005','006','007','008','009','010','011','012','013','014','015','016']) {
+    this.load.image('thea-ice-pillar-' + frame, import.meta.env.BASE_URL + 'assets/bosses/gigante-de-gelo-anciao/skills/ataque-basico/frame_' + frame + '.png');
+   }
    for(let frame=0;frame<16;frame++){
     const index=String(frame).padStart(3,'0');
     this.load.image('ogra-healing-vfx-'+index,import.meta.env.BASE_URL+'assets/effects/waifus/ogra/regeneracao-ogrina/frame_'+index+'.png?v=2.32.11');

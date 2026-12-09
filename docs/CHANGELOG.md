@@ -1,3 +1,11 @@
+## 2.38.0 — integra as habilidades da Thea (09/12/2026)
+
+- Adiciona Pilar de Gelo: 24 de dano a um único alvo, reutiliza os 14 quadros do ataque do Boss Gigante de Gelo Ancião e surge aos pés do alvo; recarga de 12 s e custo de 18 de energia.
+- Adiciona Resistência Glacial: reduz em 3 o dano recebido de Lobo Invernal, Gigante de Gelo e Gigante de Gelo Ancião; o dano mínimo permanece em 1.
+- Adiciona Força Glacial (+4 de ataque) e Vitalidade Invernal (+50 de vida máxima).
+- Mantém a Thea como waifu Rara e preserva seu drop existente.
+- Incrementa a versão MINOR: 2.37.1 → 2.38.0.
+
 ## 2.37.1 — ajusta o texto das descrições de Yuki e Diana (09/12/2026)
 
 - Remove referências à protagonista e sugestões de história pregressa das descrições de Yuki e Diana.

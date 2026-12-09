@@ -232,11 +232,40 @@ export const WAIFU_CATALOG = Object.freeze([
     ])
   }),
   Object.freeze({
-    id: 'thea',
-    name: 'Thea',
-    displaySpeciesName: 'Thea',
-    rarity: 'Raro',
-    cardAsset: 'assets/cards/waifus/thea.webp'
+    id: 'thea', name: 'Thea', displaySpeciesName: 'Thea', rarity: 'Raro',
+    cardAsset: 'assets/cards/waifus/thea.webp',
+    description: 'Uma especialista em magia glacial, capaz de erguer pilares de gelo e resistir ao frio extremo.',
+    activeAbility: Object.freeze({
+      id: 'thea-pilar-de-gelo', name: 'Pilar de Gelo',
+      description: 'Dano: 24 | Recarga: 12 s | Energia: 18',
+      flavorDescription: 'Ergue um pilar de gelo sob os pés do inimigo, causando dano.',
+      kind: 'single-target-damage', damage: 24, castMs: 800, cooldownMs: 12000, energyCost: 18,
+      cost: Object.freeze({ energy: 18 }),
+      targeting: Object.freeze({ type: 'current-target' }),
+      effects: Object.freeze([Object.freeze({ type: 'thea-ice-pillar' })])
+    }),
+    passiveAbilities: Object.freeze([
+      Object.freeze({
+        id: 'thea-resistencia-glacial', name: 'Resistência Glacial',
+        description: 'Dano recebido de criaturas de gelo: -3',
+        flavorDescription: 'Reduz em 3 o dano recebido de criaturas de gelo.',
+        trigger: 'always',
+        modifiers: Object.freeze([Object.freeze({
+          type: 'damage-modifier', mode: 'flat', value: -3, direction: 'incoming', minimumDamage: 1,
+          condition: Object.freeze({ sourceSpeciesIds: Object.freeze(['lobo-invernal', 'ice-golem', 'gigante-de-gelo-anciao']) })
+        })])
+      }),
+      Object.freeze({
+        id: 'thea-forca-glacial', name: 'Força Glacial',
+        description: 'Ataque: +4', flavorDescription: 'A energia glacial aumenta o poder de ataque.',
+        effect: Object.freeze({ stat: 'attack', mode: 'flat', value: 4 })
+      }),
+      Object.freeze({
+        id: 'thea-vitalidade-invernal', name: 'Vitalidade Invernal',
+        description: 'Vida máxima: +50', flavorDescription: 'A resistência ao frio aumenta a vida máxima.',
+        effect: Object.freeze({ stat: 'maxHealth', mode: 'flat', value: 50 })
+      })
+    ])
   })
 
 ]);

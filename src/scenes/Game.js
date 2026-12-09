@@ -116,6 +116,12 @@ export default class Game extends Phaser.Scene {
       repeat: 0
     });
     this.anims.create({
+      key: 'thea-ice-pillar',
+      frames: ['003','004','005','006','007','008','009','010','011','012','013','014','015','016'].map(frame => ({ key: 'thea-ice-pillar-' + frame })),
+      frameRate: 12 * ANIMATION_SPEED_MULTIPLIER,
+      repeat: 0
+    });
+    this.anims.create({
       key: 'ogra-healing-vfx',
       frames: Array.from({ length: 16 }, (_, index) => ({ key: 'ogra-healing-vfx-' + String(index).padStart(3, '0') })),
       frameRate: 8 * ANIMATION_SPEED_MULTIPLIER,

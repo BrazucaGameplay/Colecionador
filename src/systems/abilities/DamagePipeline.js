@@ -28,6 +28,8 @@ export default class DamagePipeline {
     for (let index = 0; index < this.modifiers.length; index++) {
       const modifier = this.modifiers[index].modifier;
       const condition = modifier.condition;
+      if (modifier.direction && modifier.direction !== context.direction) continue;
+      if (condition?.sourceSpeciesIds && !condition.sourceSpeciesIds.includes(context.source?.speciesId)) continue;
       if (condition?.targetHasStatus && !this.status?.has(context.target, condition.targetHasStatus)) continue;
       if (condition?.selfHasStatus && !this.status?.has(context.caster, condition.selfHasStatus)) continue;
       let stacks = 1;
@@ -40,7 +42,15 @@ export default class DamagePipeline {
       if (modifier.mode === 'flat') flat += value;
       else if (modifier.mode === 'percent') percent += value;
     }
-    return Math.max(0, (Math.max(0, Number(baseDamage) || 0) * (1 + percent / 100)) + flat);
+    const result = (Math.max(0, Number(baseDamage) || 0) * (1 + percent / 100)) + flat;
+    const minimum = this.modifiers.reduce((value, entry) => {
+      const modifier = entry.modifier;
+      if (!Number.isFinite(modifier.minimumDamage) ||
+          (modifier.direction && modifier.direction !== context.direction) ||
+          (modifier.condition?.sourceSpeciesIds && !modifier.condition.sourceSpeciesIds.includes(context.source?.speciesId))) return value;
+      return Math.max(value, modifier.minimumDamage);
+    }, 0);
+    return Math.max(0, minimum, result);
   }
 
   destroy() {
