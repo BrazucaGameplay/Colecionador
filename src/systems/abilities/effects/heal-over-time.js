@@ -12,7 +12,7 @@ export default function healOverTime(context, params) {
   });
   const visual = ability?.vfx;
   if (visual?.animationKey && visual?.frameKey) {
-    services.vfx?.playAt({ ...visual, x: caster.x, y: caster.y, follow: caster });
+    services.vfx?.playAt({ ...visual, x: caster.x, y: caster.y, follow: visual.followTarget === false ? null : caster });
   }
   return true;
 }
