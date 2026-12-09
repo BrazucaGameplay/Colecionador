@@ -246,7 +246,7 @@ export const WAIFU_CATALOG = Object.freeze([
       cost: Object.freeze({ energy: 18 }),
       targeting: Object.freeze({ type: 'current-target' }),
       vfx: Object.freeze({ animationKey: 'thea-ice-pillar', frameKey: 'thea-ice-pillar-003', width: 330, height: 390, originX: 0.5, originY: 1 }),
-      effects: Object.freeze([Object.freeze({ type: 'delay', durationMs: 800, requireTargetAlive: true, effects: Object.freeze([Object.freeze({ type: 'damage', target: 'target', value: 24, multiplier: Object.freeze({ stat: 'skillPower' }) })]) })])
+      effects: Object.freeze([Object.freeze({ type: 'delay', durationMs: 800, requireTargetAlive: true, requireVfx: true, effects: Object.freeze([Object.freeze({ type: 'damage', target: 'target', value: 24, multiplier: Object.freeze({ stat: 'skillPower' }) })]) })])
     }),
     passiveAbilities: Object.freeze([
       Object.freeze({
@@ -284,6 +284,27 @@ function validateFiniteNonNegative(value) {
 }
 function validateEffectDescriptor(effect) {
   if (!effect || typeof effect !== 'object' || !REGISTERED_EFFECT_TYPES.has(effect.type)) return false;
+  const requiredNumbers = {
+    damage: ['value'], heal: ['value'], stun: ['durationMs'],
+    'damage-over-time': ['value','intervalMs','durationMs'],
+    'heal-over-time': ['value','intervalMs','durationMs'],
+    delay: ['durationMs'], area: ['radius'], projectile: ['speed']
+  };
+  for (const field of requiredNumbers[effect.type] || []) {
+    if (!Number.isFinite(effect[field]) || effect[field] < 0) return false;
+  }
+  if (['damage-over-time','heal-over-time','stun','apply-status'].includes(effect.type) &&
+      (!Number.isFinite(effect.durationMs) || effect.durationMs <= 0)) return false;
+  if (['damage-over-time','heal-over-time'].includes(effect.type) &&
+      (!Number.isFinite(effect.intervalMs) || effect.intervalMs <= 0)) return false;
+  if (effect.type === 'area' && (effect.radius <= 0 || !Array.isArray(effect.effects) || !effect.effects.length)) return false;
+  if (effect.type === 'delay' && (!Array.isArray(effect.effects) || !effect.effects.length)) return false;
+  if (effect.type === 'projectile' && (effect.speed <= 0 || !Array.isArray(effect.onHit) || !effect.onHit.length)) return false;
+  if (['damage','stun'].includes(effect.type) && !['target','area'].includes(effect.target)) return false;
+  if (effect.type === 'apply-status' &&
+      (typeof effect.status !== 'string' || !effect.status || !['self','target','area'].includes(effect.target))) return false;
+  if (effect.type === 'gain-energy' &&
+      (!Number.isFinite(effect.amount) && (!Number.isFinite(effect.ratioOfDamage) || !Number.isFinite(effect.maxPerHit)))) return false;
   for (const [key, value] of Object.entries(effect)) {
     if (NESTED_EFFECT_LISTS.has(key)) {
       if (!Array.isArray(value) || !value.every(validateEffectDescriptor)) return false;
@@ -298,7 +319,7 @@ export function validateWaifuDefinition(definition) {
     if (!ability.id || !ability.kind || !Number.isFinite(ability.cost?.energy) || ability.cost.energy < 0 ||
         !Number.isFinite(ability.cooldownMs) || ability.cooldownMs < 0 ||
         !['self','current-target','area-around-caster'].includes(ability.targeting?.type) ||
-        (ability.targeting.type === 'area-around-caster' && (!Number.isFinite(ability.targeting.radius) || ability.targeting.radius < 0)) ||
+        (ability.targeting.type === 'area-around-caster' && (!Number.isFinite(ability.targeting.radius) || ability.targeting.radius <= 0)) ||
         !Array.isArray(ability.effects) || !ability.effects.length ||
         !ability.effects.every(validateEffectDescriptor)) return false;
     for (const [key, value] of Object.entries(ability)) {
