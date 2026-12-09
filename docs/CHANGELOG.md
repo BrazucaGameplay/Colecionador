@@ -1,3 +1,10 @@
+## 2.37.1 — ajusta o texto das descrições de Yuki e Diana (09/12/2026)
+
+- Remove referências à protagonista e sugestões de história pregressa das descrições de Yuki e Diana.
+- Reescreve as descrições das habilidades e passivas para apresentar diretamente seus efeitos, sem narrador ou destinatário.
+- Mantém habilidades, valores, raridades, efeitos e balanceamento sem alteração.
+- Incrementa a versão PATCH: 2.37.0 → 2.37.1.
+
 ## 2.37.0 — integra as habilidades da Diana ao combate (09/12/2026)
 
 - Adiciona Golpe Esmagador: 20 de dano a um alvo, sem custo de energia e com recarga de 10 segundos.

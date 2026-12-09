@@ -166,12 +166,12 @@ export const WAIFU_CATALOG = Object.freeze([
     displaySpeciesName: 'Yuki',
     rarity: 'Comum',
     cardAsset: 'assets/cards/waifus/yuki.webp',
-    description: 'Uma loba das neves de instinto aguçado. Yuki enfraquece os inimigos com uma mordida gélida e fortalece a mobilidade e a resistência de quem a equipa.',
+    description: 'Uma loba das neves ágil e resistente, capaz de enfraquecer inimigos com ataques congelantes.',
     activeAbility: Object.freeze({
       id: 'yuki-mordida-congelante',
       name: 'Mordida Congelante',
       description: 'Dano: 12 | Lentidão: 25% por 2 s | Recarga: 10 s | Energia: 12',
-      flavorDescription: 'Yuki desfere uma mordida envolta em gelo, ferindo o alvo e reduzindo temporariamente sua velocidade.',
+      flavorDescription: 'Uma mordida envolta em gelo causa dano e reduz temporariamente a velocidade do alvo.',
       kind: 'single-target-control',
       damage: 12, cooldownMs: 10000, energyCost: 12,
       cost: Object.freeze({ energy: 12 }),
@@ -184,11 +184,11 @@ export const WAIFU_CATALOG = Object.freeze([
     passiveAbilities: Object.freeze([
       Object.freeze({ id: 'yuki-instinto-invernal', name: 'Instinto Invernal',
         description: 'Velocidade de movimento: +5%', valueDescription: 'Velocidade de movimento',
-        flavorDescription: 'O instinto da loba das neves aumenta a mobilidade da protagonista.',
+        flavorDescription: 'O instinto aguçado aumenta a velocidade de movimento.',
         effect: Object.freeze({ stat: 'movementSpeed', mode: 'percent', value: 5 }) }),
       Object.freeze({ id: 'yuki-pelagem-espessa', name: 'Pelagem Espessa',
         description: 'Defesa: +3', valueDescription: 'Defesa',
-        flavorDescription: 'A pelagem densa de Yuki reforça a defesa da protagonista.',
+        flavorDescription: 'A pelagem densa aumenta a defesa.',
         effect: Object.freeze({ stat: 'defense', mode: 'flat', value: 3 }) })
     ])
   }),
@@ -198,12 +198,12 @@ export const WAIFU_CATALOG = Object.freeze([
     displaySpeciesName: 'Diana',
     rarity: 'Incomum',
     cardAsset: 'assets/cards/waifus/diana.webp',
-    description: 'Uma guerreira de força colossal, marcada pelo poder do Gigante de Gelo que a protegeu.',
+    description: 'Uma guerreira de grande força e resistência, especializada em golpes pesados.',
     activeAbility: Object.freeze({
       id: 'diana-golpe-esmagador',
       name: 'Golpe Esmagador',
       description: 'Dano: 20 | Recarga: 10 s',
-      flavorDescription: 'Diana concentra sua força e desfere um golpe pesado contra um único inimigo.',
+      flavorDescription: 'Desfere um golpe pesado contra um único inimigo.',
       kind: 'single-target-damage',
       damage: 20,
       cooldownMs: 10000,
@@ -218,7 +218,7 @@ export const WAIFU_CATALOG = Object.freeze([
         name: 'Força Colossal',
         description: 'Ataque: +5',
         valueDescription: 'Ataque',
-        flavorDescription: 'A força herdada do gigante amplia o poder dos golpes da protagonista.',
+        flavorDescription: 'A força de Diana aumenta o poder de ataque.',
         effect: Object.freeze({ stat: 'attack', mode: 'flat', value: 5 })
       }),
       Object.freeze({
@@ -226,7 +226,7 @@ export const WAIFU_CATALOG = Object.freeze([
         name: 'Pele Resistente',
         description: 'Defesa: +4',
         valueDescription: 'Defesa',
-        flavorDescription: 'A resistência de Diana reforça a defesa da protagonista.',
+        flavorDescription: 'A resistência de Diana aumenta a defesa.',
         effect: Object.freeze({ stat: 'defense', mode: 'flat', value: 4 })
       })
     ])
