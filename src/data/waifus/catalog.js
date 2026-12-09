@@ -112,7 +112,7 @@ export const WAIFU_CATALOG = Object.freeze([
       cost: Object.freeze({ energy: 25 }),
       targeting: Object.freeze({ type: 'current-target' }),
       vfx: Object.freeze({ animationKey: 'azrathia-seismic-fist-impact', frameKey: 'azrathia-seismic-fist-impact-000', size: 450, followTarget: false }),
-      effects: Object.freeze([Object.freeze({ type: 'delay', durationMs: 650, effects: Object.freeze([Object.freeze({ type: 'area', radius: 225, effects: Object.freeze([Object.freeze({ type: 'damage', target: 'area', value: 28, multiplier: Object.freeze({ stat: 'skillPower' }) }), Object.freeze({ type: 'stun', target: 'area', durationMs: 1500 })]) })]) })])
+      effects: Object.freeze([Object.freeze({ type: 'delay', durationMs: 650, effects: Object.freeze([Object.freeze({ type: 'area', radius: 225, effects: Object.freeze([Object.freeze({ type: 'damage', target: 'area', value: 28, multiplier: Object.freeze({ stat: 'skillPower' }) }), Object.freeze({ type: 'stun', target: 'area', durationMs: 1500, metadata: Object.freeze({ sourceAbilityId: 'azrathia-seismic-rupture' }) })]) })]) })])
     }),
     passiveAbilities: Object.freeze([
       Object.freeze({ id: 'azrathia-sentinel-armor', name: 'Couraça do Sentinela',
