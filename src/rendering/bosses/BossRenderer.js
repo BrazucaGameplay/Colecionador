@@ -26,7 +26,10 @@ export default class BossRenderer {
     this.sprite.setOrigin(0.5, 0.92).setScale(scale).setFrame(definition.animation?.states?.idle?.frame ?? 0);
     this.frameBox = { width: width * scale, height: height * scale };
     const name = definition.bestiary?.name || definition.name;
-    const nameWithLevel = name + '  •  Nv. ' + Math.max(1, Math.floor(Number(boss.level) || 1));
+    const nameWithLevel = [
+      { text: name + '  •  ', style: { color: '#fff0cf' } },
+      { text: String(Math.max(1, Math.floor(Number(boss.level) || 1))), style: { color: '#ff2020' } }
+    ];
     if (!this.nameLabel) this.nameLabel = this.scene.add.text(boss.x, boss.y, nameWithLevel, {
       fontFamily: 'Georgia, serif', fontSize: '64px', fontStyle: 'bold', color: '#fff0cf', stroke: '#35100b', strokeThickness: 12, align: 'center'
     }).setOrigin(0.5, 1);

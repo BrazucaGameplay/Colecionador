@@ -1,3 +1,11 @@
+## 2.39.3 — ajusta a apresentação dos níveis no mapa (09/12/2026)
+
+- Remove o prefixo `Nv.` dos níveis de monstros e Bosses.
+- Mantém o tamanho atual do nível dos Bosses e aplica vermelho vivo somente ao número, preservando a cor do nome.
+- Duplica o tamanho do número dos monstros comuns de 24 px para 48 px e aplica vermelho vivo.
+- Não altera níveis, XP, atributos, spawn ou balanceamento.
+- Incrementa a versão PATCH: 2.39.2 → 2.39.3.
+
 ## 2.39.2 — exibe níveis de monstros e Bosses no mapa (09/12/2026)
 
 - Monstros exibem o nível acima do sprite, acompanhando o movimento e a visibilidade da câmera.

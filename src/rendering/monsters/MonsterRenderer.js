@@ -57,11 +57,11 @@ export default class MonsterRenderer {
     this.shadowEnabled = false;
     this.lastX = monster.x;
     this.lastY = monster.y;
-    const levelText = 'Nv. ' + Math.max(1, Math.floor(Number(monster.level) || 1));
+    const levelText = String(Math.max(1, Math.floor(Number(monster.level) || 1)));
     if (!this.levelLabel && this.scene.add?.text) {
       this.levelLabel = this.scene.add.text(monster.x, monster.y, levelText, {
-        fontFamily: 'Arial, sans-serif', fontSize: '24px', fontStyle: 'bold',
-        color: '#fff4d6', stroke: '#1b140e', strokeThickness: 5, align: 'center'
+        fontFamily: 'Arial, sans-serif', fontSize: '48px', fontStyle: 'bold',
+        color: '#ff2020', stroke: '#1b140e', strokeThickness: 6, align: 'center'
       }).setOrigin(0.5, 1);
     } else {
       this.levelLabel?.setText(levelText).setVisible(true);
