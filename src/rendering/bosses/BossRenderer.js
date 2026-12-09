@@ -1,4 +1,5 @@
 import { ANIMATION_SPEED_MULTIPLIER } from '../../core/config/animation.js';
+import { getVisibleSpriteTopY } from '../get-visible-sprite-top.js';
 function getDirection(actor) {
   const x = Number(actor.facing?.x) || 0, y = Number(actor.facing?.y) || 0;
   if (Math.abs(x) > Math.abs(y)) return x >= 0 ? 'east' : 'west';
@@ -46,12 +47,7 @@ export default class BossRenderer {
   }
   updateHudPosition(x, y) {
     if (!this.sprite || !this.frameBox) return;
-    const originY = Number.isFinite(this.sprite.originY) ? this.sprite.originY : 0.5;
-    const displayHeight = Number(this.sprite.displayHeight);
-    const spriteHeight = Number.isFinite(displayHeight) && displayHeight > 0
-      ? displayHeight
-      : this.frameBox.height;
-    const spriteTop = y - spriteHeight * originY;
+    const spriteTop = getVisibleSpriteTopY(this.sprite, y, this.frameBox.height, 0.5);
     this.nameLabel?.setPosition(x, spriteTop - BOSS_HUD_NAME_GAP);
     this.healthBar?.setPosition(x, spriteTop - BOSS_HUD_BAR_GAP);
   }
@@ -148,6 +144,7 @@ export default class BossRenderer {
       this.actionUntil = key === 'run' ? 0 : now + attackDuration;
       if (state === 'attack') this.playBasicAttackEffect(attackDuration, _target);
     }
+    this.updateHudPosition(this.boss.x, this.boss.y);
     this.sprite.setVisible(this.inView); this.nameLabel?.setVisible(this.inView); this.healthBar?.setVisible(this.inView);
     this.shadow?.setVisible(this.inView && this.shadowEnabled); return true;
   }

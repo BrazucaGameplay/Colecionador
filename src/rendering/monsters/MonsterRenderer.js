@@ -1,4 +1,5 @@
 import { ANIMATION_SPEED_MULTIPLIER } from '../../core/config/animation.js';
+import { getVisibleSpriteTopY } from '../get-visible-sprite-top.js';
 const MONSTER_LEVEL_LABEL_GAP = 12;
 const OCTANT_DIRECTIONS = Object.freeze([
   'east', 'southeast', 'south', 'southwest', 'west', 'northwest', 'north', 'northeast'
@@ -110,14 +111,10 @@ export default class MonsterRenderer {
 
   updateLevelLabelPosition(x, y) {
     if (!this.levelLabel || !this.monster) return;
-    const displayHeight = Number(this.sprite?.displayHeight);
-    const frameHeight = Number.isFinite(displayHeight) && displayHeight > 0
-      ? displayHeight
-      : this.frameBox?.height || 32;
-    const originY = Number.isFinite(this.sprite?.originY)
-      ? this.sprite.originY
-      : Number(this.definition?.visual?.originY ?? 0.92);
-    const spriteTop = y - frameHeight * originY;
+    const spriteTop = getVisibleSpriteTopY(
+      this.sprite, y, this.frameBox?.height || 32,
+      Number(this.definition?.visual?.originY ?? 0.92)
+    );
     this.levelLabel.setPosition(x, spriteTop - MONSTER_LEVEL_LABEL_GAP);
     this.depthManager?.apply(this.levelLabel, y, 'foreground');
   }
@@ -213,6 +210,7 @@ export default class MonsterRenderer {
     }
     this.currentPack = requested;
     this.applyFrameScale(requested);
+    this.updateLevelLabelPosition(this.monster.x, this.monster.y);
     this.currentState = state;
     this.currentDirection = direction;
     this.sprite.setVisible(this.inView);

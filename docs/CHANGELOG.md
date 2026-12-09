@@ -1,3 +1,12 @@
+## 2.39.6 — ancora níveis e HUD no limite visível dos sprites (09/12/2026)
+
+- Corrige a causa do espaçamento excessivo: os rótulos não usam mais o topo geométrico do quadro, que inclui áreas transparentes. A posição considera o primeiro pixel visível da arte.
+- O limite superior é calculado a partir dos quadros reais da textura, usando a menor margem transparente encontrada em toda a animação; assim, o texto não oscila entre frames.
+- A medição é armazenada em cache por textura e refeita quando o renderer troca de textura/direção.
+- Monstros mantêm fonte 48 px, cor creme e distância de 12 unidades após o limite visível. Bosses mantêm nome e nível vermelhos, com a barra de vida abaixo do texto e ambos próximos à arte.
+- Não altera escala, origem, colisão, XP, níveis, atributos, spawn ou balanceamento.
+- Incrementa a versão PATCH: 2.39.5 → 2.39.6.
+
 ## 2.39.5 — unifica o posicionamento e a identificação visual de monstros e Bosses (09/12/2026)
 
 - Monstros comuns mantêm o nível acima do sprite com tipografia de 48 px e cor creme; o espaçamento passa a ser uniforme em 12 unidades de mundo e calculado pela altura efetivamente renderizada do sprite e sua origem.
