@@ -199,7 +199,7 @@ export const MONSTER_DEFINITIONS = Object.freeze({
       movementSpeed: 1.1, maxHealth: 90, maxEnergy: 20,
       healthRegen: 0.2, energyRegen: 0
     }),
-    experience: 0,
+    experience: 120,
     drops: getMonsterDropTable('lobo-invernal'),
     collision: Object.freeze({ radius: 20 }),
     deathDurationMs: 600,
@@ -218,7 +218,7 @@ export const MONSTER_DEFINITIONS = Object.freeze({
       movementSpeed: 0.62, maxHealth: 600, maxEnergy: 30,
       healthRegen: 0.15, energyRegen: 0.1, tenacity: 5
     }),
-    experience: 0, drops: getMonsterDropTable('ice-golem'),
+    experience: 300, drops: getMonsterDropTable('ice-golem'),
     bestiary: Object.freeze({
       description: 'Um gigante colossal de gelo que avança lentamente e golpeia com força devastadora.',
       cardAsset: 'assets/cards/monsters/golem_de_gelo/gigante_de_gelo.webp'

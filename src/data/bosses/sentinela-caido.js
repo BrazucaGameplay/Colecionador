@@ -16,7 +16,7 @@ export const SENTINELA_CAIDO_BOSS = Object.freeze({
     description: 'Antigo guardião da Caverna de Musgo, na Cordilheira Nefasta. Seu Impacto Sísmico atordoa quem permanece em sua área de ataque; quando enfraquecido, entra em fúria.',
     cardAsset: 'assets/cards/bosses/sentinela_caido.jpg'
   }),
-  stats: freezeStats, collision: Object.freeze({ radius: 24 }), deathDurationMs: 650,
+  stats: freezeStats, experience: 300, collision: Object.freeze({ radius: 24 }), deathDurationMs: 650,
   behavior: Object.freeze({ kind: 'basic-melee', attacks: Object.freeze(['basic-attack']) }),
   abilities: Object.freeze([Object.freeze({
     id: 'seismic-stun', kind: 'area-stun', name: 'Impacto Sísmico',

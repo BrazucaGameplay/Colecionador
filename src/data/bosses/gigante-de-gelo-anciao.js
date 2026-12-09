@@ -5,7 +5,7 @@ const stats = Object.freeze({ attack: 35, defense: 25, penetration: 12, attackSp
 export const GIGANTE_DE_GELO_ANCIAO_BOSS = Object.freeze({
   id: 'gigante-de-gelo-anciao', category: 'boss', name: 'Gigante de Gelo Ancião', unique: true, speed: 200, attackRangeMeters: 8, visualScaleMultiplier: 2,
   bestiary: Object.freeze({ name: 'Gigante de Gelo Ancião', description: 'Um gigante ancestral que habita a Ilha Glacial.', cardAsset: 'assets/cards/bosses/gigante_de_gelo_anciao.webp' }),
-  stats, collision: Object.freeze({ radius: 48 }), deathDurationMs: 667,
+  stats, experience: 1200, collision: Object.freeze({ radius: 48 }), deathDurationMs: 667,
   behavior: Object.freeze({ kind: 'basic-melee', attacks: Object.freeze(['basic-attack']) }),
   basicAttack: Object.freeze({ id: 'basic-attack', kind: 'melee', animation: Object.freeze({
     key: 'boss-gigante-de-gelo-anciao-basic-attack',

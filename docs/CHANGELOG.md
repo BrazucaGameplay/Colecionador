@@ -1,3 +1,11 @@
+## 2.39.1 — preenche XP-base e níveis de todos os monstros e Bosses (09/12/2026)
+
+- Define XP-base para Lobo Invernal (120) e Gigante de Gelo (300), eliminando recompensas zeradas no catálogo de espécies.
+- Define XP-base para Sentinela Caído (300), Guardião do Pântano (700) e Gigante de Gelo Ancião (1.200).
+- Define níveis-base/mínimos dos encontros: Sentinela 15, Guardião 25 e Gigante Ancião 40; todos escalam acima da base conforme o jogador, sem teto artificial.
+- Mantém os XP-base existentes de Slime (25), Orc (45) e Goblin (45), e as faixas das zonas de spawn das ilhas.
+- Incrementa a versão PATCH: 2.39.0 → 2.39.1.
+
 ## 2.39.0 — implementa níveis dinâmicos de monstros e XP proporcional (09/12/2026)
 
 - Cada aparição recebe nível individual ao nascer, com faixa configurada por zona e ajuste de 25% baseado no nível atual do jogador.

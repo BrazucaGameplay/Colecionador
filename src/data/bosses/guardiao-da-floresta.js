@@ -12,7 +12,7 @@ const stats = Object.freeze({
 export const GUARDIAO_DA_FLORESTA_BOSS = Object.freeze({
   id: 'guardiao-da-floresta', category: 'boss', name: 'Guardião do Pântano', unique: true, speed: 200, attackRangeMeters: 20,
   bestiary: Object.freeze({ name: 'Guardião do Pântano', description: 'Um antigo protetor dos pântanos que vigia as terras alagadas e repele invasores com orbes de energia e forças naturais.' , cardAsset: 'assets/cards/bosses/guardião_do_pantano.webp' }),
-  stats, collision: Object.freeze({ radius: 24 }), deathDurationMs: 650,
+  stats, experience: 700, collision: Object.freeze({ radius: 24 }), deathDurationMs: 650,
   behavior: Object.freeze({ kind: 'basic-ranged', attacks: Object.freeze(['green-orb']) }),
   basicAttack: Object.freeze({ id: 'green-orb', kind: 'green-orb', range: 1500, chargeMs: 850, projectileSpeed: 700 }),
   abilities: Object.freeze([Object.freeze({ id: 'swamp-field', name: 'Campo do Pântano', bestiaryDescription: 'Invoca uma área de energia pantanosa que envolve os inimigos e os fere continuamente enquanto permanecerem em seu interior.', radius: 700, range: 1500, damagePerTick: 3, tickIntervalMs: 1000, durationMs: 8000, cooldownMs: 10000 })]),
