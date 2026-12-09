@@ -2,7 +2,7 @@ import CardGallery from './cards/CardGallery.js';
 import { createPanelFrame } from './frames/PanelFrame.js';
 import { STAT_UPGRADES } from '../entities/Player.js';
 import { DERIVED_STAT_LABELS, PLAYER_ATTRIBUTES } from '../data/player/PlayerAttributeConfig.js';
-import { WAIFU_CATALOG } from '../data/waifus/catalog.js';
+import { WAIFU_CATALOG, getIntimacyScaledValue } from '../data/waifus/catalog.js';
 import { scaleWaifuBaseValue } from '../data/waifus/classification.js';
 import { createWaifuCardArt } from '../rendering/cards/WaifuCardLayers.js';
 import { ITEM_CATALOG } from '../data/items/catalog.js';
