@@ -5,6 +5,12 @@
  */
 const ellipse = (offsetY, radiusX, radiusY) => Object.freeze({ type: 'ellipse', offsetY, radiusX, radiusY });
 
+const pineFootprintEllipse = targetHeight => ellipse(
+  -Math.round(targetHeight * 0.09),
+  Math.round(targetHeight * 0.42),
+  Math.round(targetHeight * 0.09)
+);
+
 const fullFootprintEllipse = targetHeight => Object.freeze({
   type: 'ellipse', offsetY: -targetHeight / 2,
   radiusX: targetHeight / 2, radiusY: targetHeight / 2
@@ -15,10 +21,10 @@ export const ISLAND_04_LAYOUT = Object.freeze([
   { id: 'island-04-fortress', assetKey: 'island-04-fortress', x: 3237, y: 2759, targetHeight: 820, collision: ellipse(-36, 308, 135) },
   { id: 'island-04-ice-hand', assetKey: 'island-04-ice-hand', x: 1227, y: 3370, targetHeight: 1300, collision: ellipse(-56, 375, 210) },
 
-  { id: 'island-04-snow-pine-01', assetKey: 'island-04-snow-pine', x: 2581, y: 4759, targetHeight: 660, collision: ellipse(-36, 102, 72) },
-  { id: 'island-04-snow-pine-02', assetKey: 'island-04-snow-pine', x: 5460, y: 3650, targetHeight: 700, collision: ellipse(-36, 108, 75) },
-  { id: 'island-04-snow-pine-03', assetKey: 'island-04-snow-pine', x: 4312, y: 6985, targetHeight: 640, collision: ellipse(-36, 99, 69) },
-  { id: 'island-04-snow-pine-04', assetKey: 'island-04-snow-pine', x: 1510, y: 7220, targetHeight: 720, collision: ellipse(-36, 108, 75) },
+  { id: 'island-04-snow-pine-01', assetKey: 'island-04-snow-pine', x: 2581, y: 4759, targetHeight: 660, collision: pineFootprintEllipse(660) },
+  { id: 'island-04-snow-pine-02', assetKey: 'island-04-snow-pine', x: 5460, y: 3650, targetHeight: 700, collision: pineFootprintEllipse(700) },
+  { id: 'island-04-snow-pine-03', assetKey: 'island-04-snow-pine', x: 4312, y: 6985, targetHeight: 640, collision: pineFootprintEllipse(640) },
+  { id: 'island-04-snow-pine-04', assetKey: 'island-04-snow-pine', x: 1510, y: 7220, targetHeight: 720, collision: pineFootprintEllipse(720) },
 
   { id: 'island-04-snow-log-01', assetKey: 'island-04-snow-log', x: 2338, y: 3031, targetHeight: 380, collision: ellipse(-24, 165, 84) },
   { id: 'island-04-snow-log-02', assetKey: 'island-04-snow-log', x: 3891, y: 8029, targetHeight: 420, collision: ellipse(-24, 180, 90) },

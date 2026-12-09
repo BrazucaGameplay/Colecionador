@@ -1,3 +1,10 @@
+## 2.35.134 — corrige a colisão dos pinheiros nevados da Ilha Glacial (09/12/2026)
+
+- Ajusta exclusivamente a geometria física dos quatro pinheiros nevados, dimensionando a elipse pela largura e profundidade da base visual do asset, em vez de usar a pequena área anterior.
+- Mantém âncoras, posições, alturas visuais, caminhos dos assets, arbustos, cristais, troncos, rochas, poços e demais estruturas sem alteração.
+- Atualiza a versão do layout da Ilha Glacial para invalidar o cache de navegação anterior.
+- Incrementa a versão PATCH: 2.35.133 → 2.35.134.
+
 ## 2.35.133 — corrige a geometria das colisões dos arbustos da Ilha Glacial (09/12/2026)
 
 - Substitui a colisão concentrada na base por uma elipse alinhada à área visual completa de cada arbusto, usando a altura real de exibição como referência.
