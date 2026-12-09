@@ -38,6 +38,7 @@ export default class MonsterRenderer {
     this.sprite = null;
     this.shadow = null;
     this.frameBox = null;
+    this.levelLabel = null;
     this.destroyed = false;
     this.projectiles = new Set();
     this.reset(monster, definition);
@@ -56,6 +57,15 @@ export default class MonsterRenderer {
     this.shadowEnabled = false;
     this.lastX = monster.x;
     this.lastY = monster.y;
+    const levelText = 'Nv. ' + Math.max(1, Math.floor(Number(monster.level) || 1));
+    if (!this.levelLabel && this.scene.add?.text) {
+      this.levelLabel = this.scene.add.text(monster.x, monster.y, levelText, {
+        fontFamily: 'Arial, sans-serif', fontSize: '24px', fontStyle: 'bold',
+        color: '#fff4d6', stroke: '#1b140e', strokeThickness: 5, align: 'center'
+      }).setOrigin(0.5, 1);
+    } else {
+      this.levelLabel?.setText(levelText).setVisible(true);
+    }
     const visual = definition.visual;
     const idle = visual?.enabled ? visual.animations?.idle : null;
     const idleDirection = idle?.directionFiles
@@ -92,7 +102,20 @@ export default class MonsterRenderer {
       this.shadow.setPosition(monster.x, monster.y - 2).setVisible(false);
       this.depthManager?.apply(this.shadow, monster.y, 'shadow');
     }
+    this.levelLabel?.setVisible(this.inView);
+    this.updateLevelLabelPosition(monster.x, monster.y);
     return this;
+  }
+
+  updateLevelLabelPosition(x, y) {
+    if (!this.levelLabel || !this.monster) return;
+    const frameHeight = this.frameBox?.height || 32;
+    const originY = Number.isFinite(this.sprite?.originY)
+      ? this.sprite.originY
+      : Number(this.definition?.visual?.originY ?? 0.92);
+    const spriteTop = y - frameHeight * originY;
+    this.levelLabel.setPosition(x, spriteTop - 8);
+    this.depthManager?.apply(this.levelLabel, y, 'foreground');
   }
 
   applyFrameScale(pack = this.currentPack) {
@@ -117,6 +140,7 @@ export default class MonsterRenderer {
     if (this.inView === next) return;
     this.inView = next;
     this.sprite?.setVisible(next);
+    this.levelLabel?.setVisible(next);
     this.shadow?.setVisible(next && this.shadowEnabled);
   }
 
@@ -188,6 +212,7 @@ export default class MonsterRenderer {
     this.currentState = state;
     this.currentDirection = direction;
     this.sprite.setVisible(this.inView);
+    this.levelLabel?.setVisible(this.inView);
     this.shadow?.setVisible(this.inView && this.shadowEnabled && state !== 'death');
 
     if (state === 'attack') {
@@ -262,6 +287,7 @@ export default class MonsterRenderer {
     this.lastX = x;
     this.lastY = y;
     this.sprite?.setPosition(x, y);
+    this.updateLevelLabelPosition(x, y);
     this.shadow?.setPosition(x, y - 2);
     if (this.shadow) this.depthManager?.apply(this.shadow, y, 'shadow');
     if (this.sprite) this.depthManager?.apply(this.sprite, y, 'actor');
@@ -298,6 +324,7 @@ export default class MonsterRenderer {
     this.inView = false;
     this.shadowEnabled = false;
     this.sprite?.setVisible(false);
+    this.levelLabel?.setVisible(false);
     this.shadow?.setVisible(false);
     this.monster = null;
     this.definition = null;
@@ -310,8 +337,10 @@ export default class MonsterRenderer {
     this.clearProjectiles();
     this.destroyed = true;
     this.sprite?.destroy();
+    this.levelLabel?.destroy();
     this.shadow?.destroy();
     this.sprite = null;
+    this.levelLabel = null;
     this.shadow = null;
     this.frameBox = null;
     this.baseScale = null;

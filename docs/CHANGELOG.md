@@ -1,3 +1,10 @@
+## 2.39.2 — exibe níveis de monstros e Bosses no mapa (09/12/2026)
+
+- Monstros exibem o nível acima do sprite, acompanhando o movimento e a visibilidade da câmera.
+- Bosses exibem o nível ao lado do nome já existente, mantendo a barra de vida e o posicionamento do HUD.
+- Rótulos acompanham o ciclo de vida e o reaproveitamento dos renderizadores; nenhuma regra de XP, nível, atributos, spawn ou balanceamento foi alterada.
+- Incrementa a versão PATCH: 2.39.1 → 2.39.2.
+
 ## 2.39.1 — preenche XP-base e níveis de todos os monstros e Bosses (09/12/2026)
 
 - Define XP-base para Lobo Invernal (120) e Gigante de Gelo (300), eliminando recompensas zeradas no catálogo de espécies.
