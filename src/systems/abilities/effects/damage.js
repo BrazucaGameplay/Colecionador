@@ -11,6 +11,7 @@ export default function damage(context, params) {
     }
     amount = stat * ratio;
   }
+  if (params.multiplier?.stat) amount *= Number(context.caster?.stats?.[params.multiplier.stat]) || 1;
   const targets = params.target === 'area' ? context.targets : [context.target];
   for (let index = 0; index < targets.length; index++) {
     const target = targets[index];
