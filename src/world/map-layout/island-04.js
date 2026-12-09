@@ -6,9 +6,9 @@
 const ellipse = (offsetY, radiusX, radiusY) => Object.freeze({ type: 'ellipse', offsetY, radiusX, radiusY });
 
 const pineFootprintEllipse = targetHeight => ellipse(
-  -Math.round(targetHeight * 0.09),
-  Math.round(targetHeight * 0.42),
-  Math.round(targetHeight * 0.09)
+  -Math.round(targetHeight * 0.42),
+  Math.round(targetHeight * 0.48),
+  Math.round(targetHeight * 0.42)
 );
 
 const fullFootprintEllipse = targetHeight => Object.freeze({

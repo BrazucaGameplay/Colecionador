@@ -1,3 +1,10 @@
+## 2.35.135 — amplia a colisão física dos pinheiros nevados (09/12/2026)
+
+- Amplia a área bloqueada dos quatro pinheiros para cobrir a maior parte da projeção visual: a elipse passa a ocupar 96% da altura visual em largura e 84% em altura, ancorada na base.
+- Mantém posições, escala, assets, colisões dos demais objetos e poços caminháveis sem alteração.
+- Atualiza a versão do layout para invalidar o cache de navegação.
+- Incrementa a versão PATCH: 2.35.134 → 2.35.135.
+
 ## 2.35.134 — corrige a colisão dos pinheiros nevados da Ilha Glacial (09/12/2026)
 
 - Ajusta exclusivamente a geometria física dos quatro pinheiros nevados, dimensionando a elipse pela largura e profundidade da base visual do asset, em vez de usar a pequena área anterior.
