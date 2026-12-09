@@ -100,7 +100,7 @@ export default class GameSystemsBootstrap {
           apply: (target, amount, context) => {
             const manager = target?.isBoss ? bossManager : monsterManager;
             if (!manager || !target?.id) return false;
-            return manager.damage(target.id, amount, context.now, context.caster?.stats?.penetration, context.damageType ?? 'skill') !== false;
+            return manager.damage(target.id, amount, context.now, context.caster?.stats?.penetration, context.damageType) !== false;
           }
         },
         executeEffects: (context, effects) => scene.effectRegistry.executeAll(context, effects),
