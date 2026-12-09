@@ -174,7 +174,7 @@ export default class MonsterManager {
 
   setCombatEventPipeline(pipeline) { this.combatEventPipeline = pipeline || null; }
 
-  damage(id, amount = 1, now = this.scene.time.now, penetration = 0, { allowDormant = false } = {}) {
+  damage(id, amount = 1, now = this.scene.time.now, penetration = 0) {
     const entry = this.entries.get(id);
     // A atividade da IA controla movimento e seleção de alvos, não a resistência
     // da entidade. Um alvo válido pode receber dano durante a transição para dormant.

@@ -1,3 +1,10 @@
+## 2.38.2 — corrige caracterização das habilidades e remove parâmetro obsoleto (09/12/2026)
+
+- Atualiza a caracterização das habilidades para as oito waifus cadastradas, incluindo Yuki, Diana e Thea.
+- Remove `allowDormant`, parâmetro sem efeito, do encaminhamento de dano e da assinatura do MonsterManager.
+- Preserva os cálculos de dano, os parâmetros de habilidades e o comportamento de monstros fora da simulação ativa.
+- Incrementa a versão PATCH: 2.38.1 → 2.38.2.
+
 ## 2.38.1 — amplia o Pilar de Gelo e adiciona seu ícone (09/12/2026)
 
 - Aumenta em 50% a largura e a altura da animação do Pilar de Gelo: 330 × 390 unidades.

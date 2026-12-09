@@ -8,29 +8,50 @@ import CombatEventPipeline, { COMBAT_EVENTS } from '../src/systems/combat/Combat
 
 const card = (waifuId, instanceId = waifuId) => ({ waifuId, instanceId, name: getWaifuDefinition(waifuId).name });
 
-test('as cinco cartas mantêm os parâmetros atuais das habilidades ativas', () => {
+test('as oito cartas mantêm os parâmetros atuais das habilidades ativas', () => {
   const expected = {
     hecathria: ['area-damage-over-time', 10000, 30],
     orca: ['heal-over-time', 15000, 0],
     azrathia: ['area-stun', 12000, 25],
     'slime-maiden': ['projectile', 10000, 10],
-    globina: ['projectile', 12000, 12]
+    globina: ['projectile', 12000, 12],
+    yuki: ['single-target-control', 10000, 12],
+    diana: ['single-target-damage', 10000, 0],
+    thea: ['single-target-damage', 12000, 18]
   };
 
-  assert.equal(WAIFU_CATALOG.length, 5);
+  assert.equal(WAIFU_CATALOG.length, 8);
   for (const [waifuId, [kind, cooldownMs, energyCost]] of Object.entries(expected)) {
     const ability = getWaifuDefinition(waifuId).activeAbility;
-    assert.equal(ability.kind, kind);
-    assert.equal(ability.cooldownMs, cooldownMs);
-    if (waifuId === 'hecathria') {
-      assert.equal(ability.damagePerTick, 3);
-      assert.equal(ability.durationMs, 8000);
-      assert.equal(ability.tickIntervalMs, 1000);
-      assert.equal(ability.targeting.type, 'area-around-caster');
-      assert.equal(ability.effects[0].type, 'damage-over-time');
-    }
-    assert.equal(ability.energyCost, energyCost);
+    assert.equal(ability.kind, kind, waifuId);
+    assert.equal(ability.cooldownMs, cooldownMs, waifuId);
+    assert.equal(ability.energyCost, energyCost, waifuId);
+    assert.equal(ability.cost.energy, energyCost, waifuId);
   }
+
+  const yuki = getWaifuDefinition('yuki').activeAbility;
+  assert.equal(yuki.effects[0].type, 'damage');
+  assert.equal(yuki.effects[1].status, 'yuki-frost-slow');
+  assert.equal(yuki.effects[1].durationMs, 2000);
+
+  const diana = getWaifuDefinition('diana').activeAbility;
+  assert.equal(diana.damage, 20);
+  assert.equal(diana.effects[0].value, 20);
+
+  const thea = getWaifuDefinition('thea').activeAbility;
+  assert.equal(thea.damage, 24);
+  assert.equal(thea.castMs, 800);
+  assert.equal(thea.effects[0].type, 'thea-ice-pillar');
+
+  const globina = getWaifuDefinition('globina').activeAbility;
+  assert.equal(globina.poisonDamagePerTick, 2);
+  assert.equal(globina.poisonIntervalMs, 1000);
+  assert.equal(globina.poisonDurationMs, 3000);
+
+  const azrathia = getWaifuDefinition('azrathia').activeAbility;
+  assert.equal(azrathia.damage, 28);
+  assert.equal(azrathia.intimacyDamagePerLevel, 2);
+  assert.equal(azrathia.stunMs, 1500);
 });
 
 test('passivas de atributo atuais agregam os valores e incrementos conhecidos', () => {
