@@ -10,7 +10,8 @@ export default function applyStatus(context, params) {
     if (!entity || entity.alive === false) continue;
     status.apply(entity, params.status, {
       now: context.now, sourceId: context.sourceId, durationMs: params.durationMs,
-      maxStacks: params.maxStacks, stacks: params.stacks, stackRule: params.stackOn || (params.refresh ? 'refresh' : undefined)
+      maxStacks: params.maxStacks, stacks: params.stacks, stackRule: params.stackOn || (params.refresh ? 'refresh' : undefined),
+      metadata: params.metadata, control: params.control
     });
   }
   return true;

@@ -165,7 +165,32 @@ export const WAIFU_CATALOG = Object.freeze([
     name: 'Yuki',
     displaySpeciesName: 'Yuki',
     rarity: 'Comum',
-    cardAsset: 'assets/cards/waifus/yuki.webp'
+    cardAsset: 'assets/cards/waifus/yuki.webp',
+    description: 'Uma loba das neves de instinto aguçado. Yuki enfraquece os inimigos com uma mordida gélida e fortalece a mobilidade e a resistência de quem a equipa.',
+    activeAbility: Object.freeze({
+      id: 'yuki-mordida-congelante',
+      name: 'Mordida Congelante',
+      description: 'Dano: 12 | Lentidão: 25% por 2 s | Recarga: 10 s | Energia: 12',
+      flavorDescription: 'Yuki desfere uma mordida envolta em gelo, ferindo o alvo e reduzindo temporariamente sua velocidade.',
+      kind: 'single-target-control',
+      damage: 12, cooldownMs: 10000, energyCost: 12,
+      cost: Object.freeze({ energy: 12 }),
+      targeting: Object.freeze({ type: 'current-target' }),
+      effects: Object.freeze([
+        Object.freeze({ type: 'damage', target: 'target', value: 12 }),
+        Object.freeze({ type: 'apply-status', target: 'target', status: 'yuki-frost-slow', durationMs: 2000, control: true, metadata: Object.freeze({ speedMultiplier: 0.75 }) })
+      ])
+    }),
+    passiveAbilities: Object.freeze([
+      Object.freeze({ id: 'yuki-instinto-invernal', name: 'Instinto Invernal',
+        description: 'Velocidade de movimento: +5%', valueDescription: 'Velocidade de movimento',
+        flavorDescription: 'O instinto da loba das neves aumenta a mobilidade da protagonista.',
+        effect: Object.freeze({ stat: 'movementSpeed', mode: 'percent', value: 5 }) }),
+      Object.freeze({ id: 'yuki-pelagem-espessa', name: 'Pelagem Espessa',
+        description: 'Defesa: +3', valueDescription: 'Defesa',
+        flavorDescription: 'A pelagem densa de Yuki reforça a defesa da protagonista.',
+        effect: Object.freeze({ stat: 'defense', mode: 'flat', value: 3 }) })
+    ])
   }),
   Object.freeze({
     id: 'diana',

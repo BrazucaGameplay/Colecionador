@@ -91,6 +91,7 @@ Na interface, **Jaula** é o nome do painel de coleção; **Casa** é o painel s
 - Orca: Regeneração Orca (10 de vida/s por 3 s, 30 no total, recarga de 15 s), Regeneração Brutal (+1,5 regeneração de vida/s fora de combate) e Vitalidade Colossal (+150 vida máxima).
 - Azrathia: Ruptura Sísmica (28 dano, área de 3 m, atordoamento de 1,5 s, 25 energia e 12 s de recarga), Couraça do Sentinela (+8 defesa), Fúria Ancestral (+15% velocidade de ataque) e Resistência Colossal (+100 vida máxima). A habilidade escala +2 de dano por nível de intimidade; as passivas escalam conforme seus campos `intimacyPerLevel`.
 - Nenhum bônus passivo fictício ou alteração de balanceamento foi adicionado.
+- Yuki (Comum): Mordida Congelante (12 de dano, lentidão de 25% por 2 s, recarga de 10 s e custo de 12 de energia), Instinto Invernal (+5% velocidade de movimento) e Pelagem Espessa (+3 defesa). A lentidão usa o status de controle compartilhado e respeita tenacidade; valores iniciais sujeitos a rebalanceamento.
 - Outras cartas serão preenchidas no catálogo quando seus efeitos forem definidos.
 - Presentes, evolução de nível e balanceamento das passivas permanecem pendentes.
 - Slime e Orc possuem tabelas de drop implementadas; Orca é drop do Orc com chance de 20%, e Azrathia permanece como drop do Sentinela Caído.

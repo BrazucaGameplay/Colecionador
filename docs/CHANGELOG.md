@@ -1,3 +1,10 @@
+## 2.36.0 — integra as habilidades da Yuki ao combate (09/12/2026)
+
+- Adiciona Mordida Congelante: 12 de dano, redução de 25% da velocidade do alvo por 2 segundos, custo de 12 de energia e recarga de 10 segundos.
+- Adiciona Instinto Invernal (+5% de velocidade de movimento) e Pelagem Espessa (+3 de defesa), com escalonamento normal pela qualidade da carta.
+- Integra a lentidão ao sistema de status existente, respeitando resistência a controle e restaurando a velocidade ao expirar, ser substituída ou removida ao desequipar a carta.
+- Incrementa a versão MINOR: 2.35.136 → 2.36.0.
+
 ## 2.35.136 — integra Yuki, Diana e Thea ao catálogo e aos drops (09/12/2026)
 
 - Cadastra Yuki como Comum, Diana como Incomum e Thea como Raro, usando as três artes WebP já presentes em `public/assets/cards/waifus/`.

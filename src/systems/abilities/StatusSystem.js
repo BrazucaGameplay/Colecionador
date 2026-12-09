@@ -56,11 +56,13 @@ export default class StatusSystem {
       metadata: options.metadata || previous?.metadata || null, scheduleId: null
     };
     const onExpire = (_scheduled, reason) => {
-      if (entity.statusEffects?.get(storageId) !== status) return;
-      if (reason === 'expired') this.run(options.onExpire || definition.onExpire, {
-        entity, status, now: status.endsAt
-      });
-      entity.statusEffects.delete(storageId);
+      if (reason === 'expired') {
+        if (entity.statusEffects?.get(storageId) !== status) return;
+        this.run(options.onExpire || definition.onExpire, { entity, status, now: status.endsAt });
+      } else {
+        this.run(definition.onRemove, { entity, status, now });
+      }
+      if (entity.statusEffects?.get(storageId) === status) entity.statusEffects.delete(storageId);
       this.untrack(entity, storageId, status);
     };
     status.scheduleId = this.scheduler.schedule({

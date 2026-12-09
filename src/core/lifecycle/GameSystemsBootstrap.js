@@ -62,7 +62,25 @@ export default class GameSystemsBootstrap {
     scene.combatEventPipeline = new CombatEventPipeline();
     scene.effectScheduler = new EffectScheduler();
     scene.effectRuntime = new EffectRuntime({ pipeline: scene.combatEventPipeline, scheduler: scene.effectScheduler });
-    scene.statusSystem = new StatusSystem({ scheduler: scene.effectScheduler });
+    const restoreSlowedSpeed = (entity, status) => {
+      if (Number.isFinite(status.originalSpeed)) entity.speed = status.originalSpeed;
+    };
+    scene.statusSystem = new StatusSystem({
+      scheduler: scene.effectScheduler,
+      definitions: {
+        'yuki-frost-slow': {
+          control: true,
+          onApply: (entity, status) => {
+            const multiplier = Number(status.metadata?.speedMultiplier);
+            if (!Number.isFinite(entity.speed) || !Number.isFinite(multiplier) || multiplier <= 0) return;
+            status.originalSpeed = entity.speed;
+            entity.speed *= multiplier;
+          },
+          onExpire: restoreSlowedSpeed,
+          onRemove: restoreSlowedSpeed
+        }
+      }
+    });
     scene.damagePipeline = new DamagePipeline({ status: scene.statusSystem });
     scene.effectRegistry = new EffectRegistry();
     scene.abilityVfx = new SceneAbilityVfxAdapter(scene);
