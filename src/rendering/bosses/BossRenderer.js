@@ -9,7 +9,7 @@ const BOSS_HUD_NAME_GAP = 56, BOSS_HUD_BAR_GAP = 40;
 export default class BossRenderer {
   constructor(scene, boss, definition, depthManager) {
     this.scene = scene; this.depthManager = depthManager; this.sprite = null; this.shadow = null;
-    this.nameLabel = null; this.healthBar = null; this.frameBox = null; this.lastHealthRatio = null;
+    this.nameLabel = null; this.levelLabel = null; this.healthBar = null; this.frameBox = null; this.lastHealthRatio = null;
     this.attackEffectSprite = null; this.destroyed = false; this.reset(boss, definition);
   }
   reset(boss, definition) {
@@ -25,19 +25,23 @@ export default class BossRenderer {
     const scale = 6 * (68 / width) * (Number(this.definition.visualScaleMultiplier) || 1);
     this.sprite.setOrigin(0.5, 0.92).setScale(scale).setFrame(definition.animation?.states?.idle?.frame ?? 0);
     this.frameBox = { width: width * scale, height: height * scale };
-    const name = definition.bestiary?.name || definition.name;
-    const nameWithLevel = [
-      { text: name + '  •  ', style: { color: '#fff0cf' } },
-      { text: String(Math.max(1, Math.floor(Number(boss.level) || 1))), style: { color: '#ff2020' } }
-    ];
-    if (!this.nameLabel) this.nameLabel = this.scene.add.text(boss.x, boss.y, nameWithLevel, {
-      fontFamily: 'Georgia, serif', fontSize: '64px', fontStyle: 'bold', color: '#fff0cf', stroke: '#35100b', strokeThickness: 12, align: 'center'
-    }).setOrigin(0.5, 1);
-    else this.nameLabel.setText(nameWithLevel).setVisible(true);
+    const name = (definition.bestiary?.name || definition.name) + '  •  ';
+    const level = String(Math.max(1, Math.floor(Number(boss.level) || 1)));
+    const labelStyle = {
+      fontFamily: 'Georgia, serif', fontSize: '64px', fontStyle: 'bold',
+      color: '#fff0cf', stroke: '#35100b', strokeThickness: 12, align: 'left'
+    };
+    if (!this.nameLabel) this.nameLabel = this.scene.add.text(boss.x, boss.y, name, labelStyle).setOrigin(0, 1);
+    else this.nameLabel.setText(name).setVisible(true);
+    if (!this.levelLabel) this.levelLabel = this.scene.add.text(boss.x, boss.y, level, {
+      ...labelStyle, color: '#ff2020'
+    }).setOrigin(0, 1);
+    else this.levelLabel.setText(level).setVisible(true);
     this.healthBar = this.healthBar || this.scene.add.graphics();
     this.healthBar.setVisible(true);
     this.updateHudPosition(boss.x, boss.y);
-    this.depthManager?.apply(this.sprite, boss.y, 'actor'); this.depthManager?.apply(this.nameLabel, boss.y, 'foreground');
+    this.depthManager?.apply(this.sprite, boss.y, 'actor');
+    this.depthManager?.apply(this.nameLabel, boss.y, 'foreground'); this.depthManager?.apply(this.levelLabel, boss.y, 'foreground');
     this.depthManager?.apply(this.healthBar, boss.y, 'foreground');
     this.lastHealthRatio = null; this.updateHealthBar();
     if (this.shadow) this.shadow.setPosition(boss.x, boss.y - 2).setVisible(false);
@@ -47,7 +51,12 @@ export default class BossRenderer {
     if (!this.sprite || !this.frameBox) return;
     const originY = Number.isFinite(this.sprite.originY) ? this.sprite.originY : 0.5;
     const spriteTop = y - this.frameBox.height * originY;
-    this.nameLabel?.setPosition(x, spriteTop - BOSS_HUD_NAME_GAP);
+    const nameWidth = this.nameLabel?.width || 0;
+    const levelWidth = this.levelLabel?.width || 0;
+    const labelGap = 16;
+    const labelLeft = x - (nameWidth + labelGap + levelWidth) / 2;
+    this.nameLabel?.setPosition(labelLeft, spriteTop - BOSS_HUD_NAME_GAP);
+    this.levelLabel?.setPosition(labelLeft + nameWidth + labelGap, spriteTop - BOSS_HUD_NAME_GAP);
     this.healthBar?.setPosition(x, spriteTop - BOSS_HUD_BAR_GAP);
   }
   updateHealthBar() {
@@ -62,7 +71,7 @@ export default class BossRenderer {
   }
   setInView(visible) {
     if (this.destroyed) return; this.inView = Boolean(visible); this.sprite?.setVisible(this.inView);
-    this.nameLabel?.setVisible(this.inView); this.healthBar?.setVisible(this.inView);
+    this.nameLabel?.setVisible(this.inView); this.levelLabel?.setVisible(this.inView); this.healthBar?.setVisible(this.inView);
     this.attackEffectSprite?.setVisible(this.inView && this.attackEffectSprite.anims.isPlaying);
     this.shadow?.setVisible(this.inView && this.shadowEnabled);
   }
@@ -143,7 +152,7 @@ export default class BossRenderer {
       this.actionUntil = key === 'run' ? 0 : now + attackDuration;
       if (state === 'attack') this.playBasicAttackEffect(attackDuration, _target);
     }
-    this.sprite.setVisible(this.inView); this.nameLabel?.setVisible(this.inView); this.healthBar?.setVisible(this.inView);
+    this.sprite.setVisible(this.inView); this.nameLabel?.setVisible(this.inView); this.levelLabel?.setVisible(this.inView); this.healthBar?.setVisible(this.inView);
     this.shadow?.setVisible(this.inView && this.shadowEnabled); return true;
   }
   setTransform(x, y) {
@@ -154,6 +163,7 @@ export default class BossRenderer {
     if (this.shadow) this.depthManager?.apply(this.shadow, y, 'shadow');
     if (this.sprite) this.depthManager?.apply(this.sprite, y, 'actor');
     if (this.nameLabel) this.depthManager?.apply(this.nameLabel, y, 'foreground');
+    if (this.levelLabel) this.depthManager?.apply(this.levelLabel, y, 'foreground');
     if (this.healthBar) this.depthManager?.apply(this.healthBar, y, 'foreground');
   }
   update(now = 0) {
@@ -167,15 +177,15 @@ export default class BossRenderer {
   }
   release() {
     if (this.destroyed) return; this.sprite?.anims?.stop(); this.sprite?.setVisible(false);
-    this.nameLabel?.setVisible(false); this.healthBar?.setVisible(false); this.shadow?.setVisible(false);
+    this.nameLabel?.setVisible(false); this.levelLabel?.setVisible(false); this.healthBar?.setVisible(false); this.shadow?.setVisible(false);
     this.attackEffectSprite?.anims?.stop(); this.attackEffectSprite?.setVisible(false);
     this.currentState = null; this.currentAssetKey = null; this.actionUntil = 0; this.actionDurationMs = 0; this.inView = false;
     this.shadowEnabled = false; this.currentDirection = null; this.lastHealthRatio = null;
     this.boss = null; this.definition = null; this.frameBox = null;
   }
   destroy() {
-    if (this.destroyed) return; this.destroyed = true; this.sprite?.destroy(); this.nameLabel?.destroy();
-    this.healthBar?.destroy(); this.shadow?.destroy(); this.attackEffectSprite?.destroy(); this.attackEffectSprite = null; this.sprite = null; this.nameLabel = null;
+    if (this.destroyed) return; this.destroyed = true; this.sprite?.destroy(); this.nameLabel?.destroy(); this.levelLabel?.destroy();
+    this.healthBar?.destroy(); this.shadow?.destroy(); this.attackEffectSprite?.destroy(); this.attackEffectSprite = null; this.sprite = null; this.nameLabel = null; this.levelLabel = null;
     this.healthBar = null; this.shadow = null; this.frameBox = null; this.scene = null;
     this.boss = null; this.definition = null; this.depthManager = null;
   }

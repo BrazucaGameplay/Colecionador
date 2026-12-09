@@ -61,7 +61,7 @@ export default class MonsterRenderer {
     if (!this.levelLabel && this.scene.add?.text) {
       this.levelLabel = this.scene.add.text(monster.x, monster.y, levelText, {
         fontFamily: 'Arial, sans-serif', fontSize: '48px', fontStyle: 'bold',
-        color: '#ff2020', stroke: '#1b140e', strokeThickness: 6, align: 'center'
+        color: '#fff4d6', stroke: '#1b140e', strokeThickness: 5, align: 'center'
       }).setOrigin(0.5, 1);
     } else {
       this.levelLabel?.setText(levelText).setVisible(true);
@@ -114,7 +114,7 @@ export default class MonsterRenderer {
       ? this.sprite.originY
       : Number(this.definition?.visual?.originY ?? 0.92);
     const spriteTop = y - frameHeight * originY;
-    this.levelLabel.setPosition(x, spriteTop - 8);
+    this.levelLabel.setPosition(x, spriteTop - 2);
     this.depthManager?.apply(this.levelLabel, y, 'foreground');
   }
 

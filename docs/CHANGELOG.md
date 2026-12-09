@@ -1,3 +1,11 @@
+## 2.39.4 — corrige a apresentação dos níveis de monstros e Bosses (09/12/2026)
+
+- Monstros mantêm o número ampliado em 48 px, restauram a cor creme original e aproximam o rótulo do topo do sprite.
+- Bosses voltam a exibir nome, separador e nível em uma única linha visual; o nome mantém a cor original e somente o número do nível fica vermelho.
+- Separa os elementos de texto do Boss para aplicar cor apenas ao número sem converter objetos em texto literal.
+- Não altera níveis, XP, atributos, spawn ou balanceamento.
+- Incrementa a versão PATCH: 2.39.3 → 2.39.4.
+
 ## 2.39.3 — ajusta a apresentação dos níveis no mapa (09/12/2026)
 
 - Remove o prefixo `Nv.` dos níveis de monstros e Bosses.
