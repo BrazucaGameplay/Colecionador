@@ -47,8 +47,38 @@ export const MONSTER_DROP_TABLES = Object.freeze({
       ])
     })
   ]),
-  'ice-golem': Object.freeze([]),
-  'lobo-invernal': Object.freeze([]),
+  'ice-golem': Object.freeze([
+    Object.freeze({
+      id: 'ice-golem-diana-card',
+      kind: 'waifu-card',
+      waifuId: 'diana',
+      name: 'Diana',
+      chance: 0.20,
+      qualityWeights: Object.freeze([
+        Object.freeze({ quality: 'S', weight: 1 }),
+        Object.freeze({ quality: 'A', weight: 2 }),
+        Object.freeze({ quality: 'B', weight: 3 }),
+        Object.freeze({ quality: 'C', weight: 4 }),
+        Object.freeze({ quality: 'D', weight: 90 })
+      ])
+    })
+  ]),
+  'lobo-invernal': Object.freeze([
+    Object.freeze({
+      id: 'lobo-invernal-yuki-card',
+      kind: 'waifu-card',
+      waifuId: 'yuki',
+      name: 'Yuki',
+      chance: 0.20,
+      qualityWeights: Object.freeze([
+        Object.freeze({ quality: 'S', weight: 1 }),
+        Object.freeze({ quality: 'A', weight: 2 }),
+        Object.freeze({ quality: 'B', weight: 3 }),
+        Object.freeze({ quality: 'C', weight: 4 }),
+        Object.freeze({ quality: 'D', weight: 90 })
+      ])
+    })
+  ]),
   goblin: Object.freeze([
     Object.freeze({
       id: 'goblin-globina-card', kind: 'waifu-card', waifuId: 'globina',

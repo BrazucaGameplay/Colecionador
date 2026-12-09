@@ -11,6 +11,23 @@ const WAIFU_QUALITY_WEIGHTS = Object.freeze([
 ]);
 
 export const WAIFU_DROP_TABLES = Object.freeze({
+  'boss:gigante-de-gelo-anciao': Object.freeze([
+    Object.freeze({
+      id: 'gigante-de-gelo-anciao-thea-card',
+      kind: 'waifu-card',
+      waifuId: 'thea',
+      name: 'Thea',
+      chance: 0.20,
+      qualityWeights: Object.freeze([
+          Object.freeze({ quality: 'S', weight: 1 }),
+          Object.freeze({ quality: 'A', weight: 2 }),
+          Object.freeze({ quality: 'B', weight: 3 }),
+          Object.freeze({ quality: 'C', weight: 4 }),
+          Object.freeze({ quality: 'D', weight: 90 })
+        ])
+    })
+  ]),
+
   'boss:sentinela-caido': Object.freeze([
     Object.freeze({
       id: 'sentinela-caido-azrathia-card',

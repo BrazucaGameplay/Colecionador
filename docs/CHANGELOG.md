@@ -1,3 +1,11 @@
+## 2.35.136 — integra Yuki, Diana e Thea ao catálogo e aos drops (09/12/2026)
+
+- Cadastra Yuki como Comum, Diana como Incomum e Thea como Raro, usando as três artes WebP já presentes em `public/assets/cards/waifus/`.
+- Integra Yuki à tabela do Lobo Invernal, Diana à tabela do Gigante de Gelo e Thea à tabela do Boss Gigante de Gelo Ancião.
+- Aplica a chance padrão existente de 20% para cada carta; mantém o sorteio de qualidade individual já utilizado pelo sistema.
+- As três cartas passam a aparecer automaticamente na categoria Waifus do Bestiário por meio do catálogo compartilhado. Habilidades, passivas, funções e descrições não foram inventadas; serão definidas posteriormente.
+- Incrementa a versão PATCH: 2.35.135 → 2.35.136.
+
 ## 2.35.135 — amplia a colisão física dos pinheiros nevados (09/12/2026)
 
 - Amplia a área bloqueada dos quatro pinheiros para cobrir a maior parte da projeção visual: a elipse passa a ocupar 96% da altura visual em largura e 84% em altura, ancorada na base.

@@ -158,7 +158,30 @@ export const WAIFU_CATALOG = Object.freeze([
         description: 'Velocidade de movimento: +10%', flavorDescription: 'A leveza e a astúcia da Globina aumentam a velocidade de movimento da protagonista.',
         valueDescription: 'Velocidade de movimento', effect: Object.freeze({ stat: 'movementSpeed', mode: 'percent', value: 10, intimacyPerLevel: 0.5 }) })
     ])
+  }),
+
+  Object.freeze({
+    id: 'yuki',
+    name: 'Yuki',
+    displaySpeciesName: 'Yuki',
+    rarity: 'Comum',
+    cardAsset: 'assets/cards/waifus/yuki.webp'
+  }),
+  Object.freeze({
+    id: 'diana',
+    name: 'Diana',
+    displaySpeciesName: 'Diana',
+    rarity: 'Incomum',
+    cardAsset: 'assets/cards/waifus/diana.webp'
+  }),
+  Object.freeze({
+    id: 'thea',
+    name: 'Thea',
+    displaySpeciesName: 'Thea',
+    rarity: 'Raro',
+    cardAsset: 'assets/cards/waifus/thea.webp'
   })
+
 ]);
 const PASSIVE_STATS = new Set(['attack','defense','penetration','attackSpeed','movementSpeed','maxHealth','maxEnergy','healthRegen','energyRegen','tenacity']);
 export function validateWaifuDefinition(definition) {
