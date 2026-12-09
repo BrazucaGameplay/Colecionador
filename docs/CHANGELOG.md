@@ -1,3 +1,12 @@
+## 2.38.4 — unifica a estrutura de efeitos das habilidades (09/12/2026)
+
+- Corrige o registro e a remoção de múltiplos modificadores de dano por passiva, sem duplicação ao reconciliar equipamento.
+- Converte Azrathia, Slime, Globina, Orca e Thea para efeitos genéricos declarados no catálogo; remove executores específicos substituídos.
+- Centraliza o escalonamento por qualidade nos tipos de efeito e nas listas aninhadas. O veneno da Globina passa a escalar com a qualidade; é a única mudança intencional de comportamento.
+- Gera descrições operacionais pelo `DescriptionBuilder`, valida os efeitos no catálogo e no prebuild e move o registro das quatro animações para `SceneAbilityVfxAdapter`.
+- Encaminha `damageType` ao pipeline também para dano de monstros e Bosses; BossManager herda a assinatura de MonsterManager.
+- Incrementa a versão PATCH: 2.38.3 → 2.38.4. Testes foram ignorados conforme solicitação.
+
 ## 2.38.3 — corrige a documentação do sistema de habilidades e combate (09/12/2026)
 
 - Atualiza o estado do projeto para refletir as oito waifus e seus efeitos atuais.
