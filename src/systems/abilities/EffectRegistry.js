@@ -7,11 +7,14 @@ import damageModifier from './effects/damage-modifier.js';
 import applyStatus from './effects/apply-status.js';
 import projectile from './effects/projectile.js';
 import damageOverTime from './effects/damage-over-time.js';
-import orcaRegeneration from './effects/orca-regeneration.js';
-import azrathiaRupture from './effects/azrathia-rupture.js';
-import blueSlimeProjectile from './effects/blue-slime-projectile.js';
-import globinaPoisonDagger from './effects/globina-poison-dagger.js';
-import theaIcePillar from './effects/thea-ice-pillar.js';
+import area from './effects/area.js';
+import delay from './effects/delay.js';
+import healOverTime from './effects/heal-over-time.js';
+
+export const EFFECT_TYPES = Object.freeze([
+  'damage', 'heal', 'stun', 'gain-energy', 'modify-stat', 'damage-modifier',
+  'apply-status', 'projectile', 'damage-over-time', 'area', 'delay', 'heal-over-time'
+]);
 
 /** Registro de executores de efeitos declarativos. */
 export default class EffectRegistry {
@@ -27,12 +30,13 @@ export default class EffectRegistry {
     this.register('apply-status', applyStatus);
     this.register('projectile', projectile);
     this.register('damage-over-time', damageOverTime);
-    this.register('orca-regeneration', orcaRegeneration);
-    this.register('azrathia-rupture', azrathiaRupture);
-    this.register('blue-slime-projectile', blueSlimeProjectile);
-    this.register('globina-poison-dagger', globinaPoisonDagger);
-    this.register('thea-ice-pillar', theaIcePillar);
+    this.register('area', area);
+    this.register('delay', delay);
+    this.register('heal-over-time', healOverTime);
   }
+
+  static getRegisteredTypes() { return [...EFFECT_TYPES]; }
+  getRegisteredTypes() { return [...this.handlers.keys()]; }
 
   register(type, handler) {
     if (this.destroyed || typeof type !== 'string' || !type || typeof handler !== 'function') return false;
