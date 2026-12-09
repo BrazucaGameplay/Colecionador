@@ -14,7 +14,7 @@ export default function damage(context, params) {
   const targets = params.target === 'area' ? context.targets : [context.target];
   for (let index = 0; index < targets.length; index++) {
     const target = targets[index];
-    if (target?.alive && service.apply(target, amount, context) === false) return false;
+    if (target?.alive && service.apply(target, amount, { ...context, target, damageType: params.damageType ?? context.damageType }) === false) return false;
   }
   return true;
 }
