@@ -115,8 +115,8 @@ export default class AbilityRuntime {
     const baseDamage = getFirstDamageValue(scaled.effects);
     const level = Math.max(1, Math.floor(Number(this.getIntimacyLevel(card.instanceId, card)) || 1));
     const intimacyBonus = (Number(ability.intimacyDamagePerLevel) || 0) * (level - 1);
-    if (intimacyBonus > 0 && baseDamage !== null) {
-      scaled.effects = addIntimacyDamage(scaled.effects, intimacyBonus);
+    if (baseDamage !== null) {
+      if (intimacyBonus > 0) scaled.effects = addIntimacyDamage(scaled.effects, intimacyBonus);
       scaled.baseDamage = baseDamage;
       scaled.intimacyBonus = intimacyBonus;
       scaled.damage = baseDamage + intimacyBonus;
