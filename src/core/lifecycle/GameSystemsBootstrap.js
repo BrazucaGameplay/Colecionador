@@ -95,14 +95,15 @@ export default class GameSystemsBootstrap {
         bus: scene.combatEventPipeline,
         damagePipeline: scene.damagePipeline,
         damage: {
-          register: (sourceId, modifier) => scene.damagePipeline.register(sourceId, modifier),
+          register: (sourceId, modifier, modifierIndex) => scene.damagePipeline.register(sourceId, modifier, modifierIndex),
           unregister: sourceId => scene.damagePipeline.unregister(sourceId),
           apply: (target, amount, context) => {
             const manager = target?.isBoss ? bossManager : monsterManager;
             if (!manager || !target?.id) return false;
-            return manager.damage(target.id, amount, context.now, context.caster?.stats?.penetration) !== false;
+            return manager.damage(target.id, amount, context.now, context.caster?.stats?.penetration, context.damageType ?? 'skill') !== false;
           }
         },
+        executeEffects: (context, effects) => scene.effectRegistry.executeAll(context, effects),
         status: scene.statusSystem,
         scheduler: scene.effectScheduler,
         periodic: { apply: options => scene.effectRuntime.applyPeriodic(options) },
