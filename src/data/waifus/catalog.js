@@ -285,7 +285,7 @@ function validateFiniteNonNegative(value) {
 function validateEffectDescriptor(effect) {
   if (!effect || typeof effect !== 'object' || !REGISTERED_EFFECT_TYPES.has(effect.type)) return false;
   const requiredNumbers = {
-    damage: ['value'], heal: ['value'], stun: ['durationMs'],
+    damage: ['value'], heal: ['value'], stun: ['durationMs'], modify-stat: ['value'], 'damage-modifier': ['value'],
     'damage-over-time': ['value','intervalMs','durationMs'],
     'heal-over-time': ['value','intervalMs','durationMs'],
     delay: ['durationMs'], area: ['radius'], projectile: ['speed']
