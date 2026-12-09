@@ -6,18 +6,22 @@ export default class DamagePipeline {
     this.destroyed = false;
   }
 
-  register(sourceId, modifier) {
+  register(sourceId, modifier, modifierIndex = 0) {
     if (this.destroyed || !sourceId || !modifier || !Number.isFinite(modifier.value)) return false;
-    this.unregister(sourceId);
-    this.modifiers.push({ sourceId, modifier });
+    const modifierId = String(sourceId) + ':' + Math.max(0, Math.floor(Number(modifierIndex) || 0));
+    for (let index = this.modifiers.length - 1; index >= 0; index--) {
+      if (this.modifiers[index].sourceId === modifierId) this.modifiers.splice(index, 1);
+    }
+    this.modifiers.push({ sourceId: modifierId, modifier });
     return true;
   }
 
   unregister(sourceId) {
-    const prefix = String(sourceId || '') + ':';
+    const ownerId = String(sourceId || '');
+    const prefix = ownerId + ':';
     for (let index = this.modifiers.length - 1; index >= 0; index--) {
-      const owner = String(this.modifiers[index].sourceId);
-      if (owner === String(sourceId) || owner.startsWith(prefix)) this.modifiers.splice(index, 1);
+      const registeredId = String(this.modifiers[index].sourceId);
+      if (registeredId === ownerId || registeredId.startsWith(prefix)) this.modifiers.splice(index, 1);
     }
   }
 
