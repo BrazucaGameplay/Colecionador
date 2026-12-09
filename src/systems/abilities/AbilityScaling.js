@@ -6,7 +6,8 @@ export const EFFECT_SCALING_FIELDS = Object.freeze({
   heal: Object.freeze(['value']),
   'heal-over-time': Object.freeze(['value']),
   'damage-over-time': Object.freeze(['value']),
-  'gain-energy': Object.freeze(['amount'])
+  'gain-energy': Object.freeze(['amount']),
+  'damage-modifier': Object.freeze(['value'])
 });
 
 const NESTED_EFFECT_LISTS = Object.freeze(['effects', 'onHit', 'onTick', 'onExpire']);
