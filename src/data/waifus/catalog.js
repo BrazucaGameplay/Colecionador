@@ -108,7 +108,7 @@ export const WAIFU_CATALOG = Object.freeze([
       flavorDescription: 'Canaliza a força do Sentinela Caído no solo, liberando uma onda sísmica que fere e atordoa os inimigos próximos.',
       kind: 'area-stun',
       iconAsset: 'assets/ui/abilities/azrathia-seismic-impact.webp',
-      intimacyDamagePerLevel: 2, cooldownMs: 12000,
+      cooldownMs: 12000,
       cost: Object.freeze({ energy: 25 }),
       targeting: Object.freeze({ type: 'current-target' }),
       vfx: Object.freeze({ animationKey: 'azrathia-seismic-fist-impact', frameKey: 'azrathia-seismic-fist-impact-000', size: 450, followTarget: false }),
@@ -117,13 +117,13 @@ export const WAIFU_CATALOG = Object.freeze([
     passiveAbilities: Object.freeze([
       Object.freeze({ id: 'azrathia-sentinel-armor', name: 'Couraça do Sentinela',
         description: 'Defesa: +8', flavorDescription: 'A resistência do antigo guardião reforça a defesa de quem equipa Azrathia.',
-        effect: Object.freeze({ stat: 'defense', mode: 'flat', value: 8, intimacyPerLevel: 0.5 }) }),
+        effect: Object.freeze({ stat: 'defense', mode: 'flat', value: 8 }) }),
       Object.freeze({ id: 'azrathia-ancient-fury', name: 'Fúria Ancestral',
         description: 'Velocidade de ataque: +15%', flavorDescription: 'A fúria do Sentinela acelera os ataques do jogador.',
-        effect: Object.freeze({ stat: 'attackSpeed', mode: 'percent', value: 15, intimacyPerLevel: 1 }) }),
+        effect: Object.freeze({ stat: 'attackSpeed', mode: 'percent', value: 15 }) }),
       Object.freeze({ id: 'azrathia-colossal-resilience', name: 'Resistência Colossal',
         description: 'Vida máxima: +100', flavorDescription: 'A robustez colossal do Sentinela amplia a vida máxima do jogador.',
-        effect: Object.freeze({ stat: 'maxHealth', mode: 'flat', value: 100, intimacyPerLevel: 5 }) })
+        effect: Object.freeze({ stat: 'maxHealth', mode: 'flat', value: 100 }) })
     ])
   }),
   Object.freeze({
@@ -133,10 +133,10 @@ export const WAIFU_CATALOG = Object.freeze([
     rarity: 'Comum',
     cardAsset: 'assets/cards/waifus/card_slime.webp',
     description: 'Uma criatura gelatinosa que aprendeu a assumir uma forma humanoide. Sua resistência incomum protege quem a equipa, enquanto sua gosma azul atinge os inimigos à distância.',
-    activeAbility: createActiveAbility({ id: 'blue-slime-projectile', name: 'Gosma Azul', flavorDescription: 'Dispara um projétil de gosma azul contra o inimigo.', kind: 'projectile', iconAsset: 'assets/ui/abilities/blue-slime-skill-final.png', intimacyDamagePerLevel: 1, cooldownMs: 10000, cost: Object.freeze({ energy: 10 }), targeting: Object.freeze({ type: 'current-target' }), effects: Object.freeze([Object.freeze({ type: 'projectile', speed: 520, onHit: Object.freeze([Object.freeze({ type: 'damage', target: 'target', value: 10, multiplier: Object.freeze({ stat: 'skillPower' }) })]) })]) }),
+    activeAbility: createActiveAbility({ id: 'blue-slime-projectile', name: 'Gosma Azul', flavorDescription: 'Dispara um projétil de gosma azul contra o inimigo.', kind: 'projectile', iconAsset: 'assets/ui/abilities/blue-slime-skill-final.png', cooldownMs: 10000, cost: Object.freeze({ energy: 10 }), targeting: Object.freeze({ type: 'current-target' }), effects: Object.freeze([Object.freeze({ type: 'projectile', speed: 520, onHit: Object.freeze([Object.freeze({ type: 'damage', target: 'target', value: 10, multiplier: Object.freeze({ stat: 'skillPower' }) })]) })]) }),
     passiveAbilities: Object.freeze([
-      Object.freeze({ id: 'slime-vitality', name: 'Vitalidade Gelatinosa', description: 'Vida máxima: +100', flavorDescription: 'A constituição gelatinosa aumenta a resistência e a vida máxima.', valueDescription: 'Vida máxima', effect: Object.freeze({ stat: 'maxHealth', mode: 'flat', value: 100, intimacyPerLevel: 5 }) }),
-      Object.freeze({ id: 'slime-natural-defense', name: 'Defesa Natural', description: 'Defesa: +5', flavorDescription: 'A camada gelatinosa reforça a defesa contra ataques.', valueDescription: 'Defesa', effect: Object.freeze({ stat: 'defense', mode: 'flat', value: 5, intimacyPerLevel: 0.5 }) })
+      Object.freeze({ id: 'slime-vitality', name: 'Vitalidade Gelatinosa', description: 'Vida máxima: +100', flavorDescription: 'A constituição gelatinosa aumenta a resistência e a vida máxima.', valueDescription: 'Vida máxima', effect: Object.freeze({ stat: 'maxHealth', mode: 'flat', value: 100 }) }),
+      Object.freeze({ id: 'slime-natural-defense', name: 'Defesa Natural', description: 'Defesa: +5', flavorDescription: 'A camada gelatinosa reforça a defesa contra ataques.', valueDescription: 'Defesa', effect: Object.freeze({ stat: 'defense', mode: 'flat', value: 5 }) })
     ]),
     skin: Object.freeze({ id: 'slime-skin-transformation', name: 'Transformação Slime', description: 'Alterna manualmente entre a aparência básica e a Skin 2.', skinId: 'skin_2' })
   }),
@@ -149,7 +149,7 @@ export const WAIFU_CATALOG = Object.freeze([
 
       flavorDescription: 'Lança uma adaga envenenada contra o alvo, causando dano no impacto e dano contínuo por veneno.',
       kind: 'projectile', iconAsset: 'assets/ui/abilities/globina-poison-dagger.svg',
-      intimacyDamagePerLevel: 1, cooldownMs: 12000,
+      cooldownMs: 12000,
       cost: Object.freeze({ energy: 12 }),
       targeting: Object.freeze({ type: 'current-target' }),
       effects: Object.freeze([Object.freeze({ type: 'projectile', speed: 560, onHit: Object.freeze([Object.freeze({ type: 'damage-over-time', statusId: 'globina-poison', descriptionLabel: 'Veneno', value: 2, intervalMs: 1000, durationMs: 3000 }), Object.freeze({ type: 'damage', target: 'target', value: 8, damageType: 'skill', multiplier: Object.freeze({ stat: 'skillPower' }) })]) })])
@@ -157,10 +157,10 @@ export const WAIFU_CATALOG = Object.freeze([
     passiveAbilities: Object.freeze([
       Object.freeze({ id: 'globina-precisao-goblin', name: 'Precisão Goblin',
         description: 'Penetração: +4', flavorDescription: 'A precisão natural da Globina melhora a capacidade de atravessar a defesa dos inimigos.',
-        valueDescription: 'Penetração', effect: Object.freeze({ stat: 'penetration', mode: 'flat', value: 4, intimacyPerLevel: 0.5 }) }),
+        valueDescription: 'Penetração', effect: Object.freeze({ stat: 'penetration', mode: 'flat', value: 4 }) }),
       Object.freeze({ id: 'globina-agilidade-sombria', name: 'Agilidade Sombria',
         description: 'Velocidade de movimento: +10%', flavorDescription: 'A leveza e a astúcia da Globina aumentam a velocidade de movimento da protagonista.',
-        valueDescription: 'Velocidade de movimento', effect: Object.freeze({ stat: 'movementSpeed', mode: 'percent', value: 10, intimacyPerLevel: 0.5 }) })
+        valueDescription: 'Velocidade de movimento', effect: Object.freeze({ stat: 'movementSpeed', mode: 'percent', value: 10 }) })
     ])
   }),
 
@@ -336,8 +336,7 @@ export function validateWaifuDefinition(definition) {
     const effect = passive.effect;
     if (effect) {
       if (!PASSIVE_STATS.has(effect.stat) || !['flat','percent'].includes(effect.mode) ||
-          !Number.isFinite(effect.value) || !Number.isFinite(effect.perLevel ?? 0) ||
-          !Number.isFinite(effect.intimacyPerLevel ?? 0)) return false;
+          !Number.isFinite(effect.value)) return false;
     } else {
       const effects = passive.effects ?? [];
       const modifiers = passive.modifiers ?? [];

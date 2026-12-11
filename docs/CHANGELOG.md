@@ -1,3 +1,12 @@
+## 2.39.13 — unifica a progressão de intimidade (11/12/2026)
+
+- Centraliza o crescimento de todas as habilidades ativas e passivas em cinco categorias: dano, cura, atributos, controle e proteção.
+- Dano e cura diretos ou contínuos recebem +5% do valor-base por nível; controle recebe +2% da duração-base; proteção aumenta a redução de dano em +5% do valor-base por nível.
+- Atributos usam incrementos únicos por status: ataque +0,5; defesa +0,5; penetração +0,5; velocidade de ataque +1 p.p.; movimento +0,5 p.p.; vida máxima +5; energia máxima +1; regenerações +0,1; tenacidade +0,5 por nível.
+- Qualidade multiplica somente o valor inicial; o crescimento da intimidade é independente da qualidade.
+- Remove coeficientes individuais de intimidade das cartas e atualiza a Casa para mostrar base, bônus acumulado e regra aplicada aos efeitos reais.
+- Incrementa a versão PATCH: 2.39.12 → 2.39.13.
+
 ## 2.39.12 — uso imediato e contínuo de presentes (10/12/2026)
 
 - Um toque no presente consome uma unidade imediatamente; não é mais necessário selecionar e tocar novamente.

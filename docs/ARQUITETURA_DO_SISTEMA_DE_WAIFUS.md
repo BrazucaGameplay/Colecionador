@@ -16,21 +16,18 @@ A escala oficial de qualidade é Plebeia, Nobre, Dama, Princesa e Rainha. Os có
 - `passiveAbilities`: lista de zero a cinco passivas, cada uma com `id`, `name`, `description` e uma definição por `effect`, `effects` ou `modifiers`, conforme o tipo de efeito.
 - `skin`: zero ou uma skin concedida pela carta, com `id`, `name`, `description` e `skinId`. Não ocupa slot de habilidade ou passiva.
 
-### Efeitos passivos
-```js
-passiveAbilities: Object.freeze([
-  Object.freeze({ id:'passive-example', name:'Exemplo', description:'Aumenta o atributo descrito.',
-    effect:Object.freeze({ stat:'attack', mode:'percent', value:5, perLevel:0.5 }) })
-])
-```
-- `stat`: atributo existente em `DEFAULT_PLAYER_STATS`.
-- `mode`: `flat` (valor absoluto) ou `percent` (percentual).
-- `value`: valor-base; `perLevel`: incremento por nível da instância, opcional e padrão zero.
-- Nível 1 recebe somente `value`. Passivas de cartas equipadas são somadas por atributo; percentuais são somados entre si e aplicados após flat: `(base + flat) × (1 + percent/100)`.
-- Atributos-base e pontos distribuídos permanecem separados dos modificadores; bônus não são gravados como atributos permanentes e desaparecem ao desequipar.
-- A validação rejeita mais de cinco passivas, IDs duplicados e efeitos com atributos/modos/valores inválidos.
+### Progressão única de intimidade
 
-Não cadastrar passivas fictícias: cada carta recebe somente os efeitos aprovados. A Donzela Slime possui Vitalidade Gelatinosa (+100 vida máxima) e Defesa Natural (+5 defesa). Orca possui Regeneração Brutal (+1,5 regeneração de vida por segundo) e Vitalidade Colossal (+150 vida máxima). Azrathia concede Couraça do Sentinela (+8 defesa, +0,5 por nível de intimidade), Fúria Ancestral (+15% velocidade de ataque, +1% por nível de intimidade) e Resistência Colossal (+100 vida máxima, +5 por nível de intimidade).
+Todas as habilidades ativas e passivas usam a configuração central em `src/systems/abilities/IntimacyScaling.js`. As cartas declaram somente seus efeitos e valores-base; não possuem coeficientes individuais de intimidade.
+
+- **Dano:** +5% do valor-base por nível acima do nível 1. Abrange dano direto, em área, por projétil e dano contínuo; no dano contínuo, o crescimento é aplicado ao valor de cada tique.
+- **Cura:** +5% do valor-base por nível, tanto instantânea quanto contínua.
+- **Atributos:** incrementos por status: ataque +0,5; defesa +0,5; penetração +0,5; velocidade de ataque +1 ponto percentual; velocidade de movimento +0,5 ponto percentual; vida máxima +5; energia máxima +1; regeneração de vida +0,1; regeneração de energia +0,1; tenacidade +0,5. Ganho de energia por ativação aumenta +0,1 por nível.
+- **Controle:** duração de atordoamento, lentidão e estados aplicados aumenta +2% da duração-base por nível.
+- **Proteção:** redução de dano recebido aumenta +5% do valor-base por nível.
+- O nível 1 mantém os valores originais. A qualidade multiplica somente o valor-base; os acréscimos de intimidade são iguais entre cartas e independentes da qualidade.
+- Recarga, custo de energia, alcance, raio, velocidade de projétil e intensidade percentual de controle não aumentam automaticamente.
+- Passivas de atributo são agregadas somente quando a carta está equipada; efeitos condicionais e habilidades ativas usam o mesmo nível da instância. Nenhum bônus é gravado nos atributos permanentes.
 
 ## Habilidade ativa manual
 `activeAbility` é acionada pelo botão correspondente à carta equipada, por `AbilityRuntime.activate()`, ou pelo ciclo automático via `activateNextReadyAbility()` quando uma habilidade elegível está pronta. Cada uma das três posições de equipamento alimenta o slot correspondente na HUD. O runtime valida alvo, energia e recarga antes de executar efeitos; falha de execução restaura a energia e não inicia a recarga. O autoataque continua sendo o caminho alternativo quando não há habilidade elegível pronta. A descrição da habilidade exibe somente seus parâmetros de combate. Gosma Azul exibe `Dano: 10 | Recarga: 10 s | Energia: 10`. Ruptura Sísmica exibe `Dano: 28 | Área: 3 m | Atordoamento: 1,5 s | Recarga: 12 s | Energia: 25`; seu efeito usa raio de 225 unidades, uma onda de choque visual e aplica dano/atordoamento em monstros e Bosses vivos dentro da área. Regeneração Orca restaura 10 pontos de vida por segundo durante 3 segundos (30 no total), sem custo de energia e com recarga de 15 segundos; é acionada manualmente, não exige alvo e não é consumida pelo autoataque. As descrições das passivas mostram somente os atributos e valores. Uma carta sem habilidade deixa o campo ausente.
@@ -89,7 +86,7 @@ Na interface, **Jaula** é o nome do painel de coleção; **Casa** é o painel s
 - Globina: Adaga Envenenada (8 dano inicial e 2 dano/s por 3 s, recarga de 12 s e custo de 12 energia), Precisão Goblin (+4 penetração) e Agilidade Sombria (+10% velocidade de movimento).
 - Donzela Slime: uma habilidade ativa manual (Gosma Azul: 10 dano, 10 energia, 10 s de recarga), duas passivas (+100 vida máxima e +5 defesa) e uma skin (Skin 2).
 - Orca: Regeneração Orca (10 de vida/s por 3 s, 30 no total, recarga de 15 s), Regeneração Brutal (+1,5 regeneração de vida/s fora de combate) e Vitalidade Colossal (+150 vida máxima).
-- Azrathia: Ruptura Sísmica (28 dano, área de 3 m, atordoamento de 1,5 s, 25 energia e 12 s de recarga), Couraça do Sentinela (+8 defesa), Fúria Ancestral (+15% velocidade de ataque) e Resistência Colossal (+100 vida máxima). A habilidade escala +2 de dano por nível de intimidade; as passivas escalam conforme seus campos `intimacyPerLevel`.
+- Azrathia: Ruptura Sísmica (28 dano, área de 3 m, atordoamento de 1,5 s, 25 energia e 12 s de recarga), Couraça do Sentinela (+8 defesa), Fúria Ancestral (+15% velocidade de ataque) e Resistência Colossal (+100 vida máxima). A habilidade escala +2 de dano por nível de intimidade; as passivas escalam conforme seus campos `progressão central por atributo`.
 - Nenhum bônus passivo fictício ou alteração de balanceamento foi adicionado.
 - Yuki (Comum): Mordida Congelante (12 de dano, lentidão de 25% por 2 s, recarga de 10 s e custo de 12 de energia), Instinto Invernal (+5% velocidade de movimento) e Pelagem Espessa (+3 defesa). A lentidão usa o status de controle compartilhado e respeita tenacidade; valores iniciais sujeitos a rebalanceamento.
 - Yuki: Mordida Congelante (12 dano, lentidão de 25% por 2 s, recarga 10 s, energia 12), Instinto Invernal (+5% movimento) e Pelagem Espessa (+3 defesa). Diana: Golpe Esmagador (20 dano, recarga 10 s, sem energia), Força Colossal (+5 ataque) e Pele Resistente (+4 defesa). Thea: Pilar de Gelo (24 dano, conjuração 800 ms, recarga 12 s, energia 18), Resistência Glacial (-3 dano recebido de criaturas de gelo, mínimo 1), Força Glacial (+4 ataque) e Vitalidade Invernal (+50 vida máxima).
@@ -109,10 +106,5 @@ Na página Perfil → Cartas Equipadas, os três espaços são posicionados na p
 ## Bônus de intimidade e atributos detalhados (2.20.8)
 O painel de ações da carta na Casa apresenta a descrição da habilidade ativa e das passivas, valores-base e bônus de intimidade em campos separados. Valores-base são dourados e bônus são azul-claro.
 
-A escala usa exclusivamente o nível de intimidade da instância. No nível 1 o bônus é zero:
-- Gosma Azul: dano-base 10, +1 por nível acima do nível 1.
-- Vitalidade Gelatinosa: vida máxima-base +100, +5 por nível acima do nível 1.
-- Defesa Natural: defesa-base +5, +0,5 por nível acima do nível 1.
-
-O dano efetivo é calculado no disparo. As passivas são recalculadas nas estatísticas efetivas do jogador quando a intimidade muda. Os bônus não são gravados nos atributos permanentes.
+A escala é centralizada em `src/systems/abilities/IntimacyScaling.js` e aplicada a todas as habilidades e passivas conforme as cinco categorias descritas na seção “Progressão única de intimidade”. O dano efetivo é calculado no disparo e as passivas são recalculadas nas estatísticas efetivas do jogador quando a intimidade muda. Os bônus não são gravados nos atributos permanentes.
 

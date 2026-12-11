@@ -2,7 +2,8 @@ import CardGallery from './cards/CardGallery.js';
 import { createPanelFrame } from './frames/PanelFrame.js';
 import { STAT_UPGRADES } from '../entities/Player.js';
 import { DERIVED_STAT_LABELS, PLAYER_ATTRIBUTES } from '../data/player/PlayerAttributeConfig.js';
-import { WAIFU_CATALOG, getIntimacyScaledValue } from '../data/waifus/catalog.js';
+import { WAIFU_CATALOG } from '../data/waifus/catalog.js';
+import { getIntimacyCategory, getIntimacyEffectValue, INTIMACY_SCALING } from '../systems/abilities/IntimacyScaling.js';
 import { scaleWaifuBaseValue } from '../data/waifus/classification.js';
 import { createWaifuCardArt } from '../rendering/cards/WaifuCardLayers.js';
 import { ITEM_CATALOG } from '../data/items/catalog.js';
@@ -537,7 +538,7 @@ export default class HtmlPanel {
       const effect = passive.effect;
       if (effect?.stat && Number.isFinite(effect.value)) {
         const base = scaleWaifuBaseValue(effect.value, qualityId);
-        const scaled = getIntimacyScaledValue(base, effect.intimacyPerLevel ?? effect.perLevel, intimacy.level);
+        const scaled = getIntimacyEffectValue({ ...effect, type: 'modify-stat' }, qualityId, intimacy.level);
         const unit = effect.mode === 'percent' ? '%' : '';
         appendSkill({
           name: passive.name, description,
@@ -694,58 +695,66 @@ export default class HtmlPanel {
       if (detail) row.append(element('div', 'html-game-ui__intimacy-bonus-detail', detail));
       bonusList.append(row);
     };
+    const formatEffect = (name, description, effect) => {
+      const category = getIntimacyCategory(effect);
+      const scaled = getIntimacyEffectValue(effect, qualityId, progress.level);
+      if (!category || !scaled) return false;
+      const duration = scaled.field === 'durationMs';
+      const unit = duration ? ' s' : scaled.unit === '%' ? '%' : '';
+      const value = duration ? fmt(scaled.total / 1000) + unit : signed(scaled.total) + unit;
+      const base = duration ? fmt(scaled.base / 1000) + unit : signed(scaled.base) + unit;
+      const bonus = duration ? fmt(scaled.bonus / 1000) + unit : signed(scaled.bonus) + unit;
+      const config = INTIMACY_SCALING[category];
+      const rate = category === 'attributes'
+        ? (effect.type === 'gain-energy' ? config.energyPerLevel : config.perLevel[effect.stat] || 0)
+        : category === 'control' ? config.durationPercentPerLevel * 100 : config.percentPerLevel * 100;
+      const rule = category === 'attributes'
+        ? '+' + fmt(rate) + (effect.mode === 'percent' ? ' p.p.' : '') + ' por nível'
+        : '+' + fmt(rate) + '% por nível';
+      const condition = effect.condition?.targetHasStatus === 'hecathria-ruin' ? ' · contra inimigos afetados pelo Decreto da Ruína' : '';
+      const target = effect.type === 'apply-status'
+        ? ' · ' + (effect.target === 'self' ? 'na protagonista' : effect.target === 'area' ? 'na área' : 'no alvo') : '';
+      const label = effect.type === 'damage' ? 'Dano direto'
+        : effect.type === 'damage-over-time' ? (effect.descriptionLabel || 'Dano contínuo')
+          : effect.type === 'heal' ? 'Cura'
+            : effect.type === 'heal-over-time' ? 'Cura contínua'
+              : effect.type === 'modify-stat' ? (statLabels[effect.stat] || effect.stat)
+                : effect.type === 'gain-energy' ? 'Energia recebida'
+                  : effect.type === 'stun' ? 'Atordoamento'
+                    : effect.type === 'apply-status' ? String(effect.status || 'Efeito').replaceAll('-', ' ')
+                      : effect.type === 'damage-modifier' ? (effect.direction === 'incoming' ? 'Redução de dano recebido' : 'Dano adicional')
+                        : config.label;
+      addBonus(name, description, label + ': ' + value + target + condition,
+        'Base: ' + base + ' · Intimidade: ' + bonus + ' · ' + rule);
+      return true;
+    };
+    const flattenEffects = (effects, output = []) => {
+      for (const effect of effects || []) {
+        if (!effect || typeof effect !== 'object') continue;
+        output.push(effect);
+        for (const key of ['effects', 'onHit', 'onTick', 'onExpire']) {
+          if (Array.isArray(effect[key])) flattenEffects(effect[key], output);
+        }
+      }
+      return output;
+    };
     const ability = definition?.activeAbility;
-    if (ability?.intimacyDamagePerLevel > 0) {
-      const extra = ability.intimacyDamagePerLevel * Math.max(0, progress.level - 1);
-      addBonus(ability.name, ability.flavorDescription || ability.description, 'Dano adicional da habilidade: ' + signed(extra),
-        signed(ability.intimacyDamagePerLevel) + ' de dano por nível acima do nível 1.');
+    if (ability) {
+      for (const effect of flattenEffects(ability.effects).filter(effect => getIntimacyCategory(effect))) {
+        formatEffect(ability.name, ability.flavorDescription || ability.description, effect);
+      }
     }
     for (const passive of definition?.passiveAbilities || []) {
       const description = passive.flavorDescription || passive.description || '';
-      const effect = passive.effect;
-      if (effect?.stat && Number.isFinite(effect.value)) {
-        const base = scaleWaifuBaseValue(effect.value, qualityId);
-        const scaled = getIntimacyScaledValue(base, effect.intimacyPerLevel ?? effect.perLevel, progress.level);
-        const unit = effect.mode === 'percent' ? '%' : '';
-        const perLevel = Number(effect.intimacyPerLevel ?? effect.perLevel) || 0;
-        const progression = perLevel > 0
-          ? 'Progressão: ' + signed(perLevel) + unit + ' por nível · bônus acumulado: ' + signed(scaled.bonus) + unit
-          : 'Valor fixo da passiva; não aumenta com a intimidade.';
-        addBonus(passive.name, description,
-          (passive.valueDescription || statLabels[effect.stat] || effect.stat) + ': ' + signed(scaled.total) + unit,
-          'Base: ' + signed(scaled.base) + unit + (scaled.bonus ? ' · Intimidade: ' + signed(scaled.bonus) + unit : '') + ' · ' + progression);
-        continue;
+      const effects = passive.effect ? [{ ...passive.effect, type: 'modify-stat' }]
+        : [...(Array.isArray(passive.effects) ? flattenEffects(passive.effects) : []),
+           ...(Array.isArray(passive.modifiers) ? passive.modifiers : [])];
+      const rendered = effects.filter(effect => getIntimacyCategory(effect))
+        .map(effect => formatEffect(passive.name, description, effect)).some(Boolean);
+      if (!rendered && (passive.statusSummary || passive.description)) {
+        addBonus(passive.name, description, passive.statusSummary || passive.description,
+          'Efeito sem valor numérico escalável na configuração atual.');
       }
-      const combat = passive.combatEffect;
-      if (combat?.type === 'damage-to-energy') {
-        addBonus(passive.name, description, '+' + fmt(scaleWaifuBaseValue(combat.amount, qualityId)) + ' de energia por golpe recebido', 'Ativa quando a protagonista recebe dano. Valor fixo, sem progressão por intimidade.');
-        continue;
-      }
-      if (combat?.type === 'damage-vs-marked') {
-        addBonus(passive.name, description, 'Dano adicional: +' + fmt(scaleWaifuBaseValue(combat.bonus, qualityId)), 'Aplica-se contra inimigos marcados. Valor fixo, sem progressão por intimidade.');
-        continue;
-      }
-      if (combat?.type === 'damage-per-kill') {
-        const perStack = scaleWaifuBaseValue(combat.bonusPerStack, qualityId);
-        addBonus(passive.name, description, '+' + fmt(perStack) + ' de dano por eliminação · máximo +' + fmt(perStack * Math.max(1, Number(combat.maxStacks) || 1)),
-          'Duração: ' + fmt((Number(combat.durationMs) || 0) / 1000) + ' s. Valor fixo, sem progressão por intimidade.');
-        continue;
-      }
-      const descriptors = [...(Array.isArray(passive.effects) ? passive.effects : []), ...(Array.isArray(passive.modifiers) ? passive.modifiers : [])];
-      const summaries = descriptors.map(d => {
-        if (d.type === 'damage-modifier' && Number.isFinite(d.value)) {
-          const condition = d.condition?.targetHasStatus === 'hecathria-ruin' ? ' contra inimigos afetados pelo Decreto da Ruína' : '';
-          return 'Dano: ' + signed(scaleWaifuBaseValue(d.value, qualityId)) + (d.mode === 'percent' ? '%' : '') + condition;
-        }
-        if (d.type === 'gain-energy' && Number.isFinite(d.amount)) return '+' + fmt(scaleWaifuBaseValue(d.amount, qualityId)) + ' de energia por ativação';
-        if (d.type === 'apply-status') {
-          const target = d.target === 'self' ? 'na protagonista' : d.target === 'area' ? 'na área' : 'no alvo';
-          return 'Aplica ' + String(d.status || 'efeito').replaceAll('-', ' ') + ' ' + target + (Number.isFinite(d.durationMs) ? ' por ' + fmt(d.durationMs / 1000) + ' s' : '');
-        }
-        return null;
-      }).filter(Boolean);
-      addBonus(passive.name, description, summaries.join(' · ') || passive.statusSummary || passive.description || 'Efeito passivo configurado',
-        'Efeito cadastrado sem progressão de atributo por intimidade.');
     }
     if (!bonusList.children.length) bonusList.append(element('p', 'html-game-ui__intimacy-empty-bonus', 'Esta carta ainda não possui bônus de atributo ou efeitos passivos cadastrados.'));
     bonuses.append(bonusList);

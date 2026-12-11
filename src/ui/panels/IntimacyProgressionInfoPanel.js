@@ -1,48 +1,45 @@
 import { createElement as element } from '../dom.js';
+import { INTIMACY_SCALING } from '../../systems/abilities/IntimacyScaling.js';
 
-const ACTIVE_ROWS = [
-  ['Dano direto', '0%', '+8%', '+18%', '+30%', '+45%'],
-  ['Dano em área', '0%', '+6%', '+14%', '+24%', '+36%'],
-  ['Cura e escudo', '0%', '+8%', '+18%', '+30%', '+45%'],
-  ['Controle', '0%', '+5%', '+10%', '+17%', '+25%'],
-  ['Invocação', '0%', '+6%', '+14%', '+24%', '+36%'],
-  ['Bônus temporário', '0%', '+5%', '+10%', '+17%', '+25%']
-];
-
-const PASSIVE_ROWS = [
-  ['Ataque (%)', '0', '+1 p.p.', '+2 p.p.', '+3 p.p.', '+4 p.p.'],
-  ['Defesa (%)', '0', '+1 p.p.', '+2 p.p.', '+3 p.p.', '+4 p.p.'],
-  ['Velocidade de ataque (%)', '0', '+1 p.p.', '+2 p.p.', '+3 p.p.', '+4 p.p.'],
-  ['Vida máxima (%)', '0', '+1 p.p.', '+2 p.p.', '+3 p.p.', '+4 p.p.'],
-  ['Atributos fixos: ataque e defesa', '0', '+2', '+4', '+6', '+8'],
-  ['Vida máxima (valor fixo)', '0', '+10', '+20', '+30', '+40']
-];
+const number = value => String(Number(value).toFixed(2)).replace('.', ',').replace(/,00$/, '');
+const LABELS = Object.freeze({
+  attack:'Ataque', defense:'Defesa', penetration:'Penetração', attackSpeed:'Velocidade de ataque',
+  movementSpeed:'Velocidade de movimento', maxHealth:'Vida máxima', maxEnergy:'Energia máxima',
+  healthRegen:'Regeneração de vida', energyRegen:'Regeneração de energia',
+  tenacity:'Tenacidade', skillPower:'Poder da habilidade'
+});
 
 export default class IntimacyProgressionInfoPanel {
   constructor(parent) {
     this.node = element('section', 'html-game-ui__intimacy-info');
-    this.node.setAttribute('aria-label', 'Tabelas informativas de progressão da intimidade');
+    this.node.setAttribute('aria-label', 'Regras centrais de progressão da intimidade');
     this.node.append(element('div', 'html-game-ui__house-heading', 'PROGRESSÃO DA INTIMIDADE'));
-    this.appendTable('HABILIDADE ATIVA', ACTIVE_ROWS);
-    this.appendTable('HABILIDADES PASSIVAS', PASSIVE_ROWS);
+    this.appendTable();
     parent.append(this.node);
   }
 
-  appendTable(title, rows) {
+  appendTable() {
+    const rows = [
+      ['Dano', '+5% do valor-base por nível; inclui dano direto, área, projéteis e dano contínuo.'],
+      ['Cura', '+5% do valor-base por nível; inclui cura instantânea e ao longo do tempo.'],
+      ['Atributos', Object.entries(INTIMACY_SCALING.attributes.perLevel)
+        .map(([stat, value]) => LABELS[stat] + ' +' + number(value) + '/nível').join(' · ') +
+        ' · Energia recebida: +' + number(INTIMACY_SCALING.attributes.energyPerLevel) + '/nível.'],
+      ['Controle', '+' + number(INTIMACY_SCALING.control.durationPercentPerLevel * 100) + '% da duração-base por nível.'],
+      ['Proteção', '+' + number(INTIMACY_SCALING.protection.percentPerLevel * 100) + '% da redução-base de dano por nível.']
+    ];
     const section = element('section', 'html-game-ui__intimacy-info-section');
-    section.append(element('h3', 'html-game-ui__intimacy-info-title', title));
+    section.append(element('h3', 'html-game-ui__intimacy-info-title', 'CATEGORIAS E CRESCIMENTO'));
     const wrapper = element('div', 'html-game-ui__intimacy-info-table-wrap');
     const table = element('table', 'html-game-ui__intimacy-info-table');
     const head = element('thead');
     const header = element('tr');
-    for (const label of ['Efeito', 'Nv. 1', 'Nv. 5', 'Nv. 10', 'Nv. 15', 'Nv. 20']) {
-      header.append(element('th', '', label));
-    }
+    for (const label of ['Categoria', 'Progressão por nível acima do nível 1']) header.append(element('th', '', label));
     head.append(header);
     const body = element('tbody');
-    for (const row of rows) {
+    for (const [category, rule] of rows) {
       const tr = element('tr');
-      row.forEach((value, index) => tr.append(element(index === 0 ? 'th' : 'td', '', value)));
+      tr.append(element('th', '', category), element('td', '', rule));
       body.append(tr);
     }
     table.append(head, body);
@@ -51,7 +48,5 @@ export default class IntimacyProgressionInfoPanel {
     this.node.append(section);
   }
 
-  destroy() {
-    this.node.remove();
-  }
+  destroy() { this.node.remove(); }
 }

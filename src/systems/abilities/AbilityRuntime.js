@@ -1,7 +1,7 @@
 import { COMBAT_EVENTS } from '../combat/CombatEventPipeline.js';
 import { aggregatePassiveAbilities } from './PassiveModifierAggregator.js';
-import { scaleWaifuBaseValue } from '../../data/waifus/classification.js';
-import { addIntimacyDamage, getFirstDamageValue, scaleAbilityEffects, scaleLegacyAbilityValues } from './AbilityScaling.js';
+import { getFirstDamageValue, scaleAbilityEffects, scaleLegacyAbilityValues } from './AbilityScaling.js';
+import { scaleIntimacyEffect } from './IntimacyScaling.js';
 
 /** Ciclo de vida das habilidades e passivas das cartas equipadas. */
 export default class AbilityRuntime {
@@ -56,23 +56,13 @@ export default class AbilityRuntime {
       for (const passive of definition?.passiveAbilities || []) {
         const sourceId = card.instanceId + ':' + passive.id;
         const qualityId = card.quality || 'D';
-        const effects = (passive.effects || (passive.effect ? [{
-          type: 'modify-stat', stat: passive.effect.stat, mode: passive.effect.mode,
-          value: passive.effect.value, intimacyPerLevel: passive.effect.intimacyPerLevel
-        }] : [])).map(effect => {
-          if (effect.type === 'gain-energy' && Number.isFinite(effect.amount)) {
-            return { ...effect, amount: scaleWaifuBaseValue(effect.amount, qualityId) };
-          }
-          if (['damage-modifier', 'modify-stat'].includes(effect.type) && Number.isFinite(effect.value)) {
-            return { ...effect, value: scaleWaifuBaseValue(effect.value, qualityId) };
-          }
-          return effect;
-        });
+        const intimacyLevel = Math.max(1, Math.floor(Number(this.getIntimacyLevel(card.instanceId, card)) || 1));
+        const effects = scaleAbilityEffects(passive.effects || (passive.effect ? [{
+          type: 'modify-stat', stat: passive.effect.stat, mode: passive.effect.mode, value: passive.effect.value
+        }] : []), qualityId, intimacyLevel);
         for (let modifierIndex = 0; modifierIndex < (passive.modifiers || []).length; modifierIndex++) {
           const modifier = passive.modifiers[modifierIndex];
-          const scaledModifier = Number.isFinite(modifier.value)
-            ? { ...modifier, value: scaleWaifuBaseValue(modifier.value, qualityId) }
-            : modifier;
+          const scaledModifier = scaleIntimacyEffect(modifier, qualityId, intimacyLevel);
           this.registry.execute({ caster: this.services.caster, sourceId, modifierIndex, services: this.services }, scaledModifier);
         }
         if (passive.trigger === 'always' || (!passive.trigger && effects.some(effect => effect.type === 'modify-stat'))) continue;
@@ -110,16 +100,16 @@ export default class AbilityRuntime {
     const ability = this.getDefinition(card?.waifuId)?.activeAbility;
     if (!ability) return null;
     const qualityId = card?.quality || 'D';
-    const scaled = scaleLegacyAbilityValues(ability, qualityId);
-    if (Array.isArray(ability.effects)) scaled.effects = scaleAbilityEffects(ability.effects, qualityId);
-    const baseDamage = getFirstDamageValue(scaled.effects);
     const level = Math.max(1, Math.floor(Number(this.getIntimacyLevel(card.instanceId, card)) || 1));
-    const intimacyBonus = (Number(ability.intimacyDamagePerLevel) || 0) * (level - 1);
-    if (baseDamage !== null) {
-      if (intimacyBonus > 0) scaled.effects = addIntimacyDamage(scaled.effects, intimacyBonus);
+    const scaled = scaleLegacyAbilityValues(ability, qualityId, level);
+    if (Array.isArray(ability.effects)) scaled.effects = scaleAbilityEffects(ability.effects, qualityId, level);
+    const baseEffects = Array.isArray(ability.effects) ? scaleAbilityEffects(ability.effects, qualityId, 1) : [];
+    const baseDamage = getFirstDamageValue(baseEffects);
+    const totalDamage = getFirstDamageValue(scaled.effects);
+    if (totalDamage !== null) {
       scaled.baseDamage = baseDamage;
-      scaled.intimacyBonus = intimacyBonus;
-      scaled.damage = baseDamage + intimacyBonus;
+      scaled.intimacyBonus = totalDamage - (baseDamage ?? totalDamage);
+      scaled.damage = totalDamage;
     }
     return scaled;
   }

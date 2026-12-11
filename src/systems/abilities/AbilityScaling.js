@@ -1,36 +1,28 @@
-import { scaleWaifuBaseValue } from '../../data/waifus/classification.js';
-
-/** Campos numéricos que recebem o multiplicador de qualidade em cada efeito. */
-export const EFFECT_SCALING_FIELDS = Object.freeze({
-  damage: Object.freeze(['value']),
-  heal: Object.freeze(['value']),
-  'heal-over-time': Object.freeze(['value']),
-  'damage-over-time': Object.freeze(['value']),
-  'gain-energy': Object.freeze(['amount']),
-  'damage-modifier': Object.freeze(['value'])
-});
+import { scaleIntimacyEffect } from './IntimacyScaling.js';
 
 const NESTED_EFFECT_LISTS = Object.freeze(['effects', 'onHit', 'onTick', 'onExpire']);
-const LEGACY_ABILITY_SCALING_FIELDS = Object.freeze(['damage', 'damagePerTick', 'damagePerMark', 'healPerSecond']);
+const LEGACY_ABILITY_FIELDS = Object.freeze({
+  damage: 'damage', damagePerTick: 'damage-over-time',
+  damagePerMark: 'damage', healPerSecond: 'heal-over-time'
+});
 
-export function scaleLegacyAbilityValues(ability, qualityId) {
+export function scaleLegacyAbilityValues(ability, qualityId, intimacyLevel = 1) {
   const scaled = { ...ability };
-  for (const field of LEGACY_ABILITY_SCALING_FIELDS) {
-    if (Number.isFinite(ability[field])) scaled[field] = scaleWaifuBaseValue(ability[field], qualityId);
+  for (const [field, type] of Object.entries(LEGACY_ABILITY_FIELDS)) {
+    if (!Number.isFinite(ability[field])) continue;
+    const result = scaleIntimacyEffect({ type, value: ability[field] }, qualityId, intimacyLevel);
+    scaled[field] = result.value;
   }
   return scaled;
 }
 
-export function scaleAbilityEffects(effects, qualityId) {
+export function scaleAbilityEffects(effects, qualityId, intimacyLevel = 1) {
   if (!Array.isArray(effects)) return effects;
   return effects.map(effect => {
     if (!effect || typeof effect !== 'object') return effect;
-    const scaled = { ...effect };
-    for (const field of EFFECT_SCALING_FIELDS[effect.type] || []) {
-      if (Number.isFinite(effect[field])) scaled[field] = scaleWaifuBaseValue(effect[field], qualityId);
-    }
+    const scaled = scaleIntimacyEffect(effect, qualityId, intimacyLevel);
     for (const listName of NESTED_EFFECT_LISTS) {
-      if (Array.isArray(effect[listName])) scaled[listName] = scaleAbilityEffects(effect[listName], qualityId);
+      if (Array.isArray(effect[listName])) scaled[listName] = scaleAbilityEffects(effect[listName], qualityId, intimacyLevel);
     }
     return scaled;
   });
@@ -38,28 +30,11 @@ export function scaleAbilityEffects(effects, qualityId) {
 
 export function getFirstDamageValue(effects) {
   for (const effect of effects || []) {
-    if (effect?.type === 'damage' && Number.isFinite(effect.value)) return effect.value;
+    if (['damage', 'damage-over-time'].includes(effect?.type) && Number.isFinite(effect.value)) return effect.value;
     for (const listName of NESTED_EFFECT_LISTS) {
       const nested = getFirstDamageValue(effect?.[listName]);
       if (Number.isFinite(nested)) return nested;
     }
   }
   return null;
-}
-
-export function addIntimacyDamage(effects, bonus) {
-  let applied = false;
-  const visit = list => (list || []).map(effect => {
-    if (!effect || typeof effect !== 'object') return effect;
-    const next = { ...effect };
-    if (!applied && next.type === 'damage' && Number.isFinite(next.value)) {
-      next.value += bonus;
-      applied = true;
-    }
-    for (const listName of NESTED_EFFECT_LISTS) {
-      if (Array.isArray(next[listName])) next[listName] = visit(next[listName]);
-    }
-    return next;
-  });
-  return visit(effects);
 }
