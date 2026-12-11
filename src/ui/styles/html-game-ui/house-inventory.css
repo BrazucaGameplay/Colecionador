@@ -745,17 +745,17 @@
 .html-game-ui__intimacy-empty-bonus { margin:0; color:#E8DCC8; font-size:clamp(11px,2.7vw,13px); line-height:1.35; }
 .html-game-ui__intimacy-gifts { display:flex; flex:0 0 auto; flex-direction:column; gap:5px; min-width:0; padding-top:5px; border-top:1px solid rgba(220,177,105,.32); }
 .html-game-ui__intimacy-gift-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; min-width:0; }
-.html-game-ui__intimacy-gift { display:grid; grid-template-columns:30px minmax(0,1fr) auto; align-items:center; gap:5px; min-width:0; min-height:48px; padding:3px; border:1px solid transparent; border-radius:3px; background:rgba(30,8,8,.18); color:#E8DCC8; text-align:left; -webkit-tap-highlight-color:transparent; }
-.html-game-ui__intimacy-gift.is-selected { border-color:rgba(245,213,138,.72); background:rgba(100,43,24,.28); }
+.html-game-ui__intimacy-gift { position:relative; display:grid; grid-template-columns:30px minmax(0,1fr) auto; align-items:center; gap:5px; min-width:0; min-height:48px; padding:3px; overflow:hidden; border:1px solid transparent; border-radius:3px; background:rgba(30,8,8,.18); color:#E8DCC8; text-align:left; -webkit-tap-highlight-color:transparent; }
+.html-game-ui__intimacy-gift.is-selected { border-color:rgba(245,213,138,.85); background:rgba(100,43,24,.38); }
+.html-game-ui__intimacy-gift:disabled { opacity:.45; }
 .html-game-ui__intimacy-gift-icon { width:28px; height:42px; }
 .html-game-ui__intimacy-gift-details { display:flex; flex-direction:column; gap:1px; min-width:0; text-align:left; }
 .html-game-ui__intimacy-gift-name { overflow:hidden; color:#F5D58A; font-size:clamp(9px,2.25vw,11px); line-height:1.05; text-overflow:ellipsis; overflow-wrap:anywhere; }
 .html-game-ui__intimacy-gift-experience { font-size:clamp(9px,2.2vw,10px); }
 .html-game-ui__intimacy-gift-count { align-self:center; font-size:clamp(11px,2.7vw,13px); }
-.html-game-ui__intimacy-selected-gift { display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:30px; }
-.html-game-ui__intimacy-selected-gift-description { min-width:0; color:#E8DCC8; font-size:clamp(10px,2.35vw,12px); line-height:1.15; }
-.html-game-ui__intimacy-use { flex:0 0 auto; min-width:68px; min-height:30px; padding:4px 7px; color:#FFE7B4; font-size:12px; }
-.html-game-ui__intimacy-gift:focus-visible,.html-game-ui__intimacy-use:focus-visible { outline:2px solid #FFF0BD; outline-offset:2px; }
+.html-game-ui__intimacy-gift-action { display:none; position:absolute; inset:0; z-index:2; align-items:center; justify-content:center; background:rgba(39,8,8,.78); color:#FFE7B4; font-family:"Almendra",Georgia,serif; font-size:clamp(17px,4.5vw,22px); font-weight:700; letter-spacing:.08em; text-shadow:0 1px 3px #2b0808; pointer-events:none; }
+.html-game-ui__intimacy-gift.is-selected .html-game-ui__intimacy-gift-action { display:flex; }
+.html-game-ui__intimacy-gift:focus-visible { outline:2px solid #FFF0BD; outline-offset:2px; }
 @media (max-width:380px) {
   .html-game-ui__intimacy-gift-options { gap:3px; }
   .html-game-ui__intimacy-gift { grid-template-columns:24px minmax(0,1fr) auto; gap:3px; padding:2px; }

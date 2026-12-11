@@ -1,3 +1,10 @@
+## 2.39.11 — uso de presentes diretamente no item (10/12/2026)
+
+- Remove o botão e a descrição separados que ficavam fora da lista de presentes.
+- O primeiro toque seleciona o presente e exibe USAR sobre o próprio item; um segundo toque no mesmo item consome uma unidade e concede a intimidade correspondente.
+- Tocar em outro presente apenas muda a seleção. Itens sem quantidade disponível ficam desabilitados.
+- Incrementa a versão PATCH: 2.39.10 → 2.39.11.
+
 ## 2.39.10 — reorganiza o painel de intimidade (10/12/2026)
 
 - Reorganiza a Casa → Intimidade em três áreas: carta e progresso no topo, bônus e efeitos passivos no centro e presentes na parte inferior.

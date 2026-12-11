@@ -689,7 +689,10 @@ export default class HtmlPanel {
       gift.type = 'button';
       gift.setAttribute('data-gift-item-id', item.id);
       gift.setAttribute('aria-pressed', String(selected));
-      gift.setAttribute('aria-label', item.name + ', +' + item.giftExperience + ' EXP, quantidade ' + quantity);
+      gift.disabled = quantity < 1;
+      gift.setAttribute('aria-label', selected
+        ? 'Usar ' + item.name + ' novamente para presentear, quantidade ' + quantity
+        : 'Selecionar ' + item.name + ', +' + item.giftExperience + ' EXP, quantidade ' + quantity);
       const icon = element('span', 'html-game-ui__intimacy-gift-icon');
       icon.setAttribute('aria-hidden', 'true');
       const art = element('img', 'html-game-ui__intimacy-gift-art');
@@ -698,28 +701,24 @@ export default class HtmlPanel {
       itemDetails.append(element('span', 'html-game-ui__intimacy-gift-name', item.name), element('span', 'html-game-ui__intimacy-gift-experience', '+' + item.giftExperience + ' EXP'));
       const count = element('span', 'html-game-ui__intimacy-gift-count', String(quantity));
       count.setAttribute('data-gift-count', '');
-      gift.append(icon, itemDetails, count);
+      const action = element('span', 'html-game-ui__intimacy-gift-action', 'USAR');
+      action.setAttribute('aria-hidden', 'true');
+      gift.append(icon, itemDetails, count, action);
       gift.addEventListener('click', () => {
-        this.selectedHouseGiftId = this.selectedHouseGiftId === item.id ? null : item.id;
+        if (this.selectedHouseGiftId === item.id) {
+          const result = this.game.giveGiftToWaifu?.(card.instanceId, item.id);
+          if (result?.changed) {
+            this.selectedHouseGiftId = null;
+            this.renderHouse();
+          }
+          return;
+        }
+        this.selectedHouseGiftId = item.id;
         this.renderHouse();
       });
       giftOptions.append(gift);
     }
     gifts.append(giftOptions);
-    const selectedItem = giftItems.find(item => item.id === this.selectedHouseGiftId);
-    if (selectedItem) {
-      const quantity = this.game.itemInventory?.getQuantity(selectedItem.id) || 0;
-      const selectedDetails = element('div', 'html-game-ui__intimacy-selected-gift');
-      selectedDetails.append(element('span', 'html-game-ui__intimacy-selected-gift-description', selectedItem.description || ('Concede +' + selectedItem.giftExperience + ' EXP de intimidade.')));
-      const useGift = imageButton('USAR', null, () => {
-        const result = this.game.giveGiftToWaifu?.(card.instanceId, selectedItem.id);
-        if (result?.changed) { this.selectedHouseGiftId = null; this.renderHouse(); }
-      }, 'html-game-ui__intimacy-use');
-      useGift.disabled = quantity < 1;
-      useGift.setAttribute('data-gift-use', '');
-      selectedDetails.append(useGift);
-      gifts.append(selectedDetails);
-    }
     layout.append(gifts);
     this.houseHost.append(layout);
   }
@@ -1366,9 +1365,12 @@ export default class HtmlPanel {
           const itemId = gift.getAttribute('data-gift-item-id');
           const count = this.game.itemInventory?.getQuantity(itemId) || 0;
           const countNode = gift.querySelector('[data-gift-count]');
-          const useButton = gift.querySelector('[data-gift-use]');
           if (countNode && countNode.textContent !== String(count)) countNode.textContent = String(count);
-          if (useButton && useButton.disabled !== (count < 1)) useButton.disabled = count < 1;
+          if (gift.disabled !== (count < 1)) gift.disabled = count < 1;
+          const selected = this.selectedHouseGiftId === itemId;
+          gift.setAttribute('aria-label', selected
+            ? 'Usar ' + (ITEM_CATALOG[itemId]?.name || 'presente') + ' novamente para presentear, quantidade ' + count
+            : 'Selecionar ' + (ITEM_CATALOG[itemId]?.name || 'presente') + ', quantidade ' + count);
         }
         this.updateBackButton();
       } else {
