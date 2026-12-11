@@ -1,3 +1,11 @@
+## 2.39.10 — reorganiza o painel de intimidade (10/12/2026)
+
+- Reorganiza a Casa → Intimidade em três áreas: carta e progresso no topo, bônus e efeitos passivos no centro e presentes na parte inferior.
+- Exibe valores-base, bônus acumulado por nível e detalhes de efeitos usando somente dados reais da carta; efeitos sem progressão são identificados como fixos.
+- Presentes passam a ser selecionados por toque; descrição e botão USAR só aparecem após a seleção. Nomes e quantidades ficam compactos.
+- Ajusta hierarquia tipográfica, rolagem interna e apresentação responsiva do painel.
+- Incrementa a versão PATCH: 2.39.9 → 2.39.10.
+
 ## 2.39.9 — integra o Colar de Diamantes e completa os drops de Rosa (10/12/2026)
 
 - Cadastra o Colar de Diamantes como presente empilhável, com arte WebP já versionada, concedendo 10 EXP de intimidade por uso.

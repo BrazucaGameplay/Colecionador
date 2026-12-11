@@ -579,44 +579,149 @@ export default class HtmlPanel {
     const definition = WAIFU_CATALOG.find(item => item.id === slot.card.waifuId);
     const card = slot.card;
     const progress = this.game.waifuIntimacy?.getProgress(card.instanceId) || { level: 1, experience: 0, experienceToNextLevel: 100 };
+    const qualityId = card.quality || 'D';
+    this.selectedHouseGiftId = ITEM_CATALOG[this.selectedHouseGiftId]?.giftExperience > 0 ? this.selectedHouseGiftId : null;
     this.houseHost.classList.add('html-game-ui__house--intimacy');
     this.houseHost.append(element('div', 'html-game-ui__house-heading', 'INTIMIDADE'));
+
+    const layout = element('div', 'html-game-ui__intimacy-layout');
     const hero = element('div', 'html-game-ui__intimacy-hero');
     if (definition?.cardAsset) {
       const art = createWaifuCardArt({ card: { ...definition, ...card, intimacyLevel: progress.level }, alt: 'Carta de ' + (card.name || definition.name) });
-      art.node.classList.add('html-game-ui__intimacy-card'); hero.append(art.node);
+      art.node.classList.add('html-game-ui__intimacy-card');
+      hero.append(art.node);
     }
     const details = element('div', 'html-game-ui__intimacy-details');
     details.append(element('div', 'html-game-ui__intimacy-name', card.name || definition?.name || 'Waifu'),
       element('div', 'html-game-ui__intimacy-level', 'Nível de intimidade ' + progress.level));
     const track = element('div', 'html-game-ui__intimacy-track');
     const fill = element('div', 'html-game-ui__intimacy-fill');
-    fill.style.width = Math.max(0, Math.min(100, progress.experience / Math.max(1, progress.experienceToNextLevel) * 100)) + '%';
-    track.append(fill); details.append(track, element('div', 'html-game-ui__intimacy-progress', progress.experience + ' / ' + progress.experienceToNextLevel));
-    hero.append(details); this.houseHost.append(hero);
-    const gifts = element('section', 'html-game-ui__intimacy-section');
+    fill.style.width = (Math.max(0, Math.min(1, progress.experience / Math.max(1, progress.experienceToNextLevel))) * 100) + '%';
+    track.setAttribute('role', 'progressbar');
+    track.setAttribute('aria-valuemin', '0');
+    track.setAttribute('aria-valuemax', String(progress.experienceToNextLevel));
+    track.setAttribute('aria-valuenow', String(progress.experience));
+    track.setAttribute('aria-label', 'Progresso para o próximo nível de intimidade');
+    track.append(fill);
+    details.append(track, element('div', 'html-game-ui__intimacy-progress', progress.experience + ' / ' + progress.experienceToNextLevel + ' EXP'));
+    hero.append(details);
+    layout.append(hero);
+
+    const bonuses = element('section', 'html-game-ui__intimacy-bonuses');
+    bonuses.append(element('div', 'html-game-ui__intimacy-section-title', 'BÔNUS E EFEITOS DA CARTA'));
+    const bonusList = element('div', 'html-game-ui__intimacy-bonus-list');
+    const fmt = value => Number.isFinite(Number(value)) ? String(Number(Number(value).toFixed(2))) : '0';
+    const signed = value => (Number(value) > 0 ? '+' : '') + fmt(Number(value) || 0);
+    const statLabels = { attack:'Ataque', defense:'Defesa', penetration:'Penetração', attackSpeed:'Velocidade de ataque', movementSpeed:'Velocidade de movimento', maxHealth:'Vida máxima', maxEnergy:'Energia máxima', healthRegen:'Regeneração de vida', energyRegen:'Regeneração de energia', tenacity:'Tenacidade', skillPower:'Poder da habilidade' };
+    const addBonus = (name, description, value, detail) => {
+      const row = element('article', 'html-game-ui__intimacy-bonus');
+      row.append(element('div', 'html-game-ui__intimacy-bonus-name', name));
+      if (description) row.append(element('p', 'html-game-ui__intimacy-bonus-description', description));
+      if (value) row.append(element('div', 'html-game-ui__intimacy-bonus-value', value));
+      if (detail) row.append(element('div', 'html-game-ui__intimacy-bonus-detail', detail));
+      bonusList.append(row);
+    };
+    const ability = definition?.activeAbility;
+    if (ability?.intimacyDamagePerLevel > 0) {
+      const extra = ability.intimacyDamagePerLevel * Math.max(0, progress.level - 1);
+      addBonus(ability.name, ability.flavorDescription || ability.description, 'Dano adicional da habilidade: ' + signed(extra),
+        signed(ability.intimacyDamagePerLevel) + ' de dano por nível acima do nível 1.');
+    }
+    for (const passive of definition?.passiveAbilities || []) {
+      const description = passive.flavorDescription || passive.description || '';
+      const effect = passive.effect;
+      if (effect?.stat && Number.isFinite(effect.value)) {
+        const base = scaleWaifuBaseValue(effect.value, qualityId);
+        const scaled = getIntimacyScaledValue(base, effect.intimacyPerLevel ?? effect.perLevel, progress.level);
+        const unit = effect.mode === 'percent' ? '%' : '';
+        const perLevel = Number(effect.intimacyPerLevel ?? effect.perLevel) || 0;
+        const progression = perLevel > 0
+          ? 'Progressão: ' + signed(perLevel) + unit + ' por nível · bônus acumulado: ' + signed(scaled.bonus) + unit
+          : 'Valor fixo da passiva; não aumenta com a intimidade.';
+        addBonus(passive.name, description,
+          (passive.valueDescription || statLabels[effect.stat] || effect.stat) + ': ' + signed(scaled.total) + unit,
+          'Base: ' + signed(scaled.base) + unit + (scaled.bonus ? ' · Intimidade: ' + signed(scaled.bonus) + unit : '') + ' · ' + progression);
+        continue;
+      }
+      const combat = passive.combatEffect;
+      if (combat?.type === 'damage-to-energy') {
+        addBonus(passive.name, description, '+' + fmt(scaleWaifuBaseValue(combat.amount, qualityId)) + ' de energia por golpe recebido', 'Ativa quando a protagonista recebe dano. Valor fixo, sem progressão por intimidade.');
+        continue;
+      }
+      if (combat?.type === 'damage-vs-marked') {
+        addBonus(passive.name, description, 'Dano adicional: +' + fmt(scaleWaifuBaseValue(combat.bonus, qualityId)), 'Aplica-se contra inimigos marcados. Valor fixo, sem progressão por intimidade.');
+        continue;
+      }
+      if (combat?.type === 'damage-per-kill') {
+        const perStack = scaleWaifuBaseValue(combat.bonusPerStack, qualityId);
+        addBonus(passive.name, description, '+' + fmt(perStack) + ' de dano por eliminação · máximo +' + fmt(perStack * Math.max(1, Number(combat.maxStacks) || 1)),
+          'Duração: ' + fmt((Number(combat.durationMs) || 0) / 1000) + ' s. Valor fixo, sem progressão por intimidade.');
+        continue;
+      }
+      const descriptors = [...(Array.isArray(passive.effects) ? passive.effects : []), ...(Array.isArray(passive.modifiers) ? passive.modifiers : [])];
+      const summaries = descriptors.map(d => {
+        if (d.type === 'damage-modifier' && Number.isFinite(d.value)) {
+          const condition = d.condition?.targetHasStatus === 'hecathria-ruin' ? ' contra inimigos afetados pelo Decreto da Ruína' : '';
+          return 'Dano: ' + signed(scaleWaifuBaseValue(d.value, qualityId)) + (d.mode === 'percent' ? '%' : '') + condition;
+        }
+        if (d.type === 'gain-energy' && Number.isFinite(d.amount)) return '+' + fmt(scaleWaifuBaseValue(d.amount, qualityId)) + ' de energia por ativação';
+        if (d.type === 'apply-status') {
+          const target = d.target === 'self' ? 'na protagonista' : d.target === 'area' ? 'na área' : 'no alvo';
+          return 'Aplica ' + String(d.status || 'efeito').replaceAll('-', ' ') + ' ' + target + (Number.isFinite(d.durationMs) ? ' por ' + fmt(d.durationMs / 1000) + ' s' : '');
+        }
+        return null;
+      }).filter(Boolean);
+      addBonus(passive.name, description, summaries.join(' · ') || passive.statusSummary || passive.description || 'Efeito passivo configurado',
+        'Efeito cadastrado sem progressão de atributo por intimidade.');
+    }
+    if (!bonusList.children.length) bonusList.append(element('p', 'html-game-ui__intimacy-empty-bonus', 'Esta carta ainda não possui bônus de atributo ou efeitos passivos cadastrados.'));
+    bonuses.append(bonusList);
+    layout.append(bonuses);
+
+    const gifts = element('section', 'html-game-ui__intimacy-gifts');
     gifts.append(element('div', 'html-game-ui__intimacy-section-title', 'PRESENTES'));
-    for (const item of Object.values(ITEM_CATALOG).filter(entry => entry.giftExperience > 0)) {
+    const giftOptions = element('div', 'html-game-ui__intimacy-gift-options');
+    const giftItems = Object.values(ITEM_CATALOG).filter(item => item.giftExperience > 0);
+    for (const item of giftItems) {
       const quantity = this.game.itemInventory?.getQuantity(item.id) || 0;
-      const gift = element('div', 'html-game-ui__intimacy-gift');
+      const selected = this.selectedHouseGiftId === item.id;
+      const gift = element('button', 'html-game-ui__intimacy-gift' + (selected ? ' is-selected' : ''));
+      gift.type = 'button';
       gift.setAttribute('data-gift-item-id', item.id);
+      gift.setAttribute('aria-pressed', String(selected));
+      gift.setAttribute('aria-label', item.name + ', +' + item.giftExperience + ' EXP, quantidade ' + quantity);
       const icon = element('span', 'html-game-ui__intimacy-gift-icon');
       icon.setAttribute('aria-hidden', 'true');
       const art = element('img', 'html-game-ui__intimacy-gift-art');
       art.src = asset(item.iconAsset); art.alt = ''; art.draggable = false; icon.append(art);
-      const details = element('div', 'html-game-ui__intimacy-gift-details');
-      details.append(element('span', 'html-game-ui__intimacy-gift-name', item.name),
-        element('span', 'html-game-ui__intimacy-gift-experience', '+' + item.giftExperience + ' EXP'));
+      const itemDetails = element('span', 'html-game-ui__intimacy-gift-details');
+      itemDetails.append(element('span', 'html-game-ui__intimacy-gift-name', item.name), element('span', 'html-game-ui__intimacy-gift-experience', '+' + item.giftExperience + ' EXP'));
       const count = element('span', 'html-game-ui__intimacy-gift-count', String(quantity));
       count.setAttribute('data-gift-count', '');
-      const useGift = imageButton('USAR', null, () => {
-        const result = this.game.giveGiftToWaifu?.(card.instanceId, item.id);
-        if (result?.changed) this.renderHouse();
-      }, 'html-game-ui__intimacy-use');
-      useGift.disabled = quantity < 1; useGift.setAttribute('data-gift-use', '');
-      gift.append(icon, details, count, useGift); gifts.append(gift);
+      gift.append(icon, itemDetails, count);
+      gift.addEventListener('click', () => {
+        this.selectedHouseGiftId = this.selectedHouseGiftId === item.id ? null : item.id;
+        this.renderHouse();
+      });
+      giftOptions.append(gift);
     }
-    this.houseHost.append(gifts);
+    gifts.append(giftOptions);
+    const selectedItem = giftItems.find(item => item.id === this.selectedHouseGiftId);
+    if (selectedItem) {
+      const quantity = this.game.itemInventory?.getQuantity(selectedItem.id) || 0;
+      const selectedDetails = element('div', 'html-game-ui__intimacy-selected-gift');
+      selectedDetails.append(element('span', 'html-game-ui__intimacy-selected-gift-description', selectedItem.description || ('Concede +' + selectedItem.giftExperience + ' EXP de intimidade.')));
+      const useGift = imageButton('USAR', null, () => {
+        const result = this.game.giveGiftToWaifu?.(card.instanceId, selectedItem.id);
+        if (result?.changed) { this.selectedHouseGiftId = null; this.renderHouse(); }
+      }, 'html-game-ui__intimacy-use');
+      useGift.disabled = quantity < 1;
+      useGift.setAttribute('data-gift-use', '');
+      selectedDetails.append(useGift);
+      gifts.append(selectedDetails);
+    }
+    layout.append(gifts);
+    this.houseHost.append(layout);
   }
 
   renderHouseChooser() {
