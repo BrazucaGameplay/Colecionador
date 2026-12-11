@@ -20,10 +20,10 @@
     "predev": "node scripts/validate-tree-layout.mjs"
   },
   "dependencies": {
-    "@capacitor/android": "^8.6.2",
-    "@capacitor/core": "^8.6.2",
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/core": "^9.1.1",
     "phaser": "^4.2.1",
-    "posthog-js": "^1.455.4"
+    "posthog-js": "^1.457.14"
   },
   "devDependencies": {
     "@capacitor/cli": "^8.6.2",
