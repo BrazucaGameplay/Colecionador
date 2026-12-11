@@ -1,3 +1,10 @@
+## 2.39.7 — conecta o carregamento sob demanda da Skin 2 (10/12/2026)
+
+- Conecta `loadPlayerSpriteSkin()` ao `SkinManager`: ao ativar ou restaurar a transformação da Donzela Slime, os atlas e metadados da Skin 2 são carregados sob demanda.
+- Mantém a sincronização pendente existente: assim que o carregamento termina e os assets são registrados, a próxima reconciliação aplica a aparência e confirma o estado da habilidade.
+- Preserva a Skin Original como padrão e não altera animações, escalas, combate ou regras da habilidade.
+- Incrementa a versão PATCH: 2.39.6 → 2.39.7.
+
 ## 2.39.6 — ancora níveis e HUD no limite visível dos sprites (09/12/2026)
 
 - Corrige a causa do espaçamento excessivo: os rótulos não usam mais o topo geométrico do quadro, que inclui áreas transparentes. A posição considera o primeiro pixel visível da arte.

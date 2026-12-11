@@ -1,7 +1,7 @@
 import * as Phaser from 'phaser';
 import Player from '../entities/Player.js';
 import CharacterSpriteRenderer from '../rendering/characters/CharacterSpriteRenderer.js';
-import { attachPlayerSpriteRegistry } from '../rendering/characters/CharacterSpriteAssetLoader.js';
+import { attachPlayerSpriteRegistry, loadPlayerSpriteSkin } from '../rendering/characters/CharacterSpriteAssetLoader.js';
 import SkinManager from '../rendering/characters/SkinManager.js';
 import MonsterManager from '../systems/monsters/MonsterManager.js';
 import BossManager from '../systems/bosses/BossManager.js';
@@ -183,6 +183,7 @@ export default class Game extends Phaser.Scene {
     this.skinManager = new SkinManager({
       selectedSkin: initialCharacterSkinId,
       assetValidator: id => this.characterRenderer?.isSkinLoaded(id) ?? false,
+      onLoadSkin: skinId => loadPlayerSpriteSkin(this, skinId),
       onChange: ({ selectedSkin }) => {
         const result = this.characterRenderer?.setSkin(selectedSkin);
         if (!result?.changed) return result || { changed: false, reason: 'renderer-unavailable' };

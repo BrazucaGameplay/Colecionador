@@ -66,6 +66,10 @@
 
 ## 3. Gameplay
 
+### Transformação da Skin 2 (2.39.7)
+
+- **Corrigido:** a ativação e a restauração da transformação da Donzela Slime solicitam o carregamento sob demanda dos atlas e metadados da Skin 2. Quando o carregamento termina, a reconciliação pendente aplica a aparência e confirma o estado salvo/ativo. A Skin Original permanece como aparência padrão; animações, escalas e regras de combate não foram alteradas.
+
 ### Identificação de níveis no mapa (2.39.6)
 
 - **Implementado:** a posição dos níveis dos monstros e do HUD dos Bosses considera o limite superior efetivamente visível da arte, descontando as margens transparentes dos quadros. A medição é feita uma vez por textura, considerando todos os quadros para impedir que o rótulo oscile durante a animação, e reutilizada pelos renderizadores. O nível dos monstros permanece em 48 px e cor creme, com distância de 12 unidades de mundo; nome e nível dos Bosses permanecem em uma única linha vermelha, com a barra de vida abaixo do texto. A posição é recalculada quando a textura/estado direcional muda e quando a entidade se move. Regra compartilhada para as ilhas com monstros e Bosses; sem alterações em XP, níveis, atributos, spawn ou balanceamento.
