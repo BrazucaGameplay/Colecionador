@@ -252,7 +252,7 @@ export default class HtmlPanel {
       if (!row) {
         row = element('button', 'html-game-ui__inventory-item');
         row.type = 'button';
-        const icon = element('span', 'html-game-ui__inventory-item-icon', item.iconAsset ? '🌹' : '📦');
+        const icon = element('span', 'html-game-ui__inventory-item-icon', item.iconAsset ? '' : '📦');
         icon.setAttribute('aria-hidden', 'true');
         if (item.iconAsset) {
           const art = element('img', 'html-game-ui__inventory-item-art');
@@ -596,24 +596,26 @@ export default class HtmlPanel {
     hero.append(details); this.houseHost.append(hero);
     const gifts = element('section', 'html-game-ui__intimacy-section');
     gifts.append(element('div', 'html-game-ui__intimacy-section-title', 'PRESENTES'));
-    const roseCount = this.game.itemInventory?.getQuantity('rose') || 0;
-    const rose = element('div', 'html-game-ui__intimacy-rose');
-    const roseIcon = element('span', 'html-game-ui__intimacy-rose-icon', '🌹');
-    roseIcon.setAttribute('aria-hidden', 'true');
-    const roseArt = element('img', 'html-game-ui__intimacy-rose-art');
-    roseArt.src = asset(ITEM_CATALOG.rose.iconAsset);
-    roseArt.alt = '';
-    roseArt.draggable = false;
-    roseIcon.append(roseArt);
-    rose.append(roseIcon,
-      element('span', 'html-game-ui__intimacy-rose-count', String(roseCount)));
-    const useRose = imageButton('USAR', null, () => {
-      const result = this.game.giveGiftToWaifu?.(card.instanceId, 'rose');
-      if (result?.changed) this.renderHouse();
-    }, 'html-game-ui__intimacy-use');
-    useRose.disabled = roseCount < 1;
-    this.roseGiftButton = useRose;
-    gifts.append(rose, useRose);
+    for (const item of Object.values(ITEM_CATALOG).filter(entry => entry.giftExperience > 0)) {
+      const quantity = this.game.itemInventory?.getQuantity(item.id) || 0;
+      const gift = element('div', 'html-game-ui__intimacy-gift');
+      gift.setAttribute('data-gift-item-id', item.id);
+      const icon = element('span', 'html-game-ui__intimacy-gift-icon');
+      icon.setAttribute('aria-hidden', 'true');
+      const art = element('img', 'html-game-ui__intimacy-gift-art');
+      art.src = asset(item.iconAsset); art.alt = ''; art.draggable = false; icon.append(art);
+      const details = element('div', 'html-game-ui__intimacy-gift-details');
+      details.append(element('span', 'html-game-ui__intimacy-gift-name', item.name),
+        element('span', 'html-game-ui__intimacy-gift-experience', '+' + item.giftExperience + ' EXP'));
+      const count = element('span', 'html-game-ui__intimacy-gift-count', String(quantity));
+      count.setAttribute('data-gift-count', '');
+      const useGift = imageButton('USAR', null, () => {
+        const result = this.game.giveGiftToWaifu?.(card.instanceId, item.id);
+        if (result?.changed) this.renderHouse();
+      }, 'html-game-ui__intimacy-use');
+      useGift.disabled = quantity < 1; useGift.setAttribute('data-gift-use', '');
+      gift.append(icon, details, count, useGift); gifts.append(gift);
+    }
     this.houseHost.append(gifts);
   }
 
@@ -1255,10 +1257,14 @@ export default class HtmlPanel {
         const value = this.game.waifuHouse.getSlots().filter(slot => slot.instanceId).length + ' / 12';
         if (count && count.textContent !== value) count.textContent = value;
       } else if (this.houseMode === 'intimacy') {
-        const count = this.game.itemInventory?.getQuantity('rose') || 0;
-        const roseCount = this.houseHost?.querySelector('.html-game-ui__intimacy-rose-count');
-        if (roseCount && roseCount.textContent !== String(count)) roseCount.textContent = String(count);
-        if (this.roseGiftButton && this.roseGiftButton.disabled !== (count < 1)) this.roseGiftButton.disabled = count < 1;
+        for (const gift of this.houseHost?.querySelectorAll('[data-gift-item-id]') || []) {
+          const itemId = gift.getAttribute('data-gift-item-id');
+          const count = this.game.itemInventory?.getQuantity(itemId) || 0;
+          const countNode = gift.querySelector('[data-gift-count]');
+          const useButton = gift.querySelector('[data-gift-use]');
+          if (countNode && countNode.textContent !== String(count)) countNode.textContent = String(count);
+          if (useButton && useButton.disabled !== (count < 1)) useButton.disabled = count < 1;
+        }
         this.updateBackButton();
       } else {
         this.updateBackButton();

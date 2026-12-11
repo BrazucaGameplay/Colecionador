@@ -247,6 +247,10 @@ export default class Game extends Phaser.Scene {
       onKill: ({ monster, experience = 0 } = {}) => {
         this.progression.award(this.player, experience);
         for (const drop of rollBossDrops(monster?.definition?.id)) {
+          if (drop.kind === 'item') {
+            this.itemInventory?.add(drop.itemId);
+            continue;
+          }
           if (drop.kind !== 'waifu-card') continue;
           const acquisition = {
             waifuId: drop.waifuId,

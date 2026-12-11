@@ -27,6 +27,7 @@ function resolveWeightedQuality(weights, random) {
 /** Avalia exclusivamente a tabela de drops de waifu do Boss indicado. */
 export function rollBossDrops(bossId, { random = Math.random } = {}) {
   if (typeof random !== 'function') throw new TypeError('random precisa ser uma função.');
+  if (typeof bossId !== 'string' || !bossId) return Object.freeze([]);
   const table = getWaifuDropTable('boss:' + bossId);
   const results = [];
   for (const entry of table) {
@@ -42,5 +43,7 @@ export function rollBossDrops(bossId, { random = Math.random } = {}) {
       quality: resolveWeightedQuality(entry.qualityWeights, random)
     }));
   }
+  // Todo Boss derrotado concede um Colar de Diamantes, sem rolagem de chance.
+  results.push(Object.freeze({ kind: 'item', dropId: bossId + '-diamond-necklace', itemId: 'diamond-necklace', name: 'Colar de Diamantes' }));
   return Object.freeze(results);
 }

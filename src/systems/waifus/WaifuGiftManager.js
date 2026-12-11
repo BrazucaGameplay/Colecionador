@@ -10,7 +10,7 @@ export default class WaifuGiftManager {
 
   giveGift(instanceId, itemId) {
     const item = getItemDefinition(itemId);
-    if (!item?.giftExperience) return { changed: false, reason: 'not-a-gift' };
+    if (!Number.isFinite(item?.giftExperience) || item.giftExperience <= 0) return { changed: false, reason: 'not-a-gift' };
     if (!this.intimacy?.getProgress(instanceId)) return { changed: false, reason: 'not-owned' };
     if (!this.inventory) return { changed: false, reason: 'inventory-unavailable' };
 

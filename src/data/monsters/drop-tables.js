@@ -45,7 +45,8 @@ export const MONSTER_DROP_TABLES = Object.freeze({
         Object.freeze({ quality: 'C', weight: 4 }),
         Object.freeze({ quality: 'D', weight: 90 })
       ])
-    })
+    }),
+    Object.freeze({ id: 'orc-rose', kind: 'item', itemId: 'rose', name: 'Rosa', chance: 0.30 })
   ]),
   'ice-golem': Object.freeze([
     Object.freeze({
@@ -61,7 +62,8 @@ export const MONSTER_DROP_TABLES = Object.freeze({
         Object.freeze({ quality: 'C', weight: 4 }),
         Object.freeze({ quality: 'D', weight: 90 })
       ])
-    })
+    }),
+    Object.freeze({ id: 'ice-golem-rose', kind: 'item', itemId: 'rose', name: 'Rosa', chance: 0.30 })
   ]),
   'lobo-invernal': Object.freeze([
     Object.freeze({
@@ -77,7 +79,8 @@ export const MONSTER_DROP_TABLES = Object.freeze({
         Object.freeze({ quality: 'C', weight: 4 }),
         Object.freeze({ quality: 'D', weight: 90 })
       ])
-    })
+    }),
+    Object.freeze({ id: 'lobo-invernal-rose', kind: 'item', itemId: 'rose', name: 'Rosa', chance: 0.30 })
   ]),
   goblin: Object.freeze([
     Object.freeze({
@@ -90,7 +93,8 @@ export const MONSTER_DROP_TABLES = Object.freeze({
         Object.freeze({ quality: 'C', weight: 4 }),
         Object.freeze({ quality: 'D', weight: 90 })
       ])
-    })
+    }),
+    Object.freeze({ id: 'goblin-rose', kind: 'item', itemId: 'rose', name: 'Rosa', chance: 0.30 })
   ])
 });
 

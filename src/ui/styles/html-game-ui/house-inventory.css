@@ -716,9 +716,12 @@
 .html-game-ui__panel--waifus .html-game-ui__house-action-skill-plus { color:#F5D58A; }
 .html-game-ui__panel--waifus .html-game-ui__house-action-skill-bonus { color:#65D9FF; text-shadow:0 0 5px rgba(40,170,255,.3); }
 
-/* Intimidade: presente exibido como item simples, sem mecânica de interação. */
-.html-game-ui__intimacy-rose { display:flex; align-items:center; justify-content:flex-start; gap:10px; min-height:72px; padding:0; }
-.html-game-ui__intimacy-rose-icon { display:block; flex:0 0 auto; width:48px; height:72px; font-size:0; line-height:0; }
-.html-game-ui__intimacy-rose-art { display:block; width:100%; height:100%; aspect-ratio:2 / 3; object-fit:contain; filter:drop-shadow(0 2px 4px rgba(0,0,0,.48)); }
-.html-game-ui__intimacy-rose-count { color:#E9C47E; font-size:clamp(14px,3.2vw,17px); font-weight:700; }
+/* Presentes de intimidade: arte 2:3, quantidade e ação em linha responsiva. */
+.html-game-ui__intimacy-gift { display:flex; align-items:center; justify-content:flex-start; gap:10px; min-height:72px; padding:0; }
+.html-game-ui__intimacy-gift-icon { display:block; flex:0 0 auto; width:48px; height:72px; font-size:0; line-height:0; }
+.html-game-ui__intimacy-gift-art { display:block; width:100%; height:100%; aspect-ratio:2 / 3; object-fit:contain; filter:drop-shadow(0 2px 4px rgba(0,0,0,.48)); }
+.html-game-ui__intimacy-gift-details { display:flex; flex:1 1 auto; min-width:0; flex-direction:column; gap:3px; }
+.html-game-ui__intimacy-gift-name { color:#F5D58A; font-size:clamp(12px,2.8vw,15px); font-weight:700; }
+.html-game-ui__intimacy-gift-experience { color:#E8DCC8; font-size:clamp(11px,2.5vw,13px); }
+.html-game-ui__intimacy-gift-count { color:#E9C47E; font-size:clamp(14px,3.2vw,17px); font-weight:700; }
 

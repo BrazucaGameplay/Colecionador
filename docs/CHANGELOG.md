@@ -1,3 +1,11 @@
+## 2.39.9 — integra o Colar de Diamantes e completa os drops de Rosa (10/12/2026)
+
+- Cadastra o Colar de Diamantes como presente empilhável, com arte WebP já versionada, concedendo 10 EXP de intimidade por uso.
+- Todo Boss derrotado concede obrigatoriamente um Colar de Diamantes (100%), armazenado no inventário persistente.
+- A Casa apresenta Rosa e Colar de Diamantes como presentes independentes, com arte, quantidade, EXP concedida e botão de uso.
+- Completa as tabelas de drop de Rosa para Orc, Goblin, Lobo Invernal e Gigante de Gelo, com 30% de chance por morte; Slime mantém os 30% existentes.
+- Incrementa a versão PATCH: 2.39.8 → 2.39.9.
+
 ## 2.39.8 — organiza assets de itens e refina inventário e presentes (10/12/2026)
 
 - Move e renomeia os dois WebP enviados para `public/assets/items/rose.webp` e `public/assets/items/diamond-necklace.webp`, preservando os blobs originais.
