@@ -1,3 +1,10 @@
+## 2.39.12 — uso imediato e contínuo de presentes (10/12/2026)
+
+- Um toque no presente consome uma unidade imediatamente; não é mais necessário selecionar e tocar novamente.
+- Manter o dedo pressionado usa uma unidade imediatamente e repete o consumo enquanto o toque permanecer pressionado; soltar interrompe a repetição.
+- Atualiza a quantidade e o progresso de intimidade durante o uso contínuo e encerra a repetição quando o estoque termina.
+- Incrementa a versão PATCH: 2.39.11 → 2.39.12.
+
 ## 2.39.11 — uso de presentes diretamente no item (10/12/2026)
 
 - Remove o botão e a descrição separados que ficavam fora da lista de presentes.

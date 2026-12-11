@@ -356,6 +356,7 @@ export default class HtmlPanel {
     this.renderHouse();
   }
   renderHouse() {
+    this.stopHouseGiftPress();
     if (!this.houseHost || !this.game?.waifuHouse) return;
     const previousGrid = this.houseHost.querySelector('.html-game-ui__house-grid');
     if (previousGrid) this.houseScrollTop = previousGrid.scrollTop;
@@ -569,6 +570,78 @@ export default class HtmlPanel {
     this.houseHost.append(buttons);
   }
 
+  stopHouseGiftPress({ refresh = false } = {}) {
+    const press = this.activeHouseGiftPress;
+    if (!press) return;
+    clearTimeout(press.delayId);
+    clearInterval(press.repeatId);
+    this.activeHouseGiftPress = null;
+    if (refresh && this.houseMode === 'intimacy' && this.houseHost?.isConnected) this.renderHouse();
+  }
+
+  useHouseGift(instanceId, itemId) {
+    const result = this.game?.giveGiftToWaifu?.(instanceId, itemId);
+    if (!result?.changed) return false;
+    this.selectedHouseGiftId = itemId;
+    this.owner?.refresh();
+
+    const progress = this.game?.waifuIntimacy?.getProgress(instanceId);
+    if (progress && this.houseHost) {
+      const level = this.houseHost.querySelector('.html-game-ui__intimacy-level');
+      const track = this.houseHost.querySelector('.html-game-ui__intimacy-track');
+      const fill = this.houseHost.querySelector('.html-game-ui__intimacy-fill');
+      const value = this.houseHost.querySelector('.html-game-ui__intimacy-progress');
+      if (level) level.textContent = 'Nível de intimidade ' + progress.level;
+      if (track) {
+        track.setAttribute('aria-valuemax', String(progress.experienceToNextLevel));
+        track.setAttribute('aria-valuenow', String(progress.experience));
+      }
+      if (fill) fill.style.width = (Math.max(0, Math.min(1, progress.experience / Math.max(1, progress.experienceToNextLevel))) * 100) + '%';
+      if (value) value.textContent = progress.experience + ' / ' + progress.experienceToNextLevel + ' EXP';
+    }
+    return true;
+  }
+
+  startHouseGiftPress(event, card, item, gift) {
+    if (event.button !== undefined && event.button !== 0) return;
+    event.preventDefault();
+    event.stopPropagation();
+    this.stopHouseGiftPress();
+
+    this.selectedHouseGiftId = item.id;
+    for (const option of this.houseHost?.querySelectorAll('[data-gift-item-id]') || []) {
+      const selected = option === gift;
+      option.classList.toggle('is-selected', selected);
+      option.setAttribute('aria-pressed', String(selected));
+    }
+
+    const press = { button: gift, pointerId: event.pointerId, delayId: null, repeatId: null };
+    this.activeHouseGiftPress = press;
+    try { gift.setPointerCapture(event.pointerId); } catch {}
+
+    if (!this.useHouseGift(card.instanceId, item.id)) {
+      this.stopHouseGiftPress();
+      return;
+    }
+
+    press.delayId = setTimeout(() => {
+      if (this.activeHouseGiftPress !== press) return;
+      press.repeatId = setInterval(() => {
+        if (!gift.isConnected || (this.game?.itemInventory?.getQuantity(item.id) || 0) < 1) {
+          this.stopHouseGiftPress({ refresh: true });
+          return;
+        }
+        if (!this.useHouseGift(card.instanceId, item.id)) {
+          this.stopHouseGiftPress({ refresh: true });
+          return;
+        }
+        if ((this.game?.itemInventory?.getQuantity(item.id) || 0) < 1) {
+          this.stopHouseGiftPress({ refresh: true });
+        }
+      }, 180);
+    }, 420);
+  }
+
   renderHouseIntimacyInfo() {
     this.intimacyProgressionInfoPanel = new IntimacyProgressionInfoPanel(this.houseHost);
   }
@@ -704,18 +777,21 @@ export default class HtmlPanel {
       const action = element('span', 'html-game-ui__intimacy-gift-action', 'USAR');
       action.setAttribute('aria-hidden', 'true');
       gift.append(icon, itemDetails, count, action);
-      gift.addEventListener('click', () => {
-        if (this.selectedHouseGiftId === item.id) {
-          const result = this.game.giveGiftToWaifu?.(card.instanceId, item.id);
-          if (result?.changed) {
-            this.selectedHouseGiftId = null;
-            this.renderHouse();
-          }
-          return;
-        }
-        this.selectedHouseGiftId = item.id;
-        this.renderHouse();
+      gift.addEventListener('pointerdown', event => this.startHouseGiftPress(event, card, item, gift));
+      const finishPress = event => {
+        event.stopPropagation();
+        if (this.activeHouseGiftPress?.button === gift) this.stopHouseGiftPress({ refresh: true });
+      };
+      gift.addEventListener('pointerup', finishPress);
+      gift.addEventListener('pointercancel', finishPress);
+      gift.addEventListener('lostpointercapture', finishPress);
+      gift.addEventListener('click', event => {
+        event.preventDefault();
+        event.stopPropagation();
+        if (event.detail !== 0) return;
+        if (this.useHouseGift(card.instanceId, item.id)) this.renderHouse();
       });
+      gift.addEventListener('contextmenu', event => event.preventDefault());
       giftOptions.append(gift);
     }
     gifts.append(giftOptions);
@@ -1406,6 +1482,7 @@ export default class HtmlPanel {
   }
 
   destroy() {
+    this.stopHouseGiftPress();
     this.islandSelectionPanel?.destroy();
     this.islandSelectionPanel = null;
     this.statueExchangePanel?.destroy();
