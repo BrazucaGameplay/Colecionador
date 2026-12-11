@@ -5,6 +5,7 @@ export const ITEM_CATALOG = Object.freeze({
     name: 'Rosa',
     description: 'Dê de presente a uma waifu e ganhe 1 EXP de intimidade.',
     giftExperience: 1,
+    iconAsset: 'assets/items/rose.webp',
     stackable: true
   })
 });

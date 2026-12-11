@@ -556,7 +556,7 @@
 
 .html-game-ui__intimacy-track { width:100%; height:12px; overflow:hidden; border:1px solid rgba(245,213,138,.75); border-radius:999px; background:rgba(25,8,9,.9); }
 .html-game-ui__intimacy-fill { height:100%; border-radius:inherit; background:linear-gradient(90deg,#9b2635,#f3a04d); }
-.html-game-ui__intimacy-section { display:flex; flex-direction:column; gap:6px; padding:7px 9px; border:1px solid rgba(220,177,105,.35); border-radius:8px; background:rgba(35,10,10,.42); }
+.html-game-ui__intimacy-section { display:flex; flex-direction:column; align-items:flex-start; gap:8px; padding:0; border:0; border-radius:0; background:transparent; }
 .html-game-ui__intimacy-section-title { color:#F5D58A; font-family:"Almendra",Georgia,serif; font-size:clamp(12px,2.8vw,15px); font-weight:700; }
 
 .html-game-ui__intimacy-gift-slots { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
@@ -583,22 +583,78 @@
 .html-game-ui__waifu-card-art[data-quality="S"] .html-game-ui__waifu-card-inscription-name { color: #F4CF70; }
 
 
-/* Inventário: só itens possuídos aparecem; detalhes são abertos por seleção. */
+/* Inventário: grade responsiva com uma área fixa e calculada para cada pilha. */
 .html-game-ui__inventory-list {
-  position:absolute; inset:31% 13% 13%; display:flex; flex-direction:column; align-items:center;
-  gap:12px; overflow-y:auto; padding:8px; color:#fff0d5;
+  position:absolute; inset:31% 13% 13%; display:flex; flex-direction:column; align-items:stretch;
+  gap:12px; overflow-y:auto; padding:8px 6px 12px; color:#fff0d5;
 }
-.html-game-ui__inventory-items { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; min-width:0; width:100%; }
+.html-game-ui__inventory-items {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(52px,1fr));
+  grid-auto-rows:max-content;
+  align-content:start;
+  justify-items:center;
+  gap:12px 8px;
+  min-width:0;
+  width:100%;
+}
 .html-game-ui__inventory-item {
-  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
-  width:auto; min-width:64px; min-height:0; padding:4px;
-  border:0; border-radius:0; background:transparent; color:#fff0d5; text-align:center;
+  position:relative;
+  display:grid;
+  place-items:center;
+  box-sizing:border-box;
+  width:100%;
+  max-width:58px;
+  min-width:44px;
+  min-height:44px;
+  aspect-ratio:2 / 3;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:#fff0d5;
+  text-align:center;
 }
-.html-game-ui__inventory-item-icon { display:block; font-family:system-ui,sans-serif; font-size:clamp(25px,7vw,34px); line-height:1.1; }
+.html-game-ui__inventory-item-icon {
+  display:grid;
+  place-items:center;
+  width:100%;
+  height:100%;
+  font-size:0;
+  line-height:0;
+}
+.html-game-ui__inventory-item-art {
+  display:block;
+  width:100%;
+  height:100%;
+  aspect-ratio:2 / 3;
+  object-fit:contain;
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,.48));
+}
 .html-game-ui__inventory-detail-icon { text-align:center; font-family:system-ui,sans-serif; font-size:clamp(34px,10vw,48px); line-height:1.1; }
 .html-game-ui__inventory-item.is-selected { filter:drop-shadow(0 0 5px rgba(245,213,138,.75)); }
 .html-game-ui__inventory-item-name,.html-game-ui__inventory-detail-name { color:#F5D58A; font:700 clamp(14px,3.4vw,18px) "Almendra",Georgia,serif; }
-.html-game-ui__inventory-item-quantity,.html-game-ui__inventory-detail-quantity { color:#E9C47E; font-size:clamp(12px,2.8vw,14px); font-weight:700; white-space:nowrap; }
+.html-game-ui__inventory-item-quantity {
+  position:absolute;
+  right:-5px;
+  bottom:-5px;
+  min-width:22px;
+  height:22px;
+  display:grid;
+  place-items:center;
+  padding:0 4px;
+  border:1px solid rgba(255,231,180,.95);
+  border-radius:999px;
+  background:linear-gradient(145deg,#f8d98c,#8f3e18 72%);
+  box-shadow:0 1px 4px rgba(0,0,0,.75);
+  color:#fff8e7;
+  font-size:12px;
+  font-weight:700;
+  line-height:1;
+  text-shadow:0 1px 2px #4a170d;
+  white-space:nowrap;
+}
+.html-game-ui__inventory-detail-quantity { color:#E9C47E; font-size:clamp(12px,2.8vw,14px); font-weight:700; white-space:nowrap; }
 .html-game-ui__inventory-detail-quantity { text-align:center; }
 .html-game-ui__inventory-details { display:flex; flex-direction:column; align-items:center; gap:9px; width:min(100%,360px); min-width:0; padding:8px 4px; border:0; border-radius:0; background:transparent; text-align:center; }
 .html-game-ui__inventory-item-description { color:#F4E5D0; font-size:clamp(12px,2.9vw,15px); line-height:1.4; }
@@ -661,7 +717,8 @@
 .html-game-ui__panel--waifus .html-game-ui__house-action-skill-bonus { color:#65D9FF; text-shadow:0 0 5px rgba(40,170,255,.3); }
 
 /* Intimidade: presente exibido como item simples, sem mecânica de interação. */
-.html-game-ui__intimacy-rose { display:flex; align-items:center; justify-content:center; gap:10px; padding:2px 0 6px; }
-.html-game-ui__intimacy-rose-icon { font-family:system-ui,sans-serif; font-size:clamp(28px,8vw,40px); line-height:1; }
+.html-game-ui__intimacy-rose { display:flex; align-items:center; justify-content:flex-start; gap:10px; min-height:72px; padding:0; }
+.html-game-ui__intimacy-rose-icon { display:block; flex:0 0 auto; width:48px; height:72px; font-size:0; line-height:0; }
+.html-game-ui__intimacy-rose-art { display:block; width:100%; height:100%; aspect-ratio:2 / 3; object-fit:contain; filter:drop-shadow(0 2px 4px rgba(0,0,0,.48)); }
 .html-game-ui__intimacy-rose-count { color:#E9C47E; font-size:clamp(14px,3.2vw,17px); font-weight:700; }
 

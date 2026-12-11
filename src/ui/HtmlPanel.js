@@ -252,11 +252,19 @@ export default class HtmlPanel {
       if (!row) {
         row = element('button', 'html-game-ui__inventory-item');
         row.type = 'button';
-        row.append(
-          element('span', 'html-game-ui__inventory-item-icon', item.id === 'rose' ? '🌹' : '📦'),
-          element('span', 'html-game-ui__inventory-item-quantity', String(quantity))
-        );
-        row.quantityNode = row.children[1];
+        const icon = element('span', 'html-game-ui__inventory-item-icon', item.iconAsset ? '🌹' : '📦');
+        icon.setAttribute('aria-hidden', 'true');
+        if (item.iconAsset) {
+          const art = element('img', 'html-game-ui__inventory-item-art');
+          art.src = asset(item.iconAsset);
+          art.alt = '';
+          art.draggable = false;
+          icon.append(art);
+        }
+        const quantityNode = element('span', 'html-game-ui__inventory-item-quantity', String(quantity));
+        row.append(icon, quantityNode);
+        row.quantityNode = quantityNode;
+        row.setAttribute('aria-label', item.name + ', quantidade ' + quantity);
         row.addEventListener('click', () => {
           this.selectedInventoryItemId = this.selectedInventoryItemId === item.id ? null : item.id;
           this.renderInventory();
@@ -590,7 +598,14 @@ export default class HtmlPanel {
     gifts.append(element('div', 'html-game-ui__intimacy-section-title', 'PRESENTES'));
     const roseCount = this.game.itemInventory?.getQuantity('rose') || 0;
     const rose = element('div', 'html-game-ui__intimacy-rose');
-    rose.append(element('span', 'html-game-ui__intimacy-rose-icon', '🌹'),
+    const roseIcon = element('span', 'html-game-ui__intimacy-rose-icon', '🌹');
+    roseIcon.setAttribute('aria-hidden', 'true');
+    const roseArt = element('img', 'html-game-ui__intimacy-rose-art');
+    roseArt.src = asset(ITEM_CATALOG.rose.iconAsset);
+    roseArt.alt = '';
+    roseArt.draggable = false;
+    roseIcon.append(roseArt);
+    rose.append(roseIcon,
       element('span', 'html-game-ui__intimacy-rose-count', String(roseCount)));
     const useRose = imageButton('USAR', null, () => {
       const result = this.game.giveGiftToWaifu?.(card.instanceId, 'rose');

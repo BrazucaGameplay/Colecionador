@@ -1,3 +1,13 @@
+## 2.39.8 — organiza assets de itens e refina inventário e presentes (10/12/2026)
+
+- Move e renomeia os dois WebP enviados para `public/assets/items/rose.webp` e `public/assets/items/diamond-necklace.webp`, preservando os blobs originais.
+- Registra a arte da rosa no catálogo e usa a mesma imagem no inventário e na tela de intimidade.
+- Substitui o arranjo flexível do inventário por uma grade responsiva com área 2:3 calculada para cada pilha e quantidade em selo sobreposto.
+- Remove a caixa retangular ao redor da seção de presentes da intimidade.
+- Preserva o fluxo de drop, armazenamento, persistência, consumo e ganho de experiência.
+- Adiciona validação de formato, proporção, tamanho e referências dos assets de itens ao prebuild.
+- Incrementa a versão PATCH: 2.39.7 → 2.39.8.
+
 ## 2.39.7 — conecta o carregamento sob demanda da Skin 2 (10/12/2026)
 
 - Conecta `loadPlayerSpriteSkin()` ao `SkinManager`: ao ativar ou restaurar a transformação da Donzela Slime, os atlas e metadados da Skin 2 são carregados sob demanda.
