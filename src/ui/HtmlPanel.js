@@ -1427,8 +1427,7 @@ export default class HtmlPanel {
       const value = player.stats[key];
       const valueText = key === 'skillPower'
         ? Math.round(value * 100) + '%'
-        : ['attackSpeed', 'movementSpeed'].includes(key)
-          ? key === 'attackSpeed'
+        : key === 'attackSpeed'
           ? value.toFixed(2).replace('.', ',') + ' ataques/s'
           : key === 'movementSpeed'
             ? (player.speed / 75).toFixed(2).replace('.', ',') + ' m/s'
