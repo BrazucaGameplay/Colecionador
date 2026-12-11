@@ -1,3 +1,12 @@
+## 2.39.14 — reajusta os atributos iniciais e a progressão de nível (11/12/2026)
+
+- Define no nível 1: 1.000 de vida, 100 de energia, 100 de ataque, 100 de defesa, 0 de penetração e 10 de regeneração de vida; os quatro atributos distribuíveis permanecem em zero.
+- Mantém velocidade-base de ataque em 1,00 ataque/s e apresenta o movimento real como 2,93 m/s (220 unidades/s ÷ 75 unidades por metro).
+- Define a experiência necessária por nível como 1.000 × 3^(nível − 1): 1.000, 3.000, 9.000, 27.000…
+- Ajusta a recompensa-base do Slime para 100 EXP no nível 1; a regra existente de multiplicação pelo nível do monstro permanece.
+- Migra saves do schema 1 para 2, preservando a proporção de vida atual ao alterar a vida máxima-base; o backup anterior é mantido pelo SaveManager.
+- Incrementa a versão PATCH: 2.39.13 → 2.39.14.
+
 ## 2.39.13 — unifica a progressão de intimidade (11/12/2026)
 
 - Centraliza o crescimento de todas as habilidades ativas e passivas em cinco categorias: dano, cura, atributos, controle e proteção.

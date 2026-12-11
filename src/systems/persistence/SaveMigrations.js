@@ -1,9 +1,21 @@
-export const CURRENT_SAVE_SCHEMA_VERSION = 1;
+export const CURRENT_SAVE_SCHEMA_VERSION = 2;
 
 const migrations = {
   0(data) {
     if (Object.hasOwn(data, 'activeWaifuAbilityIds')) delete data.activeWaifuAbilityIds;
     data.schemaVersion = 1;
+    return { data, changed: true };
+  },
+  1(data) {
+    const player = data.player;
+    if (player && typeof player === 'object' && Number.isFinite(Number(player.health))) {
+      const vitality = Math.max(0, Number(player.attributes?.vitality) || 0);
+      const previousMaxHealth = 100 + vitality * 10;
+      const nextMaxHealth = 1000 + vitality * 10;
+      player.health = Math.min(nextMaxHealth,
+        Math.max(0, Number(player.health)) * nextMaxHealth / previousMaxHealth);
+    }
+    data.schemaVersion = 2;
     return { data, changed: true };
   }
 };

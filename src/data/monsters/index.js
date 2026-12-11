@@ -99,7 +99,7 @@ export const MONSTER_DEFINITIONS = Object.freeze({
       movementSpeed: 1, maxHealth: 1, maxEnergy: 1,
       healthRegen: 1, energyRegen: 1
     }),
-    experience: 25, drops: getMonsterDropTable('slime'),
+    experience: 100, drops: getMonsterDropTable('slime'),
     bestiary: Object.freeze({ description: 'Uma pequena criatura gelatinosa que percorre o mundo em busca de alimento. Seu corpo instável permite que se mova e ataque de maneiras imprevisíveis.', cardAsset: 'assets/cards/monsters/slime/slime.webp' }),
     collision: Object.freeze({ radius: 18 }), deathDurationMs: 600,
     visual: Object.freeze({

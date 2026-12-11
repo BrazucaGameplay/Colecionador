@@ -1428,8 +1428,11 @@ export default class HtmlPanel {
       const valueText = key === 'skillPower'
         ? Math.round(value * 100) + '%'
         : ['attackSpeed', 'movementSpeed'].includes(key)
-          ? value.toFixed(2) + 'x'
-          : Number.isInteger(value) ? String(value) : value.toFixed(1);
+          ? key === 'attackSpeed'
+          ? value.toFixed(2).replace('.', ',') + ' ataques/s'
+          : key === 'movementSpeed'
+            ? (player.speed / 75).toFixed(2).replace('.', ',') + ' m/s'
+            : Number.isInteger(value) ? String(value) : value.toFixed(1);
       if (node.textContent !== valueText) node.textContent = valueText;
     }
   }
