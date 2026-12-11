@@ -26,10 +26,10 @@
     "posthog-js": "^1.455.4"
   },
   "devDependencies": {
-    "@capacitor/cli": "^8.6.2",
-    "@playwright/test": "^1.65.1",
+    "@capacitor/cli": "^9.1.1",
+    "@playwright/test": "^1.65.2",
     "happy-dom": "^21.0.4",
-    "vite": "^8.3.8"
+    "vite": "^8.4.1"
   },
   "overrides": {
     "cross-spawn": "7.1.2",
