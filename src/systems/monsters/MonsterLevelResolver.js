@@ -44,7 +44,7 @@ export default class MonsterLevelResolver {
       const scaled = numeric * multiplier;
       return [key, SCALING_STATS.has(key) ? Math.max(0, Math.round(scaled * 100) / 100) : numeric];
     }));
-    const baseExperience = Math.max(0, Math.floor(Number(definition.experience) || 0));
+    const baseExperience = Math.max(100, Math.floor(Number(definition.experience) || 0));
     return Object.freeze({
       level, baseLevel, statMultiplier, stats: Object.freeze(stats),
       experience: Math.floor(baseExperience * Math.pow(2, level - 1))

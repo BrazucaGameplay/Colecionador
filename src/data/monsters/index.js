@@ -130,7 +130,7 @@ export const MONSTER_DEFINITIONS = Object.freeze({
       energyRegen: 0,
       tenacity: 0
     }),
-    experience: 45,
+    experience: 250,
     drops: getMonsterDropTable('orc'),
     bestiary: Object.freeze({
       description: 'Um guerreiro orc das regiões selvagens que empunha uma clava pesada. Sua força física representa uma ameaça para aventureiros que se aproximam demais.',
@@ -170,7 +170,7 @@ export const MONSTER_DEFINITIONS = Object.freeze({
       energyRegen: 0,
       tenacity: 0
     }),
-    experience: 45,
+    experience: 200,
     drops: getMonsterDropTable('goblin'),
     bestiary: Object.freeze({
       description: 'Um goblin ágil que percorre o pântano armado com adagas. Ataca aventureiros que invadem seu território.',
@@ -199,7 +199,7 @@ export const MONSTER_DEFINITIONS = Object.freeze({
       movementSpeed: 1.1, maxHealth: 1000, maxEnergy: 20,
       healthRegen: 0.2, energyRegen: 0
     }),
-    experience: 120,
+    experience: 500,
     drops: getMonsterDropTable('lobo-invernal'),
     collision: Object.freeze({ radius: 20 }),
     deathDurationMs: 600,
@@ -218,7 +218,7 @@ export const MONSTER_DEFINITIONS = Object.freeze({
       movementSpeed: 0.62, maxHealth: 2800, maxEnergy: 30,
       healthRegen: 0.15, energyRegen: 0.1, tenacity: 5
     }),
-    experience: 300, drops: getMonsterDropTable('ice-golem'),
+    experience: 1000, drops: getMonsterDropTable('ice-golem'),
     bestiary: Object.freeze({
       description: 'Um gigante colossal de gelo que avança lentamente e golpeia com força devastadora.',
       cardAsset: 'assets/cards/monsters/golem_de_gelo/gigante_de_gelo.webp'

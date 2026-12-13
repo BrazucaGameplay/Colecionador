@@ -1,3 +1,12 @@
+## 2.39.25 — balancear EXP de monstros e progressão
+
+- EXP-base dos monstros comuns: Slime 100, Goblin 200, Orc 250, Lobo Invernal 500 e Gigante de Gelo 1.000.
+- EXP-base dos Bosses: Sentinela Caído 5.000, Guardião do Pântano 10.000 e Gigante de Gelo Ancião 20.000.
+- Recompensa de morte mantém escalonamento ×2 por nível efetivo; o resolver garante piso absoluto de 100 EXP.
+- Requisito para avançar do nível N passa a 10.000 × 2^(N−1), substituindo 1.000 × 3^(N−1). As duas curvas dobram por nível para preservar uma proporção de progressão consistente.
+- Mantidos níveis de spawn, atributos, drops, recompensas de itens e pontos de atributos por nível.
+- Versão PATCH: 2.39.24 → 2.39.25.
+
 ## 2.39.24 — corrigir o multiplicador de dano periódico
 
 - Corrigida a aplicação de Poder da Habilidade também no ramo de dano periódico aplicado diretamente a um alvo; a área e o veneno passam a usar o mesmo multiplicador.
