@@ -95,7 +95,7 @@ export const MONSTER_DEFINITIONS = Object.freeze({
   slime: Object.freeze({
     id: 'slime', name: 'Slime', rarity: 'Comum', maxHealth: 350, speed: 180, defense: 45,
     stats: Object.freeze({
-      attack: 102, defense: 45, penetration: 0, attackSpeed: 1,
+      attack: 125, defense: 45, penetration: 0, attackSpeed: 1,
       movementSpeed: 1, maxHealth: 350, maxEnergy: 20,
       healthRegen: 0, energyRegen: 0, tenacity: 0
     }),
@@ -119,7 +119,7 @@ export const MONSTER_DEFINITIONS = Object.freeze({
     speed: 180,
     defense: 65,
     stats: Object.freeze({
-      attack: 108,
+      attack: 155,
       defense: 65,
       penetration: 0,
       attackSpeed: 0.8,
@@ -159,7 +159,7 @@ export const MONSTER_DEFINITIONS = Object.freeze({
     speed: 65,
     defense: 50,
     stats: Object.freeze({
-      attack: 104,
+      attack: 135,
       defense: 50,
       penetration: 0,
       attackSpeed: 0.8,
@@ -195,7 +195,7 @@ export const MONSTER_DEFINITIONS = Object.freeze({
     category: 'monster', spawnable: true,
     maxHealth: 1000, speed: 180, defense: 40,
     stats: Object.freeze({
-      attack: 106, defense: 40, penetration: 0, attackSpeed: 1.05,
+      attack: 145, defense: 40, penetration: 0, attackSpeed: 1.05,
       movementSpeed: 1.1, maxHealth: 1000, maxEnergy: 20,
       healthRegen: 0.2, energyRegen: 0
     }),
@@ -214,7 +214,7 @@ export const MONSTER_DEFINITIONS = Object.freeze({
     id: 'ice-golem', name: 'Gigante de Gelo', rarity: 'Comum', category: 'monster', spawnable: true,
     maxHealth: 2800, speed: 180, defense: 65,
     stats: Object.freeze({
-      attack: 112, defense: 65, penetration: 0, attackSpeed: 0.65,
+      attack: 175, defense: 65, penetration: 0, attackSpeed: 0.65,
       movementSpeed: 0.62, maxHealth: 2800, maxEnergy: 30,
       healthRegen: 0.15, energyRegen: 0.1, tenacity: 5
     }),

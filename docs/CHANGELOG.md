@@ -1,3 +1,12 @@
+## 2.39.21 — restaurar dano efetivo dos monstros comuns
+
+- Recalibra o ataque-base: Slime 125, Goblin 135, Lobo Invernal 145, Orc 155 e Gigante de Gelo 175.
+- O ataque dos monstros comuns cresce 1% por nível; no nível 35, os ataques-base ficam aproximadamente entre 168 e 235.
+- Contra a defesa inicial de 100 do jogador, o dano por acerto no nível 1 varia de 25 (Slime) a 75 (Gigante de Gelo).
+- Bosses preservam seus atributos e o crescimento de ataque de 5% por nível.
+- Mantidos vida, defesa, velocidades de ataque, animações, tempos, cooldowns, habilidades, spawn, níveis, XP e recompensas.
+- Versão PATCH: 2.39.20 → 2.39.21.
+
 ## 2.39.20 — reduz o ataque dos monstros comuns para combate em hordas
 
 - Reduz o ataque-base: Slime 102, Goblin 104, Lobo Invernal 106, Orc 108 e Gigante de Gelo 112.

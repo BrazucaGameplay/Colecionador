@@ -6,7 +6,7 @@ const toLevel = (value, fallback = 1) => {
 
 /** Resolve nível, atributos de combate e recompensa para uma aparição individual. */
 export default class MonsterLevelResolver {
-  constructor({ random = Math.random, playerInfluence = 0.25, statGrowthPerLevel = 0.05, monsterAttackGrowthPerLevel = 0.0025 } = {}) {
+  constructor({ random = Math.random, playerInfluence = 0.25, statGrowthPerLevel = 0.05, monsterAttackGrowthPerLevel = 0.01 } = {}) {
     this.random = typeof random === 'function' ? random : Math.random;
     this.playerInfluence = Math.max(0, Math.min(1, Number(playerInfluence) || 0));
     this.statGrowthPerLevel = Math.max(0, Number(statGrowthPerLevel) || 0);
