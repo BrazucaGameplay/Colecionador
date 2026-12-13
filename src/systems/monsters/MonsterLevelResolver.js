@@ -1,10 +1,15 @@
+import { calculateDamageAfterDefense } from '../../entities/combat-damage.js';
+
 const SCALING_STATS = new Set(['attack', 'defense', 'maxHealth']);
+const REFERENCE_HORDE_SIZE = 10;
+const REFERENCE_HORDE_DAMAGE_RATIO = 0.9;
 const toLevel = (value, fallback = 1) => {
   const parsed = Number(value);
   return Number.isFinite(parsed) ? Math.max(1, Math.floor(parsed)) : fallback;
 };
+const roundStat = value => Math.max(0, Math.round(value * 100) / 100);
 
-/** Resolve nível, atributos de combate e recompensa para uma aparição individual. */
+/** Resolve nível e atributos proporcionais ao jogador para cada aparição. */
 export default class MonsterLevelResolver {
   constructor({ random = Math.random, playerInfluence = 0.25, statGrowthPerLevel = 0.05, monsterAttackGrowthPerLevel = 0.01, monsterDefenseGrowthPerLevel = 0.01 } = {}) {
     this.random = typeof random === 'function' ? random : Math.random;
@@ -14,7 +19,7 @@ export default class MonsterLevelResolver {
     this.monsterDefenseGrowthPerLevel = Math.max(0, Number(monsterDefenseGrowthPerLevel) || 0);
   }
 
-  resolve(definition, zone = {}, playerLevel = 1) {
+  resolve(definition, zone = {}, playerLevel = 1, playerStats = null) {
     if (!definition || typeof definition !== 'object') {
       throw new TypeError('MonsterLevelResolver exige uma definição de espécie.');
     }
@@ -28,25 +33,79 @@ export default class MonsterLevelResolver {
       ? Math.min(maxLevel, Math.max(minLevel, toLevel(configuredBase)))
       : minLevel + Math.floor(randomValue * (baseMax - minLevel + 1));
     const safePlayerLevel = toLevel(playerLevel);
-    const adjustedLevel = baseLevel + Math.round((safePlayerLevel - baseLevel) * this.playerInfluence);
-    const level = Math.max(minLevel, Math.min(maxLevel, adjustedLevel));
-    const statMultiplier = 1 + Math.max(0, level - 1) * this.statGrowthPerLevel;
+    const usesPlayerBaseline = playerStats && typeof playerStats === 'object';
+    // O nível do encontro acompanha o jogador; zonas não criam desnível artificial.
+    const level = usesPlayerBaseline
+      ? safePlayerLevel
+      : Math.max(minLevel, Math.min(maxLevel, baseLevel + Math.round((safePlayerLevel - baseLevel) * this.playerInfluence)));
+    const statMultiplier = usesPlayerBaseline ? 1 : 1 + Math.max(0, level - 1) * this.statGrowthPerLevel;
     const sourceStats = definition.stats && typeof definition.stats === 'object' ? definition.stats : {};
-    const stats = Object.fromEntries(Object.entries(sourceStats).map(([key, value]) => {
-      const numeric = Number(value);
-      if (!Number.isFinite(numeric)) return [key, value];
-      const growthPerLevel = definition.category !== 'boss' && key === 'attack'
-        ? this.monsterAttackGrowthPerLevel
-        : definition.category !== 'boss' && key === 'defense'
-          ? this.monsterDefenseGrowthPerLevel
-          : this.statGrowthPerLevel;
-      const multiplier = 1 + Math.max(0, level - 1) * growthPerLevel;
-      const scaled = numeric * multiplier;
-      return [key, SCALING_STATS.has(key) ? Math.max(0, Math.round(scaled * 100) / 100) : numeric];
-    }));
+    let stats;
+
+    if (usesPlayerBaseline) {
+      const playerValue = key => {
+        const value = Number(playerStats[key]);
+        return Number.isFinite(value) ? Math.max(0, value) : 0;
+      };
+      const isBoss = definition.category === 'boss';
+      const ratio = isBoss ? 1 : 0.1;
+      const playerAttackSpeed = Math.max(0.1, playerValue('attackSpeed') || 1);
+      const speciesAttackSpeed = Math.max(0.1, Number(sourceStats.attackSpeed) || 1);
+      const monsterHealth = roundStat(playerValue('maxHealth') * ratio);
+      const monsterDefense = roundStat(playerValue('defense') * ratio);
+      const monsterPenetration = roundStat(playerValue('penetration') * ratio);
+      let monsterAttack = playerValue('attack');
+
+      if (!isBoss) {
+        // Estima quantos golpes o jogador precisa para eliminar cada alvo da horda.
+        // A soma das janelas de ataque dos dez inimigos define um orçamento de dano
+        // equivalente a 90% da vida do jogador, deixando pequena margem antes das habilidades.
+        const playerDamagePerHit = Math.max(1, calculateDamageAfterDefense(
+          playerValue('attack'), monsterDefense, playerValue('penetration')
+        ));
+        const hitsToKill = Math.max(1, Math.ceil(monsterHealth / playerDamagePerHit));
+        let expectedMonsterAttacks = 0;
+        for (let position = 1; position <= REFERENCE_HORDE_SIZE; position++) {
+          const lifetimeSeconds = Math.max(0, (position * hitsToKill - 1) / playerAttackSpeed);
+          expectedMonsterAttacks += Math.max(0, Math.ceil(lifetimeSeconds * speciesAttackSpeed - 1e-9));
+        }
+        const targetDamagePerHit = playerValue('maxHealth') * REFERENCE_HORDE_DAMAGE_RATIO /
+          Math.max(1, expectedMonsterAttacks);
+        const effectivePlayerDefense = Math.max(0, playerValue('defense') - monsterPenetration);
+        monsterAttack = targetDamagePerHit * (100 + effectivePlayerDefense) / 100;
+      }
+
+      stats = Object.freeze({
+        ...sourceStats,
+        attack: roundStat(monsterAttack),
+        defense: monsterDefense,
+        penetration: monsterPenetration,
+        attackSpeed: isBoss ? playerAttackSpeed : speciesAttackSpeed,
+        movementSpeed: Number.isFinite(Number(sourceStats.movementSpeed)) ? Math.max(0, Number(sourceStats.movementSpeed)) : 1,
+        maxHealth: monsterHealth,
+        maxEnergy: roundStat(playerValue('maxEnergy') * ratio),
+        healthRegen: roundStat(playerValue('healthRegen') * ratio),
+        energyRegen: roundStat(playerValue('energyRegen') * ratio),
+        tenacity: roundStat(playerValue('tenacity') * ratio)
+      });
+    } else {
+      stats = Object.freeze(Object.fromEntries(Object.entries(sourceStats).map(([key, value]) => {
+        const numeric = Number(value);
+        if (!Number.isFinite(numeric)) return [key, value];
+        const growthPerLevel = definition.category !== 'boss' && key === 'attack'
+          ? this.monsterAttackGrowthPerLevel
+          : definition.category !== 'boss' && key === 'defense'
+            ? this.monsterDefenseGrowthPerLevel
+            : this.statGrowthPerLevel;
+        const multiplier = 1 + Math.max(0, level - 1) * growthPerLevel;
+        const scaled = numeric * multiplier;
+        return [key, SCALING_STATS.has(key) ? roundStat(scaled) : numeric];
+      })));
+    }
+
     const baseExperience = Math.max(100, Math.floor(Number(definition.experience) || 0));
     return Object.freeze({
-      level, baseLevel, statMultiplier, stats: Object.freeze(stats),
+      level, baseLevel, statMultiplier, stats,
       experience: Math.floor(baseExperience * Math.pow(2, level - 1))
     });
   }

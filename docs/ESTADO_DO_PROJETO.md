@@ -4,8 +4,8 @@
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Publicação:** versão e integridade SHA-256 são confirmadas pelo workflow `Deploy` associado ao SHA exato; consultar a execução mais recente para identificar a versão efetivamente publicada.  
 **Última versão confirmada no Android:** 2.27.0 (02/12/2026)  
-**Última alteração registrada:** 2.39.21 (recalibração do ataque dos monstros comuns para combate em hordas)  
-**Atualizado em:** 13/12/2026 — versão 2.39.25 eleva a EXP-base de monstros e Bosses, fixa o mínimo em 100 e ajusta a curva de nível para 10.000 × 2^(N−1); versão 2.39.24 corrige a aplicação de Poder da Habilidade no dano periódico de alvo único e sincroniza as descrições das passivas;
+**Última alteração registrada:** 2.39.26 (balanceamento proporcional de monstros comuns e Bosses em relação aos atributos do jogador)
+**Atualizado em:** 13/12/2026 — versão 2.39.26 alinha o nível e os atributos dos monstros ao jogador, equilibra hordas de dez inimigos e confrontos individuais contra Bosses; versão 2.39.25 ajusta a EXP-base e a curva de progressão;
 
 ## Drops e presentes
 
@@ -405,3 +405,12 @@
 - **Escalonamento da recompensa:** EXP-base × 2^(nível do monstro−1). A recompensa dobra a cada nível efetivo do monstro.
 - **EXP necessária para avançar do nível N:** 10.000 × 2^(N−1). Progressão inicial: nível 1→2 = 10.000; 2→3 = 20.000; 3→4 = 40.000; 4→5 = 80.000; 5→6 = 160.000.
 - A curva de recompensa dos monstros e a curva de requisito do jogador usam o mesmo multiplicador por nível, mantendo a proporção de progressão entre faixas. Permanecem inalterados níveis de spawn, atributos, recompensas de itens, drops de cartas e pontos de atributos por nível.
+
+## Balanceamento proporcional de combate (2.39.26)
+
+- **Nível:** monstros comuns e Bosses surgem no nível atual do jogador, independentemente da faixa originalmente configurada na zona. Quando o jogador sobe de nível ou distribui atributos permanentes, as criaturas vivas são recalibradas em até 500 ms, preservando a proporção de vida e energia atuais.
+- **Hordas de dez monstros:** cada criatura comum recebe 10% da vida máxima, defesa, penetração, energia e regenerações-base do jogador. O ataque é calculado conforme os golpes necessários para eliminar um alvo e as janelas de ataque dos dez inimigos, distribuindo 90% da vida do jogador como orçamento de dano teórico da horda. A velocidade de ataque de cada espécie entra no cálculo.
+- **Bosses:** vida, ataque, defesa, penetração, energia, regenerações e velocidade de ataque equivalem a 100% dos atributos-base do jogador no mesmo nível, estabelecendo o confronto de referência 1 contra 1. Removida a redução adicional de 50% aplicada aos ataques corpo a corpo dos Bosses.
+- **Mitigação:** jogador e monstros usam dano proporcional: dano final = arredondamento de dano bruto × 100 / (100 + defesa efetiva), com defesa efetiva igual ao máximo entre zero e defesa menos penetração. Todo dano bruto positivo causa ao menos 1 ponto, evitando imunidade por subtração fixa.
+- **Referência matemática no nível 1:** jogador com 1.000 de vida, 100 de ataque, 100 de defesa e 1 ataque/s; cada Slime de referência fica com 100 de vida, 10 de defesa e 18 de ataque. O jogador causa 91 por golpe e precisa de dois golpes por criatura; cada Slime causa 9 por golpe. Considerando o foco sequencial do jogador, os dez Slimes somam aproximadamente 900 de dano antes de serem eliminados, deixando uma margem-base de 10% para as habilidades.
+- **Vantagem do jogador:** habilidades ativas e passivas das waifus permanecem inalteradas e melhoram o resultado do jogador sobre essa referência básica. EXP, drops, população, respawn, animações e recargas não foram alterados.

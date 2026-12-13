@@ -1,3 +1,13 @@
+## 2.39.26 — equilibrar hordas e Bosses pelos atributos do jogador
+
+- Monstros comuns passam a acompanhar o nível atual do jogador e recebem 10% de sua vida, defesa, penetração, energia e regenerações-base.
+- Ataque comum é calculado pelo número de golpes necessários para eliminar um alvo e pelas janelas de ataque dos dez inimigos; o orçamento total teórico da horda corresponde a 90% da vida do jogador. A velocidade de ataque de cada espécie entra no cálculo.
+- Bosses passam a usar 100% dos atributos-base do jogador no mesmo nível, para o confronto de referência 1 contra 1; removida a redução de 50% aplicada ao ataque corpo a corpo de Boss.
+- Player e monstros passam a usar mitigação proporcional por defesa e penetração, impedindo que a defesa anule completamente ataques menores.
+- Monstros já vivos são recalibrados quando o jogador sobe de nível ou altera atributos permanentes, preservando as proporções atuais de vida e energia.
+- Habilidades, passivas, experiência, drops, população, respawn, animações e recargas permanecem inalterados.
+- Versão PATCH: 2.39.25 → 2.39.26.
+
 ## 2.39.25 — balancear EXP de monstros e progressão
 
 - EXP-base dos monstros comuns: Slime 100, Goblin 200, Orc 250, Lobo Invernal 500 e Gigante de Gelo 1.000.

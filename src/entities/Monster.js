@@ -1,6 +1,7 @@
 /**
  * Estado lógico puro de um monstro. Não importa Phaser, física, input ou arte.
  */
+import { calculateDamageAfterDefense } from './combat-damage.js';
 export default class Monster {
   constructor({ id, speciesId, x, y, definition, spawnZoneId, level = 1, stats = null, experienceReward = null }) {
     if (!id || !speciesId || !definition) {
@@ -130,9 +131,7 @@ export default class Monster {
   takeDamage(amount = 1, penetration = 0, now = 0) {
     if (!this.alive) return { applied: 0, health: this.health, dead: this.dead };
 
-    const rawDamage = Math.max(0, Math.floor(Number(amount) || 0));
-    const effectiveDefense = Math.max(0, this.defense - Math.max(0, Math.floor(Number(penetration) || 0)));
-    const applied = Math.max(0, rawDamage - effectiveDefense);
+    const applied = calculateDamageAfterDefense(amount, this.defense, penetration);
     if (applied <= 0) return { applied: 0, health: this.health, dead: false };
 
     this.markCombat(now);

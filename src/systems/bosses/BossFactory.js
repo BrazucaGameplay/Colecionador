@@ -26,10 +26,10 @@ export default class BossFactory extends MonsterFactory {
    }
   }
  }
- create(definition, point, zone, playerLevel = 1) {
+ create(definition, point, zone, playerLevel = 1, playerStats = null) {
   this.registerAnimations(definition);
   const id = 'boss-' + definition.id + '-' + zone.id + '-' + (++this.sequence);
-  const resolved = this.levelResolver.resolve(definition, zone, playerLevel);
+  const resolved = this.levelResolver.resolve(definition, zone, playerLevel, playerStats);
   const entity = new Monster({
    id, speciesId: definition.id, x: point.x, y: point.y, definition, spawnZoneId: zone.id,
    level: resolved.level, stats: resolved.stats, experienceReward: resolved.experience

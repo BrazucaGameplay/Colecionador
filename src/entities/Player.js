@@ -1,6 +1,7 @@
 import {
   ATTRIBUTE_KEYS, DEFAULT_PLAYER_ATTRIBUTES, DEFAULT_SKILL_POWER, DERIVED_STAT_LABELS, PLAYER_ATTRIBUTES
 } from '../data/player/PlayerAttributeConfig.js';
+import { calculateDamageAfterDefense } from './combat-damage.js';
 
 export const DEFAULT_PLAYER_STATS = Object.freeze({
   attack: 100, defense: 100, penetration: 0, attackSpeed: 1, movementSpeed: 1,
@@ -83,8 +84,7 @@ export default class Player {
   takeDamage(amount = 1, now = 0, penetration = 0) {
     if (!this.alive) return { applied: 0, health: this.health, dead: true };
     if (Number(now) < this.invulnerableUntil) return { applied: 0, health: this.health, dead: false, invulnerable: true };
-    const effectiveDefense = Math.max(0, this.stats.defense - Math.max(0, safe(penetration)));
-    const applied = Math.max(0, safe(amount) - effectiveDefense);
+    const applied = calculateDamageAfterDefense(amount, this.stats.defense, penetration);
     if (!applied) return { applied: 0, health: this.health, dead: false };
     this.markCombat(now);
     this.health = Math.max(0, this.health - applied);
@@ -108,7 +108,7 @@ export default class Player {
     return true;
   }
   getAttackDamage(defense = 0) {
-    return Math.max(1, Math.floor(this.stats.attack - Math.max(0, safe(defense) - this.stats.penetration)));
+    return calculateDamageAfterDefense(this.stats.attack, defense, this.stats.penetration);
   }
 
   allocateStat(attribute) {

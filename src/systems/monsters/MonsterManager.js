@@ -53,6 +53,7 @@ export default class MonsterManager {
     this.entries = new Map();
     this.factory = new factoryClass(scene, { depthManager, random });
     this.destroyed = false;
+    this.playerScalingSignature = this.getPlayerScalingSignature();
 
     // Coleções estáveis: consultas de combate não alocam arrays/sets por frame.
     this.activeEntries = new Set();
@@ -83,9 +84,41 @@ export default class MonsterManager {
   }
 
   createMonster(definition, point, zone) {
-    const entry = this.factory.create(definition, point, zone, this.player?.level || 1);
+    const entry = this.factory.create(definition, point, zone, this.player?.level || 1, this.player?.baseStats || this.player?.stats || null);
     this.entries.set(entry.entity.id, entry);
     return entry;
+  }
+
+  getPlayerScalingSignature() {
+    const stats = this.player?.baseStats || this.player?.stats || {};
+    const values = Object.entries(stats).sort(([left], [right]) => left.localeCompare(right));
+    return `${this.player?.level || 1}|${values.map(([key, value]) => `${key}:${Number(value) || 0}`).join(',')}`;
+  }
+
+  syncPlayerScaling() {
+    const signature = this.getPlayerScalingSignature();
+    if (signature === this.playerScalingSignature) return false;
+    this.playerScalingSignature = signature;
+    const playerStats = this.player?.baseStats || this.player?.stats;
+    if (!playerStats) return false;
+    const playerLevel = this.player?.level || 1;
+    for (const entry of this.entries.values()) {
+      const entity = entry.entity;
+      if (!entity?.alive) continue;
+      const healthRatio = entity.maxHealth > 0 ? entity.health / entity.maxHealth : 1;
+      const energyRatio = entity.maxEnergy > 0 ? entity.energy / entity.maxEnergy : 1;
+      const resolved = this.factory.levelResolver.resolve(entity.definition, entry.zone, playerLevel, playerStats);
+      entity.level = resolved.level;
+      entity.experienceReward = resolved.experience;
+      entity.stats = Object.freeze({ ...entity.stats, ...resolved.stats });
+      entity.maxHealth = Math.max(1, Number(entity.stats.maxHealth) || 1);
+      entity.health = Math.max(1, Math.min(entity.maxHealth, entity.maxHealth * healthRatio));
+      entity.maxEnergy = Math.max(0, Number(entity.stats.maxEnergy) || 0);
+      entity.energy = Math.max(0, Math.min(entity.maxEnergy, entity.maxEnergy * energyRatio));
+      entity.defense = entity.stats.defense;
+      entity.speed = Math.max(0, Number(entity.definition.speed) || 0) * entity.stats.movementSpeed;
+    }
+    return true;
   }
 
   countAliveInZone(zoneId) {
@@ -216,6 +249,7 @@ export default class MonsterManager {
     let phase = performance.now();
 
     if (now >= this.nextSpawnerCheckAt) {
+      this.syncPlayerScaling();
       this.spawner.update(now);
       this.nextSpawnerCheckAt = now + this.spawnerCheckIntervalMs;
     }
@@ -287,6 +321,7 @@ export default class MonsterManager {
     this.scene = null;
     this.navigation = null;
     this.player = null;
+    this.playerScalingSignature = null;
     this.definitions = null;
     this.onKill = null;
     this.combatEventPipeline = null;
