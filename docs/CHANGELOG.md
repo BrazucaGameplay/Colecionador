@@ -1,3 +1,11 @@
+## 2.39.16 — rebalanceia monstros, Bosses e experiência (13/12/2026)
+
+- A EXP de cada monstro passa a dobrar por nível: recompensa-base × 2^(nível−1); o requisito de EXP do jogador permanece inalterado.
+- Ilha 1 mantém monstros entre os níveis 1 e 5; Ilha 2 ajusta o Sentinela Caído ao nível 10; Ilha 3 ajusta o Guardião ao nível 20; Ilha 4 ajusta monstros e Gigante de Gelo Ancião ao nível 35.
+- Recalibra atributos-base dos monstros e Bosses para a escala do jogador (100 de ataque e 100 de defesa no nível 1), corrigindo valores que estavam próximos de 1 e não representavam combate funcional.
+- Mantém os ganhos atuais dos quatro atributos do jogador e os 3 pontos por nível; não altera a fórmula de EXP necessária para subir de nível.
+- Ilha 5 permanece fora do catálogo; nenhum conteúdo futuro foi criado.
+
 ## 2.39.15 — reinicia os saves de todos os jogadores (12/12/2026)
 
 - Na primeira abertura desta versão, remove o save principal, backups e arquivos de recuperação associados à chave de persistência do jogo no armazenamento local do dispositivo.

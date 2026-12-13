@@ -359,3 +359,12 @@
 - **Controle de execução:** um marcador local impede repetir o reset em cada abertura posterior.
 - **Alcance:** a operação ocorre individualmente em cada dispositivo quando o jogador abre a versão publicada; não existe um banco central de saves de jogadores para apagar remotamente.
 - **Irreversibilidade:** os dados locais anteriores e seus backups associados são removidos deliberadamente, conforme solicitação explícita do autor.
+
+
+## Balanceamento de monstros e progressão (2.39.16)
+
+- **Atributos do jogador mantidos:** Força +2 ataque/+1 penetração; Vitalidade +1 defesa/+10 vida máxima/+0,5 regeneração de vida/+5 energia máxima; Agilidade +1 ataque/+5% velocidade de ataque/+3% movimento; Poder Interno +0,1 poder de habilidade/+0,5 regeneração de energia. Permanecem 3 pontos distribuíveis por nível.
+- **EXP de monstros:** recompensa-base × 2^(nível−1): nível 1 = 100, nível 2 = 200, nível 3 = 400, nível 4 = 800, nível 5 = 1.600 e nível 10 = 51.200 para uma base de 100. A fórmula de EXP exigida do jogador continua 1.000 × 3^(nível−1).
+- **Marcos de dificuldade configurados:** Ilha 1, monstros níveis 1–5; Ilha 2, Sentinela Caído nível 10; Ilha 3, Guardião da Floresta nível 20 (Orcs comuns continuam na faixa 10–20); Ilha 4, Lobo Invernal, Gigante de Gelo e Boss nível 35.
+- **Escalonamento de atributos:** ataque, defesa e vida máxima de monstros/Boss continuam crescendo 5% por nível acima do nível 1; os atributos-base foram elevados para refletir a defesa e o ataque iniciais reais do jogador.
+- **Ilha 5:** ainda não existe no catálogo e não foi criada nesta alteração.

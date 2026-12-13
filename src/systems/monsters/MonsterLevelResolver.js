@@ -39,7 +39,7 @@ export default class MonsterLevelResolver {
     const baseExperience = Math.max(0, Math.floor(Number(definition.experience) || 0));
     return Object.freeze({
       level, baseLevel, statMultiplier, stats: Object.freeze(stats),
-      experience: Math.floor(baseExperience * level)
+      experience: Math.floor(baseExperience * Math.pow(2, level - 1))
     });
   }
 }
