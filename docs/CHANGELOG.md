@@ -1,3 +1,16 @@
+## 2.39.29 — ampliar bônus das waifus para acelerar o ritmo do jogo
+
+- Mantida a mecânica atual de escala dos monstros e do combate; o ajuste atua somente nas passivas das cartas waifu.
+- Slime: vida máxima +250 (antes +50); defesa permanece +5.
+- Orca: regeneração de vida +8/s (antes +2/s) e vida máxima +250 (antes +50).
+- Azrathia: velocidade de ataque +25% (antes +8%), vida máxima +200 (antes +50) e defesa permanece +5.
+- Globina: penetração +30 (antes +8) e movimento +15% (antes +5%). Yuki: movimento +15% (antes +5%) e defesa permanece +5.
+- Diana: ataque +35 (antes +8) e defesa permanece +5. Thea: ataque +35 (antes +8), vida máxima +200 (antes +50) e redução de dano de criaturas de gelo +10 (antes +8).
+- Hécathria: energia recebida por golpe +5 (antes +2); dano contra alvos sob o Decreto +35 (antes +15); bônus por eliminação +10, até +50 (antes +5, até +25).
+- Bônus de defesa plana permanecem baixos, em +5 por carta. Qualidade e intimidade continuam escalando os valores normalmente. Habilidades ativas, custos, recargas, drops, equipamento e mecânica de monstros não foram alterados.
+- Valores de referência: qualidade Plebeia e intimidade nível 1.
+- Versão PATCH: 2.39.28 → 2.39.29.
+
 ## 2.39.28 — rebalancear passivas das cartas waifu para a escala atual de atributos
 
 - Reduzidos os bônus fixos de vida, defesa, ataque, penetração e regeneração para que três cartas equipadas não concedam vantagem excessiva contra monstros escalados somente pelos atributos-base do jogador.
