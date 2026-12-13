@@ -1,3 +1,7 @@
+## 2.39.17 — respeita contrato de vida do Boss glacial (13/12/2026)
+
+- Mantém o Gigante de Gelo Ancião com 1.000 de vida-base, conforme exigência do validador oficial de assets; o escalonamento por nível continua aplicado pelo resolver.
+
 ## 2.39.16 — rebalanceia monstros, Bosses e experiência (13/12/2026)
 
 - A EXP de cada monstro passa a dobrar por nível: recompensa-base × 2^(nível−1); o requisito de EXP do jogador permanece inalterado.

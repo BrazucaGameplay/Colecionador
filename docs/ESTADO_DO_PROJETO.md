@@ -368,3 +368,8 @@
 - **Marcos de dificuldade configurados:** Ilha 1, monstros níveis 1–5; Ilha 2, Sentinela Caído nível 10; Ilha 3, Guardião da Floresta nível 20 (Orcs comuns continuam na faixa 10–20); Ilha 4, Lobo Invernal, Gigante de Gelo e Boss nível 35.
 - **Escalonamento de atributos:** ataque, defesa e vida máxima de monstros/Boss continuam crescendo 5% por nível acima do nível 1; os atributos-base foram elevados para refletir a defesa e o ataque iniciais reais do jogador.
 - **Ilha 5:** ainda não existe no catálogo e não foi criada nesta alteração.
+
+
+## Ajuste do contrato do Gigante de Gelo Ancião (2.39.17)
+
+- A vida-base permanece em 1.000 conforme o validador oficial; o multiplicador de nível continua elevando a vida efetiva do encontro de nível 35.
