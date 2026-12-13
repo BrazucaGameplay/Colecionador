@@ -19,7 +19,7 @@ export default class MonsterLevelResolver {
     this.monsterDefenseGrowthPerLevel = Math.max(0, Number(monsterDefenseGrowthPerLevel) || 0);
   }
 
-  resolve(definition, zone = {}, playerLevel = 1, playerStats = null) {
+  resolve(definition, zone = {}, playerLevel = 1, playerStats = null, levelOverride = null) {
     if (!definition || typeof definition !== 'object') {
       throw new TypeError('MonsterLevelResolver exige uma definição de espécie.');
     }
@@ -34,9 +34,10 @@ export default class MonsterLevelResolver {
       : minLevel + Math.floor(randomValue * (baseMax - minLevel + 1));
     const safePlayerLevel = toLevel(playerLevel);
     const usesPlayerBaseline = playerStats && typeof playerStats === 'object';
-    // O nível do encontro acompanha o jogador; zonas não criam desnível artificial.
-    const level = usesPlayerBaseline
-      ? safePlayerLevel
+    // O nível continua vindo da faixa configurada na zona, com influência moderada do jogador.
+    // A recalibração de atributos pode fixar o nível já sorteado para não rerrolar criaturas vivas.
+    const level = levelOverride !== null && levelOverride !== undefined
+      ? Math.max(minLevel, Math.min(maxLevel, toLevel(levelOverride)))
       : Math.max(minLevel, Math.min(maxLevel, baseLevel + Math.round((safePlayerLevel - baseLevel) * this.playerInfluence)));
     const statMultiplier = usesPlayerBaseline ? 1 : 1 + Math.max(0, level - 1) * this.statGrowthPerLevel;
     const sourceStats = definition.stats && typeof definition.stats === 'object' ? definition.stats : {};
@@ -48,9 +49,11 @@ export default class MonsterLevelResolver {
         return Number.isFinite(value) ? Math.max(0, value) : 0;
       };
       const isBoss = definition.category === 'boss';
-      const ratio = isBoss ? 1 : 0.1;
+      const ratio = isBoss ? 1 : level < safePlayerLevel ? 0.08 : level > safePlayerLevel ? 0.12 : 0.10;
       const playerAttackSpeed = Math.max(0.1, playerValue('attackSpeed') || 1);
       const speciesAttackSpeed = Math.max(0.1, Number(sourceStats.attackSpeed) || 1);
+      // Criaturas abaixo do jogador usam 8%, no mesmo nível 10% e acima 12%.
+      // Bosses preservam 100% dos atributos-base para o confronto individual.
       const monsterHealth = roundStat(playerValue('maxHealth') * ratio);
       const monsterDefense = roundStat(playerValue('defense') * ratio);
       const monsterPenetration = roundStat(playerValue('penetration') * ratio);

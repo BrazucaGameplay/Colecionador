@@ -107,7 +107,7 @@ export default class MonsterManager {
       if (!entity?.alive) continue;
       const healthRatio = entity.maxHealth > 0 ? entity.health / entity.maxHealth : 1;
       const energyRatio = entity.maxEnergy > 0 ? entity.energy / entity.maxEnergy : 1;
-      const resolved = this.factory.levelResolver.resolve(entity.definition, entry.zone, playerLevel, playerStats);
+      const resolved = this.factory.levelResolver.resolve(entity.definition, entry.zone, playerLevel, playerStats, entity.level);
       entity.level = resolved.level;
       entity.experienceReward = resolved.experience;
       entity.stats = Object.freeze({ ...entity.stats, ...resolved.stats });

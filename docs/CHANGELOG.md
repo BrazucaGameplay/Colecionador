@@ -1,3 +1,12 @@
+## 2.39.27 — restaurar níveis variados e escalar atributos pela diferença de nível
+
+- Monstros comuns voltam a respeitar os níveis configurados por zona: nível fixo quando `baseLevel` está definido e sorteio entre `minLevel` e `maxLevel` quando há faixa.
+- Monstro abaixo do jogador recebe 8% dos atributos-base aplicáveis; no mesmo nível recebe 10%; acima recebe 12%. A regra alcança vida, defesa, penetração, energia e regenerações.
+- O ataque dos monstros comuns continua calculado pelo orçamento de dano de 90% da vida do jogador para a referência de dez inimigos, considerando os golpes para eliminar cada alvo e a velocidade de ataque da espécie.
+- A recalibração de atributos ao subir de nível ou distribuir pontos preserva o nível sorteado das criaturas vivas e recalcula a proporção correta em relação ao jogador.
+- Bosses preservam 100% dos atributos-base para o combate individual 1v1; mitigação, habilidades, passivas, EXP, drops, população e respawn permanecem inalterados.
+- Versão PATCH: 2.39.26 → 2.39.27.
+
 ## 2.39.26 — equilibrar hordas e Bosses pelos atributos do jogador
 
 - Monstros comuns passam a acompanhar o nível atual do jogador e recebem 10% de sua vida, defesa, penetração, energia e regenerações-base.
