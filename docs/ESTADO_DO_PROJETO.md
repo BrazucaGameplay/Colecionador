@@ -385,3 +385,11 @@
 - **Bosses:** Sentinela Caído 2.200 vida/150 ataque/75 defesa; Guardião do Pântano 3.000/160/85; Gigante de Gelo Ancião 4.000/175/95. O escalonamento por nível existente continua aplicado.
 - **Alcance:** Goblin passa de 10 m para 2 m, alinhado ao combate corpo a corpo.
 - **Preservado:** velocidades de ataque dos monstros e Bosses, cooldowns, tempos e animações de ataque, habilidades, níveis e fórmula de escalonamento.
+
+
+## Balanceamento do ataque de monstros comuns (2.39.20)
+
+- Ataque-base: Slime 102, Goblin 104, Lobo Invernal 106, Orc 108 e Gigante de Gelo 112.
+- O ataque dos monstros comuns cresce 0,25% por nível; no nível 35, os ataques efetivos ficam aproximadamente entre 111 e 122, em vez de multiplicarem por 2,7.
+- Bosses mantêm ataque-base e crescimento de 5% por nível, pois são encontros individuais.
+- Preservados vida, defesa, velocidade de ataque, animações, tempos, cooldowns, habilidades, níveis, população e respawn.

@@ -33,6 +33,8 @@ Cada entidade deve possuir estado próprio. Nunca compartilhar o mesmo objeto mu
 
 ## 3. Monstros comuns
 
+- **Escalonamento de ataque:** espécies comuns usam ataque-base próprio e crescimento de 0,25% por nível; vida e defesa continuam com o crescimento geral de 5% por nível. Bosses mantêm 5% de crescimento de ataque por nível.
+
 - A animação é opcional por espécie: alguns monstros terão sprites animados; outros podem usar uma imagem estática. A ausência de animação não impede spawn, perseguição ou combate.
 - Quando uma espécie tiver animações direcionais, o contrato previsto é de quatro direções visuais (cima, baixo, esquerda e direita); diagonais são mapeadas para a direção cardinal mais próxima. Não exigir atlas 4-way para espécies que não precisam dele.
 - **Espécies comuns registradas: Slime, Orc, Goblin e Gigante de Gelo.** O Slime possui WebP por estado; o Orc usa spritesheet direcional combinado; o Goblin usa repouso estático e spritesheets direcionais separados para corrida, ataque e morte; o Gigante usa pose de repouso por direção derivada do primeiro quadro da folha de caminhada, além dos atlas direcionais de caminhada, ataque e morte.

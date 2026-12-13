@@ -6,10 +6,11 @@ const toLevel = (value, fallback = 1) => {
 
 /** Resolve nível, atributos de combate e recompensa para uma aparição individual. */
 export default class MonsterLevelResolver {
-  constructor({ random = Math.random, playerInfluence = 0.25, statGrowthPerLevel = 0.05 } = {}) {
+  constructor({ random = Math.random, playerInfluence = 0.25, statGrowthPerLevel = 0.05, monsterAttackGrowthPerLevel = 0.0025 } = {}) {
     this.random = typeof random === 'function' ? random : Math.random;
     this.playerInfluence = Math.max(0, Math.min(1, Number(playerInfluence) || 0));
     this.statGrowthPerLevel = Math.max(0, Number(statGrowthPerLevel) || 0);
+    this.monsterAttackGrowthPerLevel = Math.max(0, Number(monsterAttackGrowthPerLevel) || 0);
   }
 
   resolve(definition, zone = {}, playerLevel = 1) {
@@ -33,7 +34,11 @@ export default class MonsterLevelResolver {
     const stats = Object.fromEntries(Object.entries(sourceStats).map(([key, value]) => {
       const numeric = Number(value);
       if (!Number.isFinite(numeric)) return [key, value];
-      const scaled = numeric * statMultiplier;
+      const growthPerLevel = key === 'attack' && definition.category !== 'boss'
+        ? this.monsterAttackGrowthPerLevel
+        : this.statGrowthPerLevel;
+      const multiplier = 1 + Math.max(0, level - 1) * growthPerLevel;
+      const scaled = numeric * multiplier;
       return [key, SCALING_STATS.has(key) ? Math.max(0, Math.round(scaled * 100) / 100) : numeric];
     }));
     const baseExperience = Math.max(0, Math.floor(Number(definition.experience) || 0));

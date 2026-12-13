@@ -1,3 +1,11 @@
+## 2.39.20 — reduz o ataque dos monstros comuns para combate em hordas
+
+- Reduz o ataque-base: Slime 102, Goblin 104, Lobo Invernal 106, Orc 108 e Gigante de Gelo 112.
+- O ataque dos monstros comuns cresce 0,25% por nível, em vez de 5%; no nível 35, o multiplicador passa de 2,70× para 1,085×.
+- Bosses preservam os valores e o crescimento de ataque de 5% por nível.
+- Mantidos vida, defesa, velocidades de ataque, tempos, cooldowns, animações, habilidades, spawn e recompensas.
+- Versão PATCH: 2.39.19 → 2.39.20.
+
 ## 2.39.19 — simplifica e rebalanceia atributos, monstros e Bosses
 
 - Força: +10 ataque e +2 penetração por ponto. Vitalidade: +5 defesa, +50 vida máxima, +2 regeneração de vida e +10 energia máxima. Agilidade: +2 ataque, +0,015 ataque/s e +2% movimento. Poder Interno: +0,2 poder de habilidade e +1 regeneração de energia.
