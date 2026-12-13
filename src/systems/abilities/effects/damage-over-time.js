@@ -8,6 +8,7 @@ export default function damageOverTime(context, params) {
   const durationMs = Math.max(0, Number(params.durationMs) || 0);
   const intervalMs = Math.max(1, Number(params.intervalMs) || 1000);
   const value = Math.max(0, Number(params.value) || 0);
+  const multiplier = params.multiplier?.stat ? Number(caster?.stats?.[params.multiplier.stat]) || 1 : 1;
   if (!caster?.alive || !Array.isArray(targets) || !targets.length ||
       !damage?.apply || !periodic?.apply || !status?.apply || !scheduler ||
       durationMs <= 0 || value <= 0) return false;
@@ -39,7 +40,7 @@ export default function damageOverTime(context, params) {
               now: tickNow, durationMs: remainingMs, sourceId: context.sourceId
             });
           }
-          damage.apply(target, value * elapsedTicks, {
+          damage.apply(target, value * multiplier * elapsedTicks, {
             ...context, target, now: tickNow, damageType: 'skill', periodic: true
           });
         }

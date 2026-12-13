@@ -21,7 +21,7 @@ export const WAIFU_CATALOG = Object.freeze([
       kind: 'area-damage-over-time',
       iconAsset: 'assets/ui/abilities/hecathria-decree-of-ruin.svg',
       radius: 450,
-      damagePerTick: 3,
+      damagePerTick: 45,
       tickIntervalMs: 1000,
       durationMs: 8000,
       cooldownMs: 10000,
@@ -29,41 +29,41 @@ export const WAIFU_CATALOG = Object.freeze([
       cost: Object.freeze({ energy: 30 }),
       targeting: Object.freeze({ type: 'area-around-caster', radius: 450 }),
       vfx: Object.freeze({ animationKey: 'hecathria-decree-vfx', frameKey: 'hecathria-decree-vfx-000' }),
-      effects: Object.freeze([Object.freeze({ type: 'damage-over-time', statusId: 'hecathria-ruin', value: 3, intervalMs: 1000, durationMs: 8000, vfxSize: 900 })])
+      effects: Object.freeze([Object.freeze({ type: 'damage-over-time', statusId: 'hecathria-ruin', value: 45, intervalMs: 1000, durationMs: 8000, multiplier: Object.freeze({ stat: 'skillPower' }), vfxSize: 900 })])
     }),
     passiveAbilities: Object.freeze([
       Object.freeze({
         id: 'hecathria-pacto-infernal',
         name: 'Pacto Infernal',
-        description: 'Energia recebida ao sofrer dano: +1 por golpe',
-        valueDescription: '+1 de energia a cada golpe recebido.',
+        description: 'Energia recebida ao sofrer dano: +2 por golpe',
+        valueDescription: '+2 de energia a cada golpe recebido.',
         flavorDescription: 'Concede 1 ponto de energia sempre que recebe um golpe.',
-        combatEffect: Object.freeze({ type: 'damage-to-energy', amount: 1 }),
+        combatEffect: Object.freeze({ type: 'damage-to-energy', amount: 2 }),
         trigger: 'damage-taken',
-        effects: Object.freeze([Object.freeze({ type: 'gain-energy', amount: 1 })]),
-        statusSummary: 'Concede 1 ponto de energia por golpe recebido.'
+        effects: Object.freeze([Object.freeze({ type: 'gain-energy', amount: 2 })]),
+        statusSummary: 'Concede 2 pontos de energia por golpe recebido.'
       }),
       Object.freeze({
         id: 'hecathria-marca-da-condenacao',
         name: 'Marca da Condenação',
-        description: 'Dano adicional contra inimigos afetados pelo Decreto da Ruína: +1',
-        valueDescription: '+1 de dano contra alvos sob o efeito do Decreto da Ruína.',
+        description: 'Dano adicional contra inimigos afetados pelo Decreto da Ruína: +15',
+        valueDescription: '+15 de dano contra alvos sob o efeito do Decreto da Ruína.',
         flavorDescription: 'A protagonista causa 1 ponto adicional de dano aos inimigos atingidos pelo dano contínuo do Decreto da Ruína.',
         trigger: 'always',
-        modifiers: Object.freeze([Object.freeze({ type: 'damage-modifier', mode: 'flat', value: 1, condition: Object.freeze({ targetHasStatus: 'hecathria-ruin' }) })]),
-        statusSummary: '+1 de dano contra inimigos afetados pelo Decreto da Ruína.'
+        modifiers: Object.freeze([Object.freeze({ type: 'damage-modifier', mode: 'flat', value: 15, condition: Object.freeze({ targetHasStatus: 'hecathria-ruin' }) })]),
+        statusSummary: '+15 de dano contra inimigos afetados pelo Decreto da Ruína.'
       }),
       Object.freeze({
         id: 'hecathria-heranca-abissal',
         name: 'Herança Abissal',
-        description: 'Dano: +1 por eliminação | Máximo: +5 | Duração: 6 s',
-        valueDescription: '+1 de dano por eliminação, até +5, durante 6 segundos.',
+        description: 'Dano: +5 por eliminação | Máximo: +25 | Duração: 6 s',
+        valueDescription: '+5 de dano por eliminação, até +25, durante 6 segundos.',
         flavorDescription: 'Cada inimigo eliminado concede +1 de dano temporário, até +5; novas eliminações renovam a duração.',
-        combatEffect: Object.freeze({ type: 'damage-per-kill', bonusPerStack: 1, maxStacks: 5, durationMs: 6000 }),
+        combatEffect: Object.freeze({ type: 'damage-per-kill', bonusPerStack: 5, maxStacks: 5, durationMs: 6000 }),
         trigger: 'kill',
         effects: Object.freeze([Object.freeze({ type: 'apply-status', target: 'self', status: 'hecathria-abyssal-inheritance', durationMs: 6000, stackOn: 'stack', maxStacks: 5, stacks: 1 })]),
-        modifiers: Object.freeze([Object.freeze({ type: 'damage-modifier', mode: 'flat', value: 1, perStack: true, stackTarget: 'caster', stackStatus: 'hecathria-abyssal-inheritance' })]),
-        statusSummary: '+1 de dano por eliminação, até +5, durante 6 segundos.'
+        modifiers: Object.freeze([Object.freeze({ type: 'damage-modifier', mode: 'flat', value: 5, perStack: true, stackTarget: 'caster', stackStatus: 'hecathria-abyssal-inheritance' })]),
+        statusSummary: '+5 de dano por eliminação, até +25, durante 6 segundos.'
       })
     ])
   }),
@@ -85,15 +85,15 @@ export const WAIFU_CATALOG = Object.freeze([
       cost: Object.freeze({ energy: 0 }),
       targeting: Object.freeze({ type: 'self' }),
       vfx: Object.freeze({ animationKey: 'ogra-healing-vfx', frameKey: 'ogra-healing-vfx-000', size: 96, alpha: 0.86, target: 'self', followTarget: false }),
-      effects: Object.freeze([Object.freeze({ type: 'heal-over-time', value: 10, intervalMs: 1000, durationMs: 3000 })])
+      effects: Object.freeze([Object.freeze({ type: 'heal-over-time', value: 90, intervalMs: 1000, durationMs: 3000 })])
     }),
     passiveAbilities: Object.freeze([
       Object.freeze({ id: 'orca-regeneracao-brutal', name: 'Regeneração Brutal',
-        description: 'Regeneração de vida: +1,5/s', flavorDescription: 'A constituição resistente da Orca acelera a recuperação de vida fora de combate.',
-        effect: Object.freeze({ stat: 'healthRegen', mode: 'flat', value: 1.5 }) }),
+        description: 'Regeneração de vida: +5/s', flavorDescription: 'A constituição resistente da Orca acelera a recuperação de vida fora de combate.',
+        effect: Object.freeze({ stat: 'healthRegen', mode: 'flat', value: 5 }) }),
       Object.freeze({ id: 'orca-vitalidade-colossal', name: 'Vitalidade Colossal',
-        description: 'Vida máxima: +150', flavorDescription: 'A força vital da Orca amplia a vida máxima do protagonista.',
-        effect: Object.freeze({ stat: 'maxHealth', mode: 'flat', value: 150 }) })
+        description: 'Vida máxima: +200', flavorDescription: 'A força vital da Orca amplia a vida máxima do protagonista.',
+        effect: Object.freeze({ stat: 'maxHealth', mode: 'flat', value: 200 }) })
     ])
   }),
   Object.freeze({
@@ -112,18 +112,18 @@ export const WAIFU_CATALOG = Object.freeze([
       cost: Object.freeze({ energy: 25 }),
       targeting: Object.freeze({ type: 'current-target' }),
       vfx: Object.freeze({ animationKey: 'azrathia-seismic-fist-impact', frameKey: 'azrathia-seismic-fist-impact-000', size: 450, followTarget: false }),
-      effects: Object.freeze([Object.freeze({ type: 'delay', durationMs: 650, effects: Object.freeze([Object.freeze({ type: 'area', radius: 225, effects: Object.freeze([Object.freeze({ type: 'damage', target: 'area', value: 28, multiplier: Object.freeze({ stat: 'skillPower' }) }), Object.freeze({ type: 'stun', target: 'area', durationMs: 1500, metadata: Object.freeze({ sourceAbilityId: 'azrathia-seismic-rupture' }) })]) })]) })])
+      effects: Object.freeze([Object.freeze({ type: 'delay', durationMs: 650, effects: Object.freeze([Object.freeze({ type: 'area', radius: 225, effects: Object.freeze([Object.freeze({ type: 'damage', target: 'area', value: 180, multiplier: Object.freeze({ stat: 'skillPower' }) }), Object.freeze({ type: 'stun', target: 'area', durationMs: 1500, metadata: Object.freeze({ sourceAbilityId: 'azrathia-seismic-rupture' }) })]) })]) })])
     }),
     passiveAbilities: Object.freeze([
       Object.freeze({ id: 'azrathia-sentinel-armor', name: 'Couraça do Sentinela',
-        description: 'Defesa: +8', flavorDescription: 'A resistência do antigo guardião reforça a defesa de quem equipa Azrathia.',
-        effect: Object.freeze({ stat: 'defense', mode: 'flat', value: 8 }) }),
+        description: 'Defesa: +20', flavorDescription: 'A resistência do antigo guardião reforça a defesa de quem equipa Azrathia.',
+        effect: Object.freeze({ stat: 'defense', mode: 'flat', value: 20 }) }),
       Object.freeze({ id: 'azrathia-ancient-fury', name: 'Fúria Ancestral',
         description: 'Velocidade de ataque: +15%', flavorDescription: 'A fúria do Sentinela acelera os ataques do jogador.',
         effect: Object.freeze({ stat: 'attackSpeed', mode: 'percent', value: 15 }) }),
       Object.freeze({ id: 'azrathia-colossal-resilience', name: 'Resistência Colossal',
-        description: 'Vida máxima: +100', flavorDescription: 'A robustez colossal do Sentinela amplia a vida máxima do jogador.',
-        effect: Object.freeze({ stat: 'maxHealth', mode: 'flat', value: 100 }) })
+        description: 'Vida máxima: +200', flavorDescription: 'A robustez colossal do Sentinela amplia a vida máxima do jogador.',
+        effect: Object.freeze({ stat: 'maxHealth', mode: 'flat', value: 200 }) })
     ])
   }),
   Object.freeze({
@@ -133,10 +133,10 @@ export const WAIFU_CATALOG = Object.freeze([
     rarity: 'Comum',
     cardAsset: 'assets/cards/waifus/card_slime.webp',
     description: 'Uma criatura gelatinosa que aprendeu a assumir uma forma humanoide. Sua resistência incomum protege quem a equipa, enquanto sua gosma azul atinge os inimigos à distância.',
-    activeAbility: createActiveAbility({ id: 'blue-slime-projectile', name: 'Gosma Azul', flavorDescription: 'Dispara um projétil de gosma azul contra o inimigo.', kind: 'projectile', iconAsset: 'assets/ui/abilities/blue-slime-skill-final.png', cooldownMs: 10000, cost: Object.freeze({ energy: 10 }), targeting: Object.freeze({ type: 'current-target' }), effects: Object.freeze([Object.freeze({ type: 'projectile', speed: 520, onHit: Object.freeze([Object.freeze({ type: 'damage', target: 'target', value: 10, multiplier: Object.freeze({ stat: 'skillPower' }) })]) })]) }),
+    activeAbility: createActiveAbility({ id: 'blue-slime-projectile', name: 'Gosma Azul', flavorDescription: 'Dispara um projétil de gosma azul contra o inimigo.', kind: 'projectile', iconAsset: 'assets/ui/abilities/blue-slime-skill-final.png', cooldownMs: 10000, cost: Object.freeze({ energy: 10 }), targeting: Object.freeze({ type: 'current-target' }), effects: Object.freeze([Object.freeze({ type: 'projectile', speed: 520, onHit: Object.freeze([Object.freeze({ type: 'damage', target: 'target', value: 300, multiplier: Object.freeze({ stat: 'skillPower' }) })]) })]) }),
     passiveAbilities: Object.freeze([
-      Object.freeze({ id: 'slime-vitality', name: 'Vitalidade Gelatinosa', description: 'Vida máxima: +100', flavorDescription: 'A constituição gelatinosa aumenta a resistência e a vida máxima.', valueDescription: 'Vida máxima', effect: Object.freeze({ stat: 'maxHealth', mode: 'flat', value: 100 }) }),
-      Object.freeze({ id: 'slime-natural-defense', name: 'Defesa Natural', description: 'Defesa: +5', flavorDescription: 'A camada gelatinosa reforça a defesa contra ataques.', valueDescription: 'Defesa', effect: Object.freeze({ stat: 'defense', mode: 'flat', value: 5 }) })
+      Object.freeze({ id: 'slime-vitality', name: 'Vitalidade Gelatinosa', description: 'Vida máxima: +150', flavorDescription: 'A constituição gelatinosa aumenta a resistência e a vida máxima.', valueDescription: 'Vida máxima', effect: Object.freeze({ stat: 'maxHealth', mode: 'flat', value: 150 }) }),
+      Object.freeze({ id: 'slime-natural-defense', name: 'Defesa Natural', description: 'Defesa: +15', flavorDescription: 'A camada gelatinosa reforça a defesa contra ataques.', valueDescription: 'Defesa', effect: Object.freeze({ stat: 'defense', mode: 'flat', value: 15 }) })
     ]),
     skin: Object.freeze({ id: 'slime-skin-transformation', name: 'Transformação Slime', description: 'Alterna manualmente entre a aparência básica e a Skin 2.', skinId: 'skin_2' })
   }),
@@ -152,12 +152,12 @@ export const WAIFU_CATALOG = Object.freeze([
       cooldownMs: 12000,
       cost: Object.freeze({ energy: 12 }),
       targeting: Object.freeze({ type: 'current-target' }),
-      effects: Object.freeze([Object.freeze({ type: 'projectile', speed: 560, onHit: Object.freeze([Object.freeze({ type: 'damage-over-time', statusId: 'globina-poison', descriptionLabel: 'Veneno', value: 2, intervalMs: 1000, durationMs: 3000 }), Object.freeze({ type: 'damage', target: 'target', value: 8, damageType: 'skill', multiplier: Object.freeze({ stat: 'skillPower' }) })]) })])
+      effects: Object.freeze([Object.freeze({ type: 'projectile', speed: 560, onHit: Object.freeze([Object.freeze({ type: 'damage-over-time', statusId: 'globina-poison', descriptionLabel: 'Veneno', value: 40, intervalMs: 1000, durationMs: 3000, multiplier: Object.freeze({ stat: 'skillPower' }) }), Object.freeze({ type: 'damage', target: 'target', value: 180, damageType: 'skill', multiplier: Object.freeze({ stat: 'skillPower' }) })]) })])
     }),
     passiveAbilities: Object.freeze([
       Object.freeze({ id: 'globina-precisao-goblin', name: 'Precisão Goblin',
-        description: 'Penetração: +4', flavorDescription: 'A precisão natural da Globina melhora a capacidade de atravessar a defesa dos inimigos.',
-        valueDescription: 'Penetração', effect: Object.freeze({ stat: 'penetration', mode: 'flat', value: 4 }) }),
+        description: 'Penetração: +20', flavorDescription: 'A precisão natural da Globina melhora a capacidade de atravessar a defesa dos inimigos.',
+        valueDescription: 'Penetração', effect: Object.freeze({ stat: 'penetration', mode: 'flat', value: 20 }) }),
       Object.freeze({ id: 'globina-agilidade-sombria', name: 'Agilidade Sombria',
         description: 'Velocidade de movimento: +10%', flavorDescription: 'A leveza e a astúcia da Globina aumentam a velocidade de movimento da protagonista.',
         valueDescription: 'Velocidade de movimento', effect: Object.freeze({ stat: 'movementSpeed', mode: 'percent', value: 10 }) })
@@ -181,19 +181,19 @@ export const WAIFU_CATALOG = Object.freeze([
       cost: Object.freeze({ energy: 12 }),
       targeting: Object.freeze({ type: 'current-target' }),
       effects: Object.freeze([
-        Object.freeze({ type: 'damage', target: 'target', value: 12 }),
+        Object.freeze({ type: 'damage', target: 'target', value: 260, multiplier: Object.freeze({ stat: 'skillPower' }) }),
         Object.freeze({ type: 'apply-status', target: 'target', status: 'yuki-frost-slow', descriptionLabel: 'Lentidão', durationMs: 2000, control: true, metadata: Object.freeze({ speedMultiplier: 0.75 }) })
       ])
     }),
     passiveAbilities: Object.freeze([
       Object.freeze({ id: 'yuki-instinto-invernal', name: 'Instinto Invernal',
-        description: 'Velocidade de movimento: +5%', valueDescription: 'Velocidade de movimento',
+        description: 'Velocidade de movimento: +10%', valueDescription: 'Velocidade de movimento',
         flavorDescription: 'O instinto aguçado aumenta a velocidade de movimento.',
-        effect: Object.freeze({ stat: 'movementSpeed', mode: 'percent', value: 5 }) }),
+        effect: Object.freeze({ stat: 'movementSpeed', mode: 'percent', value: 10 }) }),
       Object.freeze({ id: 'yuki-pelagem-espessa', name: 'Pelagem Espessa',
-        description: 'Defesa: +3', valueDescription: 'Defesa',
+        description: 'Defesa: +12', valueDescription: 'Defesa',
         flavorDescription: 'A pelagem densa aumenta a defesa.',
-        effect: Object.freeze({ stat: 'defense', mode: 'flat', value: 3 }) })
+        effect: Object.freeze({ stat: 'defense', mode: 'flat', value: 12 }) })
     ])
   }),
   Object.freeze({
@@ -212,24 +212,24 @@ export const WAIFU_CATALOG = Object.freeze([
       cooldownMs: 10000,
       cost: Object.freeze({ energy: 0 }),
       targeting: Object.freeze({ type: 'current-target' }),
-      effects: Object.freeze([Object.freeze({ type: 'damage', target: 'target', value: 20 })])
+      effects: Object.freeze([Object.freeze({ type: 'damage', target: 'target', value: 380, multiplier: Object.freeze({ stat: 'skillPower' }) })])
     }),
     passiveAbilities: Object.freeze([
       Object.freeze({
         id: 'diana-forca-colossal',
         name: 'Força Colossal',
-        description: 'Ataque: +5',
+        description: 'Ataque: +20',
         valueDescription: 'Ataque',
         flavorDescription: 'A força de Diana aumenta o poder de ataque.',
-        effect: Object.freeze({ stat: 'attack', mode: 'flat', value: 5 })
+        effect: Object.freeze({ stat: 'attack', mode: 'flat', value: 20 })
       }),
       Object.freeze({
         id: 'diana-pele-resistente',
         name: 'Pele Resistente',
-        description: 'Defesa: +4',
+        description: 'Defesa: +15',
         valueDescription: 'Defesa',
         flavorDescription: 'A resistência de Diana aumenta a defesa.',
-        effect: Object.freeze({ stat: 'defense', mode: 'flat', value: 4 })
+        effect: Object.freeze({ stat: 'defense', mode: 'flat', value: 15 })
       })
     ])
   }),
@@ -246,28 +246,28 @@ export const WAIFU_CATALOG = Object.freeze([
       cost: Object.freeze({ energy: 18 }),
       targeting: Object.freeze({ type: 'current-target' }),
       vfx: Object.freeze({ animationKey: 'thea-ice-pillar', frameKey: 'thea-ice-pillar-003', width: 330, height: 390, originX: 0.5, originY: 1 }),
-      effects: Object.freeze([Object.freeze({ type: 'delay', durationMs: 800, requireTargetAlive: true, requireVfx: true, effects: Object.freeze([Object.freeze({ type: 'damage', target: 'target', value: 24, multiplier: Object.freeze({ stat: 'skillPower' }) })]) })])
+      effects: Object.freeze([Object.freeze({ type: 'delay', durationMs: 800, requireTargetAlive: true, requireVfx: true, effects: Object.freeze([Object.freeze({ type: 'damage', target: 'target', value: 420, multiplier: Object.freeze({ stat: 'skillPower' }) })]) })])
     }),
     passiveAbilities: Object.freeze([
       Object.freeze({
         id: 'thea-resistencia-glacial', name: 'Resistência Glacial',
-        description: 'Dano recebido de criaturas de gelo: -3',
+        description: 'Dano recebido de criaturas de gelo: -15',
         flavorDescription: 'Reduz em 3 o dano recebido de criaturas de gelo.',
         trigger: 'always',
         modifiers: Object.freeze([Object.freeze({
-          type: 'damage-modifier', mode: 'flat', value: -3, direction: 'incoming', minimumDamage: 1,
+          type: 'damage-modifier', mode: 'flat', value: -15, direction: 'incoming', minimumDamage: 1,
           condition: Object.freeze({ sourceSpeciesIds: Object.freeze(['lobo-invernal', 'ice-golem', 'gigante-de-gelo-anciao']) })
         })])
       }),
       Object.freeze({
         id: 'thea-forca-glacial', name: 'Força Glacial',
-        description: 'Ataque: +4', flavorDescription: 'A energia glacial aumenta o poder de ataque.',
-        effect: Object.freeze({ stat: 'attack', mode: 'flat', value: 4 })
+        description: 'Ataque: +20', flavorDescription: 'A energia glacial aumenta o poder de ataque.',
+        effect: Object.freeze({ stat: 'attack', mode: 'flat', value: 20 })
       }),
       Object.freeze({
         id: 'thea-vitalidade-invernal', name: 'Vitalidade Invernal',
-        description: 'Vida máxima: +50', flavorDescription: 'A resistência ao frio aumenta a vida máxima.',
-        effect: Object.freeze({ stat: 'maxHealth', mode: 'flat', value: 50 })
+        description: 'Vida máxima: +150', flavorDescription: 'A resistência ao frio aumenta a vida máxima.',
+        effect: Object.freeze({ stat: 'maxHealth', mode: 'flat', value: 150 })
       })
     ])
   })

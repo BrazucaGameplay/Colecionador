@@ -30,11 +30,11 @@ Todas as habilidades ativas e passivas usam a configuração central em `src/sys
 - Passivas de atributo são agregadas somente quando a carta está equipada; efeitos condicionais e habilidades ativas usam o mesmo nível da instância. Nenhum bônus é gravado nos atributos permanentes.
 
 ## Habilidade ativa manual
-`activeAbility` é acionada pelo botão correspondente à carta equipada, por `AbilityRuntime.activate()`, ou pelo ciclo automático via `activateNextReadyAbility()` quando uma habilidade elegível está pronta. Cada uma das três posições de equipamento alimenta o slot correspondente na HUD. O runtime valida alvo, energia e recarga antes de executar efeitos; falha de execução restaura a energia e não inicia a recarga. O autoataque continua sendo o caminho alternativo quando não há habilidade elegível pronta. A descrição da habilidade exibe somente seus parâmetros de combate. Gosma Azul exibe `Dano: 10 | Recarga: 10 s | Energia: 10`. Ruptura Sísmica exibe `Dano: 28 | Área: 3 m | Atordoamento: 1,5 s | Recarga: 12 s | Energia: 25`; seu efeito usa raio de 225 unidades, uma onda de choque visual e aplica dano/atordoamento em monstros e Bosses vivos dentro da área. Regeneração Orca restaura 10 pontos de vida por segundo durante 3 segundos (30 no total), sem custo de energia e com recarga de 15 segundos; é acionada manualmente, não exige alvo e não é consumida pelo autoataque. As descrições das passivas mostram somente os atributos e valores. Uma carta sem habilidade deixa o campo ausente.
+`activeAbility` é acionada pelo botão da carta equipada ou pelo ciclo automático de combate. O runtime valida alvo, energia e recarga; falhas restauram a energia e não iniciam a recarga. O autoataque permanece como alternativa quando nenhuma habilidade está pronta. Os valores atuais das oito cartas e suas passivas estão consolidados na seção “Estado atual e limites”. Todo dano de habilidade, direto ou periódico, usa Poder da Habilidade; cura, controle, custos, recargas e tempos seguem suas próprias regras.
 
 ## Skin
 `skin` é um vínculo de aparência separado da habilidade de combate. O sistema valida que a carta que concede a skin continua equipada, aplica via `SkinManager` e só confirma/persiste a alternância depois do sucesso do renderer. Ao desequipar a carta, a aparência padrão é restaurada. O estado é salvo exclusivamente em `activeWaifuSkinIds`.
-A Donzela Slime mantém Skin 2 no campo `skin`, com ID `slime-skin-transformation`. Gosma Azul permanece independente. Suas passivas são +100 de vida máxima e +5 de defesa. Azrathia concede Ruptura Sísmica e as três passivas derivadas do Sentinela Caído; o ícone WebP é validado no prebuild.
+A Donzela Slime mantém Skin 2 no campo `skin`, com ID `slime-skin-transformation`. Gosma Azul permanece independente. Suas passivas atuais são +150 de vida máxima e +15 de defesa. Azrathia concede Ruptura Sísmica e as três passivas derivadas do Sentinela Caído; o ícone WebP é validado no prebuild.
 
 ## Aplicação das passivas
 `PassiveModifierAggregator` agrega os modificadores de atributos declarados nas cartas equipadas; `AbilityRuntime` aplica o resultado por `Player.setWaifuPassiveModifiers()` e executa os efeitos condicionais. `Player.baseStats` mantém os atributos permanentes do save; `Player.stats` contém valores efetivos usados por combate, movimento e regeneração. Equipar/desequipar recalcula os modificadores sem contaminar a progressão permanente.
@@ -83,16 +83,19 @@ Na interface, **Jaula** é o nome do painel de coleção; **Casa** é o painel s
 - `src/scenes/Game.js`: integração, persistência e aplicação de modificadores.
 
 ## Estado atual e limites
-- Globina: Adaga Envenenada (8 dano inicial e 2 dano/s por 3 s, recarga de 12 s e custo de 12 energia), Precisão Goblin (+4 penetração) e Agilidade Sombria (+10% velocidade de movimento).
-- Donzela Slime: uma habilidade ativa manual (Gosma Azul: 10 dano, 10 energia, 10 s de recarga), duas passivas (+100 vida máxima e +5 defesa) e uma skin (Skin 2).
-- Orca: Regeneração Orca (10 de vida/s por 3 s, 30 no total, recarga de 15 s), Regeneração Brutal (+1,5 regeneração de vida/s fora de combate) e Vitalidade Colossal (+150 vida máxima).
-- Azrathia: Ruptura Sísmica (28 dano, área de 3 m, atordoamento de 1,5 s, 25 energia e 12 s de recarga), Couraça do Sentinela (+8 defesa), Fúria Ancestral (+15% velocidade de ataque) e Resistência Colossal (+100 vida máxima). A habilidade escala +2 de dano por nível de intimidade; as passivas escalam conforme seus campos `progressão central por atributo`.
-- Nenhum bônus passivo fictício ou alteração de balanceamento foi adicionado.
-- Yuki (Comum): Mordida Congelante (12 de dano, lentidão de 25% por 2 s, recarga de 10 s e custo de 12 de energia), Instinto Invernal (+5% velocidade de movimento) e Pelagem Espessa (+3 defesa). A lentidão usa o status de controle compartilhado e respeita tenacidade; valores iniciais sujeitos a rebalanceamento.
-- Yuki: Mordida Congelante (12 dano, lentidão de 25% por 2 s, recarga 10 s, energia 12), Instinto Invernal (+5% movimento) e Pelagem Espessa (+3 defesa). Diana: Golpe Esmagador (20 dano, recarga 10 s, sem energia), Força Colossal (+5 ataque) e Pele Resistente (+4 defesa). Thea: Pilar de Gelo (24 dano, conjuração 800 ms, recarga 12 s, energia 18), Resistência Glacial (-3 dano recebido de criaturas de gelo, mínimo 1), Força Glacial (+4 ataque) e Vitalidade Invernal (+50 vida máxima).
-- Presentes adicionais e evolução de intimidade além da Rosa permanecem pendentes; balanceamento futuro não deve alterar valores funcionais sem decisão específica.
-- Slime e Orc possuem tabelas de drop implementadas; Orca é drop do Orc com chance de 20%, e Azrathia permanece como drop do Sentinela Caído.
 
+Valores de referência: qualidade Plebeia (D), intimidade nível 1 e Poder da Habilidade 1. A qualidade multiplica os valores-base por D 100%, C 110%, B 112%, A 115% e S 120%; dano e cura recebem +5% do valor-base por nível de intimidade acima do nível 1. Poder da Habilidade multiplica todo dano de habilidade, inclusive dano periódico.
+
+- **Slime — Gosma Azul:** 300 de dano; recarga 10 s; custo 10 de energia. Passivas: +150 de vida máxima e +15 de defesa.
+- **Globina — Adaga Envenenada:** 180 de dano no impacto +40 de dano/s por 3 s (300 de dano-base total); recarga 12 s; custo 12 de energia. Passivas: +20 de penetração e +10% de velocidade de movimento.
+- **Yuki — Mordida Congelante:** 260 de dano e lentidão de 25% por 2 s; recarga 10 s; custo 12 de energia. Passivas: +10% de velocidade de movimento e +12 de defesa.
+- **Diana — Golpe Esmagador:** 380 de dano; recarga 10 s; sem custo de energia. Passivas: +20 de ataque e +15 de defesa.
+- **Orca — Regeneração Orca:** cura 90 de vida/s por 3 s (270 no total); recarga 15 s; sem custo de energia. Passivas: +5 de regeneração de vida/s e +200 de vida máxima.
+- **Thea — Pilar de Gelo:** 420 de dano após conjuração de 800 ms; recarga 12 s; custo 18 de energia. Passivas: reduz em 15 o dano recebido de criaturas de gelo (mínimo 1), +20 de ataque e +150 de vida máxima.
+- **Azrathia — Ruptura Sísmica:** 180 de dano em área de 3 m e atordoamento de 1,5 s; conjuração de 650 ms; recarga 12 s; custo 25 de energia. Passivas: +20 de defesa, +15% de velocidade de ataque e +200 de vida máxima.
+- **Hécathria — Decreto da Ruína:** 45 de dano/s por 8 s (360 por inimigo que permaneça na área); raio 450; recarga 10 s; custo 30 de energia. Passivas: +2 de energia por golpe recebido; +15 de dano contra inimigos sob o Decreto; +5 de dano por eliminação, até +25, durante 6 s.
+
+As passivas de movimento e velocidade de ataque mantêm seus percentuais por já representarem bônus relevantes. Controle, custos, recargas, alcance, raio, velocidade de projétil e tempos de conjuração não são multiplicados pela qualidade nem acelerados pela intimidade.
 
 ## Apresentação das habilidades no equipamento do Perfil
 

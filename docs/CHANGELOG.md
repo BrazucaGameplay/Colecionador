@@ -1,3 +1,12 @@
+## 2.39.23 — rebalancear habilidades ativas e passivas das waifus
+
+- Recalibrados os danos das oito habilidades ativas para a escala atual do jogador: Slime 300; Globina 180 + 40/s por 3 s; Yuki 260; Diana 380; Thea 420; Azrathia 180 em área; Hécathria 45/s por 8 s. Regeneração Orca passa a curar 90/s por 3 s.
+- Rebalanceadas as passivas das oito cartas, incluindo vida, defesa, ataque, penetração, regeneração, proteção, energia e bônus de dano.
+- Dano periódico de habilidades passa a receber o multiplicador de Poder da Habilidade, alinhando veneno e dano em área contínuo ao dano direto.
+- Preservados custos de energia, recargas, áreas, duração de controle, conjuração, velocidade de projétil, efeitos visuais, drops e progressão de intimidade.
+- Valores de referência: qualidade Plebeia, intimidade nível 1 e Poder da Habilidade 1; qualidade e intimidade continuam escalando pelos sistemas centrais.
+- Versão PATCH: 2.39.22 → 2.39.23.
+
 ## 2.39.22 — reduzir o crescimento de defesa dos monstros comuns
 
 - O crescimento de defesa dos monstros comuns passa de 5% para 1% por nível.
