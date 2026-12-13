@@ -1,3 +1,11 @@
+## 2.39.22 — reduzir o crescimento de defesa dos monstros comuns
+
+- O crescimento de defesa dos monstros comuns passa de 5% para 1% por nível.
+- O crescimento de vida permanece em 5% por nível; o crescimento de ataque comum permanece em 1% por nível.
+- Bosses preservam o crescimento de 5% por nível em ataque, defesa e vida.
+- Nenhum atributo-base, velocidade, animação, tempo, cooldown, habilidade, spawn, nível, XP ou recompensa foi alterado.
+- Versão PATCH: 2.39.21 → 2.39.22.
+
 ## 2.39.21 — restaurar dano efetivo dos monstros comuns
 
 - Recalibra o ataque-base: Slime 125, Goblin 135, Lobo Invernal 145, Orc 155 e Gigante de Gelo 175.
