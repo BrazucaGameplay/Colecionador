@@ -63,7 +63,7 @@ export default function damageOverTime(context, params) {
         target, id: params.statusId || context.abilityId, durationMs, intervalMs, now: context.now,
         onTick: (entity, elapsedTicks, tickNow) => {
           if (!entity.alive) return;
-          damage.apply(entity, value * elapsedTicks, {
+          damage.apply(entity, value * multiplier * elapsedTicks, {
             ...context, target: entity, now: tickNow, damageType: 'skill', periodic: true
           });
         }

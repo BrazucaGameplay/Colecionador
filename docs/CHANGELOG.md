@@ -1,3 +1,9 @@
+## 2.39.24 — corrigir o multiplicador de dano periódico
+
+- Corrigida a aplicação de Poder da Habilidade também no ramo de dano periódico aplicado diretamente a um alvo; a área e o veneno passam a usar o mesmo multiplicador.
+- Sincronizadas as descrições narrativas das passivas da Hécathria e da Thea com seus valores efetivos.
+- Versão PATCH: 2.39.23 → 2.39.24.
+
 ## 2.39.23 — rebalancear habilidades ativas e passivas das waifus
 
 - Recalibrados os danos das oito habilidades ativas para a escala atual do jogador: Slime 300; Globina 180 + 40/s por 3 s; Yuki 260; Diana 380; Thea 420; Azrathia 180 em área; Hécathria 45/s por 8 s. Regeneração Orca passa a curar 90/s por 3 s.

@@ -37,7 +37,7 @@ export const WAIFU_CATALOG = Object.freeze([
         name: 'Pacto Infernal',
         description: 'Energia recebida ao sofrer dano: +2 por golpe',
         valueDescription: '+2 de energia a cada golpe recebido.',
-        flavorDescription: 'Concede 1 ponto de energia sempre que recebe um golpe.',
+        flavorDescription: 'Concede 2 pontos de energia sempre que recebe um golpe.',
         combatEffect: Object.freeze({ type: 'damage-to-energy', amount: 2 }),
         trigger: 'damage-taken',
         effects: Object.freeze([Object.freeze({ type: 'gain-energy', amount: 2 })]),
@@ -58,7 +58,7 @@ export const WAIFU_CATALOG = Object.freeze([
         name: 'Herança Abissal',
         description: 'Dano: +5 por eliminação | Máximo: +25 | Duração: 6 s',
         valueDescription: '+5 de dano por eliminação, até +25, durante 6 segundos.',
-        flavorDescription: 'Cada inimigo eliminado concede +1 de dano temporário, até +5; novas eliminações renovam a duração.',
+        flavorDescription: 'Cada inimigo eliminado concede +5 de dano temporário, até +25; novas eliminações renovam a duração.',
         combatEffect: Object.freeze({ type: 'damage-per-kill', bonusPerStack: 5, maxStacks: 5, durationMs: 6000 }),
         trigger: 'kill',
         effects: Object.freeze([Object.freeze({ type: 'apply-status', target: 'self', status: 'hecathria-abyssal-inheritance', durationMs: 6000, stackOn: 'stack', maxStacks: 5, stacks: 1 })]),
@@ -252,7 +252,7 @@ export const WAIFU_CATALOG = Object.freeze([
       Object.freeze({
         id: 'thea-resistencia-glacial', name: 'Resistência Glacial',
         description: 'Dano recebido de criaturas de gelo: -15',
-        flavorDescription: 'Reduz em 3 o dano recebido de criaturas de gelo.',
+        flavorDescription: 'Reduz em 15 o dano recebido de criaturas de gelo.',
         trigger: 'always',
         modifiers: Object.freeze([Object.freeze({
           type: 'damage-modifier', mode: 'flat', value: -15, direction: 'incoming', minimumDamage: 1,
