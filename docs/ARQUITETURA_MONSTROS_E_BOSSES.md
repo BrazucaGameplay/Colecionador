@@ -195,7 +195,7 @@ Exemplos são contratos, não conteúdo jogável. Zeros/nulls não são valores 
 
 **Já existe:** entidades Monster e Boss; quatro espécies comuns (Slime, Orc, Goblin e Gigante de Gelo); três definições de Boss; spawner por zona; IA compartilhada; combate básico; navegação A*; renderizadores específicos; bestiário baseado nos catálogos.
 
-**Comportamento atual:** perseguição até 20 metros; ativação visual até 35 metros; histerese de saída do combate de 24 unidades além do alcance de ataque. Goblin usa alcance próprio de 10 metros; as demais espécies usam o alcance padrão de 2 metros. Zonas de spawn definem somente pontos de surgimento e população; não restringem o deslocamento de monstros já em perseguição.
+**Comportamento atual:** perseguição até 20 metros; ativação visual até 35 metros; histerese de saída do combate de 24 unidades além do alcance de ataque. Goblin usa alcance próprio de 2 metros; as demais espécies usam o alcance padrão de 2 metros. Zonas de spawn definem somente pontos de surgimento e população; não restringem o deslocamento de monstros já em perseguição.
 
 **Movimento e animação:** o Gigante de Gelo usa norte na linha 4, leste na 2, sul na 0 e oeste na 6 em caminhada, ataque e morte; o repouso seleciona o primeiro quadro da mesma direção na folha de caminhada. A* valida a área ocupada pelo ator; rotas de alvos móveis são atualizadas após 48 unidades e intervalo mínimo de 400 ms; falhas permitem nova tentativa após 500 ms. A caminhada permanece ativa durante a rota; morte é terminal; duração da animação de ataque é independente do cooldown.
 

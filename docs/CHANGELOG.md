@@ -1,3 +1,10 @@
+## 2.39.19 — simplifica e rebalanceia atributos, monstros e Bosses
+
+- Força: +10 ataque e +2 penetração por ponto. Vitalidade: +5 defesa, +50 vida máxima, +2 regeneração de vida e +10 energia máxima. Agilidade: +2 ataque, +0,015 ataque/s e +2% movimento. Poder Interno: +0,2 poder de habilidade e +1 regeneração de energia.
+- Recalibra ataque, defesa e vida-base das cinco espécies comuns e dos três Bosses.
+- Corrige o alcance de ataque do Goblin de 10 m para 2 m, alinhando-o ao combate corpo a corpo.
+- Mantém inalterados tempos de ataque, cooldowns e animações.
+
 ## 2.39.18 — remover limite artificial de vida do Boss glacial
 
 - Removida do validador de assets a condição que exigia exatamente 1.000 de vida-base para o Gigante de Gelo Ancião; as verificações de cartas, sprites, transparência, dimensões e quadros permanecem.

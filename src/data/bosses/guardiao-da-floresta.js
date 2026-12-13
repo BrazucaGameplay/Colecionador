@@ -6,8 +6,8 @@ const directionalAssets = (state, files) => Object.freeze(Object.fromEntries(
   })])
 ));
 const stats = Object.freeze({
-  attack: 170, defense: 45, penetration: 0, attackSpeed: 1,
-  movementSpeed: 1, maxHealth: 2200, maxEnergy: 100, healthRegen: 1, energyRegen: 1, tenacity: 70
+  attack: 160, defense: 85, penetration: 0, attackSpeed: 1,
+  movementSpeed: 1, maxHealth: 3000, maxEnergy: 100, healthRegen: 1, energyRegen: 1, tenacity: 70
 });
 export const GUARDIAO_DA_FLORESTA_BOSS = Object.freeze({
   id: 'guardiao-da-floresta', category: 'boss', name: 'Guardião do Pântano', unique: true, speed: 200, attackRangeMeters: 20,

@@ -376,3 +376,12 @@
 - Vida-base ajustada para 3.000; no encontro de nível 35, o escalonamento linear de 5% por nível produz 8.100 de vida efetiva. Para comparação, o Gigante de Gelo comum de nível 35 possui 7.020 de vida.
 - Ataque efetivo do Boss no nível 35: 486; defesa efetiva: 148,5. A progressão do jogador, a fórmula de EXP e os demais atributos do Boss permanecem inalterados.
 
+
+
+## Balanceamento geral de atributos, monstros e Bosses (2.39.19)
+
+- **Atributos por ponto:** Força +10 ataque e +2 penetração; Vitalidade +5 defesa, +50 vida máxima, +2 regeneração de vida/s e +10 energia máxima; Agilidade +2 ataque, +0,015 ataque/s e +2% movimento; Poder Interno +0,2 poder de habilidade e +1 regeneração de energia/s.
+- **Monstros comuns:** Slime 350 vida/110 ataque/45 defesa; Orc 700/145/65; Goblin 500/120/50; Lobo Invernal 1.000/125/40; Gigante de Gelo 2.800/145/65.
+- **Bosses:** Sentinela Caído 2.200 vida/150 ataque/75 defesa; Guardião do Pântano 3.000/160/85; Gigante de Gelo Ancião 4.000/175/95. O escalonamento por nível existente continua aplicado.
+- **Alcance:** Goblin passa de 10 m para 2 m, alinhado ao combate corpo a corpo.
+- **Preservado:** velocidades de ataque dos monstros e Bosses, cooldowns, tempos e animações de ataque, habilidades, níveis e fórmula de escalonamento.

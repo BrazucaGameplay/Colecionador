@@ -93,10 +93,10 @@ const iceGolemAnimations = Object.freeze({
 
 export const MONSTER_DEFINITIONS = Object.freeze({
   slime: Object.freeze({
-    id: 'slime', name: 'Slime', rarity: 'Comum', maxHealth: 300, speed: 180, defense: 35,
+    id: 'slime', name: 'Slime', rarity: 'Comum', maxHealth: 350, speed: 180, defense: 45,
     stats: Object.freeze({
-      attack: 120, defense: 35, penetration: 0, attackSpeed: 1,
-      movementSpeed: 1, maxHealth: 300, maxEnergy: 20,
+      attack: 110, defense: 45, penetration: 0, attackSpeed: 1,
+      movementSpeed: 1, maxHealth: 350, maxEnergy: 20,
       healthRegen: 0, energyRegen: 0, tenacity: 0
     }),
     experience: 100, drops: getMonsterDropTable('slime'),
@@ -115,16 +115,16 @@ export const MONSTER_DEFINITIONS = Object.freeze({
     rarity: 'Comum',
     category: 'monster',
     spawnable: true,
-    maxHealth: 600,
+    maxHealth: 700,
     speed: 180,
-    defense: 70,
+    defense: 65,
     stats: Object.freeze({
-      attack: 160,
-      defense: 70,
+      attack: 145,
+      defense: 65,
       penetration: 0,
       attackSpeed: 0.8,
       movementSpeed: 0.85,
-      maxHealth: 600,
+      maxHealth: 700,
       maxEnergy: 20,
       healthRegen: 0.2,
       energyRegen: 0,
@@ -155,16 +155,16 @@ export const MONSTER_DEFINITIONS = Object.freeze({
     rarity: 'Comum',
     category: 'monster',
     spawnable: true,
-    maxHealth: 450,
+    maxHealth: 500,
     speed: 65,
-    defense: 55,
+    defense: 50,
     stats: Object.freeze({
-      attack: 140,
-      defense: 55,
+      attack: 120,
+      defense: 50,
       penetration: 0,
       attackSpeed: 0.8,
       movementSpeed: 0.85,
-      maxHealth: 450,
+      maxHealth: 500,
       maxEnergy: 20,
       healthRegen: 0.2,
       energyRegen: 0,
@@ -177,7 +177,7 @@ export const MONSTER_DEFINITIONS = Object.freeze({
       cardAsset: 'assets/cards/monsters/goblin/globin.webp'
     }),
     collision: Object.freeze({ radius: 22 }),
-    attackRangeMeters: 10,
+    attackRangeMeters: 2,
     deathDurationMs: 1000,
     visual: Object.freeze({
       enabled: true,
@@ -193,10 +193,10 @@ export const MONSTER_DEFINITIONS = Object.freeze({
   'lobo-invernal': Object.freeze({
     id: 'lobo-invernal', name: 'Lobo Invernal', rarity: 'Comum',
     category: 'monster', spawnable: true,
-    maxHealth: 900, speed: 180, defense: 25,
+    maxHealth: 1000, speed: 180, defense: 40,
     stats: Object.freeze({
-      attack: 100, defense: 25, penetration: 0, attackSpeed: 1.05,
-      movementSpeed: 1.1, maxHealth: 900, maxEnergy: 20,
+      attack: 125, defense: 40, penetration: 0, attackSpeed: 1.05,
+      movementSpeed: 1.1, maxHealth: 1000, maxEnergy: 20,
       healthRegen: 0.2, energyRegen: 0
     }),
     experience: 120,
@@ -212,10 +212,10 @@ export const MONSTER_DEFINITIONS = Object.freeze({
 
   'ice-golem': Object.freeze({
     id: 'ice-golem', name: 'Gigante de Gelo', rarity: 'Comum', category: 'monster', spawnable: true,
-    maxHealth: 2600, speed: 180, defense: 45,
+    maxHealth: 2800, speed: 180, defense: 65,
     stats: Object.freeze({
-      attack: 130, defense: 45, penetration: 0, attackSpeed: 0.65,
-      movementSpeed: 0.62, maxHealth: 2600, maxEnergy: 30,
+      attack: 145, defense: 65, penetration: 0, attackSpeed: 0.65,
+      movementSpeed: 0.62, maxHealth: 2800, maxEnergy: 30,
       healthRegen: 0.15, energyRegen: 0.1, tenacity: 5
     }),
     experience: 300, drops: getMonsterDropTable('ice-golem'),

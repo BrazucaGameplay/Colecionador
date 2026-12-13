@@ -1,7 +1,7 @@
 const asset = (state, direction, file) => Object.freeze({ key: 'boss-gigante-de-gelo-anciao-' + state + '-' + direction, path: 'assets/bosses/gigante-de-gelo-anciao/' + file });
 const directional = (state, files) => Object.freeze(Object.fromEntries(Object.entries(files).map(([direction, file]) => [direction, asset(state, direction, file)])));
 const runSouth = asset('run', 'south', 'corrida_frente.png');
-const stats = Object.freeze({ attack: 180, defense: 55, penetration: 0, attackSpeed: 1.5, movementSpeed: 0.8, maxHealth: 3000, maxEnergy: 100, healthRegen: 2, energyRegen: 1, tenacity: 80 });
+const stats = Object.freeze({ attack: 175, defense: 95, penetration: 0, attackSpeed: 1.5, movementSpeed: 0.8, maxHealth: 4000, maxEnergy: 100, healthRegen: 2, energyRegen: 1, tenacity: 80 });
 export const GIGANTE_DE_GELO_ANCIAO_BOSS = Object.freeze({
   id: 'gigante-de-gelo-anciao', category: 'boss', name: 'Gigante de Gelo Ancião', unique: true, speed: 200, attackRangeMeters: 8, visualScaleMultiplier: 2,
   bestiary: Object.freeze({ name: 'Gigante de Gelo Ancião', description: 'Um gigante ancestral que habita a Ilha Glacial.', cardAsset: 'assets/cards/bosses/gigante_de_gelo_anciao.webp' }),

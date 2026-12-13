@@ -2,22 +2,22 @@ export const PLAYER_ATTRIBUTES = Object.freeze({
   strength: Object.freeze({
     label: 'Força',
     description: 'Aumenta Ataque e Penetração.',
-    effects: Object.freeze({ attack: 2, penetration: 1 })
+    effects: Object.freeze({ attack: 10, penetration: 2 })
   }),
   vitality: Object.freeze({
     label: 'Vitalidade',
     description: 'Aumenta Defesa, Vida máxima, Recuperação de vida e Energia máxima.',
-    effects: Object.freeze({ defense: 1, maxHealth: 10, healthRegen: 0.5, maxEnergy: 5 })
+    effects: Object.freeze({ defense: 5, maxHealth: 50, healthRegen: 2, maxEnergy: 10 })
   }),
   agility: Object.freeze({
     label: 'Agilidade',
     description: 'Aumenta Ataque, Velocidade de ataque e Velocidade de movimento.',
-    effects: Object.freeze({ attack: 1, attackSpeed: 0.05, movementSpeed: 0.03 })
+    effects: Object.freeze({ attack: 2, attackSpeed: 0.015, movementSpeed: 0.02 })
   }),
   innerPower: Object.freeze({
     label: 'Poder Interno',
     description: 'Aumenta Poder da Habilidade e Recuperação de energia.',
-    effects: Object.freeze({ skillPower: 0.1, energyRegen: 0.5 })
+    effects: Object.freeze({ skillPower: 0.2, energyRegen: 1 })
   })
 });
 
