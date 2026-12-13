@@ -89,11 +89,11 @@ export const WAIFU_CATALOG = Object.freeze([
     }),
     passiveAbilities: Object.freeze([
       Object.freeze({ id: 'orca-regeneracao-brutal', name: 'Regeneração Brutal',
-        description: 'Regeneração de vida: +5/s', flavorDescription: 'A constituição resistente da Orca acelera a recuperação de vida fora de combate.',
-        effect: Object.freeze({ stat: 'healthRegen', mode: 'flat', value: 5 }) }),
+        description: 'Regeneração de vida: +2/s', flavorDescription: 'A constituição resistente da Orca acelera a recuperação de vida fora de combate.',
+        effect: Object.freeze({ stat: 'healthRegen', mode: 'flat', value: 2 }) }),
       Object.freeze({ id: 'orca-vitalidade-colossal', name: 'Vitalidade Colossal',
-        description: 'Vida máxima: +200', flavorDescription: 'A força vital da Orca amplia a vida máxima do protagonista.',
-        effect: Object.freeze({ stat: 'maxHealth', mode: 'flat', value: 200 }) })
+        description: 'Vida máxima: +50', flavorDescription: 'A força vital da Orca amplia a vida máxima do protagonista.',
+        effect: Object.freeze({ stat: 'maxHealth', mode: 'flat', value: 50 }) })
     ])
   }),
   Object.freeze({
@@ -116,14 +116,14 @@ export const WAIFU_CATALOG = Object.freeze([
     }),
     passiveAbilities: Object.freeze([
       Object.freeze({ id: 'azrathia-sentinel-armor', name: 'Couraça do Sentinela',
-        description: 'Defesa: +20', flavorDescription: 'A resistência do antigo guardião reforça a defesa de quem equipa Azrathia.',
-        effect: Object.freeze({ stat: 'defense', mode: 'flat', value: 20 }) }),
+        description: 'Defesa: +5', flavorDescription: 'A resistência do antigo guardião reforça a defesa de quem equipa Azrathia.',
+        effect: Object.freeze({ stat: 'defense', mode: 'flat', value: 5 }) }),
       Object.freeze({ id: 'azrathia-ancient-fury', name: 'Fúria Ancestral',
-        description: 'Velocidade de ataque: +15%', flavorDescription: 'A fúria do Sentinela acelera os ataques do jogador.',
-        effect: Object.freeze({ stat: 'attackSpeed', mode: 'percent', value: 15 }) }),
+        description: 'Velocidade de ataque: +8%', flavorDescription: 'A fúria do Sentinela acelera os ataques do jogador.',
+        effect: Object.freeze({ stat: 'attackSpeed', mode: 'percent', value: 8 }) }),
       Object.freeze({ id: 'azrathia-colossal-resilience', name: 'Resistência Colossal',
-        description: 'Vida máxima: +200', flavorDescription: 'A robustez colossal do Sentinela amplia a vida máxima do jogador.',
-        effect: Object.freeze({ stat: 'maxHealth', mode: 'flat', value: 200 }) })
+        description: 'Vida máxima: +50', flavorDescription: 'A robustez colossal do Sentinela amplia a vida máxima do jogador.',
+        effect: Object.freeze({ stat: 'maxHealth', mode: 'flat', value: 50 }) })
     ])
   }),
   Object.freeze({
@@ -135,8 +135,8 @@ export const WAIFU_CATALOG = Object.freeze([
     description: 'Uma criatura gelatinosa que aprendeu a assumir uma forma humanoide. Sua resistência incomum protege quem a equipa, enquanto sua gosma azul atinge os inimigos à distância.',
     activeAbility: createActiveAbility({ id: 'blue-slime-projectile', name: 'Gosma Azul', flavorDescription: 'Dispara um projétil de gosma azul contra o inimigo.', kind: 'projectile', iconAsset: 'assets/ui/abilities/blue-slime-skill-final.png', cooldownMs: 10000, cost: Object.freeze({ energy: 10 }), targeting: Object.freeze({ type: 'current-target' }), effects: Object.freeze([Object.freeze({ type: 'projectile', speed: 520, onHit: Object.freeze([Object.freeze({ type: 'damage', target: 'target', value: 300, multiplier: Object.freeze({ stat: 'skillPower' }) })]) })]) }),
     passiveAbilities: Object.freeze([
-      Object.freeze({ id: 'slime-vitality', name: 'Vitalidade Gelatinosa', description: 'Vida máxima: +150', flavorDescription: 'A constituição gelatinosa aumenta a resistência e a vida máxima.', valueDescription: 'Vida máxima', effect: Object.freeze({ stat: 'maxHealth', mode: 'flat', value: 150 }) }),
-      Object.freeze({ id: 'slime-natural-defense', name: 'Defesa Natural', description: 'Defesa: +15', flavorDescription: 'A camada gelatinosa reforça a defesa contra ataques.', valueDescription: 'Defesa', effect: Object.freeze({ stat: 'defense', mode: 'flat', value: 15 }) })
+      Object.freeze({ id: 'slime-vitality', name: 'Vitalidade Gelatinosa', description: 'Vida máxima: +50', flavorDescription: 'A constituição gelatinosa aumenta a resistência e a vida máxima.', valueDescription: 'Vida máxima', effect: Object.freeze({ stat: 'maxHealth', mode: 'flat', value: 50 }) }),
+      Object.freeze({ id: 'slime-natural-defense', name: 'Defesa Natural', description: 'Defesa: +5', flavorDescription: 'A camada gelatinosa reforça a defesa contra ataques.', valueDescription: 'Defesa', effect: Object.freeze({ stat: 'defense', mode: 'flat', value: 5 }) })
     ]),
     skin: Object.freeze({ id: 'slime-skin-transformation', name: 'Transformação Slime', description: 'Alterna manualmente entre a aparência básica e a Skin 2.', skinId: 'skin_2' })
   }),
@@ -156,11 +156,11 @@ export const WAIFU_CATALOG = Object.freeze([
     }),
     passiveAbilities: Object.freeze([
       Object.freeze({ id: 'globina-precisao-goblin', name: 'Precisão Goblin',
-        description: 'Penetração: +20', flavorDescription: 'A precisão natural da Globina melhora a capacidade de atravessar a defesa dos inimigos.',
-        valueDescription: 'Penetração', effect: Object.freeze({ stat: 'penetration', mode: 'flat', value: 20 }) }),
+        description: 'Penetração: +8', flavorDescription: 'A precisão natural da Globina melhora a capacidade de atravessar a defesa dos inimigos.',
+        valueDescription: 'Penetração', effect: Object.freeze({ stat: 'penetration', mode: 'flat', value: 8 }) }),
       Object.freeze({ id: 'globina-agilidade-sombria', name: 'Agilidade Sombria',
-        description: 'Velocidade de movimento: +10%', flavorDescription: 'A leveza e a astúcia da Globina aumentam a velocidade de movimento da protagonista.',
-        valueDescription: 'Velocidade de movimento', effect: Object.freeze({ stat: 'movementSpeed', mode: 'percent', value: 10 }) })
+        description: 'Velocidade de movimento: +5%', flavorDescription: 'A leveza e a astúcia da Globina aumentam a velocidade de movimento da protagonista.',
+        valueDescription: 'Velocidade de movimento', effect: Object.freeze({ stat: 'movementSpeed', mode: 'percent', value: 5 }) })
     ])
   }),
 
@@ -187,13 +187,13 @@ export const WAIFU_CATALOG = Object.freeze([
     }),
     passiveAbilities: Object.freeze([
       Object.freeze({ id: 'yuki-instinto-invernal', name: 'Instinto Invernal',
-        description: 'Velocidade de movimento: +10%', valueDescription: 'Velocidade de movimento',
+        description: 'Velocidade de movimento: +5%', valueDescription: 'Velocidade de movimento',
         flavorDescription: 'O instinto aguçado aumenta a velocidade de movimento.',
-        effect: Object.freeze({ stat: 'movementSpeed', mode: 'percent', value: 10 }) }),
+        effect: Object.freeze({ stat: 'movementSpeed', mode: 'percent', value: 5 }) }),
       Object.freeze({ id: 'yuki-pelagem-espessa', name: 'Pelagem Espessa',
-        description: 'Defesa: +12', valueDescription: 'Defesa',
+        description: 'Defesa: +5', valueDescription: 'Defesa',
         flavorDescription: 'A pelagem densa aumenta a defesa.',
-        effect: Object.freeze({ stat: 'defense', mode: 'flat', value: 12 }) })
+        effect: Object.freeze({ stat: 'defense', mode: 'flat', value: 5 }) })
     ])
   }),
   Object.freeze({
@@ -218,18 +218,18 @@ export const WAIFU_CATALOG = Object.freeze([
       Object.freeze({
         id: 'diana-forca-colossal',
         name: 'Força Colossal',
-        description: 'Ataque: +20',
+        description: 'Ataque: +8',
         valueDescription: 'Ataque',
         flavorDescription: 'A força de Diana aumenta o poder de ataque.',
-        effect: Object.freeze({ stat: 'attack', mode: 'flat', value: 20 })
+        effect: Object.freeze({ stat: 'attack', mode: 'flat', value: 8 })
       }),
       Object.freeze({
         id: 'diana-pele-resistente',
         name: 'Pele Resistente',
-        description: 'Defesa: +15',
+        description: 'Defesa: +5',
         valueDescription: 'Defesa',
         flavorDescription: 'A resistência de Diana aumenta a defesa.',
-        effect: Object.freeze({ stat: 'defense', mode: 'flat', value: 15 })
+        effect: Object.freeze({ stat: 'defense', mode: 'flat', value: 5 })
       })
     ])
   }),
@@ -251,23 +251,23 @@ export const WAIFU_CATALOG = Object.freeze([
     passiveAbilities: Object.freeze([
       Object.freeze({
         id: 'thea-resistencia-glacial', name: 'Resistência Glacial',
-        description: 'Dano recebido de criaturas de gelo: -15',
-        flavorDescription: 'Reduz em 15 o dano recebido de criaturas de gelo.',
+        description: 'Dano recebido de criaturas de gelo: -8',
+        flavorDescription: 'Reduz em 8 o dano recebido de criaturas de gelo.',
         trigger: 'always',
         modifiers: Object.freeze([Object.freeze({
-          type: 'damage-modifier', mode: 'flat', value: -15, direction: 'incoming', minimumDamage: 1,
+          type: 'damage-modifier', mode: 'flat', value: -8, direction: 'incoming', minimumDamage: 1,
           condition: Object.freeze({ sourceSpeciesIds: Object.freeze(['lobo-invernal', 'ice-golem', 'gigante-de-gelo-anciao']) })
         })])
       }),
       Object.freeze({
         id: 'thea-forca-glacial', name: 'Força Glacial',
-        description: 'Ataque: +20', flavorDescription: 'A energia glacial aumenta o poder de ataque.',
-        effect: Object.freeze({ stat: 'attack', mode: 'flat', value: 20 })
+        description: 'Ataque: +8', flavorDescription: 'A energia glacial aumenta o poder de ataque.',
+        effect: Object.freeze({ stat: 'attack', mode: 'flat', value: 8 })
       }),
       Object.freeze({
         id: 'thea-vitalidade-invernal', name: 'Vitalidade Invernal',
-        description: 'Vida máxima: +150', flavorDescription: 'A resistência ao frio aumenta a vida máxima.',
-        effect: Object.freeze({ stat: 'maxHealth', mode: 'flat', value: 150 })
+        description: 'Vida máxima: +50', flavorDescription: 'A resistência ao frio aumenta a vida máxima.',
+        effect: Object.freeze({ stat: 'maxHealth', mode: 'flat', value: 50 })
       })
     ])
   })

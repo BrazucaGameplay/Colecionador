@@ -86,16 +86,16 @@ Na interface, **Jaula** é o nome do painel de coleção; **Casa** é o painel s
 
 Valores de referência: qualidade Plebeia (D), intimidade nível 1 e Poder da Habilidade 1. A qualidade multiplica os valores-base por D 100%, C 110%, B 112%, A 115% e S 120%; dano e cura recebem +5% do valor-base por nível de intimidade acima do nível 1. Poder da Habilidade multiplica todo dano de habilidade, inclusive dano periódico.
 
-- **Slime — Gosma Azul:** 300 de dano; recarga 10 s; custo 10 de energia. Passivas: +150 de vida máxima e +15 de defesa.
-- **Globina — Adaga Envenenada:** 180 de dano no impacto +40 de dano/s por 3 s (300 de dano-base total); recarga 12 s; custo 12 de energia. Passivas: +20 de penetração e +10% de velocidade de movimento.
-- **Yuki — Mordida Congelante:** 260 de dano e lentidão de 25% por 2 s; recarga 10 s; custo 12 de energia. Passivas: +10% de velocidade de movimento e +12 de defesa.
-- **Diana — Golpe Esmagador:** 380 de dano; recarga 10 s; sem custo de energia. Passivas: +20 de ataque e +15 de defesa.
-- **Orca — Regeneração Orca:** cura 90 de vida/s por 3 s (270 no total); recarga 15 s; sem custo de energia. Passivas: +5 de regeneração de vida/s e +200 de vida máxima.
-- **Thea — Pilar de Gelo:** 420 de dano após conjuração de 800 ms; recarga 12 s; custo 18 de energia. Passivas: reduz em 15 o dano recebido de criaturas de gelo (mínimo 1), +20 de ataque e +150 de vida máxima.
-- **Azrathia — Ruptura Sísmica:** 180 de dano em área de 3 m e atordoamento de 1,5 s; conjuração de 650 ms; recarga 12 s; custo 25 de energia. Passivas: +20 de defesa, +15% de velocidade de ataque e +200 de vida máxima.
+- **Slime — Gosma Azul:** 300 de dano; recarga 10 s; custo 10 de energia. Passivas: +50 de vida máxima e +5 de defesa.
+- **Globina — Adaga Envenenada:** 180 de dano no impacto +40 de dano/s por 3 s (300 de dano-base total); recarga 12 s; custo 12 de energia. Passivas: +8 de penetração e +5% de velocidade de movimento.
+- **Yuki — Mordida Congelante:** 260 de dano e lentidão de 25% por 2 s; recarga 10 s; custo 12 de energia. Passivas: +5% de velocidade de movimento e +5 de defesa.
+- **Diana — Golpe Esmagador:** 380 de dano; recarga 10 s; sem custo de energia. Passivas: +8 de ataque e +5 de defesa.
+- **Orca — Regeneração Orca:** cura 90 de vida/s por 3 s (270 no total); recarga 15 s; sem custo de energia. Passivas: +2 de regeneração de vida/s e +50 de vida máxima.
+- **Thea — Pilar de Gelo:** 420 de dano após conjuração de 800 ms; recarga 12 s; custo 18 de energia. Passivas: reduz em 8 o dano recebido de criaturas de gelo (mínimo 1), +8 de ataque e +50 de vida máxima.
+- **Azrathia — Ruptura Sísmica:** 180 de dano em área de 3 m e atordoamento de 1,5 s; conjuração de 650 ms; recarga 12 s; custo 25 de energia. Passivas: +5 de defesa, +8% de velocidade de ataque e +50 de vida máxima.
 - **Hécathria — Decreto da Ruína:** 45 de dano/s por 8 s (360 por inimigo que permaneça na área); raio 450; recarga 10 s; custo 30 de energia. Passivas: +2 de energia por golpe recebido; +15 de dano contra inimigos sob o Decreto; +5 de dano por eliminação, até +25, durante 6 s.
 
-As passivas de movimento e velocidade de ataque mantêm seus percentuais por já representarem bônus relevantes. Controle, custos, recargas, alcance, raio, velocidade de projétil e tempos de conjuração não são multiplicados pela qualidade nem acelerados pela intimidade.
+Os bônus percentuais de movimento e velocidade de ataque foram recalibrados para a escala-base atual do jogador. Controle, custos, recargas, alcance, raio, velocidade de projétil e tempos de conjuração não são multiplicados pela qualidade nem acelerados pela intimidade.
 
 ## Apresentação das habilidades no equipamento do Perfil
 

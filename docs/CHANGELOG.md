@@ -1,3 +1,12 @@
+## 2.39.28 — rebalancear passivas das cartas waifu para a escala atual de atributos
+
+- Reduzidos os bônus fixos de vida, defesa, ataque, penetração e regeneração para que três cartas equipadas não concedam vantagem excessiva contra monstros escalados somente pelos atributos-base do jogador.
+- Slime: +50 vida e +5 defesa; Orca: +2 regeneração de vida/s e +50 vida; Azrathia: +5 defesa, +8% velocidade de ataque e +50 vida.
+- Globina: +8 penetração e +5% movimento; Yuki: +5% movimento e +5 defesa; Diana: +8 ataque e +5 defesa; Thea: redução de 8 contra criaturas de gelo, +8 ataque e +50 vida.
+- Passivas condicionais de Hécathria preservadas. Habilidades ativas, custos, recargas, controle, qualidade, progressão de intimidade, drops e equipamentos permanecem inalterados.
+- Valores de referência: qualidade Plebeia e intimidade nível 1; qualidade e intimidade continuam escalando pelos sistemas centrais.
+- Versão PATCH: 2.39.27 → 2.39.28.
+
 ## 2.39.27 — restaurar níveis variados e escalar atributos pela diferença de nível
 
 - Monstros comuns voltam a respeitar os níveis configurados por zona: nível fixo quando `baseLevel` está definido e sorteio entre `minLevel` e `maxLevel` quando há faixa.
