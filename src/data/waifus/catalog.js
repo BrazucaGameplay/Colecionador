@@ -40,7 +40,7 @@ export const WAIFU_CATALOG = Object.freeze([
         flavorDescription: 'Concede 5 pontos de energia sempre que recebe um golpe.',
         combatEffect: Object.freeze({ type: 'damage-to-energy', amount: 5 }),
         trigger: 'damage-taken',
-        effects: Object.freeze([Object.freeze({ type: 'gain-energy', amount: 2 })]),
+        effects: Object.freeze([Object.freeze({ type: 'gain-energy', amount: 5 })]),
         statusSummary: 'Concede 5 pontos de energia por golpe recebido.'
       }),
       Object.freeze({
@@ -252,7 +252,7 @@ export const WAIFU_CATALOG = Object.freeze([
       Object.freeze({
         id: 'thea-resistencia-glacial', name: 'Resistência Glacial',
         description: 'Dano recebido de criaturas de gelo: -10',
-        flavorDescription: 'Reduz em 8 o dano recebido de criaturas de gelo.',
+        flavorDescription: 'Reduz em 10 o dano recebido de criaturas de gelo.',
         trigger: 'always',
         modifiers: Object.freeze([Object.freeze({
           type: 'damage-modifier', mode: 'flat', value: -10, direction: 'incoming', minimumDamage: 1,

@@ -1,3 +1,10 @@
+## 2.39.30 — corrigir aplicação de passivas das waifus
+
+- Corrigido o efeito executado de Pacto Infernal da Hécathria: agora concede efetivamente 5 de energia por golpe recebido, alinhado ao valor declarado.
+- Corrigida a descrição narrativa da Resistência Glacial da Thea para informar a redução de 10 de dano, igual ao valor aplicado.
+- Nenhuma outra regra de balanceamento foi alterada.
+- Versão PATCH: 2.39.29 → 2.39.30.
+
 ## 2.39.29 — ampliar bônus das waifus para acelerar o ritmo do jogo
 
 - Mantida a mecânica atual de escala dos monstros e do combate; o ajuste atua somente nas passivas das cartas waifu.

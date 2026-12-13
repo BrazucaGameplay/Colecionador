@@ -4,8 +4,8 @@
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Publicação:** versão e integridade SHA-256 são confirmadas pelo workflow `Deploy` associado ao SHA exato; consultar a execução mais recente para identificar a versão efetivamente publicada.  
 **Última versão confirmada no Android:** 2.27.0 (02/12/2026)  
-**Última alteração registrada:** 2.39.29 (ampliar bônus ofensivos e de mobilidade das waifus para acelerar o ritmo do jogo)
-**Atualizado em:** 13/12/2026 — versão 2.39.29 amplia os bônus ofensivos, de mobilidade, vida e regeneração das waifus, mantendo bônus de defesa baixos; versão 2.39.27 restaura níveis variados por zona e aplica proporções de atributos de 8%, 10% ou 12% conforme a diferença de nível.
+**Última alteração registrada:** 2.39.30 (corrigir aplicação da energia da Hécathria e descrição da proteção da Thea)
+**Atualizado em:** 13/12/2026 — versão 2.39.30 corrige a aplicação do ganho de energia da Hécathria e a descrição da proteção da Thea; versão 2.39.29 amplia os bônus das waifus mantendo baixos os bônus de defesa.
 
 ## Drops e presentes
 
