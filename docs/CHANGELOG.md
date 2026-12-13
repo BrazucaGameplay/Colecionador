@@ -1,3 +1,10 @@
+## 2.39.15 — reinicia os saves de todos os jogadores (12/12/2026)
+
+- Na primeira abertura desta versão, remove o save principal, backups e arquivos de recuperação associados à chave de persistência do jogo no armazenamento local do dispositivo.
+- Cria um save vazio no schema 3 e grava um marcador para impedir que o reset seja repetido nas próximas inicializações.
+- O reset é executado no carregamento inicial, inclusive quando o save antigo está corrompido; o progresso anterior não é preservado em backup.
+- Incrementa a versão PATCH: 2.39.14 → 2.39.15.
+
 ## 2.39.14 — reajusta os atributos iniciais e a progressão de nível (11/12/2026)
 
 - Define no nível 1: 1.000 de vida, 100 de energia, 100 de ataque, 100 de defesa, 0 de penetração e 10 de regeneração de vida; os quatro atributos distribuíveis permanecem em zero.

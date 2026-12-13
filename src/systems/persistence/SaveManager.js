@@ -5,6 +5,7 @@ export default class SaveManager {
     if (typeof key !== 'string' || !key.trim()) throw new TypeError('SaveManager precisa de uma chave de persistência.');
     this.key = key;
     this.backupKey = `${key}.bak`;
+    this.resetMarkerKey = `${key}.global-reset-v1`;
     this.storage = storage;
     this.now = now;
     this.logger = logger;
@@ -22,9 +23,32 @@ export default class SaveManager {
     return value && typeof value === 'object' && !Array.isArray(value) ? value : null;
   }
 
+  applyGlobalReset(storage) {
+    if (storage.getItem(this.resetMarkerKey) === '1') return false;
+
+    const keysToRemove = [];
+    for (let index = 0; index < storage.length; index += 1) {
+      const storageKey = storage.key(index);
+      if (storageKey === this.key || storageKey?.startsWith(`${this.key}.`)) keysToRemove.push(storageKey);
+    }
+    for (const storageKey of keysToRemove) storage.removeItem(storageKey);
+
+    const freshSave = { schemaVersion: CURRENT_SAVE_SCHEMA_VERSION, at: this.now() };
+    storage.setItem(this.key, JSON.stringify(freshSave));
+    storage.setItem(this.resetMarkerKey, '1');
+    this.data = freshSave;
+    this.corrupted = false;
+    this.incompatible = false;
+    this.corruptKey = null;
+    this.logger?.warn?.('Reset global de saves aplicado; o progresso anterior deste jogo foi apagado.');
+    return true;
+  }
+
   load() {
     const storage = this.getStorage();
     try {
+      if (this.applyGlobalReset(storage)) return { ...this.data };
+
       const raw = storage.getItem(this.key);
       if (raw === null) {
         this.data = {};

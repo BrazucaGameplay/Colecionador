@@ -350,3 +350,12 @@
 - **Experiência:** o requisito para avançar do nível N é 1.000 × 3^(N−1): 1.000, 3.000, 9.000, 27.000…
 - **Slime:** recompensa-base 100 EXP; o sistema existente continua multiplicando a recompensa pelo nível efetivo do monstro.
 - **Persistência:** schema 2 migra saves anteriores preservando a proporção da vida atual diante da nova vida máxima-base; SaveManager preserva o save anterior em backup antes de persistir a migração.
+
+
+## Reset global de saves (2.39.15)
+
+- **Implementado:** na primeira inicialização da versão 2.39.15, o SaveManager apaga o save principal, o backup e os arquivos de recuperação com prefixo da chave `colecionador-save-v1` no armazenamento local do navegador/WebView.
+- **Novo estado:** cria um save vazio no schema 3; nível, EXP, atributos, inventário, coleção e intimidade de waifus, equipamentos, posições de ilhas e demais dados persistidos recomeçam do padrão inicial.
+- **Controle de execução:** um marcador local impede repetir o reset em cada abertura posterior.
+- **Alcance:** a operação ocorre individualmente em cada dispositivo quando o jogador abre a versão publicada; não existe um banco central de saves de jogadores para apagar remotamente.
+- **Irreversibilidade:** os dados locais anteriores e seus backups associados são removidos deliberadamente, conforme solicitação explícita do autor.

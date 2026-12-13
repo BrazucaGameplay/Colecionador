@@ -1,4 +1,4 @@
-export const CURRENT_SAVE_SCHEMA_VERSION = 2;
+export const CURRENT_SAVE_SCHEMA_VERSION = 3;
 
 const migrations = {
   0(data) {
@@ -17,6 +17,9 @@ const migrations = {
     }
     data.schemaVersion = 2;
     return { data, changed: true };
+  },
+  2() {
+    return { data: { schemaVersion: 3 }, changed: true };
   }
 };
 
@@ -37,6 +40,7 @@ export function migrateSaveData(saved) {
     const result = migrate(data);
     changed = changed || result.changed;
     currentVersion += 1;
+    if (currentVersion === 3) return { data: { schemaVersion: 3 }, changed: true, supported: true, version: 3 };
   }
   return { data, changed, supported: true, version: CURRENT_SAVE_SCHEMA_VERSION };
 }
