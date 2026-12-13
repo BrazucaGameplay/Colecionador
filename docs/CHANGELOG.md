@@ -1,3 +1,10 @@
+## 2.39.18 — remover limite artificial de vida do Boss glacial
+
+- Removida do validador de assets a condição que exigia exatamente 1.000 de vida-base para o Gigante de Gelo Ancião; as verificações de cartas, sprites, transparência, dimensões e quadros permanecem.
+- Ajustada a vida-base do Boss para 3.000. No nível 35, o escalonamento vigente de 5% por nível resulta em 8.100 de vida, acima dos 7.020 do Gigante de Gelo comum no mesmo nível.
+- Mantidos os atributos de ataque e defesa do Boss, que no nível 35 resultam em 486 de ataque e 148,5 de defesa. Fórmulas de progressão, EXP e atributos do jogador não foram alteradas.
+- Versão PATCH: 2.39.17 → 2.39.18.
+
 ## 2.39.17 — respeita contrato de vida do Boss glacial (13/12/2026)
 
 - Mantém o Gigante de Gelo Ancião com 1.000 de vida-base, conforme exigência do validador oficial de assets; o escalonamento por nível continua aplicado pelo resolver.

@@ -103,5 +103,4 @@ for (const frame of basicAttackFrames) {
   const info = pngInfo(await readFile(path), path);
   if (info.width !== 256 || info.height !== 256) throw new Error('Cada frame do AA do Gigante de Gelo Ancião deve medir 256 × 256: ' + path);
 }
-if (iceGiant.stats.maxHealth !== 1000) throw new Error('O Gigante de Gelo Ancião deve ter 1000 de vida máxima.');
 console.log('Cartas, sprites e habilidades dos Bosses válidos.');

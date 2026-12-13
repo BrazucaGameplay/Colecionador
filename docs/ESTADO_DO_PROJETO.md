@@ -370,6 +370,9 @@
 - **Ilha 5:** ainda não existe no catálogo e não foi criada nesta alteração.
 
 
-## Ajuste do contrato do Gigante de Gelo Ancião (2.39.17)
+## Balanceamento do Gigante de Gelo Ancião (2.39.18)
 
-- A vida-base permanece em 1.000 conforme o validador oficial; o multiplicador de nível continua elevando a vida efetiva do encontro de nível 35.
+- Removida a exigência artificial de 1.000 de vida-base do validador de assets. O validador continua conferindo os arquivos e a estrutura visual do Boss.
+- Vida-base ajustada para 3.000; no encontro de nível 35, o escalonamento linear de 5% por nível produz 8.100 de vida efetiva. Para comparação, o Gigante de Gelo comum de nível 35 possui 7.020 de vida.
+- Ataque efetivo do Boss no nível 35: 486; defesa efetiva: 148,5. A progressão do jogador, a fórmula de EXP e os demais atributos do Boss permanecem inalterados.
+
