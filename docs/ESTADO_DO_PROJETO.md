@@ -4,8 +4,8 @@
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Publicação:** versão e integridade SHA-256 são confirmadas pelo workflow `Deploy` associado ao SHA exato; consultar a execução mais recente para identificar a versão efetivamente publicada.  
 **Última versão confirmada no Android:** 2.27.0 (02/12/2026)  
-**Última alteração registrada:** 2.39.31 (corrigir escalonamento de ameaça e EXP dos monstros acima do nível do jogador)
-**Atualizado em:** 13/12/2026 — versão 2.39.31 corrige a progressão de atributos e EXP dos monstros conforme a diferença de nível; versão 2.39.30 corrige a aplicação das passivas da Hécathria e da Thea.
+**Última alteração registrada:** 2.39.32 (compactar a experiência no painel de Perfil)
+**Atualizado em:** 14/12/2026 — versão 2.39.32 reorganiza a apresentação do nível, dos pontos e da experiência no Perfil, com abreviação de valores extensos e barra de progresso; versão 2.39.31 corrige o escalonamento de ameaça e EXP dos monstros acima do nível do jogador.
 
 ## Drops e presentes
 

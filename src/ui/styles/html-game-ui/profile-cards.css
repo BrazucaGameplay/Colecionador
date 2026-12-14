@@ -587,3 +587,64 @@
 .html-game-ui__card-face--back {
   overflow-y: auto;
 }
+
+
+/* Perfil > Status: experiência compacta, com progressão legível para valores extensos. */
+.html-game-ui__profile-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 4px;
+  min-height: 0;
+  padding: 5px 0 8px;
+  text-align: left;
+}
+.html-game-ui__profile-summary-top,
+.html-game-ui__profile-summary-exp-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+.html-game-ui__profile-summary-level {
+  color: #F5D58A;
+  font-size: clamp(13px, 3.2vw, 16px);
+  font-weight: 800;
+  letter-spacing: .06em;
+}
+.html-game-ui__profile-summary-points,
+.html-game-ui__profile-summary-exp-label {
+  flex: 0 0 auto;
+  color: #F5D58A;
+  font-size: clamp(10px, 2.5vw, 12px);
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+.html-game-ui__profile-summary-exp-value {
+  min-width: 0;
+  color: #FFF0C9;
+  font-size: clamp(11px, 2.7vw, 13px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+.html-game-ui__profile-summary-track {
+  height: 7px;
+  padding: 1px;
+  overflow: hidden;
+  border: 1px solid rgba(245, 213, 138, .58);
+  border-radius: 6px;
+  background: linear-gradient(180deg, #16090a, #3c1714);
+  box-shadow: inset 0 1px 3px rgba(0,0,0,.8), 0 1px 3px rgba(0,0,0,.35);
+}
+.html-game-ui__profile-summary-fill {
+  width: 0;
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #ffe7a6 0%, #d99a35 52%, #8d4b12 100%);
+  box-shadow: inset 0 1px 2px rgba(255,255,255,.4), 0 0 6px rgba(255,190,75,.55);
+  transition: width .25s ease;
+}

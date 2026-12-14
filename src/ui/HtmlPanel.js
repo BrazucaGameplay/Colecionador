@@ -19,6 +19,18 @@ const UI = Object.freeze({
   button300: asset('assets/ui/buttons/botao_sem_ornamento_central_300x100.webp'),
   button400: asset('assets/ui/buttons/botao_sem_ornamento_central_400x100.webp')
 });
+function formatCompactExperience(value) {
+  const amount = Math.max(0, Number(value) || 0);
+  const units = [
+    [1e33, 'Dc'], [1e30, 'No'], [1e27, 'Oc'], [1e24, 'Sp'],
+    [1e21, 'Sx'], [1e18, 'Qi'], [1e15, 'Qa'], [1e12, 'T'],
+    [1e9, 'B'], [1e6, 'M'], [1e3, 'K']
+  ];
+  const unit = units.find(([threshold]) => amount >= threshold);
+  if (!unit) return Math.round(amount).toLocaleString('pt-BR');
+  return (amount / unit[0]).toLocaleString('pt-BR', { maximumFractionDigits: 2 }) + unit[1];
+}
+
 const INFO = Object.freeze({
   bestiary: ['BESTIÁRIO', 'Registros ainda não conectados', 'O catálogo de espécies será preenchido quando os encontros e as derrotas forem integrados ao sistema de bestiário.'],
   waifus: ['WAIFUS', 'Sistema de vínculos pendente', 'Este painel aguarda a integração dos cards, dos vínculos, dos presentes e das habilidades. Nenhum personagem ou bônus fictício será criado.'],
@@ -910,7 +922,23 @@ export default class HtmlPanel {
     this.content.append(this.swipeHints);
 
     this.statsPage = element('div', 'html-game-ui__stats-page');
-    this.summary = this.addText(this.statsPage, 'html-game-ui__profile-summary', '');
+    this.summary = element('section', 'html-game-ui__profile-summary');
+    this.summaryTop = element('div', 'html-game-ui__profile-summary-top');
+    this.summaryLevel = this.addText(this.summaryTop, 'html-game-ui__profile-summary-level', '');
+    this.summaryPoints = this.addText(this.summaryTop, 'html-game-ui__profile-summary-points', '');
+    this.summaryTop.append(this.summaryLevel, this.summaryPoints);
+    this.summaryExpRow = element('div', 'html-game-ui__profile-summary-exp-row');
+    this.summaryExpLabel = this.addText(this.summaryExpRow, 'html-game-ui__profile-summary-exp-label', 'EXP');
+    this.summaryExpValue = this.addText(this.summaryExpRow, 'html-game-ui__profile-summary-exp-value', '');
+    this.summaryExpRow.append(this.summaryExpLabel, this.summaryExpValue);
+    this.summaryTrack = element('div', 'html-game-ui__profile-summary-track');
+    this.summaryTrack.setAttribute('role', 'progressbar');
+    this.summaryTrack.setAttribute('aria-valuemin', '0');
+    this.summaryTrack.setAttribute('aria-label', 'Experiência para o próximo nível');
+    this.summaryFill = element('div', 'html-game-ui__profile-summary-fill');
+    this.summaryTrack.append(this.summaryFill);
+    this.summary.append(this.summaryTop, this.summaryExpRow, this.summaryTrack);
+    this.statsPage.append(this.summary);
     this.vitals = element('section', 'html-game-ui__profile-vitals');
     this.vitalsBars = {};
     for (const vital of [
@@ -1390,10 +1418,24 @@ export default class HtmlPanel {
   refreshProfileData() {
     const player = this.game?.player;
     if (!player || !this.summary) return;
-    const required = this.game.progression?.getRequiredExperience(player.level) ?? 0;
+    const required = Math.max(0, Number(this.game.progression?.getRequiredExperience(player.level)) || 0);
+    const experience = Math.max(0, Number(player.experience) || 0);
+    const progress = required > 0 ? Math.max(0, Math.min(1, experience / required)) : 0;
     const pendingTotal = Object.values(this.pendingStatPoints || {}).reduce((sum, value) => sum + value, 0);
-    const summary = 'NÍVEL ' + player.level + '  •  EXP ' + player.experience + '/' + required + '  •  PONTOS ' + (player.statPoints - pendingTotal);
-    if (this.summary.textContent !== summary) this.summary.textContent = summary;
+    const points = player.statPoints - pendingTotal;
+    const levelText = 'NÍVEL ' + player.level;
+    const pointsText = 'PONTOS ' + points;
+    const experienceText = formatCompactExperience(experience) + ' / ' + formatCompactExperience(required);
+    const fullExperienceText = 'Experiência: ' + experience.toLocaleString('pt-BR') + ' / ' + required.toLocaleString('pt-BR');
+    if (this.summaryLevel.textContent !== levelText) this.summaryLevel.textContent = levelText;
+    if (this.summaryPoints.textContent !== pointsText) this.summaryPoints.textContent = pointsText;
+    if (this.summaryExpValue.textContent !== experienceText) this.summaryExpValue.textContent = experienceText;
+    if (this.summaryExpRow.title !== fullExperienceText) this.summaryExpRow.title = fullExperienceText;
+    if (this.summaryTrack.getAttribute('aria-valuemax') !== String(required)) this.summaryTrack.setAttribute('aria-valuemax', String(required));
+    if (this.summaryTrack.getAttribute('aria-valuenow') !== String(Math.min(experience, required))) this.summaryTrack.setAttribute('aria-valuenow', String(Math.min(experience, required)));
+    if (this.summaryTrack.getAttribute('aria-valuetext') !== fullExperienceText) this.summaryTrack.setAttribute('aria-valuetext', fullExperienceText);
+    const progressWidth = (progress * 100) + '%';
+    if (this.summaryFill.style.width !== progressWidth) this.summaryFill.style.width = progressWidth;
     for (const key of ['health', 'energy']) {
       const current = Math.max(0, Number(player[key]) || 0);
       const maximum = Math.max(0, Number(player.stats[key === 'health' ? 'maxHealth' : 'maxEnergy']) || 0);

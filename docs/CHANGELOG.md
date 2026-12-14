@@ -1,3 +1,10 @@
+## 2.39.32 — compactar a experiência no perfil
+
+- Separado o cabeçalho do Perfil em nível e pontos disponíveis, com a experiência em uma linha própria.
+- Valores de EXP passam a usar abreviações progressivas (K, M, B, T e escalas superiores), mantendo o número completo no texto auxiliar acessível.
+- Adicionada barra dourada proporcional à experiência necessária para o próximo nível; os cálculos de progressão permanecem inalterados.
+- Versão PATCH: 2.39.31 → 2.39.32.
+
 ## 2.39.31 — corrigir ameaça e experiência de monstros de nível superior
 
 - Mantida a arquitetura de atributos dos monstros baseada nos atributos-base do jogador; passivas de waifus não entram nessa referência.
