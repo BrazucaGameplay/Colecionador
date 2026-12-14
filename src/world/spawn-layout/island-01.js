@@ -24,7 +24,6 @@ export const ISLAND_01_MONSTER_SPAWNS = Object.freeze([
     id: 'orc-island',
     speciesId: 'orc',
     minLevel: 1,
-    maxLevel: 5,
     x: 2048,
     y: 2048,
     radius: 2010,
