@@ -31,7 +31,8 @@ export default class NorthernGothicWarChieftainEncounter {
 
   initialize() {
     if (this.destroyed || this.runtime) return Promise.resolve(this);
-    const savedRespawnAt = Number(globalThis.localStorage?.getItem(RESPAWN_STORAGE_KEY)) || 0;
+    let savedRespawnAt = 0;
+    try { savedRespawnAt = Number(globalThis.localStorage?.getItem(RESPAWN_STORAGE_KEY)) || 0; } catch {}
     const remaining = Math.max(0, savedRespawnAt - Date.now());
     if (remaining > 0) {
       this.respawnTimer = this.scene.time.delayedCall(remaining, () => {
@@ -115,8 +116,10 @@ export default class NorthernGothicWarChieftainEncounter {
     this.active = false;
     this.route.length = 0;
     this.onKill(this.runtime.entity);
-    const sprite = this.runtime.renderer?.sprite;
+    const renderer = this.runtime.renderer;
+    const sprite = renderer?.sprite;
     if (!sprite) { this.finishDeath(); return; }
+    renderer.playDeath();
     sprite.once('animationcomplete', this.finishDeath, this);
   }
 
