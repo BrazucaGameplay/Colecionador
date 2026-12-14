@@ -1,3 +1,10 @@
+## 2.39.56 — recuar o limite superior do piso da Masmorra Glacial (14/12/2026)
+
+- Ajustada a borda norte da área caminhável para excluir a faixa restante do muro de gelo identificada na captura.
+- A restrição continua integrada à mesma grade de navegação compartilhada pelo jogador e pelo Northern Gothic War Chieftain.
+- Preservados o piso interno, as laterais, o spawn e o portal.
+- Versão PATCH: 2.39.55 → 2.39.56.
+
 ## 2.39.55 — impedir jogador e Boss de subir no muro da Masmorra Glacial (14/12/2026)
 
 - Delimitada a área caminhável da Ilha 5 pelo contorno interno do piso, excluindo o muro de gelo que a máscara alfa original considerava caminhável.

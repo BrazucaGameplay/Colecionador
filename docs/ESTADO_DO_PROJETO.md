@@ -1,3 +1,8 @@
+## Ajuste do limite superior do piso da Masmorra Glacial (2.39.56)
+
+- Recuada a borda norte do polígono caminhável para impedir o acesso à faixa de muro que ainda permanecia alcançável.
+- Jogador e Northern Gothic War Chieftain continuam sujeitos à mesma restrição geométrica.
+
 ## Bloquear a circulação sobre o muro da Masmorra Glacial (2.39.55)
 
 - A navegação da Ilha 5 agora restringe a grade caminhável ao polígono interno do piso, usando as coordenadas da arte original e a escala real do terreno.
