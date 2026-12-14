@@ -1,3 +1,11 @@
+## 2.39.37 — ajustar ataque individual de monstros e Bosses
+
+- Ataque-base: Slime 60, Orc 55, Goblin 70, Lobo Invernal 70 e Gigante de Gelo 65.
+- Vida máxima do Orc aumentada de 700 para 850; vida máxima do Gigante de Gelo aumentada de 2.800 para 3.000.
+- Ataque-base dos Bosses: Sentinela Caído 150 (mantido), Guardião do Pântano 180 e Gigante de Gelo Ancião 155.
+- Demais atributos, taxas de crescimento, habilidades, mitigação e regras de combate preservados.
+- Versão PATCH: 2.39.36 → 2.39.37.
+
 ## 2.39.36 — remover multiplicador global e preparar balanceamento individual
 
 - Removido o multiplicador global de 0,70 aplicado ao dano de monstros comuns e Bosses.

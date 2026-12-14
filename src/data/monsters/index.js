@@ -95,7 +95,7 @@ export const MONSTER_DEFINITIONS = Object.freeze({
   slime: Object.freeze({
     id: 'slime', name: 'Slime', rarity: 'Comum', maxHealth: 350, speed: 180, defense: 45,
     stats: Object.freeze({
-      attack: 125, defense: 45, penetration: 0, attackSpeed: 1,
+      attack: 60, defense: 45, penetration: 0, attackSpeed: 1,
       movementSpeed: 1, maxHealth: 350, maxEnergy: 20,
       healthRegen: 0, energyRegen: 0, tenacity: 0
     }),
@@ -115,11 +115,11 @@ export const MONSTER_DEFINITIONS = Object.freeze({
     rarity: 'Comum',
     category: 'monster',
     spawnable: true,
-    maxHealth: 700,
+    maxHealth: 850,
     speed: 180,
     defense: 65,
     stats: Object.freeze({
-      attack: 155,
+      attack: 55,
       defense: 65,
       penetration: 0,
       attackSpeed: 0.8,
@@ -159,7 +159,7 @@ export const MONSTER_DEFINITIONS = Object.freeze({
     speed: 65,
     defense: 50,
     stats: Object.freeze({
-      attack: 135,
+      attack: 70,
       defense: 50,
       penetration: 0,
       attackSpeed: 0.8,
@@ -195,7 +195,7 @@ export const MONSTER_DEFINITIONS = Object.freeze({
     category: 'monster', spawnable: true,
     maxHealth: 1000, speed: 180, defense: 40,
     stats: Object.freeze({
-      attack: 145, defense: 40, penetration: 0, attackSpeed: 1.05,
+      attack: 70, defense: 40, penetration: 0, attackSpeed: 1.05,
       movementSpeed: 1.1, maxHealth: 1000, maxEnergy: 20,
       healthRegen: 0.2, energyRegen: 0
     }),
@@ -212,10 +212,10 @@ export const MONSTER_DEFINITIONS = Object.freeze({
 
   'ice-golem': Object.freeze({
     id: 'ice-golem', name: 'Gigante de Gelo', rarity: 'Comum', category: 'monster', spawnable: true,
-    maxHealth: 2800, speed: 180, defense: 65,
+    maxHealth: 3000, speed: 180, defense: 65,
     stats: Object.freeze({
-      attack: 175, defense: 65, penetration: 0, attackSpeed: 0.65,
-      movementSpeed: 0.62, maxHealth: 2800, maxEnergy: 30,
+      attack: 65, defense: 65, penetration: 0, attackSpeed: 0.65,
+      movementSpeed: 0.62, maxHealth: 3000, maxEnergy: 30,
       healthRegen: 0.15, energyRegen: 0.1, tenacity: 5
     }),
     experience: 1000, drops: getMonsterDropTable('ice-golem'),

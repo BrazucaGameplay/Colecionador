@@ -67,14 +67,14 @@ O dano não recebe multiplicador global. Os ataques básicos usam o atributo efe
 
 | Categoria | Espécie / Boss | Ataque-base atual | Crescimento de ataque por nível |
 |---|---|---:|---:|
-| Comum | Slime | 125 | 1% |
-| Comum | Orc | 155 | 1% |
-| Comum | Goblin | 135 | 1% |
-| Comum | Lobo Invernal | 145 | 1% |
-| Comum | Gigante de Gelo | 175 | 1% |
+| Comum | Slime | 60 | 1% |
+| Comum | Orc | 55 | 1% |
+| Comum | Goblin | 70 | 1% |
+| Comum | Lobo Invernal | 70 | 1% |
+| Comum | Gigante de Gelo | 65 | 1% |
 | Boss | Sentinela Caído | 150 | 5% |
-| Boss | Guardião do Pântano | 160 | 5% |
-| Boss | Gigante de Gelo Ancião | 175 | 5% |
+| Boss | Guardião do Pântano | 180 | 5% |
+| Boss | Gigante de Gelo Ancião | 155 | 5% |
 
 O escalonamento atual é linear: ataque-base × (1 + (nível − 1) × taxa de crescimento). Os valores da tabela são dados observados no catálogo; não são recomendações de nerf.
 
