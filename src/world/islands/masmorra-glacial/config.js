@@ -7,6 +7,16 @@ export const ISLAND_05_CONFIG = Object.freeze({
   shape: Object.freeze({ centerX: 2787, centerY: 1620, coreRadius: 1575, baseRadius: 2700, inset: 36 }),
   oceanBounds: Object.freeze({ margin: 240, panBufferFactor: 1.02, minZoom: 0.18 }),
   terrainPlacement: Object.freeze({ x: 0, y: 0, width: 5574, height: 3240 }),
+  // Limite interno do piso em pixels da arte original 800 × 465; o muro permanece intransponível.
+  walkableArea: Object.freeze([
+    [110, 154], [138, 139], [174, 126], [220, 115], [270, 106], [330, 101],
+    [400, 99], [470, 101], [530, 107], [585, 118], [635, 132], [675, 148],
+    [704, 167], [728, 192], [742, 222], [746, 255], [744, 292], [736, 326],
+    [721, 355], [700, 377], [670, 393], [640, 406], [600, 416], [550, 423],
+    [500, 428], [450, 431], [400, 432], [350, 431], [300, 428], [250, 423],
+    [205, 416], [165, 405], [130, 390], [105, 372], [80, 350], [65, 324],
+    [56, 294], [53, 262], [54, 230], [62, 202], [76, 179], [91, 163]
+  ]),
   assetVersion: '20261214-island-05-v2-map-scale-150-portal-standard',
   assets: Object.freeze({
     terrain: Object.freeze({ key: 'island-05-terrain', path: 'assets/world/islands/island-05/terrain.webp' }),

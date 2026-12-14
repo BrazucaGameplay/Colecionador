@@ -1,3 +1,9 @@
+## Bloquear a circulação sobre o muro da Masmorra Glacial (2.39.55)
+
+- A navegação da Ilha 5 agora restringe a grade caminhável ao polígono interno do piso, usando as coordenadas da arte original e a escala real do terreno.
+- O muro externo deixa de ser considerado terreno caminhável; a mesma máscara é aplicada ao jogador e ao Northern Gothic War Chieftain, incluindo rotas, destinos e validação de deslocamento.
+- A restrição é reaplicada mesmo quando a grade alfa é carregada do cache. A área interna da arena permanece disponível.
+ 
 ## Correção da vida-base do Northern Gothic War Chieftain (2.39.54)
 
 - Corrigida a ficha para declarar 3.000 de vida-base (a versão anterior havia mantido indevidamente o valor de 4.500).

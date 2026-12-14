@@ -1,3 +1,10 @@
+## 2.39.55 — impedir jogador e Boss de subir no muro da Masmorra Glacial (14/12/2026)
+
+- Delimitada a área caminhável da Ilha 5 pelo contorno interno do piso, excluindo o muro de gelo que a máscara alfa original considerava caminhável.
+- A restrição geométrica é aplicada à grade de navegação após a leitura ou geração do cache e vale igualmente para o movimento do jogador e a perseguição do Northern Gothic War Chieftain.
+- Preservados o terreno original, o spawn, o portal, o combate e a circulação dentro da arena.
+- Versão PATCH: 2.39.54 → 2.39.55.
+
 ## 2.39.54 — corrigir vida-base do Northern Gothic War Chieftain (14/12/2026)
 
 - Corrigida a definição de atributos para usar efetivamente 3.000 de vida-base, completando o ajuste solicitado na versão 2.39.53.

@@ -7,6 +7,17 @@ const DIRECTIONS = [
 ];
 const MAX_SEARCH_NODES = 12000;
 
+function isInsidePolygon(x, y, points) {
+  let inside = false;
+  for (let i = 0, j = points.length - 1; i < points.length; j = i++) {
+    const a = points[i], b = points[j];
+    const crosses = (a.y > y) !== (b.y > y) &&
+      x < (b.x - a.x) * (y - a.y) / (b.y - a.y) + a.x;
+    if (crosses) inside = !inside;
+  }
+  return inside;
+}
+
 function overlapsObstacle(x, y, radius, obstacle) {
   if (obstacle.type === 'rectangle') {
     const dx = Math.max(Math.abs(x - obstacle.x) - obstacle.halfWidth, 0);
@@ -120,6 +131,24 @@ export default class WorldNavigation {
     this.maskHeight = 0;
     this.walkableGrid = new Uint8Array(grid);
     this.blockedGrid = null;
+  }
+
+  restrictWalkableArea(points) {
+    if (!Array.isArray(points) || points.length < 3 ||
+        points.some(point => !Number.isFinite(point?.x) || !Number.isFinite(point?.y))) {
+      throw new TypeError('Polígono de área caminhável inválido.');
+    }
+    if (!this.walkableGrid) throw new Error('A grade caminhável precisa ser criada antes da restrição geométrica.');
+    this.walkabilityCache.clear();
+    for (let row = 0; row < this.rows; row++) {
+      for (let col = 0; col < this.cols; col++) {
+        const index = row * this.cols + col;
+        if (!this.walkableGrid[index]) continue;
+        const x = col * CELL + CELL / 2;
+        const y = row * CELL + CELL / 2;
+        if (!isInsidePolygon(x, y, points)) this.walkableGrid[index] = 0;
+      }
+    }
   }
 
   setAlphaMask(rgbaPixels, width, height, threshold = 150) {
