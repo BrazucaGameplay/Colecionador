@@ -23,17 +23,15 @@ export default class MonsterLevelResolver {
     }
     const configuredBase = Number(zone.baseLevel ?? definition.level);
     const minLevel = toLevel(zone.minLevel, Number.isFinite(configuredBase) ? toLevel(configuredBase) : 1);
-    const maxConfigured = Number(zone.maxLevel);
-    const maxLevel = Number.isFinite(maxConfigured) ? Math.max(minLevel, Math.floor(maxConfigured)) : Infinity;
     const safePlayerLevel = toLevel(playerLevel);
     const randomValue = Math.min(0.999999, Math.max(0, Number(this.random()) || 0));
 
-    // O nível do jogador centraliza a faixa; o piso/teto da ilha sempre prevalece.
-    const spawnMin = Math.min(maxLevel, Math.max(minLevel, safePlayerLevel - 2));
-    const spawnMax = Math.max(spawnMin, Math.min(maxLevel, safePlayerLevel + 2));
+    // O nível do jogador centraliza a faixa; somente o piso da ilha limita o spawn.
+    const spawnMin = Math.max(minLevel, safePlayerLevel - 2);
+    const spawnMax = Math.max(spawnMin, safePlayerLevel + 2);
     const baseLevel = spawnMin + Math.floor(randomValue * (spawnMax - spawnMin + 1));
     const level = levelOverride !== null && levelOverride !== undefined
-      ? Math.max(minLevel, Math.min(maxLevel, toLevel(levelOverride)))
+      ? Math.max(minLevel, toLevel(levelOverride))
       : baseLevel;
 
     const sourceStats = definition.stats && typeof definition.stats === 'object' ? definition.stats : {};

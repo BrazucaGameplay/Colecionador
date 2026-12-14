@@ -34,7 +34,7 @@ Cada entidade deve possuir estado próprio. Nunca compartilhar o mesmo objeto mu
 ## 3. Monstros comuns
 
 - **Escalonamento de atributos:** espécies comuns usam atributos-base próprios, independentes dos status do jogador. Ataque e defesa crescem 1% por nível; vida máxima cresce 5% por nível. Bosses mantêm crescimento de 5% por nível para ataque, defesa e vida.
-- **Nível de spawn:** cada zona define o piso (e, quando informado, o teto). O nível é sorteado entre jogador −2 e jogador +2, limitado pela faixa da zona. O piso da ilha nunca é reduzido para acompanhar o jogador; a recalibração preserva o nível das criaturas já vivas.
+- **Nível de spawn:** cada ilha/zona define somente o nível mínimo. Não existe nível máximo configurado. O nível é sorteado entre jogador −2 e jogador +2, com piso absoluto no mínimo da ilha. Jogadores muito acima da faixa fazem os monstros continuarem acompanhando seu nível, sem teto; a recalibração preserva o nível das criaturas já vivas.
 
 - A animação é opcional por espécie: alguns monstros terão sprites animados; outros podem usar uma imagem estática. A ausência de animação não impede spawn, perseguição ou combate.
 - Quando uma espécie tiver animações direcionais, o contrato previsto é de quatro direções visuais (cima, baixo, esquerda e direita); diagonais são mapeadas para a direção cardinal mais próxima. Não exigir atlas 4-way para espécies que não precisam dele.

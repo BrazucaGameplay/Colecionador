@@ -1,3 +1,10 @@
+## 2.39.34 — remover nível máximo das ilhas
+
+- Todas as ilhas passam a definir somente o nível mínimo dos monstros; nenhum spawn possui nível máximo configurado.
+- O nível de spawn continua sorteado entre jogador −2 e jogador +2, respeitando exclusivamente o mínimo da ilha.
+- A Floresta dos Novatos mantém mínimo 1; a Nova Ilha mantém mínimo 10; a Ilha Glacial mantém mínimo 35.
+- Versão PATCH: 2.39.33 → 2.39.34.
+
 ## 2.39.33 — corrigir progressão de nível, status e defesa dos monstros
 
 - O nível de cada monstro é sorteado na faixa do jogador ±2, limitado pelo nível mínimo e máximo definidos na zona da ilha. O mínimo da ilha nunca é ultrapassado para baixo.

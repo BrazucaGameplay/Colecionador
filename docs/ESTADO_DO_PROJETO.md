@@ -4,8 +4,8 @@
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Publicação:** versão e integridade SHA-256 são confirmadas pelo workflow `Deploy` associado ao SHA exato; consultar a execução mais recente para identificar a versão efetivamente publicada.  
 **Última versão confirmada no Android:** 2.27.0 (02/12/2026)  
-**Última alteração registrada:** 2.39.33 (corrigir progressão de nível, status e defesa dos monstros)
-**Atualizado em:** 14/12/2026 — versão 2.39.33 separa os atributos dos monstros dos atributos do jogador, aplica faixa de spawn jogador ±2 respeitando o piso da ilha e limita a mitigação de defesa a 75%.
+**Última alteração registrada:** 2.39.34 (remover nível máximo das ilhas)
+**Atualizado em:** 14/12/2026 — versão 2.39.34 mantém somente o nível mínimo por ilha; monstros acompanham o jogador na faixa ±2 sem teto de nível.
 
 ## Drops e presentes
 
