@@ -1,3 +1,12 @@
+## 2.39.33 — corrigir progressão de nível, status e defesa dos monstros
+
+- O nível de cada monstro é sorteado na faixa do jogador ±2, limitado pelo nível mínimo e máximo definidos na zona da ilha. O mínimo da ilha nunca é ultrapassado para baixo.
+- Os status deixam de ser calculados como percentuais dos status do jogador. Cada espécie usa seus próprios atributos-base.
+- Crescimento por nível: ataque e defesa de monstros comuns +1% por nível; vida máxima +5% por nível. Bosses mantêm crescimento de 5% para ataque, defesa e vida.
+- Defesa usa mitigação hiperbólica limitada a 75%; todo dano bruto positivo continua causando pelo menos 1 ponto.
+- Recalibração de criaturas vivas preserva o nível sorteado e recalcula somente os atributos próprios daquele nível.
+- Versão PATCH: 2.39.32 → 2.39.33.
+
 ## 2.39.32 — compactar a experiência no perfil
 
 - Separado o cabeçalho do Perfil em nível e pontos disponíveis, com a experiência em uma linha própria.

@@ -1,4 +1,7 @@
-/** Aplica mitigação proporcional: defesa reduz dano sem anulá-lo por subtração fixa. */
+/**
+ * Defesa usa curva hiperbólica com limite de 75% de mitigação.
+ * Assim, acumular defesa nunca torna uma entidade imune a dano.
+ */
 export function calculateDamageAfterDefense(amount = 0, defense = 0, penetration = 0) {
   const rawDamage = Number(amount);
   if (!Number.isFinite(rawDamage) || rawDamage <= 0) return 0;
@@ -8,5 +11,6 @@ export function calculateDamageAfterDefense(amount = 0, defense = 0, penetration
     (Number.isFinite(rawDefense) ? rawDefense : 0) -
     Math.max(0, Number.isFinite(rawPenetration) ? rawPenetration : 0)
   );
-  return Math.max(1, Math.round(rawDamage * 100 / (100 + effectiveDefense)));
+  const reduction = Math.min(0.75, effectiveDefense / (100 + effectiveDefense));
+  return Math.max(1, Math.round(rawDamage * (1 - reduction)));
 }
