@@ -1,3 +1,10 @@
+## 2.39.38 — preparar estrutura do Northern Gothic War Chieftain
+
+- Criadas as pastas de destino para as nove animações corporais e os três VFX, sem transferir nem alterar arquivos binários do ZIP.
+- Preparadas áreas isoladas para futura rotação, execução das habilidades e renderização, sem registrar ou ativar o Boss no jogo.
+- Documentada a ficha proposta, a sequência de seis habilidades, os contratos visuais, as lacunas de especificação e as regras de licença.
+- Versão PATCH: 2.39.37 → 2.39.38.
+
 ## 2.39.37 — ajustar ataque individual de monstros e Bosses
 
 - Ataque-base: Slime 60, Orc 55, Goblin 70, Lobo Invernal 70 e Gigante de Gelo 65.
