@@ -29,7 +29,7 @@ export default class MonsterLevelResolver {
     const randomValue = Math.min(0.999999, Math.max(0, Number(this.random()) || 0));
 
     // O nível do jogador centraliza a faixa; o piso/teto da ilha sempre prevalece.
-    const spawnMin = Math.max(minLevel, safePlayerLevel - 2);
+    const spawnMin = Math.min(maxLevel, Math.max(minLevel, safePlayerLevel - 2));
     const spawnMax = Math.max(spawnMin, Math.min(maxLevel, safePlayerLevel + 2));
     const baseLevel = spawnMin + Math.floor(randomValue * (spawnMax - spawnMin + 1));
     const level = levelOverride !== null && levelOverride !== undefined
