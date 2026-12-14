@@ -1,8 +1,6 @@
-import { calculateDamageAfterDefense } from '../../entities/combat-damage.js';
-
 const SCALING_STATS = new Set(['attack', 'defense', 'maxHealth']);
-const REFERENCE_HORDE_SIZE = 10;
-const REFERENCE_HORDE_DAMAGE_RATIO = 0.9;
+const HIGHER_LEVEL_GROWTH_PER_LEVEL = 1.12;
+const MAX_PLAYER_STAT_RATIO = 3;
 const toLevel = (value, fallback = 1) => {
   const parsed = Number(value);
   return Number.isFinite(parsed) ? Math.max(1, Math.floor(parsed)) : fallback;
@@ -49,34 +47,22 @@ export default class MonsterLevelResolver {
         return Number.isFinite(value) ? Math.max(0, value) : 0;
       };
       const isBoss = definition.category === 'boss';
-      const ratio = isBoss ? 1 : level < safePlayerLevel ? 0.08 : level > safePlayerLevel ? 0.12 : 0.10;
+      const levelDifference = level - safePlayerLevel;
+      // Mantém 8% abaixo e 10% no mesmo nível. Acima, parte dos 12% já definidos
+      // e cresce 12% multiplicativamente por nível de diferença, limitado a 300%.
+      const ratio = isBoss ? 1
+        : levelDifference < 0 ? 0.08
+          : levelDifference === 0 ? 0.10
+            : Math.min(MAX_PLAYER_STAT_RATIO,
+              0.12 * Math.pow(HIGHER_LEVEL_GROWTH_PER_LEVEL, levelDifference - 1));
       const playerAttackSpeed = Math.max(0.1, playerValue('attackSpeed') || 1);
       const speciesAttackSpeed = Math.max(0.1, Number(sourceStats.attackSpeed) || 1);
-      // Criaturas abaixo do jogador usam 8%, no mesmo nível 10% e acima 12%.
-      // Bosses preservam 100% dos atributos-base para o confronto individual.
       const monsterHealth = roundStat(playerValue('maxHealth') * ratio);
       const monsterDefense = roundStat(playerValue('defense') * ratio);
       const monsterPenetration = roundStat(playerValue('penetration') * ratio);
-      let monsterAttack = playerValue('attack');
-
-      if (!isBoss) {
-        // Estima quantos golpes o jogador precisa para eliminar cada alvo da horda.
-        // A soma das janelas de ataque dos dez inimigos define um orçamento de dano
-        // equivalente a 90% da vida do jogador, deixando pequena margem antes das habilidades.
-        const playerDamagePerHit = Math.max(1, calculateDamageAfterDefense(
-          playerValue('attack'), monsterDefense, playerValue('penetration')
-        ));
-        const hitsToKill = Math.max(1, Math.ceil(monsterHealth / playerDamagePerHit));
-        let expectedMonsterAttacks = 0;
-        for (let position = 1; position <= REFERENCE_HORDE_SIZE; position++) {
-          const lifetimeSeconds = Math.max(0, (position * hitsToKill - 1) / playerAttackSpeed);
-          expectedMonsterAttacks += Math.max(0, Math.ceil(lifetimeSeconds * speciesAttackSpeed - 1e-9));
-        }
-        const targetDamagePerHit = playerValue('maxHealth') * REFERENCE_HORDE_DAMAGE_RATIO /
-          Math.max(1, expectedMonsterAttacks);
-        const effectivePlayerDefense = Math.max(0, playerValue('defense') - monsterPenetration);
-        monsterAttack = targetDamagePerHit * (100 + effectivePlayerDefense) / 100;
-      }
+      // O ataque acompanha a mesma proporção de ameaça; não é diluído pelo cálculo
+      // de uma horda hipotética, que tornava criaturas de nível alto inofensivas.
+      const monsterAttack = roundStat(playerValue('attack') * ratio);
 
       stats = Object.freeze({
         ...sourceStats,
@@ -107,9 +93,11 @@ export default class MonsterLevelResolver {
     }
 
     const baseExperience = Math.max(100, Math.floor(Number(definition.experience) || 0));
+    // Monstros acima do jogador concedem EXP calculada, no máximo, pelo nível atual dele.
+    const experienceLevel = Math.min(level, safePlayerLevel);
     return Object.freeze({
       level, baseLevel, statMultiplier, stats,
-      experience: Math.floor(baseExperience * Math.pow(2, level - 1))
+      experience: Math.floor(baseExperience * Math.pow(2, experienceLevel - 1))
     });
   }
 }

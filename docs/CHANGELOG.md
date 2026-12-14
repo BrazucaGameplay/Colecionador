@@ -1,3 +1,14 @@
+## 2.39.31 — corrigir ameaça e experiência de monstros de nível superior
+
+- Mantida a arquitetura de atributos dos monstros baseada nos atributos-base do jogador; passivas de waifus não entram nessa referência.
+- Monstros abaixo do jogador mantêm 8% dos atributos-base; no mesmo nível, 10%; acima, começam em 12% e crescem 12% multiplicativamente por nível de diferença, com limite de 300%.
+- Ataque, vida, defesa, penetração, energia e regenerações usam a mesma proporção. A velocidade de movimento e a velocidade de ataque continuam próprias de cada espécie.
+- Removido o orçamento artificial de dano dividido por uma horda hipotética de dez criaturas. O ataque passa a acompanhar a proporção de ameaça, evitando que monstros muito acima do jogador tenham dano inofensivo.
+- Bosses preservados em 100% dos atributos-base do jogador.
+- EXP de monstros passa a usar o menor valor entre nível da criatura e nível do jogador no multiplicador exponencial. Um monstro de nível 35 derrotado por jogador de nível 8 concede EXP calculada como nível 8, não nível 35.
+- Progressão de nível, faixas de spawn, níveis das criaturas, bônus das waifus, habilidades e drops permanecem inalterados.
+- Versão PATCH: 2.39.30 → 2.39.31.
+
 ## 2.39.30 — corrigir aplicação de passivas das waifus
 
 - Corrigido o efeito executado de Pacto Infernal da Hécathria: agora concede efetivamente 5 de energia por golpe recebido, alinhado ao valor declarado.

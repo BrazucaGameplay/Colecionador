@@ -4,8 +4,8 @@
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Publicação:** versão e integridade SHA-256 são confirmadas pelo workflow `Deploy` associado ao SHA exato; consultar a execução mais recente para identificar a versão efetivamente publicada.  
 **Última versão confirmada no Android:** 2.27.0 (02/12/2026)  
-**Última alteração registrada:** 2.39.30 (corrigir aplicação da energia da Hécathria e descrição da proteção da Thea)
-**Atualizado em:** 13/12/2026 — versão 2.39.30 corrige a aplicação do ganho de energia da Hécathria e a descrição da proteção da Thea; versão 2.39.29 amplia os bônus das waifus mantendo baixos os bônus de defesa.
+**Última alteração registrada:** 2.39.31 (corrigir escalonamento de ameaça e EXP dos monstros acima do nível do jogador)
+**Atualizado em:** 13/12/2026 — versão 2.39.31 corrige a progressão de atributos e EXP dos monstros conforme a diferença de nível; versão 2.39.30 corrige a aplicação das passivas da Hécathria e da Thea.
 
 ## Drops e presentes
 
@@ -87,12 +87,14 @@
 
 - **Implementado:** a posição dos níveis dos monstros e do HUD dos Bosses considera o limite superior efetivamente visível da arte, descontando as margens transparentes dos quadros. A medição é feita uma vez por textura, considerando todos os quadros para impedir que o rótulo oscile durante a animação, e reutilizada pelos renderizadores. O nível dos monstros permanece em 48 px e cor creme, com distância de 12 unidades de mundo; nome e nível dos Bosses permanecem em uma única linha vermelha, com a barra de vida abaixo do texto. A posição é recalculada quando a textura/estado direcional muda e quando a entidade se move. Regra compartilhada para as ilhas com monstros e Bosses; sem alterações em XP, níveis, atributos, spawn ou balanceamento.
 
-### Níveis e experiência de monstros e Bosses (2.39.1)
+### Níveis, atributos e experiência de monstros e Bosses (2.39.31)
 
-- **Implementado:** todas as espécies têm XP-base: Slime 25, Orc 45, Goblin 45, Lobo Invernal 120 e Gigante de Gelo 300. Cada aparição recebe nível individual; Ilha 1 usa níveis 1–5, Ilha 3 usa 10–20 e Ilha 4 parte do nível 20 sem teto.
-- **Implementado:** todos os Bosses têm nível-base e XP-base: Sentinela Caído nível 15 / XP 300, Guardião do Pântano nível 25 / XP 700 e Gigante de Gelo Ancião nível 40 / XP 1.200. Os níveis podem escalar acima da base conforme o nível do jogador, sem teto artificial.
-- **Implementado:** o XP concedido é calculado ao nascer como `XP-base × nível efetivo` e entregue uma única vez na morte. Vida máxima, ataque e defesa crescem 5% por nível acima do nível 1; os demais parâmetros permanecem conforme a espécie.
-- **Valores iniciais de progressão:** números preenchidos para manter todas as recompensas e encontros funcionais; podem ser ajustados posteriormente durante o balanceamento.
+- **Implementado:** os níveis das criaturas continuam determinados pelas faixas e níveis configurados nas zonas; o nível do jogador mantém apenas a influência moderada já existente na escolha do nível dentro da faixa.
+- **Implementado:** monstros comuns continuam usando os atributos-base do jogador, sem incorporar passivas de waifus. A proporção é 8% abaixo do jogador e 10% no mesmo nível. Acima do jogador, começa em 12% e cresce 12% multiplicativamente por nível de diferença, limitada a 300% dos atributos-base. Ataque, vida, defesa, penetração, energia e regenerações acompanham essa proporção.
+- **Implementado:** velocidade de movimento e velocidade de ataque preservam os valores próprios de cada espécie. O ataque comum acompanha a proporção de ameaça, sem o antigo orçamento que diluía o dano entre dez inimigos hipotéticos.
+- **Preservado:** Bosses continuam usando 100% dos atributos-base do jogador para o confronto individual.
+- **Implementado:** EXP-base atual: Slime 100, Goblin 200, Orc 250, Lobo Invernal 500 e Gigante de Gelo 1.000. A recompensa é `EXP-base × 2^(min(nível do monstro, nível do jogador) − 1)`; criaturas acima do jogador não multiplicam a recompensa por níveis que ele ainda não alcançou.
+- **Preservado:** requisito para avançar do nível N: `10.000 × 2^(N−1)`. EXP é concedida uma única vez na morte.
 
 
 - **Implementado:** a estátua do mago na Ilha 2 abre a oferenda ao tocar na área de interação e se aproximar. Cada ciclo exige 20 cartas, com progresso parcial persistido entre sessões; ao completar o ciclo, concede uma Hécathria com qualidade sorteada pelas faixas S 1%, A 2%, B 3%, C 4% e D 90%, e reinicia o progresso para uma nova troca ilimitada. A qualidade é aplicada à carta real da coleção, sem ser exibida na arte de prévia. O painel mantém a carta em tamanho reduzido e separado do título, usa tipografia serifada de leitura, recompensa e progresso em níveis visuais distintos; o indicador inferior exibe somente a versão SemVer, sem hash do commit. A confirmação ocorre na Jaula após selecionar uma ou várias instâncias. Casa/equipamento são reconciliados e a gravação é imediata, com rollback em falha.
