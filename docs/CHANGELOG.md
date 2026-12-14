@@ -1,3 +1,10 @@
+## 2.39.45 — transferir o Northern Gothic War Chieftain para a Ilha 5 e dobrar sua escala (14/12/2026)
+
+- Transferido o encontro independente da Ilha 4 para a Masmorra Glacial (Ilha 5), sem alterar o encontro do Gigante de Gelo Ancião nem o conteúdo da Ilha 4.
+- Definido um ponto de surgimento caminhável na área central da Ilha 5, resolvido pela navegação da própria ilha.
+- Dobrada a escala visual do Boss de 1,65 para 3,30; animações, habilidades, atributos, alcance e colisão mantidos.
+- Versão PATCH: 2.39.44 → 2.39.45.
+
 ## 2.39.44 — ampliar o mapa e padronizar o portal da Ilha 5 (14/12/2026)
 
 - Aumentado o mundo e o terreno exibido da Masmorra Glacial em 1,5×, de 3716 × 2160 para 5574 × 3240, preservando a proporção do WebP original.

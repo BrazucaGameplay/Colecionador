@@ -9,8 +9,8 @@ const MAX_PATH_NODES = 6000;
 const COLLISION_RADIUS = 24;
 
 export default class NorthernGothicWarChieftainEncounter {
-  constructor(scene, { player, navigation }) {
-    if (!scene || !player || !navigation) throw new TypeError('Cena, jogador e navegação são obrigatórios.');
+  constructor(scene, { player, navigation, spawnPoint }) {
+    if (!scene || !player || !navigation || !Number.isFinite(spawnPoint?.x) || !Number.isFinite(spawnPoint?.y)) throw new TypeError('Cena, jogador, navegação e ponto de surgimento válido são obrigatórios.');
     this.scene = scene;
     this.player = player;
     this.navigation = navigation;
@@ -20,7 +20,7 @@ export default class NorthernGothicWarChieftainEncounter {
     this.nextPlayerAttackAt = 0;
     this.nextPathAt = 0;
     this.route = [];
-    this.spawn = navigation.findNearestWalkablePoint(4000, 5000, 96);
+    this.spawn = navigation.findNearestWalkablePoint(spawnPoint.x, spawnPoint.y, 96);
     if (!this.spawn) throw new Error('Não foi encontrado um ponto caminhável para o Northern Gothic War Chieftain.');
   }
 
@@ -28,7 +28,7 @@ export default class NorthernGothicWarChieftainEncounter {
     if (this.destroyed || this.runtime) return Promise.resolve(this);
     const scene = this.scene;
     const runtime = new NorthernGothicWarChieftainRuntime(scene, {
-      x: this.spawn.x, y: this.spawn.y, scale: 1.65, depth: 0,
+      x: this.spawn.x, y: this.spawn.y, scale: 3.3, depth: 0,
       selectTargets: ({ ability, boss }) => {
         if (ability.target === 'self' || !this.active || !this.player?.alive) return [];
         return Math.hypot(this.player.x - boss.x, this.player.y - boss.y) <= ABILITY_RANGE ? [this.player] : [];

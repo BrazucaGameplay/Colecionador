@@ -269,10 +269,11 @@ export default class Game extends Phaser.Scene {
       }
     }) : null;
 
-    if (this.activeIslandId === 'island-04') {
+    if (this.activeIslandId === 'island-05') {
       this.northernGothicWarChieftainEncounter = new NorthernGothicWarChieftainEncounter(this, {
         player: this.player,
-        navigation: this.navigation
+        navigation: this.navigation,
+        spawnPoint: { x: 2787, y: 1000 }
       });
       try {
         await this.northernGothicWarChieftainEncounter.initialize();
@@ -282,7 +283,7 @@ export default class Game extends Phaser.Scene {
         this.handleInitializationFailure(
           error,
           'Não foi possível carregar o Northern Gothic War Chieftain.',
-          'Falha ao carregar o chefe da Ilha Glacial. Recarregue o jogo.'
+          'Falha ao carregar o chefe da Masmorra Glacial. Recarregue o jogo.'
         );
         return;
       }

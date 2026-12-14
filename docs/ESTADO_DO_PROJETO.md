@@ -1,12 +1,13 @@
-## Perseguição e alcance do Northern Gothic War Chieftain (2.39.42)
+## Perseguição, alcance e escala do Northern Gothic War Chieftain (2.39.45)
 
 - A perseguição usa navegação do mapa, atualiza a posição real do Boss e recalcula a rota a cada 350 ms; velocidade de deslocamento: 165 unidades/s (0,75 × 220).
 - O Boss interrompe a aproximação a 112 unidades. Habilidades ofensivas exigem proximidade máxima de 190 unidades; 1.500 unidades servem somente para ativar/desativar o encontro.
 - A animação Run acompanha o deslocamento e não interrompe animações de habilidades.
 
-## Northern Gothic War Chieftain — encontro ativo na Ilha Glacial (2.39.41)
+## Northern Gothic War Chieftain — encontro ativo na Masmorra Glacial (Ilha 5) (2.39.45)
 
-- O Boss especial está integrado exclusivamente à Ilha 4 por um controlador de encontro próprio em `src/world/boss-encounters/NorthernGothicWarChieftainEncounter.js`.
+- O Boss especial está integrado exclusivamente à Ilha 5 por um controlador de encontro próprio em `src/world/boss-encounters/NorthernGothicWarChieftainEncounter.js`; a Ilha 4 mantém seu encontro do Gigante de Gelo Ancião.
+- O ponto de surgimento é resolvido pela navegação da Ilha 5 a partir de (2787, 1000). A escala visual passou de 1,65 para 3,30 (2×), sem alterar a colisão.
 - Não utiliza nem altera BossManager, MonsterManager, IA compartilhada ou GameplaySimulation. A integração com a cena limita-se ao carregamento, atualização e encerramento do encontro.
 - O Boss aparece em área caminhável definida pelo encontro, inicia sua rotação ao jogador aproximar-se (raio de engajamento: 1.500 unidades) e pausa a rotação quando o jogador sai dessa área.
 - O jogador ataca o Boss no alcance corpo a corpo padrão de 150 unidades. As habilidades do Boss aplicam dano ao jogador pela mitigação normal de defesa/penetração; o Boss não possui ataques básicos.
@@ -18,8 +19,8 @@
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Publicação:** versão e integridade SHA-256 são confirmadas pelo workflow `Deploy` associado ao SHA exato; consultar a execução mais recente para identificar a versão efetivamente publicada.  
 **Última versão confirmada no Android:** 2.27.0 (02/12/2026)  
-**Última alteração registrada:** 2.39.40 (implementar runtime independente do Northern Gothic War Chieftain)
-**Atualizado em:** 14/12/2026 — runtime independente do Northern Gothic War Chieftain implementado com entidade, rotação, executor de habilidades, carregador e renderer exclusivos. Não cadastrado nem ativo no jogo; a arquitetura atual permanece intocada.
+**Última alteração registrada:** 2.39.45 (transferir o Northern Gothic War Chieftain para a Ilha 5 e dobrar sua escala)
+**Atualizado em:** 14/12/2026 — Northern Gothic War Chieftain ativo na Ilha 5, com runtime independente, seis habilidades e escala visual 3,30.
 
 ## Drops e presentes
 
@@ -35,7 +36,7 @@
 
 - **Implementado:** mundo 6000 × 8400, terreno 6000 × 6000 em Y=2400 e 28 estruturas independentes. O asset da Dungeon foi transferido para a Ilha 5 como terreno principal.
 - **Implementado:** cinco poços de gelo com altura visual de 460 unidades, sem colisão e renderizados na camada de chão, abaixo do jogador e dos monstros.
-- **Implementado (2.39.43–2.39.44):** criada a Masmorra Glacial (`island-05`) usando como terreno o asset original `dungeon_glacial.webp`, movido sem recompressão para `public/assets/world/islands/island-05/terrain.webp`. Na 2.39.44, o mapa passou a medir 5574 × 3240 (escala 1,5×), mantendo a proporção 800 × 465 da arte; spawn e portal foram reposicionados proporcionalmente. O portal animado usa escala visual 3,375, igual ao padrão da Ilha 4. Não há zonas de monstros ou Boss cadastradas para esta ilha.
+- **Implementado (2.39.43–2.39.44):** criada a Masmorra Glacial (`island-05`) usando como terreno o asset original `dungeon_glacial.webp`, movido sem recompressão para `public/assets/world/islands/island-05/terrain.webp`. Na 2.39.44, o mapa passou a medir 5574 × 3240 (escala 1,5×), mantendo a proporção 800 × 465 da arte; spawn e portal foram reposicionados proporcionalmente. O portal animado usa escala visual 3,375, igual ao padrão da Ilha 4. O Northern Gothic War Chieftain aparece nesta ilha por encontro independente, fora do catálogo compartilhado de Bosses.
 - **Corrigido na 2.35.135:** os quatro pinheiros nevados usam elipses que cobrem 96% da altura visual em largura e 84% em altura, ancoradas na base; posições, escala e caminhos permanecem inalterados.
 - **Corrigido na 2.35.131:** colisões das estruturas ampliadas em 50%; os cinco arbustos secos também bloqueiam a passagem. Os poços de gelo continuam sem colisão.
 - **Implementado:** portal de retorno com spritesheet de nove quadros e interação para abrir a seleção de ilhas.
