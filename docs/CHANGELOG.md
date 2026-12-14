@@ -1,3 +1,11 @@
+## 2.39.39 — runtime autônomo do Northern Gothic War Chieftain (14/12/2026)
+
+- Criados entidade, controlador de rotação/habilidades, carregador de spritesheets e renderer exclusivos do Northern Gothic War Chieftain.
+- Seis habilidades em sequência, sem AA; cada etapa dura 1.000 ms e o ciclo reinicia em 6.000 ms. Cooldowns individuais contam do início da ativação.
+- Preservados os valores absolutos da ficha e os três VFX. Não foram inventados alcances, geometria de áreas ou duração do escudo.
+- Nenhum arquivo da arquitetura atual de monstros/Bosses, cena, catálogo, encontro ou simulação foi alterado. O módulo não foi conectado ao runtime do jogo.
+- Versão PATCH: 2.39.38 → 2.39.39.
+
 ## 2.39.38 — preparar estrutura do Northern Gothic War Chieftain
 
 - Criadas as pastas de destino para as nove animações corporais e os três VFX, sem transferir nem alterar arquivos binários do ZIP.
