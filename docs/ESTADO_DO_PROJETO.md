@@ -1,3 +1,8 @@
+## Perseguição do Northern Gothic War Chieftain — validação de movimento (2.39.48)
+
+- Corrigida a validação dos próximos passos da rota: coordenadas do mundo são verificadas por `WorldNavigation.isAreaWalkable`, enquanto `isWalkable` é reservado a índices de células da grade.
+- A rota A* calculada passa a poder ser seguida sem rejeição indevida dos pontos por incompatibilidade de unidades.
+
 ## Rotação de habilidades do Northern Gothic War Chieftain (2.39.47)
 
 - O Boss usa exclusivamente habilidades, sem ataque básico. As seis habilidades são percorridas em ordem, com uma ativação por segundo e seleção da próxima habilidade pronta.
@@ -31,8 +36,8 @@
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Publicação:** versão e integridade SHA-256 são confirmadas pelo workflow `Deploy` associado ao SHA exato; consultar a execução mais recente para identificar a versão efetivamente publicada.  
 **Última versão confirmada no Android:** 2.27.0 (02/12/2026)  
-**Última alteração registrada:** 2.39.45 (transferir o Northern Gothic War Chieftain para a Ilha 5 e dobrar sua escala)
-**Atualizado em:** 14/12/2026 — Northern Gothic War Chieftain ativo na Ilha 5, com runtime independente, seis habilidades e escala visual 3,30.
+**Última alteração registrada:** 2.39.48 (corrigir validação dos passos de perseguição do Northern Gothic War Chieftain)
+**Atualizado em:** 14/12/2026 — Northern Gothic War Chieftain ativo na Ilha 5, com runtime independente, perseguição corrigida, seis habilidades e escala visual 3,30.
 
 ## Drops e presentes
 

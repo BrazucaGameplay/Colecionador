@@ -109,7 +109,7 @@ export default class NorthernGothicWarChieftainEncounter {
       if (length <= 5) { this.route.shift(); continue; }
       const step = Math.min(length, remaining);
       const x = boss.x + stepX / length * step, y = boss.y + stepY / length * step;
-      if (!this.navigation.isWalkable(x, y, COLLISION_RADIUS)) {
+      if (!this.navigation.isAreaWalkable(x, y, COLLISION_RADIUS)) {
         this.route.length = 0; this.nextPathAt = now; break;
       }
       this.runtime.setPosition(x, y);

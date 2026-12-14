@@ -1,3 +1,9 @@
+## 2.39.48 — corrigir validação de movimento do Northern Gothic War Chieftain (14/12/2026)
+
+- Corrigida a chamada de validação dos passos da perseguição para usar `isAreaWalkable(x, y, radius)`, que recebe coordenadas do mundo. `isWalkable` recebe índices de células e rejeitava indevidamente as posições em coordenadas reais.
+- Mantidos o A*, a rota, o raio de colisão, a velocidade e os demais parâmetros do encontro.
+- Versão PATCH: 2.39.47 → 2.39.48.
+
 ## 2.39.47 — manter a rotação contínua de habilidades do Northern Gothic War Chieftain (14/12/2026)
 
 - Mantida uma ativação por segundo, percorrendo as seis habilidades e escolhendo a próxima que esteja pronta.
