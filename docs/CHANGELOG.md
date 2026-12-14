@@ -1,3 +1,11 @@
+## 2.39.53 — ajustar vida-base e escalonamento do Northern Gothic War Chieftain (14/12/2026)
+
+- Vida-base alterada de 4.500 para 3.000.
+- Aplicado o escalonamento padrão de Bosses: ataque, defesa e vida máxima crescem 5% por nível acima do nível 1.
+- Nível mínimo do encontro definido em 40; o nível de spawn acompanha a faixa do jogador (±2), sem descer abaixo de 40.
+- No nível 40, a vida máxima escalonada é 8.850.
+- Versão PATCH: 2.39.52 → 2.39.53.
+
 ## 2.39.52 — alinhar ponto de apoio e profundidade visual do Boss (14/12/2026)
 
 - Padronizada a origem do sprite do Northern Gothic War Chieftain pelo ponto inferior dos pés, compatível com o jogador.

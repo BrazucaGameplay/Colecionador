@@ -1,4 +1,6 @@
 import { NorthernGothicWarChieftainRuntime } from '../../systems/bosses/northern-gothic-war-chieftain/NorthernGothicWarChieftainRuntime.js';
+import MonsterLevelResolver from '../../systems/monsters/MonsterLevelResolver.js';
+import { NORTHERN_GOTHIC_WAR_CHIEFTAIN } from '../../systems/bosses/northern-gothic-war-chieftain/definition.js';
 
 const ENGAGEMENT_RADIUS = 1500;
 const ABILITY_RANGE = 190;
@@ -17,6 +19,7 @@ export default class NorthernGothicWarChieftainEncounter {
     this.player = player;
     this.navigation = navigation;
     this.runtime = null;
+    this.levelResolver = new MonsterLevelResolver();
     this.active = false;
     this.destroyed = false;
     this.nextPlayerAttackAt = 0;
@@ -49,8 +52,14 @@ export default class NorthernGothicWarChieftainEncounter {
     if (this.destroyed || this.runtime) return Promise.resolve(this);
     this.deathHandled = false;
     const scene = this.scene;
+    const resolved = this.levelResolver.resolve(
+      NORTHERN_GOTHIC_WAR_CHIEFTAIN,
+      { baseLevel: 40, minLevel: 40 },
+      this.player?.level || 1,
+      this.player?.baseStats || this.player?.stats || null
+    );
     const runtime = new NorthernGothicWarChieftainRuntime(scene, {
-      x: this.spawn.x, y: this.spawn.y, scale: 3.3, depth: 0,
+      x: this.spawn.x, y: this.spawn.y, level: resolved.level, stats: resolved.stats, scale: 3.3, depth: 0,
       selectTargets: ({ ability, boss }) => {
         if (ability.target === 'self' || !this.active || !this.player?.alive) return [];
         return Math.hypot(this.player.x - boss.x, this.player.y - boss.y) <= ABILITY_RANGE ? [this.player] : [];

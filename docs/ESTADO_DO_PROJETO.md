@@ -1,3 +1,10 @@
+## Vida e escalonamento do Northern Gothic War Chieftain (2.39.53)
+
+- Vida-base definida em 3.000; o encontro aplica o `MonsterLevelResolver` compartilhado antes de criar a entidade.
+- Nível mínimo 40. A faixa de spawn considera o nível do jogador (±2), respeitando o piso 40.
+- Escalonamento padrão de Bosses aplicado a ataque, defesa e vida máxima: +5% por nível acima do nível 1. No nível 40, a vida máxima resolvida é 8.850.
+- A entidade recebe nível e atributos já resolvidos; os demais atributos sem regra de crescimento permanecem conforme a ficha.
+
 ## Ordenação visual do Northern Gothic War Chieftain (2.39.52)
 
 - O Boss usa o mesmo ponto de apoio inferior do jogador (origem X=0,5; Y=0,94) e a mesma ordenação vertical `WorldDepthManager` pelo Y dos pés.
