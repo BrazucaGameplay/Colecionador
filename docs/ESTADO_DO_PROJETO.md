@@ -1,3 +1,10 @@
+## Rotação de habilidades do Northern Gothic War Chieftain (2.39.47)
+
+- O Boss usa exclusivamente habilidades, sem ataque básico. As seis habilidades são percorridas em ordem, com uma ativação por segundo e seleção da próxima habilidade pronta.
+- A recarga individual de 5.000 ms é menor que o ciclo de 6.000 ms; cada habilidade está pronta antes de sua próxima utilização, mantendo pelo menos uma disponível.
+- Custo de 2 de energia por habilidade e regeneração de 2 por segundo mantêm o consumo sustentável.
+- Habilidades ofensivas sem alvo válido não consomem energia/recarga nem disparam animação; a rotação continua no próximo compasso.
+
 ## Perseguição do Northern Gothic War Chieftain (2.39.46)
 
 - Corrigida a integração com `WorldNavigation.findPath`: a perseguição fornece X/Y do Boss e X/Y do destino como argumentos separados, permitindo ao A* calcular a rota corretamente.

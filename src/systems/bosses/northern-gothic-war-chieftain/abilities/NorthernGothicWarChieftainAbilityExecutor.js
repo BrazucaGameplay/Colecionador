@@ -15,8 +15,7 @@ export class NorthernGothicWarChieftainAbilityExecutor {
     const targets = this.selectTargets({ ability, boss: this.entity }) ?? [];
     if (!Array.isArray(targets)) throw new TypeError('selectTargets deve retornar uma lista.');
     if (ability.target !== 'self' && targets.length === 0) {
-      this.onAbilityStart({ ability, boss: this.entity, targets: [], skipped: true });
-      return true;
+      return false;
     }
     this.onAbilityStart({ ability, boss: this.entity, targets, startedAt, durationMs: 1000 });
     if (ability.shield) this.entity.grantShield(ability.shield);

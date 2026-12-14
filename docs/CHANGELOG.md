@@ -1,3 +1,11 @@
+## 2.39.47 — manter a rotação contínua de habilidades do Northern Gothic War Chieftain (14/12/2026)
+
+- Mantida uma ativação por segundo, percorrendo as seis habilidades e escolhendo a próxima que esteja pronta.
+- Recarga individual de 5 segundos; o ciclo de seis habilidades dura 6 segundos, então cada habilidade recupera antes de sua próxima utilização.
+- O custo de 2 de energia por habilidade é sustentável com regeneração de 2 por segundo. O Boss continua sem ataque básico.
+- Habilidades sem alvo válido não consomem energia nem recarga e não iniciam animações.
+- Versão PATCH: 2.39.46 → 2.39.47.
+
 ## 2.39.46 — corrigir a navegação do Northern Gothic War Chieftain (14/12/2026)
 
 - Corrigida a chamada de `findPath` para fornecer as coordenadas numéricas separadas do Boss e do destino, conforme a assinatura de `WorldNavigation`.
