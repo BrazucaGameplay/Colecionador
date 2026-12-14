@@ -1,3 +1,11 @@
+## 2.39.43 — transferir a Dungeon Glacial para a Ilha 5 (14/12/2026)
+
+- Movido o blob original `dungeon_glacial.webp` da pasta da Ilha 4 para `public/assets/world/islands/island-05/terrain.webp`, sem recompressão ou alteração dos bytes.
+- Removidas a referência do asset e a instância correspondente do layout da Ilha Glacial; as 28 estruturas restantes, o terreno, o portal e os encontros da Ilha 4 foram preservados.
+- Criada a Masmorra Glacial (`island-05`) como quinto destino, com mundo 3716 × 2160 na proporção original 800 × 465, máscara caminhável por alfa, spawn e portal de retorno.
+- Atualizados o catálogo, o validador de assets e a documentação do estado/arquitetura.
+- Versão PATCH: 2.39.42 → 2.39.43.
+
 ## 2.39.42 — corrigir perseguição e alcance do Northern Gothic War Chieftain (14/12/2026)
 
 - Corrigida a causa da ausência de perseguição: a distância de engajamento era calculada a partir do spawn e a posição do Boss não era atualizada.

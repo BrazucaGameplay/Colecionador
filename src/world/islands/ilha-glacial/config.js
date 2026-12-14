@@ -7,7 +7,7 @@ export const ISLAND_04_CONFIG = Object.freeze({
   shape: Object.freeze({ centerX: 3000, centerY: 4200, coreRadius: 2051, baseRadius: 2889, inset: 47 }),
   oceanBounds: Object.freeze({ margin: 240, panBufferFactor: 1.02, minZoom: 0.18 }),
   terrainPlacement: Object.freeze({ x: 0, y: 2400, width: 6000, height: 6000 }),
-  assetVersion: '20261209-island-04-v21-pine-collision-area',
+  assetVersion: '20261214-island-04-v22-dungeon-transfer',
   assets: Object.freeze({
     terrain: Object.freeze({
       key: 'island-04-terrain',
@@ -23,7 +23,6 @@ export const ISLAND_04_CONFIG = Object.freeze({
       frameRate: 9
     }),
     structures: Object.freeze([
-      Object.freeze({ key: 'island-04-dungeon', path: 'assets/world/islands/island-04/dungeon_glacial.webp' }),
       Object.freeze({ key: 'island-04-fortress', path: 'assets/world/islands/island-04/fortaleza_glacial.webp' }),
       Object.freeze({ key: 'island-04-ice-hand', path: 'assets/world/islands/island-04/mao_de_gelo.webp' }),
       Object.freeze({ key: 'island-04-snow-pine', path: 'assets/world/islands/island-04/pinheiro_nevado.webp' }),

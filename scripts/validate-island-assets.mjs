@@ -81,7 +81,6 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
     }
     if (entry.id === 'island-04') {
     const expected = new Map([
-      ['island-04-dungeon', 1],
       ['island-04-fortress', 1],
       ['island-04-ice-hand', 1],
       ['island-04-snow-pine', 4],
@@ -91,22 +90,17 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
       ['island-04-ice-well', 5],
       ['island-04-crystal-l3', 2]
     ]);
-    if (layout.length !== 29 || assetKeys.size !== expected.size) {
+    if (layout.length !== 28 || assetKeys.size !== expected.size) {
       throw new Error('A Ilha 4 deve possuir 29 instâncias e nove assets decorativos registrados.');
     }
     const placement = config.terrainPlacement;
-    const dungeon = layout.find(item => item.id === 'island-04-dungeon');
     if (config.world.width !== 6000 || config.world.height !== 8400 ||
         placement?.x !== 0 || placement?.y !== 2400 ||
         placement?.width !== 6000 || placement?.height !== 6000) {
       throw new Error('A Ilha Glacial deve preservar o terreno 6000 × 6000 em Y=2400 dentro do mundo 6000 × 8400.');
     }
-    if (!dungeon || !(dungeon.targetHeight > 0) ||
-        dungeon.y > placement.y || dungeon.y - dungeon.targetHeight < 0) {
-      throw new Error('A Dungeon deve caber integralmente no mar ao norte do terreno.');
-    }
     if (!config.spawn || config.spawn.y < placement.y || config.spawn.y > placement.y + placement.height ||
-        layout.some(item => item.id !== dungeon.id && (item.y < placement.y || item.y > placement.y + placement.height))) {
+        layout.some(item => item.y < placement.y || item.y > placement.y + placement.height)) {
       throw new Error('Spawn e demais estruturas devem permanecer sobre a área vertical do terreno glacial.');
     }
     for (const [key, count] of expected) {
@@ -141,6 +135,26 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
     const info = readWebpInfo(await readFile(absolutePath), 'public/' + asset.path);
     if (!info.hasAlpha) throw new Error('Estrutura sem canal alfa em ' + entry.id + ': ' + asset.path);
     if (entry.id === 'island-03' && (info.width !== 256 || info.height !== 256)) throw new Error('Os assets decorativos da Ilha 3 devem medir 256 × 256: ' + asset.path);
+  }
+
+
+  if (entry.id === 'island-04' && config.assets.structures.some(asset => asset.path.endsWith('/dungeon_glacial.webp'))) {
+    throw new Error('O asset da Dungeon Glacial deve estar fora da Ilha 4 após a transferência.');
+  }
+
+  if (entry.id === 'island-05') {
+    const placement = config.terrainPlacement;
+    if (config.assets.terrain.path !== 'assets/world/islands/island-05/terrain.webp' ||
+        terrain.width !== 800 || terrain.height !== 465 ||
+        config.world.width !== 3716 || config.world.height !== 2160 ||
+        placement?.x !== 0 || placement?.y !== 0 ||
+        placement?.width !== 3716 || placement?.height !== 2160) {
+      throw new Error('A Masmorra Glacial deve usar o asset original 800 × 465, ajustado ao mundo 3716 × 2160.');
+    }
+    if (layout.length !== 0 || assetKeys.size !== 0 ||
+        !config.assets.portal || config.interactions?.islandHub?.type !== 'portal') {
+      throw new Error('A Ilha 5 deve manter o terreno independente, sem estruturas sobrepostas e com portal de retorno.');
+    }
   }
 
   if (entry.id === 'island-04' && (terrain.width !== 1500 || terrain.height !== 1500)) {

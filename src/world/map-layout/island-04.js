@@ -17,7 +17,6 @@ const fullFootprintEllipse = targetHeight => Object.freeze({
 });
 
 export const ISLAND_04_LAYOUT = Object.freeze([
-  { id: 'island-04-dungeon', assetKey: 'island-04-dungeon', x: 3265, y: 2380, targetHeight: 2160, collision: ellipse(-84, 750, 315) },
   { id: 'island-04-fortress', assetKey: 'island-04-fortress', x: 3237, y: 2759, targetHeight: 820, collision: ellipse(-36, 308, 135) },
   { id: 'island-04-ice-hand', assetKey: 'island-04-ice-hand', x: 1227, y: 3370, targetHeight: 1300, collision: ellipse(-56, 375, 210) },
 
