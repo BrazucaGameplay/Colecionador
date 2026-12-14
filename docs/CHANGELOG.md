@@ -1,3 +1,11 @@
+## 2.39.44 — ampliar o mapa e padronizar o portal da Ilha 5 (14/12/2026)
+
+- Aumentado o mundo e o terreno exibido da Masmorra Glacial em 1,5×, de 3716 × 2160 para 5574 × 3240, preservando a proporção do WebP original.
+- Reescalados centro e parâmetros geométricos da ilha; spawn, portal e ponto de aproximação foram reposicionados proporcionalmente.
+- Ajustada a escala visual do portal animado para 3,375, igual ao portal animado da Ilha 4.
+- Atualizado o validador de assets para conferir dimensões, geometria, spawn, portal e posições da Ilha 5.
+- Versão PATCH: 2.39.43 → 2.39.44.
+
 ## 2.39.43 — transferir a Dungeon Glacial para a Ilha 5 (14/12/2026)
 
 - Movido o blob original `dungeon_glacial.webp` da pasta da Ilha 4 para `public/assets/world/islands/island-05/terrain.webp`, sem recompressão ou alteração dos bytes.

@@ -144,16 +144,28 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
 
   if (entry.id === 'island-05') {
     const placement = config.terrainPlacement;
+    const portal = config.assets?.portal;
+    const portalPath = await requireAsset(portal, entry.id, 'portal animado');
+    const portalInfo = readPngInfo(await readFile(portalPath), 'public/' + portal.path);
+    const hub = config.interactions?.islandHub;
     if (config.assets.terrain.path !== 'assets/world/islands/island-05/terrain.webp' ||
         terrain.width !== 800 || terrain.height !== 465 ||
-        config.world.width !== 3716 || config.world.height !== 2160 ||
+        config.world.width !== 5574 || config.world.height !== 3240 ||
         placement?.x !== 0 || placement?.y !== 0 ||
-        placement?.width !== 3716 || placement?.height !== 2160) {
-      throw new Error('A Masmorra Glacial deve usar o asset original 800 × 465, ajustado ao mundo 3716 × 2160.');
+        placement?.width !== 5574 || placement?.height !== 3240 ||
+        config.shape?.centerX !== 2787 || config.shape?.centerY !== 1620 ||
+        config.shape?.coreRadius !== 1575 || config.shape?.baseRadius !== 2700 ||
+        config.shape?.inset !== 36 ||
+        config.spawn?.x !== 2787 || config.spawn?.y !== 2400) {
+      throw new Error('A Masmorra Glacial deve manter o asset original 800 × 465 ampliado em 1,5×, no mundo 5574 × 3240.');
     }
     if (layout.length !== 0 || assetKeys.size !== 0 ||
-        !config.assets.portal || config.interactions?.islandHub?.type !== 'portal') {
-      throw new Error('A Ilha 5 deve manter o terreno independente, sem estruturas sobrepostas e com portal de retorno.');
+        !portal || portalInfo.width !== 1728 || portalInfo.height !== 192 ||
+        portal.frameWidth !== 192 || portal.frameHeight !== 192 || portal.frameCount !== 9 ||
+        hub?.type !== 'portal' || hub.visualScale !== 3.375 ||
+        hub.x !== 2787 || hub.y !== 2925 ||
+        hub.approach?.x !== 2787 || hub.approach?.y !== 2625) {
+      throw new Error('A Ilha 5 deve manter o portal animado no padrão visual da Ilha 4, com spawn e aproximação proporcionais.');
     }
   }
 

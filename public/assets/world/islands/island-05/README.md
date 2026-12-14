@@ -5,6 +5,6 @@ O terreno desta ilha é o asset final `terrain.webp`, transferido sem recompress
 - Caminho: `public/assets/world/islands/island-05/terrain.webp`
 - Formato: WebP com canal alfa.
 - Dimensões originais: 800 × 465 pixels.
-- Mundo: 3716 × 2160 unidades, preservando a proporção da arte.
+- Mundo: 5574 × 3240 unidades, escala 1,5× em relação à configuração inicial, preservando a proporção da arte.
 
 A imagem é o terreno completo da Masmorra Glacial. Não adicionar estruturas incorporadas novamente ao layout nem recomprimir o arquivo original.
