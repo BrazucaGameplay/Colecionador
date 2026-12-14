@@ -1,3 +1,9 @@
+## Perseguição e alcance do Northern Gothic War Chieftain (2.39.42)
+
+- A perseguição usa navegação do mapa, atualiza a posição real do Boss e recalcula a rota a cada 350 ms; velocidade de deslocamento: 165 unidades/s (0,75 × 220).
+- O Boss interrompe a aproximação a 112 unidades. Habilidades ofensivas exigem proximidade máxima de 190 unidades; 1.500 unidades servem somente para ativar/desativar o encontro.
+- A animação Run acompanha o deslocamento e não interrompe animações de habilidades.
+
 ## Northern Gothic War Chieftain — encontro ativo na Ilha Glacial (2.39.41)
 
 - O Boss especial está integrado exclusivamente à Ilha 4 por um controlador de encontro próprio em `src/world/boss-encounters/NorthernGothicWarChieftainEncounter.js`.

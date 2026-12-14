@@ -1,3 +1,11 @@
+## 2.39.42 — corrigir perseguição e alcance do Northern Gothic War Chieftain (14/12/2026)
+
+- Corrigida a causa da ausência de perseguição: a distância de engajamento era calculada a partir do spawn e a posição do Boss não era atualizada.
+- O Boss agora recalcula uma rota navegável e persegue o jogador com velocidade derivada do atributo de movimento (0,75 × 220), interrompendo a aproximação a 112 unidades.
+- As habilidades ofensivas só selecionam o jogador a até 190 unidades do Boss; 1.500 unidades permanecem apenas como raio de ativação do encontro.
+- Adicionada a animação Run durante a perseguição, sem interromper animações de habilidade.
+- Versão PATCH: 2.39.41 → 2.39.42.
+
 ## 2.39.41 — ativação independente do Northern Gothic War Chieftain (14/12/2026)
 
 - Integrado o encontro exclusivo à Ilha Glacial, sem cadastrar o Boss no catálogo compartilhado nem usar BossManager, MonsterManager ou GameplaySimulation.

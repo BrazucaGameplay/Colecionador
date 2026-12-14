@@ -8,6 +8,7 @@ export class NorthernGothicWarChieftainRuntime{
  update(deltaMs,{paused=false}={}){if(this.destroyed)return;this.rotation.update(deltaMs,{paused});this.executor.update(this.rotation.elapsedMs);if(this.renderer&&this.entity.alive)this.renderer.setPosition(this.entity.x,this.entity.y);if(!this.entity.alive)this.renderer?.playDeath();}
  setPosition(x,y){if(!Number.isFinite(x)||!Number.isFinite(y)||this.destroyed)return;this.entity.x=x;this.entity.y=y;this.renderer?.setPosition(x,y);}
  setDirection(direction){this.renderer?.setDirection(direction);}
+ setMoving(value){this.renderer?.setMoving(value);}
  receiveDamage(amount){return this.entity.applyDamage(amount);}
  destroy(){if(this.destroyed)return;this.destroyed=true;this.rotation.destroy();this.executor.destroy();this.renderer?.destroy();this.entity.destroy();this.loader.destroy();this.renderer=this.loader=this.rotation=this.executor=this.entity=this.scene=null;}
 }
