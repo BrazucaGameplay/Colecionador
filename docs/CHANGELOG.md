@@ -1,3 +1,10 @@
+## 2.39.35 — reduzir o dano dos monstros
+
+- Reduzido em 30% o dano causado por monstros comuns e Bosses.
+- O ajuste abrange ataques corpo a corpo, projéteis e dano periódico de habilidades.
+- Vida, defesa, velocidade, frequência de ataque, níveis e recompensas permanecem inalterados.
+- Versão PATCH: 2.39.34 → 2.39.35.
+
 ## 2.39.34 — remover nível máximo das ilhas
 
 - Todas as ilhas passam a definir somente o nível mínimo dos monstros; nenhum spawn possui nível máximo configurado.

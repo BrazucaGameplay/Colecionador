@@ -1,4 +1,5 @@
 import { ANIMATION_SPEED_MULTIPLIER } from '../../core/config/animation.js';
+import { MONSTER_DAMAGE_MULTIPLIER } from '../../entities/combat-damage.js';
 export default class BossAbilitySystem {
   constructor(scene, { manager, player, movement, effectRuntime = null } = {}) {
     if (!scene || !manager || !player || !movement) throw new TypeError('BossAbilitySystem exige cena, BossManager, jogador e movimento.');
@@ -86,7 +87,7 @@ export default class BossAbilitySystem {
           projectile.destroy();
           if (!this.player?.alive || this.player.lifeToken !== playerLifeToken) return;
           this.effectRuntime?.applyDamage({
-            source: boss, target: this.player, amount: boss.stats?.attack || 1,
+            source: boss, target: this.player, amount: Math.max(1, Math.round((boss.stats?.attack || 1) * MONSTER_DAMAGE_MULTIPLIER)),
             penetration: boss.stats?.penetration || 0, now: this.scene?.time?.now ?? now,
             damageType: 'basic-attack',
             apply: (amount, penetration) => this.player.takeDamage(amount, this.scene?.time?.now ?? now, penetration)
@@ -176,7 +177,7 @@ export default class BossAbilitySystem {
         const x = target.x - centerX, y = target.y - centerY;
         if (target.alive && x * x + y * y <= ability.radius * ability.radius) {
           this.effectRuntime?.applyDamage({
-            source: boss, target, amount: ability.damagePerTick, penetration: boss.stats?.penetration || 0,
+            source: boss, target, amount: Math.max(1, Math.round(ability.damagePerTick * MONSTER_DAMAGE_MULTIPLIER)), penetration: boss.stats?.penetration || 0,
             now: tickNow, damageType: 'skill',
             apply: (amount, penetration) => target.takeDamage(amount, tickNow, penetration)
           });

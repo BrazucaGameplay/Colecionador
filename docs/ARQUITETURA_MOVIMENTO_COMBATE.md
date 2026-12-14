@@ -51,6 +51,7 @@ A simulação centraliza movimento e combate em sistemas de domínio independent
 - A saída de combat usa histerese de 24 unidades além do alcance de ataque, preservando o limite geral de perseguição.
 - O Goblin declara alcance de ataque de 10 metros; as demais espécies usam o alcance padrão de 2 metros, salvo configuração específica.
 - O diretor decide alvo e aproximação; o resolvedor decide ataques.
+- Todo dano ofensivo causado por monstros comuns e Bosses é multiplicado por 0,70 (redução de 30%), incluindo ataques básicos, projéteis e dano periódico de habilidades; atributos-base, velocidade de ataque, defesa e demais atributos permanecem inalterados.
 - Cooldown determina quando o próximo ataque pode ocorrer. A duração visual da animação é a configurada no asset e não é esticada para preencher o cooldown.
 - A direção de monstros acompanha o jogador durante o combate, mas fica bloqueada durante a animação de ataque.
 - Dano não letal não força o renderer para repouso. A animação de morte é terminal e não pode ser substituída por caminhada/repouso.
