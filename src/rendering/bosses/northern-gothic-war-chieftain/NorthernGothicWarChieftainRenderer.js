@@ -15,6 +15,8 @@ export class NorthernGothicWarChieftainRenderer {
   playState(state) {
     const key = 'ngwc:' + state + ':' + this.direction;
     if (!this.scene.anims.exists(key)) throw new Error('Animação ausente: ' + key);
+    const animationState = this.sprite.anims;
+    if (animationState?.currentAnim?.key === key && animationState.isPlaying) return;
     this.sprite.play(key);
   }
   playAbility(ability) {

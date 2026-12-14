@@ -1,3 +1,8 @@
+## Animação de corrida do Northern Gothic War Chieftain (2.39.49)
+
+- Corrigido o reinício contínuo da animação: `playState` não chama `sprite.play()` novamente quando a mesma animação já está em execução.
+- As atualizações repetidas de movimento preservam o avanço dos quadros de `Run`; as transições entre `Idle`, `Run` e habilidades continuam funcionando.
+
 ## Perseguição do Northern Gothic War Chieftain — validação de movimento (2.39.48)
 
 - Corrigida a validação dos próximos passos da rota: coordenadas do mundo são verificadas por `WorldNavigation.isAreaWalkable`, enquanto `isWalkable` é reservado a índices de células da grade.

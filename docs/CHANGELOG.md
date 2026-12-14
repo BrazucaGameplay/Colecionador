@@ -1,3 +1,9 @@
+## 2.39.49 — corrigir animação de corrida do Northern Gothic War Chieftain (14/12/2026)
+
+- Impedido o reinício da mesma animação em cada atualização do renderer. O loop de corrida agora consegue avançar pelos oito quadros em vez de voltar continuamente ao primeiro.
+- Preservadas as transições de estado, as animações direcionais e as animações de habilidades.
+- Versão PATCH: 2.39.48 → 2.39.49.
+
 ## 2.39.48 — corrigir validação de movimento do Northern Gothic War Chieftain (14/12/2026)
 
 - Corrigida a chamada de validação dos passos da perseguição para usar `isAreaWalkable(x, y, radius)`, que recebe coordenadas do mundo. `isWalkable` recebe índices de células e rejeitava indevidamente as posições em coordenadas reais.
