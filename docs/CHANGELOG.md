@@ -1,3 +1,10 @@
+## 2.39.54 — corrigir vida-base do Northern Gothic War Chieftain (14/12/2026)
+
+- Corrigida a definição de atributos para usar efetivamente 3.000 de vida-base, completando o ajuste solicitado na versão 2.39.53.
+- Mantidos nível mínimo 40 e escalonamento padrão de Bosses (+5% por nível acima do nível 1 em ataque, defesa e vida máxima).
+- Vida máxima no nível 40: 8.850.
+- Versão PATCH: 2.39.53 → 2.39.54.
+
 ## 2.39.53 — ajustar vida-base e escalonamento do Northern Gothic War Chieftain (14/12/2026)
 
 - Vida-base alterada de 4.500 para 3.000.

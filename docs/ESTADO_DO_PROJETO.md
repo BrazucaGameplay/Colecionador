@@ -1,3 +1,9 @@
+## Correção da vida-base do Northern Gothic War Chieftain (2.39.54)
+
+- Corrigida a ficha para declarar 3.000 de vida-base (a versão anterior havia mantido indevidamente o valor de 4.500).
+- O encontro já resolve o nível com piso 40 e aplica o escalonamento compartilhado de Bosses: +5% por nível acima do nível 1 em ataque, defesa e vida máxima.
+- No nível mínimo 40, a vida máxima correta é 8.850.
+
 ## Vida e escalonamento do Northern Gothic War Chieftain (2.39.53)
 
 - Vida-base definida em 3.000; o encontro aplica o `MonsterLevelResolver` compartilhado antes de criar a entidade.
