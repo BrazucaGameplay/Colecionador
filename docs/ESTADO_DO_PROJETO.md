@@ -4,8 +4,8 @@
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Publicação:** versão e integridade SHA-256 são confirmadas pelo workflow `Deploy` associado ao SHA exato; consultar a execução mais recente para identificar a versão efetivamente publicada.  
 **Última versão confirmada no Android:** 2.27.0 (02/12/2026)  
-**Última alteração registrada:** 2.39.39 (criar runtime autônomo do Northern Gothic War Chieftain)
-**Atualizado em:** 14/12/2026 — runtime autônomo do Northern Gothic War Chieftain criado em módulos exclusivos, sem importação ou alteração da arquitetura existente. Permanece isolado e não cadastrado/ativo no jogo.
+**Última alteração registrada:** 2.39.40 (implementar runtime independente do Northern Gothic War Chieftain)
+**Atualizado em:** 14/12/2026 — runtime independente do Northern Gothic War Chieftain implementado com entidade, rotação, executor de habilidades, carregador e renderer exclusivos. Não cadastrado nem ativo no jogo; a arquitetura atual permanece intocada.
 
 ## Drops e presentes
 

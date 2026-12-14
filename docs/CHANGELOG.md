@@ -1,3 +1,11 @@
+## 2.39.40 — implementar runtime independente do Northern Gothic War Chieftain (14/12/2026)
+
+- Implementada entidade própria, executor das seis habilidades, rotação temporal contínua, runtime de ciclo de vida, carregador de assets e renderer exclusivos.
+- Sequência fixa de seis habilidades, sem AA; cada animação dura 1.000 ms; cooldown individual de 6.000 ms contado do início; custo 2 de energia por habilidade.
+- Dano fixo e três VFX ligados às habilidades correspondentes; escudo de 100 absorve dano e é renovado na próxima ativação.
+- Documentado o contrato dos adaptadores de seleção de alvos e aplicação de dano. O módulo não importa nem altera arquitetura atual de monstros/Bosses, nem foi conectado ao jogo.
+- Versão PATCH: 2.39.39 → 2.39.40.
+
 ## 2.39.39 — runtime autônomo do Northern Gothic War Chieftain (14/12/2026)
 
 - Criados entidade, controlador de rotação/habilidades, carregador de spritesheets e renderer exclusivos do Northern Gothic War Chieftain.

@@ -1,0 +1,8 @@
+import { NORTHERN_GOTHIC_WAR_CHIEFTAIN as DEFINITION } from '../definition.js';
+export class NorthernGothicWarChieftainRotation {
+ constructor({entity,executeAbility,onRotationError=()=>{}}){if(!entity||typeof executeAbility!=='function')throw new TypeError('Entidade e executor são obrigatórios.');Object.assign(this,{entity,executeAbility,onRotationError});this.elapsedMs=0;this.nextStepAt=0;this.sequenceIndex=0;this.destroyed=false;this.started=false;}
+ start(){if(this.destroyed||this.started||!this.entity?.alive)return;this.started=true;this.#activate(0);}
+ update(deltaMs,{paused=false}={}){if(this.destroyed||!this.started||paused||!this.entity?.alive||!Number.isFinite(deltaMs)||deltaMs<0)return;this.elapsedMs+=deltaMs;const seconds=deltaMs/1000;this.entity.energy=Math.min(this.entity.stats.maxEnergy,this.entity.energy+this.entity.stats.energyRegen*seconds);this.entity.health=Math.min(this.entity.stats.maxHealth,this.entity.health+this.entity.stats.healthRegen*seconds);while(this.elapsedMs>=this.nextStepAt&&this.entity.alive)this.#activate(this.nextStepAt);}
+ #activate(at){const ability=DEFINITION.abilities[this.sequenceIndex],readyAt=this.entity.cooldowns.get(ability.id)??0;if(at<readyAt)this.onRotationError({ability,reason:'cooldown',at});else if(this.entity.energy<DEFINITION.abilityCost)this.onRotationError({ability,reason:'energy',at});else{this.entity.energy-=DEFINITION.abilityCost;this.entity.cooldowns.set(ability.id,at+DEFINITION.abilityCooldownMs);this.executeAbility(ability,at);}this.sequenceIndex=(this.sequenceIndex+1)%DEFINITION.abilities.length;this.nextStepAt=at+1000;}
+ destroy(){this.destroyed=true;this.entity=this.executeAbility=this.onRotationError=null;}
+}
