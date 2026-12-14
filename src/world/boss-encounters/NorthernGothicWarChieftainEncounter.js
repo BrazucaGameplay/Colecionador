@@ -7,9 +7,11 @@ const PLAYER_ATTACK_RANGE = 150;
 const REPATH_INTERVAL_MS = 350;
 const MAX_PATH_NODES = 6000;
 const COLLISION_RADIUS = 24;
+const RESPAWN_DELAY_MS = 120000;
+const RESPAWN_STORAGE_KEY = 'colecionador-boss-respawn:northern-gothic-war-chieftain';
 
 export default class NorthernGothicWarChieftainEncounter {
-  constructor(scene, { player, navigation, spawnPoint }) {
+  constructor(scene, { player, navigation, spawnPoint, onKill = () => {} }) {
     if (!scene || !player || !navigation || !Number.isFinite(spawnPoint?.x) || !Number.isFinite(spawnPoint?.y)) throw new TypeError('Cena, jogador, navegação e ponto de surgimento válido são obrigatórios.');
     this.scene = scene;
     this.player = player;
@@ -20,12 +22,31 @@ export default class NorthernGothicWarChieftainEncounter {
     this.nextPlayerAttackAt = 0;
     this.nextPathAt = 0;
     this.route = [];
+    this.onKill = onKill;
+    this.deathHandled = false;
+    this.respawnTimer = null;
     this.spawn = navigation.findNearestWalkablePoint(spawnPoint.x, spawnPoint.y, 96);
     if (!this.spawn) throw new Error('Não foi encontrado um ponto caminhável para o Northern Gothic War Chieftain.');
   }
 
   initialize() {
     if (this.destroyed || this.runtime) return Promise.resolve(this);
+    const savedRespawnAt = Number(globalThis.localStorage?.getItem(RESPAWN_STORAGE_KEY)) || 0;
+    const remaining = Math.max(0, savedRespawnAt - Date.now());
+    if (remaining > 0) {
+      this.respawnTimer = this.scene.time.delayedCall(remaining, () => {
+        this.respawnTimer = null;
+        globalThis.localStorage?.removeItem(RESPAWN_STORAGE_KEY);
+        this.spawnRuntime().catch(error => console.error('Falha ao ressurgir o Northern Gothic War Chieftain.', error));
+      });
+      return Promise.resolve(this);
+    }
+    return this.spawnRuntime();
+  }
+
+  spawnRuntime() {
+    if (this.destroyed || this.runtime) return Promise.resolve(this);
+    this.deathHandled = false;
     const scene = this.scene;
     const runtime = new NorthernGothicWarChieftainRuntime(scene, {
       x: this.spawn.x, y: this.spawn.y, scale: 3.3, depth: 0,
@@ -37,7 +58,7 @@ export default class NorthernGothicWarChieftainEncounter {
         if (!this.active || target !== this.player || !target.alive) return;
         target.takeDamage(amount, scene.time.now, source.stats.penetration);
       },
-      onDeath: () => { this.active = false; },
+      onDeath: () => this.handleDeath(),
       onRotationError: () => {}
     });
     this.runtime = runtime;
@@ -65,7 +86,9 @@ export default class NorthernGothicWarChieftainEncounter {
   }
 
   update(deltaMs, now) {
-    if (this.destroyed || !this.runtime || !this.runtime.entity.alive || !this.player?.alive) return;
+    if (this.destroyed || !this.runtime) return;
+    if (!this.runtime.entity.alive) { this.runtime.update(deltaMs, { paused: true }); return; }
+    if (!this.player?.alive) return;
     const boss = this.runtime.entity;
     const dx = this.player.x - boss.x;
     const dy = this.player.y - boss.y;
@@ -84,6 +107,30 @@ export default class NorthernGothicWarChieftainEncounter {
       this.player.markCombat(now);
       this.nextPlayerAttackAt = now + 1000 / attackSpeed;
     }
+  }
+
+  handleDeath() {
+    if (this.deathHandled || this.destroyed || !this.runtime) return;
+    this.deathHandled = true;
+    this.active = false;
+    this.route.length = 0;
+    this.onKill(this.runtime.entity);
+    const sprite = this.runtime.renderer?.sprite;
+    if (!sprite) { this.finishDeath(); return; }
+    sprite.once('animationcomplete', this.finishDeath, this);
+  }
+
+  finishDeath() {
+    if (this.destroyed || !this.deathHandled) return;
+    this.runtime?.destroy();
+    this.runtime = null;
+    const respawnAt = Date.now() + RESPAWN_DELAY_MS;
+    try { globalThis.localStorage?.setItem(RESPAWN_STORAGE_KEY, String(respawnAt)); } catch {}
+    this.respawnTimer = this.scene.time.delayedCall(RESPAWN_DELAY_MS, () => {
+      this.respawnTimer = null;
+      try { globalThis.localStorage?.removeItem(RESPAWN_STORAGE_KEY); } catch {}
+      this.spawnRuntime().catch(error => console.error('Falha ao ressurgir o Northern Gothic War Chieftain.', error));
+    });
   }
 
   chase(deltaMs, now, dx, dy) {
@@ -124,7 +171,9 @@ export default class NorthernGothicWarChieftainEncounter {
     if (this.destroyed) return;
     this.destroyed = true;
     this.route.length = 0;
+    this.respawnTimer?.remove(false);
+    this.respawnTimer = null;
     this.runtime?.destroy();
-    this.runtime = this.scene = this.player = this.navigation = null;
+    this.runtime = this.scene = this.player = this.navigation = this.onKill = null;
   }
 }

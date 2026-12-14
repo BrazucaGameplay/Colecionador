@@ -273,7 +273,23 @@ export default class Game extends Phaser.Scene {
       this.northernGothicWarChieftainEncounter = new NorthernGothicWarChieftainEncounter(this, {
         player: this.player,
         navigation: this.navigation,
-        spawnPoint: { x: 2787, y: 1000 }
+        spawnPoint: { x: 2787, y: 1000 },
+        onKill: monster => {
+          this.score += 1;
+          for (const drop of rollBossDrops(monster?.id)) {
+            if (drop.kind === 'item') { this.itemInventory?.add(drop.itemId); continue; }
+            if (drop.kind !== 'waifu-card') continue;
+            const acquisition = {
+              waifuId: drop.waifuId, name: drop.name, quality: drop.quality,
+              obtainedAt: Date.now(), sourceBossId: monster.id,
+              instanceId: `waifu-${crypto.randomUUID()}`
+            };
+            this.waifuCollectionStore.add(acquisition);
+            this.waifuEquipment?.setCollection(this.waifuCollection);
+            this.waifuHouse?.setCollection(this.waifuCollection);
+          }
+          this.persistProgress();
+        }
       });
       try {
         await this.northernGothicWarChieftainEncounter.initialize();

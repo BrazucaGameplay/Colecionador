@@ -1,3 +1,9 @@
+## Morte e respawn do Northern Gothic War Chieftain (2.39.51)
+
+- Ao chegar a zero de vida, o encontro encerra a perseguição e a rotação, reproduz a animação Death até o fim e remove a entidade/sprite.
+- A morte concede os drops definidos em `rollBossDrops`, incluindo o Colar de Diamantes garantido, e persiste inventário/coleção; não foi atribuído XP porque a definição especial não declara recompensa de experiência.
+- O Boss retorna após 120 segundos. O prazo fica salvo em `localStorage`, preservando o tempo restante ao recarregar o jogo.
+
 ## Animação de corrida do Northern Gothic War Chieftain (2.39.49)
 
 - Corrigido o reinício contínuo da animação: `playState` não chama `sprite.play()` novamente quando a mesma animação já está em execução.

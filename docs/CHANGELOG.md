@@ -1,3 +1,11 @@
+## 2.39.51 — concluir morte, recompensas e respawn do Northern Gothic War Chieftain (14/12/2026)
+
+- Corrigido o fluxo que interrompia a atualização assim que a vida chegava a zero; a animação Death agora termina antes da remoção do sprite/runtime.
+- Integrados os drops oficiais do Boss ao callback de morte: Colar de Diamantes garantido e rolagens da tabela de waifu, com persistência do inventário/coleção.
+- Implementado respawn após 120 segundos, com prazo persistido para sobreviver a recargas da página.
+- Não foi inventada recompensa de experiência: a definição especial do Boss não declara valor de XP.
+- Versão PATCH: 2.39.50 → 2.39.51.
+
 ## 2.39.50 — integrar o Northern Gothic War Chieftain ao combate do jogador (14/12/2026)
 
 - Incluída a entidade do encontro especial na seleção central de alvos, permitindo que o jogador a ataque com ataques básicos e habilidades.
