@@ -1,6 +1,6 @@
 # Northern Gothic War Chieftain
 
-**Estado:** runtime independente implementado; não cadastrado nem ativo no jogo.  
+**Estado:** runtime independente integrado e ativo na Ilha Glacial (Ilha 4).  
 **ID:** `northern-gothic-war-chieftain` — Boss especial.
 
 ## Arquitetura
@@ -32,4 +32,4 @@ Usa as spritesheets corporais e os três VFX existentes em `public/assets/bosses
 
 ## Limites
 
-A ficha não fornece distâncias, largura do cone, raios ou expiração do escudo. O escudo persiste até absorver 100 pontos; nova ativação renova o valor. Nenhum alcance fictício foi adicionado. O Boss permanece fora do catálogo e do mundo ativo para não alterar a arquitetura existente.
+A ficha não fornece distâncias, largura do cone, raios ou expiração do escudo. O escudo persiste até absorver 100 pontos; nova ativação renova o valor. Nenhum alcance fictício foi adicionado. O Boss permanece fora do catálogo e dos gerenciadores compartilhados. O encontro próprio o instancia na Ilha Glacial, inicia a rotação quando o jogador entra no raio de engajamento de 1.500 unidades e encerra todos os recursos no shutdown da cena. O jogador pode atacá-lo a 150 unidades. A seleção de alvo é o jogador único; geometrias individuais de cone/área continuam sem dimensões adicionais porque a ficha não as define.

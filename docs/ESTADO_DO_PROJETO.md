@@ -1,3 +1,11 @@
+## Northern Gothic War Chieftain — encontro ativo na Ilha Glacial (2.39.41)
+
+- O Boss especial está integrado exclusivamente à Ilha 4 por um controlador de encontro próprio em `src/world/boss-encounters/NorthernGothicWarChieftainEncounter.js`.
+- Não utiliza nem altera BossManager, MonsterManager, IA compartilhada ou GameplaySimulation. A integração com a cena limita-se ao carregamento, atualização e encerramento do encontro.
+- O Boss aparece em área caminhável definida pelo encontro, inicia sua rotação ao jogador aproximar-se (raio de engajamento: 1.500 unidades) e pausa a rotação quando o jogador sai dessa área.
+- O jogador ataca o Boss no alcance corpo a corpo padrão de 150 unidades. As habilidades do Boss aplicam dano ao jogador pela mitigação normal de defesa/penetração; o Boss não possui ataques básicos.
+- A seleção de alvo do encontro é limitada ao jogador único; a ficha não define distâncias individuais, largura de cone ou raios das habilidades, portanto essas geometrias não foram inventadas.
+
 # Estado atual do projeto
 
 **Projeto:** Conquistador de Waifu's  

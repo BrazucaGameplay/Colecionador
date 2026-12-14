@@ -5,6 +5,7 @@ import { attachPlayerSpriteRegistry, loadPlayerSpriteSkin } from '../rendering/c
 import SkinManager from '../rendering/characters/SkinManager.js';
 import MonsterManager from '../systems/monsters/MonsterManager.js';
 import BossManager from '../systems/bosses/BossManager.js';
+import NorthernGothicWarChieftainEncounter from '../world/boss-encounters/NorthernGothicWarChieftainEncounter.js';
 import { rollBossDrops } from '../systems/bosses/BossDropResolver.js';
 import { rollMonsterDrops } from '../systems/monsters/MonsterDropResolver.js';
 import IslandLoader from '../world/islands/IslandLoader.js';
@@ -267,6 +268,26 @@ export default class Game extends Phaser.Scene {
         this.persistProgress();
       }
     }) : null;
+
+    if (this.activeIslandId === 'island-04') {
+      this.northernGothicWarChieftainEncounter = new NorthernGothicWarChieftainEncounter(this, {
+        player: this.player,
+        navigation: this.navigation
+      });
+      try {
+        await this.northernGothicWarChieftainEncounter.initialize();
+      } catch (error) {
+        this.northernGothicWarChieftainEncounter.destroy();
+        this.northernGothicWarChieftainEncounter = null;
+        this.handleInitializationFailure(
+          error,
+          'Não foi possível carregar o Northern Gothic War Chieftain.',
+          'Falha ao carregar o chefe da Ilha Glacial. Recarregue o jogo.'
+        );
+        return;
+      }
+      if (this._shutdownRequested) return;
+    }
 
     this.cameraController = new CameraController(this);
     this.camera = this.cameraController.initialize(this.characterRenderer.sprite);
@@ -555,6 +576,7 @@ export default class Game extends Phaser.Scene {
       this.performanceMonitor?.update(delta, performance.now() - updateStartedAt, this.monsterManager?.metrics);
       return;
     }
+    this.northernGothicWarChieftainEncounter?.update(delta, time);
     this.abilityVfx?.update();
     const combatTarget = this.combatDirector?.target;
     const bossEncounter = Boolean(combatTarget?.isBoss || combatTarget?.definition?.category === 'boss');
@@ -679,6 +701,8 @@ export default class Game extends Phaser.Scene {
     this.skinManager = null;
     this.savedProgress = null;
     this.uiCamera = null;
+    this.northernGothicWarChieftainEncounter?.destroy();
+    this.northernGothicWarChieftainEncounter = null;
     this.bossManager?.destroy(); this.bossManager = null;
     this.monsterManager?.destroy();
     this.characterRenderer?.destroy();

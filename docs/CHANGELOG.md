@@ -1,3 +1,11 @@
+## 2.39.41 — ativação independente do Northern Gothic War Chieftain (14/12/2026)
+
+- Integrado o encontro exclusivo à Ilha Glacial, sem cadastrar o Boss no catálogo compartilhado nem usar BossManager, MonsterManager ou GameplaySimulation.
+- O Boss aparece em ponto caminhável próprio, permanece em repouso até o jogador entrar no raio de engajamento e executa sua rotação exclusiva de seis habilidades; o jogador pode atacá-lo no alcance corpo a corpo padrão.
+- Dano das habilidades é aplicado diretamente ao jogador pela API da entidade, respeitando defesa e penetração; morte e limpeza pertencem ao encontro independente.
+- O runtime aceita criação sem iniciar a rotação, permitindo manter o Boss visível e inativo antes do engajamento.
+- Versão PATCH: 2.39.40 → 2.39.41.
+
 ## 2.39.40 — implementar runtime independente do Northern Gothic War Chieftain (14/12/2026)
 
 - Implementada entidade própria, executor das seis habilidades, rotação temporal contínua, runtime de ciclo de vida, carregador de assets e renderer exclusivos.
