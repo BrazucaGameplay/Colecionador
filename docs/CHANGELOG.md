@@ -1,3 +1,10 @@
+## 2.39.52 — alinhar ponto de apoio e profundidade visual do Boss (14/12/2026)
+
+- Padronizada a origem do sprite do Northern Gothic War Chieftain pelo ponto inferior dos pés, compatível com o jogador.
+- Integrado o Boss ao `WorldDepthManager`, com profundidade atualizada conforme sua coordenada Y; VFX permanece à frente do próprio Boss.
+- Preservados escala, movimentação, colisão lógica, combate e animações.
+- Versão PATCH: 2.39.51 → 2.39.52.
+
 ## 2.39.51 — concluir morte, recompensas e respawn do Northern Gothic War Chieftain (14/12/2026)
 
 - Corrigido o fluxo que interrompia a atualização assim que a vida chegava a zero; a animação Death agora termina antes da remoção do sprite/runtime.

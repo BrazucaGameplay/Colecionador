@@ -1,3 +1,9 @@
+## Ordenação visual do Northern Gothic War Chieftain (2.39.52)
+
+- O Boss usa o mesmo ponto de apoio inferior do jogador (origem X=0,5; Y=0,94) e a mesma ordenação vertical `WorldDepthManager` pelo Y dos pés.
+- O VFX permanece na camada de primeiro plano relativa ao ponto de apoio do Boss; o movimento atualiza a profundidade continuamente.
+- Corrigida a diferença que mantinha o Boss com origem central e profundidade fixa, causando sobreposição incorreta com o jogador.
+
 ## Morte e respawn do Northern Gothic War Chieftain (2.39.51)
 
 - Ao chegar a zero de vida, o encontro encerra a perseguição e a rotação, reproduz a animação Death até o fim e remove a entidade/sprite.

@@ -1,7 +1,12 @@
 export class NorthernGothicWarChieftainRenderer {
   constructor(scene, { x, y, depth = 0, scale = 1 }) {
     this.scene = scene;
-    this.sprite = scene.add.sprite(x, y, 'ngwc:Idle').setDepth(depth).setScale(scale);
+    this.depthManager = scene.worldDepthManager || null;
+    this.fallbackDepth = depth;
+    this.sprite = scene.add.sprite(x, y, 'ngwc:Idle')
+      .setOrigin(0.5, 0.94)
+      .setScale(scale);
+    this.applyDepth(y);
     this.direction = 'south';
     this.vfx = null;
     this.abilityPlaying = false;
@@ -42,11 +47,25 @@ export class NorthernGothicWarChieftainRenderer {
   playVfx(name) {
     this.vfx?.destroy();
     const key = 'ngwc:vfx:' + name;
-    this.vfx = this.scene.add.sprite(this.sprite.x, this.sprite.y, key).setDepth(this.sprite.depth + 1);
+    this.vfx = this.scene.add.sprite(this.sprite.x, this.sprite.y, key);
+    this.applyDepth(this.sprite.y);
     this.vfx.play(key);
     this.vfx.once('animationcomplete', () => { this.vfx?.destroy(); this.vfx = null; });
   }
-  setPosition(x, y) { this.sprite.setPosition(x, y); this.vfx?.setPosition(x, y); }
+  applyDepth(y) {
+    if (this.depthManager) {
+      this.depthManager.apply(this.sprite, y, 'actor');
+      if (this.vfx?.active) this.depthManager.apply(this.vfx, y, 'foreground');
+      return;
+    }
+    this.sprite.setDepth(this.fallbackDepth + y * 100);
+    this.vfx?.setDepth(this.sprite.depth + 1);
+  }
+  setPosition(x, y) {
+    this.sprite.setPosition(x, y);
+    this.vfx?.setPosition(x, y);
+    this.applyDepth(y);
+  }
   destroy() {
     if (this.destroyed) return;
     this.destroyed = true; this.abilityPlaying = false; this.vfx?.destroy(); this.sprite.destroy();
