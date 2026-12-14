@@ -33,7 +33,7 @@ export default class GameSystemsBootstrap {
 
   initialize({
     player, characterRenderer, camera, cameraController, monsterManager, bossManager = null,
-    showLevelUpNotice = () => {}, waifuEquipment = null,
+    northernGothicWarChieftainEncounter = null, showLevelUpNotice = () => {}, waifuEquipment = null,
     getIntimacyLevel = () => 1
   } = {}) {
     const scene = this.scene;
@@ -57,7 +57,7 @@ export default class GameSystemsBootstrap {
     });
     scene.movementEngine.registerActor(player, { id: 'player', radius: 10 });
     const targetBuffer = [], attackerBuffer = [];
-    const collectTargets = () => { targetBuffer.length = 0; for (const target of monsterManager.getAliveEntities()) targetBuffer.push(target); for (const target of bossManager?.getAliveEntities?.() || []) targetBuffer.push(target); return targetBuffer; };
+    const collectTargets = () => { targetBuffer.length = 0; for (const target of monsterManager.getAliveEntities()) targetBuffer.push(target); for (const target of bossManager?.getAliveEntities?.() || []) targetBuffer.push(target); const specialBoss = northernGothicWarChieftainEncounter?.runtime?.entity; if (specialBoss?.alive) targetBuffer.push(specialBoss); return targetBuffer; };
     const collectAttackers = () => { attackerBuffer.length = 0; for (const entry of monsterManager.getCombatEntries()) attackerBuffer.push(entry); for (const entry of bossManager?.getCombatEntries?.() || []) attackerBuffer.push(entry); return attackerBuffer; };
     scene.combatEventPipeline = new CombatEventPipeline();
     scene.effectScheduler = new EffectScheduler();
@@ -98,8 +98,13 @@ export default class GameSystemsBootstrap {
           register: (sourceId, modifier, modifierIndex) => scene.damagePipeline.register(sourceId, modifier, modifierIndex),
           unregister: sourceId => scene.damagePipeline.unregister(sourceId),
           apply: (target, amount, context) => {
-            const manager = target?.isBoss ? bossManager : monsterManager;
-            if (!manager || !target?.id) return false;
+            if (!target?.id) return false;
+            if (target === northernGothicWarChieftainEncounter?.runtime?.entity) {
+              const result = scene.combatEventPipeline.applyDamage({ source: context.caster || player, target, amount, penetration: context.caster?.stats?.penetration || 0, now: context.now, damageType: context.damageType, apply: value => ({ applied: target.applyDamage(value), dead: !target.alive }) });
+              return result.applied > 0;
+            }
+            const manager = target.isBoss ? bossManager : monsterManager;
+            if (!manager) return false;
             return manager.damage(target.id, amount, context.now, context.caster?.stats?.penetration, context.damageType) !== false;
           }
         },
@@ -155,6 +160,10 @@ export default class GameSystemsBootstrap {
       onPlayerAttack: (target, damage, now, penetration, interval) => {
         characterRenderer.playAction('combat', { durationMs: interval });
         scene.audioManager?.playEffect('combat.sword');
+        if (target === northernGothicWarChieftainEncounter?.runtime?.entity) {
+          scene.combatEventPipeline.applyDamage({ source: player, target, amount: damage, penetration, now, damageType: 'physical', apply: value => ({ applied: target.applyDamage(value), dead: !target.alive }) });
+          return;
+        }
         const manager = target.isBoss ? bossManager : monsterManager;
         manager?.damage(target.id, damage, now, penetration);
       }

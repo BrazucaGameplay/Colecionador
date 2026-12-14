@@ -466,3 +466,10 @@
 - **Bosses:** preservam 100% dos atributos-base do jogador para o confronto de referência 1 contra 1, sem aplicar a escala de 8%/10%/12% dos monstros comuns. A redução adicional de 50% nos ataques corpo a corpo dos Bosses continua removida.
 - **Mitigação:** jogador e monstros usam dano proporcional: dano final = arredondamento de dano bruto × 100 / (100 + defesa efetiva), com defesa efetiva igual ao máximo entre zero e defesa menos penetração. Todo dano bruto positivo causa ao menos 1 ponto, evitando imunidade por subtração fixa.
 - **Referência matemática anterior:** no nível 1, jogador com 1.000 de vida, 100 de ataque e 100 de defesa; Slime de mesmo nível recebe 10% (100 de vida e 10 de defesa). Slimes abaixo/ acima do jogador recebem 8%/12%, respectivamente. EXP, drops, população, respawn, animações e recargas não foram alterados.
+
+
+## Integração do Northern Gothic War Chieftain ao combate central (2.39.50)
+
+- A entidade do encontro especial na Ilha 5 é disponibilizada ao seletor de alvos do combate central; ataques básicos e habilidades do jogador podem atingi-la.
+- O dano aplicado ao Boss passa pela pipeline de combate para emitir os eventos de dano correspondentes.
+- O Boss mantém a rotação exclusiva de seis habilidades; não utiliza ataque básico.

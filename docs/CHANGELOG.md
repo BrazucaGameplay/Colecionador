@@ -1,3 +1,10 @@
+## 2.39.50 — integrar o Northern Gothic War Chieftain ao combate do jogador (14/12/2026)
+
+- Incluída a entidade do encontro especial na seleção central de alvos, permitindo que o jogador a ataque com ataques básicos e habilidades.
+- O dano do jogador passa pela pipeline de combate, com eventos de dano e indicação visual; a entidade é identificada como Boss.
+- Mantidos os ataques do Boss exclusivamente pela rotação de habilidades, sem AA.
+- Versão PATCH: 2.39.49 → 2.39.50.
+
 ## 2.39.49 — corrigir animação de corrida do Northern Gothic War Chieftain (14/12/2026)
 
 - Impedido o reinício da mesma animação em cada atualização do renderer. O loop de corrida agora consegue avançar pelos oito quadros em vez de voltar continuamente ao primeiro.

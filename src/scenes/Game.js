@@ -306,6 +306,7 @@ export default class Game extends Phaser.Scene {
         cameraController: this.cameraController,
         monsterManager: this.monsterManager,
         bossManager: this.bossManager,
+        northernGothicWarChieftainEncounter: this.northernGothicWarChieftainEncounter,
         showLevelUpNotice: level => this.showLevelUpNotice(level),
         waifuEquipment: this.waifuEquipment,
         getIntimacyLevel: instanceId => this.waifuIntimacy?.getProgress(instanceId)?.level || 1
