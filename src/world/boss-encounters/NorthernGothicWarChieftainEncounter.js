@@ -93,7 +93,10 @@ export default class NorthernGothicWarChieftainEncounter {
       const targetDistance = Math.max(CHASE_STOP_RANGE, distance - CHASE_STOP_RANGE);
       const ratio = Math.max(0, (distance - targetDistance) / Math.max(1, distance));
       const target = { x: boss.x + dx * ratio, y: boss.y + dy * ratio };
-      this.route = this.navigation.findPath(boss, target, MAX_PATH_NODES, COLLISION_RADIUS) || [];
+      this.route = this.navigation.findPath(
+        boss.x, boss.y, target.x, target.y,
+        MAX_PATH_NODES, COLLISION_RADIUS
+      ) || [];
       this.nextPathAt = now + REPATH_INTERVAL_MS;
     }
 

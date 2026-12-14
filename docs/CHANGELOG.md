@@ -1,3 +1,9 @@
+## 2.39.46 — corrigir a navegação do Northern Gothic War Chieftain (14/12/2026)
+
+- Corrigida a chamada de `findPath` para fornecer as coordenadas numéricas separadas do Boss e do destino, conforme a assinatura de `WorldNavigation`.
+- A rota deixa de ser calculada com valores inválidos; o encontro pode voltar a produzir caminhos de perseguição.
+- Versão PATCH: 2.39.45 → 2.39.46.
+
 ## 2.39.45 — transferir o Northern Gothic War Chieftain para a Ilha 5 e dobrar sua escala (14/12/2026)
 
 - Transferido o encontro independente da Ilha 4 para a Masmorra Glacial (Ilha 5), sem alterar o encontro do Gigante de Gelo Ancião nem o conteúdo da Ilha 4.

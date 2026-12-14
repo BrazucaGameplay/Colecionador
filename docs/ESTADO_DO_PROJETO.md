@@ -1,3 +1,8 @@
+## Perseguição do Northern Gothic War Chieftain (2.39.46)
+
+- Corrigida a integração com `WorldNavigation.findPath`: a perseguição fornece X/Y do Boss e X/Y do destino como argumentos separados, permitindo ao A* calcular a rota corretamente.
+- Mantidos o intervalo de recálculo de 350 ms, a distância de parada, a velocidade, o alcance de habilidades e a escala visual configurada na versão anterior.
+
 ## Perseguição, alcance e escala do Northern Gothic War Chieftain (2.39.45)
 
 - A perseguição usa navegação do mapa, atualiza a posição real do Boss e recalcula a rota a cada 350 ms; velocidade de deslocamento: 165 unidades/s (0,75 × 220).
