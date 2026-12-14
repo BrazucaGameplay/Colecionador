@@ -1,5 +1,3 @@
-export const MONSTER_DAMAGE_MULTIPLIER = 0.7;
-
 /**
  * Defesa usa curva hiperbólica com limite de 75% de mitigação.
  * Assim, acumular defesa nunca torna uma entidade imune a dano.

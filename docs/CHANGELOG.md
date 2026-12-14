@@ -1,3 +1,11 @@
+## 2.39.36 — remover multiplicador global e preparar balanceamento individual
+
+- Removido o multiplicador global de 0,70 aplicado ao dano de monstros comuns e Bosses.
+- Ataques básicos e projéteis voltam a usar o ataque efetivo da definição após escalonamento por nível; dano de habilidade usa seu valor configurado.
+- Documentada a origem dos valores ofensivos, taxas de crescimento e pontos de ajuste por espécie/Boss.
+- Nenhum atributo-base ou dano individual foi nerfado nesta etapa.
+- Versão PATCH: 2.39.35 → 2.39.36.
+
 ## 2.39.35 — reduzir o dano dos monstros
 
 - Reduzido em 30% o dano causado por monstros comuns e Bosses.

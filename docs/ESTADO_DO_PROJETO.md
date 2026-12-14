@@ -4,8 +4,8 @@
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Publicação:** versão e integridade SHA-256 são confirmadas pelo workflow `Deploy` associado ao SHA exato; consultar a execução mais recente para identificar a versão efetivamente publicada.  
 **Última versão confirmada no Android:** 2.27.0 (02/12/2026)  
-**Última alteração registrada:** 2.39.35 (reduzir dano dos monstros)
-**Atualizado em:** 14/12/2026 — versão 2.39.35 reduz em 30% todo dano ofensivo de monstros comuns e Bosses, preservando os demais atributos e regras de combate.
+**Última alteração registrada:** 2.39.36 (remover multiplicador global de dano)
+**Atualizado em:** 14/12/2026 — o dano de monstros e Bosses volta a usar os valores efetivos das definições individuais; catálogo e escalonamento estão documentados para nerfs por espécie, sem redução individual aplicada nesta etapa.
 
 ## Drops e presentes
 

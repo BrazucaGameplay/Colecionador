@@ -1,5 +1,4 @@
 import { PLAYER_ATTACK_RANGE_WORLD_UNITS, WORLD_UNITS_PER_METER } from '../../core/config/index.js';
-import { MONSTER_DAMAGE_MULTIPLIER } from '../../entities/combat-damage.js';
 
 export default class CombatResolver {
   constructor({ player, getTargets, getAttackers, onPlayerAttack = () => {}, onPlayerAbility = () => false, eventPipeline = null, attackRange = PLAYER_ATTACK_RANGE_WORLD_UNITS } = {}) {
@@ -38,8 +37,7 @@ export default class CombatResolver {
       const interval = 1000 / Math.max(0.1, Number(monster.effectiveAttackSpeed ?? monster.stats?.attackSpeed) || 1);
       monster.nextMonsterAttackAt = now + interval;
       monster.markCombat(now);
-      const baseDamage = Math.max(1, Number(monster.stats?.attack) || 1);
-      const incomingDamage = Math.max(1, Math.round(baseDamage * MONSTER_DAMAGE_MULTIPLIER));
+      const incomingDamage = Math.max(1, Number(monster.stats?.attack) || 1);
       const penetration = monster.stats?.penetration || 0;
       const apply = (amount, defensePenetration) => this.player.takeDamage(amount, now, defensePenetration);
       if (this.eventPipeline) this.eventPipeline.applyDamage({ source: monster, target: this.player, amount: incomingDamage, penetration, now, apply });

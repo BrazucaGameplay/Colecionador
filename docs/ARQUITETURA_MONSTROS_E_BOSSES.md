@@ -2,7 +2,7 @@
 
 **Projeto:** Conquistador de Waifu's  
 **Branch:** main · **Versão-base:** 2.35.102  
-**Status:** quatro espécies comuns cadastradas; três definições de Boss; simulação compartilhada de IA, movimento, combate e renderização implementada. Validação visual e de desempenho em Android permanece pendente.
+**Status:** cinco espécies comuns cadastradas; três definições de Boss; simulação compartilhada de IA, movimento, combate e renderização implementada. Validação visual e de desempenho em Android permanece pendente.
 
 Este documento separa estado atual, contratos aprovados e trabalho futuro. Estrutura preparada não significa mecânica concluída.
 
@@ -38,7 +38,7 @@ Cada entidade deve possuir estado próprio. Nunca compartilhar o mesmo objeto mu
 
 - A animação é opcional por espécie: alguns monstros terão sprites animados; outros podem usar uma imagem estática. A ausência de animação não impede spawn, perseguição ou combate.
 - Quando uma espécie tiver animações direcionais, o contrato previsto é de quatro direções visuais (cima, baixo, esquerda e direita); diagonais são mapeadas para a direção cardinal mais próxima. Não exigir atlas 4-way para espécies que não precisam dele.
-- **Espécies comuns registradas: Slime, Orc, Goblin e Gigante de Gelo.** O Slime possui WebP por estado; o Orc usa spritesheet direcional combinado; o Goblin usa repouso estático e spritesheets direcionais separados para corrida, ataque e morte; o Gigante usa pose de repouso por direção derivada do primeiro quadro da folha de caminhada, além dos atlas direcionais de caminhada, ataque e morte.
+- **Espécies comuns registradas: Slime, Orc, Goblin, Lobo Invernal e Gigante de Gelo.** O Slime possui WebP por estado; o Orc usa spritesheet direcional combinado; o Goblin usa repouso estático e spritesheets direcionais separados para corrida, ataque e morte; o Gigante usa pose de repouso por direção derivada do primeiro quadro da folha de caminhada, além dos atlas direcionais de caminhada, ataque e morte.
 - Apenas ataque básico, respeitando `attackSpeed`.
 - Cada espécie referencia uma tabela de drops exclusiva em `src/data/monsters/drop-tables.js`; não há fallback compartilhado. O Slime usa a sua tabela e concede a carta Donzela Slime com 20% de chance.
 - Perseguição simples; sem árvore de decisão ou habilidades.
@@ -60,6 +60,27 @@ Escala atual: 75 unidades de mundo por metro. Valores vigentes em src/core/confi
 | Saída do combate | alcance de ataque + 24 unidades, somente se o modo anterior era combat |
 
 A transição de combat para pursuit usa histerese de 24 unidades; ela não altera o limite geral de perseguição de 20 metros. MONSTER_DISENGAGE_DISTANCE_METERS atualmente é igual ao limite de perseguição, portanto não existe uma faixa idle separada na classificação padrão. Não alterar valores de balanceamento sem decisão separada.
+
+### Fonte de balanceamento ofensivo — referência para ajustes individuais
+
+O dano não recebe multiplicador global. Os ataques básicos usam o atributo efetivo `stats.attack`, depois do escalonamento por nível e antes da mitigação pela defesa do alvo. Para ajustar uma espécie, alterar seu `stats.attack` no catálogo em `src/data/monsters/index.js`; para Boss, alterar `stats.attack` na definição individual em `src/data/bosses/<boss-id>.js`.
+
+| Categoria | Espécie / Boss | Ataque-base atual | Crescimento de ataque por nível |
+|---|---|---:|---:|
+| Comum | Slime | 125 | 1% |
+| Comum | Orc | 155 | 1% |
+| Comum | Goblin | 135 | 1% |
+| Comum | Lobo Invernal | 145 | 1% |
+| Comum | Gigante de Gelo | 175 | 1% |
+| Boss | Sentinela Caído | 150 | 5% |
+| Boss | Guardião do Pântano | 160 | 5% |
+| Boss | Gigante de Gelo Ancião | 175 | 5% |
+
+O escalonamento atual é linear: ataque-base × (1 + (nível − 1) × taxa de crescimento). Os valores da tabela são dados observados no catálogo; não são recomendações de nerf.
+
+**Dano de habilidades com valor próprio:** o Campo do Pântano usa `damagePerTick` (atualmente 3 por tique) na definição do Guardião. O Impacto Sísmico do Sentinela Caído atualmente aplica atordoamento, sem dano. O Orbe Verde do Guardião usa o ataque efetivo do próprio Boss. O ataque corpo a corpo do Gigante de Gelo Ancião usa `stats.attack`.
+
+**Procedimento para cada nerf futuro:** revisar a espécie/Boss individualmente; considerar ataque-base, crescimento por nível, velocidade de ataque, penetração, alcance e dano próprio de habilidades; alterar somente os parâmetros aprovados daquela definição; manter o cálculo comum de mitigação e o fluxo de dano compartilhado. Não compensar valores de catálogo com multiplicadores no resolvedor.
 
 ## 4. Boss
 
