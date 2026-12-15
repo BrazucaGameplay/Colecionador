@@ -26,7 +26,7 @@ export default class GameplaySimulation {
     this.commands.drain(command => this.commandHandlers[command.type]?.(command));
     this.effectScheduler?.update(now);
     this.monsterAI.update(now);
-    this.bossAbilities?.update(now);
+    this.bossAbilities?.update(now, delta);
     this.bossAI?.update(now);
     this.combatDirector.update(now);
     this.combatResolver.setTarget(this.combatDirector.targetId);

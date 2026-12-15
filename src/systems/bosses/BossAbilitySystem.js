@@ -1,11 +1,16 @@
 import { ANIMATION_SPEED_MULTIPLIER } from '../../core/config/animation.js';
+
+const PROJECTILE_RADIUS = 16;
+const PLAYER_COLLISION_RADIUS = 10;
+const PROJECTILE_DEPTH = 1205;
+
 export default class BossAbilitySystem {
   constructor(scene, { manager, player, movement, effectRuntime = null } = {}) {
     if (!scene || !manager || !player || !movement) throw new TypeError('BossAbilitySystem exige cena, BossManager, jogador e movimento.');
     this.scene = scene; this.manager = manager; this.player = player; this.movement = movement; this.effectRuntime = effectRuntime;
     this.states = new Map(); this.destroyed = false;
   }
-  update(now) {
+  update(now, delta = 1000 / 60) {
     if (this.destroyed) return;
     for (const entry of this.manager.entries.values()) {
       const boss = entry.entity;
@@ -52,9 +57,19 @@ export default class BossAbilitySystem {
     }
     for (const [id, state] of this.states) {
       const boss = this.manager.entries.get(id)?.entity;
-      if (!boss) { state.telegraph?.destroy(); state.telegraph = null; if (!state.areaActive) this.states.delete(id); }
-      else if (!boss.alive) { state.telegraph?.destroy(); state.telegraph = null; state.orb?.destroy(); state.orb = null; state.castUntil = 0; boss.isCasting = false; }
+      if (!boss) {
+        state.telegraph?.destroy(); state.telegraph = null;
+        this.destroyProjectile(state);
+        this.destroyChargingOrb(state);
+        if (!state.areaActive) this.states.delete(id);
+      } else if (!boss.alive) {
+        state.telegraph?.destroy(); state.telegraph = null;
+        this.destroyProjectile(state);
+        this.destroyChargingOrb(state);
+        state.castUntil = 0; boss.isCasting = false;
+      }
     }
+    this.updateProjectiles(now, delta);
   }
   updateGreenOrb(entry, ability, now) {
     const boss = entry.entity;
@@ -64,86 +79,136 @@ export default class BossAbilitySystem {
       this.states.set(boss.id, state);
     }
     if (boss.isStunned?.(now)) {
-      state.orb?.destroy(); state.orb = null;
+      this.destroyChargingOrb(state);
       state.castUntil = 0; boss.isCasting = false;
       return;
     }
     if (state.castUntil > 0) {
       boss.setMoving(false);
+      this.animateChargingOrb(state, now);
       if (now < state.castUntil) return;
       state.castUntil = 0; boss.isCasting = false;
-      state.orb?.destroy(); state.orb = null;
-      if (!this.player?.alive) return;
-      const startX = state.orbX ?? boss.x, startY = state.orbY ?? boss.y - 500;
-      const targetX = this.player.x, targetY = this.player.y;
-      const playerLifeToken = this.player.lifeToken;
-      const projectile = this.scene.add.circle(startX, startY, 13, 0x55e85b, 1)
-        .setStrokeStyle(3, 0xcaff9c, 1).setDepth(1205);
-      const travelMs = Math.max(120, Math.hypot(targetX - startX, targetY - startY) / Math.max(1, ability.projectileSpeed) * 1000);
-      this.scene.tweens.add({
-        targets: projectile, x: targetX, y: targetY, duration: travelMs, ease: 'Linear',
-        onComplete: () => {
-          projectile.destroy();
-          if (!this.player?.alive || this.player.lifeToken !== playerLifeToken) return;
-          this.effectRuntime?.applyDamage({
-            source: boss, target: this.player, amount: Math.max(1, Number(boss.stats?.attack) || 1),
-            penetration: boss.stats?.penetration || 0, now: this.scene?.time?.now ?? now,
-            damageType: 'basic-attack',
-            apply: (amount, penetration) => this.player.takeDamage(amount, this.scene?.time?.now ?? now, penetration)
-          });
-        }
-      });
+      if (!this.player?.alive || !state.orb) {
+        this.destroyChargingOrb(state);
+        return;
+      }
+      const speed = Math.max(1, Number(ability.projectileSpeed) || 700);
+      const maxFlightMs = Math.max(3000, (Math.max(1, Number(ability.range) || 1500) / speed) * 2500);
+      state.projectile = {
+        sprite: state.orb,
+        x: state.orbX,
+        y: state.orbY,
+        startedAt: now,
+        maxFlightMs,
+        speed,
+        source: boss,
+        playerLifeToken: this.player.lifeToken
+      };
+      state.orb = null;
       return;
     }
-    if (now < state.cooldownUntil) return;
+    if (state.projectile || now < state.cooldownUntil) return;
     const dx = this.player.x - boss.x, dy = this.player.y - boss.y;
     if (dx * dx + dy * dy > ability.range * ability.range) return;
     const interval = 1000 / Math.max(0.1, Number(boss.effectiveAttackSpeed ?? boss.stats?.attackSpeed) || 1);
     state.cooldownUntil = now + interval;
-    state.castUntil = now + ability.chargeMs;
+    state.castUntil = now + Math.max(0, Number(ability.chargeMs) || 850);
     boss.setFacing?.(dx, dy); boss.isCasting = true; boss.setMoving(false);
     this.movement.unregisterActor(boss.id);
     entry.renderer?.play?.('attack', now, this.player);
-    const sprite = entry.renderer?.sprite;
-    const spriteHeight = Number(sprite?.displayHeight) || 0;
-    state.orbX = boss.x;
-    state.orbY = boss.y - Math.max(500, spriteHeight * 0.92 + 110);
-    const cloud = this.scene.add.container(state.orbX, state.orbY).setDepth(1205);
-    const puffs = [
-      [-42, -8, 48, 34, 0x1b642b, 0.72], [-25, -29, 44, 36, 0x36a943, 0.78],
-      [8, -34, 46, 38, 0x70e85d, 0.72], [38, -19, 42, 34, 0x248c3c, 0.76],
-      [48, 9, 48, 35, 0x43c64d, 0.68], [24, 30, 50, 36, 0x176d39, 0.76],
-      [-12, 34, 46, 35, 0x56d94f, 0.72], [-43, 22, 42, 32, 0x278b3d, 0.72],
-      [-5, -4, 58, 44, 0x42c94d, 0.78], [12, 1, 38, 30, 0xa5ff83, 0.72]
-    ];
-    for (const [x, y, width, height, color, alpha] of puffs) {
-      cloud.add(this.scene.add.ellipse(x, y, width, height, color, alpha));
+    const direction = boss.facing || { x: 0, y: 1 };
+    const spriteHeight = Number(entry.renderer?.sprite?.displayHeight) || 0;
+    const forwardOffset = Math.max(100, spriteHeight * 0.2);
+    state.orbX = boss.x + direction.x * forwardOffset;
+    state.orbY = boss.y - Math.max(110, spriteHeight * 0.5) + direction.y * forwardOffset * 0.45;
+    state.orb = this.createEnergyOrb(state.orbX, state.orbY);
+  }
+  createEnergyOrb(x, y) {
+    const orb = this.scene.add.container(x, y).setDepth(PROJECTILE_DEPTH);
+    const outer = this.scene.add.circle(0, 0, 27, 0x1c7b35, 0.48).setStrokeStyle(5, 0x8cff74, 0.95);
+    const middle = this.scene.add.circle(0, 0, 19, 0x42dc55, 0.9).setStrokeStyle(3, 0xc8ff9c, 1);
+    const core = this.scene.add.circle(0, 0, 10, 0xe2ffd0, 1);
+    orb.add([outer, middle, core]);
+    for (let i = 0; i < 6; i += 1) {
+      const angle = (Math.PI * 2 * i) / 6;
+      const particle = this.scene.add.circle(Math.cos(angle) * 34, Math.sin(angle) * 34, i % 2 ? 4 : 5, 0xbaff91, 0.95);
+      orb.add(particle);
     }
-    const wisps = [
-      [-66, -22, 13, 10], [63, -34, 11, 8], [66, 26, 14, 9],
-      [-58, 43, 12, 9], [2, -61, 10, 15], [28, 56, 9, 13]
-    ];
-    for (const [x, y, width, height] of wisps) {
-      const wisp = this.scene.add.ellipse(x, y, width, height, 0xbaff91, 0.88);
-      cloud.add(wisp);
+    return orb;
+  }
+  animateChargingOrb(state, now) {
+    if (!state.orb?.active) return;
+    state.orb.setRotation(now * 0.0025);
+    const pulse = 1 + Math.sin(now * 0.014) * 0.1;
+    state.orb.setScale(pulse);
+    state.orb.setAlpha(0.88 + Math.sin(now * 0.02) * 0.12);
+  }
+  updateProjectiles(now, delta) {
+    const seconds = Math.min(100, Math.max(0, Number(delta) || 0)) / 1000;
+    if (!seconds || !this.player?.alive) return;
+    for (const state of this.states.values()) {
+      const projectile = state.projectile;
+      if (!projectile) continue;
+      if (now - projectile.startedAt >= projectile.maxFlightMs ||
+          this.player.lifeToken !== projectile.playerLifeToken ||
+          !projectile.source?.alive) {
+        this.destroyProjectile(state);
+        continue;
+      }
+      const dx = this.player.x - projectile.x;
+      const dy = this.player.y - projectile.y;
+      const distance = Math.hypot(dx, dy);
+      const hitRadius = PROJECTILE_RADIUS + PLAYER_COLLISION_RADIUS;
+      if (distance <= hitRadius || distance <= projectile.speed * seconds) {
+        if (distance <= projectile.speed * seconds + hitRadius) {
+          projectile.x = this.player.x;
+          projectile.y = this.player.y;
+          projectile.sprite?.setPosition(projectile.x, projectile.y);
+          this.impactEnergyOrb(projectile.x, projectile.y);
+          this.effectRuntime?.applyDamage({
+            source: projectile.source,
+            target: this.player,
+            amount: Math.max(1, Number(projectile.source.stats?.attack) || 1),
+            penetration: projectile.source.stats?.penetration || 0,
+            now,
+            damageType: 'basic-attack',
+            apply: (amount, penetration) => this.player.takeDamage(amount, now, penetration)
+          });
+          this.destroyProjectile(state);
+          continue;
+        }
+      }
+      if (distance > 0.0001) {
+        const travel = Math.min(distance, projectile.speed * seconds);
+        projectile.x += (dx / distance) * travel;
+        projectile.y += (dy / distance) * travel;
+      }
+      projectile.sprite?.setPosition(projectile.x, projectile.y);
+      projectile.sprite?.setRotation(now * 0.004);
+      const pulse = 1 + Math.sin(now * 0.016) * 0.12;
+      projectile.sprite?.setScale(pulse);
+    }
+  }
+  impactEnergyOrb(x, y) {
+    const impact = this.scene?.add?.circle(x, y, 18, 0x9cff78, 0.85);
+    if (!impact) return;
+    impact.setStrokeStyle(4, 0xe0ffd0, 1).setDepth(PROJECTILE_DEPTH + 1);
+    if (this.scene?.tweens?.add) {
       this.scene.tweens.add({
-        targets: wisp, x: x * 1.28, y: y * 1.28, alpha: 0.18,
-        duration: 420 + Math.abs(x + y) * 3, yoyo: true, repeat: -1,
-        ease: 'Sine.easeInOut'
+        targets: impact, scale: 2.2, alpha: 0, duration: 180, ease: 'Cubic.easeOut',
+        onComplete: () => impact.destroy()
       });
-    }
-    state.orb = cloud;
-    this.scene.tweens.add({
-      targets: cloud, angle: 360, duration: 1150, ease: 'Linear', repeat: -1
-    });
-    this.scene.tweens.add({
-      targets: cloud, scaleX: 1.22, scaleY: 0.88,
-      duration: 360, ease: 'Sine.easeInOut', yoyo: true, repeat: -1
-    });
-    this.scene.tweens.add({
-      targets: cloud, alpha: 0.82, duration: 240,
-      ease: 'Sine.easeInOut', yoyo: true, repeat: -1
-    });
+    } else impact.destroy();
+  }
+  destroyChargingOrb(state) {
+    if (!state?.orb) return;
+    state.orb.destroy();
+    state.orb = null;
+  }
+  destroyProjectile(state) {
+    if (!state?.projectile) return;
+    state.projectile.sprite?.destroy();
+    state.projectile = null;
   }
   updateSwampField(boss, ability, now) {
     let state = this.states.get(boss.id);
@@ -248,7 +313,10 @@ export default class BossAbilitySystem {
     if (this.destroyed) return;
     this.destroyed = true;
     for (const state of this.states.values()) {
-      state.telegraph?.destroy(); state.orb?.destroy(); state.areaSprite?.destroy(); state.areaTimer?.remove?.(false);
+      state.telegraph?.destroy();
+      this.destroyChargingOrb(state);
+      this.destroyProjectile(state);
+      state.areaSprite?.destroy(); state.areaTimer?.remove?.(false);
       this.clearRootVinesSlow(state);
     }
     this.states.clear(); this.scene = null; this.manager = null; this.player = null; this.movement = null; this.effectRuntime = null;

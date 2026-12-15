@@ -1,3 +1,12 @@
+## 2.39.80 — projétil teleguiado do Guardião da Floresta (15/12/2026)
+
+- Substituído o efeito antigo do ataque básico por uma esfera de energia natural com núcleo luminoso, camadas externas e partículas orbitais.
+- Durante a conjuração, a esfera se forma diante do Boss; após o lançamento, sua posição é atualizada a cada passo da simulação para perseguir o jogador.
+- A colisão é verificada pela distância entre o projétil e o jogador. O dano básico usa o pipeline compartilhado e só é solicitado após o impacto.
+- O projétil não causa dano se expirar, se o jogador morrer/renascer ou se o Boss for removido/morrer antes do impacto.
+- Preservados os atributos, alcance, cadência, tempo de preparação e a Emboscada de Raízes sem alterações.
+- Versão PATCH: 2.39.79 → 2.39.80.
+
 ## 2.39.79 — vincular Sylvaria ao drop do Guardião da Floresta (15/12/2026)
 
 - Adicionada Sylvaria à tabela `boss:guardiao-da-floresta`, usando o ID já existente no catálogo de waifus e a carta oficial cadastrada.

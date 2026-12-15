@@ -1,3 +1,11 @@
+## 2.39.80 — substituir o ataque básico do Guardião da Floresta por projétil teleguiado (15/12/2026)
+
+- O ataque básico do Guardião da Floresta agora conjura uma esfera de energia natural que se desloca continuamente em direção à posição atual do jogador.
+- O projétil atualiza sua trajetória durante a simulação, verifica colisão espacial e só aplica o dano do ataque básico quando atinge o jogador.
+- Projéteis que expiram, perdem seu alvo válido ou pertencem a um Boss removido são destruídos sem causar dano.
+- A Emboscada de Raízes, seus efeitos, duração, área, dano periódico e lentidão permanecem inalterados.
+- Versão PATCH: 2.39.79 → 2.39.80.
+
 ## 2.39.79 — vincular Sylvaria ao drop do Guardião da Floresta (15/12/2026)
 
 - Adicionada Sylvaria à tabela `boss:guardiao-da-floresta`, usando o ID já existente no catálogo de waifus e a carta oficial cadastrada.
