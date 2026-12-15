@@ -1,3 +1,9 @@
+## 2.39.108 — corrigir dimensionamento da grade e posição inicial dos status do Perfil (15/12/2026)
+
+- Removida a herança de cinco linhas fixas da grade de cada grupo; cada grupo agora cria somente as linhas necessárias para seus próprios status.
+- Ao entrar na página de status, a rolagem retorna ao início, evitando abrir no meio do conteúdo após navegação anterior.
+- Preservados a ordem, os valores, os cálculos e a organização dos status.
+
 ## 2.39.107 — corrigir espaçamento vertical dos status do Perfil (15/12/2026)
 
 - A página de status passa a alinhar o conteúdo desde o topo e os grupos ofensivo, defensivo e recursos/mobilidade passam a ocupar somente a altura de seus próprios itens.

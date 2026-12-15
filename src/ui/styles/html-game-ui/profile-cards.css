@@ -328,6 +328,7 @@
   height: auto;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: none;
   grid-auto-rows: minmax(22px, auto);
   gap: 1px 10px;
   align-content: start;

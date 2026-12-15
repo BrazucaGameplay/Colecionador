@@ -1502,6 +1502,7 @@ export default class HtmlPanel {
     this.profilePortraitFrame.hidden = this.page !== 0;
     this.statsPage.hidden = this.page !== 1;
     this.waifuEquipPage.hidden = this.page !== 2;
+    if (previous !== this.page && this.page === 1) this.statsPage.scrollTop = 0;
     const active = this.page === 0 ? this.profilePortraitFrame : this.page === 1 ? this.statsPage : this.waifuEquipPage;
     if (previous !== this.page && active) {
       active.className = active.className

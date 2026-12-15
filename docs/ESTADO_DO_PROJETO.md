@@ -1,3 +1,9 @@
+## 2.39.108 — corrigir a estrutura vertical dos status do Perfil
+
+- As grades de status derivados deixam de herdar cinco linhas fixas por grupo e passam a dimensionar as linhas conforme a quantidade real de itens.
+- A página retorna ao topo ao ser aberta, mantendo a rolagem vertical disponível para alcançar todo o conteúdo.
+- Valores, cálculos, ordem dos status e regras de progressão permanecem inalterados.
+
 ## 2.39.107 — corrigir espaçamento vertical dos status do Perfil
 
 - Alinhamento superior explícito da página e altura intrínseca nos grupos de status para impedir distribuição vertical do espaço livre.
