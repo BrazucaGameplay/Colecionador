@@ -139,8 +139,10 @@ export default class GameSystemsBootstrap {
               return true;
             }
             if (!scene.events?.on || typeof getTargets !== 'function') return false;
+            const trail = scene.add.graphics().setDepth(1199);
             const projectile = scene.add.image(caster.x, caster.y - 18, 'sylvaria-homing-arrow')
-              .setDisplaySize(288, 72).setDepth(1200);
+              .setOrigin(0.88, 0.5).setDisplaySize(132, 33).setDepth(1200);
+            const trailHistory = Array.from({ length: 18 }, () => ({ x: caster.x, y: caster.y - 18 }));
             const velocity = Math.max(1, Number(speed) || 620);
             const acquisitionRadius = 1200;
             const acquisitionRadiusSquared = acquisitionRadius * acquisitionRadius;
@@ -161,6 +163,7 @@ export default class GameSystemsBootstrap {
               state.destroyed = true;
               scene.events.off('update', update);
               scene.events.off('shutdown', cleanup);
+              trail.destroy();
               projectile.destroy();
             };
             const chooseNextTarget = () => {
@@ -229,7 +232,27 @@ export default class GameSystemsBootstrap {
               }
 
               projectile.setPosition(state.x, state.y).setRotation(state.direction);
-              if (scene.depthManager?.apply) scene.depthManager.apply(projectile, state.y, 'foreground');
+              trailHistory.push({ x: state.x, y: state.y });
+              if (trailHistory.length > 18) trailHistory.shift();
+              trail.clear();
+              const drawTrailLayer = (width, color, alpha) => {
+                if (trailHistory.length < 2) return;
+                trail.lineStyle(width, color, alpha);
+                trail.beginPath();
+                trail.moveTo(trailHistory[0].x, trailHistory[0].y);
+                for (let index = 1; index < trailHistory.length; index++) {
+                  const point = trailHistory[index];
+                  trail.lineTo(point.x, point.y);
+                }
+                trail.strokePath();
+              };
+              drawTrailLayer(24, 0x55d943, 0.2);
+              drawTrailLayer(13, 0x91f36a, 0.42);
+              drawTrailLayer(5, 0xd4ff9a, 0.68);
+              if (scene.depthManager?.apply) {
+                scene.depthManager.apply(trail, state.y, 'foreground');
+                scene.depthManager.apply(projectile, state.y, 'foreground');
+              }
             };
             scene.events.on('update', update);
             scene.events.once?.('shutdown', cleanup);

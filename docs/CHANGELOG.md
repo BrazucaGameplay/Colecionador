@@ -1,3 +1,10 @@
+## 2.39.96 — fazer a cauda de energia acompanhar as curvas de Sylvaria (15/12/2026)
+
+- Separado o núcleo visual do projétil de uma trilha dinâmica desenhada a partir das posições recentes do voo.
+- A trilha mantém o percurso anterior em camadas de brilho e acompanha as mudanças de direção, formando curvas visíveis em vez de uma cauda rígida que apenas gira com a imagem.
+- Preservados aquisição e perseguição de alvos, cinco impactos, dano, custo e recarga.
+- Versão PATCH: 2.39.95 → 2.39.96.
+
 ## 2.39.95 — evitar varreduras repetidas durante a perseguição de Sylvaria (15/12/2026)
 
 - Corrigida a reacquisição de alvos: quando o projétil fica sem alvo, agora faz uma única busca e encerra o voo se não houver inimigos válidos, em vez de varrer a lista duas vezes a cada frame durante até 8 segundos.
