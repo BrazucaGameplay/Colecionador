@@ -38,7 +38,6 @@ export const ISLAND_03_CONFIG = Object.freeze({
   treeTextureKeys: Object.freeze([]),
   spawnZones: Object.freeze([
     Object.freeze({
-      Object.freeze({
       id: 'orc-island-03',
       speciesId: 'orc',
       minLevel: 10,
