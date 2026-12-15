@@ -1,3 +1,10 @@
+## 2.39.99 — priorizar habilidade ativa no verso das cartas de waifu (15/12/2026)
+
+- Removido o bloco informativo de qualidade Plebeia, intimidade nível 1 e Poder da Habilidade 1 do verso das cartas no Bestiário.
+- Reordenado o conteúdo: habilidade ativa primeiro, com destaque visual próprio; passivas abaixo.
+- Mantidos os efeitos e valores de combate das habilidades e passivas, sem alterar catálogo, IDs ou instâncias.
+- Versão PATCH: 2.39.98 → 2.39.99.
+
 ## 2.39.98 — exibir valores-base completos das waifus no Bestiário (15/12/2026)
 
 - O verso das cartas de waifu no Bestiário passa a apresentar efeitos e valores-base derivados exclusivamente do catálogo, usando qualidade Plebeia, intimidade nível 1 e Poder da Habilidade 1.

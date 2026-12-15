@@ -289,9 +289,14 @@ export default class CardGallery {
         back.append(role);
       }
       back.append(node('p', 'html-game-ui__card-description', entry.description || 'Descrição ainda não cadastrada.'));
-      if (this.encyclopedia) {
-        back.append(node('span', 'html-game-ui__card-back-section-title', 'VALORES-BASE'));
-        back.append(node('span', 'html-game-ui__card-back-item', 'Qualidade Plebeia · Intimidade nível 1 · Poder da Habilidade 1'));
+      if (entry.activeAbility) {
+        const active = node('div', 'html-game-ui__card-back-active');
+        active.append(node('strong', 'html-game-ui__card-back-active-title', 'HABILIDADE ATIVA · ' + entry.activeAbility.name));
+        active.append(node('span', 'html-game-ui__card-back-active-description',
+          entry.activeAbility.flavorDescription || 'Descrição não cadastrada.'));
+        const baseValues = buildActiveAbilityDescription(entry.activeAbility);
+        if (baseValues) active.append(node('span', 'html-game-ui__card-back-active-value', baseValues));
+        back.append(active);
       }
       if (entry.passiveAbilities?.length) {
         back.append(node('span', 'html-game-ui__card-back-section-title', 'PASSIVAS'));
@@ -308,14 +313,6 @@ export default class CardGallery {
           passives.append(item);
         }
         back.append(passives);
-      }
-      if (entry.activeAbility) {
-        const active = node('div', 'html-game-ui__card-back-item');
-        active.append(node('strong', '', 'HABILIDADE ATIVA: ' + entry.activeAbility.name));
-        active.append(node('span', '', entry.activeAbility.flavorDescription || 'Descrição não cadastrada.'));
-        const baseValues = buildActiveAbilityDescription(entry.activeAbility);
-        if (baseValues) active.append(node('span', 'html-game-ui__card-back-value', baseValues));
-        back.append(active);
       }
       if (entry.skin) {
         const skin = node('div', 'html-game-ui__card-back-item');
