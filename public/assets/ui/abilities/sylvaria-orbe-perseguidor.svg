@@ -1,41 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="Flecha mágica verde de folhas">
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="Flecha vegetal verde em diagonal">
   <defs>
-    <linearGradient id="leafTrail" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#eaff9a"/>
-      <stop offset=".34" stop-color="#9bf52e"/>
-      <stop offset=".72" stop-color="#39bd26"/>
-      <stop offset="1" stop-color="#176d27"/>
+    <linearGradient id="shaft" x1="20" y1="108" x2="105" y2="23" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#287D27"/>
+      <stop offset=".48" stop-color="#9CF34A"/>
+      <stop offset="1" stop-color="#F0FFB0"/>
     </linearGradient>
-    <linearGradient id="arrowCore" x1="0" y1="0" x2="1" y2="0">
-      <stop stop-color="#a5ef38" stop-opacity="0"/>
-      <stop offset=".48" stop-color="#d8ff76"/>
-      <stop offset=".82" stop-color="#f4ffd1"/>
-      <stop offset="1" stop-color="#fff"/>
+    <linearGradient id="head" x1="78" y1="50" x2="112" y2="16" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#75D934"/>
+      <stop offset="1" stop-color="#F3FFB5"/>
     </linearGradient>
-    <radialGradient id="greenAura">
-      <stop stop-color="#b8ff36" stop-opacity=".62"/>
-      <stop offset=".58" stop-color="#55e52b" stop-opacity=".22"/>
-      <stop offset="1" stop-color="#30c51e" stop-opacity="0"/>
-    </radialGradient>
-    <filter id="glow" x="-40%" y="-60%" width="180%" height="220%">
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
       <feGaussianBlur stdDeviation="4" result="blur"/>
-      <feColorMatrix in="blur" type="matrix" values="0 0 0 0 .28 0 0 0 0 .95 0 0 0 0 .08 0 0 0 1 0" result="greenGlow"/>
-      <feMerge><feMergeNode in="greenGlow"/><feMergeNode in="SourceGraphic"/></feMerge>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
+    <radialGradient id="aura">
+      <stop stop-color="#A8FF4A" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#55D52B" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <ellipse cx="67" cy="64" rx="60" ry="48" fill="url(#greenAura)"/>
+  <circle cx="64" cy="64" r="58" fill="url(#aura)"/>
   <g filter="url(#glow)">
-    <path d="M7 72C23 53 37 42 55 43c13 1 21 9 33 9 8 0 15-6 25-12-7 13-16 21-28 24-18 5-31-4-44 1C28 69 18 77 7 88c8-16 18-26 31-32C26 59 17 66 7 72Z" fill="url(#leafTrail)" opacity=".9"/>
-    <path d="M8 57c18-15 31-25 45-22 12 2 19 11 31 12 10 1 18-5 28-13-8 13-17 22-30 24-17 3-27-8-41-5C28 55 18 62 8 70c5-6 10-10 16-14Z" fill="url(#leafTrail)" opacity=".76"/>
-    <path d="M14 78c16 5 28 9 40 5 14-5 22-17 35-18 9-1 16 4 26 10-12-3-19-2-26 2-13 8-21 21-39 22-15 1-25-8-36-21Z" fill="url(#leafTrail)" opacity=".8"/>
-    <path d="M20 65C47 64 69 64 93 64l24-17-9 17 9 17-24-17H20Z" fill="url(#arrowCore)" filter="url(#glow)"/>
-    <path d="M37 64c24-1 46-1 67 0" fill="none" stroke="#f6ffd5" stroke-width="2.4" stroke-linecap="round" opacity=".95"/>
-    <path d="M91 58 119 64 91 70 103 64Z" fill="#fff"/>
-    <path d="M34 48c-10-13-8-20 1-23 10 8 12 16 7 25-3 1-5 0-8-2Z" fill="#a7ed35" stroke="#e4ff91" stroke-width="1.5"/>
-    <path d="M49 85c-8 13-6 20 3 23 9-8 10-16 4-24-3-1-5 0-7 1Z" fill="#74d92d" stroke="#d5ff77" stroke-width="1.5"/>
-    <path d="M72 48c-3-9 0-14 7-15 7 7 7 13 1 18-3 0-5-1-8-3Z" fill="#b8f64b" opacity=".92"/>
+    <path d="M20 108 94 34" stroke="#4FCB35" stroke-width="13" stroke-linecap="round" opacity=".38"/>
+    <path d="M20 108 94 34" stroke="url(#shaft)" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M24 103 17 82 40 91 35 107Z" fill="#5FCB32" stroke="#C8FF83" stroke-width="1.5"/>
+    <path d="M31 96 10 91 19 115 37 108Z" fill="#91E844" stroke="#D9FF9B" stroke-width="1.5"/>
+    <path d="M39 88 35 67 57 79 49 94Z" fill="#72D63A" stroke="#D9FF9B" stroke-width="1.5"/>
+    <path d="M94 34 111 17 104 43 83 55Z" fill="url(#head)" stroke="#E8FFAA" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M94 34 83 55 73 45Z" fill="#A5EF4C" opacity=".9"/>
+    <path d="M27 101 92 36" stroke="#F2FFD0" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
   </g>
-  <g fill="#eaff9b">
-    <circle cx="18" cy="38" r="2.2"/><circle cx="27" cy="94" r="1.8"/><circle cx="73" cy="31" r="1.7"/><circle cx="82" cy="96" r="2"/><circle cx="105" cy="37" r="1.5"/>
+  <g fill="#E9FF9C">
+    <circle cx="51" cy="70" r="2.1"/>
+    <circle cx="67" cy="54" r="1.6"/>
+    <circle cx="82" cy="39" r="1.9"/>
   </g>
 </svg>

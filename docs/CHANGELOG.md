@@ -1,3 +1,9 @@
+## 2.39.92 — ampliar a Flecha Perseguidora e redesenhar seu ícone (15/12/2026)
+
+- Aumentada em 50% a dimensão visual do projétil no combate, de 192 × 48 para 288 × 72, sem alterar a lógica de perseguição ou dano.
+- Redesenhado o ícone SVG para comunicar claramente uma flecha vegetal, com haste, ponta e penas traseiras reconhecíveis.
+- Versão PATCH: 2.39.91 → 2.39.92.
+
 ## 2.39.91 — corrigir a trajetória perfurante da Flecha Perseguidora (15/12/2026)
 
 - A flecha agora atravessa cada inimigo atingido e procura o próximo alvo à frente, sem voltar para trás por causa da ordem da lista de entidades.

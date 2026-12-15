@@ -1,3 +1,9 @@
+## 2.39.92 — ampliar a Flecha Perseguidora e redesenhar seu ícone (15/12/2026)
+
+- A escala visual do projétil no combate foi ampliada de 192 × 48 para 288 × 72, mantendo a proporção, a trajetória e os impactos.
+- O ícone da habilidade foi redesenhado como uma flecha vegetal diagonal, com haste, ponta e penas traseiras claramente definidas, removendo a silhueta que lembrava um peixe.
+- Versão PATCH: 2.39.91 → 2.39.92.
+
 ## 2.39.91 — fazer a Flecha Perseguidora atravessar os inimigos (15/12/2026)
 
 - O projétil mantém o deslocamento ao cruzar o ponto de impacto, atravessa o alvo e seleciona o próximo inimigo que esteja à frente de sua trajetória.

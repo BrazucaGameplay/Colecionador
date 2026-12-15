@@ -140,7 +140,7 @@ export default class GameSystemsBootstrap {
             }
             if (!scene.events?.on || typeof getTargets !== 'function') return false;
             const projectile = scene.add.image(caster.x, caster.y - 18, 'sylvaria-homing-arrow')
-              .setDisplaySize(192, 48).setDepth(1200);
+              .setDisplaySize(288, 72).setDepth(1200);
             const velocity = Math.max(1, Number(speed) || 620);
             const visited = new Set();
             const initialDirection = Math.atan2(target.y - (caster.y - 18), target.x - caster.x);
