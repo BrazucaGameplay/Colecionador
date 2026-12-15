@@ -1,3 +1,8 @@
+## 2.39.77 — aprimorar descrições dos Bosses do catálogo (15/12/2026)
+
+- Reescritas as descrições enciclopédicas do Sentinela Caído, Guardião do Pântano, Guardião da Floresta e Gigante de Gelo Ancião, diferenciando suas identidades e refletindo os comportamentos já cadastrados.
+- Preservados habilidades, atributos, parâmetros de combate, assets e encontros.
+
 ## 2.39.76 — cadastrar descrições enciclopédicas das habilidades de Tharion (15/12/2026)
 
 - Adicionadas descrições narrativas em português às seis habilidades de Tharion, alinhadas aos alvos e efeitos definidos na ficha.

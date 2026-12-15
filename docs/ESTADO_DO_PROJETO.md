@@ -1,3 +1,12 @@
+## Aprimorar descrições enciclopédicas dos Bosses (2.39.77)
+
+- O Sentinela Caído agora é apresentado como antigo protetor da Caverna de Musgo, com o Impacto Sísmico e a Fúria refletidos em sua narrativa.
+- O Guardião do Pântano recebeu uma identidade ligada às águas turvas ao norte da Nova Ilha e ao Campo do Pântano.
+- O Guardião da Floresta passou a destacar a defesa da vegetação na clareira nordeste da Ilha do Bosque e a Emboscada de Raízes.
+- O Gigante de Gelo Ancião recebeu uma descrição compatível com sua presença colossal e seu combate corpo a corpo na Ilha Glacial.
+- Nenhum atributo, habilidade, efeito, balanceamento, asset ou encontro foi alterado.
+- Versão PATCH: 2.39.76 → 2.39.77.
+
 ## Integrar cartas do Lobo de Gelo e do Guardião da Floresta; corrigir Sylvaria (2.39.74)
 
 - A carta do Lobo de Gelo foi conectada à espécie existente `lobo-invernal`, mantendo seus atributos, comportamento, experiência e drops. O nome exibido no Bestiário é Lobo de Gelo; a descrição registra apenas sua agilidade e a investida já representada no conjunto de animações.

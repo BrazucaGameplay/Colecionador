@@ -11,7 +11,7 @@ const stats = Object.freeze({
 });
 export const GUARDIAO_DO_PANTANO_BOSS = Object.freeze({
   id: 'guardiao-do-pantano', category: 'boss', name: 'Guardião do Pântano', unique: true, speed: 200, attackRangeMeters: 20,
-  bestiary: Object.freeze({ name: 'Guardião do Pântano', description: 'Um antigo protetor dos pântanos que vigia as terras alagadas e repele invasores com orbes de energia e forças naturais.' , cardAsset: 'assets/cards/bosses/guardião_do_pantano.webp' }),
+  bestiary: Object.freeze({ name: 'Guardião do Pântano', description: 'Nas águas turvas ao norte da Nova Ilha, o Guardião do Pântano protege um território moldado pela umidade e pela energia ancestral. Ele mantém invasores à distância com projéteis de energia e transforma o terreno ao redor em um campo pantanoso que pune quem insiste em avançar.' , cardAsset: 'assets/cards/bosses/guardião_do_pantano.webp' }),
   stats, experience: 10000, collision: Object.freeze({ radius: 24 }), deathDurationMs: 650,
   behavior: Object.freeze({ kind: 'basic-ranged', attacks: Object.freeze(['green-orb']) }),
   basicAttack: Object.freeze({ id: 'green-orb', kind: 'green-orb', range: 1500, chargeMs: 850, projectileSpeed: 700 }),
