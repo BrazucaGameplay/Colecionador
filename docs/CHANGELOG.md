@@ -1,3 +1,9 @@
+## 2.39.86 — criar e integrar ícone do Orbe Perseguidor (15/12/2026)
+
+- Adicionado o ícone vetorial SVG da flecha verde de folhas, com fundo transparente e brilho verde-limão.
+- Vinculado o asset à habilidade Orbe Perseguidor de Sylvaria pelo catálogo; exibido no botão HTML da HUD existente.
+- Versão PATCH: 2.39.85 → 2.39.86.
+
 ## 2.39.85 — implementar o Orbe Perseguidor de Sylvaria (15/12/2026)
 
 - Substituída a Armadilha de Raízes por um projétil de energia natural renderizado no mundo Phaser, com perseguição contínua do alvo.

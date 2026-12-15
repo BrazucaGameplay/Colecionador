@@ -294,6 +294,7 @@ export const WAIFU_CATALOG = Object.freeze([
       name: 'Orbe Perseguidor',
       flavorDescription: 'Dispara um orbe de energia natural que persegue inimigos e causa cinco impactos consecutivos. Quando há menos de cinco inimigos disponíveis, os impactos restantes atingem novamente os alvos vivos.',
       kind: 'multi-target-projectile',
+      iconAsset: 'assets/ui/abilities/sylvaria-orbe-perseguidor.svg',
       cooldownMs: 10000,
       cost: Object.freeze({ energy: 25 }),
       targeting: Object.freeze({ type: 'current-target' }),

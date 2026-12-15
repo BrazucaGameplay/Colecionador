@@ -1,3 +1,9 @@
+## 2.39.86 — adicionar ícone SVG do Orbe Perseguidor (15/12/2026)
+
+- Criado o ícone vetorial da flecha verde com folhas e brilho, em SVG transparente, para o botão de habilidade da Sylvaria na HUD HTML.
+- O catálogo da habilidade aponta para o novo asset; a interface existente carrega o SVG pelo campo `iconAsset`.
+- Versão PATCH: 2.39.85 → 2.39.86.
+
 ## 2.39.85 — substituir a habilidade ativa de Sylvaria por projétil encadeado (15/12/2026)
 
 - A habilidade Armadilha de Raízes foi substituída pelo Orbe Perseguidor: projétil de energia natural controlado pelo Phaser, que persegue alvos em movimento e aplica cinco impactos de 180 de dano.
