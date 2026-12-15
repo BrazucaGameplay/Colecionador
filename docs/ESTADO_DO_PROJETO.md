@@ -1,3 +1,9 @@
+## Ajustar o raio da Lentidão de Raízes (2.39.70)
+
+- A área de lentidão da Emboscada de Raízes foi reduzida em 1/6: de 700 para aproximadamente 583,33 unidades.
+- O raio de lentidão permanece centrado na posição central da animação; o tamanho visual da animação e o raio do dano periódico permanecem em 700 unidades.
+- Versão PATCH: 2.39.69 → 2.39.70.
+
 ## Correção da lentidão de movimento (2.39.69)
 
 - Corrigido o status de lentidão para usar modificadores multiplicativos de velocidade no Player, sem atribuir diretamente à propriedade calculada `speed`.

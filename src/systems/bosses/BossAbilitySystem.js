@@ -174,7 +174,7 @@ export default class BossAbilitySystem {
     state.areaSprite?.destroy();
     state.areaTimer?.remove?.(false);
     state.areaSprite = this.scene.add.sprite(centerX, centerY, firstFrameKey)
-      .setDisplaySize(ability.radius * 2, ability.radius * 2).setDepth(1190).play(animationKey);
+      .setOrigin(0.5, 0.5).setDisplaySize(ability.radius * 2, ability.radius * 2).setDepth(1190).play(animationKey);
     state.areaActive = true;
     state.areaCenterX = centerX;
     state.areaCenterY = centerY;
@@ -207,7 +207,8 @@ export default class BossAbilitySystem {
     const statusId = 'root-vines-slow';
     const dx = this.player.x - state.areaCenterX;
     const dy = this.player.y - state.areaCenterY;
-    const inside = dx * dx + dy * dy <= ability.radius * ability.radius;
+    const slowRadius = Math.max(0, Number(ability.slowRadius) || ability.radius);
+    const inside = dx * dx + dy * dy <= slowRadius * slowRadius;
     const statuses = this.scene.statusSystem;
     if (!statuses) return;
     if (!inside) {

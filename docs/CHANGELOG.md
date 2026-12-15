@@ -1,3 +1,9 @@
+## 2.39.70 — reduzir e centralizar o raio da lentidão de raízes (15/12/2026)
+
+- Reduzido em 1/6 o raio de aplicação da Lentidão de Raízes: 700 → aproximadamente 583,33 unidades.
+- Centralizada explicitamente a origem do sprite da área; animação e dano periódico mantêm o raio de 700 unidades.
+- Versão PATCH: 2.39.69 → 2.39.70.
+
 ## 2.39.69 — corrigir os status de lentidão (15/12/2026)
 
 - O Player agrega modificadores multiplicativos de velocidade sem sobrescrever o getter `speed`.
