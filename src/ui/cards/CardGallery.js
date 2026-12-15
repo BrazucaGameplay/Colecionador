@@ -3,6 +3,8 @@ import { createWaifuCardArt } from '../../rendering/cards/WaifuCardLayers.js';
 import { getCardRarity } from '../../data/cards/classification.js';
 import { applyGridLayout } from '../layout/GridLayout.js';
 import { buildActiveAbilityDescription, buildPassiveAbilityDescription } from '../../data/waifus/DescriptionBuilder.js';
+import { scaleAbilityEffects, scaleLegacyAbilityValues } from '../../systems/abilities/AbilityScaling.js';
+import { scaleIntimacyEffect } from '../../systems/abilities/IntimacyScaling.js';
 
 const BASE = import.meta.env?.BASE_URL ?? '/';
 const asset = path => BASE + path;
@@ -38,13 +40,32 @@ function createMonsterCardArt(entry, imageClass, alt) {
   wrapper.append(image);
   return { node: wrapper, image, rarity };
 }
-function passiveValue(passive) {
-  const effect = passive?.effect;
-  if (!effect) return passive?.valueDescription || passive?.statusSummary || passive?.description || '';
-  const label = STAT_LABELS[effect.stat] || effect.stat;
-  const amount = Number(effect.value);
-  const suffix = effect.mode === 'percent' ? '%' : '';
-  return `${label} +${amount}${suffix}`;
+function currentActiveAbilityDescription(ability, qualityId, intimacyLevel) {
+  if (!ability) return '';
+  const scaled = scaleLegacyAbilityValues(ability, qualityId, intimacyLevel);
+  if (Array.isArray(ability.effects)) {
+    scaled.effects = scaleAbilityEffects(ability.effects, qualityId, intimacyLevel);
+  }
+  return buildActiveAbilityDescription(scaled);
+}
+
+function currentPassiveAbilityDescription(passive, qualityId, intimacyLevel) {
+  if (!passive) return '';
+  const scaled = { ...passive, combatEffect: undefined };
+  if (passive.effect) {
+    scaled.effect = scaleIntimacyEffect(
+      { ...passive.effect, type: 'modify-stat' }, qualityId, intimacyLevel
+    );
+  }
+  if (Array.isArray(passive.effects)) {
+    scaled.effects = scaleAbilityEffects(passive.effects, qualityId, intimacyLevel);
+  }
+  if (Array.isArray(passive.modifiers)) {
+    scaled.modifiers = passive.modifiers.map(effect =>
+      scaleIntimacyEffect(effect, qualityId, intimacyLevel)
+    );
+  }
+  return buildPassiveAbilityDescription(scaled);
 }
 
 /** Galeria visual compartilhada; catálogo e regras de domínio permanecem externos. */
@@ -294,8 +315,10 @@ export default class CardGallery {
         active.append(node('strong', 'html-game-ui__card-back-active-title', 'HABILIDADE ATIVA · ' + entry.activeAbility.name));
         active.append(node('span', 'html-game-ui__card-back-active-description',
           entry.activeAbility.flavorDescription || 'Descrição não cadastrada.'));
-        const baseValues = buildActiveAbilityDescription(entry.activeAbility);
-        if (baseValues) active.append(node('span', 'html-game-ui__card-back-active-value', baseValues));
+        const abilityValues = this.encyclopedia
+          ? buildActiveAbilityDescription(entry.activeAbility)
+          : currentActiveAbilityDescription(entry.activeAbility, entry.quality || 'D', entry.intimacyLevel || 1);
+        if (abilityValues) active.append(node('span', 'html-game-ui__card-back-active-value', abilityValues));
         back.append(active);
       }
       if (entry.passiveAbilities?.length) {
@@ -304,12 +327,12 @@ export default class CardGallery {
         for (const passive of entry.passiveAbilities) {
           const item = node('div', 'html-game-ui__card-back-item');
           item.append(node('strong', '', passive.name));
-          const description = this.encyclopedia
-            ? (passive.flavorDescription || passive.description || 'Descrição não cadastrada.')
-            : passiveValue(passive);
+          const description = passive.flavorDescription || passive.description || 'Descrição não cadastrada.';
           item.append(node('span', '', description));
-          const baseValue = this.encyclopedia ? buildPassiveAbilityDescription(passive) : '';
-          if (baseValue) item.append(node('span', 'html-game-ui__card-back-value', baseValue));
+          const currentValue = this.encyclopedia
+            ? buildPassiveAbilityDescription(passive)
+            : currentPassiveAbilityDescription(passive, entry.quality || 'D', entry.intimacyLevel || 1);
+          if (currentValue) item.append(node('span', 'html-game-ui__card-back-value', currentValue));
           passives.append(item);
         }
         back.append(passives);
