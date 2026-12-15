@@ -1,3 +1,8 @@
+## 2.39.83 — ampliar a esfera durante a conjuração (15/12/2026)
+
+- A esfera formada acima da cabeça do Guardião da Floresta passa a pulsar em escala 1,6×, mantendo o mesmo tamanho visual do projétil após o lançamento.
+- Versão PATCH: 2.39.82 → 2.39.83.
+
 ## 2.39.82 — escala e posição da esfera de energia do Guardião da Floresta (15/12/2026)
 
 - A esfera teleguiada passa a usar escala 1,6× após o lançamento, com colisão ajustada ao tamanho visual.

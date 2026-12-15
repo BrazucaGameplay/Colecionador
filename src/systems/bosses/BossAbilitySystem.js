@@ -147,7 +147,7 @@ export default class BossAbilitySystem {
     if (!state.orb?.active) return;
     state.orb.setRotation(now * 0.0025);
     const pulse = 1 + Math.sin(now * 0.014) * 0.1;
-    state.orb.setScale(pulse);
+    state.orb.setScale(PROJECTILE_SCALE * pulse);
     state.orb.setAlpha(0.88 + Math.sin(now * 0.02) * 0.12);
   }
   updateProjectiles(now, delta) {

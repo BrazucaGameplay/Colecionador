@@ -1,3 +1,8 @@
+## 2.39.83 — ampliar a esfera durante a conjuração (15/12/2026)
+
+- A esfera de energia acima da cabeça do Guardião da Floresta passa a usar escala 1,6× durante a preparação, com a pulsação preservada.
+- Versão PATCH: 2.39.82 → 2.39.83.
+
 ## 2.39.82 — ampliar e reposicionar a esfera de energia do Guardião da Floresta (15/12/2026)
 
 - A esfera que persegue o jogador recebe escala visual 1,6× e raio de colisão proporcional ao novo tamanho.
