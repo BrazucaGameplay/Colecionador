@@ -1,3 +1,10 @@
+## 2.39.87 — substituir o orbe de Sylvaria por flecha teleguiada (15/12/2026)
+
+- Substituída a esfera verde do projétil encadeado por uma flecha vegetal com haste luminosa, ponta definida e penas traseiras.
+- A orientação visual acompanha a trajetória até cada alvo; os cinco impactos e a seleção sequencial de inimigos foram preservados.
+- Renomeada a habilidade exibida para Flecha Perseguidora.
+- Versão PATCH: 2.39.86 → 2.39.87.
+
 ## 2.39.86 — criar e integrar ícone do Orbe Perseguidor (15/12/2026)
 
 - Adicionado o ícone vetorial SVG da flecha verde de folhas, com fundo transparente e brilho verde-limão.

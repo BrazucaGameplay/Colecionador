@@ -1,3 +1,10 @@
+## 2.39.87 — corrigir o projétil de Sylvaria para flecha (15/12/2026)
+
+- O projétil encadeado deixa de ser desenhado como esfera: agora tem haste, ponta e penas traseiras, com acabamento de energia vegetal.
+- A flecha gira para acompanhar a direção real de perseguição do alvo, mantendo a busca sequencial e os cinco impactos.
+- Nome e descrições da habilidade foram ajustados para Flecha Perseguidora.
+- Versão PATCH: 2.39.86 → 2.39.87.
+
 ## 2.39.86 — adicionar ícone SVG do Orbe Perseguidor (15/12/2026)
 
 - Criado o ícone vetorial da flecha verde com folhas e brilho, em SVG transparente, para o botão de habilidade da Sylvaria na HUD HTML.

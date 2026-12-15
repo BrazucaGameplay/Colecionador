@@ -140,14 +140,14 @@ export default class GameSystemsBootstrap {
             }
             if (!scene.events?.on || typeof getTargets !== 'function') return false;
             const projectile = scene.add.container(caster.x, caster.y - 18).setDepth(1200);
-            const outer = scene.add.circle(0, 0, 19, 0x1c7b35, 0.48).setStrokeStyle(4, 0x8cff74, 0.95);
-            const middle = scene.add.circle(0, 0, 13, 0x42dc55, 0.92).setStrokeStyle(2, 0xc8ff9c, 1);
-            const core = scene.add.circle(0, 0, 7, 0xe2ffd0, 1);
-            projectile.add([outer, middle, core]);
-            for (let index = 0; index < 6; index += 1) {
-              const angle = Math.PI * 2 * index / 6;
-              projectile.add(scene.add.circle(Math.cos(angle) * 23, Math.sin(angle) * 23, index % 2 ? 3 : 4, 0xbaff91, 0.95));
-            }
+            const shaftGlow = scene.add.rectangle(-5, 0, 48, 10, 0x65e52d, 0.3);
+            const shaft = scene.add.rectangle(-6, 0, 43, 4, 0xe3ffad, 1);
+            const arrowHeadGlow = scene.add.triangle(18, 0, -10, -15, -10, 15, 17, 0, 0x55df2c, 0.55);
+            const arrowHead = scene.add.triangle(20, 0, -10, -11, -10, 11, 14, 0, 0xd9ff8a, 1);
+            const upperFletching = scene.add.triangle(-25, -3, -2, 0, -13, -10, -10, 2, 0x74df36, 1);
+            const lowerFletching = scene.add.triangle(-25, 3, -2, 0, -13, 10, -10, -2, 0x4bbd2b, 1);
+            const leafDetail = scene.add.triangle(-7, -1, -2, 0, -8, -6, -13, 0, 0xf1ffd0, 0.95);
+            projectile.add([shaftGlow, shaft, arrowHeadGlow, arrowHead, upperFletching, lowerFletching, leafDetail]);
             const velocity = Math.max(1, Number(speed) || 620);
             const visited = new Set();
             const state = { x: caster.x, y: caster.y - 18, target, hits: 0, destroyed: false };
@@ -194,7 +194,9 @@ export default class GameSystemsBootstrap {
                 state.x += dx / distance * travel; state.y += dy / distance * travel;
                 projectile.setPosition(state.x, state.y);
               }
-              projectile.setRotation((scene.time?.now || 0) * 0.004);
+              const aimX = state.target.x - state.x;
+              const aimY = state.target.y - state.y;
+              if (Math.hypot(aimX, aimY) > 0.001) projectile.setRotation(Math.atan2(aimY, aimX));
               if (scene.depthManager?.apply) scene.depthManager.apply(projectile, state.y, 'foreground');
             };
             scene.events.on('update', update);
