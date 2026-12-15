@@ -1,3 +1,10 @@
+## 2.39.97 — aumentar levemente a escala do projétil de Sylvaria (15/12/2026)
+
+- Aumentado o núcleo visual do projétil de 132 × 33 para 150 × 38, mantendo sua proporção e origem.
+- Ampliadas proporcionalmente as três camadas da trilha curva para preservar a leitura visual do efeito.
+- Mantidos movimento, perseguição, colisões e parâmetros de combate.
+- Versão PATCH: 2.39.96 → 2.39.97.
+
 ## 2.39.96 — fazer a cauda de energia acompanhar as curvas de Sylvaria (15/12/2026)
 
 - Separado o núcleo visual do projétil de uma trilha dinâmica desenhada a partir das posições recentes do voo.

@@ -141,7 +141,7 @@ export default class GameSystemsBootstrap {
             if (!scene.events?.on || typeof getTargets !== 'function') return false;
             const trail = scene.add.graphics().setDepth(1199);
             const projectile = scene.add.image(caster.x, caster.y - 18, 'sylvaria-homing-arrow')
-              .setOrigin(0.88, 0.5).setDisplaySize(132, 33).setDepth(1200);
+              .setOrigin(0.88, 0.5).setDisplaySize(150, 38).setDepth(1200);
             const trailHistory = Array.from({ length: 18 }, () => ({ x: caster.x, y: caster.y - 18 }));
             const velocity = Math.max(1, Number(speed) || 620);
             const acquisitionRadius = 1200;
@@ -246,9 +246,9 @@ export default class GameSystemsBootstrap {
                 }
                 trail.strokePath();
               };
-              drawTrailLayer(24, 0x55d943, 0.2);
-              drawTrailLayer(13, 0x91f36a, 0.42);
-              drawTrailLayer(5, 0xd4ff9a, 0.68);
+              drawTrailLayer(28, 0x55d943, 0.2);
+              drawTrailLayer(15, 0x91f36a, 0.42);
+              drawTrailLayer(6, 0xd4ff9a, 0.68);
               if (scene.depthManager?.apply) {
                 scene.depthManager.apply(trail, state.y, 'foreground');
                 scene.depthManager.apply(projectile, state.y, 'foreground');
