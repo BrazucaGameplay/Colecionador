@@ -37,7 +37,8 @@ for (const [state, frames] of [['run', 8], ['combat', 16]]) {
   }
 }
 const swampSkillFrames = ["004","005","006","007","008","012","014","015","016","017","020","021","022","023","025","027","028","030","031"];
-async function validateGuardianAssets(guardian, label, { requireCard = false } = {}) {
+const forestSkillFrames = ["001","002","003","004","005","006","007","008","009","010","011","012"];
+async function validateGuardianAssets(guardian, label, frames, { requireCard = false } = {}) {
   if (requireCard) {
     const cardPath = base + guardian.bestiary.cardAsset;
     const card = await readFile(cardPath);
@@ -62,7 +63,7 @@ async function validateGuardianAssets(guardian, label, { requireCard = false } =
     }
   }
   let frameSize = null;
-  for (const frame of swampSkillFrames) {
+  for (const frame of frames) {
     const path = base + guardian.abilities[0].animation.path + 'frame_' + frame + '.png';
     const info = pngInfo(await readFile(path), path);
     if (!frameSize) frameSize = info;
@@ -70,10 +71,10 @@ async function validateGuardianAssets(guardian, label, { requireCard = false } =
       throw new Error('Os quadros da habilidade do ' + label + ' precisam manter dimensões consistentes: ' + path);
     }
   }
-  if (swampSkillFrames.length !== 19) throw new Error('A habilidade do ' + label + ' deve conter os 19 quadros enviados.');
+  if (!frames.length) throw new Error('A habilidade do ' + label + ' precisa referenciar ao menos um quadro.');
 }
-await validateGuardianAssets(GUARDIAO_DO_PANTANO_BOSS, 'Guardião do Pântano', { requireCard: true });
-await validateGuardianAssets(GUARDIAO_DA_FLORESTA_BOSS, 'Guardião da Floresta');
+await validateGuardianAssets(GUARDIAO_DO_PANTANO_BOSS, 'Guardião do Pântano', swampSkillFrames, { requireCard: true });
+await validateGuardianAssets(GUARDIAO_DA_FLORESTA_BOSS, 'Guardião da Floresta', forestSkillFrames);
 
 const iceGiant = GIGANTE_DE_GELO_ANCIAO_BOSS;
 const iceGiantCardPath = base + iceGiant.bestiary.cardAsset;

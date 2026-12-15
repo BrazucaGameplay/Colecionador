@@ -19,8 +19,8 @@ export const GUARDIAO_DA_FLORESTA_BOSS = Object.freeze({
     animation: Object.freeze({
       key: 'boss-guardiao-da-floresta-field',
       animationKey: 'boss-guardiao-da-floresta-swamp-field',
-      path: 'assets/bosses/guardiao-da-floresta/skills/habilidade-01/',
-      frames: Object.freeze(["004","005","006","007","008","012","014","015","016","017","020","021","022","023","025","027","028","030","031"]),
+      path: 'assets/bosses/guardiao-da-floresta/skills/habilidade-02/',
+      frames: Object.freeze(["001","002","003","004","005","006","007","008","009","010","011","012"]),
       frameRate: 12
     })
   })]),

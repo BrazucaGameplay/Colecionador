@@ -1,3 +1,11 @@
+## 2.39.66 — substituir a animação do Guardião da Floresta por raízes e vinhas (15/12/2026)
+
+- Alterado o catálogo do Guardião da Floresta para carregar os 12 quadros sequenciais de `skills/habilidade-02/`.
+- Atualizado o validador de Bosses para conferir separadamente os 19 quadros do Guardião do Pântano e os 12 quadros do Guardião da Floresta.
+- Removidos os 19 quadros e o README obsoleto de `skills/habilidade-01/` do Guardião da Floresta. A animação independente do Guardião do Pântano foi preservada.
+- Documentada a nova animação e sincronizada a versão do projeto.
+- Versão PATCH: 2.39.65 → 2.39.66.
+
 ## 2.39.65 — cadastrar o Guardião da Floresta na Ilha do Bosque (15/12/2026)
 
 - Renomeada a identidade técnica do Guardião do Pântano para `guardiao-do-pantano`, preservando seu encontro na Ilha 3 e seus dados de combate.

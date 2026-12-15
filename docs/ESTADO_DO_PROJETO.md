@@ -1,11 +1,11 @@
-## Guardião do Pântano e Guardião da Floresta (2.39.65)
+## Guardião do Pântano e Guardião da Floresta (2.39.66)
 
 - Corrigida a identidade técnica do Guardião do Pântano para `guardiao-do-pantano`, preservando sua definição, carta, atributos, ataques, habilidade e encontro da Ilha 3.
 - Cadastrado o Guardião da Floresta como Boss independente (`guardiao-da-floresta`) na Ilha do Bosque (Ilha 6), com os mesmos atributos, comportamento, ataque básico, habilidade e parâmetros de encontro do Guardião do Pântano; nome e descrição do Bestiário próprios.
-- Separadas as pastas de assets em `public/assets/bosses/guardiao-do-pantano/` e `public/assets/bosses/guardiao-da-floresta/`. Repouso, corrida, combate e os 19 quadros da habilidade de área existem em ambos os diretórios, com chaves e caminhos independentes e bytes preservados.
-- A habilidade de área passou a carregar sua animação a partir da definição de cada Boss, permitindo que cada um use sua própria cópia dos quadros.
+- Separadas as pastas de assets em `public/assets/bosses/guardiao-do-pantano/` e `public/assets/bosses/guardiao-da-floresta/`. Repouso, corrida e combate permanecem independentes; o Guardião do Pântano mantém os 19 quadros da animação antiga, enquanto o Guardião da Floresta passa a usar 12 quadros sequenciais de raízes e vinhas em `skills/habilidade-02/`.
+- A habilidade de área carrega a animação declarada na definição de cada Boss. A animação antiga exclusiva do Guardião da Floresta foi removida após a troca; a cópia do Guardião do Pântano foi preservada.
 - O Guardião da Floresta nasce na clareira nordeste, em (3400, 1100), nível mínimo 20, com respawn de 10 segundos e limite de uma instância viva. Sua carta própria ainda não foi cadastrada.
-- Versão PATCH: 2.39.64 → 2.39.65.
+- Versão PATCH: 2.39.65 → 2.39.66.
 
 ## Ilha do Bosque (2.39.64)
 

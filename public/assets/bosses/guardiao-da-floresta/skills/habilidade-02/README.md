@@ -1,7 +1,8 @@
 # Habilidade 02 — Guardião da Floresta
 
-Envie nesta pasta o arquivo original da animação da segunda habilidade do Boss.
+Animação de raízes e vinhas usada pelo Guardião da Floresta na habilidade Campo do Pântano.
 
-- Preserve o arquivo original; não recorte, redimensione ou recomprima.
-- Ainda não há formato, dimensões, quantidade de quadros ou direções definidos para esta habilidade. Esses dados serão identificados ao inspecionar a animação.
-- Esta pasta é apenas para receber o asset. A habilidade ainda não está cadastrada nem ativa no jogo.
+- 12 quadros PNG sequenciais: `frame_001.png` a `frame_012.png`.
+- Quadros originais enviados pelo autor, preservando resolução e transparência.
+- Paleta predominantemente de madeira marrom, com mistura verde-oliva nos quadros centrais.
+- A animação é carregada pelo catálogo do Boss e validada pelo prebuild.
