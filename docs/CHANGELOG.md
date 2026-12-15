@@ -1,3 +1,10 @@
+## 2.39.68 — aplicar lentidão na área da Emboscada de Raízes (15/12/2026)
+
+- Criado o status de controle `root-vines-slow`, com redução de 50% na velocidade de movimento.
+- A lentidão é aplicada enquanto o jogador permanece dentro do raio da Emboscada de Raízes e removida ao sair da área ou quando a habilidade termina.
+- A velocidade original do jogador é restaurada ao remover ou expirar o status.
+- Versão PATCH: 2.39.67 → 2.39.68.
+
 ## 2.39.67 — fixar a Emboscada de Raízes na posição do jogador (15/12/2026)
 
 - Renomeada a habilidade do Guardião da Floresta para **Emboscada de Raízes**, com descrição correspondente no catálogo/Bestiário.

@@ -78,6 +78,17 @@ export default class GameSystemsBootstrap {
           },
           onExpire: restoreSlowedSpeed,
           onRemove: restoreSlowedSpeed
+        },
+        'root-vines-slow': {
+          control: true,
+          onApply: (entity, status) => {
+            const multiplier = Number(status.metadata?.speedMultiplier);
+            if (!Number.isFinite(entity.speed) || !Number.isFinite(multiplier) || multiplier <= 0) return;
+            status.originalSpeed = entity.speed;
+            entity.speed *= multiplier;
+          },
+          onExpire: restoreSlowedSpeed,
+          onRemove: restoreSlowedSpeed
         }
       }
     });
