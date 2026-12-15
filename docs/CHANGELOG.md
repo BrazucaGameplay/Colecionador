@@ -1,3 +1,8 @@
+## 2.39.110 — corrigir leitura dos atributos passivos e ajuste em telas baixas (15/12/2026)
+
+- A leitura das passivas agora reconhece também os efeitos de atributo cadastrados sem o campo explícito `type`, aplicando a escala de qualidade e intimidade.
+- O espaço das cartas e o painel de status mantêm posições separadas também em viewports com pouca altura.
+
 ## 2.39.109 — exibir passivas das waifus equipadas no Perfil (15/12/2026)
 
 - Cartas equipadas foram reposicionadas na parte superior do painel e o botão individual de detalhes foi substituído por uma área permanente abaixo delas.

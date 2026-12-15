@@ -275,8 +275,11 @@
 }
 @media (max-height: 700px) {
   .html-game-ui__waifu-equip-slots {
-    top: 29%;
-    bottom: 23%;
+    top: 22%;
+    bottom: 43%;
+  }
+  .html-game-ui__waifu-equip-details {
+    inset-block: 59% 14%;
   }
 }
 

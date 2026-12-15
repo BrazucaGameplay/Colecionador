@@ -1,3 +1,8 @@
+## 2.39.110 — compatibilidade dos status passivos e telas baixas
+
+- Efeitos de atributos cadastrados diretamente em `passive.effect` são exibidos com os valores escalados por qualidade e intimidade.
+- O layout responsivo reserva a área inferior para os status das passivas em viewports de pouca altura.
+
 ## 2.39.109 — passivas das cartas equipadas no Perfil
 
 - O equipamento mantém as três cartas na parte superior e apresenta abaixo delas os valores efetivos das passivas de cada instância equipada.

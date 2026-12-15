@@ -1148,8 +1148,9 @@ export default class HtmlPanel {
       for (const passive of passives) {
         const values = [];
         const addStat = effect => {
-          if (!effect || effect.type !== 'modify-stat' || !effect.stat || !Number.isFinite(effect.value)) return;
-          const scaled = getIntimacyEffectValue(effect, qualityId, intimacyLevel);
+          if (!effect?.stat || !Number.isFinite(effect.value)) return;
+          const scaledEffect = { ...effect, type: 'modify-stat' };
+          const scaled = getIntimacyEffectValue(scaledEffect, qualityId, intimacyLevel);
           values.push((statLabels[effect.stat] || effect.stat) + ' ' +
             formatSigned(scaled?.total ?? effect.value) + (effect.mode === 'percent' ? '%' : ''));
         };
