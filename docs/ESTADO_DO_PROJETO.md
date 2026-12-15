@@ -1,3 +1,9 @@
+## 2.39.89 — substituir a flecha geométrica pelo efeito de energia da referência 5 (15/12/2026)
+
+- O projétil de Sylvaria passa a usar um SVG vetorial de energia vegetal, com fitas entrelaçadas, núcleo luminoso, transparência e brilho suave, inspirado na quinta referência visual escolhida.
+- A textura é carregada no preload e validada pelo prebuild; a perseguição, orientação, escala visual aproximada de 3× e cinco impactos permanecem no runtime existente.
+- Versão PATCH: 2.39.88 → 2.39.89.
+
 ## 2.39.88 — ampliar a escala da Flecha Perseguidora (15/12/2026)
 
 - A flecha teleguiada de Sylvaria passa a ser renderizada em escala 3×, mantendo a perseguição, orientação e os cinco impactos.

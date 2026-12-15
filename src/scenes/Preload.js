@@ -8,6 +8,7 @@ import { DEFAULT_CHARACTER_SKIN } from '../data/characters/CharacterSkinCatalog.
 import { BOSS_DEFINITIONS } from '../data/bosses/index.js';
 
 const WORLD_ASSETS=[
+ ['sylvaria-homing-arrow','assets/effects/waifus/sylvaria/flecha-perseguidora.svg'],
  ['ocean-pattern','assets/world/terrain/ocean-pattern-seamless-512.webp'],
  ['ui-button-menu','assets/ui/buttons/botao_menu_400x100_transparente.webp'],
  ['ui-hud-status','assets/ui/hud/moldura_hp_energia_sem_barras_600px.webp']

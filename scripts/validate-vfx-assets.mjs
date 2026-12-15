@@ -71,3 +71,12 @@ if (dianaSheetInfo.width !== 768 || dianaSheetInfo.height !== 768 || !dianaSheet
   throw new Error('Spritesheet da Diana deve ser WebP 768 × 768 com canal alfa: ' + dianaSheetPath);
 }
 console.log('Spritesheet do Golpe Esmagador válido (WebP 768 × 768, 16 quadros de 192 × 192 e canal alfa).');
+
+const sylvariaArrowPath = 'public/assets/effects/waifus/sylvaria/flecha-perseguidora.svg';
+const sylvariaArrow = await readFile(sylvariaArrowPath, 'utf8');
+if (!/^<svg\\s/.test(sylvariaArrow) || !/viewBox="0 0 480 120"/.test(sylvariaArrow) ||
+    !/id="softGlow"/.test(sylvariaArrow) || !/id="tightGlow"/.test(sylvariaArrow) ||
+    !sylvariaArrow.includes('fill="url(#core)"')) {
+  throw new Error('Asset SVG da Flecha Perseguidora inválido ou sem composição de energia: ' + sylvariaArrowPath);
+}
+console.log('Asset SVG da Flecha Perseguidora válido (480 × 120, transparência e filtros de brilho).');

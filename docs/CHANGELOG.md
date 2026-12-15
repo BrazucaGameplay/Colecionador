@@ -1,3 +1,9 @@
+## 2.39.89 — aplicar o visual de energia da referência 5 à Flecha Perseguidora (15/12/2026)
+
+- Substituída a seta geométrica por uma composição SVG orgânica com rastros verdes entrelaçados, núcleo luminoso e filtros de brilho, usando a quinta referência aprovada.
+- Integrada ao preload do jogo e ao validador de VFX; preservados o direcionamento, a escala de 3×, a perseguição e os cinco impactos.
+- Versão PATCH: 2.39.88 → 2.39.89.
+
 ## 2.39.88 — ampliar a escala da Flecha Perseguidora (15/12/2026)
 
 - Aumentada para 3× a escala visual do projétil de Sylvaria, sem alterar velocidade, seleção de alvos ou dano.
