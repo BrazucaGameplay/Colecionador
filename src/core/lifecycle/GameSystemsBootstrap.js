@@ -166,7 +166,10 @@ export default class GameSystemsBootstrap {
             const chooseNextTarget = () => {
               let nearestUnvisited = null, nearestAny = null;
               let nearestUnvisitedDistance = acquisitionRadiusSquared, nearestAnyDistance = acquisitionRadiusSquared;
-              for (const entity of getTargets() || []) {
+              const candidates = getTargets();
+              if (!Array.isArray(candidates)) return null;
+              for (let index = 0; index < candidates.length; index++) {
+                const entity = candidates[index];
                 if (!entity?.alive || entity === caster) continue;
                 const dx = entity.x - state.x, dy = entity.y - state.y;
                 const distanceSquared = dx * dx + dy * dy;
@@ -193,17 +196,14 @@ export default class GameSystemsBootstrap {
               if (!state.target?.alive ||
                   (state.target.x - state.x) ** 2 + (state.target.y - state.y) ** 2 > acquisitionRadiusSquared) {
                 state.target = chooseNextTarget();
+                if (!state.target) { cleanup(); return; }
               }
 
-              if (state.target) {
-                const desiredAngle = Math.atan2(state.target.y - state.y, state.target.x - state.x);
-                let angleDelta = (desiredAngle - state.direction + Math.PI * 3) % (Math.PI * 2) - Math.PI;
-                const maxTurn = turnRate * seconds;
-                angleDelta = Phaser.Math.Clamp(angleDelta, -maxTurn, maxTurn);
-                state.direction += angleDelta;
-              } else {
-                state.target = chooseNextTarget();
-              }
+              const desiredAngle = Math.atan2(state.target.y - state.y, state.target.x - state.x);
+              let angleDelta = (desiredAngle - state.direction + Math.PI * 3) % (Math.PI * 2) - Math.PI;
+              const maxTurn = turnRate * seconds;
+              angleDelta = Math.max(-maxTurn, Math.min(maxTurn, angleDelta));
+              state.direction += angleDelta;
 
               const directionX = Math.cos(state.direction), directionY = Math.sin(state.direction);
               const travel = velocity * seconds;
@@ -211,21 +211,21 @@ export default class GameSystemsBootstrap {
               state.x += directionX * travel;
               state.y += directionY * travel;
 
-              if (state.target?.alive) {
-                const dx = state.target.x - previousX, dy = state.target.y - previousY;
-                const projection = Phaser.Math.Clamp((dx * directionX + dy * directionY) / Math.max(1, travel), 0, 1);
-                const closestX = previousX + directionX * travel * projection;
-                const closestY = previousY + directionY * travel * projection;
-                if (Math.hypot(state.target.x - closestX, state.target.y - closestY) <= 28 + travel * 0.08) {
-                  const hitTarget = state.target;
-                  impact(hitTarget.x, hitTarget.y);
-                  visited.add(hitTarget);
-                  state.hits += 1;
-                  onHit?.(hitTarget);
-                  state.x = hitTarget.x + directionX * 30;
-                  state.y = hitTarget.y + directionY * 30;
-                  state.target = chooseNextTarget();
-                }
+              const dx = state.target.x - previousX, dy = state.target.y - previousY;
+              const projection = Math.max(0, Math.min(1, (dx * directionX + dy * directionY) / Math.max(1, travel)));
+              const closestX = previousX + directionX * travel * projection;
+              const closestY = previousY + directionY * travel * projection;
+              if (Math.hypot(state.target.x - closestX, state.target.y - closestY) <= 28 + travel * 0.08) {
+                const hitTarget = state.target;
+                impact(hitTarget.x, hitTarget.y);
+                visited.add(hitTarget);
+                state.hits += 1;
+                onHit?.(hitTarget);
+                state.x = hitTarget.x + directionX * 30;
+                state.y = hitTarget.y + directionY * 30;
+                if (state.hits >= totalHits) { cleanup(); return; }
+                state.target = chooseNextTarget();
+                if (!state.target) { cleanup(); return; }
               }
 
               projectile.setPosition(state.x, state.y).setRotation(state.direction);

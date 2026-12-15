@@ -1,3 +1,11 @@
+## 2.39.95 — evitar varreduras repetidas durante a perseguição de Sylvaria (15/12/2026)
+
+- Corrigida a reacquisição de alvos: quando o projétil fica sem alvo, agora faz uma única busca e encerra o voo se não houver inimigos válidos, em vez de varrer a lista duas vezes a cada frame durante até 8 segundos.
+- A busca por novos alvos continua ocorrendo após cada impacto ou quando o alvo atual deixa de ser válido; a perseguição curva e o raio de 1.200 unidades foram preservados.
+- Corrigido o cálculo de projeção do segmento percorrido para usar a distância do passo, mantendo a verificação de impacto proporcional à velocidade.
+- Mantidos cinco impactos máximos, dano, pipeline, custo e recarga.
+- Versão PATCH: 2.39.94 → 2.39.95.
+
 ## 2.39.94 — ampliar a busca e permitir curvas no projétil de Sylvaria (15/12/2026)
 
 - A aquisição de alvos agora considera inimigos vivos em um raio de 1.200 unidades ao redor do projétil, sem exigir que estejam à frente da trajetória.
