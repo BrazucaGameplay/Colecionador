@@ -1,3 +1,10 @@
+## 2.39.103 — calibrar ataque, defesa e velocidade de ataque por intimidade
+
+- Por nível acima do nível 1: ataque +3; defesa +3; velocidade de ataque +0,1 ponto percentual.
+- A velocidade de ataque é um multiplicador percentual do status-base do jogador. As passivas das até três cartas equipadas são somadas; o nível de intimidade é consultado individualmente por `instanceId`.
+- A intimidade continua exigindo 100 EXP por nível, recebida somente por presentes consumidos (Rosa: 1 EXP; Colar de Diamantes: 10 EXP). Nenhum bônus é gravado nos atributos permanentes.
+- Demais coeficientes de intimidade permanecem inalterados.
+
 ## 2.39.102 — reforçar atributos ganhos por intimidade
 
 - Os bônus por nível acima do nível 1 agora são: ataque +1,5; defesa +1,5; penetração +1,5; velocidade de ataque +1,5; velocidade de movimento +1; vida máxima +15; energia máxima +3; regeneração de vida +0,3; regeneração de energia +0,3; tenacidade +1; Poder da Habilidade +0,1.

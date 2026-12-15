@@ -1,3 +1,10 @@
+## 2.39.103 — reforçar ataque e defesa e restringir velocidade de ataque por intimidade (15/12/2026)
+
+- Ataque e defesa das passivas crescem +3 por nível de intimidade acima do nível 1.
+- Velocidade de ataque cresce somente +0,1 ponto percentual por nível; o bônus é aditivo ao percentual da passiva e aplicado após agregação das cartas equipadas.
+- Atualizados o painel de progressão e a documentação de integração.
+- Versão PATCH: 2.39.102 → 2.39.103.
+
 ## 2.39.102 — fortalecer o crescimento de atributos por intimidade (15/12/2026)
 
 - Aumentados os ganhos por nível de intimidade para ataque, defesa, penetração, velocidade de ataque e movimento, vida e energia máximas, regenerações, tenacidade e Poder da Habilidade.

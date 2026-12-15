@@ -22,7 +22,7 @@ Todas as habilidades ativas e passivas usam a configuração central em `src/sys
 
 - **Dano:** +5% do valor-base por nível acima do nível 1. Abrange dano direto, em área, por projétil e dano contínuo; no dano contínuo, o crescimento é aplicado ao valor de cada tique.
 - **Cura:** +5% do valor-base por nível, tanto instantânea quanto contínua.
-- **Atributos:** incrementos por status: ataque +0,5; defesa +0,5; penetração +0,5; velocidade de ataque +1 ponto percentual; velocidade de movimento +0,5 ponto percentual; vida máxima +5; energia máxima +1; regeneração de vida +0,1; regeneração de energia +0,1; tenacidade +0,5. Ganho de energia por ativação aumenta +0,1 por nível.
+- **Atributos:** incrementos por status: ataque +3; defesa +3; penetração +1,5; velocidade de ataque +0,1 ponto percentual; velocidade de movimento +1 ponto; vida máxima +15; energia máxima +3; regeneração de vida +0,3; regeneração de energia +0,3; tenacidade +1; Poder da Habilidade +0,1. Ganho de energia por ativação aumenta +0,3 por nível; conversão de dano em energia aumenta +1 ponto percentual por nível.
 - **Controle:** duração de atordoamento, lentidão e estados aplicados aumenta +2% da duração-base por nível.
 - **Proteção:** redução de dano recebido aumenta +5% do valor-base por nível.
 - O nível 1 mantém os valores originais. A qualidade multiplica somente o valor-base; os acréscimos de intimidade são iguais entre cartas e independentes da qualidade.
