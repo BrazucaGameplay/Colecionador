@@ -1,3 +1,9 @@
+## 2.39.81 — finalizar colisão e limpeza do projétil teleguiado (15/12/2026)
+
+- Corrigida a detecção de impacto para considerar o deslocamento do projétil no passo atual da simulação, evitando atravessar o jogador entre atualizações.
+- Projéteis e esferas em conjuração são removidos imediatamente quando o jogador morre; o dano continua restrito à colisão confirmada.
+- Versão PATCH: 2.39.80 → 2.39.81.
+
 ## 2.39.80 — substituir o ataque básico do Guardião da Floresta por projétil teleguiado (15/12/2026)
 
 - O ataque básico do Guardião da Floresta agora conjura uma esfera de energia natural que se desloca continuamente em direção à posição atual do jogador.

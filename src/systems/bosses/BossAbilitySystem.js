@@ -12,6 +12,7 @@ export default class BossAbilitySystem {
   }
   update(now, delta = 1000 / 60) {
     if (this.destroyed) return;
+    if (!this.player?.alive) { this.cancelProjectiles(); return; }
     for (const entry of this.manager.entries.values()) {
       const boss = entry.entity;
       if (!boss.alive) continue;
@@ -159,24 +160,22 @@ export default class BossAbilitySystem {
       const dy = this.player.y - projectile.y;
       const distance = Math.hypot(dx, dy);
       const hitRadius = PROJECTILE_RADIUS + PLAYER_COLLISION_RADIUS;
-      if (distance <= hitRadius || distance <= projectile.speed * seconds) {
-        if (distance <= projectile.speed * seconds + hitRadius) {
-          projectile.x = this.player.x;
-          projectile.y = this.player.y;
-          projectile.sprite?.setPosition(projectile.x, projectile.y);
-          this.impactEnergyOrb(projectile.x, projectile.y);
-          this.effectRuntime?.applyDamage({
-            source: projectile.source,
-            target: this.player,
-            amount: Math.max(1, Number(projectile.source.stats?.attack) || 1),
-            penetration: projectile.source.stats?.penetration || 0,
-            now,
-            damageType: 'basic-attack',
-            apply: (amount, penetration) => this.player.takeDamage(amount, now, penetration)
-          });
-          this.destroyProjectile(state);
-          continue;
-        }
+      if (distance <= hitRadius + projectile.speed * seconds) {
+        projectile.x = this.player.x;
+        projectile.y = this.player.y;
+        projectile.sprite?.setPosition(projectile.x, projectile.y);
+        this.impactEnergyOrb(projectile.x, projectile.y);
+        this.effectRuntime?.applyDamage({
+          source: projectile.source,
+          target: this.player,
+          amount: Math.max(1, Number(projectile.source.stats?.attack) || 1),
+          penetration: projectile.source.stats?.penetration || 0,
+          now,
+          damageType: 'basic-attack',
+          apply: (amount, penetration) => this.player.takeDamage(amount, now, penetration)
+        });
+        this.destroyProjectile(state);
+        continue;
       }
       if (distance > 0.0001) {
         const travel = Math.min(distance, projectile.speed * seconds);
@@ -199,6 +198,13 @@ export default class BossAbilitySystem {
         onComplete: () => impact.destroy()
       });
     } else impact.destroy();
+  }
+  cancelProjectiles() {
+    for (const state of this.states.values()) {
+      this.destroyChargingOrb(state);
+      this.destroyProjectile(state);
+      state.castUntil = 0;
+    }
   }
   destroyChargingOrb(state) {
     if (!state?.orb) return;

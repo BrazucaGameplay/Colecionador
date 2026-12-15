@@ -1,3 +1,9 @@
+## 2.39.81 — concluir ciclo de vida do projétil teleguiado (15/12/2026)
+
+- A colisão considera a distância percorrida no passo de simulação, evitando que o projétil atravesse o jogador em velocidades maiores.
+- A morte do jogador encerra imediatamente projéteis ativos e conjurações pendentes, sem aplicação tardia de dano.
+- Versão PATCH: 2.39.80 → 2.39.81.
+
 ## 2.39.80 — projétil teleguiado do Guardião da Floresta (15/12/2026)
 
 - Substituído o efeito antigo do ataque básico por uma esfera de energia natural com núcleo luminoso, camadas externas e partículas orbitais.
