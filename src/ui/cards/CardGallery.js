@@ -312,9 +312,7 @@ export default class CardGallery {
       back.append(node('p', 'html-game-ui__card-description', entry.description || 'Descrição ainda não cadastrada.'));
       if (entry.activeAbility) {
         const active = node('div', 'html-game-ui__card-back-active');
-        active.append(node('strong', 'html-game-ui__card-back-active-title', 'HABILIDADE ATIVA · ' + entry.activeAbility.name));
-        active.append(node('span', 'html-game-ui__card-back-active-description',
-          entry.activeAbility.flavorDescription || 'Descrição não cadastrada.'));
+        active.append(node('strong', 'html-game-ui__card-back-active-title', entry.activeAbility.name));
         const abilityValues = this.encyclopedia
           ? buildActiveAbilityDescription(entry.activeAbility)
           : currentActiveAbilityDescription(entry.activeAbility, entry.quality || 'D', entry.intimacyLevel || 1);
@@ -322,13 +320,10 @@ export default class CardGallery {
         back.append(active);
       }
       if (entry.passiveAbilities?.length) {
-        back.append(node('span', 'html-game-ui__card-back-section-title', 'PASSIVAS'));
         const passives = node('div', 'html-game-ui__card-back-list');
         for (const passive of entry.passiveAbilities) {
           const item = node('div', 'html-game-ui__card-back-item');
           item.append(node('strong', '', passive.name));
-          const description = passive.flavorDescription || passive.description || 'Descrição não cadastrada.';
-          item.append(node('span', '', description));
           const currentValue = this.encyclopedia
             ? buildPassiveAbilityDescription(passive)
             : currentPassiveAbilityDescription(passive, entry.quality || 'D', entry.intimacyLevel || 1);

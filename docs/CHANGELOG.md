@@ -1,3 +1,8 @@
+## 2.39.105 — simplificar descrições das habilidades (15/12/2026)
+
+- Galeria de cartas, detalhes do Perfil, Casa e painel de intimidade passam a exibir somente o nome da habilidade e seu efeito objetivo, sem textos narrativos ou categorias redundantes.
+- Mantidos os valores calculados pela qualidade e intimidade da instância; catálogo, efeitos e regras de combate não foram alterados.
+
 ## 2.39.104 — exibir valores reais das cartas equipadas no Perfil (15/12/2026)
 
 - Os detalhes de cada carta equipada passam a calcular a habilidade ativa e as passivas com a qualidade e o nível de intimidade da própria instância, consultado por `instanceId`.

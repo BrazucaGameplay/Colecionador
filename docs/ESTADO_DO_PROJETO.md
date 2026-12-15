@@ -1,3 +1,9 @@
+## 2.39.105 — exibição objetiva dos efeitos das habilidades
+
+- Nos detalhes de cartas da Jaula, Perfil e Casa, e na progressão de intimidade, as habilidades exibem somente o nome e o efeito objetivo.
+- Removidos textos narrativos e rótulos redundantes da apresentação; cálculos por qualidade e intimidade de cada instância permanecem preservados.
+- Definições de catálogo, valores, IDs e regras de combate não foram alterados.
+
 ## 2.39.104 — valores atuais das cartas equipadas no Perfil
 
 - O botão de detalhes de cada carta equipada consulta a intimidade pelo `instanceId` e aplica a qualidade individual da cópia.

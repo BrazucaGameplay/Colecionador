@@ -462,8 +462,7 @@ export default class HtmlPanel {
     };
     const appendSkill = ({ name, description, statLabel, base, bonus, unit = '', valueText }) => {
       const item = element('section', 'html-game-ui__house-action-skill');
-      item.append(element('div', 'html-game-ui__house-action-skill-name', name),
-        element('p', 'html-game-ui__house-action-skill-description', description || ''));
+      item.append(element('div', 'html-game-ui__house-action-skill-name', name));
       if (valueText !== undefined || statLabel) {
         const value = element('div', 'html-game-ui__house-action-skill-value');
         value.append(element('span', 'html-game-ui__house-action-skill-label', statLabel ? statLabel + ': ' : ''));
@@ -714,7 +713,6 @@ export default class HtmlPanel {
     const addBonus = (name, description, value, detail) => {
       const row = element('article', 'html-game-ui__intimacy-bonus');
       row.append(element('div', 'html-game-ui__intimacy-bonus-name', name));
-      if (description) row.append(element('p', 'html-game-ui__intimacy-bonus-description', description));
       if (value) row.append(element('div', 'html-game-ui__intimacy-bonus-value', value));
       if (detail) row.append(element('div', 'html-game-ui__intimacy-bonus-detail', detail));
       bonusList.append(row);
@@ -1147,14 +1145,9 @@ export default class HtmlPanel {
       element('div', 'html-game-ui__waifu-equip-details-subtitle', 'HABILIDADES')
     );
 
-    const appendAbility = (ability, category, valueText) => {
+    const appendAbility = (ability, valueText) => {
       const item = element('section', 'html-game-ui__waifu-equip-detail-item');
-      item.append(
-        element('div', 'html-game-ui__waifu-equip-detail-category', category),
-        element('div', 'html-game-ui__waifu-equip-detail-name', ability.name),
-        element('p', 'html-game-ui__waifu-equip-detail-description',
-          ability.flavorDescription || ability.description || '')
-      );
+      item.append(element('div', 'html-game-ui__waifu-equip-detail-name', ability.name));
       if (valueText) {
         item.append(element('p', 'html-game-ui__waifu-equip-detail-description', valueText));
       }
@@ -1168,7 +1161,7 @@ export default class HtmlPanel {
         scaled.effects = scaleAbilityEffects(active.effects, qualityId, intimacyLevel);
       }
       const values = buildActiveAbilityDescription(scaled);
-      appendAbility(active, 'HABILIDADE ATIVA', values || 'Nenhum valor numérico cadastrado.');
+      appendAbility(active, values || 'Nenhum efeito cadastrado.');
     }
 
     for (const passive of definition.passiveAbilities || []) {
@@ -1225,7 +1218,7 @@ export default class HtmlPanel {
         }).filter(Boolean);
         if (extra.length) values = [values, ...extra].filter(Boolean).join(' · ');
       }
-      appendAbility(passive, 'HABILIDADE PASSIVA', values || passive.statusSummary || 'Efeito passivo sem valor numérico cadastrado.');
+      appendAbility(passive, values || passive.statusSummary || 'Efeito não cadastrado.');
     }
 
     if (!definition.activeAbility && !(definition.passiveAbilities || []).length) {
