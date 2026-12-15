@@ -1,3 +1,10 @@
+## 2.39.62 — delimitar a superfície caminhável da Ilha do Bosque (15/12/2026)
+
+- Definido um polígono de navegação na área superior do terreno, em coordenadas da imagem original. A máscara alfa do WebP inclui o penhasco opaco e, sozinha, permitia que o jogador caminhasse sobre a face vertical.
+- Reposicionadas as duas árvores da borda inferior para manter suas bases na superfície superior.
+- Registrada a convenção reutilizável para futuras ilhas com penhascos: definir `walkableArea` no sistema de coordenadas do terreno original e manter atores/estruturas dentro dessa área.
+- Versão PATCH: 2.39.61 → 2.39.62.
+
 ## 2.39.61 — variar a escala das árvores da Ilha do Bosque (15/12/2026)
 
 - Cada uma das três espécies agora possui uma árvore grande (520), uma média (420) e uma pequena (330).

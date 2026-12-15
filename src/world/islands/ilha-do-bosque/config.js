@@ -7,7 +7,19 @@ export const ISLAND_06_CONFIG = Object.freeze({
   shape: Object.freeze({ centerX: 2048, centerY: 1799, coreRadius: 1450, baseRadius: 1980, inset: 32 }),
   oceanBounds: Object.freeze({ margin: 240, panBufferFactor: 1.02, minZoom: 0.18 }),
   terrainPlacement: Object.freeze({ x: 0, y: 0, width: 4096, height: 3598 }),
-  assetVersion: '20261215-island-06-v2',
+  // Polígono da superfície superior (coordenadas do WebP original 1200 × 1054).
+  // A máscara alfa também inclui as faces verticais do penhasco; por isso ela não
+  // pode, sozinha, definir onde personagens e objetos podem ficar.
+  walkableArea: Object.freeze([
+    [92, 420], [112, 355], [158, 292], [220, 242], [292, 202],
+    [372, 170], [458, 145], [548, 132], [642, 132], [738, 145],
+    [828, 172], [910, 210], [988, 258], [1055, 318], [1108, 388],
+    [1140, 462], [1145, 530], [1118, 592], [1070, 645], [1008, 694],
+    [932, 735], [846, 774], [752, 806], [654, 822], [560, 816],
+    [470, 790], [382, 750], [300, 700], [228, 644], [166, 580],
+    [120, 510], [96, 458]
+  ]),
+  assetVersion: '20261215-island-06-v3',
   audioRegionId: 'island-01',
   assets: Object.freeze({
     terrain: Object.freeze({ key: 'island-06-terrain', path: 'assets/world/islands/Island_bosque/ilha_bosque_1200.webp' }),

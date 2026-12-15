@@ -3,6 +3,8 @@
 - Adicionada como Ilha 6, com terreno original WebP 1200 × 1054 aplicado proporcionalmente ao mundo 4096 × 3598.
 - Instaladas três árvores outonais, três árvores roxas, três árvores de copa amarela e um tronco, usando os assets já versionados em `public/assets/world/islands/Island_bosque/`.
 - Cada espécie possui uma árvore grande (520), uma média (420) e uma pequena (330); as colisões acompanham a escala visual.
+- A área caminhável é delimitada por `walkableArea`, em pixels da imagem original do terreno (1200 × 1054). A máscara alfa do terreno também cobre as faces do penhasco e não deve ser usada isoladamente para liberar movimento. A mesma convenção deve ser aplicada a futuras ilhas com elevação/penhascos.
+- As duas árvores que estavam na borda inferior foram reposicionadas para dentro da superfície superior; os pontos de apoio de árvores e estruturas devem permanecer dentro do polígono caminhável.
 - A navegação bloqueia as três áreas de água; o spawn fica na clareira central.
 - A saída usa a ponte existente no terreno: tocar na área da ponte abre a seleção de destinos. Nenhum portal ou marcador de portal é criado.
 - Nenhuma zona de monstros ou encontro de Boss foi adicionada nesta etapa.
