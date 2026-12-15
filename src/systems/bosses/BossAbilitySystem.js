@@ -151,6 +151,7 @@ export default class BossAbilitySystem {
       state = { cooldownUntil: 0, castUntil: 0, castX: 0, castY: 0, telegraph: null, swampCooldownUntil: 0, areaSprite: null, areaTimer: null };
       this.states.set(boss.id, state);
     }
+    state.slowModifierId ||= 'boss-root-vines:' + boss.id;
     if (now < state.swampCooldownUntil) return;
     const dx = this.player.x - boss.x, dy = this.player.y - boss.y;
     if (dx * dx + dy * dy > ability.range * ability.range) return;
@@ -183,8 +184,7 @@ export default class BossAbilitySystem {
     state.areaTimer = this.scene.time.delayedCall(ability.durationMs, () => {
       state.areaSprite?.destroy(); state.areaSprite = null; state.areaTimer = null;
       state.areaActive = false;
-      if (ability.slowMultiplier) this.scene.statusSystem?.remove(this.player, 'root-vines-slow');
-      state.slowStatusActive = false;
+      this.clearRootVinesSlow(state);
     });
     this.effectRuntime?.applyPeriodic({
       target: this.player, id: ability.id, durationMs: ability.durationMs,
@@ -213,36 +213,43 @@ export default class BossAbilitySystem {
     }
   }
   updateRootVinesSlow(state, ability, now) {
-    if (!ability.slowMultiplier || !state.areaActive || !this.player?.alive) return;
+    if (!ability.slowMultiplier || !state.areaActive || !this.player) return;
     const statusId = 'root-vines-slow';
     const dx = this.player.x - state.areaCenterX;
     const dy = this.player.y - state.areaCenterY;
     const slowRadius = Math.max(0, Number(ability.slowRadius) || ability.radius);
-    const inside = dx * dx + dy * dy <= slowRadius * slowRadius;
+    const inside = this.player.alive && dx * dx + dy * dy <= slowRadius * slowRadius;
     const statuses = this.scene.statusSystem;
-    if (!statuses) return;
     if (!inside) {
-      statuses.remove(this.player, statusId);
-      state.slowStatusActive = false;
+      this.clearRootVinesSlow(state);
       return;
     }
-    if (!statuses.has(this.player, statusId)) {
-      const applied = statuses.apply(this.player, statusId, {
+    if (!state.slowStatusActive) {
+      this.player.addMovementSpeedModifier(state.slowModifierId, Number(ability.slowMultiplier));
+      state.slowStatusActive = true;
+    }
+    if (statuses && !statuses.has(this.player, statusId)) {
+      statuses.apply(this.player, statusId, {
         now,
         durationMs: Math.max(1, state.areaEndsAt - now),
-        sourceId: 'boss-root-vines',
+        sourceId: 'boss-root-vines:' + state.slowModifierId,
         control: true,
         metadata: { speedMultiplier: Number(ability.slowMultiplier) }
       });
-      state.slowStatusActive = Boolean(applied);
     }
+  }
+  clearRootVinesSlow(state) {
+    if (!state) return;
+    this.player?.removeMovementSpeedModifier?.(state.slowModifierId);
+    this.scene?.statusSystem?.remove(this.player, 'root-vines-slow');
+    state.slowStatusActive = false;
   }
   destroy() {
     if (this.destroyed) return;
     this.destroyed = true;
     for (const state of this.states.values()) {
       state.telegraph?.destroy(); state.orb?.destroy(); state.areaSprite?.destroy(); state.areaTimer?.remove?.(false);
-      if (state.slowStatusActive) this.scene?.statusSystem?.remove(this.player, 'root-vines-slow');
+      this.clearRootVinesSlow(state);
     }
     this.states.clear(); this.scene = null; this.manager = null; this.player = null; this.movement = null; this.effectRuntime = null;
   }

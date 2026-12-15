@@ -1,3 +1,10 @@
+## 2.39.72 — tornar a remoção da Lentidão de Raízes determinística (15/12/2026)
+
+- Transferida a propriedade do modificador de velocidade da Lentidão de Raízes para o ciclo de vida da área no BossAbilitySystem.
+- Cada área controla seu próprio modificador no Player; a saída do raio, o fim da duração e a destruição removem diretamente esse identificador.
+- O status root-vines-slow deixa de aplicar velocidade por callbacks compartilhados. A lentidão de Yuki e outros modificadores seguem independentes.
+- Versão PATCH: 2.39.71 → 2.39.72.
+
 ## 2.39.71 — corrigir a saída da Lentidão de Raízes (15/12/2026)
 
 - Movida a verificação espacial da lentidão para depois da atualização de movimento, removendo o modificador no mesmo passo em que o jogador cruza o raio efetivo.

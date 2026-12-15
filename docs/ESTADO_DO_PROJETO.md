@@ -1,3 +1,10 @@
+## Corrigir a propriedade da lentidão de raízes (2.39.72)
+
+- A velocidade reduzida da Emboscada de Raízes passa a ser controlada diretamente pelo ciclo de vida da área, com um modificador exclusivo por instância de Boss.
+- Ao sair do raio efetivo, encerrar a área ou destruir o sistema, o modificador exclusivo é removido diretamente do Player; o status permanece apenas como registro de controle e não altera a velocidade por callbacks compartilhados.
+- A lentidão de Yuki e demais modificadores independentes permanecem sob seus próprios identificadores.
+- Versão PATCH: 2.39.71 → 2.39.72.
+
 ## Corrigir a saída da Lentidão de Raízes (2.39.71)
 
 - A posição do jogador passa a ser verificada após a atualização do movimento em cada passo da simulação, removendo a lentidão no mesmo passo em que ele cruza o limite do raio efetivo.

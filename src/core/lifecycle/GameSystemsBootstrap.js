@@ -86,7 +86,7 @@ export default class GameSystemsBootstrap {
       scheduler: scene.effectScheduler,
       definitions: {
         'yuki-frost-slow': { control: true, onApply: applyMovementSlow, onExpire: removeMovementSlow, onRemove: removeMovementSlow },
-        'root-vines-slow': { control: true, onApply: applyMovementSlow, onExpire: removeMovementSlow, onRemove: removeMovementSlow }
+        'root-vines-slow': { control: true }
       }
     });
     scene.damagePipeline = new DamagePipeline({ status: scene.statusSystem });
