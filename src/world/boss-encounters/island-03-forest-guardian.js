@@ -1,6 +1,6 @@
-/** Encontro do Guardião da Floresta na pequena ilha isolada ao norte da Nova Ilha. */
-export const ISLAND_03_FOREST_GUARDIAN_ENCOUNTER = Object.freeze({
-  id: 'island-03-forest-guardian', bossId: 'guardiao-da-floresta', islandId: 'island-03',
+/** Encontro do Guardião do Pântano na pequena ilha isolada ao norte da Nova Ilha. */
+export const ISLAND_03_SWAMP_GUARDIAN_ENCOUNTER = Object.freeze({
+  id: 'island-03-forest-guardian', bossId: 'guardiao-do-pantano', islandId: 'island-03',
   locationId: 'northern-separated-island', enabled: true,
   baseLevel: 20, minLevel: 20,
   spawnPoint: Object.freeze({ x: 1900, y: 400 }),

@@ -1,29 +1,13 @@
 # Sprites do Boss Guardião da Floresta
 
-Os sprites finais já estão presentes nesta pasta e são usados pelo Boss na Nova Ilha.
+Esta pasta contém cópias independentes das animações utilizadas pelo Guardião da Floresta. Os arquivos possuem os mesmos bytes dos originais do Guardião do Pântano, mas são mantidos em caminhos e chaves próprios para permitir evolução independente.
 
-## Arquivos integrados
+## Arquivos
+- `idle/parado.webp`: repouso estático 128 × 128.
+- `run/`: quatro spritesheets direcionais WebP, 8 quadros cada.
+- `combat/combate.webp`: spritesheet WebP de 8 quadros, direção sul.
+- `skills/habilidade-01/`: 19 quadros PNG da animação de área.
 
-```text
-guardiao-da-floresta/
-├── idle/
-│   └── parado.webp
-├── run/
-│   ├── cavaleiro_norte_8frames_128_alpha.webp
-│   ├── cavaleiro_sul_andando_8frames_128_alpha.webp
-│   ├── cavaleiro_leste_8frames_128_alpha.webp
-│   └── cavaleiro_oeste_8frames_128_alpha.webp
-└── combat/
-    └── combate.webp
-```
+As spritesheets de movimento/combate medem 512 × 256, em grade 4 × 2 com quadros 128 × 128. Os originais foram copiados sem conversão, recorte ou recompressão.
 
-## Contrato dos sprites
-
-- **Repouso:** imagem estática WebP de 128 × 128 px, com transparência alfa.
-- **Corrida:** quatro spritesheets direcionais WebP (norte, sul, leste e oeste), cada um com 8 quadros.
-- **Combate:** um spritesheet WebP com 8 quadros, usado somente para a direção sul.
-- As spritesheets têm 512 × 256 px, organizadas em grade de 4 colunas × 2 linhas, com quadros de 128 × 128 px.
-- Quando o Boss atacar enquanto estiver voltado para outra direção, o renderer mantém a animação de combate voltada para o sul. Não há arquivos de combate para as outras direções.
-- Os arquivos originais são mantidos sem conversão, recorte ou recompressão.
-
-O Boss usa os atributos-base aprovados do Sentinela Caído: 400 de vida e os demais oito atributos em 1. Seu comportamento atual é ataque básico, sem habilidades especiais cadastradas.
+A carta do Guardião da Floresta ainda não foi cadastrada; nenhuma carta do Guardião do Pântano é reutilizada.

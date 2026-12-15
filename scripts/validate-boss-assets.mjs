@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { SENTINELA_CAIDO_BOSS } from '../src/data/bosses/sentinela-caido.js';
+import { GUARDIAO_DO_PANTANO_BOSS } from '../src/data/bosses/guardiao-do-pantano.js';
 import { GUARDIAO_DA_FLORESTA_BOSS } from '../src/data/bosses/guardiao-da-floresta.js';
 import { GIGANTE_DE_GELO_ANCIAO_BOSS } from '../src/data/bosses/gigante-de-gelo-anciao.js';
 function pngInfo(buffer, label) {
@@ -35,40 +36,44 @@ for (const [state, frames] of [['run', 8], ['combat', 16]]) {
     if (info.height !== 68 || info.width !== frames * 68) throw new Error(state + '/' + direction + ' do Sentinela Caído deve medir ' + (frames * 68) + ' × 68.');
   }
 }
-const guardian = GUARDIAO_DA_FLORESTA_BOSS;
-const guardianCardPath = base + guardian.bestiary.cardAsset;
-const guardianCard = await readFile(guardianCardPath);
-if (guardianCard.toString('ascii', 0, 4) !== 'RIFF' || guardianCard.toString('ascii', 8, 12) !== 'WEBP') {
-  throw new Error('Carta do Guardião do Pântano precisa ser um WebP válido: ' + guardianCardPath);
-}
-if (guardianCard.length > 1024 * 1024) throw new Error('Carta do Guardião do Pântano excede 1 MiB: ' + guardianCardPath);
-const guardianIdlePath = base + guardian.assets.idle.south.path;
-const guardianIdle = webpInfo(await readFile(guardianIdlePath), guardianIdlePath);
-if (guardianIdle.width !== 128 || guardianIdle.height !== 128) throw new Error('Idle do Guardião deve medir 128 × 128.');
-for (const [state, frames, directions] of [
-  ['run', 8, ['north', 'south', 'east', 'west']], ['combat', 8, ['south']]
-]) {
-  for (const direction of directions) {
-    const asset = guardian.assets[state][direction];
-    if (!asset) throw new Error('Sprite ausente: ' + state + '/' + direction);
-    const path = base + asset.path, info = webpInfo(await readFile(path), path);
-    if (info.width !== 512 || info.height !== 256 || guardian.animation.states[state].frames !== frames) {
-      throw new Error(state + '/' + direction + ' do Guardião deve conter ' + frames + ' quadros 128 × 128 em grade 4 × 2.');
+const swampSkillFrames = ["004","005","006","007","008","012","014","015","016","017","020","021","022","023","025","027","028","030","031"];
+async function validateGuardianAssets(guardian, label, { requireCard = false } = {}) {
+  if (requireCard) {
+    const cardPath = base + guardian.bestiary.cardAsset;
+    const card = await readFile(cardPath);
+    if (card.toString('ascii', 0, 4) !== 'RIFF' || card.toString('ascii', 8, 12) !== 'WEBP') {
+      throw new Error('Carta do ' + label + ' precisa ser um WebP válido: ' + cardPath);
+    }
+    if (card.length > 1024 * 1024) throw new Error('Carta do ' + label + ' excede 1 MiB: ' + cardPath);
+  }
+  const idlePath = base + guardian.assets.idle.south.path;
+  const idle = webpInfo(await readFile(idlePath), idlePath);
+  if (idle.width !== 128 || idle.height !== 128) throw new Error('Idle do ' + label + ' deve medir 128 × 128.');
+  for (const [state, framesCount, directions] of [
+    ['run', 8, ['north', 'south', 'east', 'west']], ['combat', 8, ['south']]
+  ]) {
+    for (const direction of directions) {
+      const asset = guardian.assets[state][direction];
+      if (!asset) throw new Error('Sprite ausente do ' + label + ': ' + state + '/' + direction);
+      const path = base + asset.path, info = webpInfo(await readFile(path), path);
+      if (info.width !== 512 || info.height !== 256 || guardian.animation.states[state].frames !== framesCount) {
+        throw new Error(state + '/' + direction + ' do ' + label + ' deve conter ' + framesCount + ' quadros 128 × 128 em grade 4 × 2.');
+      }
     }
   }
-}
-
-const swampSkillFrames = ['004', '005', '006', '007', '008', '012', '014', '015', '016', '017', '020', '021', '022', '023', '025', '027', '028', '030', '031'];
-let swampFrameSize = null;
-for (const frame of swampSkillFrames) {
-  const path = base + 'assets/bosses/guardiao-da-floresta/skills/habilidade-01/frame_' + frame + '.png';
-  const info = pngInfo(await readFile(path), path);
-  if (!swampFrameSize) swampFrameSize = info;
-  else if (info.width !== swampFrameSize.width || info.height !== swampFrameSize.height) {
-    throw new Error('Os quadros da habilidade do Guardião do Pântano precisam manter dimensões consistentes: ' + path);
+  let frameSize = null;
+  for (const frame of swampSkillFrames) {
+    const path = base + guardian.abilities[0].animation.path + 'frame_' + frame + '.png';
+    const info = pngInfo(await readFile(path), path);
+    if (!frameSize) frameSize = info;
+    else if (info.width !== frameSize.width || info.height !== frameSize.height) {
+      throw new Error('Os quadros da habilidade do ' + label + ' precisam manter dimensões consistentes: ' + path);
+    }
   }
+  if (swampSkillFrames.length !== 19) throw new Error('A habilidade do ' + label + ' deve conter os 19 quadros enviados.');
 }
-if (swampSkillFrames.length !== 19) throw new Error('A habilidade do Guardião do Pântano deve conter os 19 quadros enviados.');
+await validateGuardianAssets(GUARDIAO_DO_PANTANO_BOSS, 'Guardião do Pântano', { requireCard: true });
+await validateGuardianAssets(GUARDIAO_DA_FLORESTA_BOSS, 'Guardião da Floresta');
 
 const iceGiant = GIGANTE_DE_GELO_ANCIAO_BOSS;
 const iceGiantCardPath = base + iceGiant.bestiary.cardAsset;

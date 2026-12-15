@@ -5,6 +5,7 @@ import SaveManager from '../systems/persistence/SaveManager.js';
 import { SAVE_KEY } from '../core/config/index.js';
 import { getWaifuDefinition } from '../data/waifus/catalog.js';
 import { DEFAULT_CHARACTER_SKIN } from '../data/characters/CharacterSkinCatalog.js';
+import { BOSS_DEFINITIONS } from '../data/bosses/index.js';
 
 const WORLD_ASSETS=[
  ['ocean-pattern','assets/world/terrain/ocean-pattern-seamless-512.webp'],
@@ -59,8 +60,14 @@ export default class Preload extends Phaser.Scene{
    });
    this.load.once(Phaser.Loader.Events.COMPLETE,resolve);
    for(const [key,url] of WORLD_ASSETS)this.load.image(key,import.meta.env.BASE_URL+url+'?v=20261126-ocean-seamless-512-v36');
-   for (const frame of ['004', '005', '006', '007', '008', '012', '014', '015', '016', '017', '020', '021', '022', '023', '025', '027', '028', '030', '031']) {
-    this.load.image('boss-guardiao-pantano-field-' + frame, import.meta.env.BASE_URL + 'assets/bosses/guardiao-da-floresta/skills/habilidade-01/frame_' + frame + '.png?v=2.35.27');
+   for (const definition of Object.values(BOSS_DEFINITIONS)) {
+    for (const ability of definition.abilities || []) {
+     const animation = ability.animation;
+     if (!animation?.key || !animation.path || !Array.isArray(animation.frames)) continue;
+     for (const frame of animation.frames) {
+      this.load.image(animation.key + '-' + frame, import.meta.env.BASE_URL + animation.path + 'frame_' + frame + '.png?v=2.39.65');
+     }
+    }
    }
    for(let frame=0;frame<25;frame++){
     const index=String(frame).padStart(3,'0');

@@ -10,12 +10,20 @@ const stats = Object.freeze({
   movementSpeed: 1, maxHealth: 3000, maxEnergy: 100, healthRegen: 1, energyRegen: 1, tenacity: 70
 });
 export const GUARDIAO_DA_FLORESTA_BOSS = Object.freeze({
-  id: 'guardiao-da-floresta', category: 'boss', name: 'Guardião do Pântano', unique: true, speed: 200, attackRangeMeters: 20,
-  bestiary: Object.freeze({ name: 'Guardião do Pântano', description: 'Um antigo protetor dos pântanos que vigia as terras alagadas e repele invasores com orbes de energia e forças naturais.' , cardAsset: 'assets/cards/bosses/guardião_do_pantano.webp' }),
+  id: 'guardiao-da-floresta', category: 'boss', name: 'Guardião da Floresta', unique: true, speed: 200, attackRangeMeters: 20,
+  bestiary: Object.freeze({ name: 'Guardião da Floresta', description: 'Um antigo protetor das florestas que vigia as terras verdes e repele invasores com orbes de energia e forças naturais.' , cardAsset: null }),
   stats, experience: 10000, collision: Object.freeze({ radius: 24 }), deathDurationMs: 650,
   behavior: Object.freeze({ kind: 'basic-ranged', attacks: Object.freeze(['green-orb']) }),
   basicAttack: Object.freeze({ id: 'green-orb', kind: 'green-orb', range: 1500, chargeMs: 850, projectileSpeed: 700 }),
-  abilities: Object.freeze([Object.freeze({ id: 'swamp-field', name: 'Campo do Pântano', bestiaryDescription: 'Invoca uma área de energia pantanosa que envolve os inimigos e os fere continuamente enquanto permanecerem em seu interior.', radius: 700, range: 1500, damagePerTick: 3, tickIntervalMs: 1000, durationMs: 8000, cooldownMs: 10000 })]),
+  abilities: Object.freeze([Object.freeze({ id: 'swamp-field', name: 'Campo do Pântano', bestiaryDescription: 'Invoca uma área de energia pantanosa que envolve os inimigos e os fere continuamente enquanto permanecerem em seu interior.', radius: 700, range: 1500, damagePerTick: 3, tickIntervalMs: 1000, durationMs: 8000, cooldownMs: 10000,
+    animation: Object.freeze({
+      key: 'boss-guardiao-da-floresta-field',
+      animationKey: 'boss-guardiao-da-floresta-swamp-field',
+      path: 'assets/bosses/guardiao-da-floresta/skills/habilidade-01/',
+      frames: Object.freeze(["004","005","006","007","008","012","014","015","016","017","020","021","022","023","025","027","028","030","031"]),
+      frameRate: 12
+    })
+  })]),
   activity: Object.freeze({ activation: 'within-combat-radius', combatRadius: 1500, aiEnabledOutsideCombatRadius: false }),
   animation: Object.freeze({
     directions: 4, directionNames: Object.freeze(['north', 'south', 'east', 'west']),

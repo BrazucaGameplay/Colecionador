@@ -2,7 +2,7 @@
 
 **Projeto:** Conquistador de Waifu's  
 **Branch:** main · **Versão-base:** 2.35.102  
-**Status:** cinco espécies comuns cadastradas; três definições de Boss; simulação compartilhada de IA, movimento, combate e renderização implementada. Validação visual e de desempenho em Android permanece pendente.
+**Status:** cinco espécies comuns cadastradas; quatro definições de Boss; simulação compartilhada de IA, movimento, combate e renderização implementada. Validação visual e de desempenho em Android permanece pendente.
 
 Este documento separa estado atual, contratos aprovados e trabalho futuro. Estrutura preparada não significa mecânica concluída.
 
@@ -74,6 +74,7 @@ O dano não recebe multiplicador global. Os ataques básicos usam o atributo efe
 | Comum | Gigante de Gelo | 65 | 1% |
 | Boss | Sentinela Caído | 150 | 5% |
 | Boss | Guardião do Pântano | 180 | 5% |
+| Boss | Guardião da Floresta | 180 | 5% |
 | Boss | Gigante de Gelo Ancião | 155 | 5% |
 
 O escalonamento atual é linear: ataque-base × (1 + (nível − 1) × taxa de crescimento). Os valores da tabela são dados observados no catálogo; não são recomendações de nerf.
@@ -107,7 +108,7 @@ A definição do Boss é global e independente do local. Cada aparição é uma 
 - O ponto de spawn e a ativação são dados do encontro; nunca devem ser gravados na definição global do Boss.
 - Assets ficam em `public/assets/bosses/<boss-id>/` e são compartilhados por todas as aparições.
 
-Os Bosses registrados são o Sentinela Caído (`sentinela-caido`), o Guardião da Floresta (`guardiao-da-floresta`) e o Gigante de Gelo Ancião (`gigante-de-gelo-anciao`). O Gigante de Gelo Ancião declara alcance de ataque de 8 metros. O Guardião mantém repouso estático compartilhado, corrida em quatro direções e combate somente para sul; seus assets ficam em `public/assets/bosses/guardiao-da-floresta/`, com encontro na pequena ilha isolada ao norte da Nova Ilha (Ilha 3).
+Os Bosses registrados são o Sentinela Caído (`sentinela-caido`), o Guardião do Pântano (`guardiao-do-pantano`), o Guardião da Floresta (`guardiao-da-floresta`) e o Gigante de Gelo Ancião (`gigante-de-gelo-anciao`). O Gigante de Gelo Ancião declara alcance de ataque de 8 metros. Os dois Guardiões possuem definições e pastas de assets independentes. Suas animações atuais são cópias binariamente idênticas, cada uma referenciada por chaves e caminhos próprios. O Guardião do Pântano aparece na ilha isolada ao norte da Nova Ilha (Ilha 3); o Guardião da Floresta aparece na clareira nordeste da Ilha do Bosque (Ilha 6).
 
 ## 5. Bestiário e cartas
 
@@ -217,7 +218,7 @@ Exemplos são contratos, não conteúdo jogável. Zeros/nulls não são valores 
 
 ## 10. Estado real na versão 2.35.96
 
-**Já existe:** entidades Monster e Boss; quatro espécies comuns (Slime, Orc, Goblin e Gigante de Gelo); três definições de Boss; spawner por zona; IA compartilhada; combate básico; navegação A*; renderizadores específicos; bestiário baseado nos catálogos.
+**Já existe:** entidades Monster e Boss; quatro espécies comuns (Slime, Orc, Goblin e Gigante de Gelo); quatro definições de Boss; spawner por zona; IA compartilhada; combate básico; navegação A*; renderizadores específicos; bestiário baseado nos catálogos.
 
 **Comportamento atual:** perseguição até 20 metros; ativação visual até 35 metros; histerese de saída do combate de 24 unidades além do alcance de ataque. Goblin usa alcance próprio de 2 metros; as demais espécies usam o alcance padrão de 2 metros. Zonas de spawn definem somente pontos de surgimento e população; não restringem o deslocamento de monstros já em perseguição.
 

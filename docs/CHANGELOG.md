@@ -1,3 +1,12 @@
+## 2.39.65 — cadastrar o Guardião da Floresta na Ilha do Bosque (15/12/2026)
+
+- Renomeada a identidade técnica do Guardião do Pântano para `guardiao-do-pantano`, preservando seu encontro na Ilha 3 e seus dados de combate.
+- Criado o Guardião da Floresta como Boss independente na Ilha 6, mantendo os mesmos atributos, ataques, habilidade e parâmetros de encontro; nome e descrição próprios.
+- Separadas as pastas de animação dos dois Bosses. Os arquivos de repouso, corrida, combate e efeito da habilidade foram copiados dentro do GitHub, sem conversão ou recompressão, mantendo caminhos e chaves independentes.
+- O carregamento da animação de área agora é declarado por Boss e usa os arquivos da pasta correspondente.
+- Atualizada a validação de assets para conferir os dois conjuntos de animações e a carta original do Guardião do Pântano.
+- Versão PATCH: 2.39.64 → 2.39.65.
+
 ## 2.39.64 — reposicionar e ampliar o indicador da ponte (15/12/2026)
 
 - Movido o ponto de interação e o indicador da entrada para o meio do trecho frontal da ponte, em (3500, 360) no mundo.

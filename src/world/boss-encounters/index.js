@@ -1,10 +1,12 @@
 import { BOSS_DEFINITIONS, getBossDefinition } from '../../data/bosses/index.js';
 import { ISLAND_02_CAVE_SENTINELA_CAIDO_ENCOUNTER } from './island-02-cave-sentinela-caido.js';
-import { ISLAND_03_FOREST_GUARDIAN_ENCOUNTER } from './island-03-forest-guardian.js';
+import { ISLAND_03_SWAMP_GUARDIAN_ENCOUNTER } from './island-03-forest-guardian.js';
+import { ISLAND_06_FOREST_GUARDIAN_ENCOUNTER } from './island-06-forest-guardian.js';
 import { ISLAND_04_ANCIENT_ICE_GIANT_ENCOUNTER } from './island-04-ancient-ice-giant.js';
 export const BOSS_ENCOUNTERS = Object.freeze([
  ISLAND_02_CAVE_SENTINELA_CAIDO_ENCOUNTER,
- ISLAND_03_FOREST_GUARDIAN_ENCOUNTER,
+ ISLAND_03_SWAMP_GUARDIAN_ENCOUNTER,
+ ISLAND_06_FOREST_GUARDIAN_ENCOUNTER,
  ISLAND_04_ANCIENT_ICE_GIANT_ENCOUNTER
 ]);
 export function createBossEncounterCatalog(encounters = BOSS_ENCOUNTERS, bossDefinitions = BOSS_DEFINITIONS) {

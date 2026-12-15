@@ -156,14 +156,22 @@ export default class BossAbilitySystem {
     if (dx * dx + dy * dy > ability.range * ability.range) return;
     state.swampCooldownUntil = now + ability.cooldownMs;
     const centerX = boss.x, centerY = boss.y;
-    const animationKey = 'boss-guardiao-pantano-swamp-field';
+    const animation = ability.animation;
+    if (!animation?.key || !animation.animationKey || !Array.isArray(animation.frames) || !animation.frames.length) return;
+    const animationKey = animation.animationKey;
+    const firstFrameKey = animation.key + '-' + animation.frames[0];
+    if (!this.scene.textures.exists(firstFrameKey)) return;
     if (!this.scene.anims.exists(animationKey)) {
-      const frames = [{ key: 'boss-guardiao-pantano-field-004' }, { key: 'boss-guardiao-pantano-field-005' }, { key: 'boss-guardiao-pantano-field-006' }, { key: 'boss-guardiao-pantano-field-007' }, { key: 'boss-guardiao-pantano-field-008' }, { key: 'boss-guardiao-pantano-field-012' }, { key: 'boss-guardiao-pantano-field-014' }, { key: 'boss-guardiao-pantano-field-015' }, { key: 'boss-guardiao-pantano-field-016' }, { key: 'boss-guardiao-pantano-field-017' }, { key: 'boss-guardiao-pantano-field-020' }, { key: 'boss-guardiao-pantano-field-021' }, { key: 'boss-guardiao-pantano-field-022' }, { key: 'boss-guardiao-pantano-field-023' }, { key: 'boss-guardiao-pantano-field-025' }, { key: 'boss-guardiao-pantano-field-027' }, { key: 'boss-guardiao-pantano-field-028' }, { key: 'boss-guardiao-pantano-field-030' }, { key: 'boss-guardiao-pantano-field-031' }];
-      this.scene.anims.create({ key: animationKey, frames, frameRate: 12 * ANIMATION_SPEED_MULTIPLIER, repeat: -1 });
+      const frames = animation.frames.map(frame => ({ key: animation.key + '-' + frame }));
+      this.scene.anims.create({
+        key: animationKey, frames,
+        frameRate: (animation.frameRate || 12) * ANIMATION_SPEED_MULTIPLIER,
+        repeat: -1
+      });
     }
     state.areaSprite?.destroy();
     state.areaTimer?.remove?.(false);
-    state.areaSprite = this.scene.add.sprite(centerX, centerY, 'boss-guardiao-pantano-field-004')
+    state.areaSprite = this.scene.add.sprite(centerX, centerY, firstFrameKey)
       .setDisplaySize(ability.radius * 2, ability.radius * 2).setDepth(1190).play(animationKey);
     state.areaTimer = this.scene.time.delayedCall(ability.durationMs, () => {
       state.areaSprite?.destroy(); state.areaSprite = null; state.areaTimer = null;
