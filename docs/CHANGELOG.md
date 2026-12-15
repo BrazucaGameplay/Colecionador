@@ -1,3 +1,11 @@
+## 2.39.59 — restaurar o spawn de Goblins na Nova Ilha (14/12/2026)
+
+- Restaurada a zona de nascimento dos Goblins na área principal da Ilha 3, removida da configuração durante alterações posteriores.
+- Recuperados os parâmetros originalmente definidos: até 60 Goblins vivos, nível mínimo 10, intervalo de criação de 1.000 ms e reposição 1.000 ms após morte.
+- A zona compartilha o centro e o raio da população principal da ilha; o carregador volta a incluir os assets e animações do Goblin por meio do catálogo de spawn.
+- Preservada a zona existente de até 30 Orcs.
+- Versão PATCH: 2.39.58 → 2.39.59.
+
 ## 2.39.58 — corrigir ciclo de habilidades e controles de ativação automática (14/12/2026)
 
 - Adicionado controle independente de ativação automática por slot, preservando o botão de ativação manual e mantendo o automático ligado por padrão.

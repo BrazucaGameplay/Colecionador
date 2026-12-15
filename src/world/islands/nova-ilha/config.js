@@ -38,6 +38,7 @@ export const ISLAND_03_CONFIG = Object.freeze({
   treeTextureKeys: Object.freeze([]),
   spawnZones: Object.freeze([
     Object.freeze({
+      Object.freeze({
       id: 'orc-island-03',
       speciesId: 'orc',
       minLevel: 10,
@@ -51,7 +52,22 @@ export const ISLAND_03_CONFIG = Object.freeze({
       retryMs: 1000,
       spawnIntervalMs: 1000,
       enabled: true
-    })  ]),
+    }),
+    Object.freeze({
+      id: 'goblin-island-03',
+      speciesId: 'goblin',
+      minLevel: 10,
+      x: 1536,
+      y: 1536 + ISLAND_03_VERTICAL_OFFSET,
+      radius: 1000,
+      maxAlive: 60,
+      minPlayerDistance: 0,
+      collisionRadius: 22,
+      respawnMs: 1000,
+      retryMs: 1000,
+      spawnIntervalMs: 1000,
+      enabled: true
+    })]),
   spawn: Object.freeze({ x: 1536, y: 1536 + ISLAND_03_VERTICAL_OFFSET }),
   interactions: Object.freeze({
     islandHub: Object.freeze({
