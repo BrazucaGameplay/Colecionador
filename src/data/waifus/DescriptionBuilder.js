@@ -1,4 +1,12 @@
 const NESTED = ['effects', 'onHit', 'onTick', 'onExpire'];
+const STAT_LABELS = Object.freeze({
+  attack: 'Ataque', defense: 'Defesa', penetration: 'Penetração',
+  attackSpeed: 'Velocidade de ataque', movementSpeed: 'Velocidade de movimento',
+  maxHealth: 'Vida máxima', maxEnergy: 'Energia máxima',
+  healthRegen: 'Regeneração de vida', energyRegen: 'Regeneração de energia',
+  tenacity: 'Tenacidade'
+});
+
 function flattenEffects(effects, output = []) {
   for (const effect of effects || []) {
     if (!effect || typeof effect !== 'object') continue;
@@ -7,53 +15,138 @@ function flattenEffects(effects, output = []) {
   }
   return output;
 }
-function number(value) { return String(Number(value)).replace('.', ','); }
+function number(value) {
+  return Number(value).toLocaleString('pt-BR', { maximumFractionDigits: 2 });
+}
 function seconds(milliseconds) { return number(milliseconds / 1000); }
+function signed(value) { return (value > 0 ? '+' : '') + number(value); }
+function statDescription(effect) {
+  const label = STAT_LABELS[effect.stat] || effect.stat || 'Atributo';
+  const suffix = effect.mode === 'percent' ? '%' : '';
+  return label + ': ' + signed(effect.value) + suffix;
+}
 
-/** Gera a descrição operacional somente a partir dos parâmetros da habilidade. */
+/** Descreve parâmetros operacionais da habilidade usando somente os dados do catálogo. */
 export function buildActiveAbilityDescription(ability) {
-  const effects = flattenEffects(ability?.effects);
+  if (!ability) return '';
+  const effects = flattenEffects(ability.effects);
   const parts = [];
-  const damage = effects.find(effect => effect.type === 'damage');
-  const dot = effects.find(effect => effect.type === 'damage-over-time');
-  const hot = effects.find(effect => effect.type === 'heal-over-time');
+  const damages = effects.filter(effect => effect.type === 'damage' && Number.isFinite(effect.value));
+  const dots = effects.filter(effect => effect.type === 'damage-over-time' && Number.isFinite(effect.value));
+  const hots = effects.filter(effect => effect.type === 'heal-over-time' && Number.isFinite(effect.value));
+  const heals = effects.filter(effect => effect.type === 'heal' && Number.isFinite(effect.value));
+  const projectile = effects.find(effect => effect.type === 'projectile');
+  const hits = Math.max(1, Number(projectile?.hits) || 1);
+  const directTotal = damages.reduce((sum, effect) => sum + effect.value, 0) * hits;
+  const dotTotal = dots.reduce((sum, effect) => {
+    const ticks = effect.durationMs / Math.max(1, effect.intervalMs || 1000);
+    return sum + effect.value * ticks;
+  }, 0);
+
+  if (damages.length) {
+    const perImpact = damages.reduce((sum, effect) => sum + effect.value, 0);
+    parts.push(hits > 1
+      ? 'Dano por impacto: ' + number(perImpact) + ' · Impactos: ' + hits + ' · Dano total potencial: ' + number(directTotal)
+      : 'Dano: ' + number(perImpact));
+  }
+  for (const dot of dots) {
+    const perSecond = dot.value * 1000 / Math.max(1, dot.intervalMs || 1000);
+    const total = dot.value * (dot.durationMs / Math.max(1, dot.intervalMs || 1000));
+    parts.push((dot.descriptionLabel || 'Dano contínuo') + ': ' + number(perSecond) + '/s por ' +
+      seconds(dot.durationMs) + ' s (' + number(total) + ' no total por alvo)');
+  }
+  for (const hot of hots) {
+    const perSecond = hot.value * 1000 / Math.max(1, hot.intervalMs || 1000);
+    const total = hot.value * (hot.durationMs / Math.max(1, hot.intervalMs || 1000));
+    parts.push('Cura: ' + number(perSecond) + ' de vida/s por ' + seconds(hot.durationMs) +
+      ' s (' + number(total) + ' no total)');
+  }
+  for (const heal of heals) parts.push('Cura: ' + number(heal.value) + ' de vida por aplicação');
+  if (dots.length && damages.length) {
+    parts.push('Dano combinado por alvo: ' + number(directTotal + dotTotal));
+  } else if (dots.length && hits > 1) {
+    parts.push('Dano total potencial: ' + number(dotTotal * hits));
+  }
+
   const area = effects.find(effect => effect.type === 'area');
   const trap = effects.find(effect => effect.type === 'area-trap');
-  const stun = effects.find(effect => effect.type === 'stun');
-  const control = effects.find(effect => effect.type === 'apply-status' && effect.status !== 'stun');
+  const radius = ability.targeting?.type === 'area-around-caster'
+    ? ability.targeting.radius
+    : area?.radius ?? trap?.radius;
+  if (Number.isFinite(radius)) {
+    const meters = area || trap ? radius / 75 : null;
+    parts.push(meters !== null
+      ? 'Raio da área: ' + number(meters) + ' m'
+      : 'Raio de alcance: ' + number(radius));
+  }
+  if (trap) parts.push('Campo ativo: ' + seconds(trap.durationMs) + ' s · intervalo: ' + seconds(trap.intervalMs) + ' s');
 
-  if (hot) {
-    parts.push('Cura: ' + number(hot.value) + ' de vida/s');
-  } else {
-    if (ability?.targeting?.type === 'area-around-caster') {
-      parts.push('Área: ' + number(ability.targeting.radius));
-    }
-    if (damage) {
-      parts.push((dot ? 'Dano inicial: ' : 'Dano: ') + number(damage.value));
-    } else if (dot) {
-      parts.push('Dano: ' + number(dot.value * 1000 / Math.max(1, dot.intervalMs || 1000)) + '/s');
-    }
-    if (dot && damage) {
-      const dps = dot.value * 1000 / Math.max(1, dot.intervalMs || 1000);
-      parts.push((dot.descriptionLabel || 'Dano contínuo') + ': ' + number(dps) + '/s por ' + seconds(dot.durationMs) + ' s');
-    }
-    if (area) parts.push('Área: ' + number(area.radius / 75) + ' m');
-    if (trap) parts.push('Área: ' + number(trap.radius) + ' | Campo: ' + seconds(trap.durationMs) + ' s');
-    if (stun) parts.push('Atordoamento: ' + seconds(stun.durationMs) + ' s');
-    if (control) {
-      const multiplier = Number(control.metadata?.speedMultiplier);
-      if (control.status === 'rooted') {
-        parts.push((control.descriptionLabel || 'Enraizamento') + ': ' + seconds(control.durationMs) + ' s');
-      } else if (Number.isFinite(multiplier)) {
-        parts.push((control.descriptionLabel || 'Controle') + ': ' + number((1 - multiplier) * 100) + '% por ' + seconds(control.durationMs) + ' s');
+  for (const effect of effects) {
+    if (effect.type === 'stun' && Number.isFinite(effect.durationMs)) {
+      parts.push('Atordoamento: ' + seconds(effect.durationMs) + ' s');
+    } else if (effect.type === 'apply-status' && Number.isFinite(effect.durationMs)) {
+      const multiplier = Number(effect.metadata?.speedMultiplier);
+      if (Number.isFinite(multiplier)) {
+        parts.push((effect.descriptionLabel || 'Lentidão') + ': ' + number((1 - multiplier) * 100) +
+          '% por ' + seconds(effect.durationMs) + ' s');
+      } else if (effect.status === 'rooted') {
+        parts.push('Enraizamento: ' + seconds(effect.durationMs) + ' s');
+      } else if (effect.control) {
+        parts.push('Controle: ' + seconds(effect.durationMs) + ' s');
       }
+    } else if (effect.type === 'delay' && Number.isFinite(effect.durationMs)) {
+      parts.push('Conjuração: ' + seconds(effect.durationMs) + ' s');
     }
   }
 
-  const duration = hot?.durationMs ?? (!damage ? dot?.durationMs : null);
-  if (Number.isFinite(duration) && duration > 0) parts.push('Duração: ' + seconds(duration) + ' s');
-  if (Number.isFinite(ability?.cooldownMs) && ability.cooldownMs > 0) parts.push('Recarga: ' + seconds(ability.cooldownMs) + ' s');
-  const energy = ability?.cost?.energy;
-  if (Number.isFinite(energy) && energy > 0) parts.push('Energia: ' + number(energy));
+  if (projectile && Number.isFinite(projectile.speed)) parts.push('Velocidade do projétil: ' + number(projectile.speed));
+  if (Number.isFinite(ability.cooldownMs) && ability.cooldownMs > 0) parts.push('Recarga: ' + seconds(ability.cooldownMs) + ' s');
+  const energy = ability.cost?.energy ?? ability.energyCost;
+  if (Number.isFinite(energy)) parts.push(energy > 0 ? 'Custo: ' + number(energy) + ' de energia' : 'Custo: sem energia');
   return parts.join(' | ');
+}
+
+/** Resume os efeitos e valores-base de uma passiva, sem aplicar qualidade ou intimidade da instância. */
+export function buildPassiveAbilityDescription(passive) {
+  if (!passive) return '';
+  const combat = passive.combatEffect;
+  if (combat?.type === 'damage-to-energy') {
+    return 'Energia recebida ao sofrer dano: +' + number(combat.amount) + ' por golpe';
+  }
+  if (combat?.type === 'damage-vs-marked') {
+    return 'Dano adicional contra inimigos marcados: +' + number(combat.bonus);
+  }
+  if (combat?.type === 'damage-per-kill') {
+    const perKill = Number(combat.bonusPerStack) || 0;
+    const maximum = perKill * Math.max(1, Number(combat.maxStacks) || 1);
+    return 'Dano: +' + number(perKill) + ' por eliminação · Máximo: +' + number(maximum) +
+      ' · Duração: ' + seconds(combat.durationMs) + ' s';
+  }
+
+  if (passive.effect?.stat && Number.isFinite(passive.effect.value)) return statDescription(passive.effect);
+  const descriptors = [
+    ...(Array.isArray(passive.effects) ? flattenEffects(passive.effects) : []),
+    ...(Array.isArray(passive.modifiers) ? flattenEffects(passive.modifiers) : [])
+  ];
+  const parts = [];
+  for (const effect of descriptors) {
+    if (effect.type === 'gain-energy' && Number.isFinite(effect.amount)) {
+      parts.push('Energia: +' + number(effect.amount) + ' por ativação');
+    } else if (effect.type === 'heal' && Number.isFinite(effect.value)) {
+      parts.push('Vida restaurada: ' + number(effect.value) +
+        (passive.trigger === 'kill' ? ' por eliminação' : ' por aplicação'));
+    } else if (effect.type === 'damage-modifier' && Number.isFinite(effect.value)) {
+      if (effect.direction === 'incoming' || effect.value < 0) {
+        const condition = effect.condition?.sourceSpeciesIds?.length ? ' contra criaturas de gelo' : '';
+        parts.push('Redução de dano recebido: ' + number(Math.abs(effect.value)) + condition);
+      } else {
+        const condition = effect.condition?.targetHasStatus === 'hecathria-ruin'
+          ? ' contra inimigos afetados pelo Decreto da Ruína'
+          : effect.condition?.targetHasStatus ? ' contra inimigos sob efeito' : '';
+        parts.push('Dano adicional: +' + number(effect.value) + condition);
+      }
+    }
+  }
+  if (parts.length) return [...new Set(parts)].join(' · ');
+  return passive.statusSummary || passive.valueDescription || passive.description || '';
 }

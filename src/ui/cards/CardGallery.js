@@ -2,6 +2,7 @@ import { getBestiaryCatalog } from '../../data/bestiary/index.js';
 import { createWaifuCardArt } from '../../rendering/cards/WaifuCardLayers.js';
 import { getCardRarity } from '../../data/cards/classification.js';
 import { applyGridLayout } from '../layout/GridLayout.js';
+import { buildActiveAbilityDescription, buildPassiveAbilityDescription } from '../../data/waifus/DescriptionBuilder.js';
 
 const BASE = import.meta.env?.BASE_URL ?? '/';
 const asset = path => BASE + path;
@@ -288,6 +289,10 @@ export default class CardGallery {
         back.append(role);
       }
       back.append(node('p', 'html-game-ui__card-description', entry.description || 'Descrição ainda não cadastrada.'));
+      if (this.encyclopedia) {
+        back.append(node('span', 'html-game-ui__card-back-section-title', 'VALORES-BASE'));
+        back.append(node('span', 'html-game-ui__card-back-item', 'Qualidade Plebeia · Intimidade nível 1 · Poder da Habilidade 1'));
+      }
       if (entry.passiveAbilities?.length) {
         back.append(node('span', 'html-game-ui__card-back-section-title', 'PASSIVAS'));
         const passives = node('div', 'html-game-ui__card-back-list');
@@ -295,9 +300,11 @@ export default class CardGallery {
           const item = node('div', 'html-game-ui__card-back-item');
           item.append(node('strong', '', passive.name));
           const description = this.encyclopedia
-            ? (passive.flavorDescription || 'Descrição enciclopédica não cadastrada.')
+            ? (passive.flavorDescription || passive.description || 'Descrição não cadastrada.')
             : passiveValue(passive);
           item.append(node('span', '', description));
+          const baseValue = this.encyclopedia ? buildPassiveAbilityDescription(passive) : '';
+          if (baseValue) item.append(node('span', 'html-game-ui__card-back-value', baseValue));
           passives.append(item);
         }
         back.append(passives);
@@ -305,12 +312,9 @@ export default class CardGallery {
       if (entry.activeAbility) {
         const active = node('div', 'html-game-ui__card-back-item');
         active.append(node('strong', '', 'HABILIDADE ATIVA: ' + entry.activeAbility.name));
-        active.append(node('span', '', this.encyclopedia
-          ? (entry.activeAbility.flavorDescription || 'Descrição enciclopédica não cadastrada.')
-          : (entry.activeAbility.flavorDescription || entry.activeAbility.description || 'Descrição não cadastrada.')));
-        if (!this.encyclopedia && entry.activeAbility.description) {
-          active.append(node('span', 'html-game-ui__card-back-value', entry.activeAbility.description));
-        }
+        active.append(node('span', '', entry.activeAbility.flavorDescription || 'Descrição não cadastrada.'));
+        const baseValues = buildActiveAbilityDescription(entry.activeAbility);
+        if (baseValues) active.append(node('span', 'html-game-ui__card-back-value', baseValues));
         back.append(active);
       }
       if (entry.skin) {

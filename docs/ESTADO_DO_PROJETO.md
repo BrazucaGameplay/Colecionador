@@ -1,3 +1,10 @@
+## 2.39.98 — exibir valores-base completos das waifus no Bestiário (15/12/2026)
+
+- O verso das cartas de waifu no Bestiário passa a apresentar efeitos e valores-base derivados exclusivamente do catálogo, usando qualidade Plebeia, intimidade nível 1 e Poder da Habilidade 1.
+- As descrições incluem dano, cura, efeitos contínuos, quantidade de impactos, controle, área, conjuração, recarga, custo e valores das passivas condicionais quando declarados nos dados.
+- A galeria mantém os IDs canônicos das definições do catálogo; a apresentação não cria, substitui ou deriva IDs de cartas.
+- Versão PATCH: 2.39.97 → 2.39.98.
+
 ## 2.39.97 — aumentar levemente a escala do projétil de Sylvaria (15/12/2026)
 
 - Aumentado o núcleo visual do projétil de 132 × 33 para 150 × 38, mantendo sua proporção e origem.
