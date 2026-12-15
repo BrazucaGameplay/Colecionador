@@ -1,3 +1,11 @@
+## 2.39.94 — ampliar a busca e permitir curvas no projétil de Sylvaria (15/12/2026)
+
+- A aquisição de alvos agora considera inimigos vivos em um raio de 1.200 unidades ao redor do projétil, sem exigir que estejam à frente da trajetória.
+- A direção muda progressivamente durante a perseguição, permitindo curvas suaves e reacquisição de alvos após cada impacto.
+- Removido o encerramento prematuro após 120 unidades sem alvo; o projétil pode continuar buscando alvos durante até 8 segundos, respeitando o limite de cinco impactos.
+- Mantidos dano por impacto, pipeline de habilidade, escala visual, custo, recarga e passivas.
+- Versão PATCH: 2.39.93 → 2.39.94.
+
 ## 2.39.93 — alinhar o ícone de Sylvaria ao projétil de energia (15/12/2026)
 
 - O ícone da habilidade passa a apontar para o mesmo arquivo SVG usado no projétil renderizado no combate; não existe mais uma ilustração separada de flecha.
