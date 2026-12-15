@@ -56,9 +56,9 @@ export const ISLAND_06_CONFIG = Object.freeze({
   interactions: Object.freeze({
     islandHub: Object.freeze({
       id: 'island-06-bridge-exit', type: 'bridge', showPortalMarker: true,
-      x: 3050, y: 700, radiusX: 120, radiusY: 200,
-      activationRange: 150, discoveryLabelOffsetY: 220,
-      approach: Object.freeze({ x: 2960, y: 760 })
+      x: 3500, y: 360, radiusX: 180, radiusY: 150,
+      activationRange: 160, discoveryLabelOffsetY: 0, portalMarkerScale: 3,
+      approach: Object.freeze({ x: 3400, y: 430 })
     })
   })
 });

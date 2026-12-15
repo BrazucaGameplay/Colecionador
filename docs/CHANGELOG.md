@@ -1,3 +1,9 @@
+## 2.39.64 — reposicionar e ampliar o indicador da ponte (15/12/2026)
+
+- Movido o ponto de interação e o indicador da entrada para o meio do trecho frontal da ponte, em (3500, 360) no mundo.
+- Ampliado o conjunto visual do indicador para escala 3×, incluindo brilho, núcleo e textos, sem ampliar o sprite/arte do terreno.
+- Mantida a área caminhável da ponte e a ativação do painel por toque no indicador.
+
 ## 2.39.63 — restaurar o acesso à ponte da Ilha do Bosque (15/12/2026)
 
 - Estendida a área caminhável para incluir somente o tabuleiro da ponte, mantendo as faces do penhasco fora da navegação.

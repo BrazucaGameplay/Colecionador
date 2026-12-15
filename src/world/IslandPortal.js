@@ -48,13 +48,16 @@ export function createIslandPortal(scene, config) {
 
   // Portais ilustrados recebem o texto acima do topo real da imagem, considerando
   // o tamanho final após escala. O acesso da Árvore Ancestral mantém sua posição aprovada.
-  const labelOffset = Number(definition.discoveryLabelOffsetY) ||
-    (hasPortalAsset ? portalImageHeight + 70 : isBridge ? 230 : 590);
+  const labelOffset = isBridge
+    ? (Number(definition.discoveryLabelOffsetY) || 0)
+    : (Number(definition.discoveryLabelOffsetY) || (hasPortalAsset ? portalImageHeight + 70 : 590));
 
   const title = hasPortalAsset || isBridge
     ? 'PORTAL'
     : 'PORTAL DA ÁRVORE ANCESTRAL';
   const markerY = -labelOffset;
+  const marker = scene.add.container(0, 0)
+    .setScale(Number(definition.portalMarkerScale) > 0 ? Number(definition.portalMarkerScale) : 1);
   const glow = scene.add.circle(0, markerY - 52, 24, 0x54d9ff, 0.18)
     .setStrokeStyle(3, 0x9cecff, 0.95);
   const core = scene.add.circle(0, markerY - 52, 9, 0x9cecff, 0.95);
@@ -81,7 +84,8 @@ export function createIslandPortal(scene, config) {
     align: 'center'
   }).setOrigin(0.5);
 
-  container.add([glow, core, titleText, actionText]);
+  marker.add([glow, core, titleText, actionText]);
+  container.add(marker);
   scene.tweens.add({
     targets: [glow, core],
     alpha: { from: 0.58, to: 1 },
