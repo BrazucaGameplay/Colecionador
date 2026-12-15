@@ -7,7 +7,7 @@ export const ISLAND_06_CONFIG = Object.freeze({
   shape: Object.freeze({ centerX: 2048, centerY: 1799, coreRadius: 1450, baseRadius: 1980, inset: 32 }),
   oceanBounds: Object.freeze({ margin: 240, panBufferFactor: 1.02, minZoom: 0.18 }),
   terrainPlacement: Object.freeze({ x: 0, y: 0, width: 4096, height: 3598 }),
-  assetVersion: '20261215-island-06-v1',
+  assetVersion: '20261215-island-06-v2',
   audioRegionId: 'island-01',
   assets: Object.freeze({
     terrain: Object.freeze({ key: 'island-06-terrain', path: 'assets/world/islands/Island_bosque/ilha_bosque_1200.webp' }),

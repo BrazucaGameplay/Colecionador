@@ -1,3 +1,9 @@
+## 2.39.61 — variar a escala das árvores da Ilha do Bosque (15/12/2026)
+
+- Cada uma das três espécies agora possui uma árvore grande (520), uma média (420) e uma pequena (330).
+- As áreas de colisão foram ajustadas proporcionalmente à escala visual; posições, espécies, terreno, tronco e saída pela ponte foram preservados.
+- Versão PATCH: 2.39.60 → 2.39.61.
+
 ## 2.39.60 — adicionar a Ilha do Bosque e suas estruturas (15/12/2026)
 
 - Integrada a Ilha do Bosque ao catálogo como sexto destino, com o terreno original preservado na proporção 1200 × 1054.
