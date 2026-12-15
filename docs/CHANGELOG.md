@@ -1,3 +1,9 @@
+## 2.39.74 — integrar cartas do Bestiário e corrigir a descrição de Sylvaria (15/12/2026)
+
+- Registrada a carta Lobo de Gelo na espécie existente Lobo Invernal, sem duplicar a definição de monstro nem alterar seu balanceamento.
+- Conectada a carta existente do Guardião da Floresta ao registro de Boss e incluída na validação obrigatória de carta.
+- Corrigida a descrição de Sylvaria para corresponder ao funcionamento da Armadilha de Raízes.
+
 ## 2.39.73 — integrar a Armadilha de Raízes de Sylvaria (15/12/2026)
 
 - Cadastrada Sylvaria como Raro e implementada a Armadilha de Raízes como área persistente fixa, com verificação periódica de novos inimigos e aplicação única de dano por alvo.

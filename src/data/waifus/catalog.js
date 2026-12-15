@@ -288,7 +288,7 @@ export const WAIFU_CATALOG = Object.freeze([
     displaySpeciesName: 'Sylvaria',
     rarity: 'Raro',
     cardAsset: 'assets/cards/waifus/sylvaria.webp',
-    description: 'Uma guardiã da natureza que prende inimigos em raízes surgidas do solo.',
+    description: 'Uma guardiã ligada à natureza que cria armadilhas de raízes sob os inimigos, causando dano e enraizando quem permanece ou entra na área.',
     activeAbility: createActiveAbility({
       id: 'sylvaria-armadilha-de-raizes',
       name: 'Armadilha de Raízes',

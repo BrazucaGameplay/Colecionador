@@ -201,6 +201,11 @@ export const MONSTER_DEFINITIONS = Object.freeze({
     }),
     experience: 500,
     drops: getMonsterDropTable('lobo-invernal'),
+    bestiary: Object.freeze({
+      name: 'Lobo de Gelo',
+      description: 'Um lobo ágil que avança contra o alvo com uma investida.',
+      cardAsset: 'assets/cards/monsters/lobo-de-gelo/lobo_gelo.webp'
+    }),
     collision: Object.freeze({ radius: 20 }),
     deathDurationMs: 600,
     visual: Object.freeze({

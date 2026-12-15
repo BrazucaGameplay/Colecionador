@@ -1,3 +1,11 @@
+## Integrar cartas do Lobo de Gelo e do Guardião da Floresta; corrigir Sylvaria (2.39.74)
+
+- A carta do Lobo de Gelo foi conectada à espécie existente `lobo-invernal`, mantendo seus atributos, comportamento, experiência e drops. O nome exibido no Bestiário é Lobo de Gelo; a descrição registra apenas sua agilidade e a investida já representada no conjunto de animações.
+- A carta existente do Guardião da Floresta foi conectada ao registro de Boss, e a validação de assets passou a exigir a carta WebP correspondente.
+- A descrição de Sylvaria no catálogo de waifus foi alinhada à habilidade Armadilha de Raízes: a armadilha causa dano e enraizamento em inimigos presentes ou que entrem na área.
+- Nenhum atributo, drop, efeito ou habilidade foi alterado.
+- Versão PATCH: 2.39.73 → 2.39.74.
+
 ## Integrar Sylvaria e sua Armadilha de Raízes (2.39.73)
 
 - Sylvaria foi cadastrada com raridade Raro e sua carta existente `assets/cards/waifus/sylvaria.webp`.

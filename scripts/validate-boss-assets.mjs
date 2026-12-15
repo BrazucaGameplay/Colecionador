@@ -74,7 +74,7 @@ async function validateGuardianAssets(guardian, label, frames, { requireCard = f
   if (!frames.length) throw new Error('A habilidade do ' + label + ' precisa referenciar ao menos um quadro.');
 }
 await validateGuardianAssets(GUARDIAO_DO_PANTANO_BOSS, 'Guardião do Pântano', swampSkillFrames, { requireCard: true });
-await validateGuardianAssets(GUARDIAO_DA_FLORESTA_BOSS, 'Guardião da Floresta', forestSkillFrames);
+await validateGuardianAssets(GUARDIAO_DA_FLORESTA_BOSS, 'Guardião da Floresta', forestSkillFrames, { requireCard: true });
 
 const iceGiant = GIGANTE_DE_GELO_ANCIAO_BOSS;
 const iceGiantCardPath = base + iceGiant.bestiary.cardAsset;

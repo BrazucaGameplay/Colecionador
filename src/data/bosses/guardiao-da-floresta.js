@@ -11,7 +11,7 @@ const stats = Object.freeze({
 });
 export const GUARDIAO_DA_FLORESTA_BOSS = Object.freeze({
   id: 'guardiao-da-floresta', category: 'boss', name: 'Guardião da Floresta', unique: true, speed: 200, attackRangeMeters: 20,
-  bestiary: Object.freeze({ name: 'Guardião da Floresta', description: 'Um antigo protetor das florestas que vigia as terras verdes e repele invasores com orbes de energia e forças naturais.' , cardAsset: null }),
+  bestiary: Object.freeze({ name: 'Guardião da Floresta', description: 'Um antigo protetor das florestas que vigia as terras verdes e repele invasores com orbes de energia e forças naturais.' , cardAsset: 'assets/cards/bosses/guardião_floresta.webp' }),
   stats, experience: 10000, collision: Object.freeze({ radius: 24 }), deathDurationMs: 650,
   behavior: Object.freeze({ kind: 'basic-ranged', attacks: Object.freeze(['green-orb']) }),
   basicAttack: Object.freeze({ id: 'green-orb', kind: 'green-orb', range: 1500, chargeMs: 850, projectileSpeed: 700 }),
