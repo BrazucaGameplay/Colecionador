@@ -1,3 +1,8 @@
+## 2.39.76 — cadastrar descrições enciclopédicas das habilidades de Tharion (15/12/2026)
+
+- Adicionadas descrições narrativas em português às seis habilidades de Tharion, alinhadas aos alvos e efeitos definidos na ficha.
+- Mantidos intactos os parâmetros de combate, a rotação e o runtime independente do Boss.
+
 ## 2.39.75 — integrar Tharion ao Bestiário e criar HUD próprio (15/12/2026)
 
 - Registrada a carta de Tharion, Carrasco de Gelo, no Bestiário por metadados próprios, sem incluí-lo no catálogo comum de spawn.
