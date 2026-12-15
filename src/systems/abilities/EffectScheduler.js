@@ -26,6 +26,16 @@ export default class EffectScheduler {
     return true;
   }
 
+  cancelBySource(sourceId) {
+    if (!sourceId) return 0;
+    let cancelled = 0;
+    for (const [id, effect] of this.effects) {
+      if (effect.metadata?.sourceId !== sourceId) continue;
+      if (this.cancel(id, 'source-removed')) cancelled++;
+    }
+    return cancelled;
+  }
+
   update(now = 0) {
     if (this.destroyed || !this.effects.size) return;
     for (const [id, effect] of this.effects) {

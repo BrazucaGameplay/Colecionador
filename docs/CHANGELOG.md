@@ -1,3 +1,9 @@
+## 2.39.73 — integrar a Armadilha de Raízes de Sylvaria (15/12/2026)
+
+- Cadastrada Sylvaria como Raro e implementada a Armadilha de Raízes como área persistente fixa, com verificação periódica de novos inimigos e aplicação única de dano por alvo.
+- Adicionado o status genérico Enraizamento, que impede movimento sem bloquear ataques; armadilhas são canceladas ao remover a carta equipada.
+- Parâmetros: raio 180, campo 3 s, dano 180, enraizamento até 3 s, energia 25 e recarga 10 s. Animação e ícone permanecem para etapa posterior.
+
 ## 2.39.72 — tornar a remoção da Lentidão de Raízes determinística (15/12/2026)
 
 - Transferida a propriedade do modificador de velocidade da Lentidão de Raízes para o ciclo de vida da área no BossAbilitySystem.

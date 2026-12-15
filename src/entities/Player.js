@@ -91,6 +91,13 @@ export default class Player {
   setMoving(value) { this.moving = this.alive && Boolean(value); }
   applyStun(now = 0, durationMs = 0) { if (!this.alive) return false; this.stunnedUntil = Math.max(this.stunnedUntil, Number(now) + Math.max(0, Number(durationMs) || 0)); this.moving = false; return true; }
   isStunned(now = 0) { return this.alive && Number(now) < this.stunnedUntil; }
+  isRooted(now = 0) {
+    if (!this.alive || !this.statusEffects) return false;
+    for (const status of this.statusEffects.values()) {
+      if (status.id === 'rooted' && Number(now) < Number(status.endsAt)) return true;
+    }
+    return false;
+  }
   markCombat(now, duration = 5000) { this.inCombatUntil = Math.max(this.inCombatUntil, Number(now) + duration); }
   isInCombat(now) { return Number(now) < this.inCombatUntil; }
 

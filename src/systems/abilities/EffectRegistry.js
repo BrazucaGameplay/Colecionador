@@ -10,10 +10,11 @@ import damageOverTime from './effects/damage-over-time.js';
 import area from './effects/area.js';
 import delay from './effects/delay.js';
 import healOverTime from './effects/heal-over-time.js';
+import areaTrap from './effects/area-trap.js';
 
 export const EFFECT_TYPES = Object.freeze([
   'damage', 'heal', 'stun', 'gain-energy', 'modify-stat', 'damage-modifier',
-  'apply-status', 'projectile', 'damage-over-time', 'area', 'delay', 'heal-over-time'
+  'apply-status', 'projectile', 'damage-over-time', 'area', 'area-trap', 'delay', 'heal-over-time'
 ]);
 
 /** Registro de executores de efeitos declarativos. */
@@ -33,6 +34,7 @@ export default class EffectRegistry {
     this.register('area', area);
     this.register('delay', delay);
     this.register('heal-over-time', healOverTime);
+    this.register('area-trap', areaTrap);
   }
 
   static getRegisteredTypes() { return [...EFFECT_TYPES]; }

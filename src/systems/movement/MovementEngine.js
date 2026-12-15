@@ -180,7 +180,7 @@ export default class MovementEngine {
       const state = this.states.get(id);
       const intent = this.intents.resolve(id);
 
-      if (actor?.isStunned?.(now)) {
+      if (actor?.isStunned?.(now) || actor?.isRooted?.(now)) {
         actor.setMoving(false);
         continue;
       }

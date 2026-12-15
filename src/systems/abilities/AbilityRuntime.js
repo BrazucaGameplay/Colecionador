@@ -63,6 +63,7 @@ export default class AbilityRuntime {
       this.services.bus?.off?.(instanceId);
       this.services.damagePipeline?.unregister(instanceId);
       this.services.status?.removeBySource(instanceId);
+      this.services.scheduler?.cancelBySource?.(instanceId);
       this.nextActivationAt.delete(instanceId);
     }
     for (const instanceId of this.autoDisabledInstances) {
@@ -246,6 +247,7 @@ export default class AbilityRuntime {
       this.services.bus?.off?.(instanceId);
       this.services.damagePipeline?.unregister(instanceId);
       this.services.status?.removeBySource(instanceId);
+      this.services.scheduler?.cancelBySource?.(instanceId);
     }
     this.nextActivationAt.clear();
     this.autoDisabledInstances.clear();

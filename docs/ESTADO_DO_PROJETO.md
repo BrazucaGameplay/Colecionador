@@ -1,3 +1,11 @@
+## Integrar Sylvaria e sua Armadilha de Raízes (2.39.73)
+
+- Sylvaria foi cadastrada com raridade Raro e sua carta existente `assets/cards/waifus/sylvaria.webp`.
+- A Armadilha de Raízes fixa o campo na posição do alvo no lançamento por 3 segundos. Inimigos presentes ou que entrarem recebem 180 de dano uma única vez por armadilha e Enraizamento por até 3 segundos.
+- A habilidade tem raio de 180 unidades, custo de 25 de energia e recarga de 10 segundos. Não inclui animação nem ícone.
+- Passivas e origem de obtenção da carta não foram definidas nesta alteração; não foram inventadas.
+- Versão PATCH: 2.39.72 → 2.39.73.
+
 ## Corrigir a propriedade da lentidão de raízes (2.39.72)
 
 - A velocidade reduzida da Emboscada de Raízes passa a ser controlada diretamente pelo ciclo de vida da área, com um modificador exclusivo por instância de Boss.

@@ -92,6 +92,14 @@ export default class Monster {
     return this.alive && Number(now) < this.stunnedUntil;
   }
 
+  isRooted(now = 0) {
+    if (!this.alive || !this.statusEffects) return false;
+    for (const status of this.statusEffects.values()) {
+      if (status.id === 'rooted' && Number(now) < Number(status.endsAt)) return true;
+    }
+    return false;
+  }
+
   markCombat(now, duration = 5000) {
     this.inCombatUntil = Math.max(this.inCombatUntil, Number(now) + duration);
   }

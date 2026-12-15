@@ -18,6 +18,7 @@ export function buildActiveAbilityDescription(ability) {
   const dot = effects.find(effect => effect.type === 'damage-over-time');
   const hot = effects.find(effect => effect.type === 'heal-over-time');
   const area = effects.find(effect => effect.type === 'area');
+  const trap = effects.find(effect => effect.type === 'area-trap');
   const stun = effects.find(effect => effect.type === 'stun');
   const control = effects.find(effect => effect.type === 'apply-status' && effect.status !== 'stun');
 
@@ -37,10 +38,13 @@ export function buildActiveAbilityDescription(ability) {
       parts.push((dot.descriptionLabel || 'Dano contínuo') + ': ' + number(dps) + '/s por ' + seconds(dot.durationMs) + ' s');
     }
     if (area) parts.push('Área: ' + number(area.radius / 75) + ' m');
+    if (trap) parts.push('Área: ' + number(trap.radius) + ' | Campo: ' + seconds(trap.durationMs) + ' s');
     if (stun) parts.push('Atordoamento: ' + seconds(stun.durationMs) + ' s');
     if (control) {
       const multiplier = Number(control.metadata?.speedMultiplier);
-      if (Number.isFinite(multiplier)) {
+      if (control.status === 'rooted') {
+        parts.push((control.descriptionLabel || 'Enraizamento') + ': ' + seconds(control.durationMs) + ' s');
+      } else if (Number.isFinite(multiplier)) {
         parts.push((control.descriptionLabel || 'Controle') + ': ' + number((1 - multiplier) * 100) + '% por ' + seconds(control.durationMs) + ' s');
       }
     }

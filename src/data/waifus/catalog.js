@@ -281,6 +281,34 @@ export const WAIFU_CATALOG = Object.freeze([
         effect: Object.freeze({ stat: 'maxHealth', mode: 'flat', value: 200 })
       })
     ])
+  }),
+  Object.freeze({
+    id: 'sylvaria',
+    name: 'Sylvaria',
+    displaySpeciesName: 'Sylvaria',
+    rarity: 'Raro',
+    cardAsset: 'assets/cards/waifus/sylvaria.webp',
+    description: 'Uma guardiã da natureza que prende inimigos em raízes surgidas do solo.',
+    activeAbility: createActiveAbility({
+      id: 'sylvaria-armadilha-de-raizes',
+      name: 'Armadilha de Raízes',
+      flavorDescription: 'Cria uma armadilha fixa sob o alvo. Inimigos que estiverem ou entrarem na área recebem dano uma única vez e ficam enraizados.',
+      kind: 'area-trap-control',
+      cooldownMs: 10000,
+      cost: Object.freeze({ energy: 25 }),
+      targeting: Object.freeze({ type: 'current-target' }),
+      effects: Object.freeze([Object.freeze({
+        type: 'area-trap',
+        radius: 180,
+        durationMs: 3000,
+        intervalMs: 50,
+        effects: Object.freeze([
+          Object.freeze({ type: 'damage', target: 'target', value: 180, damageType: 'skill', multiplier: Object.freeze({ stat: 'skillPower' }) }),
+          Object.freeze({ type: 'apply-status', target: 'target', status: 'rooted', descriptionLabel: 'Enraizamento', durationMs: 3000, control: true, metadata: Object.freeze({ sourceAbilityId: 'sylvaria-armadilha-de-raizes' }) })
+        ])
+      })])
+    }),
+    passiveAbilities: Object.freeze([])
   })
 
 ]);
@@ -299,7 +327,7 @@ function validateEffectDescriptor(effect) {
     damage: ['value'], heal: ['value'], stun: ['durationMs'], 'modify-stat': ['value'], 'damage-modifier': ['value'],
     'damage-over-time': ['value','intervalMs','durationMs'],
     'heal-over-time': ['value','intervalMs','durationMs'],
-    delay: ['durationMs'], area: ['radius'], projectile: ['speed']
+    delay: ['durationMs'], area: ['radius'], 'area-trap': ['radius','durationMs','intervalMs'], projectile: ['speed']
   };
   for (const field of requiredNumbers[effect.type] || []) {
     if (!Number.isFinite(effect[field]) || effect[field] < 0) return false;
@@ -309,6 +337,7 @@ function validateEffectDescriptor(effect) {
   if (['damage-over-time','heal-over-time'].includes(effect.type) &&
       (!Number.isFinite(effect.intervalMs) || effect.intervalMs <= 0)) return false;
   if (effect.type === 'area' && (effect.radius <= 0 || !Array.isArray(effect.effects) || !effect.effects.length)) return false;
+  if (effect.type === 'area-trap' && (effect.radius <= 0 || effect.durationMs <= 0 || effect.intervalMs <= 0 || !Array.isArray(effect.effects) || !effect.effects.length)) return false;
   if (effect.type === 'delay' && (!Array.isArray(effect.effects) || !effect.effects.length)) return false;
   if (effect.type === 'projectile' && (effect.speed <= 0 || !Array.isArray(effect.onHit) || !effect.onHit.length)) return false;
   if (['damage','stun'].includes(effect.type) && !['target','area'].includes(effect.target)) return false;
