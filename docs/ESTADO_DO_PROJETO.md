@@ -1,9 +1,9 @@
-## 2.40.0 — exibir valores atuais de cada instância na Jaula (15/12/2026)
+## 2.39.100 — exibir valores atuais de cada instância na Jaula (15/12/2026)
 
 - O verso das cartas da Jaula calcula os valores da habilidade ativa e das passivas com a qualidade e a intimidade registradas na aquisição.
 - O cálculo reutiliza os escalonadores do combate para manter a mesma regra de qualidade e progressão por instância.
 - A enciclopédia do Bestiário continua exibindo os valores-base; raridade e IDs das cartas não são alterados.
-- Versão MINOR: 2.39.99 → 2.40.0.
+- Versão PATCH: 2.39.99 → 2.39.100.
 
 ## 2.39.99 — priorizar habilidade ativa no verso das cartas de waifu (15/12/2026)
 
