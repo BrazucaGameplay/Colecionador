@@ -1,3 +1,9 @@
+## 2.39.90 — corrigir o validador do SVG de Sylvaria (15/12/2026)
+
+- Ajustada a verificação da tag inicial do SVG para validar corretamente o asset da Flecha Perseguidora no prebuild.
+- Nenhuma alteração visual ou de combate.
+- Versão PATCH: 2.39.89 → 2.39.90.
+
 ## 2.39.89 — aplicar o visual de energia da referência 5 à Flecha Perseguidora (15/12/2026)
 
 - Substituída a seta geométrica por uma composição SVG orgânica com rastros verdes entrelaçados, núcleo luminoso e filtros de brilho, usando a quinta referência aprovada.

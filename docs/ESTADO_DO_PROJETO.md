@@ -1,3 +1,9 @@
+## 2.39.90 — corrigir a verificação do SVG da Flecha Perseguidora (15/12/2026)
+
+- Corrigida a condição do validador para reconhecer a abertura do SVG sem interpretar incorretamente o espaço após a tag.
+- O asset vetorial, sua composição visual e a integração no combate permanecem inalterados.
+- Versão PATCH: 2.39.89 → 2.39.90.
+
 ## 2.39.89 — substituir a flecha geométrica pelo efeito de energia da referência 5 (15/12/2026)
 
 - O projétil de Sylvaria passa a usar um SVG vetorial de energia vegetal, com fitas entrelaçadas, núcleo luminoso, transparência e brilho suave, inspirado na quinta referência visual escolhida.

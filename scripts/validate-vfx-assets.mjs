@@ -74,7 +74,7 @@ console.log('Spritesheet do Golpe Esmagador válido (WebP 768 × 768, 16 quadros
 
 const sylvariaArrowPath = 'public/assets/effects/waifus/sylvaria/flecha-perseguidora.svg';
 const sylvariaArrow = await readFile(sylvariaArrowPath, 'utf8');
-if (!/^<svg\\s/.test(sylvariaArrow) || !/viewBox="0 0 480 120"/.test(sylvariaArrow) ||
+if (!sylvariaArrow.startsWith('<svg ') || !sylvariaArrow.includes('viewBox="0 0 480 120"') ||
     !/id="softGlow"/.test(sylvariaArrow) || !/id="tightGlow"/.test(sylvariaArrow) ||
     !sylvariaArrow.includes('fill="url(#core)"')) {
   throw new Error('Asset SVG da Flecha Perseguidora inválido ou sem composição de energia: ' + sylvariaArrowPath);
