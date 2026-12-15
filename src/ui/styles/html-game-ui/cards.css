@@ -202,6 +202,10 @@
   transform: rotateY(180deg);
   padding: 10px 8px;
   box-sizing: border-box;
+  justify-content: flex-start;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
 }
 :is(.html-game-ui__panel--bestiary, .html-game-ui__panel--waifus) .html-game-ui__card-expanded {
   width: auto;

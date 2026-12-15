@@ -1,3 +1,11 @@
+## Exibir descrições completas das habilidades nas cartas de Boss (2.39.78)
+
+- O verso das cartas do Bestiário passa a permitir rolagem vertical, mantendo acessíveis a descrição geral, as habilidades e as passivas em telas móveis.
+- O Gigante de Gelo Ancião recebeu a descrição enciclopédica de seu golpe corpo a corpo, exibida como Ataque Básico.
+- As seis habilidades de Tharion e as habilidades/passiva dos demais Bosses permanecem vinculadas aos textos enciclopédicos já cadastrados.
+- Nenhum parâmetro, efeito ou comportamento de combate foi alterado.
+- Versão PATCH: 2.39.77 → 2.39.78.
+
 ## Aprimorar descrições enciclopédicas dos Bosses (2.39.77)
 
 - O Sentinela Caído agora é apresentado como antigo protetor da Caverna de Musgo, com o Impacto Sísmico e a Fúria refletidos em sua narrativa.

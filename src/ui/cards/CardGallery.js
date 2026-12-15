@@ -342,6 +342,14 @@ export default class CardGallery {
           }
           back.append(list);
         }
+        const basicAttack = entry.definition?.basicAttack;
+        if (basicAttack?.bestiaryDescription) {
+          back.append(node('span', 'html-game-ui__card-back-section-title', 'ATAQUE BÁSICO'));
+          const item = node('div', 'html-game-ui__card-back-item');
+          item.append(node('strong', '', basicAttack.name || 'Ataque básico'));
+          item.append(node('span', '', basicAttack.bestiaryDescription));
+          back.append(item);
+        }
         const enrage = entry.definition?.enrage;
         if (enrage) {
           back.append(node('span', 'html-game-ui__card-back-section-title', 'PASSIVA'));

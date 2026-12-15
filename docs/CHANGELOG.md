@@ -1,3 +1,9 @@
+## 2.39.78 — exibir descrições das habilidades nas cartas de Boss (15/12/2026)
+
+- Corrigida a rolagem do verso das cartas do Bestiário para permitir ler a descrição completa e todas as seções de habilidades em telas móveis.
+- Adicionada a descrição enciclopédica do ataque básico do Gigante de Gelo Ancião e sua exibição como Ataque Básico.
+- Mantidas as habilidades, passivas, parâmetros de combate e o runtime independente de Tharion.
+
 ## 2.39.77 — aprimorar descrições dos Bosses do catálogo (15/12/2026)
 
 - Reescritas as descrições enciclopédicas do Sentinela Caído, Guardião do Pântano, Guardião da Floresta e Gigante de Gelo Ancião, diferenciando suas identidades e refletindo os comportamentos já cadastrados.
