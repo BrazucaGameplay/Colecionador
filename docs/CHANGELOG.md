@@ -1,3 +1,10 @@
+## 2.39.93 — alinhar o ícone de Sylvaria ao projétil de energia (15/12/2026)
+
+- O ícone da habilidade passa a apontar para o mesmo arquivo SVG usado no projétil renderizado no combate; não existe mais uma ilustração separada de flecha.
+- Nome e descrições atualizados para Projétil Perseguidor, refletindo a habilidade como projétil de energia natural.
+- Mantidos comportamento, escala, trajetória, dano, custo e recarga.
+- Versão PATCH: 2.39.92 → 2.39.93.
+
 ## 2.39.92 — ampliar a Flecha Perseguidora e redesenhar seu ícone (15/12/2026)
 
 - Aumentada em 50% a dimensão visual do projétil no combate, de 192 × 48 para 288 × 72, sem alterar a lógica de perseguição ou dano.
