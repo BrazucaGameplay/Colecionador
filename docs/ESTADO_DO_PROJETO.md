@@ -1,3 +1,8 @@
+## 2.39.88 — ampliar a escala da Flecha Perseguidora (15/12/2026)
+
+- A flecha teleguiada de Sylvaria passa a ser renderizada em escala 3×, mantendo a perseguição, orientação e os cinco impactos.
+- Versão PATCH: 2.39.87 → 2.39.88.
+
 ## 2.39.87 — corrigir o projétil de Sylvaria para flecha (15/12/2026)
 
 - O projétil encadeado deixa de ser desenhado como esfera: agora tem haste, ponta e penas traseiras, com acabamento de energia vegetal.

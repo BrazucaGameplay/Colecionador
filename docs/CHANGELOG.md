@@ -1,3 +1,8 @@
+## 2.39.88 — ampliar a escala da Flecha Perseguidora (15/12/2026)
+
+- Aumentada para 3× a escala visual do projétil de Sylvaria, sem alterar velocidade, seleção de alvos ou dano.
+- Versão PATCH: 2.39.87 → 2.39.88.
+
 ## 2.39.87 — substituir o orbe de Sylvaria por flecha teleguiada (15/12/2026)
 
 - Substituída a esfera verde do projétil encadeado por uma flecha vegetal com haste luminosa, ponta definida e penas traseiras.

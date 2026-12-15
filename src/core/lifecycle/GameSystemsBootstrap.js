@@ -139,7 +139,7 @@ export default class GameSystemsBootstrap {
               return true;
             }
             if (!scene.events?.on || typeof getTargets !== 'function') return false;
-            const projectile = scene.add.container(caster.x, caster.y - 18).setDepth(1200);
+            const projectile = scene.add.container(caster.x, caster.y - 18).setDepth(1200).setScale(3);
             const shaftGlow = scene.add.rectangle(-5, 0, 48, 10, 0x65e52d, 0.3);
             const shaft = scene.add.rectangle(-6, 0, 43, 4, 0xe3ffad, 1);
             const arrowHeadGlow = scene.add.triangle(18, 0, -10, -15, -10, 15, 17, 0, 0x55df2c, 0.55);
