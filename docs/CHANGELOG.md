@@ -1,3 +1,10 @@
+## 2.39.79 — vincular Sylvaria ao drop do Guardião da Floresta (15/12/2026)
+
+- Adicionada Sylvaria à tabela `boss:guardiao-da-floresta`, usando o ID já existente no catálogo de waifus e a carta oficial cadastrada.
+- Ao derrotar o Guardião da Floresta, o resolvedor passa a rolar a obtenção de Sylvaria com 20% de chance e qualidade conforme os pesos compartilhados das demais recompensas de Boss.
+- Mantido o fluxo existente de aquisição, coleção, equipamento, Casa e persistência; nenhum sistema de carta de Boss foi criado.
+- Versão PATCH: 2.39.78 → 2.39.79.
+
 ## 2.39.78 — exibir descrições das habilidades nas cartas de Boss (15/12/2026)
 
 - Corrigida a rolagem do verso das cartas do Bestiário para permitir ler a descrição completa e todas as seções de habilidades em telas móveis.

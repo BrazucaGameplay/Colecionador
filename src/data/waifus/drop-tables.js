@@ -37,6 +37,17 @@ export const WAIFU_DROP_TABLES = Object.freeze({
       chance: 0.20,
       qualityWeights: WAIFU_QUALITY_WEIGHTS
     }),
+  ]),
+
+  'boss:guardiao-da-floresta': Object.freeze([
+    Object.freeze({
+      id: 'guardiao-da-floresta-sylvaria-card',
+      kind: 'waifu-card',
+      waifuId: 'sylvaria',
+      name: 'Sylvaria',
+      chance: 0.20,
+      qualityWeights: WAIFU_QUALITY_WEIGHTS
+    })
   ])
 });
 
