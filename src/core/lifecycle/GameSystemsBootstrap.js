@@ -126,15 +126,79 @@ export default class GameSystemsBootstrap {
         vfx: { playAt: options => scene.abilityVfx?.playAt(options) || null },
         health: { restore: (target, amount) => target?.restoreHealth?.(amount) !== false },
         projectiles: {
-          launch: ({ caster, target, speed, onHit }) => {
-            if (!scene.add || !scene.tweens || !caster?.alive || !target?.alive) return false;
-            const projectile = scene.add.circle(caster.x, caster.y - 18, 14, 0x63d9ed, 1)
-              .setStrokeStyle(2, 0xe7fbff, 1).setDepth(1200);
-            const travelMs = Math.max(120, Math.hypot(target.x - caster.x, target.y - caster.y) / Math.max(1, Number(speed) || 1) * 1000);
-            scene.tweens.add({
-              targets: projectile, x: target.x, y: target.y, duration: travelMs, ease: 'Linear',
-              onComplete: () => { projectile.destroy(); if (target.alive) onHit?.(); }
-            });
+          launch: ({ caster, target, speed, onHit, hitCount = 1, getTargets = collectTargets }) => {
+            if (!scene.add || !caster?.alive || !target?.alive) return false;
+            const totalHits = Math.max(1, Math.floor(Number(hitCount) || 1));
+            if (totalHits === 1) {
+              if (!scene.tweens) return false;
+              const projectile = scene.add.circle(caster.x, caster.y - 18, 14, 0x63d9ed, 1)
+                .setStrokeStyle(2, 0xe7fbff, 1).setDepth(1200);
+              const travelMs = Math.max(120, Math.hypot(target.x - caster.x, target.y - caster.y) / Math.max(1, Number(speed) || 1) * 1000);
+              scene.tweens.add({ targets: projectile, x: target.x, y: target.y, duration: travelMs, ease: 'Linear',
+                onComplete: () => { projectile.destroy(); if (target.alive) onHit?.(target); } });
+              return true;
+            }
+            if (!scene.events?.on || typeof getTargets !== 'function') return false;
+            const projectile = scene.add.container(caster.x, caster.y - 18).setDepth(1200);
+            const outer = scene.add.circle(0, 0, 19, 0x1c7b35, 0.48).setStrokeStyle(4, 0x8cff74, 0.95);
+            const middle = scene.add.circle(0, 0, 13, 0x42dc55, 0.92).setStrokeStyle(2, 0xc8ff9c, 1);
+            const core = scene.add.circle(0, 0, 7, 0xe2ffd0, 1);
+            projectile.add([outer, middle, core]);
+            for (let index = 0; index < 6; index += 1) {
+              const angle = Math.PI * 2 * index / 6;
+              projectile.add(scene.add.circle(Math.cos(angle) * 23, Math.sin(angle) * 23, index % 2 ? 3 : 4, 0xbaff91, 0.95));
+            }
+            const velocity = Math.max(1, Number(speed) || 620);
+            const visited = new Set();
+            const state = { x: caster.x, y: caster.y - 18, target, hits: 0, destroyed: false };
+            const impact = (x, y) => {
+              const burst = scene.add.circle(x, y, 15, 0x9cff78, 0.86).setStrokeStyle(3, 0xe0ffd0, 1).setDepth(1201);
+              if (scene.tweens?.add) scene.tweens.add({ targets: burst, scale: 2.1, alpha: 0, duration: 180,
+                ease: 'Cubic.easeOut', onComplete: () => burst.destroy() });
+              else burst.destroy();
+            };
+            let update;
+            const cleanup = () => {
+              if (state.destroyed) return;
+              state.destroyed = true;
+              scene.events.off('update', update);
+              scene.events.off('shutdown', cleanup);
+              projectile.destroy();
+            };
+            const chooseNextTarget = () => {
+              const alive = Array.from(getTargets() || []).filter(entity => entity?.alive && entity !== caster);
+              if (!alive.length) return null;
+              let next = alive.find(entity => !visited.has(entity));
+              if (!next) { visited.clear(); next = alive.find(entity => entity !== state.target) || alive[0]; }
+              return next;
+            };
+            update = (_time, delta) => {
+              if (state.destroyed) return;
+              if (!caster.alive || !state.target?.alive) {
+                state.target = chooseNextTarget();
+                if (!state.target) { cleanup(); return; }
+              }
+              const seconds = Math.min(100, Math.max(0, Number(delta) || 0)) / 1000;
+              if (!seconds) return;
+              const dx = state.target.x - state.x, dy = state.target.y - state.y;
+              const distance = Math.hypot(dx, dy), travel = velocity * seconds;
+              if (distance <= 20 + travel) {
+                state.x = state.target.x; state.y = state.target.y;
+                projectile.setPosition(state.x, state.y); impact(state.x, state.y);
+                const hitTarget = state.target;
+                visited.add(hitTarget); state.hits += 1; onHit?.(hitTarget);
+                if (state.hits >= totalHits) { cleanup(); return; }
+                state.target = chooseNextTarget();
+                if (!state.target) { cleanup(); return; }
+              } else if (distance > 0.0001) {
+                state.x += dx / distance * travel; state.y += dy / distance * travel;
+                projectile.setPosition(state.x, state.y);
+              }
+              projectile.setRotation((scene.time?.now || 0) * 0.004);
+              if (scene.depthManager?.apply) scene.depthManager.apply(projectile, state.y, 'foreground');
+            };
+            scene.events.on('update', update);
+            scene.events.once?.('shutdown', cleanup);
             return true;
           }
         },

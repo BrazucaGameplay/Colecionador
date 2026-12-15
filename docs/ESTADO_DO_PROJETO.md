@@ -1,3 +1,10 @@
+## 2.39.85 — substituir a habilidade ativa de Sylvaria por projétil encadeado (15/12/2026)
+
+- A habilidade Armadilha de Raízes foi substituída pelo Orbe Perseguidor: projétil de energia natural controlado pelo Phaser, que persegue alvos em movimento e aplica cinco impactos de 180 de dano.
+- Os impactos priorizam inimigos distintos; quando há menos de cinco alvos vivos, os impactos restantes voltam aos alvos disponíveis. Cada impacto usa o pipeline de dano de habilidade e Poder da Habilidade.
+- Preservados o custo de 25 de energia, a recarga de 10 segundos e as três passivas existentes de Sylvaria.
+- Versão PATCH: 2.39.84 → 2.39.85.
+
 ## 2.39.84 — cadastrar as três passivas de Sylvaria (15/12/2026)
 
 - Sylvaria recebe Essência Ancestral (+25 de ataque), Vitalidade da Floresta (restaura 50 de vida por eliminação) e Casca Ancestral (+5 de defesa).

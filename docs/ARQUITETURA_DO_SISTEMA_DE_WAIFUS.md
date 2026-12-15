@@ -98,7 +98,7 @@ Valores de referência: qualidade Plebeia (D), intimidade nível 1 e Poder da Ha
 - **Thea — Pilar de Gelo:** 420 de dano após conjuração de 800 ms; recarga 12 s; custo 18 de energia. Passivas: reduz em 8 o dano recebido de criaturas de gelo (mínimo 1), +8 de ataque e +50 de vida máxima.
 - **Azrathia — Ruptura Sísmica:** 180 de dano em área de 3 m e atordoamento de 1,5 s; conjuração de 650 ms; recarga 12 s; custo 25 de energia. Passivas: +5 de defesa, +8% de velocidade de ataque e +50 de vida máxima.
 - **Hécathria — Decreto da Ruína:** 45 de dano/s por 8 s (360 por inimigo que permaneça na área); raio 450; recarga 10 s; custo 30 de energia. Passivas: +2 de energia por golpe recebido; +15 de dano contra inimigos sob o Decreto; +5 de dano por eliminação, até +25, durante 6 s.
-- **Sylvaria — Armadilha de Raízes:** 180 de dano e enraizamento de até 3 s em área de raio 180; campo 3 s; recarga 10 s; custo 25 de energia. Passivas: +25 de ataque; restaura 50 de vida por eliminação; +5 de defesa.
+- **Sylvaria — Orbe Perseguidor:** cinco impactos de 180 de dano cada; o projétil persegue os inimigos e prioriza cinco alvos distintos. Se houver menos de cinco alvos vivos, repete os impactos nos alvos disponíveis; dano escalonado por Poder da Habilidade e intimidade. Recarga 10 s; custo 25 de energia. Passivas: +25 de ataque; restaura 50 de vida por eliminação; +5 de defesa.
 
 Os bônus percentuais de movimento e velocidade de ataque foram recalibrados para a escala-base atual do jogador. Controle, custos, recargas, alcance, raio, velocidade de projétil e tempos de conjuração não são multiplicados pela qualidade nem acelerados pela intimidade.
 

@@ -288,23 +288,21 @@ export const WAIFU_CATALOG = Object.freeze([
     displaySpeciesName: 'Sylvaria',
     rarity: 'Raro',
     cardAsset: 'assets/cards/waifus/sylvaria.webp',
-    description: 'Uma guardiã ligada à natureza que cria armadilhas de raízes sob os inimigos, causando dano e enraizando quem permanece ou entra na área.',
+    description: 'Uma guardiã ligada à natureza que dispara um orbe vegetal teleguiado capaz de atingir inimigos em sequência.',
     activeAbility: createActiveAbility({
-      id: 'sylvaria-armadilha-de-raizes',
-      name: 'Armadilha de Raízes',
-      flavorDescription: 'Cria uma armadilha fixa sob o alvo. Inimigos que estiverem ou entrarem na área recebem dano uma única vez e ficam enraizados.',
-      kind: 'area-trap-control',
+      id: 'sylvaria-orbe-perseguidor',
+      name: 'Orbe Perseguidor',
+      flavorDescription: 'Dispara um orbe de energia natural que persegue inimigos e causa cinco impactos consecutivos. Quando há menos de cinco inimigos disponíveis, os impactos restantes atingem novamente os alvos vivos.',
+      kind: 'multi-target-projectile',
       cooldownMs: 10000,
       cost: Object.freeze({ energy: 25 }),
       targeting: Object.freeze({ type: 'current-target' }),
       effects: Object.freeze([Object.freeze({
-        type: 'area-trap',
-        radius: 180,
-        durationMs: 3000,
-        intervalMs: 50,
-        effects: Object.freeze([
-          Object.freeze({ type: 'damage', target: 'target', value: 180, damageType: 'skill', multiplier: Object.freeze({ stat: 'skillPower' }) }),
-          Object.freeze({ type: 'apply-status', target: 'target', status: 'rooted', descriptionLabel: 'Enraizamento', durationMs: 3000, control: true, metadata: Object.freeze({ sourceAbilityId: 'sylvaria-armadilha-de-raizes' }) })
+        type: 'projectile',
+        speed: 620,
+        hits: 5,
+        onHit: Object.freeze([
+          Object.freeze({ type: 'damage', target: 'target', value: 180, damageType: 'skill', multiplier: Object.freeze({ stat: 'skillPower' }) })
         ])
       })])
     }),
@@ -362,7 +360,7 @@ function validateEffectDescriptor(effect) {
   if (effect.type === 'area' && (effect.radius <= 0 || !Array.isArray(effect.effects) || !effect.effects.length)) return false;
   if (effect.type === 'area-trap' && (effect.radius <= 0 || effect.durationMs <= 0 || effect.intervalMs <= 0 || !Array.isArray(effect.effects) || !effect.effects.length)) return false;
   if (effect.type === 'delay' && (!Array.isArray(effect.effects) || !effect.effects.length)) return false;
-  if (effect.type === 'projectile' && (effect.speed <= 0 || !Array.isArray(effect.onHit) || !effect.onHit.length)) return false;
+  if (effect.type === 'projectile' && (effect.speed <= 0 || (effect.hits !== undefined && (!Number.isInteger(effect.hits) || effect.hits <= 0)) || !Array.isArray(effect.onHit) || !effect.onHit.length)) return false;
   if (['damage','stun'].includes(effect.type) && !['target','area'].includes(effect.target)) return false;
   if (effect.type === 'apply-status' &&
       (typeof effect.status !== 'string' || !effect.status || !['self','target','area'].includes(effect.target))) return false;

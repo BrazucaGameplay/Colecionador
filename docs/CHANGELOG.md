@@ -1,3 +1,10 @@
+## 2.39.85 — implementar o Orbe Perseguidor de Sylvaria (15/12/2026)
+
+- Substituída a Armadilha de Raízes por um projétil de energia natural renderizado no mundo Phaser, com perseguição contínua do alvo.
+- O projétil realiza cinco impactos em sequência, priorizando alvos distintos e repetindo nos alvos vivos disponíveis quando houver menos de cinco.
+- Cada impacto aplica 180 de dano de habilidade por meio do pipeline compartilhado, mantendo custo de 25 de energia, recarga de 10 segundos e passivas de Sylvaria.
+- Versão PATCH: 2.39.84 → 2.39.85.
+
 ## 2.39.84 — cadastrar as três passivas de Sylvaria (15/12/2026)
 
 - Cadastradas Essência Ancestral (+25 de ataque), Vitalidade da Floresta (50 de vida restaurada por eliminação) e Casca Ancestral (+5 de defesa).
