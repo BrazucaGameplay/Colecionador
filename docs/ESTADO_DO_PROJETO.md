@@ -1,3 +1,10 @@
+## 2.39.101 — exibir valores atuais das instâncias nos detalhes da Casa (15/12/2026)
+
+- O painel de detalhes das cartas armazenadas na Casa passa a apresentar os parâmetros atuais da habilidade ativa, escalonados pela qualidade e intimidade da própria instância.
+- Valores numéricos das passivas, incluindo modificadores condicionais, ganho de energia, atributos e durações de controle, passam a refletir os mesmos escalonadores utilizados pelo combate.
+- Mantidos os valores-base e bônus separados na tela específica de progressão de intimidade; nenhuma definição de catálogo, raridade, ID ou dado persistido foi alterado.
+- Versão PATCH: 2.39.100 → 2.39.101.
+
 ## 2.39.100 — exibir valores atuais de cada instância na Jaula (15/12/2026)
 
 - O verso das cartas da Jaula calcula os valores da habilidade ativa e das passivas com a qualidade e a intimidade registradas na aquisição.

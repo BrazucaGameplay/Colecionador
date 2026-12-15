@@ -3,8 +3,9 @@ import { createPanelFrame } from './frames/PanelFrame.js';
 import { STAT_UPGRADES } from '../entities/Player.js';
 import { DERIVED_STAT_LABELS, PLAYER_ATTRIBUTES } from '../data/player/PlayerAttributeConfig.js';
 import { WAIFU_CATALOG } from '../data/waifus/catalog.js';
-import { getIntimacyCategory, getIntimacyEffectValue, INTIMACY_SCALING } from '../systems/abilities/IntimacyScaling.js';
-import { scaleWaifuBaseValue } from '../data/waifus/classification.js';
+import { getIntimacyCategory, getIntimacyEffectValue, INTIMACY_SCALING, scaleIntimacyEffect } from '../systems/abilities/IntimacyScaling.js';
+import { scaleAbilityEffects, scaleLegacyAbilityValues } from '../systems/abilities/AbilityScaling.js';
+import { buildActiveAbilityDescription } from '../data/waifus/DescriptionBuilder.js';
 import { createWaifuCardArt } from '../rendering/cards/WaifuCardLayers.js';
 import { ITEM_CATALOG } from '../data/items/catalog.js';
 import { createElement as element, getAssetUrl as asset } from './dom.js';
@@ -482,24 +483,33 @@ export default class HtmlPanel {
     };
     if (definition?.activeAbility) {
       const ability = definition.activeAbility;
+      const scaledAbility = scaleLegacyAbilityValues(ability, qualityId, intimacy.level);
+      if (Array.isArray(ability.effects)) {
+        scaledAbility.effects = scaleAbilityEffects(ability.effects, qualityId, intimacy.level);
+      }
       const activeSkill = appendSkill({
         name: ability.name,
-        description: ability.flavorDescription || ability.description
+        description: ability.flavorDescription || ''
       });
-      if (ability.description) activeSkill.append(element('div', 'html-game-ui__house-action-skill-meta', ability.description));
+      const currentValues = buildActiveAbilityDescription(scaledAbility);
+      if (currentValues) activeSkill.append(element('div', 'html-game-ui__house-action-skill-meta', currentValues));
     }
     const describePassiveDescriptor = descriptor => {
       if (descriptor.type === 'damage-modifier' && Number.isFinite(descriptor.value)) {
-        const value = scaleWaifuBaseValue(descriptor.value, qualityId);
+        const scaled = getIntimacyEffectValue(descriptor, qualityId, intimacy.level);
+        const value = scaled?.total ?? descriptor.value;
         const unit = descriptor.mode === 'percent' ? '%' : '';
         const condition = descriptor.condition?.targetHasStatus === 'hecathria-ruin'
           ? ' contra inimigos afetados pelo Decreto da Ruína'
-          : '';
-        return 'Modificador de dano' + condition + ': ' + formatSigned(value) + unit;
+          : descriptor.condition?.sourceSpeciesIds?.length ? ' contra criaturas de gelo' : '';
+        const label = descriptor.direction === 'incoming' || descriptor.value < 0
+          ? 'Redução de dano recebido' : 'Modificador de dano';
+        return label + condition + ': ' + formatSigned(value) + unit;
       }
       if (descriptor.type === 'gain-energy') {
         if (Number.isFinite(descriptor.amount)) {
-          return '+' + formatNumber(scaleWaifuBaseValue(descriptor.amount, qualityId)) + ' de energia por ativação';
+          const scaled = getIntimacyEffectValue(descriptor, qualityId, intimacy.level);
+          return '+' + formatNumber(scaled?.total ?? descriptor.amount) + ' de energia por ativação';
         }
         if (Number.isFinite(descriptor.ratioOfDamage)) {
           const cap = Number.isFinite(descriptor.maxPerHit) ? ' · máximo de ' + formatNumber(descriptor.maxPerHit) + ' por golpe' : '';
@@ -510,24 +520,28 @@ export default class HtmlPanel {
         const status = String(descriptor.status || 'efeito').replaceAll('-', ' ');
         const target = descriptor.target === 'self' ? 'na protagonista' :
           descriptor.target === 'area' ? 'na área' : 'no alvo';
-        const duration = Number.isFinite(descriptor.durationMs)
-          ? ' por ' + formatNumber(descriptor.durationMs / 1000) + ' s' : '';
+        const scaled = scaleIntimacyEffect(descriptor, qualityId, intimacy.level);
+        const duration = Number.isFinite(scaled.durationMs)
+          ? ' por ' + formatNumber(scaled.durationMs / 1000) + ' s' : '';
         return 'Aplica ' + status + ' ' + target + duration;
       }
       return null;
     };
     for (const passive of definition?.passiveAbilities || []) {
-      const description = passive.flavorDescription || passive.description || '';
+      const description = passive.flavorDescription || '';
       if (passive.combatEffect) {
         const combat = passive.combatEffect;
         const item = appendSkill({ name: passive.name, description });
-        let summary = passive.statusSummary || passive.description || 'Efeito passivo configurado';
+        let summary = passive.statusSummary || 'Efeito passivo configurado';
         if (combat.type === 'damage-to-energy') {
-          summary = '+' + formatNumber(scaleWaifuBaseValue(combat.amount, qualityId)) + ' de energia por golpe recebido';
+          const scaled = getIntimacyEffectValue({ type: 'gain-energy', amount: combat.amount }, qualityId, intimacy.level);
+          summary = '+' + formatNumber(scaled?.total ?? combat.amount) + ' de energia por golpe recebido';
         } else if (combat.type === 'damage-vs-marked') {
-          summary = 'Dano adicional contra inimigos marcados: +' + formatNumber(scaleWaifuBaseValue(combat.bonus, qualityId));
+          const scaled = getIntimacyEffectValue({ type: 'damage-modifier', mode: 'flat', value: combat.bonus }, qualityId, intimacy.level);
+          summary = 'Dano adicional contra inimigos marcados: +' + formatNumber(scaled?.total ?? combat.bonus);
         } else if (combat.type === 'damage-per-kill') {
-          const perStack = scaleWaifuBaseValue(combat.bonusPerStack, qualityId);
+          const scaled = getIntimacyEffectValue({ type: 'damage-modifier', mode: 'flat', value: combat.bonusPerStack }, qualityId, intimacy.level);
+          const perStack = scaled?.total ?? combat.bonusPerStack;
           const maximum = perStack * Math.max(1, Number(combat.maxStacks) || 1);
           summary = 'Dano por eliminação: +' + formatNumber(perStack) +
             ' · máximo: +' + formatNumber(maximum) +
@@ -544,19 +558,17 @@ export default class HtmlPanel {
         const item = appendSkill({ name: passive.name, description });
         const summaries = descriptors.map(describePassiveDescriptor).filter(Boolean);
         item.append(element('div', 'html-game-ui__house-action-skill-meta',
-          summaries.join(' · ') || passive.statusSummary || passive.description || 'Efeito passivo configurado'));
+          summaries.join(' · ') || passive.statusSummary || 'Efeito passivo configurado'));
         continue;
       }
       const effect = passive.effect;
       if (effect?.stat && Number.isFinite(effect.value)) {
-        const base = scaleWaifuBaseValue(effect.value, qualityId);
         const scaled = getIntimacyEffectValue({ ...effect, type: 'modify-stat' }, qualityId, intimacy.level);
         const unit = effect.mode === 'percent' ? '%' : '';
         appendSkill({
           name: passive.name, description,
           statLabel: passive.valueDescription || statLabels[effect.stat] || effect.stat,
-          base: formatSigned(scaled.base), bonus: scaled.bonus === 0 ? undefined : formatSigned(scaled.bonus),
-          unit
+          valueText: formatSigned(scaled?.total ?? effect.value) + unit
         });
         continue;
       }
