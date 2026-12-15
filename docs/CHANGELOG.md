@@ -1,3 +1,10 @@
+## 2.39.67 — fixar a Emboscada de Raízes na posição do jogador (15/12/2026)
+
+- Renomeada a habilidade do Guardião da Floresta para **Emboscada de Raízes**, com descrição correspondente no catálogo/Bestiário.
+- A área agora nasce na posição do jogador no instante da ativação e permanece fixa no mundo durante os 8 segundos; não acompanha o deslocamento.
+- Mantidos o alcance de ativação, raio, dano, intervalo, duração e recarga.
+- Versão PATCH: 2.39.66 → 2.39.67.
+
 ## 2.39.66 — substituir a animação do Guardião da Floresta por raízes e vinhas (15/12/2026)
 
 - Alterado o catálogo do Guardião da Floresta para carregar os 12 quadros sequenciais de `skills/habilidade-02/`.

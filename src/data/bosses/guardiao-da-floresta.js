@@ -15,7 +15,7 @@ export const GUARDIAO_DA_FLORESTA_BOSS = Object.freeze({
   stats, experience: 10000, collision: Object.freeze({ radius: 24 }), deathDurationMs: 650,
   behavior: Object.freeze({ kind: 'basic-ranged', attacks: Object.freeze(['green-orb']) }),
   basicAttack: Object.freeze({ id: 'green-orb', kind: 'green-orb', range: 1500, chargeMs: 850, projectileSpeed: 700 }),
-  abilities: Object.freeze([Object.freeze({ id: 'swamp-field', name: 'Campo do Pântano', bestiaryDescription: 'Invoca uma área de energia pantanosa que envolve os inimigos e os fere continuamente enquanto permanecerem em seu interior.', radius: 700, range: 1500, damagePerTick: 3, tickIntervalMs: 1000, durationMs: 8000, cooldownMs: 10000,
+  abilities: Object.freeze([Object.freeze({ id: 'swamp-field', name: 'Emboscada de Raízes', bestiaryDescription: 'Faz raízes e vinhas irromperem sob os pés do jogador, permanecendo fixas no local da ativação e causando dano periódico enquanto ele estiver dentro da área.', radius: 700, range: 1500, damagePerTick: 3, tickIntervalMs: 1000, durationMs: 8000, cooldownMs: 10000,
     animation: Object.freeze({
       key: 'boss-guardiao-da-floresta-field',
       animationKey: 'boss-guardiao-da-floresta-swamp-field',

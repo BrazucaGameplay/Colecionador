@@ -155,7 +155,8 @@ export default class BossAbilitySystem {
     const dx = this.player.x - boss.x, dy = this.player.y - boss.y;
     if (dx * dx + dy * dy > ability.range * ability.range) return;
     state.swampCooldownUntil = now + ability.cooldownMs;
-    const centerX = boss.x, centerY = boss.y;
+    // Captura a posição do jogador no instante da ativação; a área permanece fixa no mundo.
+    const centerX = this.player.x, centerY = this.player.y;
     const animation = ability.animation;
     if (!animation?.key || !animation.animationKey || !Array.isArray(animation.frames) || !animation.frames.length) return;
     const animationKey = animation.animationKey;
