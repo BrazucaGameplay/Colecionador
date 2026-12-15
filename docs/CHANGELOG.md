@@ -1,3 +1,9 @@
+## 2.39.91 — corrigir a trajetória perfurante da Flecha Perseguidora (15/12/2026)
+
+- A flecha agora atravessa cada inimigo atingido e procura o próximo alvo à frente, sem voltar para trás por causa da ordem da lista de entidades.
+- Preservados velocidade, dano por impacto, efeitos de impacto e limite de cinco acertos; ao não encontrar mais alvos à frente, o projétil segue adiante e termina.
+- Versão PATCH: 2.39.90 → 2.39.91.
+
 ## 2.39.90 — corrigir o validador do SVG de Sylvaria (15/12/2026)
 
 - Ajustada a verificação da tag inicial do SVG para validar corretamente o asset da Flecha Perseguidora no prebuild.

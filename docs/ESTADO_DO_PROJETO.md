@@ -1,3 +1,10 @@
+## 2.39.91 — fazer a Flecha Perseguidora atravessar os inimigos (15/12/2026)
+
+- O projétil mantém o deslocamento ao cruzar o ponto de impacto, atravessa o alvo e seleciona o próximo inimigo que esteja à frente de sua trajetória.
+- A seleção deixa de escolher alvos atrás do projétil, evitando a inversão brusca que produzia o efeito visual de ricochete/retorno. Quando não há outro alvo à frente, a flecha segue brevemente na direção atual antes de desaparecer.
+- Mantida a quantidade máxima de cinco impactos; sem alvos à frente, a trajetória termina sem retornar para atingir inimigos que ficaram para trás.
+- Versão PATCH: 2.39.90 → 2.39.91.
+
 ## 2.39.90 — corrigir a verificação do SVG da Flecha Perseguidora (15/12/2026)
 
 - Corrigida a condição do validador para reconhecer a abertura do SVG sem interpretar incorretamente o espaço após a tag.

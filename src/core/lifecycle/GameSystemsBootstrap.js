@@ -143,7 +143,8 @@ export default class GameSystemsBootstrap {
               .setDisplaySize(192, 48).setDepth(1200);
             const velocity = Math.max(1, Number(speed) || 620);
             const visited = new Set();
-            const state = { x: caster.x, y: caster.y - 18, target, hits: 0, destroyed: false };
+            const initialDirection = Math.atan2(target.y - (caster.y - 18), target.x - caster.x);
+            const state = { x: caster.x, y: caster.y - 18, target, hits: 0, destroyed: false, directionX: Math.cos(initialDirection), directionY: Math.sin(initialDirection), exhaustedDistance: null };
             const impact = (x, y) => {
               const burst = scene.add.circle(x, y, 15, 0x9cff78, 0.86).setStrokeStyle(3, 0xe0ffd0, 1).setDepth(1201);
               if (scene.tweens?.add) scene.tweens.add({ targets: burst, scale: 2.1, alpha: 0, duration: 180,
@@ -158,37 +159,67 @@ export default class GameSystemsBootstrap {
               scene.events.off('shutdown', cleanup);
               projectile.destroy();
             };
-            const chooseNextTarget = () => {
+            const chooseNextTarget = (directionX = 0, directionY = 0) => {
               const alive = Array.from(getTargets() || []).filter(entity => entity?.alive && entity !== caster);
               if (!alive.length) return null;
-              let next = alive.find(entity => !visited.has(entity));
-              if (!next) { visited.clear(); next = alive.find(entity => entity !== state.target) || alive[0]; }
+              const forward = alive.map(entity => {
+                const dx = entity.x - state.x, dy = entity.y - state.y;
+                const distance = Math.hypot(dx, dy);
+                const alignment = distance > 0.001 ? (dx * directionX + dy * directionY) / distance : -1;
+                return { entity, distance, alignment };
+              }).filter(entry => entry.alignment > 0.05)
+                .sort((a, b) => b.alignment - a.alignment || a.distance - b.distance);
+              if (!forward.length) return null;
+              let next = forward.find(entry => !visited.has(entry.entity))?.entity;
+              if (!next) {
+                visited.clear();
+                next = forward[0].entity;
+              }
               return next;
             };
             update = (_time, delta) => {
               if (state.destroyed) return;
-              if (!caster.alive || !state.target?.alive) {
-                state.target = chooseNextTarget();
-                if (!state.target) { cleanup(); return; }
-              }
               const seconds = Math.min(100, Math.max(0, Number(delta) || 0)) / 1000;
               if (!seconds) return;
+              const travel = velocity * seconds;
+              if (!caster.alive) { cleanup(); return; }
+              if (!state.target?.alive) {
+                state.target = chooseNextTarget(state.directionX || 0, state.directionY || 0);
+                if (!state.target) {
+                  state.exhaustedDistance = Math.max(0, (state.exhaustedDistance ?? 120) - travel);
+                  state.x += (state.directionX || 1) * travel;
+                  state.y += (state.directionY || 0) * travel;
+                  projectile.setPosition(state.x, state.y);
+                  if (state.exhaustedDistance <= 0) cleanup();
+                  return;
+                }
+              }
               const dx = state.target.x - state.x, dy = state.target.y - state.y;
-              const distance = Math.hypot(dx, dy), travel = velocity * seconds;
+              const distance = Math.hypot(dx, dy);
+              if (distance > 0.001) {
+                state.directionX = dx / distance;
+                state.directionY = dy / distance;
+              }
               if (distance <= 20 + travel) {
-                state.x = state.target.x; state.y = state.target.y;
-                projectile.setPosition(state.x, state.y); impact(state.x, state.y);
                 const hitTarget = state.target;
-                visited.add(hitTarget); state.hits += 1; onHit?.(hitTarget);
+                const overshoot = 36 + Math.max(0, travel - distance);
+                state.x = hitTarget.x + state.directionX * overshoot;
+                state.y = hitTarget.y + state.directionY * overshoot;
+                projectile.setPosition(state.x, state.y);
+                impact(hitTarget.x, hitTarget.y);
+                visited.add(hitTarget);
+                state.hits += 1;
+                onHit?.(hitTarget);
                 if (state.hits >= totalHits) { cleanup(); return; }
-                state.target = chooseNextTarget();
-                if (!state.target) { cleanup(); return; }
-              } else if (distance > 0.0001) {
-                state.x += dx / distance * travel; state.y += dy / distance * travel;
+                state.target = chooseNextTarget(state.directionX, state.directionY);
+                if (!state.target) state.exhaustedDistance = 120;
+              } else {
+                state.x += state.directionX * travel;
+                state.y += state.directionY * travel;
                 projectile.setPosition(state.x, state.y);
               }
-              const aimX = state.target.x - state.x;
-              const aimY = state.target.y - state.y;
+              const aimX = state.target ? state.target.x - state.x : state.directionX;
+              const aimY = state.target ? state.target.y - state.y : state.directionY;
               if (Math.hypot(aimX, aimY) > 0.001) projectile.setRotation(Math.atan2(aimY, aimX));
               if (scene.depthManager?.apply) scene.depthManager.apply(projectile, state.y, 'foreground');
             };
