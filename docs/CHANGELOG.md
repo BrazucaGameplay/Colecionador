@@ -1,3 +1,10 @@
+## 2.39.84 — cadastrar as três passivas de Sylvaria (15/12/2026)
+
+- Cadastradas Essência Ancestral (+25 de ataque), Vitalidade da Floresta (50 de vida restaurada por eliminação) e Casca Ancestral (+5 de defesa).
+- Vitalidade da Floresta é executada pelo evento de eliminação, com escala de qualidade e intimidade aplicada pelo runtime compartilhado.
+- Estendido o validador de passivas para aceitar o efeito de cura.
+- Versão PATCH: 2.39.83 → 2.39.84.
+
 ## 2.39.83 — ampliar a esfera durante a conjuração (15/12/2026)
 
 - A esfera de energia acima da cabeça do Guardião da Floresta passa a usar escala 1,6× durante a preparação, com a pulsação preservada.

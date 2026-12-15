@@ -308,7 +308,30 @@ export const WAIFU_CATALOG = Object.freeze([
         ])
       })])
     }),
-    passiveAbilities: Object.freeze([])
+    passiveAbilities: Object.freeze([
+      Object.freeze({
+        id: 'sylvaria-essencia-ancestral',
+        name: 'Essência Ancestral',
+        description: 'Ataque: +25',
+        flavorDescription: 'A força ancestral da floresta amplia o poder de ataque da protagonista.',
+        effect: Object.freeze({ stat: 'attack', mode: 'flat', value: 25 })
+      }),
+      Object.freeze({
+        id: 'sylvaria-vitalidade-da-floresta',
+        name: 'Vitalidade da Floresta',
+        description: 'Vida restaurada por eliminação: 50',
+        flavorDescription: 'A energia vital absorvida da natureza restaura 50 pontos de vida sempre que a protagonista elimina um inimigo.',
+        trigger: 'kill',
+        effects: Object.freeze([Object.freeze({ type: 'heal', value: 50 })])
+      }),
+      Object.freeze({
+        id: 'sylvaria-casca-ancestral',
+        name: 'Casca Ancestral',
+        description: 'Defesa: +5',
+        flavorDescription: 'Uma camada de energia vegetal fortalece a defesa da protagonista.',
+        effect: Object.freeze({ stat: 'defense', mode: 'flat', value: 5 })
+      })
+    ])
   })
 
 ]);
@@ -382,9 +405,10 @@ export function validateWaifuDefinition(definition) {
       const modifiers = passive.modifiers ?? [];
       if (!Array.isArray(effects) || !Array.isArray(modifiers) || (!effects.length && !modifiers.length)) return false;
       for (const descriptor of [...effects, ...modifiers]) {
-        if (!descriptor || !['gain-energy','damage-modifier','apply-status'].includes(descriptor.type)) return false;
+        if (!descriptor || !['gain-energy','damage-modifier','apply-status','heal'].includes(descriptor.type)) return false;
         if (descriptor.type === 'gain-energy' &&
             (!Number.isFinite(descriptor.amount) && (!Number.isFinite(descriptor.ratioOfDamage) || !Number.isFinite(descriptor.maxPerHit)))) return false;
+        if (descriptor.type === 'heal' && (!Number.isFinite(descriptor.value) || descriptor.value < 0)) return false;
         if (descriptor.type === 'damage-modifier' &&
             (!['flat','percent'].includes(descriptor.mode) || !Number.isFinite(descriptor.value))) return false;
         if (descriptor.type === 'apply-status' &&
