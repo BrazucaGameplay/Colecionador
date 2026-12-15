@@ -39,6 +39,12 @@ export default class WorldBootstrap {
     scene.islandPortal = createIslandPortal(scene, config);
     onProgress?.(0.76, 'Preparando áreas caminháveis...');
     await createIslandWalkableMask(scene, config);
+    for (const obstacle of config.navigationObstacles || []) {
+      if (!Number.isFinite(obstacle.x) || !Number.isFinite(obstacle.y) || !(obstacle.radiusX > 0) || !(obstacle.radiusY > 0)) {
+        throw new Error('Obstáculo de navegação inválido na ilha: ' + config.id);
+      }
+      scene.navigation.addObstacle(obstacle.x, obstacle.y, obstacle.radiusX, obstacle.radiusY);
+    }
     if (Array.isArray(config.walkableArea)) {
       const source = scene.textures.get(config.assets.terrain.key)?.getSourceImage?.();
       if (!source?.width || !source?.height) throw new Error('Não foi possível aplicar a área caminhável da masmorra.');

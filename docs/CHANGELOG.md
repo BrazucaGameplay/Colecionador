@@ -1,3 +1,12 @@
+## 2.39.60 — adicionar a Ilha do Bosque e suas estruturas (15/12/2026)
+
+- Integrada a Ilha do Bosque ao catálogo como sexto destino, com o terreno original preservado na proporção 1200 × 1054.
+- Posicionadas três árvores de cada tipo (outonal, roxa e copa amarela) e um tronco usando os assets já presentes no repositório.
+- Bloqueadas as três áreas de água na navegação; a clareira central é o ponto inicial.
+- A ponte funciona como ponto de saída para a seleção de destinos; nenhum portal ou marcador visual foi adicionado.
+- Nenhum monstro ou Boss foi cadastrado para a ilha nesta etapa.
+- Versão PATCH: 2.39.59 → 2.39.60.
+
 ## 2.39.59 — restaurar o spawn de Goblins na Nova Ilha (14/12/2026)
 
 - Restaurada a zona de nascimento dos Goblins na área principal da Ilha 3, removida da configuração durante alterações posteriores.

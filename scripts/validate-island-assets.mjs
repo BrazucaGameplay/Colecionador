@@ -69,7 +69,38 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
     if (entry.id === 'island-03' && (info.width !== 1084 || info.height !== 1451)) throw new Error('A extensão norte da Ilha 3 deve medir 1084 × 1451: ' + extension.path);
   }
 
-  const layout = config.structureLayout || [];
+  if (entry.id === 'island-06') {
+    const placement = config.terrainPlacement;
+    const counts = key => (config.treeLayout || []).filter(item => item.assetKey === key).length;
+    const bridge = config.interactions?.islandHub;
+    if (terrain.width !== 1200 || terrain.height !== 1054 || config.world.width !== 4096 || config.world.height !== 3598 ||
+        placement?.x !== 0 || placement?.y !== 0 || placement?.width !== 4096 || placement?.height !== 3598) {
+      throw new Error('A Ilha do Bosque deve preservar o terreno original 1200 × 1054, proporcional ao mundo 4096 × 3598.');
+    }
+    if (config.assets?.portal || bridge?.type !== 'bridge' ||
+        Math.hypot(bridge.approach.x - bridge.x, bridge.approach.y - bridge.y) > bridge.activationRange) {
+      throw new Error('A Ilha do Bosque deve usar a ponte como saída, sem portal, com aproximação dentro do alcance.');
+    }
+    if (config.treeLayout?.length !== 9 || config.assets?.trees?.length !== 3 ||
+        config.treeLayout.some(item => !config.validatedTreeIds.includes(item.id)) ||
+        counts('tree-bosque-autumn') !== 3 || counts('tree-bosque-purple') !== 3 || counts('tree-bosque-yellow') !== 3) {
+      throw new Error('A Ilha do Bosque deve possuir exatamente três árvores de cada uma das três espécies visuais.');
+    }
+    if (config.structureLayout?.length !== 1 || config.assets?.structures?.length !== 1 ||
+        config.structureLayout[0].assetKey !== 'island-06-bosque-log' || config.assets.structures[0].key !== 'island-06-bosque-log' ||
+        config.navigationObstacles?.length !== 3 || config.spawnZones?.length !== 0) {
+      throw new Error('A Ilha do Bosque deve possuir um tronco, três obstáculos de água e nenhuma zona de monstros nesta etapa.');
+    }
+    for (const obstacle of config.navigationObstacles) {
+      if (!Number.isFinite(obstacle.x) || !Number.isFinite(obstacle.y) || !(obstacle.radiusX > 0) || !(obstacle.radiusY > 0) ||
+          obstacle.x - obstacle.radiusX < 0 || obstacle.y - obstacle.radiusY < 0 ||
+          obstacle.x + obstacle.radiusX > config.world.width || obstacle.y + obstacle.radiusY > config.world.height) {
+        throw new Error('Obstáculo de água fora dos limites da Ilha do Bosque.');
+      }
+    }
+  }
+
+  const layout = config.structureLayout || []
   const assetKeys = new Set((config.assets?.structures || []).map(asset => asset.key));
   const ids = new Set();
   for (const item of layout) {

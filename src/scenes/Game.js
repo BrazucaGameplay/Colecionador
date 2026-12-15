@@ -632,7 +632,7 @@ export default class Game extends Phaser.Scene {
 
   getPortalRespawnPoint() {
     const interaction = this.islandConfig?.interactions?.islandHub;
-    if (!interaction) return this.navigation?.findNearestWalkablePoint(this.islandConfig?.spawn?.x ?? 0, this.islandConfig?.spawn?.y ?? 0) || { x: this.player.x, y: this.player.y };
+    if (!interaction || interaction.type === 'bridge') return this.navigation?.findNearestWalkablePoint(this.islandConfig?.spawn?.x ?? 0, this.islandConfig?.spawn?.y ?? 0) || { x: this.player.x, y: this.player.y };
     const approach = interaction.approach;
     const distance = approach ? Math.hypot(approach.x - interaction.x, approach.y - interaction.y) : Infinity;
     const candidate = distance <= 500 && distance > 0 ? approach : { x: interaction.x, y: interaction.y + 180 };

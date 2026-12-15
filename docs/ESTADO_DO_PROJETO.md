@@ -1,3 +1,11 @@
+## Ilha do Bosque (2.39.60)
+
+- Adicionada como Ilha 6, com terreno original WebP 1200 × 1054 aplicado proporcionalmente ao mundo 4096 × 3598.
+- Instaladas três árvores outonais, três árvores roxas, três árvores de copa amarela e um tronco, usando os assets já versionados em `public/assets/world/islands/Island_bosque/`.
+- A navegação bloqueia as três áreas de água; o spawn fica na clareira central.
+- A saída usa a ponte existente no terreno: tocar na área da ponte abre a seleção de destinos. Nenhum portal ou marcador de portal é criado.
+- Nenhuma zona de monstros ou encontro de Boss foi adicionada nesta etapa.
+
 ## Consultoria e ajustes do sistema de habilidades (2.39.58)
 
 - Cada slot de habilidade possui um controle `A` independente para ativar/desativar o uso automático. O padrão é ligado para preservar o comportamento anterior; o botão principal continua ativando manualmente em qualquer estado.
