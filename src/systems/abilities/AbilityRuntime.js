@@ -3,6 +3,20 @@ import { aggregatePassiveAbilities } from './PassiveModifierAggregator.js';
 import { getFirstDamageValue, scaleAbilityEffects, scaleLegacyAbilityValues } from './AbilityScaling.js';
 import { scaleIntimacyEffect } from './IntimacyScaling.js';
 
+const VFX_OWNING_EFFECT_TYPES = new Set(['delay', 'damage-over-time', 'heal-over-time']);
+const NESTED_EFFECT_FIELDS = ['effects', 'onHit', 'onTick', 'onExpire'];
+
+function effectsOwnVfx(effects) {
+  for (const effect of effects || []) {
+    if (!effect || typeof effect !== 'object') continue;
+    if (VFX_OWNING_EFFECT_TYPES.has(effect.type)) return true;
+    for (const field of NESTED_EFFECT_FIELDS) {
+      if (Array.isArray(effect[field]) && effectsOwnVfx(effect[field])) return true;
+    }
+  }
+  return false;
+}
+
 /** Ciclo de vida das habilidades e passivas das cartas equipadas. */
 export default class AbilityRuntime {
   constructor({ equipment, getDefinition, getIntimacyLevel = () => 1, registry, targeting, services = {} } = {}) {
@@ -16,6 +30,7 @@ export default class AbilityRuntime {
     this.targeting = targeting;
     this.services = services;
     this.nextActivationAt = new Map();
+    this.autoDisabledInstances = new Set();
     this.equippedInstances = new Set();
     this.destroyed = false;
     this.damageListener = event => {
@@ -49,6 +64,9 @@ export default class AbilityRuntime {
       this.services.damagePipeline?.unregister(instanceId);
       this.services.status?.removeBySource(instanceId);
       this.nextActivationAt.delete(instanceId);
+    }
+    for (const instanceId of this.autoDisabledInstances) {
+      if (!next.has(instanceId)) this.autoDisabledInstances.delete(instanceId);
     }
     this.equippedInstances = next;
     for (const card of equipped) {
@@ -130,9 +148,28 @@ export default class AbilityRuntime {
         kind: ability.kind,
         energyCost: Math.max(0, Number(ability.cost?.energy ?? ability.energyCost) || 0),
         cooldownMs: Math.max(0, Number(ability.cooldownMs) || 0),
-        remainingMs: Math.max(0, readyAt - now)
+        remainingMs: Math.max(0, readyAt - now),
+        requiresTarget: !['self', 'area-around-caster'].includes(ability.targeting?.type),
+        autoEnabled: !this.autoDisabledInstances.has(card.instanceId),
+        autoEligible: true
       };
     });
+  }
+
+  setAutoEnabled(instanceId, enabled) {
+    if (this.destroyed || !this.equippedInstances.has(instanceId)) {
+      return { changed: false, enabled: false, reason: 'not-equipped' };
+    }
+    const card = this.equipment.getEquipped().find(item => item.instanceId === instanceId);
+    if (!this.getDefinition(card?.waifuId)?.activeAbility) {
+      return { changed: false, enabled: false, reason: 'ability-unavailable' };
+    }
+    const nextEnabled = enabled === true;
+    const currentEnabled = !this.autoDisabledInstances.has(instanceId);
+    if (currentEnabled === nextEnabled) return { changed: false, enabled: currentEnabled };
+    if (nextEnabled) this.autoDisabledInstances.delete(instanceId);
+    else this.autoDisabledInstances.add(instanceId);
+    return { changed: true, enabled: nextEnabled };
   }
 
   activateNextReadyAbility(target, now = 0) {
@@ -140,7 +177,20 @@ export default class AbilityRuntime {
       return { changed: false, reason: 'unavailable' };
     }
     for (const slot of this.getActiveAbilitySlots(now)) {
-      if (!slot || slot.remainingMs > 0 || slot.kind === 'heal-over-time') continue;
+      if (!slot || !slot.autoEnabled || slot.remainingMs > 0) continue;
+      if (slot.kind === 'heal-over-time') {
+        const ability = this.buildActiveAbility(
+          this.equipment.getEquipped().find(item => item.instanceId === slot.instanceId)
+        );
+        const healing = ability?.effects?.find(effect => effect?.type === 'heal-over-time');
+        const intervalMs = Math.max(1, Number(healing?.intervalMs) || 1000);
+        const durationMs = Math.max(0, Number(healing?.durationMs) || 0);
+        const expectedHealing = Math.max(0, Number(healing?.value) || 0) *
+          intervalMs / 1000 * Math.floor(durationMs / intervalMs);
+        const caster = this.services.caster;
+        const missingHealth = Math.max(0, Number(caster?.maxHealth) - Number(caster?.health));
+        if (expectedHealing <= 0 || missingHealth < expectedHealing) continue;
+      }
       const result = this.activate(slot.instanceId, target, now);
       if (result.changed) return result;
     }
@@ -159,9 +209,12 @@ export default class AbilityRuntime {
     const energy = this.services.energy;
     if (energyCost > 0 && (!energy || Number(energy.current?.()) < energyCost)) return { changed: false, reason: 'insufficient-energy' };
     const targets = this.targeting.resolve(ability.targeting, this.services.caster, selectedTarget);
-    if (!targets.length) return { changed: false, reason: 'no-target' };
+    const canCastWithoutTargets = ['self', 'area-around-caster'].includes(ability.targeting.type);
+    if (!targets.length && !canCastWithoutTargets) return { changed: false, reason: 'no-target' };
     const context = {
-      caster: this.services.caster, target: targets[0], targets, now,
+      caster: this.services.caster,
+      target: targets[0] || (ability.targeting.type === 'self' ? this.services.caster : selectedTarget?.alive ? selectedTarget : null),
+      targets, now,
       sourceId: instanceId, abilityId: ability.id, ability, services: this.services
     };
     if (energyCost > 0 && !energy.spend(energyCost)) return { changed: false, reason: 'insufficient-energy' };
@@ -169,8 +222,8 @@ export default class AbilityRuntime {
       if (energyCost > 0) energy.restore(energyCost);
       return { changed: false, reason: 'effect-failed' };
     }
-    const hasDelayedVfx = ability.effects.some(effect => effect?.type === 'delay');
-    if (ability.vfx && !hasDelayedVfx) {
+    const effectOwnsVfx = effectsOwnVfx(ability.effects);
+    if (ability.vfx && !effectOwnsVfx) {
       const anchor = ability.vfx.target === 'self' ? context.caster : context.target;
       if (anchor) {
         this.services.vfx?.playAt?.({
@@ -195,6 +248,7 @@ export default class AbilityRuntime {
       this.services.status?.removeBySource(instanceId);
     }
     this.nextActivationAt.clear();
+    this.autoDisabledInstances.clear();
     this.equippedInstances.clear();
     this.equipment = null;
     this.getDefinition = null;

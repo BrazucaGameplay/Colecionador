@@ -519,6 +519,13 @@
   width: 60px;
   pointer-events: none;
 }
+.html-game-ui__skill-entry {
+  position: relative;
+  flex: 0 0 auto;
+  width: clamp(44px, 12vw, 52px);
+  height: clamp(44px, 12vw, 52px);
+  pointer-events: none;
+}
 .html-game-ui__skill-button {
   position: relative;
   display: grid;
@@ -582,6 +589,36 @@
 }
 .html-game-ui__skill-cooldown[hidden] { display: none; }
 .html-game-ui__skill-button--cooldown .html-game-ui__skill-icon { filter: grayscale(.72) brightness(.58); }
+.html-game-ui__skill-auto-toggle {
+  position: absolute;
+  z-index: 4;
+  top: -2px;
+  right: -2px;
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  padding: 0;
+  border: 1px solid rgba(255,231,177,.9);
+  border-radius: 50%;
+  color: #fff2cf;
+  font: 900 10px/1 Arial, sans-serif;
+  text-shadow: 0 1px 2px #000;
+  box-shadow: 0 1px 4px rgba(0,0,0,.8);
+  pointer-events: auto;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+.html-game-ui__skill-auto-toggle[hidden] { display: none; }
+.html-game-ui__skill-auto-toggle--enabled {
+  background: radial-gradient(circle at 35% 25%, #f5d77e, #8b5415 75%);
+  box-shadow: 0 0 0 1px rgba(76,43,10,.9), 0 0 7px rgba(255,205,94,.7);
+}
+.html-game-ui__skill-auto-toggle--disabled {
+  background: radial-gradient(circle at 35% 25%, #66717c, #202936 75%);
+  border-color: rgba(170,183,195,.8);
+  filter: grayscale(.8);
+}
 .html-game-ui__auto-attack {
   position: relative;
   display: grid;

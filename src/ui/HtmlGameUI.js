@@ -56,6 +56,7 @@ export default class HtmlGameUI {
     this.combatControls.setAttribute('aria-label', 'Controles de combate');
     this.skillButtons = [];
     for (let index = 0; index < 3; index++) {
+      const container = element('div', 'html-game-ui__skill-entry');
       const button = element('button', 'html-game-ui__skill-button html-game-ui__skill-button--empty');
       button.type = 'button';
       button.disabled = true;
@@ -66,6 +67,12 @@ export default class HtmlGameUI {
       const cooldown = element('span', 'html-game-ui__skill-cooldown');
       cooldown.hidden = true;
       button.append(image, cooldown);
+      const autoToggle = element('button', 'html-game-ui__skill-auto-toggle');
+      autoToggle.type = 'button';
+      autoToggle.textContent = 'A';
+      autoToggle.hidden = true;
+      autoToggle.setAttribute('aria-label', 'Alternar ativação automática da habilidade');
+      const entry = { container, button, image, cooldown, autoToggle, instanceId: null, icon: '', autoEnabled: true };
       button.addEventListener('pointerdown', event => event.stopPropagation());
       button.addEventListener('click', event => {
         event.preventDefault();
@@ -75,8 +82,17 @@ export default class HtmlGameUI {
         this.gameScene?.activateWaifuAbility?.(instanceId);
         this.refresh();
       });
-      this.skillButtons.push({ button, image, cooldown, instanceId: null, icon: '' });
-      this.combatControls.append(button);
+      autoToggle.addEventListener('pointerdown', event => event.stopPropagation());
+      autoToggle.addEventListener('click', event => {
+        event.preventDefault();
+        event.stopPropagation();
+        if (!entry.instanceId) return;
+        this.gameScene?.abilityRuntime?.setAutoEnabled?.(entry.instanceId, !entry.autoEnabled);
+        this.refresh();
+      });
+      container.append(button, autoToggle);
+      this.skillButtons.push(entry);
+      this.combatControls.append(container);
     }
     this.autoAttackStatus = element('div', 'html-game-ui__auto-attack');
     this.autoAttackStatus.setAttribute('role', 'img');
@@ -114,7 +130,7 @@ export default class HtmlGameUI {
   refreshCombatControls() {
     const game = this.gameScene;
     if (!game || !this.skillButtons) return;
-    const now = game.time?.now ?? 0;
+    const now = game.gameplaySimulation?.getTime?.() ?? game.time?.now ?? 0;
     const player = game.player;
     const slots = game.abilityRuntime?.getActiveAbilitySlots?.(now) || [null, null, null];
     const target = game.combatDirector?.target?.alive
@@ -142,8 +158,18 @@ export default class HtmlGameUI {
       entry.cooldown.hidden = !slot || remaining <= 0;
       entry.cooldown.textContent = '';
       entry.cooldown.style.setProperty('--cooldown-progress', String(cooldownProgress));
-      const canUse = Boolean(slot && player?.alive && player.energy >= slot.energyCost && (slot.kind === 'heal-over-time' || target?.alive) && remaining <= 0);
+      const canUse = Boolean(slot && player?.alive && player.energy >= slot.energyCost &&
+        (!slot.requiresTarget || target?.alive) && remaining <= 0);
       button.disabled = !canUse;
+      entry.autoEnabled = slot?.autoEnabled !== false;
+      entry.autoToggle.hidden = !slot;
+      entry.autoToggle.disabled = !slot;
+      entry.autoToggle.classList.toggle('html-game-ui__skill-auto-toggle--enabled', Boolean(slot?.autoEnabled));
+      entry.autoToggle.classList.toggle('html-game-ui__skill-auto-toggle--disabled', Boolean(slot && !slot.autoEnabled));
+      entry.autoToggle.setAttribute('aria-label', slot
+        ? (slot.autoEnabled ? 'Desativar ativação automática de ' : 'Ativar ativação automática de ') + slot.name
+        : 'Ativação automática indisponível');
+      entry.autoToggle.title = slot ? 'Automático: ' + (slot.autoEnabled ? 'ligado' : 'desligado') : '';
       button.setAttribute('aria-label', slot
         ? slot.name + ' — ' + slot.cardName + (remaining > 0 ? ', recarga ' + Math.ceil(remaining / 1000) + ' segundos' : ', ' + (canUse ? 'pronta' : 'indisponível'))
         : 'Espaço de habilidade ' + (index + 1) + ' vazio');
@@ -182,7 +208,7 @@ export default class HtmlGameUI {
       const gap = height <= 620 ? 4 : 6;
       const controlsHeight = 3 * skillSize + autoAttackSize + 4 * gap;
       const top = height - Math.max(12, 12) - controlsHeight;
-      if (x >= 8 && x <= 8 + skillSize && y >= top && y <= height - 12) return true;
+      if (x >= 8 && x <= 8 + skillSize + 4 && y >= top - 4 && y <= height - 12) return true;
     }
     if (!this.portraitButton || this.portraitButton.hidden || !this.scene) return false;
     const width = this.scene.scale.width;

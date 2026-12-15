@@ -9,15 +9,15 @@ export default function damageOverTime(context, params) {
   const intervalMs = Math.max(1, Number(params.intervalMs) || 1000);
   const value = Math.max(0, Number(params.value) || 0);
   const multiplier = params.multiplier?.stat ? Number(caster?.stats?.[params.multiplier.stat]) || 1 : 1;
-  if (!caster?.alive || !Array.isArray(targets) || !targets.length ||
-      !damage?.apply || !periodic?.apply || !status?.apply || !scheduler ||
-      durationMs <= 0 || value <= 0) return false;
-
   const targeting = context.ability?.targeting;
   const radius = targeting?.type === 'area-around-caster'
     ? Math.max(0, Number(targeting.radius) || 0)
     : 0;
   const getAliveEntities = services.entities?.getAlive;
+  const isDynamicArea = radius > 0 && typeof getAliveEntities === 'function';
+  if (!caster?.alive || !Array.isArray(targets) || (!targets.length && !isDynamicArea) ||
+      !damage?.apply || !periodic?.apply || !status?.apply || !scheduler ||
+      durationMs <= 0 || value <= 0) return false;
 
   if (radius > 0 && typeof getAliveEntities === 'function') {
     const radiusSquared = radius * radius;

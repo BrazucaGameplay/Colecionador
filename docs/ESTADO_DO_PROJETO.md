@@ -1,3 +1,12 @@
+## Consultoria e ajustes do sistema de habilidades (2.39.58)
+
+- Cada slot de habilidade possui um controle `A` independente para ativar/desativar o uso automático. O padrão é ligado para preservar o comportamento anterior; o botão principal continua ativando manualmente em qualquer estado.
+- O controle automático vale por instância equipada durante a sessão. Ao desequipar a instância, sua preferência temporária é descartada; uma nova equipagem começa ligada.
+- Hécathria: Decreto da Ruína pode ser lançado sem inimigos no raio; o campo e sua animação permanecem durante os 8 segundos e seguem a protagonista. Os inimigos vivos são consultados a cada tique, sem vincular a duração do campo à vida de um alvo.
+- Corrigida a duplicação de VFX: `damage-over-time`, `heal-over-time` e `delay` já administram seus efeitos visuais; o runtime não cria uma segunda cópia no alvo.
+- Cura automática da Orca: somente dispara quando a vida faltante comporta a cura total prevista pela definição escalonada. A cura manual continua disponível.
+- Relógio exibido nos slots da HUD passa a usar o mesmo tempo da simulação que controla as recargas.
+
 ## Habilidade Golpe Esmagador da Diana (2.39.57)
 
 - A habilidade mantém 380 de dano, recarga de 10 segundos e custo zero de energia.

@@ -1,3 +1,12 @@
+## 2.39.58 — corrigir ciclo de habilidades e controles de ativação automática (14/12/2026)
+
+- Adicionado controle independente de ativação automática por slot, preservando o botão de ativação manual e mantendo o automático ligado por padrão.
+- Corrigido o Decreto da Ruína para iniciar e manter o campo de 8 segundos mesmo sem inimigos; dano periódico continua consultando apenas inimigos vivos dentro do raio.
+- Eliminada a duplicação de VFX nos executores de dano contínuo, cura contínua e conjuração; o efeito não fica mais duplicado na posição do inimigo eliminado.
+- Cura automática da Orca passa a respeitar a cura total declarada e só consome recarga quando há vida faltante suficiente.
+- Alinhado o relógio de recarga da HUD ao relógio da simulação.
+- Versão PATCH: 2.39.57 → 2.39.58.
+
 ## 2.39.57 — integrar o Golpe Esmagador de Diana (14/12/2026)
 
 - Registrados o ícone WebP e o spritesheet WebP 768 × 768 com canal alfa, padronizados em diretórios minúsculos.
