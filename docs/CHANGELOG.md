@@ -1,3 +1,9 @@
+## 2.39.75 — integrar Tharion ao Bestiário e criar HUD próprio (15/12/2026)
+
+- Registrada a carta de Tharion, Carrasco de Gelo, no Bestiário por metadados próprios, sem incluí-lo no catálogo comum de spawn.
+- Atualizado o nome exibido e adicionado HUD independente com nível e barra de HP vinculada à vida real do Boss.
+- Preservados o runtime, o controlador, o renderer e o encontro dedicados da Masmorra Glacial.
+
 ## 2.39.74 — integrar cartas do Bestiário e corrigir a descrição de Sylvaria (15/12/2026)
 
 - Registrada a carta Lobo de Gelo na espécie existente Lobo Invernal, sem duplicar a definição de monstro nem alterar seu balanceamento.

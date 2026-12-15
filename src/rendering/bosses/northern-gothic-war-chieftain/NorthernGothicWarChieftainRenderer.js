@@ -1,11 +1,20 @@
 export class NorthernGothicWarChieftainRenderer {
-  constructor(scene, { x, y, depth = 0, scale = 1 }) {
+  constructor(scene, { x, y, depth = 0, scale = 1, boss }) {
     this.scene = scene;
     this.depthManager = scene.worldDepthManager || null;
     this.fallbackDepth = depth;
+    this.boss = boss;
     this.sprite = scene.add.sprite(x, y, 'ngwc:Idle')
       .setOrigin(0.5, 0.94)
       .setScale(scale);
+    const level = Math.max(40, Math.floor(Number(boss?.level) || 40));
+    this.nameLabel = scene.add.text(x, y, 'Tharion, Carrasco de Gelo  •  ' + level, {
+      fontFamily: 'Georgia, serif', fontSize: '64px', fontStyle: 'bold',
+      color: '#ff2020', stroke: '#35100b', strokeThickness: 12, align: 'center'
+    }).setOrigin(0.5, 1);
+    this.healthBar = scene.add.graphics();
+    this.lastHealthRatio = null;
+    this.updateHud(x, y);
     this.applyDepth(y);
     this.direction = 'south';
     this.vfx = null;
@@ -65,10 +74,12 @@ export class NorthernGothicWarChieftainRenderer {
     this.sprite.setPosition(x, y);
     this.vfx?.setPosition(x, y);
     this.applyDepth(y);
+    this.updateHud(x, y);
   }
   destroy() {
     if (this.destroyed) return;
     this.destroyed = true; this.abilityPlaying = false; this.vfx?.destroy(); this.sprite.destroy();
-    this.vfx = this.sprite = this.scene = null;
+    this.nameLabel?.destroy(); this.healthBar?.destroy();
+    this.vfx = this.sprite = this.nameLabel = this.healthBar = this.boss = this.scene = null;
   }
 }
