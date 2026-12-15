@@ -1,3 +1,8 @@
+## 2.39.106 — compactar os grupos de status do Perfil (15/12/2026)
+
+- Removido o espaço vertical excessivo entre os grupos de status; os grupos agora ficam empilhados em sequência, mantendo a separação visual discreta.
+- Mantidos os valores, a ordem e a organização dos status.
+
 ## 2.39.105 — simplificar descrições das habilidades (15/12/2026)
 
 - Galeria de cartas, detalhes do Perfil, Casa e painel de intimidade passam a exibir somente o nome da habilidade e seu efeito objetivo, sem textos narrativos ou categorias redundantes.

@@ -300,15 +300,16 @@
 .html-game-ui__confirm-stats img { width:100%; height:100%; object-fit:fill; }
 .html-game-ui__confirm-stats span { position:absolute; inset:0; display:grid; place-items:center; color:#FFE8B5; font-weight:800; font-size:12px; text-shadow:0 1px 3px #4b1209; }
 .html-game-ui__derived-groups {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 0;
   min-width: 0;
 }
 .html-game-ui__derived-group {
-  padding-top: 2px;
-  flex: 0 0 auto;
+  min-width: 0;
+  margin: 0;
+  padding-top: 0;
   border-top: 1px solid rgba(255, 218, 157, .25);
 }
 .html-game-ui__derived-stats {

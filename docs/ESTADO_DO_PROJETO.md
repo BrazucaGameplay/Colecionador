@@ -1,3 +1,8 @@
+## 2.39.106 — compactar os grupos de status do Perfil
+
+- A página de status usa empilhamento compacto para os grupos ofensivo, defensivo e recursos/mobilidade, sem grandes espaços vazios entre eles.
+- Ordem, valores e cálculos dos status permanecem inalterados.
+
 ## 2.39.105 — exibição objetiva dos efeitos das habilidades
 
 - Nos detalhes de cartas da Jaula, Perfil e Casa, e na progressão de intimidade, as habilidades exibem somente o nome e o efeito objetivo.
