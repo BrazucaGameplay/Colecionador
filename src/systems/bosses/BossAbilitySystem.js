@@ -1,6 +1,7 @@
 import { ANIMATION_SPEED_MULTIPLIER } from '../../core/config/animation.js';
 
 const PROJECTILE_RADIUS = 16;
+const PROJECTILE_SCALE = 1.6;
 const PLAYER_COLLISION_RADIUS = 10;
 const PROJECTILE_DEPTH = 1205;
 
@@ -95,8 +96,10 @@ export default class BossAbilitySystem {
       }
       const speed = Math.max(1, Number(ability.projectileSpeed) || 700);
       const maxFlightMs = Math.max(3000, (Math.max(1, Number(ability.range) || 1500) / speed) * 2500);
+      state.orb.setScale(PROJECTILE_SCALE);
       state.projectile = {
         sprite: state.orb,
+        scale: PROJECTILE_SCALE,
         x: state.orbX,
         y: state.orbY,
         startedAt: now,
@@ -117,12 +120,15 @@ export default class BossAbilitySystem {
     boss.setFacing?.(dx, dy); boss.isCasting = true; boss.setMoving(false);
     this.movement.unregisterActor(boss.id);
     entry.renderer?.play?.('attack', now, this.player);
-    const direction = boss.facing || { x: 0, y: 1 };
     const spriteHeight = Number(entry.renderer?.sprite?.displayHeight) || 0;
-    const forwardOffset = Math.max(100, spriteHeight * 0.2);
-    state.orbX = boss.x + direction.x * forwardOffset;
-    state.orbY = boss.y - Math.max(110, spriteHeight * 0.5) + direction.y * forwardOffset * 0.45;
+    state.orbX = boss.x;
+    state.orbY = boss.y - Math.max(180, spriteHeight * 0.78);
     state.orb = this.createEnergyOrb(state.orbX, state.orbY);
+    if (this.scene.depthManager?.apply) {
+      this.scene.depthManager.apply(state.orb, boss.y, 'foreground');
+    } else {
+      state.orb.setDepth((Number(entry.renderer?.sprite?.depth) || 0) + 1);
+    }
   }
   createEnergyOrb(x, y) {
     const orb = this.scene.add.container(x, y).setDepth(PROJECTILE_DEPTH);
@@ -159,7 +165,7 @@ export default class BossAbilitySystem {
       const dx = this.player.x - projectile.x;
       const dy = this.player.y - projectile.y;
       const distance = Math.hypot(dx, dy);
-      const hitRadius = PROJECTILE_RADIUS + PLAYER_COLLISION_RADIUS;
+      const hitRadius = PROJECTILE_RADIUS * PROJECTILE_SCALE + PLAYER_COLLISION_RADIUS;
       if (distance <= hitRadius + projectile.speed * seconds) {
         projectile.x = this.player.x;
         projectile.y = this.player.y;
@@ -183,9 +189,12 @@ export default class BossAbilitySystem {
         projectile.y += (dy / distance) * travel;
       }
       projectile.sprite?.setPosition(projectile.x, projectile.y);
+      if (this.scene.depthManager?.apply) {
+        this.scene.depthManager.apply(projectile.sprite, projectile.y, 'foreground');
+      }
       projectile.sprite?.setRotation(now * 0.004);
       const pulse = 1 + Math.sin(now * 0.016) * 0.12;
-      projectile.sprite?.setScale(pulse);
+      projectile.sprite?.setScale(projectile.scale * pulse);
     }
   }
   impactEnergyOrb(x, y) {

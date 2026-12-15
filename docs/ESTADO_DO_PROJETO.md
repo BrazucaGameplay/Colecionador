@@ -1,3 +1,10 @@
+## 2.39.82 — escala e posição da esfera de energia do Guardião da Floresta (15/12/2026)
+
+- A esfera teleguiada passa a usar escala 1,6× após o lançamento, com colisão ajustada ao tamanho visual.
+- A esfera de conjuração fica acima da cabeça do Boss, centralizada horizontalmente e ordenada à frente do sprite pelo WorldDepthManager.
+- Durante a perseguição, a profundidade acompanha a posição vertical do projétil.
+- Versão PATCH: 2.39.81 → 2.39.82.
+
 ## 2.39.81 — concluir ciclo de vida do projétil teleguiado (15/12/2026)
 
 - A colisão considera a distância percorrida no passo de simulação, evitando que o projétil atravesse o jogador em velocidades maiores.

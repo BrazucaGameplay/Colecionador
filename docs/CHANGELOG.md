@@ -1,3 +1,10 @@
+## 2.39.82 — ampliar e reposicionar a esfera de energia do Guardião da Floresta (15/12/2026)
+
+- A esfera que persegue o jogador recebe escala visual 1,6× e raio de colisão proporcional ao novo tamanho.
+- Durante a conjuração, a esfera fica centralizada acima da cabeça do Guardião da Floresta e usa a profundidade de primeiro plano relativa ao ponto de apoio do Boss.
+- Durante o voo, a profundidade do projétil acompanha sua coordenada Y pelo WorldDepthManager.
+- Versão PATCH: 2.39.81 → 2.39.82.
+
 ## 2.39.81 — finalizar colisão e limpeza do projétil teleguiado (15/12/2026)
 
 - Corrigida a detecção de impacto para considerar o deslocamento do projétil no passo atual da simulação, evitando atravessar o jogador entre atualizações.
