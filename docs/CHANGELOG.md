@@ -1,3 +1,11 @@
+## 2.39.63 — restaurar o acesso à ponte da Ilha do Bosque (15/12/2026)
+
+- Estendida a área caminhável para incluir somente o tabuleiro da ponte, mantendo as faces do penhasco fora da navegação.
+- Movido o ponto de interação para a entrada da ponte, com área de toque menor para não bloquear a travessia do restante do tabuleiro.
+- Ativada a indicação visual luminosa `PORTAL — TOQUE PARA VIAJAR` na entrada; o marcador abre o painel de destinos pelo fluxo de toque existente.
+- Incrementada a versão do terreno lógico para invalidar a grade de navegação armazenada em cache.
+- Versão PATCH: 2.39.62 → 2.39.63.
+
 ## 2.39.62 — delimitar a superfície caminhável da Ilha do Bosque (15/12/2026)
 
 - Definido um polígono de navegação na área superior do terreno, em coordenadas da imagem original. A máscara alfa do WebP inclui o penhasco opaco e, sozinha, permitia que o jogador caminhasse sobre a face vertical.

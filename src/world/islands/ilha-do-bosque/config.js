@@ -13,13 +13,13 @@ export const ISLAND_06_CONFIG = Object.freeze({
   walkableArea: Object.freeze([
     [92, 420], [112, 355], [158, 292], [220, 242], [292, 202],
     [372, 170], [458, 145], [548, 132], [642, 132], [738, 145],
-    [828, 172], [910, 210], [988, 258], [1055, 318], [1108, 388],
+    [828, 172], [865, 194], [1165, 8], [1194, 38], [925, 245], [988, 258], [1055, 318], [1108, 388],
     [1140, 462], [1145, 530], [1118, 592], [1070, 645], [1008, 694],
     [932, 735], [846, 774], [752, 806], [654, 822], [560, 816],
     [470, 790], [382, 750], [300, 700], [228, 644], [166, 580],
     [120, 510], [96, 458]
   ]),
-  assetVersion: '20261215-island-06-v3',
+  assetVersion: '20261215-island-06-v4',
   audioRegionId: 'island-01',
   assets: Object.freeze({
     terrain: Object.freeze({ key: 'island-06-terrain', path: 'assets/world/islands/Island_bosque/ilha_bosque_1200.webp' }),
@@ -55,9 +55,10 @@ export const ISLAND_06_CONFIG = Object.freeze({
   ]),
   interactions: Object.freeze({
     islandHub: Object.freeze({
-      id: 'island-06-bridge-exit', type: 'bridge',
-      x: 3560, y: 340, radiusX: 450, radiusY: 300,
-      activationRange: 420, approach: Object.freeze({ x: 3300, y: 590 })
+      id: 'island-06-bridge-exit', type: 'bridge', showPortalMarker: true,
+      x: 3050, y: 700, radiusX: 120, radiusY: 200,
+      activationRange: 150, discoveryLabelOffsetY: 220,
+      approach: Object.freeze({ x: 2960, y: 760 })
     })
   })
 });

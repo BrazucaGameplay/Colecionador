@@ -6,7 +6,7 @@
 - A área caminhável é delimitada por `walkableArea`, em pixels da imagem original do terreno (1200 × 1054). A máscara alfa do terreno também cobre as faces do penhasco e não deve ser usada isoladamente para liberar movimento. A mesma convenção deve ser aplicada a futuras ilhas com elevação/penhascos.
 - As duas árvores que estavam na borda inferior foram reposicionadas para dentro da superfície superior; os pontos de apoio de árvores e estruturas devem permanecer dentro do polígono caminhável.
 - A navegação bloqueia as três áreas de água; o spawn fica na clareira central.
-- A saída usa a ponte existente no terreno: tocar na área da ponte abre a seleção de destinos. Nenhum portal ou marcador de portal é criado.
+- A ponte é caminhável pela superfície do tabuleiro, sem liberar as faces do penhasco. O ponto de interação e a indicação luminosa `PORTAL — TOQUE PARA VIAJAR` ficam na entrada da ponte; tocar no marcador abre a seleção de destinos.
 - Nenhuma zona de monstros ou encontro de Boss foi adicionada nesta etapa.
 
 ## Consultoria e ajustes do sistema de habilidades (2.39.58)

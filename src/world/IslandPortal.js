@@ -6,7 +6,9 @@ import { ANIMATION_SPEED_MULTIPLIER } from '../core/config/animation.js';
  */
 export function createIslandPortal(scene, config) {
   const definition = config?.interactions?.islandHub;
-  if (!definition || definition.type === 'bridge' || !Number.isFinite(definition.x) || !Number.isFinite(definition.y)) return null;
+  const isBridge = definition?.type === 'bridge';
+  if (!definition || (isBridge && definition.showPortalMarker !== true) ||
+      !Number.isFinite(definition.x) || !Number.isFinite(definition.y)) return null;
 
   const asset = config?.assets?.portal;
   if (asset?.key && !scene.textures.exists(asset.key)) {
@@ -47,9 +49,9 @@ export function createIslandPortal(scene, config) {
   // Portais ilustrados recebem o texto acima do topo real da imagem, considerando
   // o tamanho final após escala. O acesso da Árvore Ancestral mantém sua posição aprovada.
   const labelOffset = Number(definition.discoveryLabelOffsetY) ||
-    (hasPortalAsset ? portalImageHeight + 70 : 590);
+    (hasPortalAsset ? portalImageHeight + 70 : isBridge ? 230 : 590);
 
-  const title = hasPortalAsset
+  const title = hasPortalAsset || isBridge
     ? 'PORTAL'
     : 'PORTAL DA ÁRVORE ANCESTRAL';
   const markerY = -labelOffset;
