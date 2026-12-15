@@ -62,34 +62,31 @@ export default class GameSystemsBootstrap {
     scene.combatEventPipeline = new CombatEventPipeline();
     scene.effectScheduler = new EffectScheduler();
     scene.effectRuntime = new EffectRuntime({ pipeline: scene.combatEventPipeline, scheduler: scene.effectScheduler });
-    const restoreSlowedSpeed = (entity, status) => {
-      if (Number.isFinite(status.originalSpeed)) entity.speed = status.originalSpeed;
+    const applyMovementSlow = (entity, status) => {
+      const multiplier = Number(status.metadata?.speedMultiplier);
+      if (!Number.isFinite(multiplier) || multiplier <= 0) return;
+      if (typeof entity.addMovementSpeedModifier === 'function') {
+        status.movementSpeedModifierId = `status:${status.storageId}`;
+        entity.addMovementSpeedModifier(status.movementSpeedModifierId, multiplier);
+      } else if (Number.isFinite(entity.speed)) {
+        status.originalSpeed = entity.speed;
+        entity.speed = status.originalSpeed * multiplier;
+      }
+    };
+    const removeMovementSlow = (entity, status) => {
+      if (status.movementSpeedModifierId) {
+        entity.removeMovementSpeedModifier?.(status.movementSpeedModifierId);
+        status.movementSpeedModifierId = null;
+      } else if (Number.isFinite(status.originalSpeed)) {
+        entity.speed = status.originalSpeed;
+        status.originalSpeed = null;
+      }
     };
     scene.statusSystem = new StatusSystem({
       scheduler: scene.effectScheduler,
       definitions: {
-        'yuki-frost-slow': {
-          control: true,
-          onApply: (entity, status) => {
-            const multiplier = Number(status.metadata?.speedMultiplier);
-            if (!Number.isFinite(entity.speed) || !Number.isFinite(multiplier) || multiplier <= 0) return;
-            status.originalSpeed = entity.speed;
-            entity.speed *= multiplier;
-          },
-          onExpire: restoreSlowedSpeed,
-          onRemove: restoreSlowedSpeed
-        },
-        'root-vines-slow': {
-          control: true,
-          onApply: (entity, status) => {
-            const multiplier = Number(status.metadata?.speedMultiplier);
-            if (!Number.isFinite(entity.speed) || !Number.isFinite(multiplier) || multiplier <= 0) return;
-            status.originalSpeed = entity.speed;
-            entity.speed *= multiplier;
-          },
-          onExpire: restoreSlowedSpeed,
-          onRemove: restoreSlowedSpeed
-        }
+        'yuki-frost-slow': { control: true, onApply: applyMovementSlow, onExpire: removeMovementSlow, onRemove: removeMovementSlow },
+        'root-vines-slow': { control: true, onApply: applyMovementSlow, onExpire: removeMovementSlow, onRemove: removeMovementSlow }
       }
     });
     scene.damagePipeline = new DamagePipeline({ status: scene.statusSystem });

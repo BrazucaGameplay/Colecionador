@@ -26,6 +26,7 @@ export default class Player {
     this.attributes = normalizeAttributes(initial.attributes);
     this.baseStats = this.calculateBaseStats();
     this.waifuPassiveModifiers = {};
+    this.movementSpeedModifiers = new Map();
     this.stats = { ...this.baseStats };
 
     this.level = Math.max(1, Math.floor(safe(initial.level, 1)));
@@ -72,7 +73,19 @@ export default class Player {
     return this.stats;
   }
 
-  get speed() { return this.baseSpeed * this.stats.movementSpeed; }
+  addMovementSpeedModifier(id, multiplier) {
+    if (!id || !Number.isFinite(multiplier) || multiplier <= 0) return false;
+    this.movementSpeedModifiers.set(id, multiplier);
+    return true;
+  }
+
+  removeMovementSpeedModifier(id) { return this.movementSpeedModifiers.delete(id); }
+
+  get speed() {
+    let multiplier = 1;
+    for (const value of this.movementSpeedModifiers.values()) multiplier *= value;
+    return this.baseSpeed * this.stats.movementSpeed * multiplier;
+  }
   setPosition(x, y) { this.x = x; this.y = y; }
   setFacing(x, y) { const length = Math.hypot(x, y); if (length > 0.0001) this.facing = { x: x / length, y: y / length }; }
   setMoving(value) { this.moving = this.alive && Boolean(value); }

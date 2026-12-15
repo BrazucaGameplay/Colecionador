@@ -1,3 +1,11 @@
+## Correção da lentidão de movimento (2.39.69)
+
+- Corrigido o status de lentidão para usar modificadores multiplicativos de velocidade no Player, sem atribuir diretamente à propriedade calculada `speed`.
+- Os modificadores coexistem com atributos e passivas e são removidos individualmente ao sair da área ou encerrar o status.
+- Corrigida também a lentidão de Yuki, que utilizava a mesma atribuição incompatível.
+- A Emboscada de Raízes mantém a redução de 50%.
+- Versão PATCH: 2.39.68 → 2.39.69.
+
 ## Guardião do Pântano e Guardião da Floresta (2.39.68)
 
 - Corrigida a identidade técnica do Guardião do Pântano para `guardiao-do-pantano`, preservando sua definição, carta, atributos, ataques, habilidade e encontro da Ilha 3.

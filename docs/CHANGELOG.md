@@ -1,3 +1,10 @@
+## 2.39.69 — corrigir os status de lentidão (15/12/2026)
+
+- O Player agrega modificadores multiplicativos de velocidade sem sobrescrever o getter `speed`.
+- Lentidão de Raízes e lentidão de Yuki aplicam e removem seus próprios modificadores, preservando atributos, passivas e efeitos simultâneos.
+- A Emboscada de Raízes mantém a redução de 50% dentro da área e remove o efeito ao sair ou terminar.
+- Versão PATCH: 2.39.68 → 2.39.69.
+
 ## 2.39.68 — aplicar lentidão na área da Emboscada de Raízes (15/12/2026)
 
 - Criado o status de controle `root-vines-slow`, com redução de 50% na velocidade de movimento.
