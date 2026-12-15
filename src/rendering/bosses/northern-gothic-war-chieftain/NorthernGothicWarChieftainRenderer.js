@@ -23,6 +23,33 @@ export class NorthernGothicWarChieftainRenderer {
     this.destroyed = false;
     this.playState('Idle');
   }
+  updateHud(x = this.sprite.x, y = this.sprite.y) {
+    if (!this.sprite || !this.boss) return;
+    const spriteTop = y - this.sprite.displayHeight * this.sprite.originY;
+    this.nameLabel.setPosition(x, spriteTop - 56);
+    this.healthBar.setPosition(x, spriteTop - 40);
+    const max = Math.max(1, Number(this.boss.maxHealth ?? this.boss.stats?.maxHealth) || 1);
+    const ratio = Math.max(0, Math.min(max, Number(this.boss.health) || 0)) / max;
+    this.depthManager?.apply(this.nameLabel, y, 'foreground');
+    this.depthManager?.apply(this.healthBar, y, 'foreground');
+    if (!this.depthManager) {
+      const foregroundDepth = (Number(this.sprite.depth) || this.fallbackDepth + y * 100) + 1;
+      this.nameLabel.setDepth(foregroundDepth);
+      this.healthBar.setDepth(foregroundDepth);
+    }
+    if (ratio !== this.lastHealthRatio) {
+      this.lastHealthRatio = ratio;
+      this.healthBar.clear();
+      this.healthBar.fillStyle(0x1b100f, 0.96);
+      this.healthBar.fillRect(-220, 0, 440, 36);
+      if (ratio > 0) {
+        this.healthBar.fillStyle(0xc93636, 1);
+        this.healthBar.fillRect(-219, 1, 438 * ratio, 34);
+      }
+      this.healthBar.lineStyle(1, 0xf2d49a, 0.98);
+      this.healthBar.strokeRect(-220, 0, 440, 36);
+    }
+  }
   setDirection(direction) {
     if (['north', 'south', 'east', 'west'].includes(direction)) this.direction = direction;
   }
