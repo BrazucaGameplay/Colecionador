@@ -210,6 +210,17 @@ export const WAIFU_CATALOG = Object.freeze([
       flavorDescription: 'Desfere um golpe pesado contra um único inimigo.',
       kind: 'single-target-damage',
       cooldownMs: 10000,
+      iconAsset: 'assets/ui/abilities/diana-golpe-esmagador.webp',
+      vfx: Object.freeze({
+        animationKey: 'diana-crushing-blow-impact',
+        frameKey: 'diana-golpe-esmagador-sheet',
+        frameIndex: 0,
+        width: 300,
+        height: 300,
+        originX: 0.5,
+        originY: 0.5,
+        followTarget: true
+      }),
       cost: Object.freeze({ energy: 0 }),
       targeting: Object.freeze({ type: 'current-target' }),
       effects: Object.freeze([Object.freeze({ type: 'damage', target: 'target', value: 380, multiplier: Object.freeze({ stat: 'skillPower' }) })])

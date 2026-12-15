@@ -1,3 +1,11 @@
+## 2.39.57 — integrar o Golpe Esmagador de Diana (14/12/2026)
+
+- Registrados o ícone WebP e o spritesheet WebP 768 × 768 com canal alfa, padronizados em diretórios minúsculos.
+- Carregados os 16 quadros de 192 × 192 diretamente do spritesheet, com animação de aproximadamente 1 segundo.
+- Integrado o VFX ao fluxo de habilidades de dano direto: o efeito é ancorado e acompanha o alvo atingido, centralizado nele, sem ser exibido no jogador.
+- Mantidos dano (380), recarga (10 s), custo (zero) e demais efeitos de combate.
+- Versão PATCH: 2.39.56 → 2.39.57.
+
 ## 2.39.56 — recuar o limite superior do piso da Masmorra Glacial (14/12/2026)
 
 - Ajustada a borda norte da área caminhável para excluir a faixa restante do muro de gelo identificada na captura.

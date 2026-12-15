@@ -77,6 +77,11 @@ export default class Preload extends Phaser.Scene{
     const index=String(frame).padStart(3,'0');
     this.load.image('ogra-healing-vfx-'+index,import.meta.env.BASE_URL+'assets/effects/waifus/ogra/regeneracao-ogrina/frame_'+index+'.png?v=2.32.11');
    }
+   this.load.spritesheet(
+    'diana-golpe-esmagador-sheet',
+    import.meta.env.BASE_URL+'assets/effects/waifus/diana/golpe-esmagador/spritesheet.webp?v=2.39.57',
+    { frameWidth: 192, frameHeight: 192, endFrame: 15 }
+   );
    this.load.start();
   });
   this.load.off('progress');

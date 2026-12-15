@@ -18,7 +18,9 @@ export default class SceneAbilityVfxAdapter {
       if (animations.exists(definition.key)) continue;
       animations.create({
         key: definition.key,
-        frames: definition.frames.map(key => ({ key })),
+        frames: definition.frames.map(frame => definition.textureKey
+          ? ({ key: definition.textureKey, frame })
+          : ({ key: frame })),
         frameRate: definition.frameRate * ANIMATION_SPEED_MULTIPLIER,
         repeat: definition.repeat
       });
@@ -26,9 +28,9 @@ export default class SceneAbilityVfxAdapter {
     }
   }
 
-  playAt({ animationKey, frameKey, x, y, size = 96, width = size, height = size, originX = 0.5, originY = 0.5, alpha = 1, follow = null } = {}) {
+  playAt({ animationKey, frameKey, frameIndex = 0, x, y, size = 96, width = size, height = size, originX = 0.5, originY = 0.5, alpha = 1, follow = null } = {}) {
     if (this.destroyed || !this.scene?.add || !animationKey || !frameKey) return null;
-    const sprite = this.scene.add.sprite(x, y, frameKey)
+    const sprite = this.scene.add.sprite(x, y, frameKey, frameIndex)
       .setDisplaySize(width, height).setOrigin(originX, originY).setDepth(1200).setAlpha(alpha);
     const entry = { sprite, follow };
     const release = () => { this.entries.delete(entry); if (sprite.active) sprite.destroy(); };

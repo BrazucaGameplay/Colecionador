@@ -169,7 +169,18 @@ export default class AbilityRuntime {
       if (energyCost > 0) energy.restore(energyCost);
       return { changed: false, reason: 'effect-failed' };
     }
-    this.services.vfx?.play?.(ability.vfx, context);
+    const hasDelayedVfx = ability.effects.some(effect => effect?.type === 'delay');
+    if (ability.vfx && !hasDelayedVfx) {
+      const anchor = ability.vfx.target === 'self' ? context.caster : context.target;
+      if (anchor) {
+        this.services.vfx?.playAt?.({
+          ...ability.vfx,
+          x: anchor.x,
+          y: anchor.y,
+          follow: ability.vfx.followTarget === false ? null : anchor
+        });
+      }
+    }
     this.nextActivationAt.set(instanceId, now + Math.max(0, Number(ability.cooldownMs) || 0));
     this.services.bus?.emit?.('cast', { caster: this.services.caster, abilityId: ability.id, instanceId, now });
     return { changed: true, abilityId: ability.id, instanceId, cooldownMs: ability.cooldownMs || 0 };

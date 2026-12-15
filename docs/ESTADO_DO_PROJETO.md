@@ -1,3 +1,11 @@
+## Habilidade Golpe Esmagador da Diana (2.39.57)
+
+- A habilidade mantém 380 de dano, recarga de 10 segundos e custo zero de energia.
+- Ícone WebP registrado em `public/assets/ui/abilities/diana-golpe-esmagador.webp`.
+- Spritesheet WebP 768 × 768 com canal alfa, grade 4 × 4 e quadros de 192 × 192 em `public/assets/effects/waifus/diana/golpe-esmagador/spritesheet.webp`.
+- O Phaser carrega os 16 quadros como spritesheet; a animação é reproduzida uma vez, com duração aproximada de 1 segundo.
+- Para habilidades de dano direto com VFX, o runtime ancora o efeito na posição do alvo selecionado; no Golpe Esmagador, o efeito fica centralizado no inimigo e acompanha sua posição durante a animação. Não é renderizado no jogador.
+
 ## Ajuste do limite superior do piso da Masmorra Glacial (2.39.56)
 
 - Recuada a borda norte do polígono caminhável para impedir o acesso à faixa de muro que ainda permanecia alcançável.
@@ -77,8 +85,8 @@
 **Repositório:** [BrazucaGameplay/Colecionador](https://github.com/BrazucaGameplay/Colecionador)  
 **Publicação:** versão e integridade SHA-256 são confirmadas pelo workflow `Deploy` associado ao SHA exato; consultar a execução mais recente para identificar a versão efetivamente publicada.  
 **Última versão confirmada no Android:** 2.27.0 (02/12/2026)  
-**Última alteração registrada:** 2.39.48 (corrigir validação dos passos de perseguição do Northern Gothic War Chieftain)
-**Atualizado em:** 14/12/2026 — Northern Gothic War Chieftain ativo na Ilha 5, com runtime independente, perseguição corrigida, seis habilidades e escala visual 3,30.
+**Última alteração registrada:** 2.39.57 (integrar o Golpe Esmagador de Diana)
+**Atualizado em:** 14/12/2026 — Golpe Esmagador de Diana integrado com VFX no alvo; Northern Gothic War Chieftain ativo na Ilha 5.
 
 ## Drops e presentes
 
