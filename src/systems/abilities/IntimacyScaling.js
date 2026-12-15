@@ -5,13 +5,13 @@ export const INTIMACY_SCALING = Object.freeze({
   healing: Object.freeze({ percentPerLevel: 0.05, label: 'Cura' }),
   attributes: Object.freeze({
     perLevel: Object.freeze({
-      attack: 0.5, defense: 0.5, penetration: 0.5,
-      attackSpeed: 1, movementSpeed: 0.5,
-      maxHealth: 5, maxEnergy: 1,
-      healthRegen: 0.1, energyRegen: 0.1,
-      tenacity: 0.5, skillPower: 0.05
+      attack: 1.5, defense: 1.5, penetration: 1.5,
+      attackSpeed: 1.5, movementSpeed: 1,
+      maxHealth: 15, maxEnergy: 3,
+      healthRegen: 0.3, energyRegen: 0.3,
+      tenacity: 1, skillPower: 0.1
     }),
-    energyPerLevel: 0.1, energyRatioPerLevel: 0.5, label: 'Atributos'
+    energyPerLevel: 0.3, energyRatioPerLevel: 1, label: 'Atributos'
   }),
   control: Object.freeze({ durationPercentPerLevel: 0.02, label: 'Controle' }),
   protection: Object.freeze({ percentPerLevel: 0.05, label: 'Proteção' })

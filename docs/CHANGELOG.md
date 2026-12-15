@@ -1,3 +1,11 @@
+## 2.39.102 — fortalecer o crescimento de atributos por intimidade (15/12/2026)
+
+- Aumentados os ganhos por nível de intimidade para ataque, defesa, penetração, velocidade de ataque e movimento, vida e energia máximas, regenerações, tenacidade e Poder da Habilidade.
+- Energia recebida por efeitos de ganho de energia passa a crescer +0,3 por nível; conversão de dano em energia recebe +1 ponto percentual por nível.
+- Mantidos dano e cura em +5% por nível, controle em +2% da duração-base e proteção em +5% da redução-base.
+- Atualizada a tabela informativa da progressão para refletir todos os valores.
+- Versão PATCH: 2.39.101 → 2.39.102.
+
 ## 2.39.101 — exibir valores atuais das instâncias nos detalhes da Casa (15/12/2026)
 
 - O painel de detalhes das cartas armazenadas na Casa passa a apresentar os parâmetros atuais da habilidade ativa, escalonados pela qualidade e intimidade da própria instância.

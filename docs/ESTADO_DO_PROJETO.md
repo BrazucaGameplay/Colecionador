@@ -1,3 +1,10 @@
+## 2.39.102 — reforçar atributos ganhos por intimidade
+
+- Os bônus por nível acima do nível 1 agora são: ataque +1,5; defesa +1,5; penetração +1,5; velocidade de ataque +1,5; velocidade de movimento +1; vida máxima +15; energia máxima +3; regeneração de vida +0,3; regeneração de energia +0,3; tenacidade +1; Poder da Habilidade +0,1.
+- Efeitos de ganho de energia recebem +0,3 por nível; efeitos de conversão de dano em energia recebem +1 ponto percentual por nível.
+- Permanecem inalterados dano e cura (+5% por nível), controle (+2% da duração-base por nível) e proteção (+5% da redução-base por nível).
+- Os valores continuam escalonados por instância de carta; qualidade permanece aplicada aos valores-base.
+
 ## 2.39.101 — exibir valores atuais das instâncias nos detalhes da Casa (15/12/2026)
 
 - O painel de detalhes das cartas armazenadas na Casa passa a apresentar os parâmetros atuais da habilidade ativa, escalonados pela qualidade e intimidade da própria instância.

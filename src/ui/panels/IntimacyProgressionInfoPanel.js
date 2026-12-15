@@ -24,7 +24,8 @@ export default class IntimacyProgressionInfoPanel {
       ['Cura', '+5% do valor-base por nível; inclui cura instantânea e ao longo do tempo.'],
       ['Atributos', Object.entries(INTIMACY_SCALING.attributes.perLevel)
         .map(([stat, value]) => LABELS[stat] + ' +' + number(value) + '/nível').join(' · ') +
-        ' · Energia recebida: +' + number(INTIMACY_SCALING.attributes.energyPerLevel) + '/nível.'],
+        ' · Energia recebida: +' + number(INTIMACY_SCALING.attributes.energyPerLevel) + '/nível' +
+        ' · Conversão de dano em energia: +' + number(INTIMACY_SCALING.attributes.energyRatioPerLevel) + ' ponto percentual/nível.'],
       ['Controle', '+' + number(INTIMACY_SCALING.control.durationPercentPerLevel * 100) + '% da duração-base por nível.'],
       ['Proteção', '+' + number(INTIMACY_SCALING.protection.percentPerLevel * 100) + '% da redução-base de dano por nível.']
     ];
