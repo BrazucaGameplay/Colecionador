@@ -1,3 +1,8 @@
+## 2.39.107 — corrigir espaçamento vertical dos status do Perfil
+
+- Alinhamento superior explícito da página e altura intrínseca nos grupos de status para impedir distribuição vertical do espaço livre.
+- Os grupos mantêm sua ordem, conteúdo e valores.
+
 ## 2.39.106 — compactar os grupos de status do Perfil
 
 - A página de status usa empilhamento compacto para os grupos ofensivo, defensivo e recursos/mobilidade, sem grandes espaços vazios entre eles.

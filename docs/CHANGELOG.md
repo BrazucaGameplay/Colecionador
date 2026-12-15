@@ -1,3 +1,8 @@
+## 2.39.107 — corrigir espaçamento vertical dos status do Perfil (15/12/2026)
+
+- A página de status passa a alinhar o conteúdo desde o topo e os grupos ofensivo, defensivo e recursos/mobilidade passam a ocupar somente a altura de seus próprios itens.
+- Removido o espaçamento vertical extra aplicado em telas baixas; valores e ordem dos status permanecem inalterados.
+
 ## 2.39.106 — compactar os grupos de status do Perfil (15/12/2026)
 
 - Removido o espaço vertical excessivo entre os grupos de status; os grupos agora ficam empilhados em sequência, mantendo a separação visual discreta.
