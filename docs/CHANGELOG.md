@@ -1,3 +1,9 @@
+## 2.39.109 — exibir passivas das waifus equipadas no Perfil (15/12/2026)
+
+- Cartas equipadas foram reposicionadas na parte superior do painel e o botão individual de detalhes foi substituído por uma área permanente abaixo delas.
+- A nova área lista os nomes das passivas e somente seus valores efetivos, escalados pela qualidade e intimidade de cada instância; textos narrativos e descrições foram omitidos.
+- Ações de remover cartas e alternar skins foram preservadas.
+
 ## 2.39.108 — corrigir dimensionamento da grade e posição inicial dos status do Perfil (15/12/2026)
 
 - Removida a herança de cinco linhas fixas da grade de cada grupo; cada grupo agora cria somente as linhas necessárias para seus próprios status.

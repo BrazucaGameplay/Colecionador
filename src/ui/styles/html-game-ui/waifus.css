@@ -129,14 +129,14 @@
 }
 .html-game-ui__waifu-equip-slots {
   position: absolute;
-  top: 30%;
+  top: 23%;
   left: 11%;
   right: 11%;
-  bottom: 22%;
+  bottom: 42%;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-auto-rows: max-content;
-  align-content: center;
+  align-content: start;
   align-items: start;
   justify-items: stretch;
   gap: clamp(5px, 1.5vw, 10px);
@@ -369,11 +369,10 @@
 /* Perfil > equipamento: detalhes completos em painel próprio, aberto pelo botão de cada carta. */
 .html-game-ui__waifu-equip-details {
   position: absolute;
-  inset: 22% 12% 15%;
+  inset: 60% 12% 15%;
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 9px;
   min-width: 0;
   min-height: 0;
   overflow: hidden;
@@ -388,14 +387,65 @@
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
-  gap: 9px;
+  gap: 5px;
   min-width: 0;
   min-height: 0;
+  overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 4px 5px 8px;
+  padding: 3px 5px 6px;
   color: #f8e6cf;
   text-align: center;
+}
+.html-game-ui__waifu-equip-details-heading {
+  flex: 0 0 auto;
+  color: #F5D58A;
+  font-family: "Almendra", Georgia, serif;
+  font-size: clamp(11px, 2.7vw, 14px);
+  letter-spacing: .12em;
+  text-align: center;
+}
+.html-game-ui__waifu-equip-passive-group {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 2px;
+  padding: 2px 0 4px;
+  border-bottom: 1px solid rgba(255, 205, 112, .25);
+}
+.html-game-ui__waifu-equip-passive-group .html-game-ui__waifu-equip-details-title {
+  font-size: clamp(11px, 2.7vw, 14px);
+  line-height: 1.15;
+}
+.html-game-ui__waifu-equip-passive-values {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.html-game-ui__waifu-equip-passive-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  font-size: clamp(9px, 2.2vw, 11px);
+  line-height: 1.2;
+  text-align: left;
+}
+.html-game-ui__waifu-equip-passive-name {
+  min-width: 0;
+  color: #E8DCC8;
+}
+.html-game-ui__waifu-equip-passive-value {
+  flex: 0 0 auto;
+  color: #FFF0C9;
+  font-weight: 700;
+  text-align: right;
+}
+.html-game-ui__waifu-equip-passive-empty {
+  margin: 5px 0;
+  color: #E8DCC8;
+  font-size: clamp(10px, 2.4vw, 12px);
 }
 .html-game-ui__waifu-equip-details-title {
   color: #ffe0a0;

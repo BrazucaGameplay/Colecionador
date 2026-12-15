@@ -1,3 +1,9 @@
+## 2.39.109 — passivas das cartas equipadas no Perfil
+
+- O equipamento mantém as três cartas na parte superior e apresenta abaixo delas os valores efetivos das passivas de cada instância equipada.
+- Os valores consideram qualidade e intimidade individuais; a área não exibe descrições narrativas nem habilidades ativas.
+- Remoção de cartas e alternância de skins permanecem disponíveis.
+
 ## 2.39.108 — corrigir a estrutura vertical dos status do Perfil
 
 - As grades de status derivados deixam de herdar cinco linhas fixas por grupo e passam a dimensionar as linhas conforme a quantidade real de itens.
