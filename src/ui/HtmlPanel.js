@@ -5,7 +5,7 @@ import { DERIVED_STAT_LABELS, PLAYER_ATTRIBUTES } from '../data/player/PlayerAtt
 import { WAIFU_CATALOG } from '../data/waifus/catalog.js';
 import { getIntimacyCategory, getIntimacyEffectValue, INTIMACY_SCALING, scaleIntimacyEffect } from '../systems/abilities/IntimacyScaling.js';
 import { scaleAbilityEffects, scaleLegacyAbilityValues } from '../systems/abilities/AbilityScaling.js';
-import { buildActiveAbilityDescription } from '../data/waifus/DescriptionBuilder.js';
+import { buildActiveAbilityDescription, buildPassiveAbilityDescription } from '../data/waifus/DescriptionBuilder.js';
 import { createWaifuCardArt } from '../rendering/cards/WaifuCardLayers.js';
 import { ITEM_CATALOG } from '../data/items/catalog.js';
 import { createElement as element, getAssetUrl as asset } from './dom.js';
@@ -1117,28 +1117,121 @@ export default class HtmlPanel {
 
   showWaifuDetails(slotIndex) {
     const card = (this.game?.waifuEquipment?.getEquippedSlots?.() || [])[slotIndex];
-    if (!card) return;
+    if (!card?.instanceId) return;
     const definition = WAIFU_CATALOG.find(item => item.id === card.waifuId);
     if (!definition) return;
-    const abilities = [
-      ...(definition.activeAbility ? [{ ...definition.activeAbility, category: 'HABILIDADE ATIVA' }] : []),
-      ...(definition.passiveAbilities || []).map(ability => ({ ...ability, category: 'HABILIDADE PASSIVA' }))
-    ];
+
+    const intimacy = this.game?.waifuIntimacy?.getProgress(card.instanceId) || { level: 1 };
+    const qualityId = card.quality || 'D';
+    const intimacyLevel = intimacy.level || 1;
+    const formatNumber = value => {
+      const number = Number(value);
+      return Number.isFinite(number) ? number.toLocaleString('pt-BR', { maximumFractionDigits: 2 }) : '0';
+    };
+    const formatSigned = value => {
+      const number = Number(value) || 0;
+      return (number > 0 ? '+' : '') + formatNumber(number);
+    };
+    const statLabels = {
+      attack: 'Ataque', defense: 'Defesa', penetration: 'Penetração',
+      attackSpeed: 'Velocidade de ataque', movementSpeed: 'Velocidade de movimento',
+      maxHealth: 'Vida máxima', maxEnergy: 'Energia máxima',
+      healthRegen: 'Regeneração de vida', energyRegen: 'Regeneração de energia',
+      tenacity: 'Tenacidade', skillPower: 'Poder da habilidade'
+    };
     const content = element('div', 'html-game-ui__waifu-equip-details-content');
     content.append(
       element('div', 'html-game-ui__waifu-equip-details-title', card.name || definition.name),
+      element('div', 'html-game-ui__waifu-equip-details-subtitle',
+        'QUALIDADE ' + qualityId + ' · INTIMIDADE NV. ' + intimacyLevel),
       element('div', 'html-game-ui__waifu-equip-details-subtitle', 'HABILIDADES')
     );
-    for (const ability of abilities) {
+
+    const appendAbility = (ability, category, valueText) => {
       const item = element('section', 'html-game-ui__waifu-equip-detail-item');
       item.append(
-        element('div', 'html-game-ui__waifu-equip-detail-category', ability.category),
+        element('div', 'html-game-ui__waifu-equip-detail-category', category),
         element('div', 'html-game-ui__waifu-equip-detail-name', ability.name),
-        element('p', 'html-game-ui__waifu-equip-detail-description', ability.description || '')
+        element('p', 'html-game-ui__waifu-equip-detail-description',
+          ability.flavorDescription || ability.description || '')
       );
+      if (valueText) {
+        item.append(element('p', 'html-game-ui__waifu-equip-detail-description', valueText));
+      }
       content.append(item);
+    };
+
+    const active = definition.activeAbility;
+    if (active) {
+      const scaled = scaleLegacyAbilityValues(active, qualityId, intimacyLevel);
+      if (Array.isArray(active.effects)) {
+        scaled.effects = scaleAbilityEffects(active.effects, qualityId, intimacyLevel);
+      }
+      const values = buildActiveAbilityDescription(scaled);
+      appendAbility(active, 'HABILIDADE ATIVA', values || 'Nenhum valor numérico cadastrado.');
     }
-    if (!abilities.length) content.append(element('p', 'html-game-ui__waifu-equip-detail-description', 'Esta waifu ainda não possui habilidades cadastradas.'));
+
+    for (const passive of definition.passiveAbilities || []) {
+      let values = '';
+      const combat = passive.combatEffect;
+      if (combat?.type === 'damage-to-energy') {
+        const scaled = getIntimacyEffectValue({ type: 'gain-energy', amount: combat.amount }, qualityId, intimacyLevel);
+        values = '+' + formatNumber(scaled?.total ?? combat.amount) + ' de energia por golpe recebido';
+      } else if (combat?.type === 'damage-vs-marked') {
+        const scaled = getIntimacyEffectValue({ type: 'damage-modifier', mode: 'flat', value: combat.bonus }, qualityId, intimacyLevel);
+        values = 'Dano adicional contra inimigos marcados: +' + formatNumber(scaled?.total ?? combat.bonus);
+      } else if (combat?.type === 'damage-per-kill') {
+        const scaled = getIntimacyEffectValue({ type: 'damage-modifier', mode: 'flat', value: combat.bonusPerStack }, qualityId, intimacyLevel);
+        const perStack = scaled?.total ?? combat.bonusPerStack;
+        const maximum = perStack * Math.max(1, Number(combat.maxStacks) || 1);
+        values = 'Dano por eliminação: +' + formatNumber(perStack) +
+          ' · máximo: +' + formatNumber(maximum) +
+          ' · duração: ' + formatNumber((Number(combat.durationMs) || 0) / 1000) + ' s';
+      } else if (passive.effect?.stat && Number.isFinite(passive.effect.value)) {
+        const scaled = getIntimacyEffectValue({ ...passive.effect, type: 'modify-stat' }, qualityId, intimacyLevel);
+        const unit = passive.effect.mode === 'percent' ? '%' : '';
+        values = (statLabels[passive.effect.stat] || passive.effect.stat) + ': ' +
+          formatSigned(scaled?.total ?? passive.effect.value) + unit;
+      } else {
+        const scaledPassive = { ...passive };
+        if (Array.isArray(passive.effects)) {
+          scaledPassive.effects = scaleAbilityEffects(passive.effects, qualityId, intimacyLevel);
+        }
+        if (Array.isArray(passive.modifiers)) {
+          scaledPassive.modifiers = passive.modifiers.map(effect =>
+            scaleIntimacyEffect(effect, qualityId, intimacyLevel)
+          );
+        }
+        values = buildPassiveAbilityDescription(scaledPassive);
+        const descriptors = [
+          ...(Array.isArray(passive.effects) ? passive.effects : []),
+          ...(Array.isArray(passive.modifiers) ? passive.modifiers : [])
+        ];
+        const extra = descriptors.map(effect => {
+          if (effect.type === 'modify-stat' && Number.isFinite(effect.value)) {
+            const scaled = getIntimacyEffectValue(effect, qualityId, intimacyLevel);
+            return (statLabels[effect.stat] || effect.stat) + ': ' +
+              formatSigned(scaled?.total ?? effect.value) + (effect.mode === 'percent' ? '%' : '');
+          }
+          if (effect.type === 'apply-status' && Number.isFinite(effect.durationMs)) {
+            const scaled = scaleIntimacyEffect(effect, qualityId, intimacyLevel);
+            return 'Duração: ' + formatNumber(scaled.durationMs / 1000) + ' s';
+          }
+          if (effect.type === 'gain-energy' && Number.isFinite(effect.ratioOfDamage)) {
+            const scaled = getIntimacyEffectValue(effect, qualityId, intimacyLevel);
+            return formatNumber((scaled?.total ?? effect.ratioOfDamage * 100)) + '% do dano convertido em energia';
+          }
+          return '';
+        }).filter(Boolean);
+        if (extra.length) values = [values, ...extra].filter(Boolean).join(' · ');
+      }
+      appendAbility(passive, 'HABILIDADE PASSIVA', values || passive.statusSummary || 'Efeito passivo sem valor numérico cadastrado.');
+    }
+
+    if (!definition.activeAbility && !(definition.passiveAbilities || []).length) {
+      content.append(element('p', 'html-game-ui__waifu-equip-detail-description',
+        'Esta waifu ainda não possui habilidades cadastradas.'));
+    }
     const back = imageButton('VOLTAR', UI.button200, () => {
       this.waifuEquipDetails.hidden = true;
       this.waifuEquipDetails.replaceChildren();

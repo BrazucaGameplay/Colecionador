@@ -1,3 +1,9 @@
+## 2.39.104 — exibir valores reais das cartas equipadas no Perfil (15/12/2026)
+
+- Os detalhes de cada carta equipada passam a calcular a habilidade ativa e as passivas com a qualidade e o nível de intimidade da própria instância, consultado por `instanceId`.
+- Incluídos os valores atuais de atributos e efeitos condicionais suportados pelos dados da carta, sem alterar catálogo, IDs, regras de combate ou persistência.
+- Versão PATCH: 2.39.103 → 2.39.104.
+
 ## 2.39.103 — reforçar ataque e defesa e restringir velocidade de ataque por intimidade (15/12/2026)
 
 - Ataque e defesa das passivas crescem +3 por nível de intimidade acima do nível 1.

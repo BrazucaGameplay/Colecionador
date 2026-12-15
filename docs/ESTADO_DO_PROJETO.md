@@ -1,3 +1,9 @@
+## 2.39.104 — valores atuais das cartas equipadas no Perfil
+
+- O botão de detalhes de cada carta equipada consulta a intimidade pelo `instanceId` e aplica a qualidade individual da cópia.
+- Habilidade ativa e passivas exibem seus parâmetros atuais escalonados; cartas da mesma espécie podem apresentar valores diferentes conforme qualidade e intimidade.
+- Nenhuma definição de catálogo, ID, regra de combate ou dado persistido foi alterado.
+
 ## 2.39.103 — calibrar ataque, defesa e velocidade de ataque por intimidade
 
 - Por nível acima do nível 1: ataque +3; defesa +3; velocidade de ataque +0,1 ponto percentual.
