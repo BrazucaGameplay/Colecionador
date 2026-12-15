@@ -52,7 +52,7 @@ export default class BossAbilitySystem {
     }
     for (const [id, state] of this.states) {
       const boss = this.manager.entries.get(id)?.entity;
-      if (!boss) { state.telegraph?.destroy(); this.states.delete(id); }
+      if (!boss) { state.telegraph?.destroy(); state.telegraph = null; if (!state.areaActive) this.states.delete(id); }
       else if (!boss.alive) { state.telegraph?.destroy(); state.telegraph = null; state.orb?.destroy(); state.orb = null; state.castUntil = 0; boss.isCasting = false; }
     }
   }
@@ -151,7 +151,6 @@ export default class BossAbilitySystem {
       state = { cooldownUntil: 0, castUntil: 0, castX: 0, castY: 0, telegraph: null, swampCooldownUntil: 0, areaSprite: null, areaTimer: null };
       this.states.set(boss.id, state);
     }
-    this.updateRootVinesSlow(state, ability, now);
     if (now < state.swampCooldownUntil) return;
     const dx = this.player.x - boss.x, dy = this.player.y - boss.y;
     if (dx * dx + dy * dy > ability.range * ability.range) return;
@@ -176,6 +175,7 @@ export default class BossAbilitySystem {
     state.areaSprite = this.scene.add.sprite(centerX, centerY, firstFrameKey)
       .setOrigin(0.5, 0.5).setDisplaySize(ability.radius * 2, ability.radius * 2).setDepth(1190).play(animationKey);
     state.areaActive = true;
+    state.swampAbility = ability;
     state.areaCenterX = centerX;
     state.areaCenterY = centerY;
     state.areaEndsAt = now + ability.durationMs;
@@ -201,6 +201,16 @@ export default class BossAbilitySystem {
         }
       }
     });
+  }
+  updateActiveAreaStatuses(now) {
+    if (this.destroyed) return;
+    for (const [id, state] of this.states) {
+      if (state.areaActive && state.swampAbility) {
+        this.updateRootVinesSlow(state, state.swampAbility, now);
+      } else if (!this.manager?.entries.has(id)) {
+        this.states.delete(id);
+      }
+    }
   }
   updateRootVinesSlow(state, ability, now) {
     if (!ability.slowMultiplier || !state.areaActive || !this.player?.alive) return;

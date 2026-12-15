@@ -31,6 +31,7 @@ export default class GameplaySimulation {
     this.combatDirector.update(now);
     this.combatResolver.setTarget(this.combatDirector.targetId);
     this.movement.update(delta, now);
+    this.bossAbilities?.updateActiveAreaStatuses(now);
     this.combatResolver.update(now);
     if (!this.player?.alive) return;
     this.player.update(delta, now);
