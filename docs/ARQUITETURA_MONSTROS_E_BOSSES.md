@@ -73,19 +73,19 @@ O dano não recebe multiplicador global. Os ataques básicos usam o atributo efe
 | Comum | Lobo Invernal | 70 | 1% |
 | Comum | Gigante de Gelo | 65 | 1% |
 | Boss | Sentinela Caído | 150 | 5% |
-| Boss | Guardião do Pântano | 180 | 5% |
+| Boss | Vigia do Pântano | 180 | 5% |
 | Boss | Guardião da Floresta | 180 | 5% |
 | Boss | Gigante de Gelo Ancião | 155 | 5% |
 
 O escalonamento atual é linear: ataque-base × (1 + (nível − 1) × taxa de crescimento). Os valores da tabela são dados observados no catálogo; não são recomendações de nerf.
 
-**Dano de habilidades com valor próprio:** o Campo do Pântano usa `damagePerTick` (atualmente 3 por tique) na definição do Guardião. O Impacto Sísmico do Sentinela Caído atualmente aplica atordoamento, sem dano. O Orbe Verde do Guardião usa o ataque efetivo do próprio Boss. O ataque corpo a corpo do Gigante de Gelo Ancião usa `stats.attack`.
+**Habilidades de Boss:** o Impacto Sísmico do Sentinela Caído aplica atordoamento, sem dano. O ataque corpo a corpo do Gigante de Gelo Ancião usa `stats.attack`. O Vigia do Pântano está configurado como estacionário e, nesta etapa, não possui ataque básico nem habilidade ativa; o raio laser será integrado posteriormente.
 
 **Procedimento para cada nerf futuro:** revisar a espécie/Boss individualmente; considerar ataque-base, crescimento por nível, velocidade de ataque, penetração, alcance e dano próprio de habilidades; alterar somente os parâmetros aprovados daquela definição; manter o cálculo comum de mitigação e o fluxo de dano compartilhado. Não compensar valores de catálogo com multiplicadores no resolvedor.
 
 ## 4. Boss
 
-- Quatro direções de animação: norte, sul, leste e oeste. Diagonais usam a direção cardinal mais próxima.
+- Bosses móveis podem usar quatro direções de animação (norte, sul, leste e oeste), com diagonais mapeadas para a direção cardinal mais próxima. Bosses estacionários podem declarar somente as direções e os estados para os quais existem sprites.
 - Entidade única, fora do catálogo de espécies comuns.
 - Mesmo contrato de dez atributos, com valores próprios.
 - A arquitetura suporta IA avançada e habilidades para Bosses que precisarem delas; esses recursos não são obrigatórios para toda definição.
@@ -108,7 +108,7 @@ A definição do Boss é global e independente do local. Cada aparição é uma 
 - O ponto de spawn e a ativação são dados do encontro; nunca devem ser gravados na definição global do Boss.
 - Assets ficam em `public/assets/bosses/<boss-id>/` e são compartilhados por todas as aparições.
 
-Os Bosses registrados são o Sentinela Caído (`sentinela-caido`), o Guardião do Pântano (`guardiao-do-pantano`), o Guardião da Floresta (`guardiao-da-floresta`) e o Gigante de Gelo Ancião (`gigante-de-gelo-anciao`). O Gigante de Gelo Ancião declara alcance de ataque de 8 metros. Os dois Guardiões possuem definições e pastas de assets independentes. Suas animações atuais são cópias binariamente idênticas, cada uma referenciada por chaves e caminhos próprios. O Guardião do Pântano aparece na ilha isolada ao norte da Nova Ilha (Ilha 3); o Guardião da Floresta aparece na clareira nordeste da Ilha do Bosque (Ilha 6).
+Os Bosses registrados são o Sentinela Caído (`sentinela-caido`), o Vigia do Pântano (`guardiao-do-pantano`), o Guardião da Floresta (`guardiao-da-floresta`) e o Gigante de Gelo Ancião (`gigante-de-gelo-anciao`). O ID técnico do Vigia mantém o valor legado para preservar descoberta, encontro e respawn dos saves existentes. O Vigia não se desloca: usa uma spritesheet de oito quadros para repouso e uma imagem estática para combate, sem ataque ou habilidade ativa nesta etapa. O raio laser será adicionado posteriormente. O Vigia aparece na ilha isolada ao norte da Nova Ilha (Ilha 3); o Guardião da Floresta aparece na clareira nordeste da Ilha do Bosque (Ilha 6).
 
 ## 5. Bestiário e cartas
 
@@ -209,7 +209,7 @@ Exemplos são contratos, não conteúdo jogável. Zeros/nulls não são valores 
 
 - ID estável, sem duplicatas; todas as nove chaves numéricas.
 - Assets referenciados existem e são validados no build.
-- Monstro comum: animação opcional por espécie; quando existir animação direcional, usar quatro direções. Boss tem quatro.
+- Monstro comum: animação opcional por espécie; quando existir animação direcional, usar quatro direções. Boss móvel pode usar quatro direções; Boss estacionário usa somente os estados/direções com sprites reais.
 - Combate, alcance e cooldown cobertos por testes de comportamento.
 - Entidades inativas não executam IA individual.
 - Spawn, morte, remoção e respawn não deixam recursos órfãos.

@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { SENTINELA_CAIDO_BOSS } from '../src/data/bosses/sentinela-caido.js';
-import { GUARDIAO_DO_PANTANO_BOSS } from '../src/data/bosses/guardiao-do-pantano.js';
+import { VIGIA_DO_PANTANO_BOSS } from '../src/data/bosses/guardiao-do-pantano.js';
 import { GUARDIAO_DA_FLORESTA_BOSS } from '../src/data/bosses/guardiao-da-floresta.js';
 import { GIGANTE_DE_GELO_ANCIAO_BOSS } from '../src/data/bosses/gigante-de-gelo-anciao.js';
 function pngInfo(buffer, label) {
@@ -17,10 +17,20 @@ function pngInfo(buffer, label) {
 }
 function webpInfo(buffer, label) {
   if (buffer.toString('ascii', 0, 4) !== 'RIFF' || buffer.toString('ascii', 8, 12) !== 'WEBP') throw new Error('WebP inválido: ' + label);
-  if (buffer.toString('ascii', 12, 16) !== 'VP8L' || buffer[20] !== 0x2f) throw new Error('WebP lossless VP8L esperado: ' + label);
-  const width = 1 + buffer[21] + ((buffer[22] & 0x3f) << 8);
-  const height = 1 + (buffer[22] >> 6) + (buffer[23] << 2) + ((buffer[24] & 0x0f) << 10);
-  if (!(buffer[24] & 0x10)) throw new Error('Asset WebP precisa de transparência alfa: ' + label);
+  const chunk = buffer.toString('ascii', 12, 16);
+  let width, height, hasTransparency;
+  if (chunk === 'VP8L' && buffer[20] === 0x2f) {
+    width = 1 + buffer[21] + ((buffer[22] & 0x3f) << 8);
+    height = 1 + (buffer[22] >> 6) + (buffer[23] << 2) + ((buffer[24] & 0x0f) << 10);
+    hasTransparency = Boolean(buffer[24] & 0x10);
+  } else if (chunk === 'VP8X' && buffer.length >= 30) {
+    width = 1 + buffer.readUIntLE(24, 3);
+    height = 1 + buffer.readUIntLE(27, 3);
+    hasTransparency = Boolean(buffer[20] & 0x10);
+  } else {
+    throw new Error('Formato WebP não suportado: ' + label);
+  }
+  if (!hasTransparency) throw new Error('Asset WebP precisa de transparência alfa: ' + label);
   return { width, height };
 }
 const base = 'public/';
@@ -36,7 +46,6 @@ for (const [state, frames] of [['run', 8], ['combat', 16]]) {
     if (info.height !== 68 || info.width !== frames * 68) throw new Error(state + '/' + direction + ' do Sentinela Caído deve medir ' + (frames * 68) + ' × 68.');
   }
 }
-const swampSkillFrames = ["004","005","006","007","008","012","014","015","016","017","020","021","022","023","025","027","028","030","031"];
 const forestSkillFrames = ["001","002","003","004","005","006","007","008","009","010","011","012"];
 async function validateGuardianAssets(guardian, label, frames, { requireCard = false } = {}) {
   if (requireCard) {
@@ -73,7 +82,30 @@ async function validateGuardianAssets(guardian, label, frames, { requireCard = f
   }
   if (!frames.length) throw new Error('A habilidade do ' + label + ' precisa referenciar ao menos um quadro.');
 }
-await validateGuardianAssets(GUARDIAO_DO_PANTANO_BOSS, 'Guardião do Pântano', swampSkillFrames, { requireCard: true });
+async function validateStationaryBossAssets(boss, label) {
+  const cardPath = base + boss.bestiary.cardAsset;
+  const card = await readFile(cardPath);
+  if (card.toString('ascii', 0, 4) !== 'RIFF' || card.toString('ascii', 8, 12) !== 'WEBP') {
+    throw new Error('Carta do ' + label + ' precisa ser um WebP válido: ' + cardPath);
+  }
+  if (card.length > 1024 * 1024) throw new Error('Carta do ' + label + ' excede 1 MiB: ' + cardPath);
+  const idlePath = base + boss.assets.idle.south.path;
+  const idle = webpInfo(await readFile(idlePath), idlePath);
+  if (idle.width !== 512 || idle.height !== 256 || boss.animation.frameSize.width !== 128 ||
+      boss.animation.frameSize.height !== 128 || boss.animation.states.idle.kind !== 'spritesheet' ||
+      boss.animation.states.idle.frames !== 8) {
+    throw new Error('Repouso do ' + label + ' deve conter 8 quadros 128 × 128 em grade 4 × 2.');
+  }
+  const combatPath = base + boss.assets.combat.south.path;
+  const combat = webpInfo(await readFile(combatPath), combatPath);
+  if (combat.width !== 128 || combat.height !== 128 || boss.animation.states.combat.kind !== 'static-image') {
+    throw new Error('Combate do ' + label + ' deve ser uma imagem estática 128 × 128.');
+  }
+  if (boss.assets.run || boss.abilities.length || boss.basicAttack) {
+    throw new Error(label + ' não deve manter movimento ou habilidades antigas cadastradas.');
+  }
+}
+await validateStationaryBossAssets(VIGIA_DO_PANTANO_BOSS, 'Vigia do Pântano');
 await validateGuardianAssets(GUARDIAO_DA_FLORESTA_BOSS, 'Guardião da Floresta', forestSkillFrames, { requireCard: true });
 
 const iceGiant = GIGANTE_DE_GELO_ANCIAO_BOSS;

@@ -119,30 +119,42 @@ export default class BossRenderer {
     } else if (state === 'idle' || state === 'hit') {
       const asset = this.resolveAsset('idle', getDirection(this.boss));
       if (!asset?.key || !this.scene.textures.exists(asset.key)) return false;
-      this.sprite.anims.stop(); this.sprite.setTexture(asset.key).setFrame(this.definition.animation?.states?.idle?.frame ?? 0);
+      const config = this.definition.animation?.states?.idle;
+      this.sprite.anims.stop();
+      this.sprite.setTexture(asset.key).setFrame(config?.frame ?? 0);
+      if (config?.kind === 'spritesheet' && this.scene.anims?.exists?.(asset.key + '-animation')) {
+        this.sprite.anims.play(asset.key + '-animation', true);
+      }
       this.currentAssetKey = asset.key; this.currentState = 'idle'; this.currentDirection = getDirection(this.boss); this.actionUntil = 0;
     } else {
       const key = state === 'walking' || state === 'run' ? 'run' : 'combat';
       const direction = getDirection(this.boss), asset = this.resolveAsset(key, direction);
       if (!asset?.key || !this.scene.textures.exists(asset.key)) return false;
       const config = this.definition.animation?.states?.[key];
-      const configuredRate = Math.max(1, Number(config?.frameRate) || 1) * (config?.frameRate ? ANIMATION_SPEED_MULTIPLIER : 1);
-      const configuredDuration = ((config?.frames || 1) / configuredRate) * 1000;
-      const attackDuration = key === 'run' ? 0 : (
-        Number.isFinite(durationMs) && durationMs > 0
-          ? durationMs / (config?.frameRate ? ANIMATION_SPEED_MULTIPLIER : 1)
-          : (this.currentState === 'attack' && this.actionDurationMs > 0 ? this.actionDurationMs : configuredDuration)
-      );
-      if (state === 'attack' || this.currentAssetKey !== asset.key || !this.sprite.anims.isPlaying) {
+      if (config?.kind === 'static-image') {
         this.sprite.anims.stop();
-        this.sprite.setTexture(asset.key).setFrame(0);
-        if (key === 'run') this.sprite.anims.play(asset.key + '-animation', true);
-        else this.sprite.anims.play({ key: asset.key + '-animation', duration: attackDuration, repeat: 0 }, true);
+        this.sprite.setTexture(asset.key).setFrame(config.frame ?? 0);
+        this.currentAssetKey = asset.key; this.currentState = 'combat'; this.currentDirection = 'south';
+        this.actionDurationMs = 0; this.actionUntil = 0;
+      } else {
+        const configuredRate = Math.max(1, Number(config?.frameRate) || 1) * (config?.frameRate ? ANIMATION_SPEED_MULTIPLIER : 1);
+        const configuredDuration = ((config?.frames || 1) / configuredRate) * 1000;
+        const attackDuration = key === 'run' ? 0 : (
+          Number.isFinite(durationMs) && durationMs > 0
+            ? durationMs / (config?.frameRate ? ANIMATION_SPEED_MULTIPLIER : 1)
+            : (this.currentState === 'attack' && this.actionDurationMs > 0 ? this.actionDurationMs : configuredDuration)
+        );
+        if (state === 'attack' || this.currentAssetKey !== asset.key || !this.sprite.anims.isPlaying) {
+          this.sprite.anims.stop();
+          this.sprite.setTexture(asset.key).setFrame(0);
+          if (key === 'run') this.sprite.anims.play(asset.key + '-animation', true);
+          else this.sprite.anims.play({ key: asset.key + '-animation', duration: attackDuration, repeat: 0 }, true);
+        }
+        this.currentAssetKey = asset.key; this.currentState = key === 'run' ? 'walking' : 'attack'; this.currentDirection = direction;
+        this.actionDurationMs = attackDuration;
+        this.actionUntil = key === 'run' ? 0 : now + attackDuration;
+        if (state === 'attack') this.playBasicAttackEffect(attackDuration, _target);
       }
-      this.currentAssetKey = asset.key; this.currentState = key === 'run' ? 'walking' : 'attack'; this.currentDirection = direction;
-      this.actionDurationMs = attackDuration;
-      this.actionUntil = key === 'run' ? 0 : now + attackDuration;
-      if (state === 'attack') this.playBasicAttackEffect(attackDuration, _target);
     }
     this.updateHudPosition(this.boss.x, this.boss.y);
     this.sprite.setVisible(this.inView); this.nameLabel?.setVisible(this.inView); this.healthBar?.setVisible(this.inView);

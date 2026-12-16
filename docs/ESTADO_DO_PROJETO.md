@@ -1,3 +1,10 @@
+## 2.40.18 — Vigia do Pântano integrado
+
+- O Boss da Ilha 3 agora é o Vigia do Pântano, imóvel; sem ataque básico ou habilidade ativa até a implementação posterior do raio laser.
+- Repouso usa spritesheet WebP 512 × 256 (8 quadros de 128 × 128); combate usa imagem estática WebP 128 × 128.
+- Assets antigos de corrida, combate, repouso e Campo do Pântano removidos. ID técnico legado preservado para compatibilidade com descoberta, encontro e respawn.
+- Carta existente do Bestiário preservada até o envio de uma nova arte.
+
 ## 2.40.17 — apresentação dos valores de habilidades
 
 - Painel compartilhado da Jaula e do Perfil: valores originais em dourado-claro e valores escalados em azul-ciano, sem rótulos BASE/ATUAL; ambas as referências permanecem completas.

@@ -26,6 +26,11 @@ export function getMonsterBehaviorMode(player, monster, previousMode = null) {
     ? Math.max(0, monster.definition.attackRangeMeters) * WORLD_UNITS_PER_METER
     : PLAYER_ATTACK_RANGE_WORLD_UNITS;
   const attackRangeSquared = attackRange * attackRange;
+  if (monster.definition?.behavior?.kind === 'stationary') {
+    if (distanceSquared <= attackRangeSquared) return 'combat';
+    if (distanceSquared <= MONSTER_ACTIVATION_DISTANCE_SQUARED) return 'visual';
+    return 'dormant';
+  }
   if (distanceSquared <= attackRangeSquared) return 'combat';
   // Um monstro já engajado só abandona o combate depois de ultrapassar
   // um buffer de uma célula; isso evita alternância na borda do alcance.
@@ -191,7 +196,7 @@ export default class MonsterManager {
       entry.entity.setMoving(false);
       entry.lastMoving = false;
       entry.renderer.setShadowEnabled(true);
-      entry.renderer.play('idle', now);
+      entry.renderer.play(entry.entity.definition?.behavior?.kind === 'stationary' ? 'combat' : 'idle', now);
       return;
     }
 

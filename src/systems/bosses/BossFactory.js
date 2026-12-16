@@ -7,7 +7,7 @@ export default class BossFactory extends MonsterFactory {
   super(scene, { depthManager, random, levelResolver });
  }
  registerAnimations(definition) {
-  for (const state of ['run','combat','death']) {
+  for (const state of ['idle','run','combat','death']) {
    const config = definition.animation?.states?.[state];
    if (!config || config.kind !== 'spritesheet') continue;
    for (const asset of Object.values(definition.assets?.[state] || {})) {

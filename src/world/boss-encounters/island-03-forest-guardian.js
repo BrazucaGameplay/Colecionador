@@ -1,4 +1,4 @@
-/** Encontro do Guardião do Pântano na pequena ilha isolada ao norte da Nova Ilha. */
+/** Encontro do Vigia do Pântano na pequena ilha isolada ao norte da Nova Ilha. */
 export const ISLAND_03_SWAMP_GUARDIAN_ENCOUNTER = Object.freeze({
   id: 'island-03-forest-guardian', bossId: 'guardiao-do-pantano', islandId: 'island-03',
   locationId: 'northern-separated-island', enabled: true,

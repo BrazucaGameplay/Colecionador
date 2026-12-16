@@ -1,3 +1,11 @@
+## 2.40.18 — substituir o Guardião pelo Vigia do Pântano (16/12/2026)
+
+- O Boss da Ilha 3 passa a ser o Vigia do Pântano, estacionário e sem ataque/habilidade ativa nesta etapa; o raio laser fica para implementação posterior.
+- Integradas as imagens enviadas: repouso em spritesheet 4 × 2 (8 quadros de 128 × 128) e pose estática de combate 128 × 128.
+- Removidos os sprites antigos de corrida, combate, repouso e Campo do Pântano; mantido o ID técnico legado para preservar encontro, descoberta e respawn salvos.
+- Renderizador, carregador e validador agora aceitam spritesheet de repouso e imagem estática de combate.
+- A carta do Bestiário existente foi preservada porque nenhuma carta nova foi enviada.
+
 ## 2.40.17 — organizar valores das habilidades nas cartas (16/12/2026)
 
 - Jaula e Perfil: painel compartilhado mantém todos os valores originais e escalados, sem os rótulos BASE/ATUAL; a identificação visual é feita por dourado-claro e azul-ciano.

@@ -1,11 +1,10 @@
-# Sprites do Boss Guardião do Pântano
+# Sprites do Boss Vigia do Pântano
 
-Esta pasta contém os arquivos próprios do Guardião do Pântano. Eles foram separados dos arquivos do Guardião da Floresta; ambos possuem cópias independentes das animações.
+A pasta mantém o ID técnico legado `guardiao-do-pantano` para preservar os vínculos do encontro e os dados salvos existentes. O Boss exibido no jogo é o **Vigia do Pântano**.
 
-## Arquivos
-- `idle/parado.webp`: repouso estático 128 × 128.
-- `run/`: quatro spritesheets direcionais WebP, 8 quadros cada.
-- `combat/combate.webp`: spritesheet WebP de 8 quadros, direção sul.
-- `skills/habilidade-01/`: 19 quadros PNG da animação Campo do Pântano.
+## Arquivos ativos
 
-As spritesheets de movimento/combate medem 512 × 256, em grade 4 × 2 com quadros 128 × 128. Os arquivos foram copiados sem conversão, recorte ou recompressão.
+- `vigia_parado.webp`: spritesheet WebP 512 × 256, grade 4 × 2, oito quadros de 128 × 128; animação contínua de repouso.
+- `vigia_combate.webp`: imagem WebP 128 × 128; pose estática exibida ao entrar em combate.
+
+O Vigia não se desloca. Não há corrida, ataque básico ou habilidade ativa cadastrados nesta etapa. O raio laser será integrado posteriormente, quando sua implementação for solicitada.
