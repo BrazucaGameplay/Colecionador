@@ -1,3 +1,7 @@
+## 2.39.116 — corrigir espaços vazios no equipamento do Perfil
+
+- A lista posicional de até três cartas pode conter espaços vazios entre cartas equipadas. O agregador de passivas agora ignora esses espaços, permitindo reconstruir e abrir o Perfil após remover uma carta sem deslocar as demais.
+
 ## 2.39.115 — corrigir interação de abertura do Perfil
 
 - Toques iniciados em elementos da interface HTML deixam de ser registrados pelo controlador global de gestos; isso evita que a captura de `pointerup` suprima o `click` do retrato e de outros controles.

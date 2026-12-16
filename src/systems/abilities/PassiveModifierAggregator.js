@@ -4,6 +4,7 @@ import { getIntimacyEffectValue } from './IntimacyScaling.js';
 export function aggregatePassiveAbilities(equippedCards, resolveDefinition = getWaifuDefinition, resolveIntimacyLevel = () => 1) {
   const modifiers = {};
   for (const card of equippedCards || []) {
+    if (!card) continue;
     const definition = resolveDefinition(card.waifuId);
     for (const passive of definition?.passiveAbilities || []) {
       const effects = passive.effects || (passive.effect ? [{

@@ -1,3 +1,7 @@
+## 2.39.116 — corrigir espaços vazios no equipamento do Perfil (16/12/2026)
+
+- O agregador de passivas ignora espaços vazios na lista posicional de cartas equipadas. Remover uma carta de um espaço anterior não causa mais acesso a `waifuId` de `null` durante a montagem do Perfil.
+
 ## 2.39.115 — corrigir a abertura e o fechamento do Perfil (16/12/2026)
 
 - A captura global de ponteiros ignora eventos originados na camada HTML antes de registrar o gesto, preservando a geração do evento `click` dos controles do Perfil e demais painéis.
