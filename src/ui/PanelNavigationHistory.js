@@ -6,7 +6,8 @@ export default class PanelNavigationHistory {
     this.stack.push({
       key: panel.key,
       page: Number.isInteger(panel.page) && panel.page >= 0 ? panel.page : 0,
-      waifuSlot: Number.isInteger(panel.waifuSlot) ? panel.waifuSlot : null
+      waifuSlot: Number.isInteger(panel.waifuSlot) ? panel.waifuSlot : null,
+      waifuCard: panel.waifuCard ?? null
     });
   }
   pop() { return this.stack.pop() ?? null; }

@@ -1,3 +1,9 @@
+## 2.39.120 — painel independente de detalhes da carta
+
+- O botão DETALHES do equipamento abre um painel registrado e independente, com a composição de carta e informações baseada na tela de ações da Casa.
+- A arte original mantém proporção 2:3; descrição, habilidade ativa, passivas, qualidade e intimidade são apresentadas em uma área própria com rolagem.
+- A navegação de retorno preserva a página de equipamento do Perfil. A implementação anterior de overlay foi removida.
+
 ## 2.39.119 — corrigir a apresentação dos detalhes das cartas no Perfil
 
 - O detalhe ampliado agora utiliza o contexto CSS e o contêiner de galeria da Jaula. Frente e verso ocupam a mesma carta 2:3; o verso fica oculto até o gesto de virar, com o fundo e a tipografia do painel.

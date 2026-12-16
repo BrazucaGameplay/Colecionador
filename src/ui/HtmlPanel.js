@@ -14,6 +14,7 @@ import { getPanelDefinition } from './core/PanelRegistry.js';
 import IslandSelectionPanel from './panels/IslandSelectionPanel.js';
 import StatueExchangePanel from './panels/StatueExchangePanel.js';
 import IntimacyProgressionInfoPanel from './panels/IntimacyProgressionInfoPanel.js';
+import WaifuCardDetailsPanel from './panels/WaifuCardDetailsPanel.js';
 
 const WAIFU_CARD_ASSETS = Object.freeze(Object.fromEntries(WAIFU_CATALOG.map(card => [card.id, card.cardAsset])));
 const UI = Object.freeze({
@@ -61,12 +62,13 @@ function imageButton(label, background, onClick, className = '') {
 }
 
 export default class HtmlPanel {
-  constructor(owner, key, skin, { waifuSlot = null, page = 0 } = {}) {
+  constructor(owner, key, skin, { waifuSlot = null, page = 0, waifuCard = null } = {}) {
     this.owner = owner;
     this.game = owner.gameScene;
     this.key = key;
     this.waifuSlot = waifuSlot;
     this.page = page;
+    this.waifuCard = waifuCard;
     this.definition = getPanelDefinition(key);
     const frame = createPanelFrame({
       key,
@@ -85,6 +87,7 @@ export default class HtmlPanel {
     else if (key === 'menu') this.buildMenu();
     else if (key === 'islands') this.buildIslandSelection();
     else if (key === 'house') this.buildHouse();
+    else if (key === 'waifu-card-details') this.buildWaifuCardDetails();
     else if (key === 'statue-exchange') this.buildStatueExchange();
     else this.buildInfo();
     this.updateBackButton();
@@ -129,6 +132,14 @@ export default class HtmlPanel {
 
   buildStatueExchange() {
     this.statueExchangePanel = new StatueExchangePanel(this.game, this.content);
+  }
+
+  buildWaifuCardDetails() {
+    if (!this.waifuCard?.instanceId || !this.waifuCard?.cardAsset) {
+      this.addText(this.content, 'html-game-ui__info-description', 'Não foi possível carregar os dados desta carta.');
+      return;
+    }
+    this.waifuCardDetailsPanel = new WaifuCardDetailsPanel(this.content, this.waifuCard);
   }
 
   buildAudioSettings() {
@@ -1065,7 +1076,6 @@ export default class HtmlPanel {
       this.refreshWaifuSkinButtons();
       return;
     }
-    this.closeWaifuEquipCardDetails();
     this.waifuEquipSignature = signature;
     this.waifuSkinButtons = [];
     this.waifuEquipDetails.hidden = false;
@@ -1297,8 +1307,6 @@ export default class HtmlPanel {
   openWaifuEquipCardDetails(card) {
     const definition = WAIFU_CATALOG.find(item => item.id === card?.waifuId);
     if (!card?.instanceId || !definition?.cardAsset) return false;
-    this.closeWaifuEquipCardDetails();
-
     const intimacy = this.game?.waifuIntimacy?.getProgress(card.instanceId);
     const entry = {
       ...definition,
@@ -1315,31 +1323,8 @@ export default class HtmlPanel {
       quality: card.quality || 'D',
       intimacyLevel: intimacy?.level || 1
     };
-    const overlay = element('div', 'html-game-ui__waifu-equip-detail-overlay');
-    overlay.setAttribute('role', 'region');
-    overlay.setAttribute('aria-label', 'Detalhes da carta ' + entry.name);
-    const galleryScope = element('div', 'html-game-ui__waifu-equip-detail-scope html-game-ui__panel--waifus');
-    const galleryHost = element('div', 'html-game-ui__card-gallery-host');
-    galleryScope.append(galleryHost);
-    const backButton = imageButton('VOLTAR', UI.button300,
-      () => this.closeWaifuEquipCardDetails(),
-      'html-game-ui__waifu-equip-detail-back');
-    overlay.append(galleryScope, backButton);
-    this.waifuEquipPage.append(overlay);
-    this.waifuEquipDetailOverlay = overlay;
-    this.waifuEquipDetailGallery = new CardGallery(galleryHost, {
-      entries: [entry],
-      category: 'waifus',
-      waifuPresentation: 'collection'
-    });
-    return this.waifuEquipDetailGallery.openEntry(entry);
-  }
-
-  closeWaifuEquipCardDetails() {
-    this.waifuEquipDetailGallery?.destroy();
-    this.waifuEquipDetailGallery = null;
-    this.waifuEquipDetailOverlay?.remove();
-    this.waifuEquipDetailOverlay = null;
+    this.owner.openPanel('waifu-card-details', { waifuCard: entry });
+    return true;
   }
 
   refreshWaifuSkinButtons() {
@@ -1555,6 +1540,8 @@ export default class HtmlPanel {
       label = 'Voltar ao equipamento';
     } else if (this.key === 'waifus' && this.waifuSlot !== null) {
       label = 'Voltar ao equipamento';
+    } else if (this.key === 'waifu-card-details') {
+      label = 'Voltar ao equipamento';
     } else if (this.key === 'waifus') {
       label = this.cardGallery?.page === 'detail' ? 'Voltar à coleção de waifus' : 'Voltar ao menu';
     } else if (this.key === 'bestiary') {
@@ -1746,7 +1733,8 @@ export default class HtmlPanel {
     this.islandSelectionPanel = null;
     this.statueExchangePanel?.destroy();
     this.statueExchangePanel = null;
-    this.closeWaifuEquipCardDetails();
+    this.waifuCardDetailsPanel?.destroy();
+    this.waifuCardDetailsPanel = null;
     this.cardGallery?.destroy();
     this.cardGallery = null;
     if (this.statRows) this.statRows.length = 0;

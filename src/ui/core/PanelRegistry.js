@@ -60,6 +60,14 @@ const definitions = {
     contentInsets: '15% 10% 16%',
     grid: { minColumnWidth: 68, maxColumns: 3, gap: 10 }
   },
+  'waifu-card-details': {
+    label: 'Detalhes da carta',
+    className: 'html-game-ui__panel--vertical html-game-ui__panel--waifus',
+    frameAsset: asset('assets/ui/panels/Painel_1440x2160.webp'),
+    closeable: true,
+    backable: true,
+    contentInsets: '15% 10% 16%'
+  },
   'statue-exchange': {
     label: 'Troca da estátua',
     className: 'html-game-ui__panel--vertical html-game-ui__panel--statue-exchange',

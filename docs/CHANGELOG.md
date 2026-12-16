@@ -1,3 +1,9 @@
+## 2.39.120 — abrir detalhes da carta em painel independente (15/12/2026)
+
+- DETALHES no equipamento abre um painel próprio com a mesma moldura e navegação da Casa.
+- A arte 2:3 fica ao lado da descrição, habilidade ativa e passivas escaladas pela qualidade e intimidade; o retorno restaura o equipamento do Perfil.
+- Removida a camada sobreposta e o fluxo de galeria/flip usado na tentativa anterior.
+
 ## 2.39.119 — alinhar detalhes do Perfil à estrutura da Jaula (15/12/2026)
 
 - Corrigido o detalhe ampliado das cartas equipadas: a galeria passa a usar o mesmo escopo visual e o mesmo contêiner de galeria da Jaula, ativando o posicionamento 2:3, o verso oculto até virar e o efeito de flip.

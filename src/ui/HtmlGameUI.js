@@ -228,12 +228,12 @@ export default class HtmlGameUI {
     return false;
   }
 
-  openPanel(key, { pushHistory = true, waifuSlot = null, page = 0 } = {}) {
+  openPanel(key, { pushHistory = true, waifuSlot = null, page = 0, waifuCard = null } = {}) {
     getPanelDefinition(key);
     const previousPanel = this.activePanel;
     const previousKey = previousPanel?.key;
     if (pushHistory && previousPanel && previousKey !== key) {
-      this.panelHistory.push({ key: previousKey, page: previousPanel.page, waifuSlot: previousPanel.waifuSlot });
+      this.panelHistory.push({ key: previousKey, page: previousPanel.page, waifuSlot: previousPanel.waifuSlot, waifuCard: previousPanel.waifuCard });
     }
     // Troca atômica: substituir o conteúdo não fecha nem reabre o modal.
     this.closePanel({ clearHistory: false, notifyVisibility: false });
@@ -243,7 +243,7 @@ export default class HtmlGameUI {
       event.stopPropagation();
     });
     const skin = this.getSelectedSkin();
-    const panel = new HtmlPanel(this, key, skin, { waifuSlot, page });
+    const panel = new HtmlPanel(this, key, skin, { waifuSlot, page, waifuCard });
     this.activePanel = panel;
     // Painéis modais ocupam a tela inteira: ocultar as habilidades da HUD
     // evita que os ícones de combate apareçam sobre o perfil/menu.
@@ -258,7 +258,7 @@ export default class HtmlGameUI {
   goBackPanel() {
     const previousPanel = this.panelHistory.pop();
     if (previousPanel) {
-      this.openPanel(previousPanel.key, { pushHistory: false, waifuSlot: previousPanel.waifuSlot, page: previousPanel.page });
+      this.openPanel(previousPanel.key, { pushHistory: false, waifuSlot: previousPanel.waifuSlot, page: previousPanel.page, waifuCard: previousPanel.waifuCard });
       return;
     }
     this.closePanel();
