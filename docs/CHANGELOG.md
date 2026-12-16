@@ -1,3 +1,8 @@
+## 2.41.12 — planejar Casa e Bestiário na faixa superior da Ilha-Base (16/12/2026)
+
+- Registradas em arquivo separado as âncoras, escala, afastamento da muralha, tangente local e orientação das entradas para as duas estruturas.
+- Nenhum asset binário foi adicionado e o layout ativo da Ilha-Base permanece inalterado; os dados serão ativados após o upload dos WebP finais.
+
 ## 2.41.11 — corrigir âncora do Bestiário na faixa caminhável (16/12/2026)
 
 - Mantida a altura original de 500 unidades da Loja e do Bestiário, com colisões compatíveis com a base de pedra.

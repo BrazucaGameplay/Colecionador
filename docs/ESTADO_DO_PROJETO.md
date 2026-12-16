@@ -1,3 +1,10 @@
+## 2.41.12 — planejar Casa e Bestiário na faixa superior da Ilha-Base
+
+- Criado `src/world/map-layout/island-07-structure-plan.js` como registro geométrico não ativo para Casa e Bestiário; o runtime continua usando somente as quatro estruturas já cadastradas.
+- Mapa calculado em 4096 × 3072 unidades a partir da arte original 1448 × 1086 px. Âncoras inferiores centrais planejadas: Casa (1980, 616), Bestiário (2829, 1000), ambas com altura de 500 unidades.
+- Cada posição mantém afastamento de 40 px da borda interna da muralha superior (≈113,15 unidades), com a entrada voltada para o centro da praça e a traseira acompanhando a tangente local.
+- Especificação de arte: estrutura isolada, perspectiva isométrica compatível, fundação baixa integrada ao pavimento, sem recorte de ilha/grama/água ou plataforma elevada. Ativação pendente dos WebP finais enviados ao repositório.
+
 ## 2.41.11 — corrigir âncora do Bestiário na faixa caminhável
 
 - Loja e Bestiário mantidos à altura visual de 500 unidades, com colisões correspondentes à base de pedra.
