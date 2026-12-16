@@ -1,3 +1,9 @@
+## 2.39.113 — restaurar detalhes das cartas e corrigir toque no Perfil (15/12/2026)
+
+- Restaurado o botão DETALHES em cada carta equipada; a visualização individual das passivas convive com o resumo agregado.
+- A seleção individual permanece durante atualizações de intimidade/equipamento enquanto a mesma instância continuar equipada; ao removê-la, o painel retorna ao resumo geral.
+- A detecção de toque do retrato do Perfil considera a área real do botão no viewport, em vez de depender apenas de coordenadas estimadas.
+
 ## 2.39.112 — resumir bônus atuais das cartas equipadas (15/12/2026)
 
 - O Perfil agora apresenta uma lista única dos atributos passivos somados das cartas equipadas, sem nomes de personagens ou de passivas.

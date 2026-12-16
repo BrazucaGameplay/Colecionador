@@ -1,3 +1,9 @@
+## 2.39.113 — detalhes individuais e toque no Perfil
+
+- O equipamento do Perfil mantém o resumo agregado como visão inicial e oferece DETALHES em cada carta para consultar seus efeitos passivos individuais, escalados por qualidade e intimidade.
+- A seleção individual é preservada enquanto a instância continuar equipada; ao removê-la, a interface retorna ao resumo agregado.
+- A área de toque do retrato do Perfil é identificada pela posição real do botão no viewport.
+
 ## 2.39.112 — resumo dos bônus das cartas equipadas
 
 - A área inferior do equipamento no Perfil exibe os bônus passivos atuais em uma lista única, somando modificadores de atributos equivalentes entre as cartas equipadas.

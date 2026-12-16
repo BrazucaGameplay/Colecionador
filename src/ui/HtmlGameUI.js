@@ -213,6 +213,14 @@ export default class HtmlGameUI {
     if (!this.portraitButton || this.portraitButton.hidden || !this.scene) return false;
     const width = this.scene.scale.width;
     const height = this.scene.scale.height;
+    const containerRect = this.root?.getBoundingClientRect?.();
+    const portraitRect = this.portraitButton.getBoundingClientRect?.();
+    if (containerRect?.width > 0 && containerRect?.height > 0 && portraitRect?.width > 0 && portraitRect?.height > 0) {
+      const clientX = containerRect.left + x * containerRect.width / width;
+      const clientY = containerRect.top + y * containerRect.height / height;
+      if (clientX >= portraitRect.left && clientX <= portraitRect.right &&
+          clientY >= portraitRect.top && clientY <= portraitRect.bottom) return true;
+    }
     const barWidth = Math.min(220, width * 0.58);
     const barHeight = barWidth * 201 / 600;
     const centerY = height - barHeight - 6 - 54 + HUD_PORTRAIT_DROP;
