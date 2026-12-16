@@ -3,6 +3,7 @@ import { createPanelFrame } from './frames/PanelFrame.js';
 import { STAT_UPGRADES } from '../entities/Player.js';
 import { DERIVED_STAT_LABELS, PLAYER_ATTRIBUTES } from '../data/player/PlayerAttributeConfig.js';
 import { WAIFU_CATALOG } from '../data/waifus/catalog.js';
+import { aggregatePassiveAbilities } from '../systems/abilities/PassiveModifierAggregator.js';
 import { getIntimacyCategory, getIntimacyEffectValue, INTIMACY_SCALING, scaleIntimacyEffect } from '../systems/abilities/IntimacyScaling.js';
 import { scaleAbilityEffects, scaleLegacyAbilityValues } from '../systems/abilities/AbilityScaling.js';
 import { buildActiveAbilityDescription, buildPassiveAbilityDescription } from '../data/waifus/DescriptionBuilder.js';
@@ -1086,7 +1087,6 @@ export default class HtmlPanel {
         frame.append(art.node);
         slot.append(frame);
         slot.append(imageButton('REMOVER', UI.button200, () => this.unequipWaifu(index), 'html-game-ui__waifu-equip-equip'));
-        slot.append(imageButton('DETALHES', UI.button200, () => this.renderWaifuPassiveSummary(equipped, index), 'html-game-ui__waifu-equip-equip html-game-ui__waifu-equip-details-button'));
         for (const skin of (definition?.skin ? [definition.skin] : [])) {
           const skinSystem = this.game?.waifuAbilities;
           const active = skinSystem?.isSkinActive?.(skin.id) || false;
@@ -1114,7 +1114,7 @@ export default class HtmlPanel {
     this.refreshWaifuSkinButtons();
   }
 
-  renderWaifuPassiveSummary(equipped, selectedIndex = null) {
+  renderWaifuPassiveSummary(equipped) {
     const formatNumber = value => {
       const number = Number(value);
       return Number.isFinite(number) ? number.toLocaleString('pt-BR', { maximumFractionDigits: 2 }) : '0';
@@ -1131,79 +1131,60 @@ export default class HtmlPanel {
       tenacity: 'Tenacidade', skillPower: 'Poder da habilidade'
     };
     const content = element('div', 'html-game-ui__waifu-equip-details-content');
-    content.append(element('div', 'html-game-ui__waifu-equip-details-heading', selectedIndex === null ? 'STATUS DAS PASSIVAS' : 'PASSIVAS · ' + (equipped[selectedIndex]?.name || 'WAIFU')));
-    let hasPassive = false;
+    content.append(element('div', 'html-game-ui__waifu-equip-details-heading', 'BÔNUS DAS CARTAS EQUIPADAS'));
 
-    const selectedCards = selectedIndex === null ? equipped : [equipped[selectedIndex]];
-    for (const card of selectedCards) {
+    const intimacyLevel = instanceId => this.game?.waifuIntimacy?.getProgress(instanceId)?.level || 1;
+    const modifiers = aggregatePassiveAbilities(
+      equipped,
+      waifuId => WAIFU_CATALOG.find(item => item.id === waifuId),
+      intimacyLevel
+    );
+    let hasValues = false;
+
+    for (const [stat, label] of Object.entries(statLabels)) {
+      const modifier = modifiers[stat];
+      if (!modifier) continue;
+      for (const mode of ['flat', 'percent']) {
+        const value = Number(modifier[mode]) || 0;
+        if (!value) continue;
+        const row = element('div', 'html-game-ui__waifu-equip-passive-row');
+        row.append(element('span', 'html-game-ui__waifu-equip-passive-value',
+          label + ' ' + formatSigned(value) + (mode === 'percent' ? '%' : '')));
+        content.append(row);
+        hasValues = true;
+      }
+    }
+
+    for (const card of equipped || []) {
       if (!card?.instanceId) continue;
       const definition = WAIFU_CATALOG.find(item => item.id === card.waifuId);
-      const passives = definition?.passiveAbilities || [];
-      if (!passives.length) continue;
-      const intimacy = this.game?.waifuIntimacy?.getProgress(card.instanceId) || { level: 1 };
       const qualityId = card.quality || 'D';
-      const intimacyLevel = intimacy.level || 1;
-      const group = element('section', 'html-game-ui__waifu-equip-passive-group');
-      group.append(element('div', 'html-game-ui__waifu-equip-details-title', card.name || definition.name));
-      const rows = element('div', 'html-game-ui__waifu-equip-passive-values');
-
-      for (const passive of passives) {
-        const values = [];
-        const addStat = effect => {
-          if (!effect?.stat || !Number.isFinite(effect.value)) return;
-          const scaledEffect = { ...effect, type: 'modify-stat' };
-          const scaled = getIntimacyEffectValue(scaledEffect, qualityId, intimacyLevel);
-          values.push((statLabels[effect.stat] || effect.stat) + ' ' +
-            formatSigned(scaled?.total ?? effect.value) + (effect.mode === 'percent' ? '%' : ''));
-        };
-        const addEnergy = effect => {
-          if (!effect || effect.type !== 'gain-energy' || !Number.isFinite(effect.amount)) return;
-          const scaled = getIntimacyEffectValue(effect, qualityId, intimacyLevel);
-          values.push('Energia ' + formatSigned(scaled?.total ?? effect.amount));
-        };
+      const level = intimacyLevel(card.instanceId);
+      for (const passive of definition?.passiveAbilities || []) {
         const combat = passive.combatEffect;
+        let label = '';
+        let value = null;
         if (combat?.type === 'damage-to-energy' && Number.isFinite(combat.amount)) {
-          const scaled = getIntimacyEffectValue({ type: 'gain-energy', amount: combat.amount }, qualityId, intimacyLevel);
-          values.push('Energia ' + formatSigned(scaled?.total ?? combat.amount) + ' por golpe recebido');
+          value = getIntimacyEffectValue({ type: 'gain-energy', amount: combat.amount }, qualityId, level)?.total ?? combat.amount;
+          label = 'Energia ' + formatSigned(value) + ' por golpe recebido';
         } else if (combat?.type === 'damage-vs-marked' && Number.isFinite(combat.bonus)) {
-          const scaled = getIntimacyEffectValue({ type: 'damage-modifier', mode: 'flat', value: combat.bonus }, qualityId, intimacyLevel);
-          values.push('Dano ' + formatSigned(scaled?.total ?? combat.bonus) + ' contra marcados');
+          value = getIntimacyEffectValue({ type: 'damage-modifier', mode: 'flat', value: combat.bonus }, qualityId, level)?.total ?? combat.bonus;
+          label = 'Dano ' + formatSigned(value) + ' contra inimigos marcados';
         } else if (combat?.type === 'damage-per-kill' && Number.isFinite(combat.bonusPerStack)) {
-          const scaled = getIntimacyEffectValue({ type: 'damage-modifier', mode: 'flat', value: combat.bonusPerStack }, qualityId, intimacyLevel);
-          const perStack = scaled?.total ?? combat.bonusPerStack;
-          values.push('Dano ' + formatSigned(perStack) + ' por eliminação · máx. ' +
-            formatSigned(perStack * Math.max(1, Number(combat.maxStacks) || 1)));
-        } else {
-          addStat(passive.effect);
-          for (const effect of [...(passive.effects || []), ...(passive.modifiers || [])]) {
-            addStat(effect);
-            addEnergy(effect);
-            if (effect?.type === 'damage-modifier' && Number.isFinite(effect.value)) {
-              const scaled = getIntimacyEffectValue(effect, qualityId, intimacyLevel);
-              values.push('Dano ' + formatSigned(scaled?.total ?? effect.value));
-            }
-          }
+          value = getIntimacyEffectValue({ type: 'damage-modifier', mode: 'flat', value: combat.bonusPerStack }, qualityId, level)?.total ?? combat.bonusPerStack;
+          const maximum = value * Math.max(1, Number(combat.maxStacks) || 1);
+          label = 'Dano ' + formatSigned(value) + ' por eliminação · máximo ' + formatSigned(maximum);
         }
-        const uniqueValues = [...new Set(values)];
-        if (!uniqueValues.length) continue;
-        hasPassive = true;
+        if (!label) continue;
         const row = element('div', 'html-game-ui__waifu-equip-passive-row');
-        row.append(
-          element('span', 'html-game-ui__waifu-equip-passive-name', passive.name),
-          element('span', 'html-game-ui__waifu-equip-passive-value', uniqueValues.join(' · '))
-        );
-        rows.append(row);
+        row.append(element('span', 'html-game-ui__waifu-equip-passive-value', label));
+        content.append(row);
+        hasValues = true;
       }
-      if (rows.children.length) group.append(rows), content.append(group);
     }
 
-    if (!hasPassive) {
-      content.append(element('p', 'html-game-ui__waifu-equip-passive-empty', 'Nenhum status passivo cadastrado.'));
-    }
-    if (selectedIndex !== null) {
-      content.append(imageButton('TODAS AS CARTAS', UI.button300,
-        () => this.renderWaifuPassiveSummary(equipped),
-        'html-game-ui__waifu-equip-details-back'));
+    if (!hasValues) {
+      content.append(element('p', 'html-game-ui__waifu-equip-passive-empty', 'Nenhum bônus passivo ativo.'));
     }
     this.waifuEquipDetails.replaceChildren(content);
     this.waifuEquipDetails.hidden = false;

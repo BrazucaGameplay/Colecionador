@@ -1,3 +1,9 @@
+## 2.39.112 — resumir bônus atuais das cartas equipadas (15/12/2026)
+
+- O Perfil agora apresenta uma lista única dos atributos passivos somados das cartas equipadas, sem nomes de personagens ou de passivas.
+- Efeitos condicionais de energia por dano recebido, dano contra inimigos marcados e dano por eliminação continuam identificados pela condição, sem agrupar personagens.
+- Removidos os botões de detalhes individuais; o resumo acompanha o conjunto de cartas equipado.
+
 ## 2.39.111 — corrigir sobreposição das passivas e restaurar detalhes por carta (15/12/2026)
 
 - O equipamento do Perfil passou a usar fluxo vertical para separar estruturalmente as cartas da área de status, eliminando o posicionamento absoluto que causava sobreposição.

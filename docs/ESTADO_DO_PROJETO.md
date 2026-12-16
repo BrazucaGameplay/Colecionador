@@ -1,3 +1,8 @@
+## 2.39.112 — resumo dos bônus das cartas equipadas
+
+- A área inferior do equipamento no Perfil exibe os bônus passivos atuais em uma lista única, somando modificadores de atributos equivalentes entre as cartas equipadas.
+- Efeitos condicionais de combate permanecem listados separadamente pela condição de ativação; nomes de waifus e de passivas não são exibidos.
+
 ## 2.39.111 — layout e detalhes das passivas no Perfil
 
 - Cartas e status das passivas ocupam regiões separadas em fluxo vertical, sem sobreposição.

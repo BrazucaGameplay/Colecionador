@@ -427,12 +427,11 @@
 }
 .html-game-ui__waifu-equip-passive-row {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: baseline;
-  gap: 6px;
   min-width: 0;
   font-size: clamp(9px, 2.2vw, 11px);
-  line-height: 1.2;
+  line-height: 1.25;
   text-align: left;
 }
 .html-game-ui__waifu-equip-passive-name {
@@ -440,10 +439,10 @@
   color: #E8DCC8;
 }
 .html-game-ui__waifu-equip-passive-value {
-  flex: 0 0 auto;
+  min-width: 0;
   color: #FFF0C9;
   font-weight: 700;
-  text-align: right;
+  text-align: left;
 }
 .html-game-ui__waifu-equip-passive-empty {
   margin: 5px 0;
