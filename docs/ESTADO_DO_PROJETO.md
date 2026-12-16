@@ -1,3 +1,10 @@
+## 2.40.0 — painel compartilhado de detalhes das cartas
+
+- `WaifuCardDetailsPanel` é a apresentação única dos detalhes completos de uma instância de waifu.
+- Perfil abre o painel ao tocar na arte equipada ou em DETALHES; Jaula abre ao tocar em uma carta da coleção; Casa abre ao tocar na arte da carta na tela de ações ou em DETALHES.
+- As três origens utilizam a mesma moldura, descrição, habilidade ativa, passivas e separação BASE/ATUAL. A navegação de retorno restaura o painel anterior.
+- Na Jaula, a carta exibida é resolvida a partir de uma instância real da pilha selecionada, preservando sua qualidade e nível de intimidade.
+
 ## 2.39.121 — diferenciação visual dos status da carta
 
 - Habilidades ativas e passivas no painel de detalhes apresentam valores BASE em dourado e valores ATUAIS em azul-ciano.

@@ -44,6 +44,13 @@ Cada chave aceita por `openPanel(key)` precisa existir no `PanelRegistry`. O reg
 
 Painel desconhecido deve falhar explicitamente antes de substituir o painel atualmente aberto.
 
+### Painel compartilhado de detalhes da waifu
+
+- `waifu-card-details` é a única rota de apresentação completa de uma instância de carta; seu conteúdo é renderizado por `WaifuCardDetailsPanel.js` e sua moldura é fornecida por `PanelFrame` através do registro.
+- Perfil, Jaula e Casa devem resolver a instância selecionada e abrir essa mesma rota com `openPanel('waifu-card-details', { waifuCard })`. Não duplicar descrição, qualidade, intimidade ou cálculos de habilidades nesses contextos.
+- A Jaula exibe pilhas por qualidade e nível de intimidade; ao abrir uma pilha, selecionar uma instância real da coleção para que o painel mostre seus dados individuais. Não inventar uma instância a partir do resumo da pilha.
+- O painel apresenta valores-base e atuais com a mesma escala de qualidade/intimidade, independentemente do local de origem. O botão voltar restaura o painel que originou a navegação.
+
 ### Adicionar um painel
 
 1. Adicionar sua definição ao registro com arte e classe existentes/aprovadas.

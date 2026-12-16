@@ -1,3 +1,10 @@
+## 2.40.0 — compartilhar detalhes das cartas entre Perfil, Jaula e Casa (16/12/2026)
+
+- Perfil, Jaula e Casa passam a abrir a mesma rota e o mesmo painel de detalhes da instância da waifu.
+- Na Jaula, tocar na carta abre diretamente os detalhes; pilhas resolvem uma instância real da coleção para preservar qualidade e intimidade individuais.
+- No Perfil e na Casa, tocar na arte ou usar DETALHES abre o painel compartilhado. A apresentação BASE/ATUAL permanece centralizada, sem duplicação por contexto.
+- O retorno usa o histórico de painéis para restaurar o local de origem.
+
 ## 2.39.121 — diferenciar status-base e status atuais (16/12/2026)
 
 - No painel de detalhes da carta, habilidades ativas e passivas agora identificam explicitamente BASE e ATUAL.

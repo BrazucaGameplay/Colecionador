@@ -70,7 +70,7 @@ function currentPassiveAbilityDescription(passive, qualityId, intimacyLevel) {
 
 /** Galeria visual compartilhada; catálogo e regras de domínio permanecem externos. */
 export default class CardGallery {
-  constructor(container, { catalog = getBestiaryCatalog(), entries = null, category = 'monsters', layout = null, waifuPresentation = 'collection', encyclopedia = false, selectionMode = false, selectedIds = [], selectionLimit = 20, onSelectionChange = null } = {}) {
+  constructor(container, { catalog = getBestiaryCatalog(), entries = null, category = 'monsters', layout = null, waifuPresentation = 'collection', encyclopedia = false, selectionMode = false, selectedIds = [], selectionLimit = 20, onSelectionChange = null, onCardActivate = null } = {}) {
     this.container = container;
     this.gallery = node('div', 'html-game-ui__card-gallery');
     this.container.replaceChildren(this.gallery);
@@ -84,6 +84,7 @@ export default class CardGallery {
     this.selectedIds = new Set(selectedIds);
     this.selectionLimit = selectionLimit;
     this.onSelectionChange = onSelectionChange;
+    this.onCardActivate = onCardActivate;
     this.selected = null;
     this.flipped = false;
     this.page = 'gallery';
@@ -163,6 +164,10 @@ export default class CardGallery {
           const marker = card.querySelector('.html-game-ui__card-selection-mark');
           if (marker) marker.textContent = String(selectedFromStack.length + 1);
           this.onSelectionChange?.([...next], { limitReached: false });
+          return;
+        }
+        if (this.onCardActivate) {
+          this.onCardActivate(entry);
           return;
         }
         this.selected = entry;
@@ -419,6 +424,7 @@ export default class CardGallery {
     this.gallery = null;
     this.catalog = null;
     this.entries = null;
+    this.onCardActivate = null;
     this.selected = null;
   }
 }
