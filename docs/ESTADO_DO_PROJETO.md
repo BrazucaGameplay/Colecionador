@@ -1,3 +1,8 @@
+## 2.41.9 — ajustar escala das estruturas da Ilha-Base
+
+- Loja e Bestiário reduzidos de 500 para 280 unidades de altura, mantendo as âncoras junto à muralha superior.
+- Colisões das duas construções reduzidas proporcionalmente para acompanhar a nova pegada visual. Posições, terreno, câmera, baú e jaula permanecem inalterados.
+
 ## 2.41.8 — aproximar loja e Bestiário da muralha da Ilha-Base
 
 - Loja movida para Y=720 e Bestiário para Y=960, mantendo as duas estruturas nas laterais da muralha superior e próximas ao portal.
