@@ -487,10 +487,6 @@ export default class HtmlPanel {
       element('span', 'html-game-ui__house-action-progress-exp',
         formatNumber(intimacyExperience) + ' / ' + formatNumber(intimacyRequired) + ' EXP'));
     details.append(identity);
-    if (definition?.description) details.append(element('p', 'html-game-ui__house-action-biography', definition.description));
-    if (definition?.description) {
-      details.append(element('p', 'html-game-ui__house-action-biography', definition.description));
-    }
     details.append(progress);
     const skills = element('div', 'html-game-ui__house-action-skills');
     const formatSigned = value => {
@@ -506,7 +502,6 @@ export default class HtmlPanel {
     const appendSkill = ({ name, description, statLabel, base, bonus, unit = '', valueText }) => {
       const item = element('section', 'html-game-ui__house-action-skill');
       item.append(element('h4', 'html-game-ui__house-action-skill-name', name || 'Habilidade'));
-      if (description) item.append(element('p', 'html-game-ui__house-action-skill-description', description));
       if (valueText !== undefined || statLabel) {
         const value = element('p', 'html-game-ui__house-action-skill-value');
         value.textContent = (statLabel ? statLabel + ': ' : '') +
@@ -526,7 +521,6 @@ export default class HtmlPanel {
       }
       const activeSkill = appendSkill({
         name: ability.name,
-        description: ability.flavorDescription || ''
       });
       const currentValues = buildActiveAbilityDescription(scaledAbility);
       if (currentValues) activeSkill.append(element('div', 'html-game-ui__house-action-skill-meta', currentValues));
@@ -569,10 +563,9 @@ export default class HtmlPanel {
       skills.append(element('h3', 'html-game-ui__house-action-group-title html-game-ui__house-action-group-title--passive', 'HABILIDADES PASSIVAS'));
     }
     for (const passive of passiveAbilities) {
-      const description = passive.flavorDescription || '';
       if (passive.combatEffect) {
         const combat = passive.combatEffect;
-        const item = appendSkill({ name: passive.name, description });
+        const item = appendSkill({ name: passive.name });
         let summary = passive.statusSummary || 'Efeito passivo configurado';
         if (combat.type === 'damage-to-energy') {
           const scaled = getIntimacyEffectValue({ type: 'gain-energy', amount: combat.amount }, qualityId, intimacy.level);
@@ -596,7 +589,7 @@ export default class HtmlPanel {
         ...(Array.isArray(passive.modifiers) ? passive.modifiers : [])
       ];
       if (descriptors.length) {
-        const item = appendSkill({ name: passive.name, description });
+        const item = appendSkill({ name: passive.name });
         const summaries = descriptors.map(describePassiveDescriptor).filter(Boolean);
         item.append(element('div', 'html-game-ui__house-action-skill-meta',
           summaries.join(' · ') || passive.statusSummary || 'Efeito passivo configurado'));
@@ -607,14 +600,14 @@ export default class HtmlPanel {
         const scaled = getIntimacyEffectValue({ ...effect, type: 'modify-stat' }, qualityId, intimacy.level);
         const unit = effect.mode === 'percent' ? '%' : '';
         appendSkill({
-          name: passive.name, description,
+          name: passive.name,
           statLabel: passive.valueDescription || statLabels[effect.stat] || effect.stat,
           valueText: formatSigned(scaled?.total ?? effect.value) + unit
         });
         continue;
       }
-      appendSkill({ name: passive.name, description });
-      const fallback = passive.statusSummary || passive.description;
+      appendSkill({ name: passive.name });
+      const fallback = passive.statusSummary;
       if (fallback) skills.lastChild.append(element('div', 'html-game-ui__house-action-skill-meta', fallback));
     }
 

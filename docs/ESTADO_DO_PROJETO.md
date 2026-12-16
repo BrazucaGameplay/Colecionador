@@ -1,3 +1,9 @@
+## 2.40.7 — painel da Casa sem descrições narrativas
+
+- Removidas a descrição da waifu e as descrições textuais das habilidades.
+- Mantidos nomes, qualidade, intimidade e efeitos mecânicos das habilidades.
+- Corrigida a exibição duplicada da descrição da waifu.
+
 ## 2.40.6 — completar apresentação narrativa da Casa
 
 - A descrição geral da waifu é exibida junto à identidade no painel de ações, antes da intimidade e das habilidades.

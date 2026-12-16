@@ -1,3 +1,9 @@
+## 2.40.7 — remover descrições narrativas do painel da Casa (16/12/2026)
+
+- Removidas a descrição geral da waifu e as descrições narrativas das habilidades.
+- Mantidos nomes, qualidade, progressão de intimidade e resumos dos efeitos mecânicos.
+- Eliminada a duplicação da descrição geral que aparecia duas vezes.
+
 ## 2.40.6 — exibir apresentação narrativa da waifu (16/12/2026)
 
 - Incluída a descrição geral da waifu no cabeçalho reorganizado da Casa, antes da progressão de intimidade e das habilidades.
