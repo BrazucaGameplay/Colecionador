@@ -1,3 +1,9 @@
+## 2.40.16 — corrigir crescimento da EXP necessária para 4% por nível (16/12/2026)
+
+- Corrigido o multiplicador do jogador de 1,03 para 1,04, conforme o valor solicitado: a EXP necessária cresce 4% por nível.
+- Recompensas de monstros e Bosses permanecem em 1,02 (2% por nível).
+- Save schema 6 converte a EXP acumulada dos saves schema 5 de 1,03 para 1,04, preservando o percentual da barra, nível, pontos, atributos e demais dados. Migrações antigas mantêm suas taxas históricas e o backup existente.
+
 ## 2.40.15 — separar crescimento de EXP do jogador e dos monstros (16/12/2026)
 
 - Experiência necessária por nível do jogador cresce 3% por nível (1,03); recompensas de monstros e Bosses crescem 2% por nível (1,02).

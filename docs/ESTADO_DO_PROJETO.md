@@ -1,3 +1,8 @@
+## 2.40.16 — curva do jogador corrigida para 4%
+
+- EXP necessária para subir de nível cresce 4% por nível (1,04); recompensas de monstros e Bosses continuam crescendo 2% por nível (1,02).
+- Saves schema 5 migram para schema 6 ajustando a EXP acumulada para manter o percentual atual da barra na curva 1,04. Migrações anteriores mantêm seus fatores históricos; nível, pontos, atributos e demais dados permanecem preservados, com backup pelo SaveManager.
+
 ## 2.40.15 — curvas independentes de experiência
 
 - A experiência necessária para o jogador subir de nível cresce 3% por nível (1,03); as recompensas de monstros e Bosses crescem 2% por nível (1,02).

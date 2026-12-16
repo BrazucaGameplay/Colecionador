@@ -1,4 +1,4 @@
-export const PLAYER_EXPERIENCE_GROWTH = 1.03;
+export const PLAYER_EXPERIENCE_GROWTH = 1.04;
 export const MONSTER_EXPERIENCE_GROWTH = 1.02;
 
 function normalizeLevel(level) {
@@ -21,10 +21,13 @@ export function convertLegacyExperience(experience, level = 1) {
   return amount * Math.pow(MONSTER_EXPERIENCE_GROWTH / 2, normalizeLevel(level) - 1);
 }
 
-// Mantém o percentual da barra ao trocar a curva exigida do jogador de 1,02x para 1,03x.
-export function convertPlayerExperienceForNewCurve(experience, level = 1) {
+// Preserva o percentual da barra ao migrar entre curvas de crescimento do jogador.
+export function convertPlayerExperienceForGrowthChange(experience, level = 1, previousGrowth = 1.02, nextGrowth = PLAYER_EXPERIENCE_GROWTH) {
   const amount = Number(experience);
   if (!Number.isFinite(amount) || amount <= 0) return 0;
   const safeLevel = normalizeLevel(level);
-  return amount * getPlayerExperienceMultiplier(safeLevel) / getMonsterExperienceMultiplier(safeLevel);
+  const previousRate = Number(previousGrowth);
+  const nextRate = Number(nextGrowth);
+  if (!Number.isFinite(previousRate) || previousRate <= 0 || !Number.isFinite(nextRate) || nextRate <= 0) return amount;
+  return amount * Math.pow(nextRate / previousRate, safeLevel - 1);
 }

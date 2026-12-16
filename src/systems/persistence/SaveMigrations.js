@@ -1,6 +1,6 @@
-import { convertLegacyExperience, convertPlayerExperienceForNewCurve } from '../progression/ExperienceCurve.js';
+import { convertLegacyExperience, convertPlayerExperienceForGrowthChange } from '../progression/ExperienceCurve.js';
 
-export const CURRENT_SAVE_SCHEMA_VERSION = 5;
+export const CURRENT_SAVE_SCHEMA_VERSION = 6;
 
 const migrations = {
   0(data) {
@@ -36,9 +36,18 @@ const migrations = {
     const player = data.player;
     if (player && typeof player === 'object' && Number.isFinite(Number(player.experience))) {
       const level = Math.max(1, Math.floor(Number(player.level) || 1));
-      player.experience = convertPlayerExperienceForNewCurve(player.experience, level);
+      player.experience = convertPlayerExperienceForGrowthChange(player.experience, level, 1.02, 1.03);
     }
     data.schemaVersion = 5;
+    return { data, changed: true };
+  },
+  5(data) {
+    const player = data.player;
+    if (player && typeof player === 'object' && Number.isFinite(Number(player.experience))) {
+      const level = Math.max(1, Math.floor(Number(player.level) || 1));
+      player.experience = convertPlayerExperienceForGrowthChange(player.experience, level, 1.03, 1.04);
+    }
+    data.schemaVersion = 6;
     return { data, changed: true };
   }
 };
