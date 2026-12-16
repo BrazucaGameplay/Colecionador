@@ -1,3 +1,8 @@
+## 2.41.8 — aproximar loja e Bestiário da muralha da Ilha-Base
+
+- Loja movida para Y=720 e Bestiário para Y=960, mantendo as duas estruturas nas laterais da muralha superior e próximas ao portal.
+- As âncoras permanecem dentro do polígono caminhável; escala, colisões, profundidade e posições do baú e da jaula não foram alteradas.
+
 ## 2.41.7 — aplicar estruturas independentes na Ilha-Base
 
 - Loja, Bestiário, baú e jaula carregados como quatro objetos independentes sobre o terreno original, sem modificar ou recomprimir a arte da ilha.

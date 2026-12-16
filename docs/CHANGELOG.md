@@ -1,3 +1,7 @@
+## 2.41.8 — aproximar loja e Bestiário da muralha da Ilha-Base (16/12/2026)
+
+- Reposicionadas as duas estruturas na faixa interna da muralha superior, sem alterar os assets ou as demais estruturas.
+
 ## 2.41.7 — aplicar estruturas independentes na Ilha-Base (16/12/2026)
 
 - Integrados os assets WebP da loja, Bestiário, baú e jaula ao carregamento da Ilha-Base.

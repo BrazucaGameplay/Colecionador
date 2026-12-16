@@ -10,8 +10,8 @@ const collision = (offsetY, radiusX, radiusY) => Object.freeze({
 });
 
 export const ISLAND_07_LAYOUT = Object.freeze([
-  Object.freeze({ id: 'island-07-shop', assetKey: 'island-07-shop', x: 1320, y: 1050, targetHeight: 500, depthRole: 'structure', collision: collision(-34, 170, 82) }),
-  Object.freeze({ id: 'island-07-bestiary', assetKey: 'island-07-bestiary', x: 2770, y: 1050, targetHeight: 500, depthRole: 'structure', collision: collision(-34, 165, 82) }),
+  Object.freeze({ id: 'island-07-shop', assetKey: 'island-07-shop', x: 1320, y: 720, targetHeight: 500, depthRole: 'structure', collision: collision(-34, 170, 82) }),
+  Object.freeze({ id: 'island-07-bestiary', assetKey: 'island-07-bestiary', x: 2770, y: 960, targetHeight: 500, depthRole: 'structure', collision: collision(-34, 165, 82) }),
   Object.freeze({ id: 'island-07-chest', assetKey: 'island-07-chest', x: 950, y: 1700, targetHeight: 260, depthRole: 'structure', collision: collision(-18, 92, 58) }),
   Object.freeze({ id: 'island-07-cage', assetKey: 'island-07-cage', x: 3150, y: 1700, targetHeight: 340, depthRole: 'structure', collision: collision(-24, 112, 68) })
 ]);
