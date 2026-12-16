@@ -1,3 +1,10 @@
+## 2.41.13 — aplicar Casa e Bestiário na Ilha-Base
+
+- Casa e Bestiário registrados como estruturas independentes com os WebP enviados: Casa 471 × 500 e Bestiário 516 × 500, ambos com alfa.
+- Âncoras inferiores centrais aplicadas: Casa (1980, 616), Bestiário (2829, 1000), altura visual de 500 unidades. As posições acompanham a muralha superior, em lados diferentes do portal, com as entradas voltadas para o centro da praça.
+- Colisões elípticas individuais ajustadas às fundações; loja, baú e jaula preservados.
+- Validador da Ilha-Base atualizado para conferir os cinco assets, dimensões, alfa, âncoras e colisões.
+
 ## 2.41.12 — planejar Casa e Bestiário na faixa superior da Ilha-Base
 
 - Criado `src/world/map-layout/island-07-structure-plan.js` como registro geométrico não ativo para Casa e Bestiário; o runtime continua usando somente as quatro estruturas já cadastradas.

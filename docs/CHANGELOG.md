@@ -1,3 +1,9 @@
+## 2.41.13 — aplicar Casa e Bestiário na Ilha-Base (16/12/2026)
+
+- Ativadas as duas construções com assets WebP enviados, posicionamento planejado e colisões próprias.
+- Bestiário substituído pela arte final de 500 px; loja, baú, jaula e terreno preservados.
+- Validador ampliado para conferir os novos assets, dimensões, âncoras e colisões.
+
 ## 2.41.12 — planejar Casa e Bestiário na faixa superior da Ilha-Base (16/12/2026)
 
 - Registradas em arquivo separado as âncoras, escala, afastamento da muralha, tangente local e orientação das entradas para as duas estruturas.
