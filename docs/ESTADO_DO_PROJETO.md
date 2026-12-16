@@ -1,3 +1,8 @@
+## 2.40.4 — corrigir abertura do painel de ações da Casa
+
+- Corrigida a ordem de inicialização de `formatNumber()` em `renderHouseActions()`. A função era chamada para montar o progresso de intimidade antes de sua declaração, interrompendo a renderização do painel.
+- Nenhuma alteração na estrutura da Casa, no inventário, nas ações, nos dados das cartas ou na persistência.
+
 ## 2.40.3 — refinar apresentação e simplificar ações da Casa
 
 - Removido o rótulo de número do espaço na tela de ações e o botão de ajuda "?".

@@ -1,3 +1,8 @@
+## 2.40.4 — corrigir painel da Casa (16/12/2026)
+
+- Corrigida a ordem de declaração de `formatNumber()` antes do primeiro uso na montagem do selo de intimidade. O erro de inicialização impedia a renderização do painel de ações.
+- Correção restrita à ordem da declaração; sem mudanças estruturais ou na persistência.
+
 ## 2.40.3 — refinar painel da Casa e remover movimentação de espaços (16/12/2026)
 
 - Removidos o cabeçalho "ESPAÇO N", o botão de ajuda e a ação MOVER.

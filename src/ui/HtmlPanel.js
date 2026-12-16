@@ -454,6 +454,10 @@ export default class HtmlPanel {
     const intimacy = this.game.waifuIntimacy?.getProgress(slot.card.instanceId) || { level: 1 };
     const qualityId = slot.card.quality || 'D';
     const qualityNames = { D: 'Plebeia', C: 'Nobre', B: 'Dama', A: 'Princesa', S: 'Rainha' };
+    const formatNumber = value => {
+      const number = Number(value);
+      return Number.isFinite(number) ? String(Number(number.toFixed(2))) : '0';
+    };
     const qualityBadge = element('div', 'html-game-ui__house-quality-badge html-game-ui__house-quality-badge--' + qualityId);
     qualityBadge.append(
       element('span', 'html-game-ui__house-quality-label', 'QUALIDADE'),
@@ -483,10 +487,6 @@ export default class HtmlPanel {
     intimacyRow.append(qualityBadge, intimacyBadge);
     details.append(element('div', 'html-game-ui__house-action-name', slot.card.name || definition?.name || 'Waifu'), intimacyRow);
     const skills = element('div', 'html-game-ui__house-action-skills');
-    const formatNumber = value => {
-      const number = Number(value);
-      return Number.isFinite(number) ? String(Number(number.toFixed(2))) : '0';
-    };
     const formatSigned = value => {
       const number = Number(value) || 0;
       return (number > 0 ? '+' : '') + formatNumber(number);
