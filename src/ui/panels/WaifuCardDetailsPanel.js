@@ -47,23 +47,15 @@ function currentPassiveAbilityDescription(passive, qualityId, intimacyLevel) {
   };
 }
 
-function appendStatusValue(section, label, value, variant) {
+function appendStatusValue(section, value, variant, accessibleLabel) {
+  const lines = String(value || '').split(' | ').filter(Boolean);
+  if (!lines.length) return;
   const row = element('div', 'html-game-ui__house-action-skill-value html-game-ui__house-action-skill-' + variant);
-  row.setAttribute('aria-label', label + ': ' + value);
-  const lines = element('div', 'html-game-ui__house-action-skill-value-lines');
-  for (const line of String(value).split(' | ').filter(Boolean)) {
-    lines.append(element('span', 'html-game-ui__house-action-skill-value-line', line));
-  }
-  row.append(
-    element('span', 'html-game-ui__house-action-skill-value-label', label),
-    lines
-  );
+  row.setAttribute('aria-label', accessibleLabel + ': ' + lines.join('; '));
+  const values = element('div', 'html-game-ui__house-action-skill-value-lines');
+  for (const line of lines) values.append(element('span', 'html-game-ui__house-action-skill-value-line', line));
+  row.append(values);
   section.append(row);
-}
-
-function changedDescription(baseValue, currentValue) {
-  const baseLines = new Set(String(baseValue || '').split(' | ').filter(Boolean));
-  return String(currentValue || '').split(' | ').filter(line => line && !baseLines.has(line)).join(' | ');
 }
 
 /** Painel independente de detalhes, com a mesma composição de carta da Casa. */
@@ -95,9 +87,8 @@ export default class WaifuCardDetailsPanel {
       if (!baseValue && !currentValue) return;
       const section = element('section', 'html-game-ui__house-action-skill');
       section.append(element('div', 'html-game-ui__house-action-skill-name', title));
-      if (baseValue) appendStatusValue(section, 'BASE', baseValue, 'plus');
-      const changed = changedDescription(baseValue, currentValue);
-      if (changed) appendStatusValue(section, 'ATUAL', changed, 'bonus');
+      appendStatusValue(section, baseValue, 'plus', 'Valor original');
+      appendStatusValue(section, currentValue, 'bonus', 'Valor escalado');
       details.append(section);
     };
 
@@ -105,7 +96,7 @@ export default class WaifuCardDetailsPanel {
       details.append(element('div', 'html-game-ui__house-action-group-title', 'HABILIDADE ATIVA'));
       addSection(
         card.activeAbility.name || 'Habilidade ativa',
-        card.activeAbility.description || buildActiveAbilityDescription(card.activeAbility),
+        buildActiveAbilityDescription(card.activeAbility),
         currentActiveAbilityDescription(card.activeAbility, card.quality || 'D', card.intimacyLevel || 1)
       );
     }

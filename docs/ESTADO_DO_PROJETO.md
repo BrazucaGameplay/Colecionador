@@ -1,3 +1,9 @@
+## 2.40.17 — apresentação dos valores de habilidades
+
+- Painel compartilhado da Jaula e do Perfil: valores originais em dourado-claro e valores escalados em azul-ciano, sem rótulos BASE/ATUAL; ambas as referências permanecem completas.
+- Casa: mesmo padrão cromático em sua tela própria; corrigida a apresentação duplicada da habilidade ativa.
+- Bestiário e estrutura dos painéis permanecem inalterados.
+
 ## 2.40.16 — curva do jogador corrigida para 4%
 
 - EXP necessária para subir de nível cresce 4% por nível (1,04); recompensas de monstros e Bosses continuam crescendo 2% por nível (1,02).

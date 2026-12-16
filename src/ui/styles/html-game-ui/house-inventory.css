@@ -898,26 +898,8 @@
   line-height:1.35;
   overflow-wrap:anywhere;
 }
-.html-game-ui__panel--waifus .html-game-ui__house-action-skill-value-label {
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  min-height:19px;
-  padding:2px 4px;
-  border-left:2px solid currentColor;
-  color:#E7C987;
-  font-family:"Almendra",Georgia,serif;
-  font-size:clamp(9px,2.1vw,10px);
-  font-weight:700;
-  letter-spacing:.06em;
-  line-height:1.1;
-  box-sizing:border-box;
-}
 .html-game-ui__panel--waifus .html-game-ui__house-action-skill-plus .html-game-ui__house-action-skill-value-lines {
   color:#E9D5AE;
-}
-.html-game-ui__panel--waifus .html-game-ui__house-action-skill-bonus .html-game-ui__house-action-skill-value-label {
-  color:#8EDFFF;
 }
 .html-game-ui__panel--waifus .html-game-ui__house-action-skill-value-lines {
   display:flex;
@@ -949,4 +931,43 @@
   .html-game-ui__panel--waifus .html-game-ui__house--card-details .html-game-ui__house-action-details {
     gap:7px;
   }
+}
+
+
+/* Valores das habilidades: sem rótulos textuais; a cor identifica cada referência. */
+.html-game-ui__panel--waifus .html-game-ui__house-action-skill-value {
+  display:block;
+  width:100%;
+  min-width:0;
+  margin:0;
+  padding:1px 0 1px 8px;
+  border-left:2px solid transparent;
+  box-sizing:border-box;
+}
+.html-game-ui__panel--waifus .html-game-ui__house-action-skill-plus {
+  border-left-color:rgba(233,213,174,.72);
+}
+.html-game-ui__panel--waifus .html-game-ui__house-action-skill-bonus {
+  border-left-color:rgba(142,223,255,.86);
+}
+.html-game-ui__panel--waifus .html-game-ui__house-action-skill-value-lines {
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  min-width:0;
+  font-size:clamp(12px,2.75vw,14px);
+  line-height:1.38;
+  overflow-wrap:anywhere;
+  font-variant-numeric:tabular-nums;
+}
+.html-game-ui__panel--waifus .html-game-ui__house-action-skill-plus .html-game-ui__house-action-skill-value-lines {
+  color:#E9D5AE;
+}
+.html-game-ui__panel--waifus .html-game-ui__house-action-skill-bonus .html-game-ui__house-action-skill-value-lines {
+  color:#A9E8FF;
+}
+.html-game-ui__panel--waifus .html-game-ui__house-action-skill-value-line {
+  display:block;
+  min-width:0;
+  overflow-wrap:anywhere;
 }

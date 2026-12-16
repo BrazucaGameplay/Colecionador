@@ -499,33 +499,19 @@ export default class HtmlPanel {
       skills.append(item);
       return item;
     };
-    if (definition?.activeAbility) {
-      skills.append(element('h3', 'html-game-ui__house-action-group-title', 'HABILIDADE ATIVA'));
-      const ability = definition.activeAbility;
-      const scaledAbility = scaleLegacyAbilityValues(ability, qualityId, intimacy.level);
-      if (Array.isArray(ability.effects)) {
-        scaledAbility.effects = scaleAbilityEffects(ability.effects, qualityId, intimacy.level);
-      }
-      const activeSkill = appendSkill({
-        name: ability.name,
-      });
-      const currentValues = buildActiveAbilityDescription(scaledAbility);
-      if (currentValues) activeSkill.append(element('div', 'html-game-ui__house-action-skill-meta', currentValues));
-    }
     const appendEffectValues = (item, baseValue, currentValue) => {
-      const baseLines = String(baseValue || '').split(' | ').filter(Boolean);
-      const currentLines = String(currentValue || '').split(' | ').filter(line => line && !baseLines.includes(line));
-      const appendRow = (label, lines, variant) => {
+      const appendRow = (value, variant, accessibleLabel) => {
+        const lines = String(value || '').split(' | ').filter(Boolean);
         if (!lines.length) return;
         const row = element('div', 'html-game-ui__house-action-skill-value html-game-ui__house-action-skill-' + variant);
-        row.append(element('span', 'html-game-ui__house-action-skill-value-label', label));
+        row.setAttribute('aria-label', accessibleLabel + ': ' + lines.join('; '));
         const values = element('div', 'html-game-ui__house-action-skill-value-lines');
         for (const line of lines) values.append(element('span', 'html-game-ui__house-action-skill-value-line', line));
         row.append(values);
         item.append(row);
       };
-      appendRow('BASE', baseLines, 'plus');
-      appendRow('ATUAL', currentLines, 'bonus');
+      appendRow(baseValue, 'plus', 'Valor original');
+      appendRow(currentValue, 'bonus', 'Valor escalado');
     };
     const scalePassive = passive => {
       const scaled = { ...passive };
@@ -557,6 +543,7 @@ export default class HtmlPanel {
       return scaled;
     };
     if (definition?.activeAbility) {
+      skills.append(element('h3', 'html-game-ui__house-action-group-title', 'HABILIDADE ATIVA'));
       const ability = definition.activeAbility;
       const scaledAbility = scaleLegacyAbilityValues(ability, qualityId, intimacy.level);
       if (Array.isArray(ability.effects)) {

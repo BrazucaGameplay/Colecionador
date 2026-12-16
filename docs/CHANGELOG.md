@@ -1,3 +1,9 @@
+## 2.40.17 — organizar valores das habilidades nas cartas (16/12/2026)
+
+- Jaula e Perfil: painel compartilhado mantém todos os valores originais e escalados, sem os rótulos BASE/ATUAL; a identificação visual é feita por dourado-claro e azul-ciano.
+- Casa: aplica a mesma hierarquia cromática na tela própria, mantém os dois conjuntos completos e remove a duplicação da habilidade ativa.
+- Bestiário, estrutura dos painéis, navegação, dados e regras de progressão não foram alterados.
+
 ## 2.40.16 — corrigir crescimento da EXP necessária para 4% por nível (16/12/2026)
 
 - Corrigido o multiplicador do jogador de 1,03 para 1,04, conforme o valor solicitado: a EXP necessária cresce 4% por nível.
