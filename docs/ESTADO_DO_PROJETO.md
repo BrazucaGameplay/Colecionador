@@ -1,3 +1,8 @@
+## 2.39.117 — ajustar os controles do Perfil e da Jaula
+
+- O Perfil não exibe botões externos de fechar ou voltar; a navegação entre personagem, status e equipamento permanece disponível.
+- A Jaula exibe o botão voltar centralizado na margem inferior da moldura, preservando a área de cartas.
+
 ## 2.39.116 — corrigir espaços vazios no equipamento do Perfil
 
 - A lista posicional de até três cartas pode conter espaços vazios entre cartas equipadas. O agregador de passivas agora ignora esses espaços, permitindo reconstruir e abrir o Perfil após remover uma carta sem deslocar as demais.

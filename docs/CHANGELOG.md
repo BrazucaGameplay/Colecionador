@@ -1,3 +1,8 @@
+## 2.39.117 — ajustar os controles do Perfil e da Jaula (15/12/2026)
+
+- Removidos os botões de fechar e voltar do Perfil; a navegação entre suas páginas permanece pelos gestos e controles internos.
+- Habilitado o botão voltar na Jaula, usando a posição inferior central já definida para esse painel.
+
 ## 2.39.116 — corrigir espaços vazios no equipamento do Perfil (16/12/2026)
 
 - O agregador de passivas ignora espaços vazios na lista posicional de cartas equipadas. Remover uma carta de um espaço anterior não causa mais acesso a `waifuId` de `null` durante a montagem do Perfil.
