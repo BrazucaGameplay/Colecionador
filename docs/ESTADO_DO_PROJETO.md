@@ -1,3 +1,9 @@
+## 2.41.16 — integrar nova loja na Ilha-Base
+
+- Registrada a loja WebP enviada em `public/assets/world/islands/Island_base/loja_fantasia_356px_q90.webp` (356 × 315, com alfa).
+- Loja posicionada na faixa interna superior esquerda, próxima à muralha, com âncora inferior central em (1320, 720), altura visual 440 e colisão elíptica própria.
+- Baú, jaula, terreno, área caminhável, spawn e portal integrado ao terreno preservados.
+
 ## 2.41.15 — remover Casa, loja e Bestiário da Ilha-Base
 
 - Removidos os três objetos do layout ativo, suas referências de carregamento, registros de posicionamento e regras específicas do validador.
