@@ -19,9 +19,6 @@
 .html-game-ui__house-chooser-details { min-width:0; display:flex; flex-direction:column; gap:3px; font-size:12px; }
 .html-game-ui__house-chooser-details strong { color:#F5D58A; overflow-wrap:anywhere; }
 .html-game-ui__house-chooser-details span { color:#E8DCC8; }
-.html-game-ui__house-move-grid { flex:1 1 auto; min-height:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); grid-template-rows:repeat(2,minmax(0,1fr)); gap:6px; }
-.html-game-ui__house-move-target { border:0; border-radius:0; background:transparent; color:#F5D58A; font-size:clamp(9px,1.5vw,12px); }
-.html-game-ui__house-move-target:disabled { opacity:.35; }
 .html-game-ui__house-cancel { align-self:center; min-width:110px; min-height:27px; }
 @media (max-width:520px) {
   /* Preserva a proporção original 2:1 da moldura da Casa também no Android. */
@@ -32,7 +29,6 @@
   .html-game-ui__house-card-art { flex:0 0 auto; width:28px; max-height:90%; }
   .html-game-ui__house-slot-details { display:none; }
   .html-game-ui__house-add { font-size:8px; padding:1px; }
-  .html-game-ui__house-move-grid { grid-template-columns:repeat(5,minmax(0,1fr)); grid-template-rows:repeat(2,minmax(0,1fr)); }
   .html-game-ui__house-action-summary { display:flex; align-items:center; justify-content:center; gap:12px; min-height:0; flex:1 1 auto; }
   .html-game-ui__house-action-summary > :first-child { width:64px; max-height:96px; aspect-ratio:2/3; }
   .html-game-ui__house-action-name { color:#F5D58A; font-size:16px; }
@@ -363,10 +359,57 @@
   font-size: clamp(14px, 3.5vw, 18px);
   font-weight: 700;
 }
-.html-game-ui__panel--waifus .html-game-ui__house-action-quality {
-  color: #E8DCC8;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(12px, 3vw, 16px);
+.html-game-ui__panel--waifus .html-game-ui__house-action-intimacy {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(5px,1.4vw,9px); width:100%; margin:3px 0 2px;
+}
+.html-game-ui__panel--waifus .html-game-ui__house-quality-badge,
+.html-game-ui__panel--waifus .html-game-ui__house-intimacy-badge {
+  position:relative; display:flex; min-width:0; min-height:62px; flex-direction:column; justify-content:center; gap:4px;
+  padding:7px 8px; overflow:hidden; border:1px solid rgba(255,226,166,.55); border-radius:8px;
+  background:linear-gradient(145deg,rgba(80,31,12,.92),rgba(32,8,9,.94));
+  box-shadow:inset 0 1px 0 rgba(255,245,205,.2),0 2px 8px rgba(0,0,0,.28);
+}
+.html-game-ui__panel--waifus .html-game-ui__house-quality-badge::before {
+  content:"✦"; position:absolute; top:3px; right:6px; color:rgba(255,231,173,.72); font-size:13px; text-shadow:0 0 7px rgba(255,198,80,.65);
+}
+.html-game-ui__panel--waifus .html-game-ui__house-quality-label,
+.html-game-ui__panel--waifus .html-game-ui__house-intimacy-label {
+  color:rgba(255,231,190,.78); font-family:"Almendra",Georgia,serif; font-size:clamp(8px,2vw,10px); font-weight:700; letter-spacing:.12em;
+}
+.html-game-ui__panel--waifus .html-game-ui__house-quality-value {
+  color:#FFF0BE; font-family:"Almendra",Georgia,serif; font-size:clamp(14px,3.7vw,19px); font-weight:700;
+  letter-spacing:.07em; line-height:1; text-shadow:0 0 8px rgba(255,205,91,.55),0 1px 2px #3b1609;
+}
+.html-game-ui__panel--waifus .html-game-ui__house-quality-badge--D { border-color:rgba(191,132,83,.72); background:linear-gradient(145deg,rgba(105,61,32,.94),rgba(43,21,13,.96)); }
+.html-game-ui__panel--waifus .html-game-ui__house-quality-badge--C { border-color:rgba(198,213,222,.72); background:linear-gradient(145deg,rgba(74,92,105,.94),rgba(25,34,44,.96)); }
+.html-game-ui__panel--waifus .html-game-ui__house-quality-badge--B { border-color:rgba(106,192,255,.78); background:linear-gradient(145deg,rgba(35,85,133,.95),rgba(12,28,56,.97)); }
+.html-game-ui__panel--waifus .html-game-ui__house-quality-badge--A { border-color:rgba(204,151,255,.82); background:linear-gradient(145deg,rgba(92,48,139,.96),rgba(36,14,67,.98)); }
+.html-game-ui__panel--waifus .html-game-ui__house-quality-badge--S {
+  border-color:rgba(255,231,155,.98); background:linear-gradient(135deg,#6f3a0e 0%,#d99b28 23%,#fff0a7 42%,#9d5310 63%,#3d1808 100%);
+  box-shadow:inset 0 1px 2px rgba(255,255,230,.7),0 0 10px rgba(255,185,49,.55),0 2px 8px rgba(0,0,0,.42);
+}
+.html-game-ui__panel--waifus .html-game-ui__house-quality-badge--S .html-game-ui__house-quality-label { color:#fff3c4; text-shadow:0 1px 2px #4d2105; }
+.html-game-ui__panel--waifus .html-game-ui__house-quality-badge--S .html-game-ui__house-quality-value {
+  color:#fffbe8; font-size:clamp(15px,4vw,21px); text-shadow:0 1px 2px #673006,0 0 9px rgba(255,245,180,.8);
+}
+.html-game-ui__panel--waifus .html-game-ui__house-intimacy-badge {
+  border-color:rgba(123,190,255,.7); background:linear-gradient(145deg,rgba(24,57,94,.96),rgba(13,19,48,.98));
+  box-shadow:inset 0 1px 0 rgba(220,241,255,.18),0 0 8px rgba(67,157,255,.18);
+}
+.html-game-ui__panel--waifus .html-game-ui__house-intimacy-top { display:flex; align-items:baseline; justify-content:space-between; gap:3px; }
+.html-game-ui__panel--waifus .html-game-ui__house-intimacy-level {
+  color:#e5f5ff; font-family:"Almendra",Georgia,serif; font-size:clamp(13px,3.4vw,17px); font-weight:700; text-shadow:0 0 7px rgba(91,188,255,.72);
+}
+.html-game-ui__panel--waifus .html-game-ui__house-intimacy-track {
+  width:100%; height:7px; overflow:hidden; border:1px solid rgba(194,226,255,.5); border-radius:99px;
+  background:rgba(4,12,32,.78); box-shadow:inset 0 1px 2px rgba(0,0,0,.65);
+}
+.html-game-ui__panel--waifus .html-game-ui__house-intimacy-fill {
+  display:block; width:0; height:100%; border-radius:inherit; background:linear-gradient(90deg,#4387dc,#71dcff,#e1f7ff);
+  box-shadow:0 0 7px rgba(89,195,255,.8); transition:width .25s ease;
+}
+.html-game-ui__panel--waifus .html-game-ui__house-intimacy-exp {
+  color:rgba(220,240,255,.78); font-family:"Cormorant Garamond",Georgia,serif; font-size:clamp(9px,2.1vw,11px); font-variant-numeric:tabular-nums;
 }
 .html-game-ui__panel--waifus .html-game-ui__house-action-buttons {
   flex: 0 0 auto;
@@ -459,6 +502,11 @@
   .html-game-ui__panel--waifus .html-game-ui__house-action-buttons > .html-game-ui__house-action {
     min-height: 46px;
     font-size: clamp(10px, 2.7vw, 14px);
+  }
+  .html-game-ui__panel--waifus .html-game-ui__house-quality-badge,
+  .html-game-ui__panel--waifus .html-game-ui__house-intimacy-badge { min-height:58px; padding:6px; }
+  .html-game-ui__panel--waifus .html-game-ui__house-action-buttons > .html-game-ui__house-action:last-child {
+    grid-column:1 / -1; width:54%; justify-self:center;
   }
 }
 

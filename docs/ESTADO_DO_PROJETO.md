@@ -1,8 +1,15 @@
+## 2.40.3 — refinar apresentação e simplificar ações da Casa
+
+- Removido o rótulo de número do espaço na tela de ações e o botão de ajuda "?".
+- A qualidade passou a ser apresentada em selo visual por categoria, com acabamento dourado especial para Rainha; a intimidade agora mostra nível e barra de progresso de EXP.
+- Removida a ação MOVER e toda a lógica associada de seleção/troca de espaços, inclusive o método não utilizado do gerenciador e seus estilos.
+- Mantidas as ações de substituir, retirar e consultar intimidade, além dos dados explicativos de progressão preservados no código como referência interna.
+
 ## 2.40.2 — especializar ações e detalhes da Casa
 
 - A Casa deixa de encaminhar a arte da carta e o botão de detalhes para o painel compartilhado. O toque na carta da grade abre somente a tela de ações própria da Casa.
 - O painel da Casa identifica separadamente qualidade e nível de intimidade, e mantém os efeitos da habilidade ativa e das passivas calculados para a instância.
-- Restauradas as ações próprias de substituir carta e mover/trocar espaços, além de retirar carta e abrir a progressão de intimidade.
+- Restaurada a ação própria de substituir carta, além de retirar carta e abrir a progressão de intimidade.
 - O painel compartilhado permanece destinado ao Perfil e à Jaula; coleção, IDs, cálculos e persistência não foram alterados.
 
 ## 2.40.1 — inventário compartilhado entre Jaula e Casa

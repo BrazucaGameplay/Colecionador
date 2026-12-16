@@ -1,3 +1,10 @@
+## 2.40.3 — refinar painel da Casa e remover movimentação de espaços (16/12/2026)
+
+- Removidos o cabeçalho "ESPAÇO N", o botão de ajuda e a ação MOVER.
+- Qualidade e intimidade receberam apresentação visual própria; Rainha ganha selo dourado de destaque e a intimidade exibe progresso de EXP.
+- Excluída a lógica de movimentação/troca de espaços do painel e de WaifuHouseManager, além dos estilos exclusivos dessa função.
+- Preservadas as ações de substituir, retirar e consultar intimidade; os textos explicativos da progressão continuam no código como referência interna.
+
 ## 2.40.2 — especializar o painel de ações da Casa (16/12/2026)
 
 - A Casa deixa de abrir o painel compartilhado de detalhes; a arte no painel de ações passa a ser apenas visual.

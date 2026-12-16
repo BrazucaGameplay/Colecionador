@@ -66,14 +66,6 @@ export default class WaifuHouseManager {
     this.notifyChange();
     return { changed: true, instanceId };
   }
-  move(fromSlot, toSlot) {
-    const valid = slot => Number.isInteger(slot) && slot >= 0 && slot < WAIFU_HOUSE_CAPACITY;
-    if (!valid(fromSlot) || !valid(toSlot)) return { changed: false, reason: 'invalid-slot' };
-    if (fromSlot === toSlot || !this.slots[fromSlot]) return { changed: false, reason: 'invalid-move' };
-    [this.slots[fromSlot], this.slots[toSlot]] = [this.slots[toSlot], this.slots[fromSlot]];
-    this.notifyChange();
-    return { changed: true };
-  }
   notifyChange() { this.onChange?.(this.toSaveData(), this.getSlots()); }
   toSaveData() { return this.slots.slice(); }
   destroy() { this.collection = []; this.slots = []; this.onChange = null; }
