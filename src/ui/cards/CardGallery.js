@@ -94,6 +94,16 @@ export default class CardGallery {
     return this.entries || this.catalog?.[this.category] || [];
   }
 
+  openEntry(entry) {
+    const selected = this.getEntries().find(candidate => candidate.id === entry?.id);
+    if (!selected) return false;
+    this.selected = selected;
+    this.flipped = false;
+    this.page = 'detail';
+    this.render();
+    return true;
+  }
+
   setEntries(entries) {
     const next = Array.isArray(entries) ? entries : [];
     const signature = next.map(entry => [

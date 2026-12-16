@@ -1,3 +1,8 @@
+## 2.39.118 — abrir detalhes ampliados das cartas equipadas (15/12/2026)
+
+- Mantido o resumo dos status passivos na página inicial do equipamento do Perfil.
+- O botão DETALHES abre a carta selecionada ampliada, com frente/verso, gesto de virar e descrições de habilidade ativa e passivas escaladas pela qualidade e intimidade. O botão VOLTAR retorna ao resumo anterior.
+
 ## 2.39.117 — ajustar os controles do Perfil e da Jaula (15/12/2026)
 
 - Removidos os botões de fechar e voltar do Perfil; a navegação entre suas páginas permanece pelos gestos e controles internos.

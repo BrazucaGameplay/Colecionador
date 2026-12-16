@@ -1,3 +1,8 @@
+## 2.39.118 — detalhes ampliados das cartas no Perfil
+
+- A página inicial do equipamento mantém a exibição atual dos status passivos recebidos pelas cartas equipadas.
+- DETALHES abre a apresentação ampliada compartilhada com a galeria: frente da carta, verso com descrição, habilidade ativa e passivas calculadas para a qualidade e intimidade da instância. VOLTAR fecha a apresentação e restaura a página de status.
+
 ## 2.39.117 — ajustar os controles do Perfil e da Jaula
 
 - O Perfil não exibe botões externos de fechar ou voltar; a navegação entre personagem, status e equipamento permanece disponível.

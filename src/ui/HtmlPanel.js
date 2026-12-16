@@ -1065,6 +1065,7 @@ export default class HtmlPanel {
       this.refreshWaifuSkinButtons();
       return;
     }
+    this.closeWaifuEquipCardDetails();
     this.waifuEquipSignature = signature;
     this.waifuSkinButtons = [];
     this.waifuEquipDetails.hidden = false;
@@ -1087,7 +1088,7 @@ export default class HtmlPanel {
         frame.append(art.node);
         slot.append(frame);
         slot.append(imageButton('REMOVER', UI.button200, () => this.unequipWaifu(index), 'html-game-ui__waifu-equip-equip'));
-        slot.append(imageButton('DETALHES', UI.button200, () => this.renderWaifuPassiveSummary(equipped, index), 'html-game-ui__waifu-equip-equip html-game-ui__waifu-equip-details-button'));
+        slot.append(imageButton('DETALHES', UI.button200, () => this.openWaifuEquipCardDetails(card), 'html-game-ui__waifu-equip-equip html-game-ui__waifu-equip-details-button'));
         for (const skin of (definition?.skin ? [definition.skin] : [])) {
           const skinSystem = this.game?.waifuAbilities;
           const active = skinSystem?.isSkinActive?.(skin.id) || false;
@@ -1293,6 +1294,52 @@ export default class HtmlPanel {
     this.waifuEquipDetails.replaceChildren(content);
     this.waifuEquipDetails.hidden = false;
   }
+  openWaifuEquipCardDetails(card) {
+    const definition = WAIFU_CATALOG.find(item => item.id === card?.waifuId);
+    if (!card?.instanceId || !definition?.cardAsset) return false;
+    this.closeWaifuEquipCardDetails();
+
+    const intimacy = this.game?.waifuIntimacy?.getProgress(card.instanceId);
+    const entry = {
+      ...definition,
+      ...card,
+      id: card.instanceId,
+      category: 'waifu',
+      name: card.name || definition.name,
+      cardAsset: definition.cardAsset,
+      description: definition.description || '',
+      role: definition.role,
+      activeAbility: definition.activeAbility,
+      passiveAbilities: definition.passiveAbilities || [],
+      skin: definition.skin,
+      quality: card.quality || 'D',
+      intimacyLevel: intimacy?.level || 1
+    };
+    const overlay = element('div', 'html-game-ui__waifu-equip-detail-overlay');
+    overlay.setAttribute('role', 'region');
+    overlay.setAttribute('aria-label', 'Detalhes da carta ' + entry.name);
+    const galleryHost = element('div', 'html-game-ui__waifu-equip-detail-gallery');
+    const backButton = imageButton('VOLTAR', UI.button300,
+      () => this.closeWaifuEquipCardDetails(),
+      'html-game-ui__waifu-equip-detail-back');
+    overlay.append(galleryHost, backButton);
+    this.waifuEquipPage.append(overlay);
+    this.waifuEquipDetailOverlay = overlay;
+    this.waifuEquipDetailGallery = new CardGallery(galleryHost, {
+      entries: [entry],
+      category: 'waifus',
+      waifuPresentation: 'collection'
+    });
+    return this.waifuEquipDetailGallery.openEntry(entry);
+  }
+
+  closeWaifuEquipCardDetails() {
+    this.waifuEquipDetailGallery?.destroy();
+    this.waifuEquipDetailGallery = null;
+    this.waifuEquipDetailOverlay?.remove();
+    this.waifuEquipDetailOverlay = null;
+  }
+
   refreshWaifuSkinButtons() {
     const skinSystem = this.game?.waifuAbilities;
     for (const button of this.waifuSkinButtons || []) {
@@ -1697,6 +1744,7 @@ export default class HtmlPanel {
     this.islandSelectionPanel = null;
     this.statueExchangePanel?.destroy();
     this.statueExchangePanel = null;
+    this.closeWaifuEquipCardDetails();
     this.cardGallery?.destroy();
     this.cardGallery = null;
     if (this.statRows) this.statRows.length = 0;
