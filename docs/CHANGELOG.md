@@ -1,3 +1,10 @@
+## 2.40.8 — alinhar composição do painel da Casa ao padrão (16/12/2026)
+
+- Substituída a grade assimétrica por composição horizontal: carta à esquerda e detalhes à direita, como no painel padrão.
+- Aumentado moderadamente o tamanho responsivo da carta, preservando a proporção 2:3.
+- Mantida a rolagem independente das informações e as ações fixas no rodapé.
+- Preservadas as ações e toda a lógica de cartas, habilidades e intimidade.
+
 ## 2.40.7 — remover descrições narrativas do painel da Casa (16/12/2026)
 
 - Removidas a descrição geral da waifu e as descrições narrativas das habilidades.

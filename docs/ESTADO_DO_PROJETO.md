@@ -1,3 +1,9 @@
+## 2.40.8 — alinhar dinâmica visual do painel da Casa
+
+- A composição agora segue o painel padrão: carta à esquerda, informações à direita, rolagem independente e ações no rodapé.
+- Carta ligeiramente ampliada de forma responsiva, sem alterar o asset nem sua proporção.
+- Nenhuma alteração funcional no inventário, habilidades, intimidade ou ações.
+
 ## 2.40.7 — painel da Casa sem descrições narrativas
 
 - Removidas a descrição da waifu e as descrições textuais das habilidades.
