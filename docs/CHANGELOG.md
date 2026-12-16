@@ -1,3 +1,9 @@
+## 2.41.15 — limpar as três construções da Ilha-Base (16/12/2026)
+
+- Removidos do runtime o layout, as referências e as regras de validação da Casa, loja e Bestiário.
+- Excluídos os arquivos de imagem finais e versões antigas dessas três construções.
+- Preservados terreno, área caminhável, spawn, baú e jaula.
+
 ## 2.41.14 — aplicar loja curva na Ilha-Base (16/12/2026)
 
 - Ativado o novo WebP curvo da loja, com 1767 × 777 px e canal alfa.

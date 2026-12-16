@@ -1,41 +1,8 @@
-## 2.41.14 — aplicar loja curva na Ilha-Base
+## 2.41.15 — remover Casa, loja e Bestiário da Ilha-Base
 
-- Substituído o asset antigo da loja pelo WebP curvo final `loja_ilha_base_curva_webp_q90.webp` (1767 × 777, com alfa).
-- Âncora inferior central aplicada em (1300, 900), altura visual 440 e largura proporcional de 1000 unidades; fachada voltada para a praça, no piso interno da muralha superior esquerda.
-- Colisão elíptica ajustada à fundação larga (raios 420 × 64, deslocamento Y=-30). Terreno, Casa, Bestiário, baú e jaula preservados.
-- Registro geométrico e validador atualizados para caminho, dimensões, âncora e colisão novos.
-
-## 2.41.13 — aplicar Casa e Bestiário na Ilha-Base
-
-- Casa e Bestiário registrados como estruturas independentes com os WebP enviados: Casa 471 × 500 e Bestiário 516 × 500, ambos com alfa.
-- Âncoras inferiores centrais aplicadas: Casa (1980, 616), Bestiário (2829, 1000), altura visual de 500 unidades. As posições acompanham a muralha superior, em lados diferentes do portal, com as entradas voltadas para o centro da praça.
-- Colisões elípticas individuais ajustadas às fundações; loja, baú e jaula preservados.
-- Validador da Ilha-Base atualizado para conferir os cinco assets, dimensões, alfa, âncoras e colisões.
-
-## 2.41.12 — planejar Casa e Bestiário na faixa superior da Ilha-Base
-
-- Criado `src/world/map-layout/island-07-structure-plan.js` como registro geométrico não ativo para Casa e Bestiário; o runtime continua usando somente as quatro estruturas já cadastradas.
-- Mapa calculado em 4096 × 3072 unidades a partir da arte original 1448 × 1086 px. Âncoras inferiores centrais planejadas: Casa (1980, 616), Bestiário (2829, 1000), ambas com altura de 500 unidades.
-- Cada posição mantém afastamento de 40 px da borda interna da muralha superior (≈113,15 unidades), com a entrada voltada para o centro da praça e a traseira acompanhando a tangente local.
-- Especificação de arte: estrutura isolada, perspectiva isométrica compatível, fundação baixa integrada ao pavimento, sem recorte de ilha/grama/água ou plataforma elevada. Ativação pendente dos WebP finais enviados ao repositório.
-
-## 2.41.11 — corrigir âncora do Bestiário na faixa caminhável
-
-- Loja e Bestiário mantidos à altura visual de 500 unidades, com colisões correspondentes à base de pedra.
-- Loja ancorada em (1320, 720) e Bestiário em (2770, 960), posição que mantém a base dentro da área caminhável junto à muralha superior.
-- Terreno e assets originais preservados; baú, jaula, câmera e controles não foram alterados.
-
-## 2.41.8 — aproximar loja e Bestiário da muralha da Ilha-Base
-
-- Loja movida para Y=720 e Bestiário para Y=960, mantendo as duas estruturas nas laterais da muralha superior e próximas ao portal.
-- As âncoras permanecem dentro do polígono caminhável; escala, colisões, profundidade e posições do baú e da jaula não foram alteradas.
-
-## 2.41.7 — aplicar estruturas independentes na Ilha-Base
-
-- Loja, Bestiário, baú e jaula carregados como quatro objetos independentes sobre o terreno original, sem modificar ou recomprimir a arte da ilha.
-- Loja e Bestiário posicionados junto à muralha superior; baú e jaula distribuídos nas laterais da praça.
-- Cada objeto possui escala de mundo, ordenação por profundidade e área de colisão próprias. O validador confere os quatro WebP, dimensões, canal alfa, posições e colisões.
-- As estruturas são visuais e bloqueiam passagem; interações com os painéis correspondentes não foram alteradas nesta etapa.
+- Removidos os três objetos do layout ativo, suas referências de carregamento, registros de posicionamento e regras específicas do validador.
+- Excluídos os arquivos de imagem finais e versões antigas dessas três construções.
+- Terreno original, máscara caminhável, spawn, baú e jaula preservados. A Ilha-Base permanece sem Casa, loja ou Bestiário até novos assets serem preparados.
 
 ## 2.41.6 — integrar a Ilha-Base ao catálogo de mundos
 
