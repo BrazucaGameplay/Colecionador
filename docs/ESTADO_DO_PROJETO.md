@@ -1,3 +1,8 @@
+## 2.41.3 — corrigir a folha de repouso do Gigante de Gelo Ancião
+
+- O carregador do Boss agora interpreta `spritesheet-frame` como spritesheet, permitindo selecionar o quadro 0 da folha de caminhada em vez de desenhar a folha inteira como uma imagem única.
+- Preservados o asset original, as animações direcionais de corrida/combate/morte e os parâmetros do encontro.
+
 ## 2.41.2 — remover a carta do Vigia do Bestiário
 
 - O Vigia do Pântano deixa de integrar a galeria de Bosses: definições sem `bestiary.cardAsset` são omitidas do catálogo do Bestiário.

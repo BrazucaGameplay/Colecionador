@@ -1,3 +1,8 @@
+## 2.41.3 — corrigir a folha de repouso do Gigante de Gelo Ancião (16/12/2026)
+
+- Corrigido o carregamento do estado `spritesheet-frame`: o asset de repouso é carregado com dimensões de quadro 256 × 256 e exibe somente o quadro selecionado, sem renderizar os oito quadros lado a lado.
+- Mantidos o asset original e os estados de corrida, combate e morte.
+
 ## 2.41.2 — remover a carta do Vigia do Bestiário (16/12/2026)
 
 - O catálogo de Bosses do Bestiário agora inclui somente definições com `bestiary.cardAsset`; o Vigia do Pântano permanece jogável, mas não aparece na galeria.

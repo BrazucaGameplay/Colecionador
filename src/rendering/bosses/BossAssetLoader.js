@@ -8,7 +8,7 @@ export function queueBossAssets(loader, definitions = { 'sentinela-caido': SENTI
       if (!config) continue;
       for (const asset of Object.values(definition.assets?.[state] || {})) {
         if (!asset?.key || !asset.path || queued.has(asset.key)) continue;
-        if (config.kind === 'spritesheet') {
+        if (config.kind === 'spritesheet' || config.kind === 'spritesheet-frame') {
           loader.spritesheet(asset.key, BASE + asset.path, {
             frameWidth: definition.animation.frameSize.width,
             frameHeight: definition.animation.frameSize.height
