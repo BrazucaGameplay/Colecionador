@@ -1,3 +1,8 @@
+## 2.40.15 — separar crescimento de EXP do jogador e dos monstros (16/12/2026)
+
+- Experiência necessária por nível do jogador cresce 3% por nível (1,03); recompensas de monstros e Bosses crescem 2% por nível (1,02).
+- Save schema 5 converte a EXP acumulada dos saves schema 4 para a nova curva do jogador, preservando o percentual da barra, o nível, pontos, atributos e demais dados. A migração sequencial mantém o backup anterior.
+
 ## 2.40.14 — corrigir atribuição durante migração do save (16/12/2026)
 
 - Corrigida a variável de trabalho da migração para permitir a substituição do objeto retornado por cada etapa sequencial, preservando o fluxo do schema 3 para 4.

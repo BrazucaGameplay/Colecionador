@@ -1,3 +1,8 @@
+## 2.40.15 — curvas independentes de experiência
+
+- A experiência necessária para o jogador subir de nível cresce 3% por nível (1,03); as recompensas de monstros e Bosses crescem 2% por nível (1,02).
+- Saves schema 4 migram para schema 5 ajustando somente a EXP acumulada para manter o percentual atual da barra na nova curva. Nível, pontos, atributos e demais dados permanecem preservados; SaveManager mantém o backup anterior.
+
 ## 2.40.14 — corrigir execução sequencial da migração de experiência
 
 - A variável de save usada pelo migrador agora permite receber o objeto retornado por cada etapa da cadeia de migrações.
