@@ -1,3 +1,8 @@
+## 2.41.17 — aproximar a loja da borda superior da Ilha-Base (16/12/2026)
+
+- Ajustada a posição da loja de (1320, 720) para (1320, 620), aproximando a construção da muralha superior.
+- Preservados asset, escala, colisão e demais elementos da Ilha-Base.
+
 ## 2.41.16 — integrar nova loja na Ilha-Base (16/12/2026)
 
 - Integrado o asset `loja_fantasia_356px_q90.webp` (356 × 315, WebP com alfa) ao carregamento da Ilha-Base.

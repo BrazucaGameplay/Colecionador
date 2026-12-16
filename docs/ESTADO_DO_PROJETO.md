@@ -1,3 +1,8 @@
+## 2.41.17 — aproximar a loja da borda superior da Ilha-Base
+
+- Loja deslocada para fora, em direção à muralha superior, com âncora inferior central em (1320, 620).
+- Mantidas escala visual, arte original, colisão, baú, jaula, terreno e área caminhável.
+
 ## 2.41.16 — integrar nova loja na Ilha-Base
 
 - Registrada a loja WebP enviada em `public/assets/world/islands/Island_base/loja_fantasia_356px_q90.webp` (356 × 315, com alfa).
