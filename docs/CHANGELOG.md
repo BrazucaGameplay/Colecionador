@@ -1,3 +1,7 @@
+## 2.39.114 — corrigir fechamento da visualização de passivas (16/12/2026)
+
+- Corrigido o fechamento excedente introduzido ao restaurar a visualização individual das passivas, que impedia a compilação da interface.
+
 ## 2.39.113 — restaurar detalhes das cartas e corrigir toque no Perfil (15/12/2026)
 
 - Restaurado o botão DETALHES em cada carta equipada; a visualização individual das passivas convive com o resumo agregado.

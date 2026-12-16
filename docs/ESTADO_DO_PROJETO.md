@@ -1,3 +1,7 @@
+## 2.39.114 — correção de sintaxe da interface
+
+- Corrigido o fechamento de bloco excedente em `HtmlPanel.js`, necessário para compilar a interface do Perfil.
+
 ## 2.39.113 — detalhes individuais e toque no Perfil
 
 - O equipamento do Perfil mantém o resumo agregado como visão inicial e oferece DETALHES em cada carta para consultar seus efeitos passivos individuais, escalados por qualidade e intimidade.

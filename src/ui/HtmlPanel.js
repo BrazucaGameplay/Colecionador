@@ -1199,8 +1199,6 @@ export default class HtmlPanel {
     this.waifuEquipDetails.hidden = false;
   }
 
-  }
-
   renderWaifuPassiveDetails(equipped, selectedIndex) {
     const formatNumber = value => {
       const number = Number(value);
