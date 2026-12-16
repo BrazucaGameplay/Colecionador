@@ -1,4 +1,6 @@
-export const CURRENT_SAVE_SCHEMA_VERSION = 3;
+import { convertLegacyExperience } from '../progression/ExperienceCurve.js';
+
+export const CURRENT_SAVE_SCHEMA_VERSION = 4;
 
 const migrations = {
   0(data) {
@@ -20,6 +22,15 @@ const migrations = {
   },
   2() {
     return { data: { schemaVersion: 3 }, changed: true };
+  },
+  3(data) {
+    const player = data.player;
+    if (player && typeof player === 'object') {
+      const level = Math.max(1, Math.floor(Number(player.level) || 1));
+      player.experience = convertLegacyExperience(player.experience, level);
+    }
+    data.schemaVersion = 4;
+    return { data, changed: true };
   }
 };
 
@@ -38,9 +49,9 @@ export function migrateSaveData(saved) {
     const migrate = migrations[currentVersion];
     if (!migrate) return { data, changed: false, supported: false, version: currentVersion };
     const result = migrate(data);
+    data = result.data;
     changed = changed || result.changed;
     currentVersion += 1;
-    if (currentVersion === 3) return { data: { schemaVersion: 3 }, changed: true, supported: true, version: 3 };
   }
   return { data, changed, supported: true, version: CURRENT_SAVE_SCHEMA_VERSION };
 }

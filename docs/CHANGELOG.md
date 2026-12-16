@@ -1,3 +1,8 @@
+## 2.40.13 — reduzir a escala numérica da experiência sem alterar o ritmo de progressão (16/12/2026)
+
+- Curva compartilhada de experiência alterada de multiplicador 2 para 1,02 por nível, aplicada igualmente à experiência necessária e às recompensas de monstros/Bosses; a proporção de recompensas por nível permanece igual.
+- Save schema 4 converte a experiência acumulada dos saves schema 3 para a nova escala, preservando nível e percentual de progresso. A migração permanece centralizada no SaveManager e usa o backup existente.
+
 ## 2.40.12 — alinhar validador à nova área oceânica da Ilha Glacial (16/12/2026)
 
 - Atualizada a validação da Ilha Glacial para o mundo 6000 × 10800, centro Y=5400 e 2400 unidades de oceano abaixo do terreno.

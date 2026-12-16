@@ -1,3 +1,8 @@
+## 2.40.13 — escala compacta de experiência
+
+- Progressão do jogador e recompensas de monstros/Bosses usam o mesmo multiplicador de crescimento 1,02 por nível, preservando a proporção de experiência recebida em relação à exigida.
+- Saves schema 3 migram para schema 4 convertendo somente a experiência acumulada conforme o nível atual; nível, pontos, atributos e demais dados são preservados. SaveManager mantém o backup anterior antes de persistir a migração.
+
 ## 2.40.12 — validador da Ilha Glacial
 
 - Validação de assets atualizada para reconhecer o mundo 6000 × 10800, o centro Y=5400 e a faixa inferior de oceano de 2400 unidades.

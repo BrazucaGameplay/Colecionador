@@ -1,3 +1,5 @@
+import { getExperienceMultiplier } from '../progression/ExperienceCurve.js';
+
 const SCALING_STATS = new Set(['attack', 'defense', 'maxHealth']);
 const toLevel = (value, fallback = 1) => {
   const parsed = Number(value);
@@ -53,7 +55,7 @@ export default class MonsterLevelResolver {
     const experienceLevel = Math.min(level, safePlayerLevel);
     return Object.freeze({
       level, baseLevel, statMultiplier: 1 + Math.max(0, level - 1) * this.statGrowthPerLevel,
-      stats, experience: Math.floor(baseExperience * Math.pow(2, experienceLevel - 1))
+      stats, experience: Math.floor(baseExperience * getExperienceMultiplier(experienceLevel))
     });
   }
 }
