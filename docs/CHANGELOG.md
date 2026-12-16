@@ -1,3 +1,8 @@
+## 2.40.19 — desacelerar a animação de repouso do Vigia do Pântano (16/12/2026)
+
+- Reduzida a taxa declarada da spritesheet de repouso de 8 para 2 quadros por segundo (3 quadros por segundo após o multiplicador global de animação).
+- Mantidos os oito quadros, a repetição contínua, a imagem estática de combate e todos os parâmetros do Boss.
+
 ## 2.40.18 — substituir o Guardião pelo Vigia do Pântano (16/12/2026)
 
 - O Boss da Ilha 3 passa a ser o Vigia do Pântano, estacionário e sem ataque/habilidade ativa nesta etapa; o raio laser fica para implementação posterior.

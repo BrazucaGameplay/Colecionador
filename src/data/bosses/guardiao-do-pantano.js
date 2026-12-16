@@ -27,7 +27,7 @@ export const VIGIA_DO_PANTANO_BOSS = Object.freeze({
     directions: 1, directionNames: Object.freeze(['south']),
     frameSize: Object.freeze({ width: 128, height: 128 }),
     states: Object.freeze({
-      idle: Object.freeze({ kind: 'spritesheet', directional: false, frames: 8, frameRate: 8, repeat: -1 }),
+      idle: Object.freeze({ kind: 'spritesheet', directional: false, frames: 8, frameRate: 2, repeat: -1 }),
       combat: Object.freeze({ kind: 'static-image', directional: false, frames: 1 })
     })
   }),

@@ -1,3 +1,8 @@
+## 2.40.19 — velocidade da animação do Vigia ajustada
+
+- Repouso: taxa declarada reduzida de 8 para 2 quadros por segundo; com o multiplicador global, a reprodução efetiva fica em 3 quadros por segundo.
+- Preservados sprites, número de quadros, loop, pose de combate e comportamento estacionário.
+
 ## 2.40.18 — Vigia do Pântano integrado
 
 - O Boss da Ilha 3 agora é o Vigia do Pântano, imóvel; sem ataque básico ou habilidade ativa até a implementação posterior do raio laser.
