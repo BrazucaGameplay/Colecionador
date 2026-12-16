@@ -1,3 +1,9 @@
+## 2.40.11 — enquadramento inicial dos mapas e Ilha Glacial
+
+- A câmera inicial usa o tamanho lógico real do canvas e atualiza os limites do oceano antes do primeiro enquadramento.
+- Ilha Glacial: mundo de 6000 × 10800; terreno permanece em Y=2400 com 6000 × 6000; centro do mundo e da ilha alinhados em Y=5400, com faixa oceânica inferior de 2400 unidades.
+- Mantidos os posicionamentos de estruturas, portal, spawn e posições salvas do jogador.
+
 ## 2.40.10 — organização visual dos painéis de waifus
 
 - Perfil e Jaula continuam usando a rota compartilhada de detalhes, com identidade e efeitos BASE/ATUAL organizados em linhas legíveis.

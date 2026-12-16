@@ -3,11 +3,11 @@ import { ISLAND_04_LAYOUT } from '../../map-layout/island-04.js';
 export const ISLAND_04_CONFIG = Object.freeze({
   id: 'island-04',
   name: 'Ilha Glacial',
-  world: Object.freeze({ width: 6000, height: 8400 }),
-  shape: Object.freeze({ centerX: 3000, centerY: 4200, coreRadius: 2051, baseRadius: 2889, inset: 47 }),
+  world: Object.freeze({ width: 6000, height: 10800 }),
+  shape: Object.freeze({ centerX: 3000, centerY: 5400, coreRadius: 2051, baseRadius: 2889, inset: 47 }),
   oceanBounds: Object.freeze({ margin: 240, panBufferFactor: 1.02, minZoom: 0.18 }),
   terrainPlacement: Object.freeze({ x: 0, y: 2400, width: 6000, height: 6000 }),
-  assetVersion: '20261214-island-04-v22-dungeon-transfer',
+  assetVersion: '20261216-island-04-v23-centered-ocean',
   assets: Object.freeze({
     terrain: Object.freeze({
       key: 'island-04-terrain',
@@ -39,8 +39,8 @@ export const ISLAND_04_CONFIG = Object.freeze({
   validatedTreeIds: Object.freeze([]),
   treeTextureKeys: Object.freeze([]),
   spawnZones: Object.freeze([
-    Object.freeze({ id: 'ice-golem-island-wide', speciesId: 'ice-golem', baseLevel: 35, minLevel: 35, x: 3000, y: 4200, radius: 2700, maxAlive: 40, minPlayerDistance: 0, collisionRadius: 28, respawnMs: 15000, retryMs: 2500, spawnIntervalMs: 1000, enabled: true }),
-    Object.freeze({ id: 'lobo-invernal-island-wide', speciesId: 'lobo-invernal', baseLevel: 35, minLevel: 35, x: 3000, y: 4200, radius: 2700, maxAlive: 30, minPlayerDistance: 0, collisionRadius: 20, respawnMs: 1000, retryMs: 1000, spawnIntervalMs: 1000, enabled: true })
+    Object.freeze({ id: 'ice-golem-island-wide', speciesId: 'ice-golem', baseLevel: 35, minLevel: 35, x: 3000, y: 5400, radius: 2700, maxAlive: 40, minPlayerDistance: 0, collisionRadius: 28, respawnMs: 15000, retryMs: 2500, spawnIntervalMs: 1000, enabled: true }),
+    Object.freeze({ id: 'lobo-invernal-island-wide', speciesId: 'lobo-invernal', baseLevel: 35, minLevel: 35, x: 3000, y: 5400, radius: 2700, maxAlive: 30, minPlayerDistance: 0, collisionRadius: 20, respawnMs: 1000, retryMs: 1000, spawnIntervalMs: 1000, enabled: true })
   ]),
   spawn: Object.freeze({ x: 3000, y: 5400 }),
   interactions: Object.freeze({

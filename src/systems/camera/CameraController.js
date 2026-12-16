@@ -1,4 +1,4 @@
-import { getRenderPixelRatio, toRenderPixels } from '../../core/rendering/CanvasResolutionController.js';
+import { getCanvasLogicalSize, getRenderPixelRatio, toRenderPixels } from '../../core/rendering/CanvasResolutionController.js';
 
 const CAMERA_ZOOM = Object.freeze({ min: 0.18, max: 0.6, default: 0.18 });
 const CAMERA_FOLLOW_LERP = 0.06;
@@ -27,7 +27,9 @@ export default class CameraController {
     this.target = target;
     this.pixelRatio = getRenderPixelRatio();
     this.camera = scene.cameras.main;
-    this.applyRenderViewport(this.camera, scene.scale.width, scene.scale.height);
+    const logicalSize = getCanvasLogicalSize(scene.game);
+    this.applyRenderViewport(this.camera, logicalSize.width, logicalSize.height);
+    scene.worldBootstrap?.updateOceanBounds(logicalSize.width, logicalSize.height);
     this.camera.roundPixels = false;
     this.camera.setZoom(CAMERA_ZOOM.default * this.pixelRatio);
     this.followPlayer();
@@ -129,7 +131,8 @@ export default class CameraController {
   createHudCamera(excludedLayer) {
     if (!this.camera || this.uiCamera) throw new Error('Câmera principal ausente ou HUD já criada.');
     const scene = this.scene;
-    this.uiCamera = scene.cameras.add(0, 0, toRenderPixels(scene.scale.width), toRenderPixels(scene.scale.height), false);
+    const logicalSize = getCanvasLogicalSize(scene.game);
+    this.uiCamera = scene.cameras.add(0, 0, toRenderPixels(logicalSize.width), toRenderPixels(logicalSize.height), false);
     this.uiCamera.setOrigin(0, 0).setZoom(this.pixelRatio).setScroll(0, 0);
     this.uiCamera.roundPixels = true;
     this.camera.ignore(excludedLayer);
@@ -140,8 +143,9 @@ export default class CameraController {
   resize({ width, height, pixelRatio } = {}) {
     if (!this.camera || !this.scene) return;
     const scene = this.scene;
-    const nextWidth = Number(width) > 0 ? Number(width) : scene.scale.width;
-    const nextHeight = Number(height) > 0 ? Number(height) : scene.scale.height;
+    const logicalSize = getCanvasLogicalSize(scene.game);
+    const nextWidth = Number(width) > 0 ? Number(width) : logicalSize.width;
+    const nextHeight = Number(height) > 0 ? Number(height) : logicalSize.height;
     const nextRatio = Number(pixelRatio) > 0 ? Number(pixelRatio) : getRenderPixelRatio();
     const centerX = this.inputCamera.scrollX + this.inputCamera.width / 2;
     const centerY = this.inputCamera.scrollY + this.inputCamera.height / 2;

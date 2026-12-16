@@ -1,3 +1,9 @@
+## 2.40.11 — corrigir enquadramento inicial dos mapas e centralizar a Ilha Glacial (16/12/2026)
+
+- A câmera inicial passa a usar as dimensões reais do canvas e recalcula os limites do oceano antes do primeiro enquadramento, evitando áreas sem fundo ao entrar no mapa ou atualizar a página.
+- A Ilha Glacial passa a ter 2400 unidades de oceano abaixo e acima do terreno, com o centro geométrico alinhado ao centro do mundo.
+- Mantidos terreno, estruturas, portal, spawn e posições persistidas da ilha.
+
 ## 2.40.10 — organizar painéis de detalhes das waifus (16/12/2026)
 
 - Painel compartilhado de Perfil e Jaula: identidade, qualidade, intimidade e seções de habilidade com hierarquia visual própria.
