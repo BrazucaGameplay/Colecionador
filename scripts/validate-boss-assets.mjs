@@ -83,12 +83,6 @@ async function validateGuardianAssets(guardian, label, frames, { requireCard = f
   if (!frames.length) throw new Error('A habilidade do ' + label + ' precisa referenciar ao menos um quadro.');
 }
 async function validateStationaryBossAssets(boss, label) {
-  const cardPath = base + boss.bestiary.cardAsset;
-  const card = await readFile(cardPath);
-  if (card.toString('ascii', 0, 4) !== 'RIFF' || card.toString('ascii', 8, 12) !== 'WEBP') {
-    throw new Error('Carta do ' + label + ' precisa ser um WebP válido: ' + cardPath);
-  }
-  if (card.length > 1024 * 1024) throw new Error('Carta do ' + label + ' excede 1 MiB: ' + cardPath);
   const idlePath = base + boss.assets.idle.south.path;
   const idle = webpInfo(await readFile(idlePath), idlePath);
   if (idle.width !== 512 || idle.height !== 256 || boss.animation.frameSize.width !== 128 ||

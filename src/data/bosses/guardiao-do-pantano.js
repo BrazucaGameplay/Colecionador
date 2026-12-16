@@ -16,7 +16,7 @@ export const VIGIA_DO_PANTANO_BOSS = Object.freeze({
   bestiary: Object.freeze({
     name: 'Vigia do Pântano',
     description: 'O Vigia do Pântano permanece imóvel em seu posto, observando os invasores que se aproximam.',
-    cardAsset: 'assets/cards/bosses/guardião_do_pantano.webp'
+    cardAsset: null
   }),
   stats, experience: 10000, collision: Object.freeze({ radius: 24 }), deathDurationMs: 650,
   behavior: Object.freeze({ kind: 'stationary' }),

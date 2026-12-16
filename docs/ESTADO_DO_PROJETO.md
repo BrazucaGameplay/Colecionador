@@ -1,3 +1,9 @@
+## 2.41.2 — remover a carta do Vigia do Bestiário
+
+- O Vigia do Pântano deixa de integrar a galeria de Bosses: definições sem `bestiary.cardAsset` são omitidas do catálogo do Bestiário.
+- Removidas do repositório as cartas antigas do Guardião/Vigia do Pântano; o validador de Bosses não exige carta para esse Boss.
+- Preservados o Boss jogável, seus sprites de repouso e combate, atributos, laser, encontro, ID legado e dados salvos.
+
 ## 2.41.1 — terceira ilha nomeada como Pântano dos Olhos
 
 - O catálogo e a configuração da Ilha 3 exibem Pântano dos Olhos, com descrição alinhada ao terreno pantanoso, às ruínas e à vegetação monstruosa.

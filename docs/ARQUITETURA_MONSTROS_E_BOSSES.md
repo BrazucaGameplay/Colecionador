@@ -213,7 +213,7 @@ Exemplos são contratos, não conteúdo jogável. Zeros/nulls não são valores 
 - Combate, alcance e cooldown cobertos por testes de comportamento.
 - Entidades inativas não executam IA individual.
 - Spawn, morte, remoção e respawn não deixam recursos órfãos.
-- Bestiário apresenta uma carta por definição e mantém descoberta após reiniciar.
+- Bestiário apresenta uma carta por definição que possua `bestiary.cardAsset` e mantém descoberta após reiniciar; Bosses sem carta são omitidos da galeria.
 - Build e testes de carga validam o pacote final.
 
 ## 10. Estado real na versão 2.35.96

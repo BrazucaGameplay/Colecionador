@@ -1,3 +1,9 @@
+## 2.41.2 — remover a carta do Vigia do Bestiário (16/12/2026)
+
+- O catálogo de Bosses do Bestiário agora inclui somente definições com `bestiary.cardAsset`; o Vigia do Pântano permanece jogável, mas não aparece na galeria.
+- Excluídas as cartas antigas do Guardião/Vigia do Pântano da pasta de cartas dos Bosses.
+- Removida a exigência de carta no validador do Boss estacionário; sprites, laser, atributos e encontro foram preservados.
+
 ## 2.41.1 — renomear a terceira ilha para Pântano dos Olhos (16/12/2026)
 
 - Substituído o nome provisório Nova Ilha por Pântano dos Olhos no catálogo e na configuração da ilha 3.
