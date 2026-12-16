@@ -38,7 +38,7 @@ export function migrateSaveData(saved) {
   if (!saved || typeof saved !== 'object' || Array.isArray(saved)) {
     throw new TypeError('O save precisa ser um objeto.');
   }
-  const data = JSON.parse(JSON.stringify(saved));
+  let data = JSON.parse(JSON.stringify(saved));
   const version = data.schemaVersion === undefined ? 0 : data.schemaVersion;
   if (!Number.isInteger(version) || version < 0 || version > CURRENT_SAVE_SCHEMA_VERSION) {
     return { data, changed: false, supported: false, version };

@@ -1,3 +1,7 @@
+## 2.40.14 — corrigir atribuição durante migração do save (16/12/2026)
+
+- Corrigida a variável de trabalho da migração para permitir a substituição do objeto retornado por cada etapa sequencial, preservando o fluxo do schema 3 para 4.
+
 ## 2.40.13 — reduzir a escala numérica da experiência sem alterar o ritmo de progressão (16/12/2026)
 
 - Curva compartilhada de experiência alterada de multiplicador 2 para 1,02 por nível, aplicada igualmente à experiência necessária e às recompensas de monstros/Bosses; a proporção de recompensas por nível permanece igual.

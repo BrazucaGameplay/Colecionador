@@ -1,3 +1,7 @@
+## 2.40.14 — corrigir execução sequencial da migração de experiência
+
+- A variável de save usada pelo migrador agora permite receber o objeto retornado por cada etapa da cadeia de migrações.
+
 ## 2.40.13 — escala compacta de experiência
 
 - Progressão do jogador e recompensas de monstros/Bosses usam o mesmo multiplicador de crescimento 1,02 por nível, preservando a proporção de experiência recebida em relação à exigida.
