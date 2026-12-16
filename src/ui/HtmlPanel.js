@@ -493,22 +493,9 @@ export default class HtmlPanel {
       const number = Number(value) || 0;
       return (number > 0 ? '+' : '') + formatNumber(number);
     };
-    const statLabels = {
-      attack: 'Ataque', defense: 'Defesa', penetration: 'Penetração',
-      attackSpeed: 'Velocidade de ataque', movementSpeed: 'Velocidade de movimento',
-      maxHealth: 'Vida máxima', maxEnergy: 'Energia máxima',
-      healthRegen: 'Regeneração de vida', energyRegen: 'Regeneração de energia'
-    };
-    const appendSkill = ({ name, description, statLabel, base, bonus, unit = '', valueText }) => {
+    const appendSkill = ({ name }) => {
       const item = element('section', 'html-game-ui__house-action-skill');
       item.append(element('h4', 'html-game-ui__house-action-skill-name', name || 'Habilidade'));
-      if (valueText !== undefined || statLabel) {
-        const value = element('p', 'html-game-ui__house-action-skill-value');
-        value.textContent = (statLabel ? statLabel + ': ' : '') +
-          (valueText !== undefined ? String(valueText) : String(base) + unit +
-            (bonus !== undefined && Number(bonus) !== 0 ? ' +' + String(bonus) + unit : ''));
-        item.append(value);
-      }
       skills.append(item);
       return item;
     };
@@ -525,90 +512,66 @@ export default class HtmlPanel {
       const currentValues = buildActiveAbilityDescription(scaledAbility);
       if (currentValues) activeSkill.append(element('div', 'html-game-ui__house-action-skill-meta', currentValues));
     }
-    const describePassiveDescriptor = descriptor => {
-      if (descriptor.type === 'damage-modifier' && Number.isFinite(descriptor.value)) {
-        const scaled = getIntimacyEffectValue(descriptor, qualityId, intimacy.level);
-        const value = scaled?.total ?? descriptor.value;
-        const unit = descriptor.mode === 'percent' ? '%' : '';
-        const condition = descriptor.condition?.targetHasStatus === 'hecathria-ruin'
-          ? ' contra inimigos afetados pelo Decreto da Ruína'
-          : descriptor.condition?.sourceSpeciesIds?.length ? ' contra criaturas de gelo' : '';
-        const label = descriptor.direction === 'incoming' || descriptor.value < 0
-          ? 'Redução de dano recebido' : 'Modificador de dano';
-        return label + condition + ': ' + formatSigned(value) + unit;
-      }
-      if (descriptor.type === 'gain-energy') {
-        if (Number.isFinite(descriptor.amount)) {
-          const scaled = getIntimacyEffectValue(descriptor, qualityId, intimacy.level);
-          return '+' + formatNumber(scaled?.total ?? descriptor.amount) + ' de energia por ativação';
-        }
-        if (Number.isFinite(descriptor.ratioOfDamage)) {
-          const cap = Number.isFinite(descriptor.maxPerHit) ? ' · máximo de ' + formatNumber(descriptor.maxPerHit) + ' por golpe' : '';
-          return formatNumber(descriptor.ratioOfDamage * 100) + '% do dano convertido em energia' + cap;
-        }
-      }
-      if (descriptor.type === 'apply-status') {
-        const status = String(descriptor.status || 'efeito').replaceAll('-', ' ');
-        const target = descriptor.target === 'self' ? 'na protagonista' :
-          descriptor.target === 'area' ? 'na área' : 'no alvo';
-        const scaled = scaleIntimacyEffect(descriptor, qualityId, intimacy.level);
-        const duration = Number.isFinite(scaled.durationMs)
-          ? ' por ' + formatNumber(scaled.durationMs / 1000) + ' s' : '';
-        return 'Aplica ' + status + ' ' + target + duration;
-      }
-      return null;
+    const appendEffectValues = (item, baseValue, currentValue) => {
+      const baseLines = String(baseValue || '').split(' | ').filter(Boolean);
+      const currentLines = String(currentValue || '').split(' | ').filter(line => line && !baseLines.includes(line));
+      const appendRow = (label, lines, variant) => {
+        if (!lines.length) return;
+        const row = element('div', 'html-game-ui__house-action-skill-value html-game-ui__house-action-skill-' + variant);
+        row.append(element('span', 'html-game-ui__house-action-skill-value-label', label));
+        const values = element('div', 'html-game-ui__house-action-skill-value-lines');
+        for (const line of lines) values.append(element('span', 'html-game-ui__house-action-skill-value-line', line));
+        row.append(values);
+        item.append(row);
+      };
+      appendRow('BASE', baseLines, 'plus');
+      appendRow('ATUAL', currentLines, 'bonus');
     };
+    const scalePassive = passive => {
+      const scaled = { ...passive };
+      if (passive.effect) {
+        scaled.effect = scaleIntimacyEffect({ ...passive.effect, type: 'modify-stat' }, qualityId, intimacy.level);
+      }
+      if (Array.isArray(passive.effects)) {
+        scaled.effects = scaleAbilityEffects(passive.effects, qualityId, intimacy.level);
+      }
+      if (Array.isArray(passive.modifiers)) {
+        scaled.modifiers = scaleAbilityEffects(passive.modifiers, qualityId, intimacy.level);
+      }
+      if (passive.combatEffect) {
+        const combat = { ...passive.combatEffect };
+        if (combat.type === 'damage-to-energy') {
+          const gain = scaled.effects?.find(effect => effect.type === 'gain-energy');
+          if (Number.isFinite(gain?.amount)) combat.amount = gain.amount;
+        } else if (combat.type === 'damage-vs-marked') {
+          const modifier = scaled.modifiers?.find(effect => effect.type === 'damage-modifier');
+          if (Number.isFinite(modifier?.value)) combat.bonus = modifier.value;
+        } else if (combat.type === 'damage-per-kill') {
+          const modifier = scaled.modifiers?.find(effect => effect.type === 'damage-modifier' && effect.perStack);
+          const duration = scaled.effects?.find(effect => effect.type === 'apply-status');
+          if (Number.isFinite(modifier?.value)) combat.bonusPerStack = modifier.value;
+          if (Number.isFinite(duration?.durationMs)) combat.durationMs = duration.durationMs;
+        }
+        scaled.combatEffect = combat;
+      }
+      return scaled;
+    };
+    if (definition?.activeAbility) {
+      const ability = definition.activeAbility;
+      const scaledAbility = scaleLegacyAbilityValues(ability, qualityId, intimacy.level);
+      if (Array.isArray(ability.effects)) {
+        scaledAbility.effects = scaleAbilityEffects(ability.effects, qualityId, intimacy.level);
+      }
+      const activeSkill = appendSkill({ name: ability.name });
+      appendEffectValues(activeSkill, buildActiveAbilityDescription(ability), buildActiveAbilityDescription(scaledAbility));
+    }
     const passiveAbilities = definition?.passiveAbilities || [];
     if (passiveAbilities.length) {
       skills.append(element('h3', 'html-game-ui__house-action-group-title html-game-ui__house-action-group-title--passive', 'HABILIDADES PASSIVAS'));
     }
     for (const passive of passiveAbilities) {
-      if (passive.combatEffect) {
-        const combat = passive.combatEffect;
-        const item = appendSkill({ name: passive.name });
-        let summary = passive.statusSummary || 'Efeito passivo configurado';
-        if (combat.type === 'damage-to-energy') {
-          const scaled = getIntimacyEffectValue({ type: 'gain-energy', amount: combat.amount }, qualityId, intimacy.level);
-          summary = '+' + formatNumber(scaled?.total ?? combat.amount) + ' de energia por golpe recebido';
-        } else if (combat.type === 'damage-vs-marked') {
-          const scaled = getIntimacyEffectValue({ type: 'damage-modifier', mode: 'flat', value: combat.bonus }, qualityId, intimacy.level);
-          summary = 'Dano adicional contra inimigos marcados: +' + formatNumber(scaled?.total ?? combat.bonus);
-        } else if (combat.type === 'damage-per-kill') {
-          const scaled = getIntimacyEffectValue({ type: 'damage-modifier', mode: 'flat', value: combat.bonusPerStack }, qualityId, intimacy.level);
-          const perStack = scaled?.total ?? combat.bonusPerStack;
-          const maximum = perStack * Math.max(1, Number(combat.maxStacks) || 1);
-          summary = 'Dano por eliminação: +' + formatNumber(perStack) +
-            ' · máximo: +' + formatNumber(maximum) +
-            ' · duração: ' + formatNumber((Number(combat.durationMs) || 0) / 1000) + ' s';
-        }
-        item.append(element('div', 'html-game-ui__house-action-skill-meta', summary));
-        continue;
-      }
-      const descriptors = [
-        ...(Array.isArray(passive.effects) ? passive.effects : []),
-        ...(Array.isArray(passive.modifiers) ? passive.modifiers : [])
-      ];
-      if (descriptors.length) {
-        const item = appendSkill({ name: passive.name });
-        const summaries = descriptors.map(describePassiveDescriptor).filter(Boolean);
-        item.append(element('div', 'html-game-ui__house-action-skill-meta',
-          summaries.join(' · ') || passive.statusSummary || 'Efeito passivo configurado'));
-        continue;
-      }
-      const effect = passive.effect;
-      if (effect?.stat && Number.isFinite(effect.value)) {
-        const scaled = getIntimacyEffectValue({ ...effect, type: 'modify-stat' }, qualityId, intimacy.level);
-        const unit = effect.mode === 'percent' ? '%' : '';
-        appendSkill({
-          name: passive.name,
-          statLabel: passive.valueDescription || statLabels[effect.stat] || effect.stat,
-          valueText: formatSigned(scaled?.total ?? effect.value) + unit
-        });
-        continue;
-      }
-      appendSkill({ name: passive.name });
-      const fallback = passive.statusSummary;
-      if (fallback) skills.lastChild.append(element('div', 'html-game-ui__house-action-skill-meta', fallback));
+      const item = appendSkill({ name: passive.name });
+      appendEffectValues(item, buildPassiveAbilityDescription(passive), buildPassiveAbilityDescription(scalePassive(passive)));
     }
 
     if (!skills.childElementCount) skills.append(element('p', 'html-game-ui__house-action-empty', 'Nenhuma habilidade registrada.'));

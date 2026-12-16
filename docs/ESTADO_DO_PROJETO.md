@@ -1,3 +1,9 @@
+## 2.40.10 — organização visual dos painéis de waifus
+
+- Perfil e Jaula continuam usando a rota compartilhada de detalhes, com identidade e efeitos BASE/ATUAL organizados em linhas legíveis.
+- Casa mantém seu painel de ações próprio, com progresso de intimidade e controles exclusivos; efeitos são derivados dos dados estruturados e comparam BASE/ATUAL.
+- Melhorada a hierarquia tipográfica e o contraste dos valores, com ajustes para telas estreitas e baixas.
+
 ## 2.40.9 — descrições exclusivamente mecânicas
 
 - Catálogo de waifus sem textos narrativos ou campos textuais de descrição; permanecem nomes, efeitos, parâmetros e dados de progressão.

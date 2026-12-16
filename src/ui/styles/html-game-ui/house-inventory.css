@@ -831,3 +831,122 @@
 @media (max-height:700px) {
   .html-game-ui__panel--waifus .html-game-ui__house-action-skills { gap:7px; }
 }
+
+
+/* Detalhes compartilhados: hierarquia tipográfica e valores BASE/ATUAL separados. */
+.html-game-ui__panel--waifus .html-game-ui__house--card-details {
+  gap:clamp(9px,1.6vh,14px);
+}
+.html-game-ui__panel--waifus .html-game-ui__house--card-details .html-game-ui__house-heading {
+  flex:0 0 auto;
+  min-height:26px;
+  font-size:clamp(14px,3.4vw,18px);
+  letter-spacing:.1em;
+}
+.html-game-ui__panel--waifus .html-game-ui__house--card-details .html-game-ui__house-action-summary {
+  flex:1 1 auto;
+  align-items:flex-start;
+  gap:clamp(12px,3vw,18px);
+  overflow:hidden;
+}
+.html-game-ui__panel--waifus .html-game-ui__house--card-details .html-game-ui__house-action-card-cell {
+  flex:0 0 clamp(82px,23vw,104px);
+}
+.html-game-ui__panel--waifus .html-game-ui__house--card-details .html-game-ui__house-action-identity {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:3px 9px;
+  min-width:0;
+  padding-bottom:7px;
+  border-bottom:1px solid rgba(225,190,125,.32);
+}
+.html-game-ui__panel--waifus .html-game-ui__house--card-details .html-game-ui__house-action-name {
+  font-size:clamp(19px,4.6vw,24px);
+  line-height:1.1;
+}
+.html-game-ui__panel--waifus .html-game-ui__house--card-details .html-game-ui__house-action-quality {
+  font-size:clamp(11px,2.7vw,13px);
+}
+.html-game-ui__panel--waifus .html-game-ui__house--card-details .html-game-ui__house-action-level {
+  flex:0 0 100%;
+  color:#D8C49E;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:clamp(11px,2.5vw,13px);
+  font-weight:700;
+  letter-spacing:.08em;
+}
+.html-game-ui__panel--waifus .html-game-ui__house--card-details .html-game-ui__house-action-group-title {
+  margin:2px 0 0;
+  color:#D8B875;
+  font-family:"Almendra",Georgia,serif;
+  font-size:clamp(10px,2.35vw,12px);
+  font-weight:700;
+  letter-spacing:.13em;
+}
+.html-game-ui__panel--waifus .html-game-ui__house--card-details .html-game-ui__house-action-group-title--passive {
+  padding-top:8px;
+  border-top:1px solid rgba(225,190,125,.3);
+}
+.html-game-ui__panel--waifus .html-game-ui__house-action-skill-value {
+  display:grid;
+  grid-template-columns:42px minmax(0,1fr);
+  align-items:start;
+  gap:7px;
+  width:100%;
+  font-size:clamp(11px,2.55vw,13px);
+  line-height:1.35;
+  overflow-wrap:anywhere;
+}
+.html-game-ui__panel--waifus .html-game-ui__house-action-skill-value-label {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:19px;
+  padding:2px 4px;
+  border-left:2px solid currentColor;
+  color:#E7C987;
+  font-family:"Almendra",Georgia,serif;
+  font-size:clamp(9px,2.1vw,10px);
+  font-weight:700;
+  letter-spacing:.06em;
+  line-height:1.1;
+  box-sizing:border-box;
+}
+.html-game-ui__panel--waifus .html-game-ui__house-action-skill-plus .html-game-ui__house-action-skill-value-lines {
+  color:#E9D5AE;
+}
+.html-game-ui__panel--waifus .html-game-ui__house-action-skill-bonus .html-game-ui__house-action-skill-value-label {
+  color:#8EDFFF;
+}
+.html-game-ui__panel--waifus .html-game-ui__house-action-skill-value-lines {
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  min-width:0;
+  color:#E9D5AE;
+  font-size:clamp(12px,2.75vw,14px);
+  line-height:1.38;
+  overflow-wrap:anywhere;
+  font-variant-numeric:tabular-nums;
+}
+.html-game-ui__panel--waifus .html-game-ui__house-action-skill-bonus .html-game-ui__house-action-skill-value-lines {
+  color:#A9E8FF;
+}
+@media (max-width:420px) {
+  .html-game-ui__panel--waifus .html-game-ui__house--card-details .html-game-ui__house-action-card-cell {
+    flex-basis:clamp(76px,22vw,92px);
+  }
+  .html-game-ui__panel--waifus .html-game-ui__house-action-skill-value {
+    grid-template-columns:38px minmax(0,1fr);
+    gap:6px;
+  }
+}
+@media (max-height:700px) {
+  .html-game-ui__panel--waifus .html-game-ui__house--card-details {
+    gap:7px;
+  }
+  .html-game-ui__panel--waifus .html-game-ui__house--card-details .html-game-ui__house-action-details {
+    gap:7px;
+  }
+}

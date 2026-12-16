@@ -1,3 +1,10 @@
+## 2.40.10 — organizar painéis de detalhes das waifus (16/12/2026)
+
+- Painel compartilhado de Perfil e Jaula: identidade, qualidade, intimidade e seções de habilidade com hierarquia visual própria.
+- Rótulos BASE/ATUAL separados dos valores; efeitos longos divididos em linhas e valores inalterados não repetidos.
+- Painel específico da Casa preserva progresso e ações próprias, mas passa a exibir os mesmos dados mecânicos estruturados sem fallbacks narrativos.
+- Ajustados contraste, tipografia, espaçamento e responsividade dos valores de habilidades.
+
 ## 2.40.9 — remover textos narrativos e padronizar efeitos das waifus (16/12/2026)
 
 - Removidos do catálogo os textos narrativos de personagens e habilidades, incluindo campos de flavor, descrições livres e resumos textuais redundantes.

@@ -50,18 +50,27 @@ function currentPassiveAbilityDescription(passive, qualityId, intimacyLevel) {
 function appendStatusValue(section, label, value, variant) {
   const row = element('div', 'html-game-ui__house-action-skill-value html-game-ui__house-action-skill-' + variant);
   row.setAttribute('aria-label', label + ': ' + value);
+  const lines = element('div', 'html-game-ui__house-action-skill-value-lines');
+  for (const line of String(value).split(' | ').filter(Boolean)) {
+    lines.append(element('span', 'html-game-ui__house-action-skill-value-line', line));
+  }
   row.append(
     element('span', 'html-game-ui__house-action-skill-value-label', label),
-    element('span', 'html-game-ui__house-action-skill-value-text', value)
+    lines
   );
   section.append(row);
+}
+
+function changedDescription(baseValue, currentValue) {
+  const baseLines = new Set(String(baseValue || '').split(' | ').filter(Boolean));
+  return String(currentValue || '').split(' | ').filter(line => line && !baseLines.has(line)).join(' | ');
 }
 
 /** Painel independente de detalhes, com a mesma composição de carta da Casa. */
 export default class WaifuCardDetailsPanel {
   constructor(container, card) {
     this.container = container;
-    this.root = element('div', 'html-game-ui__house');
+    this.root = element('div', 'html-game-ui__house html-game-ui__house--card-details');
     this.root.setAttribute('aria-label', 'Detalhes da carta ' + card.name);
     this.root.append(element('div', 'html-game-ui__house-heading', 'DETALHES DA CARTA'));
 
@@ -73,38 +82,40 @@ export default class WaifuCardDetailsPanel {
 
     const details = element('div', 'html-game-ui__house-action-details');
     const quality = getWaifuQuality(card.quality || 'D');
-    details.append(
-      element('div', 'html-game-ui__house-action-name', card.name || 'Waifu'),
-      element('div', 'html-game-ui__house-action-quality',
-        (quality?.name || 'Plebeia') + ' · Intimidade Nv. ' + (card.intimacyLevel || 1))
+    const identity = element('header', 'html-game-ui__house-action-identity');
+    identity.append(
+      element('h2', 'html-game-ui__house-action-name', card.name || 'Waifu'),
+      element('span', 'html-game-ui__house-action-quality html-game-ui__house-action-quality--' + (card.quality || 'D'),
+        '✦ ' + (quality?.name || 'Plebeia').toUpperCase()),
+      element('span', 'html-game-ui__house-action-level', 'INTIMIDADE · NV. ' + (card.intimacyLevel || 1))
     );
+    details.append(identity);
 
-    const addSection = (title, baseValue, currentValue = '', { status = false } = {}) => {
+    const addSection = (title, baseValue, currentValue = '') => {
       if (!baseValue && !currentValue) return;
       const section = element('section', 'html-game-ui__house-action-skill');
       section.append(element('div', 'html-game-ui__house-action-skill-name', title));
-      if (status) {
-        if (baseValue) appendStatusValue(section, 'BASE', baseValue, 'plus');
-        if (currentValue) appendStatusValue(section, 'ATUAL', currentValue, 'bonus');
-      } else {
-        if (baseValue) section.append(element('div', 'html-game-ui__house-action-skill-meta', baseValue));
-        if (currentValue) section.append(element('div', 'html-game-ui__house-action-skill-meta', currentValue));
-      }
+      if (baseValue) appendStatusValue(section, 'BASE', baseValue, 'plus');
+      const changed = changedDescription(baseValue, currentValue);
+      if (changed) appendStatusValue(section, 'ATUAL', changed, 'bonus');
       details.append(section);
     };
 
     if (card.activeAbility) {
+      details.append(element('div', 'html-game-ui__house-action-group-title', 'HABILIDADE ATIVA'));
       addSection(
         card.activeAbility.name || 'Habilidade ativa',
-        card.activeAbility.description || '',
-        currentActiveAbilityDescription(card.activeAbility, card.quality || 'D', card.intimacyLevel || 1),
-        { status: true }
+        card.activeAbility.description || buildActiveAbilityDescription(card.activeAbility),
+        currentActiveAbilityDescription(card.activeAbility, card.quality || 'D', card.intimacyLevel || 1)
       );
     }
 
+    if (card.passiveAbilities?.length) {
+      details.append(element('div', 'html-game-ui__house-action-group-title html-game-ui__house-action-group-title--passive', 'HABILIDADES PASSIVAS'));
+    }
     for (const passive of card.passiveAbilities || []) {
       const values = currentPassiveAbilityDescription(passive, card.quality || 'D', card.intimacyLevel || 1);
-      addSection(passive.name || 'Habilidade passiva', values.base, values.current, { status: true });
+      addSection(passive.name || 'Habilidade passiva', values.base, values.current);
     }
 
     if (card.skin) {
