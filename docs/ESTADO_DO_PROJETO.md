@@ -1,3 +1,10 @@
+## 2.40.5 — reorganizar painel de ações da Casa
+
+- Removidos os cartões visuais de qualidade e intimidade. A qualidade aparece como texto ornamental junto ao nome; a intimidade usa uma barra compacta.
+- Reorganizadas habilidade ativa e passivas em seções sem cartões, com descrição narrativa, efeitos e divisórias sutis. A descrição geral da waifu também aparece no painel.
+- Ações de substituir, retirar e consultar intimidade agrupadas no rodapé.
+- Nenhuma alteração no inventário compartilhado, nas instâncias, no cálculo dos efeitos ou na persistência.
+
 ## 2.40.4 — corrigir abertura do painel de ações da Casa
 
 - Corrigida a ordem de inicialização de `formatNumber()` em `renderHouseActions()`. A função era chamada para montar o progresso de intimidade antes de sua declaração, interrompendo a renderização do painel.

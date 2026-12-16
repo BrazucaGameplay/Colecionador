@@ -1,3 +1,9 @@
+## 2.40.5 — reorganizar painel de ações da Casa (16/12/2026)
+
+- Substituídos os cartões de qualidade/intimidade por identificação textual da qualidade e progresso compacto.
+- Habilidade ativa e passivas agora têm hierarquia própria, descrição narrativa visível e apresentação sem cartões; a descrição geral da waifu também é exibida.
+- Ações agrupadas no rodapé com áreas de toque consistentes; lógica de inventário e progressão preservada.
+
 ## 2.40.4 — corrigir painel da Casa (16/12/2026)
 
 - Corrigida a ordem de declaração de `formatNumber()` antes do primeiro uso na montagem do selo de intimidade. O erro de inicialização impedia a renderização do painel de ações.

@@ -458,34 +458,39 @@ export default class HtmlPanel {
       const number = Number(value);
       return Number.isFinite(number) ? String(Number(number.toFixed(2))) : '0';
     };
-    const qualityBadge = element('div', 'html-game-ui__house-quality-badge html-game-ui__house-quality-badge--' + qualityId);
-    qualityBadge.append(
-      element('span', 'html-game-ui__house-quality-label', 'QUALIDADE'),
-      element('strong', 'html-game-ui__house-quality-value', qualityNames[qualityId] || 'Plebeia')
+    const identity = element('header', 'html-game-ui__house-action-identity');
+    identity.append(
+      element('h2', 'html-game-ui__house-action-name', slot.card.name || definition?.name || 'Waifu'),
+      element('span', 'html-game-ui__house-action-quality html-game-ui__house-action-quality--' + qualityId,
+        '✦ ' + (qualityNames[qualityId] || 'Plebeia').toUpperCase())
     );
-    const intimacyBadge = element('div', 'html-game-ui__house-intimacy-badge');
-    const intimacyTop = element('div', 'html-game-ui__house-intimacy-top');
-    intimacyTop.append(
-      element('span', 'html-game-ui__house-intimacy-label', 'INTIMIDADE'),
-      element('strong', 'html-game-ui__house-intimacy-level', 'NV. ' + intimacy.level)
-    );
-    const intimacyTrack = element('div', 'html-game-ui__house-intimacy-track');
-    const intimacyFill = element('span', 'html-game-ui__house-intimacy-fill');
+    const progress = element('div', 'html-game-ui__house-action-progress');
+    const progressTop = element('div', 'html-game-ui__house-action-progress-top');
+    const intimacyLevel = Math.max(1, Number(intimacy.level) || 1);
     const intimacyRequired = Math.max(1, Number(intimacy.experienceToNextLevel) || 100);
     const intimacyExperience = Math.max(0, Number(intimacy.experience) || 0);
     const intimacyRatio = Math.max(0, Math.min(1, intimacyExperience / intimacyRequired));
-    intimacyFill.style.width = (intimacyRatio * 100) + '%';
-    intimacyTrack.setAttribute('role', 'progressbar');
-    intimacyTrack.setAttribute('aria-valuemin', '0');
-    intimacyTrack.setAttribute('aria-valuemax', String(intimacyRequired));
-    intimacyTrack.setAttribute('aria-valuenow', String(Math.min(intimacyExperience, intimacyRequired)));
-    intimacyTrack.setAttribute('aria-label', 'Progresso de intimidade');
-    intimacyTrack.append(intimacyFill);
-    intimacyBadge.append(intimacyTop, intimacyTrack,
-      element('span', 'html-game-ui__house-intimacy-exp', formatNumber(intimacyExperience) + ' / ' + formatNumber(intimacyRequired) + ' EXP'));
-    const intimacyRow = element('div', 'html-game-ui__house-action-intimacy');
-    intimacyRow.append(qualityBadge, intimacyBadge);
-    details.append(element('div', 'html-game-ui__house-action-name', slot.card.name || definition?.name || 'Waifu'), intimacyRow);
+    progressTop.append(
+      element('span', 'html-game-ui__house-action-progress-label', 'INTIMIDADE'),
+      element('strong', 'html-game-ui__house-action-progress-level', 'NV. ' + intimacyLevel)
+    );
+    const progressTrack = element('div', 'html-game-ui__house-action-progress-track');
+    const progressFill = element('span', 'html-game-ui__house-action-progress-fill');
+    progressFill.style.width = (intimacyRatio * 100) + '%';
+    progressTrack.setAttribute('role', 'progressbar');
+    progressTrack.setAttribute('aria-valuemin', '0');
+    progressTrack.setAttribute('aria-valuemax', String(intimacyRequired));
+    progressTrack.setAttribute('aria-valuenow', String(Math.min(intimacyExperience, intimacyRequired)));
+    progressTrack.setAttribute('aria-label', 'Progresso de intimidade');
+    progressTrack.append(progressFill);
+    progress.append(progressTop, progressTrack,
+      element('span', 'html-game-ui__house-action-progress-exp',
+        formatNumber(intimacyExperience) + ' / ' + formatNumber(intimacyRequired) + ' EXP'));
+    details.append(identity);
+    if (definition?.description) {
+      details.append(element('p', 'html-game-ui__house-action-biography', definition.description));
+    }
+    details.append(progress);
     const skills = element('div', 'html-game-ui__house-action-skills');
     const formatSigned = value => {
       const number = Number(value) || 0;
@@ -499,25 +504,20 @@ export default class HtmlPanel {
     };
     const appendSkill = ({ name, description, statLabel, base, bonus, unit = '', valueText }) => {
       const item = element('section', 'html-game-ui__house-action-skill');
-      item.append(element('div', 'html-game-ui__house-action-skill-name', name));
+      item.append(element('h4', 'html-game-ui__house-action-skill-name', name || 'Habilidade'));
+      if (description) item.append(element('p', 'html-game-ui__house-action-skill-description', description));
       if (valueText !== undefined || statLabel) {
-        const value = element('div', 'html-game-ui__house-action-skill-value');
-        value.append(element('span', 'html-game-ui__house-action-skill-label', statLabel ? statLabel + ': ' : ''));
-        if (valueText !== undefined) {
-          value.append(element('span', 'html-game-ui__house-action-skill-base', String(valueText)));
-        } else {
-          value.append(element('span', 'html-game-ui__house-action-skill-base', String(base) + unit));
-          if (bonus !== undefined && Number(bonus) !== 0) {
-            value.append(element('span', 'html-game-ui__house-action-skill-plus', ' '),
-              element('span', 'html-game-ui__house-action-skill-bonus', String(bonus) + unit));
-          }
-        }
+        const value = element('p', 'html-game-ui__house-action-skill-value');
+        value.textContent = (statLabel ? statLabel + ': ' : '') +
+          (valueText !== undefined ? String(valueText) : String(base) + unit +
+            (bonus !== undefined && Number(bonus) !== 0 ? ' +' + String(bonus) + unit : ''));
         item.append(value);
       }
       skills.append(item);
       return item;
     };
     if (definition?.activeAbility) {
+      skills.append(element('h3', 'html-game-ui__house-action-group-title', 'HABILIDADE ATIVA'));
       const ability = definition.activeAbility;
       const scaledAbility = scaleLegacyAbilityValues(ability, qualityId, intimacy.level);
       if (Array.isArray(ability.effects)) {
@@ -563,7 +563,11 @@ export default class HtmlPanel {
       }
       return null;
     };
-    for (const passive of definition?.passiveAbilities || []) {
+    const passiveAbilities = definition?.passiveAbilities || [];
+    if (passiveAbilities.length) {
+      skills.append(element('h3', 'html-game-ui__house-action-group-title html-game-ui__house-action-group-title--passive', 'HABILIDADES PASSIVAS'));
+    }
+    for (const passive of passiveAbilities) {
       const description = passive.flavorDescription || '';
       if (passive.combatEffect) {
         const combat = passive.combatEffect;
@@ -613,6 +617,7 @@ export default class HtmlPanel {
       if (fallback) skills.lastChild.append(element('div', 'html-game-ui__house-action-skill-meta', fallback));
     }
 
+    if (!skills.childElementCount) skills.append(element('p', 'html-game-ui__house-action-empty', 'Nenhuma habilidade registrada.'));
     details.append(skills);
     summary.append(cardCell, details);
     this.houseHost.append(summary);
@@ -623,16 +628,16 @@ export default class HtmlPanel {
         this.houseSelectionSlot = slot.slotId;
         this.renderHouse();
         this.updateBackButton();
-      }, 'html-game-ui__house-action'),
-      imageButton('RETIRAR CARTA', null, () => {
+      }, 'html-game-ui__house-action html-game-ui__house-action--primary'),
+      imageButton('RETIRAR', null, () => {
         const result = this.game.waifuHouse.remove(slot.slotId);
         if (!result?.changed) return;
         this.houseMode = 'slots';
         this.houseActionSlot = null;
         this.renderHouse();
         this.updateBackButton();
-      }, 'html-game-ui__house-action'),
-      imageButton('INTIMIDADE', null, () => { this.houseMode = 'intimacy'; this.renderHouse(); this.updateBackButton(); }, 'html-game-ui__house-action')
+      }, 'html-game-ui__house-action html-game-ui__house-action--danger'),
+      imageButton('INTIMIDADE', null, () => { this.houseMode = 'intimacy'; this.renderHouse(); this.updateBackButton(); }, 'html-game-ui__house-action html-game-ui__house-action--secondary')
     );
     this.houseHost.append(buttons);
   }
