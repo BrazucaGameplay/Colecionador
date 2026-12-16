@@ -250,7 +250,7 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
     }
     const expectedAssets = new Map([
       ['island-07-house', { path: 'assets/world/islands/Island_base/casa_ilha_base_500px_q90.webp', width: 471, height: 500 }],
-      ['island-07-shop', { path: 'assets/world/islands/Island_base/loja_256px_q90.webp', width: 256, height: 225 }],
+      ['island-07-shop', { path: 'assets/world/islands/Island_base/loja_ilha_base_curva_webp_q90.webp', width: 1767, height: 777 }],
       ['island-07-bestiary', { path: 'assets/world/islands/Island_base/bestiario_ilha_base_500px_q90.webp', width: 516, height: 500 }],
       ['island-07-chest', { path: 'assets/world/islands/Island_base/bau_256px_q90.webp', width: 256, height: 233 }],
       ['island-07-cage', { path: 'assets/world/islands/Island_base/jaula_256px_q90.webp', width: 256, height: 269 }]
@@ -262,6 +262,7 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
       throw new Error('A Ilha-Base deve possuir Casa, loja, Bestiário, baú e jaula como estruturas independentes, sem árvores, spawns ou interação externa duplicada.');
     }
     const expectedAnchors = new Map([
+      ['island-07-shop', { x: 1300, y: 900, height: 440, radiusX: 420, radiusY: 64, offsetY: -30 }],
       ['island-07-house', { x: 1980, y: 616, height: 500, radiusX: 190, radiusY: 76 }],
       ['island-07-bestiary', { x: 2829, y: 1000, height: 500, radiusX: 205, radiusY: 82 }]
     ]);
@@ -269,7 +270,7 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
       const item = layout.find(entry => entry.id === id);
       const shape = item?.collision?.shapes?.[0];
       if (item?.x !== expected.x || item?.y !== expected.y || item?.targetHeight !== expected.height ||
-          shape?.radiusX !== expected.radiusX || shape?.radiusY !== expected.radiusY || shape?.offsetY !== -34) {
+          shape?.radiusX !== expected.radiusX || shape?.radiusY !== expected.radiusY || shape?.offsetY !== (expected.offsetY ?? -34)) {
         throw new Error('Âncora, escala ou colisão planejada divergente para ' + id + '.');
       }
     }

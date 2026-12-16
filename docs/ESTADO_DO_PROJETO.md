@@ -1,3 +1,10 @@
+## 2.41.14 — aplicar loja curva na Ilha-Base
+
+- Substituído o asset antigo da loja pelo WebP curvo final `loja_ilha_base_curva_webp_q90.webp` (1767 × 777, com alfa).
+- Âncora inferior central aplicada em (1300, 900), altura visual 440 e largura proporcional de 1000 unidades; fachada voltada para a praça, no piso interno da muralha superior esquerda.
+- Colisão elíptica ajustada à fundação larga (raios 420 × 64, deslocamento Y=-30). Terreno, Casa, Bestiário, baú e jaula preservados.
+- Registro geométrico e validador atualizados para caminho, dimensões, âncora e colisão novos.
+
 ## 2.41.13 — aplicar Casa e Bestiário na Ilha-Base
 
 - Casa e Bestiário registrados como estruturas independentes com os WebP enviados: Casa 471 × 500 e Bestiário 516 × 500, ambos com alfa.

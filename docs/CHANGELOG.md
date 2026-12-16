@@ -1,3 +1,9 @@
+## 2.41.14 — aplicar loja curva na Ilha-Base (16/12/2026)
+
+- Ativado o novo WebP curvo da loja, com 1767 × 777 px e canal alfa.
+- Âncora inferior central em (1300, 900), altura 440 e largura proporcional de 1000 unidades; construção assentada no piso, com fachada voltada à praça.
+- Colisão e validador atualizados; demais estruturas e terreno preservados.
+
 ## 2.41.13 — aplicar Casa e Bestiário na Ilha-Base (16/12/2026)
 
 - Ativadas as duas construções com assets WebP enviados, posicionamento planejado e colisões próprias.
