@@ -1,3 +1,8 @@
+## 2.39.119 — corrigir a apresentação dos detalhes das cartas no Perfil
+
+- O detalhe ampliado agora utiliza o contexto CSS e o contêiner de galeria da Jaula. Frente e verso ocupam a mesma carta 2:3; o verso fica oculto até o gesto de virar, com o fundo e a tipografia do painel.
+- O resumo dos status passivos permanece na página inicial do equipamento.
+
 ## 2.39.118 — detalhes ampliados das cartas no Perfil
 
 - A página inicial do equipamento mantém a exibição atual dos status passivos recebidos pelas cartas equipadas.

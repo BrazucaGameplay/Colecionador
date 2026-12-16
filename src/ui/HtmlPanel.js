@@ -1318,11 +1318,13 @@ export default class HtmlPanel {
     const overlay = element('div', 'html-game-ui__waifu-equip-detail-overlay');
     overlay.setAttribute('role', 'region');
     overlay.setAttribute('aria-label', 'Detalhes da carta ' + entry.name);
-    const galleryHost = element('div', 'html-game-ui__waifu-equip-detail-gallery');
+    const galleryScope = element('div', 'html-game-ui__waifu-equip-detail-scope html-game-ui__panel--waifus');
+    const galleryHost = element('div', 'html-game-ui__card-gallery-host');
+    galleryScope.append(galleryHost);
     const backButton = imageButton('VOLTAR', UI.button300,
       () => this.closeWaifuEquipCardDetails(),
       'html-game-ui__waifu-equip-detail-back');
-    overlay.append(galleryHost, backButton);
+    overlay.append(galleryScope, backButton);
     this.waifuEquipPage.append(overlay);
     this.waifuEquipDetailOverlay = overlay;
     this.waifuEquipDetailGallery = new CardGallery(galleryHost, {

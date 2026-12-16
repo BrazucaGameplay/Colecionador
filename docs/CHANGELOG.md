@@ -1,3 +1,8 @@
+## 2.39.119 — alinhar detalhes do Perfil à estrutura da Jaula (15/12/2026)
+
+- Corrigido o detalhe ampliado das cartas equipadas: a galeria passa a usar o mesmo escopo visual e o mesmo contêiner de galeria da Jaula, ativando o posicionamento 2:3, o verso oculto até virar e o efeito de flip.
+- Mantidos o resumo de status na página inicial, os dados da carta e o botão VOLTAR.
+
 ## 2.39.118 — abrir detalhes ampliados das cartas equipadas (15/12/2026)
 
 - Mantido o resumo dos status passivos na página inicial do equipamento do Perfil.
