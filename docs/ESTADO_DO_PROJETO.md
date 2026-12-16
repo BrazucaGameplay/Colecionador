@@ -1,3 +1,10 @@
+## 2.40.2 — especializar ações e detalhes da Casa
+
+- A Casa deixa de encaminhar a arte da carta e o botão de detalhes para o painel compartilhado. O toque na carta da grade abre somente a tela de ações própria da Casa.
+- O painel da Casa identifica separadamente qualidade e nível de intimidade, e mantém os efeitos da habilidade ativa e das passivas calculados para a instância.
+- Restauradas as ações próprias de substituir carta e mover/trocar espaços, além de retirar carta e abrir a progressão de intimidade.
+- O painel compartilhado permanece destinado ao Perfil e à Jaula; coleção, IDs, cálculos e persistência não foram alterados.
+
 ## 2.40.1 — inventário compartilhado entre Jaula e Casa
 
 - Jaula e Casa exibem áreas diferentes do mesmo inventário canônico. As instâncias continuam armazenadas uma única vez na coleção; os espaços da Casa guardam apenas referências `instanceId`.
@@ -8,8 +15,8 @@
 ## 2.40.0 — painel compartilhado de detalhes das cartas
 
 - `WaifuCardDetailsPanel` é a apresentação única dos detalhes completos de uma instância de waifu.
-- Perfil abre o painel ao tocar na arte equipada ou em DETALHES; Jaula abre ao tocar em uma carta da coleção; Casa abre ao tocar na arte da carta na tela de ações ou em DETALHES.
-- As três origens utilizam a mesma moldura, descrição, habilidade ativa, passivas e separação BASE/ATUAL. A navegação de retorno restaura o painel anterior.
+- Perfil abre o painel ao tocar na arte equipada ou em DETALHES; Jaula abre ao tocar em uma carta da coleção; A Casa mantém uma tela própria de ações e detalhes funcionais, sem abrir essa rota compartilhada.
+- Perfil e Jaula utilizam a mesma moldura, descrição, habilidade ativa, passivas e separação BASE/ATUAL. A navegação de retorno restaura o painel anterior.
 - Na Jaula, a carta exibida é resolvida a partir de uma instância real da pilha selecionada, preservando sua qualidade e nível de intimidade.
 
 ## 2.39.121 — diferenciação visual dos status da carta

@@ -47,9 +47,9 @@ Painel desconhecido deve falhar explicitamente antes de substituir o painel atua
 ### Painel compartilhado de detalhes da waifu
 
 - `waifu-card-details` é a única rota de apresentação completa de uma instância de carta; seu conteúdo é renderizado por `WaifuCardDetailsPanel.js` e sua moldura é fornecida por `PanelFrame` através do registro.
-- Perfil, Jaula e Casa devem resolver a instância selecionada e abrir essa mesma rota com `openPanel('waifu-card-details', { waifuCard })`. Não duplicar descrição, qualidade, intimidade ou cálculos de habilidades nesses contextos.
+- Perfil e Jaula resolvem a instância selecionada e abrem essa rota com `openPanel('waifu-card-details', { waifuCard })`. A Casa não utiliza o painel compartilhado: tocar em uma carta abre seu painel próprio de ações e detalhes funcionais.
 - A Jaula exibe pilhas por qualidade e nível de intimidade; ao abrir uma pilha, selecionar uma instância real da coleção para que o painel mostre seus dados individuais. Não inventar uma instância a partir do resumo da pilha.
-- O painel apresenta valores-base e atuais com a mesma escala de qualidade/intimidade, independentemente do local de origem. O botão voltar restaura o painel que originou a navegação.
+- O painel compartilhado apresenta valores-base e atuais com a mesma escala de qualidade/intimidade para Perfil e Jaula. O botão voltar restaura o painel que originou a navegação.
 
 ### Adicionar um painel
 
@@ -102,6 +102,8 @@ Para outras galerias, usar a grade responsiva compartilhada e permitir que o con
 Jaula e Casa são duas áreas de um único inventário de instâncias, cuja fonte canônica é `WaifuCollectionStore`. A coleção mantém os dados de cada carta; `WaifuHouseManager` registra apenas quais `instanceId` ocupam os doze espaços da Casa. `getAvailableCards()` retorna para a Jaula somente as cartas não alocadas na Casa; ao retirar uma carta da Casa, ela volta automaticamente a ficar disponível na Jaula. Não criar listas ou cópias independentes de cartas por área.
 
 Casa é um painel independente, com estado e ações próprios. Reutiliza a mesma moldura vertical e a mesma área útil visual da Jaula, mas **não reutiliza sua grade nem as regras de layout da galeria**: a Casa possui grade CSS própria em `html-game-ui.css`, isolada da classe genérica `card-grid`. Apresenta doze células individuais em três colunas, com proporção 2:3; cada carta ocupa integralmente sua célula e cada célula vazia exibe somente um botão de adicionar centralizado e translúcido. A grade tem rolagem vertical própria (`overflow-y: auto`), contenção de overscroll, ancoragem de scroll desativada e suporte a gesto vertical por toque (`touch-action: pan-y`), evitando que atualizações de conteúdo reposicionem a rolagem. A seleção usa instâncias da coleção Jaula e reutiliza `WaifuCardLayers`; a interface oferece adicionar, retirar, substituir e mover/trocar posições, sem duplicar dados nem implementar regras de domínio.
+
+A tela de ações da Casa é exclusiva desse painel: a carta é apenas uma apresentação visual, sem abrir a rota compartilhada de detalhes. O painel mostra nome, qualidade, nível de intimidade, habilidade ativa e passivas escalonadas para a instância. Suas ações são substituir a carta, mover/trocar o espaço, retirar a carta e consultar a progressão de intimidade. A ação de substituir usa o seletor da Jaula excluindo o próprio espaço da consulta de disponibilidade; mover usa a operação de troca de posições do gerenciador da Casa.
 
 ## 7. Ferramentas e dependências
 

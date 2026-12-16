@@ -1,3 +1,10 @@
+## 2.40.2 — especializar o painel de ações da Casa (16/12/2026)
+
+- A Casa deixa de abrir o painel compartilhado de detalhes; a arte no painel de ações passa a ser apenas visual.
+- Exibidas separadamente a qualidade e a intimidade da instância, mantendo habilidade ativa e passivas escalonadas.
+- Ativadas as ações de substituir carta e mover/trocar espaços que já possuíam seus fluxos próprios, ao lado de retirar carta e consultar intimidade.
+- O painel compartilhado continua atendendo ao Perfil e à Jaula. Nenhuma regra de domínio, instância ou persistência foi alterada.
+
 ## 2.40.1 — unificar Jaula e Casa no mesmo inventário (16/12/2026)
 
 - A coleção principal permanece como fonte única das instâncias; a Casa registra apenas os IDs alocados em seus espaços.

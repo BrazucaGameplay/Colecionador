@@ -450,26 +450,16 @@ export default class HtmlPanel {
       const art = createWaifuCardArt({ card: { ...definition, ...slot.card, intimacyLevel: intimacy?.level || 1 },
         alt: 'Carta de ' + (slot.card.name || definition.name) });
       art.node.classList.add('html-game-ui__house-action-card');
-      art.node.setAttribute('role', 'button');
-      art.node.setAttribute('tabindex', '0');
-      art.node.setAttribute('aria-label', 'Ver detalhes de ' + (slot.card.name || definition.name));
-      art.node.addEventListener('click', event => {
-        event.preventDefault();
-        event.stopPropagation();
-        this.openWaifuCardDetails(slot.card);
-      });
-      art.node.addEventListener('keydown', event => {
-        if (event.key !== 'Enter' && event.key !== ' ') return;
-        event.preventDefault();
-        this.openWaifuCardDetails(slot.card);
-      });
+      art.node.setAttribute('aria-label', 'Carta de ' + (slot.card.name || definition.name));
       cardCell.append(art.node);
     }
     const details = element('div', 'html-game-ui__house-action-details');
     const intimacy = this.game.waifuIntimacy?.getProgress(slot.card.instanceId) || { level: 1 };
     const qualityId = slot.card.quality || 'D';
+    const qualityNames = { D: 'Plebeia', C: 'Nobre', B: 'Dama', A: 'Princesa', S: 'Rainha' };
     const intimacyRow = element('div', 'html-game-ui__house-action-intimacy');
     intimacyRow.append(
+      element('span', 'html-game-ui__house-action-quality', 'Qualidade ' + (qualityNames[qualityId] || 'Plebeia')),
       element('span', 'html-game-ui__house-action-quality', 'Intimidade Nv. ' + intimacy.level),
       imageButton('?', null, () => { this.houseMode = 'intimacy-info'; this.renderHouse(); this.updateBackButton(); }, 'html-game-ui__house-intimacy-help')
     );
@@ -610,7 +600,18 @@ export default class HtmlPanel {
     this.houseHost.append(summary);
     const buttons = element('div', 'html-game-ui__house-action-buttons');
     buttons.append(
-      imageButton('DETALHES', null, () => this.openWaifuCardDetails(slot.card), 'html-game-ui__house-action'),
+      imageButton('SUBSTITUIR', null, () => {
+        this.houseMode = 'select';
+        this.houseSelectionSlot = slot.slotId;
+        this.renderHouse();
+        this.updateBackButton();
+      }, 'html-game-ui__house-action'),
+      imageButton('MOVER', null, () => {
+        this.houseMode = 'move';
+        this.houseMoveSource = slot.slotId;
+        this.renderHouse();
+        this.updateBackButton();
+      }, 'html-game-ui__house-action'),
       imageButton('RETIRAR CARTA', null, () => {
         const result = this.game.waifuHouse.remove(slot.slotId);
         if (!result?.changed) return;
@@ -619,7 +620,7 @@ export default class HtmlPanel {
         this.renderHouse();
         this.updateBackButton();
       }, 'html-game-ui__house-action'),
-      imageButton('INTIMIDADE', null, () => { this.houseMode = 'intimacy'; this.renderHouse(); }, 'html-game-ui__house-action')
+      imageButton('INTIMIDADE', null, () => { this.houseMode = 'intimacy'; this.renderHouse(); this.updateBackButton(); }, 'html-game-ui__house-action')
     );
     this.houseHost.append(buttons);
   }
