@@ -1,3 +1,10 @@
+## 2.41.22 — corrigir critérios de geração dos assets da Ilha-Base (16/12/2026)
+
+- Revisado o plano de estruturas com validação geométrica da câmera e da orientação, sem tratar yaw não comprovado como exato.
+- Definidas proporções arquitetônicas obrigatórias da porta, paredes e altura total em relação à caixa visível do protagonista.
+- Tornada obrigatória a composição em escala 1:1 sobre o terreno e a aprovação da fundação, afastamento da grama e alinhamento à malha antes da integração.
+- Registradas as falhas da tentativa anterior e os critérios para impedir repetição.
+
 ## 2.41.21 — substituir loja e remover casa da Ilha-Base (16/12/2026)
 
 - Substituído o asset anterior pelo WebP `loja_ilha_base_isometrica.webp` (1381 × 991, com alfa), na âncora (1509, 801) e altura visual 350.

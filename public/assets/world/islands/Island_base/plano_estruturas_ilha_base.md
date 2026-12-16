@@ -36,43 +36,37 @@ worldY = rasterY × 2.8287292818
 
 O terreno é uma imagem 2D pré-renderizada. O Phaser move e amplia essa imagem; não há uma câmera 3D do terreno da qual seja possível ler diretamente yaw, pitch ou lente. Portanto, os valores abaixo são a **calibração geométrica inferida da malha do piso** e devem ser usados como câmera de renderização dos novos assets.
 
-### Câmera fixa para renderizar as construções
+### Câmera fixa e convenção geométrica
 
-| Parâmetro | Valor de produção |
+| Parâmetro | Valor nominal |
 |---|---:|
-| Projeção | Ortográfica |
-| Azimute da câmera | **45°** |
-| Elevação da câmera | **30°** |
-| Convergência de perspectiva | Nenhuma |
-| Eixo vertical da construção | Vertical na imagem |
+| Projeção | Ortográfica, sem fuga de perspectiva |
+| Azimute | **45°** |
+| Elevação | **30°** |
 | Inclinação dos eixos do piso na imagem | **+26.565° e −26.565°** |
 | Relação vertical/horizontal projetada do piso | **0.5 : 1** |
+| Verticais arquitetônicas | Verticais na imagem |
+| Zoom e enquadramento | Asset inteiro, sem cortar beiral, base ou escada |
 
-A leitura das linhas da malha do piso encontrou famílias dominantes próximas de −27° e +25°, compatíveis com uma projeção isométrica 2:1. A câmera 45°/30° é a especificação nominal para eliminar variações entre assets; não é metadado recuperado de uma cena 3D original.
+A malha do terreno apresenta duas famílias de linhas próximas de −26.565° e +26.565°. A câmera 45°/30° é uma calibração nominal inferida dessa malha, não metadado recuperado de uma cena 3D original.
 
-### Eixos do piso
+Convenção projetada do piso:
+- **+U:** direita e para baixo, vetor raster unitário `(0.894427, 0.447214)`.
+- **+V:** direita e para cima, vetor raster unitário `(0.894427, -0.447214)`.
 
-No plano de construção, usar dois eixos ortogonais:
+O documento anterior informava um yaw de `−37.1°`, mas não definia de forma suficiente a convenção de eixos 3D do software de renderização nem comprovava a projeção resultante. **Esse número é apenas uma hipótese de orientação, não um ângulo validado.** Não o tratar como prova de alinhamento nem reutilizá-lo cegamente. A orientação final deve ser resolvida no modelo 3D e aprovada pela projeção 2D resultante.
 
-- **+U:** projetado para a direita e para baixo, ângulo de +26.565° na imagem.
-- **+V:** projetado para a direita e para cima, ângulo de −26.565° na imagem.
+### Regras obrigatórias de enquadramento e orientação
 
-Vetores unitários projetados no raster:
-
-```text
-U = (0.894427,  0.447214)
-V = (0.894427, -0.447214)
-```
-
-### Regras obrigatórias de enquadramento
-
-- Renderizar cada prédio em 3/4 isométrico, com telhado e **duas faces laterais visíveis**.
-- Não usar fachada frontal plana, câmera de frente, perspectiva de um ponto ou vista superior.
-- Não inclinar os eixos verticais; paredes, portas, pilares e janelas permanecem verticais.
-- Não alterar a câmera entre loja e bestiário.
-- A orientação de cada edifício deve ser aplicada como rotação 3D em torno do eixo vertical **antes do render**. Não tentar corrigir a perspectiva girando o WebP no Phaser.
-- A fachada de entrada deve apontar para o centro da área caminhável, conforme o yaw individual da tabela da seção 4.
-- A base deve reproduzir a mesma projeção dos losangos do piso; não usar uma base frontal retangular sem profundidade isométrica.
+- A câmera deve ser ortográfica e fixa em 45° de azimute e 30° de elevação.
+- A construção deve mostrar a fachada de entrada e uma face lateral adjacente, além de telhado com profundidade. Não exigir duas faces laterais: isso pode virar a fachada para longe da praça.
+- Não usar fachada frontal plana, câmera ao nível do chão, perspectiva de um ponto ou vista superior.
+- Paredes, portas, pilares e janelas permanecem verticais na imagem.
+- Não alterar a câmera entre estruturas da mesma ilha.
+- Aplicar a orientação como rotação 3D em torno do eixo vertical antes do render. Não corrigir orientação girando o WebP no Phaser.
+- A direção projetada da entrada deve apontar para o centro do pátio. Para a loja, a direção de referência no raster é aproximadamente `(+0.266, +0.964)`.
+- As duas arestas principais da fundação devem ser conferidas contra as famílias de linhas do piso (+26.565° e −26.565°). A base não pode parecer um retângulo frontal sem profundidade isométrica.
+- A orientação só é considerada correta quando a fundação, o telhado e as faces verticais confirmarem a mesma câmera. Uma fachada aparentemente frontal não pode ser aprovada apenas porque o prompt menciona “isométrico”.
 
 ## 3. Área caminhável e regra de afastamento
 
@@ -125,9 +119,12 @@ Altura visual alvo está em unidades do mundo Phaser e representa a altura total
 - Caixa projetada da pegada: raster X **521.2–708.8**, Y **227.0–283.0**.
 - Folga mínima até o limite caminhável: **34.4 px** (aprox. **97 unidades de mundo**).
 - Direção da entrada no raster: para o centro do pátio, vetor unitário aproximado **(+0.266, +0.964)**.
-- Yaw de produção: **−37.1°**, medido no plano do piso a partir do eixo +U em direção a +V.
-- Altura visual alvo: **350 unidades de mundo**.
-- A construção deve ser reconhecível como loja permanente, com fachada comercial e volume interno; não cabana ou barraca.
+- Direção projetada da entrada: vetor raster **(+0.266, +0.964)**, apontando para o centro do pátio.
+- Yaw 3D: **a determinar e comprovar no render**. O valor antigo de −37.1° não está validado e não deve ser usado como ângulo definitivo.
+- Altura visual anterior no layout: **350 unidades de mundo**. Esse valor é apenas o tamanho atual de renderização no Phaser; não é aprovação da escala arquitetônica. A nova altura deve ser calculada após medir o protagonista e a porta na mesma referência.
+- A construção deve ser reconhecível como loja permanente, com fachada comercial, entrada ampla e volume interno real; não cabana, barraca ou quiosque.
+- A porta principal deve ser claramente maior que a altura visível do protagonista, e não apenas maior que a cabeça ou que uma parte do sprite.
+- A fachada precisa ter largura e profundidade suficientes para comunicar uma loja funcional; não comprimir o volume interno para caber numa miniatura.
 
 Vértices da pegada, em ordem, raster:
 
@@ -196,9 +193,28 @@ Todos os valores de colisão estão em unidades do mundo. O retângulo conservad
 - Entrega final prevista: WebP com alfa, qualidade 90; manter uma fonte de render de maior qualidade separada durante a produção.
 - A arte deve ser gerada/renderizada já na câmera e yaw especificados. Não tentar corrigir ângulo com redimensionamento, espelhamento ou rotação posterior.
 
-### Altura em relação ao protagonista
+### Escala arquitetônica em relação ao protagonista — regra obrigatória
 
-O catálogo de animação do protagonista usa quadros de **384 × 384 px** e escala padrão **1.35**. Isso resulta em canvas nominal de 518 unidades de mundo, mas inclui transparência ao redor do personagem. As alturas 350–420 das estruturas são alvos de composição, não equivalem diretamente à altura visível do protagonista. A aprovação final de escala deve comparar a silhueta visível da construção e do personagem no mesmo zoom do jogo.
+O catálogo de animação do protagonista usa quadros de **384 × 384 px** e escala padrão **1.35**, mas o canvas inclui transparência. Portanto, **não usar 384 px, 518 unidades ou o tamanho total do canvas como altura do personagem**.
+
+Antes de definir a altura final do prédio:
+1. Obter o quadro real do protagonista usado no jogo.
+2. Medir a caixa delimitadora dos pixels não transparentes (alpha), incluindo cabelo, capa e calçados visíveis, excluindo margens transparentes.
+3. Aplicar a escala real do jogo e obter a altura visível em unidades do mundo.
+4. Comparar protagonista e construção no mesmo zoom, mesma câmera e mesma escala de captura.
+
+Relações arquitetônicas obrigatórias, medidas pela altura visível do protagonista (**P**):
+- Altura livre da porta principal: **1.35P a 1.60P**; valor-alvo inicial **1.45P**.
+- Largura livre da porta: **0.75P a 1.00P**, ajustada à silhueta e ao uso da construção.
+- Altura das paredes até o beiral: **2.2P a 2.8P**.
+- Altura total até o ponto mais alto do telhado: **3.2P a 4.5P**.
+- A fundação e os degraus devem permitir entrada sem parecerem uma plataforma desproporcional.
+
+Essas relações são critérios de escala arquitetônica, não instruções para reduzir a casa. **A construção deve ser maior que o protagonista.** A porta deve permitir que ele entre com folga; uma porta da mesma altura ou menor que o personagem reprova o asset.
+
+O valor de `targetHeight` do Phaser deve ser derivado da altura total aprovada no render e da escala do mundo. Não fixar 350 unidades por conveniência, nem reduzir o edifício para fazê-lo parecer pequeno ao lado do sprite. Se a altura total do prédio estiver correta, mas a porta estiver pequena, corrigir a arquitetura da porta; não diminuir o prédio inteiro.
+
+A comparação visual deve usar uma composição de referência com o protagonista real, não um personagem genérico criado junto com a construção.
 
 ## 7. Estado do layout e integração
 
@@ -207,16 +223,35 @@ O catálogo de animação do protagonista usa quadros de **384 × 384 px** e esc
 - Baú e jaula permanecem nas posições `(950, 1700)` e `(3150, 1700)`.
 - Bestiário permanece como especificação planejada nesta etapa; ainda não integra o layout ativo.
 
-## 8. Critérios de aprovação antes de integrar
+## 8. Portões obrigatórios de aprovação antes de integrar
 
-1. A imagem usa câmera ortográfica 45°/30° e o yaw individual indicado.
-2. Telhado e duas faces laterais são visíveis; não parece fachada frontal plana.
-3. A base reproduz a pegada e os quatro vértices registrados.
-4. A fundação fica integralmente no piso de pedra e preserva a folga mínima indicada.
-5. A entrada aponta para o centro do pátio.
-6. A altura visual respeita o alvo em unidades do mundo.
-7. A prévia deve ser composta sobre `ilha_base.webp` em escala 1:1 antes de qualquer integração.
-8. Só depois da aprovação visual da composição, registrar os valores no layout e configurar as colisões.
+**Não integrar um asset enquanto qualquer portão abaixo estiver reprovado.** Não compensar defeitos do desenho com deslocamento, escala ou rotação no Phaser.
+
+### A. Geometria e câmera
+1. Render ortográfico com câmera nominal 45°/30°, sem perspectiva de fuga.
+2. Fachada de entrada e face lateral adjacente visíveis; telhado com profundidade.
+3. Arestas da fundação e do telhado coerentes com as duas famílias de linhas do piso.
+4. Verticais arquitetônicas retas e verticais na imagem.
+5. Yaw comprovado pela direção projetada da fachada; não aceitar apenas o número de yaw escrito no prompt.
+
+### B. Escala humana e arquitetura
+6. Medir o protagonista pela caixa alpha visível do frame real, não pelo canvas 384 × 384.
+7. Porta livre com altura entre 1.35P e 1.60P; se a porta ficar menor que o protagonista, reprovar.
+8. Paredes e telhado dentro das relações de altura da seção 6.
+9. Construção deve ter volume interno e largura coerentes com sua função; não pode virar cabana/quiosque por reduzir a planta.
+10. A escala total é ajustada a partir da arquitetura e do espaço disponível, nunca diminuindo a construção só para equilibrá-la visualmente com o jogador.
+
+### C. Implantação no terreno
+11. Compor a imagem sobre `ilha_base.webp` em escala 1:1, usando a âncora e a pegada calculadas.
+12. Toda a fundação, degraus e sombra sólida dentro do piso caminhável.
+13. Preservar a faixa de 25–45 px raster até a borda interna e não cobrir grama, muralha ou contorno dourado.
+14. A entrada deve apontar para o centro do pátio e permanecer acessível.
+15. Comparar o asset com a captura real do jogo no mesmo zoom, com o protagonista visível.
+
+### D. Decisão de produção
+16. A imagem isolada não aprova o asset. A prévia sobre o terreno e a comparação com o protagonista são obrigatórias.
+17. Se a ferramenta de geração não conseguir garantir a câmera e o yaw, não declarar a perspectiva exata: produzir o modelo/render em 3D com câmera travada ou interromper a geração até existir método verificável.
+18. Só após aprovação de A, B e C registrar os valores finais no layout e configurar colisões.
 
 ## 9. Limites e precisão do estudo
 
@@ -224,3 +259,16 @@ O catálogo de animação do protagonista usa quadros de **384 × 384 px** e esc
 - Os ângulos da câmera foram inferidos da malha do piso rasterizada; não há metadados 3D no WebP.
 - Os dois pontos foram selecionados matematicamente dentro do polígono caminhável, com folga calculada até sua borda e sem sobreposição entre as pegadas.
 - A altura visual e o desenho final de cada construção continuam sendo parâmetros de produção a validar na prévia; este documento não afirma que os novos assets já foram gerados ou aprovados.
+
+
+## 10. Lições obrigatórias da tentativa anterior
+
+A última integração demonstrou que o asset pode parecer adequado isoladamente e falhar no jogo. Foram observados desalinhamento entre a construção e a malha/muralha, porta pequena em relação ao protagonista e escala definida pelo tamanho do arquivo, sem validação antropométrica. Para impedir repetição:
+
+- **Não tratar dimensões do WebP como dimensão física.** O canvas pode conter transparência e não mede a arquitetura.
+- **Não tratar yaw textual como perspectiva garantida.** A geração por prompt não prova a orientação 3D; validar a projeção ou usar render 3D controlado.
+- **Não usar o jogador como teto de tamanho da construção.** O jogador é referência antropométrica; portas, paredes e telhados devem ser maiores conforme a seção 6.
+- **Não corrigir asset desalinhado apenas movendo-o no mapa.** Se as arestas da fundação não acompanham os eixos do piso, corrigir a geometria/orientação do asset.
+- **Não reduzir a construção para esconder uma porta subdimensionada.** Corrigir primeiro a arquitetura e a abertura da porta; depois recalcular o tamanho total.
+- **Não integrar pela aparência isolada.** A composição em cima da ilha, a folga da grama e a comparação com o protagonista são etapas obrigatórias.
+- **Não afirmar que um asset cumpre o documento sem apresentar evidência de cada portão de aprovação.** Se um valor não puder ser medido, registrar como pendente, não como validado.
