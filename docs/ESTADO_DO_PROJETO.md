@@ -1,3 +1,9 @@
+## 2.41.19 — integrar casa na Ilha-Base
+
+- Registrada a casa `casa_fantasia_ilha_base_512px_q90.webp` (512 × 378, WebP com alfa) como estrutura independente.
+- Casa posicionada no piso interno, próxima à faixa de vegetação da muralha e na área indicada pelo jogador: âncora (2350, 1350), altura visual 500 e colisão elíptica própria.
+- Loja, baú, jaula, terreno, área caminhável e spawn preservados.
+
 ## 2.41.18 — reposicionar a loja no piso interno da Ilha-Base
 
 - Loja deslocada 200 unidades para dentro da ilha, com âncora inferior central em (1320, 820), afastando a fundação da faixa de grama junto à muralha.

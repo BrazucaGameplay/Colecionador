@@ -1,3 +1,9 @@
+## 2.41.19 — integrar casa na Ilha-Base (16/12/2026)
+
+- Integrado o asset `casa_fantasia_ilha_base_512px_q90.webp` (512 × 378, WebP com alfa) ao carregamento da Ilha-Base.
+- Casa posicionada na área interna indicada pelo jogador, próxima à vegetação da muralha, com altura visual de 500 unidades e colisão elíptica.
+- Atualizados o cache de assets e o validador para reconhecer as quatro estruturas da Ilha-Base.
+
 ## 2.41.18 — reposicionar a loja no piso interno da Ilha-Base (16/12/2026)
 
 - Ajustada a posição da loja de (1320, 620) para (1320, 820), levando a fundação para dentro do piso de pedra e afastando-a da grama da muralha.

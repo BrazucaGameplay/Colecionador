@@ -250,14 +250,15 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
     }
     const expectedAssets = new Map([
       ['island-07-shop', { path: 'assets/world/islands/Island_base/loja_fantasia_356px_q90.webp', width: 356, height: 315 }],
+      ['island-07-house', { path: 'assets/world/islands/Island_base/casa_fantasia_ilha_base_512px_q90.webp', width: 512, height: 378 }],
       ['island-07-chest', { path: 'assets/world/islands/Island_base/bau_256px_q90.webp', width: 256, height: 233 }],
       ['island-07-cage', { path: 'assets/world/islands/Island_base/jaula_256px_q90.webp', width: 256, height: 269 }]
     ]);
-    if (layout.length !== expectedAssets.size || assetKeys.size !== expectedAssets.size ||
+    if (layout.length !== expectedAssets.size || expectedAssets.size !== 4 || assetKeys.size !== expectedAssets.size ||
         config.assets?.structures?.length !== expectedAssets.size ||
         config.assets?.portal || config.assets?.trees?.length ||
         config.spawnZones?.length !== 0 || config.interactions?.islandHub) {
-      throw new Error('A Ilha-Base deve manter somente loja, baú e jaula como estruturas independentes, sem árvores, spawns ou interação externa duplicada.');
+      throw new Error('A Ilha-Base deve manter loja, casa, baú e jaula como estruturas independentes, sem árvores, spawns ou interação externa duplicada.');
     }
     const shop = layout.find(item => item.id === 'island-07-shop');
     const shopCollision = shop?.collision?.shapes?.[0];
@@ -265,6 +266,13 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
         shopCollision?.type !== 'ellipse' || shopCollision.radiusX !== 180 ||
         shopCollision.radiusY !== 64 || shopCollision.offsetY !== -20) {
       throw new Error('Âncora, escala ou colisão divergente para a loja da Ilha-Base.');
+    }
+    const house = layout.find(item => item.id === 'island-07-house');
+    const houseCollision = house?.collision?.shapes?.[0];
+    if (house?.x !== 2350 || house?.y !== 1350 || house?.targetHeight !== 500 ||
+        houseCollision?.type !== 'ellipse' || houseCollision.radiusX !== 245 ||
+        houseCollision.radiusY !== 88 || houseCollision.offsetY !== -28) {
+      throw new Error('Âncora, escala ou colisão divergente para a casa da Ilha-Base.');
     }
     for (const [id, expected] of expectedAssets) {
       const item = layout.find(entry => entry.id === id);
