@@ -1,3 +1,9 @@
+## 2.41.16 — integrar nova loja na Ilha-Base (16/12/2026)
+
+- Integrado o asset `loja_fantasia_356px_q90.webp` (356 × 315, WebP com alfa) ao carregamento da Ilha-Base.
+- Construção posicionada junto à faixa interna da muralha superior esquerda, com altura visual de 440 unidades e colisão compatível com a fundação.
+- Preservados terreno, área caminhável, spawn, baú e jaula.
+
 ## 2.41.15 — limpar as três construções da Ilha-Base (16/12/2026)
 
 - Removidos do runtime o layout, as referências e as regras de validação da Casa, loja e Bestiário.
