@@ -35,8 +35,11 @@ export default class TouchInputController {
   }
 
   handlePointerDown = event => {
+    // Eventos originados na camada HTML pertencem à própria interface. Ignorá-los
+    // antes de registrar/capturar o ponteiro preserva o click nativo dos botões.
+    if (event.target?.closest?.('[data-html-game-ui]')) return;
     const p = this.getScreenPoint(event);
-    if (!p || this.isUiPointer?.(p.x, p.y)) return;
+    if (!p || this.isUiPointer?.(p.x, p.y, event.target)) return;
     if (this.gestureOverride?.enabled && this.gestureOverride.handlePointerDown?.(p)) {
       this.overriddenPointers.add(p.id);
       event.stopPropagation?.();

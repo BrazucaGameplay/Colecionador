@@ -1,3 +1,8 @@
+## 2.39.115 — corrigir interação de abertura do Perfil
+
+- Toques iniciados em elementos da interface HTML deixam de ser registrados pelo controlador global de gestos; isso evita que a captura de `pointerup` suprima o `click` do retrato e de outros controles.
+- O painel do Perfil oferece voltar/fechar explícitos e conserva a navegação entre personagem, status e equipamento.
+
 ## 2.39.114 — correção de sintaxe da interface
 
 - Corrigido o fechamento de bloco excedente em `HtmlPanel.js`, necessário para compilar a interface do Perfil.

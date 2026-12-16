@@ -1,3 +1,8 @@
+## 2.39.115 — corrigir a abertura e o fechamento do Perfil (16/12/2026)
+
+- A captura global de ponteiros ignora eventos originados na camada HTML antes de registrar o gesto, preservando a geração do evento `click` dos controles do Perfil e demais painéis.
+- O Perfil passa a oferecer controles explícitos de voltar e fechar, mantendo a navegação entre suas páginas.
+
 ## 2.39.114 — corrigir fechamento da visualização de passivas (16/12/2026)
 
 - Corrigido o fechamento excedente introduzido ao restaurar a visualização individual das passivas, que impedia a compilação da interface.
