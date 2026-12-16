@@ -7,4 +7,4 @@ A pasta mantém o ID técnico legado `guardiao-do-pantano` para preservar os ví
 - `vigia_parado.webp`: spritesheet WebP 512 × 256, grade 4 × 2, oito quadros de 128 × 128; animação contínua de repouso.
 - `vigia_combate.webp`: imagem WebP 128 × 128; pose estática exibida ao entrar em combate.
 
-O Vigia permanece estacionário e ataca exclusivamente com o laser roxo HTML/CSS emitido pelo olho, a cada 3 segundos. Não possui carta cadastrada; por isso, não aparece na galeria de Bosses do Bestiário.
+O Vigia permanece estacionário e ataca exclusivamente com o laser roxo HTML/CSS emitido pelo olho, a cada 3 segundos. A carta `public/assets/cards/bosses/vigia_do_pântano.webp` está cadastrada no Bestiário.

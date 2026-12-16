@@ -1,3 +1,8 @@
+## 2.41.4 — restaurar a carta do Vigia do Pântano no Bestiário
+
+- Restaurado o asset original `vigia_do_pântano.webp` na pasta de cartas dos Bosses e vinculado ao catálogo do Bestiário.
+- A carta antiga do Guardião do Pântano não foi restaurada; o Boss continua identificado como Vigia do Pântano.
+
 ## 2.41.3 — corrigir a folha de repouso do Gigante de Gelo Ancião
 
 - O carregador do Boss agora interpreta `spritesheet-frame` como spritesheet, permitindo selecionar o quadro 0 da folha de caminhada em vez de desenhar a folha inteira como uma imagem única.

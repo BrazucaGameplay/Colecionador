@@ -1,3 +1,8 @@
+## 2.41.4 — restaurar a carta do Vigia do Pântano no Bestiário (16/12/2026)
+
+- Restaurado o arquivo original `public/assets/cards/bosses/vigia_do_pântano.webp`, recuperado do histórico do repositório.
+- O catálogo volta a exibir o Vigia por meio de `bestiary.cardAsset`; a carta antiga do Guardião permanece removida.
+
 ## 2.41.3 — corrigir a folha de repouso do Gigante de Gelo Ancião (16/12/2026)
 
 - Corrigido o carregamento do estado `spritesheet-frame`: o asset de repouso é carregado com dimensões de quadro 256 × 256 e exibe somente o quadro selecionado, sem renderizar os oito quadros lado a lado.
