@@ -1,3 +1,9 @@
+## 2.41.11 — corrigir âncora do Bestiário na faixa caminhável (16/12/2026)
+
+- Mantida a altura original de 500 unidades da Loja e do Bestiário, com colisões compatíveis com a base de pedra.
+- Âncora do Bestiário fixada em Y=960, dentro da faixa caminhável junto à muralha; Loja permanece em Y=720.
+- Preservados os assets, o terreno, o baú, a jaula, a câmera e os controles.
+
 ## 2.41.10 — restaurar escala e encaixar as estruturas da Ilha-Base na muralha (16/12/2026)
 
 - Restaurada a altura original de 500 unidades da Loja e do Bestiário, com colisões compatíveis com a base de pedra de cada construção.

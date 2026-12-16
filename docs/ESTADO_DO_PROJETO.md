@@ -1,7 +1,7 @@
-## 2.41.10 — restaurar escala e encaixar as estruturas da Ilha-Base na muralha
+## 2.41.11 — corrigir âncora do Bestiário na faixa caminhável
 
-- Loja e Bestiário restaurados à altura visual de 500 unidades, com as colisões correspondentes à pegada original.
-- Loja ancorada em (1320, 720) e Bestiário em (2770, 820), acompanhando a linha interna da muralha superior e mantendo a base de pedra apoiada no piso.
+- Loja e Bestiário mantidos à altura visual de 500 unidades, com colisões correspondentes à base de pedra.
+- Loja ancorada em (1320, 720) e Bestiário em (2770, 960), posição que mantém a base dentro da área caminhável junto à muralha superior.
 - Terreno e assets originais preservados; baú, jaula, câmera e controles não foram alterados.
 
 ## 2.41.8 — aproximar loja e Bestiário da muralha da Ilha-Base
