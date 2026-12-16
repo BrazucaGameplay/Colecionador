@@ -1,3 +1,7 @@
+## 2.40.6 — exibir apresentação narrativa da waifu (16/12/2026)
+
+- Incluída a descrição geral da waifu no cabeçalho reorganizado da Casa, antes da progressão de intimidade e das habilidades.
+
 ## 2.40.5 — reorganizar painel de ações da Casa (16/12/2026)
 
 - Substituídos os cartões de qualidade/intimidade por identificação textual da qualidade e progresso compacto.

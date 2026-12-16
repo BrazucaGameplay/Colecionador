@@ -1,3 +1,7 @@
+## 2.40.6 — completar apresentação narrativa da Casa
+
+- A descrição geral da waifu é exibida junto à identidade no painel de ações, antes da intimidade e das habilidades.
+
 ## 2.40.5 — reorganizar painel de ações da Casa
 
 - Removidos os cartões visuais de qualidade e intimidade. A qualidade aparece como texto ornamental junto ao nome; a intimidade usa uma barra compacta.

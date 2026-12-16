@@ -487,6 +487,7 @@ export default class HtmlPanel {
       element('span', 'html-game-ui__house-action-progress-exp',
         formatNumber(intimacyExperience) + ' / ' + formatNumber(intimacyRequired) + ' EXP'));
     details.append(identity);
+    if (definition?.description) details.append(element('p', 'html-game-ui__house-action-biography', definition.description));
     if (definition?.description) {
       details.append(element('p', 'html-game-ui__house-action-biography', definition.description));
     }
