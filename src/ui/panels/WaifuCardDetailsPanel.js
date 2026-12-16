@@ -33,6 +33,16 @@ function currentPassiveAbilityDescription(passive, qualityId, intimacyLevel) {
   return buildPassiveAbilityDescription(scaled);
 }
 
+function appendStatusValue(section, label, value, variant) {
+  const row = element('div', 'html-game-ui__house-action-skill-value html-game-ui__house-action-skill-' + variant);
+  row.setAttribute('aria-label', label + ': ' + value);
+  row.append(
+    element('span', 'html-game-ui__house-action-skill-value-label', label),
+    element('span', 'html-game-ui__house-action-skill-value-text', value)
+  );
+  section.append(row);
+}
+
 /** Painel independente de detalhes, com a mesma composição de carta da Casa. */
 export default class WaifuCardDetailsPanel {
   constructor(container, card) {
@@ -55,12 +65,17 @@ export default class WaifuCardDetailsPanel {
         (quality?.name || 'Plebeia') + ' · Intimidade Nv. ' + (card.intimacyLevel || 1))
     );
 
-    const addSection = (title, description, meta = '') => {
+    const addSection = (title, description, meta = '', { status = false } = {}) => {
       if (!description && !meta) return;
       const section = element('section', 'html-game-ui__house-action-skill');
       section.append(element('div', 'html-game-ui__house-action-skill-name', title));
-      if (description) section.append(element('p', 'html-game-ui__house-action-skill-description', description));
-      if (meta) section.append(element('div', 'html-game-ui__house-action-skill-meta', meta));
+      if (status) {
+        if (description) appendStatusValue(section, 'BASE', description, 'plus');
+        if (meta) appendStatusValue(section, 'ATUAL', meta, 'bonus');
+      } else {
+        if (description) section.append(element('p', 'html-game-ui__house-action-skill-description', description));
+        if (meta) section.append(element('div', 'html-game-ui__house-action-skill-meta', meta));
+      }
       details.append(section);
     };
 
@@ -71,7 +86,8 @@ export default class WaifuCardDetailsPanel {
       addSection(
         card.activeAbility.name || 'Habilidade ativa',
         card.activeAbility.description || '',
-        currentActiveAbilityDescription(card.activeAbility, card.quality || 'D', card.intimacyLevel || 1)
+        currentActiveAbilityDescription(card.activeAbility, card.quality || 'D', card.intimacyLevel || 1),
+        { status: true }
       );
     }
 
@@ -79,7 +95,8 @@ export default class WaifuCardDetailsPanel {
       addSection(
         passive.name || 'Habilidade passiva',
         passive.description || '',
-        currentPassiveAbilityDescription(passive, card.quality || 'D', card.intimacyLevel || 1)
+        currentPassiveAbilityDescription(passive, card.quality || 'D', card.intimacyLevel || 1),
+        { status: true }
       );
     }
 

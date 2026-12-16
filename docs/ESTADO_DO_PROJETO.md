@@ -1,3 +1,8 @@
+## 2.39.121 — diferenciação visual dos status da carta
+
+- Habilidades ativas e passivas no painel de detalhes apresentam valores BASE em dourado e valores ATUAIS em azul-ciano.
+- Os valores atuais continuam sendo calculados pelos sistemas existentes de qualidade e intimidade; a mudança é apenas de apresentação.
+
 ## 2.39.120 — painel independente de detalhes da carta
 
 - O botão DETALHES do equipamento abre um painel registrado e independente, com a composição de carta e informações baseada na tela de ações da Casa.

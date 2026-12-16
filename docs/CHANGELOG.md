@@ -1,3 +1,8 @@
+## 2.39.121 — diferenciar status-base e status atuais (16/12/2026)
+
+- No painel de detalhes da carta, habilidades ativas e passivas agora identificam explicitamente BASE e ATUAL.
+- Valores-base usam dourado; valores atuais, já escalados por qualidade e intimidade, usam azul-ciano. Os cálculos de combate e progressão permanecem inalterados.
+
 ## 2.39.120 — abrir detalhes da carta em painel independente (15/12/2026)
 
 - DETALHES no equipamento abre um painel próprio com a mesma moldura e navegação da Casa.

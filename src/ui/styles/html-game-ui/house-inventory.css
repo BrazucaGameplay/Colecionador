@@ -762,3 +762,35 @@
   .html-game-ui__intimacy-gift-icon { width:24px; height:36px; }
   .html-game-ui__intimacy-gift-name { font-size:9px; }
 }
+
+/* Detalhes da carta: BASE em dourado e valor ATUAL em azul-ciano. */
+.html-game-ui__panel--waifus .html-game-ui__house-action-skill-value {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:4px 7px;
+  margin:0;
+  font-size:clamp(11px,2.65vw,13px);
+  line-height:1.25;
+  font-variant-numeric:tabular-nums;
+}
+.html-game-ui__panel--waifus .html-game-ui__house-action-skill-value-label {
+  flex:0 0 auto;
+  font-size:.72em;
+  font-weight:800;
+  letter-spacing:.09em;
+  opacity:.82;
+}
+.html-game-ui__panel--waifus .html-game-ui__house-action-skill-value-text {
+  min-width:0;
+  flex:1 1 70%;
+  overflow-wrap:anywhere;
+}
+.html-game-ui__panel--waifus .html-game-ui__house-action-skill-plus {
+  color:#F5D58A;
+  text-shadow:0 0 5px rgba(245,213,138,.16);
+}
+.html-game-ui__panel--waifus .html-game-ui__house-action-skill-bonus {
+  color:#65D9FF;
+  text-shadow:0 0 6px rgba(40,170,255,.34);
+}
