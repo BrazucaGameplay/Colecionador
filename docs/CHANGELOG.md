@@ -1,3 +1,9 @@
+## 2.39.111 — corrigir sobreposição das passivas e restaurar detalhes por carta (15/12/2026)
+
+- O equipamento do Perfil passou a usar fluxo vertical para separar estruturalmente as cartas da área de status, eliminando o posicionamento absoluto que causava sobreposição.
+- Restaurado o botão DETALHES em cada carta; ele filtra a área inferior para as passivas daquela waifu, com ação para voltar à visão de todas as cartas.
+- Mantida a exibição dos valores efetivos das passivas, sem descrições narrativas.
+
 ## 2.39.110 — corrigir leitura dos atributos passivos e ajuste em telas baixas (15/12/2026)
 
 - A leitura das passivas agora reconhece também os efeitos de atributo cadastrados sem o campo explícito `type`, aplicando a escala de qualidade e intimidade.

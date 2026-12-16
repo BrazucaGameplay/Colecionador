@@ -1,3 +1,9 @@
+## 2.39.111 — layout e detalhes das passivas no Perfil
+
+- Cartas e status das passivas ocupam regiões separadas em fluxo vertical, sem sobreposição.
+- Cada carta possui botão DETALHES para filtrar seus valores passivos; a área também permite retornar à visão conjunta.
+- Os valores exibidos continuam considerando qualidade e intimidade individuais.
+
 ## 2.39.110 — compatibilidade dos status passivos e telas baixas
 
 - Efeitos de atributos cadastrados diretamente em `passive.effect` são exibidos com os valores escalados por qualidade e intimidade.

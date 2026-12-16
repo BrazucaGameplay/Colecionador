@@ -1086,6 +1086,7 @@ export default class HtmlPanel {
         frame.append(art.node);
         slot.append(frame);
         slot.append(imageButton('REMOVER', UI.button200, () => this.unequipWaifu(index), 'html-game-ui__waifu-equip-equip'));
+        slot.append(imageButton('DETALHES', UI.button200, () => this.renderWaifuPassiveSummary(equipped, index), 'html-game-ui__waifu-equip-equip html-game-ui__waifu-equip-details-button'));
         for (const skin of (definition?.skin ? [definition.skin] : [])) {
           const skinSystem = this.game?.waifuAbilities;
           const active = skinSystem?.isSkinActive?.(skin.id) || false;
@@ -1113,7 +1114,7 @@ export default class HtmlPanel {
     this.refreshWaifuSkinButtons();
   }
 
-  renderWaifuPassiveSummary(equipped) {
+  renderWaifuPassiveSummary(equipped, selectedIndex = null) {
     const formatNumber = value => {
       const number = Number(value);
       return Number.isFinite(number) ? number.toLocaleString('pt-BR', { maximumFractionDigits: 2 }) : '0';
@@ -1130,10 +1131,11 @@ export default class HtmlPanel {
       tenacity: 'Tenacidade', skillPower: 'Poder da habilidade'
     };
     const content = element('div', 'html-game-ui__waifu-equip-details-content');
-    content.append(element('div', 'html-game-ui__waifu-equip-details-heading', 'STATUS DAS PASSIVAS'));
+    content.append(element('div', 'html-game-ui__waifu-equip-details-heading', selectedIndex === null ? 'STATUS DAS PASSIVAS' : 'PASSIVAS · ' + (equipped[selectedIndex]?.name || 'WAIFU')));
     let hasPassive = false;
 
-    for (const card of equipped) {
+    const selectedCards = selectedIndex === null ? equipped : [equipped[selectedIndex]];
+    for (const card of selectedCards) {
       if (!card?.instanceId) continue;
       const definition = WAIFU_CATALOG.find(item => item.id === card.waifuId);
       const passives = definition?.passiveAbilities || [];
@@ -1197,6 +1199,11 @@ export default class HtmlPanel {
 
     if (!hasPassive) {
       content.append(element('p', 'html-game-ui__waifu-equip-passive-empty', 'Nenhum status passivo cadastrado.'));
+    }
+    if (selectedIndex !== null) {
+      content.append(imageButton('TODAS AS CARTAS', UI.button300,
+        () => this.renderWaifuPassiveSummary(equipped),
+        'html-game-ui__waifu-equip-details-back'));
     }
     this.waifuEquipDetails.replaceChildren(content);
     this.waifuEquipDetails.hidden = false;
