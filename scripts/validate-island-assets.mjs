@@ -125,10 +125,13 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
       throw new Error('A Ilha 4 deve possuir 29 instâncias e nove assets decorativos registrados.');
     }
     const placement = config.terrainPlacement;
-    if (config.world.width !== 6000 || config.world.height !== 8400 ||
+    if (config.world.width !== 6000 || config.world.height !== 10800 ||
+        config.shape?.centerX !== 3000 || config.shape?.centerY !== 5400 ||
         placement?.x !== 0 || placement?.y !== 2400 ||
-        placement?.width !== 6000 || placement?.height !== 6000) {
-      throw new Error('A Ilha Glacial deve preservar o terreno 6000 × 6000 em Y=2400 dentro do mundo 6000 × 8400.');
+        placement?.width !== 6000 || placement?.height !== 6000 ||
+        placement.y !== 2400 || placement.y + placement.height !== 8400 ||
+        config.world.height - (placement.y + placement.height) !== 2400) {
+      throw new Error('A Ilha Glacial deve manter o terreno 6000 × 6000 em Y=2400, centralizado no mundo 6000 × 10800, com 2400 unidades de oceano abaixo.');
     }
     if (!config.spawn || config.spawn.y < placement.y || config.spawn.y > placement.y + placement.height ||
         layout.some(item => item.y < placement.y || item.y > placement.y + placement.height)) {

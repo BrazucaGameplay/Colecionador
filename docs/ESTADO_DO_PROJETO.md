@@ -1,3 +1,8 @@
+## 2.40.12 — validador da Ilha Glacial
+
+- Validação de assets atualizada para reconhecer o mundo 6000 × 10800, o centro Y=5400 e a faixa inferior de oceano de 2400 unidades.
+- Falha anterior de publicação identificada: regra fixa no validador ainda exigia 6000 × 8400; regra alinhada à configuração vigente.
+
 ## 2.40.11 — enquadramento inicial dos mapas e Ilha Glacial
 
 - A câmera inicial usa o tamanho lógico real do canvas e atualiza os limites do oceano antes do primeiro enquadramento.

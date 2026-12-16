@@ -1,3 +1,8 @@
+## 2.40.12 — alinhar validador à nova área oceânica da Ilha Glacial (16/12/2026)
+
+- Atualizada a validação da Ilha Glacial para o mundo 6000 × 10800, centro Y=5400 e 2400 unidades de oceano abaixo do terreno.
+- Corrigida a causa da falha de publicação: o validador ainda exigia a dimensão anterior de 6000 × 8400.
+
 ## 2.40.11 — corrigir enquadramento inicial dos mapas e centralizar a Ilha Glacial (16/12/2026)
 
 - A câmera inicial passa a usar as dimensões reais do canvas e recalcula os limites do oceano antes do primeiro enquadramento, evitando áreas sem fundo ao entrar no mapa ou atualizar a página.
