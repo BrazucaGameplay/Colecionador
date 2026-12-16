@@ -2,7 +2,7 @@ import { ISLAND_03_LAYOUT, ISLAND_03_VERTICAL_OFFSET } from '../../map-layout/is
 
 export const ISLAND_03_CONFIG = Object.freeze({
   id: 'island-03',
-  name: 'Nova Ilha',
+  name: 'Pântano dos Olhos',
   world: Object.freeze({ width: 3072, height: 4472 }),
   shape: Object.freeze({ centerX: 1536, centerY: 1536 + ISLAND_03_VERTICAL_OFFSET, coreRadius: 1050, baseRadius: 1480, inset: 24 }),
   terrainPlacement: Object.freeze({ x: 0, y: ISLAND_03_VERTICAL_OFFSET, width: 3072, height: 3072 }),

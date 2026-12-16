@@ -1,3 +1,8 @@
+## 2.41.1 — terceira ilha nomeada como Pântano dos Olhos
+
+- O catálogo e a configuração da Ilha 3 exibem Pântano dos Olhos, com descrição alinhada ao terreno pantanoso, às ruínas e à vegetação monstruosa.
+- ID técnico `island-03`, caminho interno legado, assets, encontro do Vigia e conexões permanecem inalterados.
+
 ## 2.41.0 — laser do Vigia do Pântano
 
 - O Vigia ataca exclusivamente com laser roxo HTML/CSS emitido pelo olho, a cada 3 segundos.

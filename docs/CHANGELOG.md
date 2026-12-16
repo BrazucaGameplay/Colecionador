@@ -1,3 +1,9 @@
+## 2.41.1 — renomear a terceira ilha para Pântano dos Olhos (16/12/2026)
+
+- Substituído o nome provisório Nova Ilha por Pântano dos Olhos no catálogo e na configuração da ilha 3.
+- Atualizada a descrição exibida e as referências técnicas ativas, preservando a identidade do encontro do Vigia do Pântano.
+- Mantidos o ID `island-03`, os caminhos dos assets, as posições, as conexões e os dados persistidos.
+
 ## 2.41.0 — implementar laser HTML do Vigia do Pântano (16/12/2026)
 
 - Adicionado laser roxo emitido pelo olho, com um disparo a cada 3 segundos.

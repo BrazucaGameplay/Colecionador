@@ -13,5 +13,3 @@ O catálogo atual registra o Sentinela Caído e seu encontro ativo junto à Cave
 A definição, os sprites e a carta usam a identidade `sentinela-caido`.
 Não colocar IA de Boss dentro do MonsterManager. Toda inscrição de eventos, timer e recurso
 deve ter encerramento explícito.
-
-O `BossAbilitySystem` cria o laser do Vigia como elemento HTML/CSS sobreposto ao canvas. O feixe sai do olho, acompanha a posição atual do jogador, avança até o contato e aplica `stats.attack` uma única vez. O intervalo entre disparos é de 3000 ms. O elemento DOM é removido no impacto, na morte do Boss/jogador ou no encerramento da cena.

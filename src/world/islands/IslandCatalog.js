@@ -8,7 +8,7 @@ import { ISLAND_06_CONFIG } from './ilha-do-bosque/config.js';
 const ISLANDS = Object.freeze([
   Object.freeze({ id: 'island-01', name: 'Floresta dos Novatos', order: 1, available: true, description: 'A primeira ilha de exploração.', config: ISLAND_01_CONFIG }),
   Object.freeze({ id: 'island-02', name: 'Cordilheira Nefasta', order: 2, available: true, description: 'Uma cordilheira áspera de picos rochosos e passagens perigosas.', config: ISLAND_02_CONFIG }),
-  Object.freeze({ id: 'island-03', name: 'Nova Ilha', order: 3, available: true, description: 'Nova área de exploração; conteúdo em preparação.', config: ISLAND_03_CONFIG }),
+  Object.freeze({ id: 'island-03', name: ISLAND_03_CONFIG.name, order: 3, available: true, description: 'Um pântano de ruínas antigas e vegetação inquietante, vigiado pelo Vigia do Pântano.', config: ISLAND_03_CONFIG }),
   Object.freeze({ id: 'island-04', name: 'Ilha Glacial', order: 4, available: true, description: 'Uma ilha de terreno gelado em exploração.', config: ISLAND_04_CONFIG }),
   Object.freeze({ id: 'island-05', name: 'Masmorra Glacial', order: 5, available: true, description: 'Uma arena glacial cercada por muralhas de gelo.', config: ISLAND_05_CONFIG }),
   Object.freeze({ id: 'island-06', name: 'Ilha do Bosque', order: 6, available: true, description: 'Uma clareira verde cercada por rochedos, árvores coloridas e uma ponte de saída.', config: ISLAND_06_CONFIG }),
