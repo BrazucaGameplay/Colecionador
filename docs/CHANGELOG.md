@@ -1,3 +1,10 @@
+## 2.41.0 — implementar laser HTML do Vigia do Pântano (16/12/2026)
+
+- Adicionado laser roxo emitido pelo olho, com um disparo a cada 3 segundos.
+- Feixe HTML/CSS cresce a partir do olho e acompanha a posição atual do jogador; dano de `stats.attack` aplicado somente no contato.
+- Laser é a única forma de dano do Vigia; sem ataque básico, projéteis antigos ou habilidades de área.
+- Elemento HTML tem limpeza explícita em impacto, morte, cancelamento e encerramento da cena.
+
 ## 2.40.19 — desacelerar a animação de repouso do Vigia do Pântano (16/12/2026)
 
 - Reduzida a taxa declarada da spritesheet de repouso de 8 para 2 quadros por segundo (3 quadros por segundo após o multiplicador global de animação).

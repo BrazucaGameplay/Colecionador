@@ -1,3 +1,9 @@
+## 2.41.0 — laser do Vigia do Pântano
+
+- O Vigia ataca exclusivamente com laser roxo HTML/CSS emitido pelo olho, a cada 3 segundos.
+- O feixe acompanha a posição atual do jogador durante o deslocamento; aplica o ataque efetivo do Boss somente ao alcançar o jogador e desaparece após o impacto.
+- Nenhum ataque básico ou outra habilidade causa dano ao Vigia.
+
 ## 2.40.19 — velocidade da animação do Vigia ajustada
 
 - Repouso: taxa declarada reduzida de 8 para 2 quadros por segundo; com o multiplicador global, a reprodução efetiva fica em 3 quadros por segundo.

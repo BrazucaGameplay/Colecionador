@@ -79,7 +79,7 @@ O dano não recebe multiplicador global. Os ataques básicos usam o atributo efe
 
 O escalonamento atual é linear: ataque-base × (1 + (nível − 1) × taxa de crescimento). Os valores da tabela são dados observados no catálogo; não são recomendações de nerf.
 
-**Habilidades de Boss:** o Impacto Sísmico do Sentinela Caído aplica atordoamento, sem dano. O ataque corpo a corpo do Gigante de Gelo Ancião usa `stats.attack`. O Vigia do Pântano está configurado como estacionário e, nesta etapa, não possui ataque básico nem habilidade ativa; o raio laser será integrado posteriormente.
+**Habilidades de Boss:** o Impacto Sísmico do Sentinela Caído aplica atordoamento, sem dano. O ataque corpo a corpo do Gigante de Gelo Ancião usa `stats.attack`. O Vigia do Pântano permanece estacionário e ataca exclusivamente com um laser roxo emitido pelo olho: um disparo a cada 3 segundos, com ponta acompanhando a posição atual do jogador até o impacto. O dano é aplicado somente ao alcançar o jogador; o feixe é um elemento HTML/CSS sobreposto ao canvas e removido após o impacto.
 
 **Procedimento para cada nerf futuro:** revisar a espécie/Boss individualmente; considerar ataque-base, crescimento por nível, velocidade de ataque, penetração, alcance e dano próprio de habilidades; alterar somente os parâmetros aprovados daquela definição; manter o cálculo comum de mitigação e o fluxo de dano compartilhado. Não compensar valores de catálogo com multiplicadores no resolvedor.
 
