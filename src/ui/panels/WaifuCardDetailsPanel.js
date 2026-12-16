@@ -15,8 +15,8 @@ function currentActiveAbilityDescription(ability, qualityId, intimacyLevel) {
 }
 
 function currentPassiveAbilityDescription(passive, qualityId, intimacyLevel) {
-  if (!passive) return '';
-  const scaled = { ...passive, combatEffect: undefined };
+  if (!passive) return { base: '', current: '' };
+  const scaled = { ...passive };
   if (passive.effect) {
     scaled.effect = scaleIntimacyEffect(
       { ...passive.effect, type: 'modify-stat' }, qualityId, intimacyLevel
@@ -26,11 +26,25 @@ function currentPassiveAbilityDescription(passive, qualityId, intimacyLevel) {
     scaled.effects = scaleAbilityEffects(passive.effects, qualityId, intimacyLevel);
   }
   if (Array.isArray(passive.modifiers)) {
-    scaled.modifiers = passive.modifiers.map(effect =>
-      scaleIntimacyEffect(effect, qualityId, intimacyLevel)
-    );
+    scaled.modifiers = scaleAbilityEffects(passive.modifiers, qualityId, intimacyLevel);
   }
-  return buildPassiveAbilityDescription(scaled);
+  if (passive.combatEffect) {
+    const combat = { ...passive.combatEffect };
+    if (combat.type === 'damage-to-energy') {
+      const gain = scaled.effects?.find(effect => effect.type === 'gain-energy');
+      if (Number.isFinite(gain?.amount)) combat.amount = gain.amount;
+    } else if (combat.type === 'damage-per-kill') {
+      const modifier = scaled.modifiers?.find(effect => effect.type === 'damage-modifier' && effect.perStack);
+      const duration = scaled.effects?.find(effect => effect.type === 'apply-status');
+      if (Number.isFinite(modifier?.value)) combat.bonusPerStack = modifier.value;
+      if (Number.isFinite(duration?.durationMs)) combat.durationMs = duration.durationMs;
+    }
+    scaled.combatEffect = combat;
+  }
+  return {
+    base: buildPassiveAbilityDescription(passive),
+    current: buildPassiveAbilityDescription(scaled)
+  };
 }
 
 function appendStatusValue(section, label, value, variant) {
@@ -65,22 +79,19 @@ export default class WaifuCardDetailsPanel {
         (quality?.name || 'Plebeia') + ' · Intimidade Nv. ' + (card.intimacyLevel || 1))
     );
 
-    const addSection = (title, description, meta = '', { status = false } = {}) => {
-      if (!description && !meta) return;
+    const addSection = (title, baseValue, currentValue = '', { status = false } = {}) => {
+      if (!baseValue && !currentValue) return;
       const section = element('section', 'html-game-ui__house-action-skill');
       section.append(element('div', 'html-game-ui__house-action-skill-name', title));
       if (status) {
-        if (description) appendStatusValue(section, 'BASE', description, 'plus');
-        if (meta) appendStatusValue(section, 'ATUAL', meta, 'bonus');
+        if (baseValue) appendStatusValue(section, 'BASE', baseValue, 'plus');
+        if (currentValue) appendStatusValue(section, 'ATUAL', currentValue, 'bonus');
       } else {
-        if (description) section.append(element('p', 'html-game-ui__house-action-skill-description', description));
-        if (meta) section.append(element('div', 'html-game-ui__house-action-skill-meta', meta));
+        if (baseValue) section.append(element('div', 'html-game-ui__house-action-skill-meta', baseValue));
+        if (currentValue) section.append(element('div', 'html-game-ui__house-action-skill-meta', currentValue));
       }
       details.append(section);
     };
-
-    addSection('DESCRIÇÃO', card.description || 'Descrição ainda não cadastrada.');
-    if (card.role) addSection('FUNÇÃO', card.role);
 
     if (card.activeAbility) {
       addSection(
@@ -92,15 +103,16 @@ export default class WaifuCardDetailsPanel {
     }
 
     for (const passive of card.passiveAbilities || []) {
-      addSection(
-        passive.name || 'Habilidade passiva',
-        passive.description || '',
-        currentPassiveAbilityDescription(passive, card.quality || 'D', card.intimacyLevel || 1),
-        { status: true }
-      );
+      const values = currentPassiveAbilityDescription(passive, card.quality || 'D', card.intimacyLevel || 1);
+      addSection(passive.name || 'Habilidade passiva', values.base, values.current, { status: true });
     }
 
-    if (card.skin) addSection('SKIN · ' + card.skin.name, card.skin.description || 'Skin vinculada à carta.');
+    if (card.skin) {
+      const skin = element('section', 'html-game-ui__house-action-skill');
+      skin.append(element('div', 'html-game-ui__house-action-skill-name', 'SKIN'));
+      skin.append(element('div', 'html-game-ui__house-action-skill-meta', card.skin.name));
+      details.append(skin);
+    }
     summary.append(cardCell, details);
     this.root.append(summary);
     this.container.append(this.root);

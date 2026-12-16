@@ -752,14 +752,14 @@ export default class HtmlPanel {
     const fmt = value => Number.isFinite(Number(value)) ? String(Number(Number(value).toFixed(2))) : '0';
     const signed = value => (Number(value) > 0 ? '+' : '') + fmt(Number(value) || 0);
     const statLabels = { attack:'Ataque', defense:'Defesa', penetration:'Penetração', attackSpeed:'Velocidade de ataque', movementSpeed:'Velocidade de movimento', maxHealth:'Vida máxima', maxEnergy:'Energia máxima', healthRegen:'Regeneração de vida', energyRegen:'Regeneração de energia', tenacity:'Tenacidade', skillPower:'Poder da habilidade' };
-    const addBonus = (name, description, value, detail) => {
+    const addBonus = (name, value, detail) => {
       const row = element('article', 'html-game-ui__intimacy-bonus');
       row.append(element('div', 'html-game-ui__intimacy-bonus-name', name));
       if (value) row.append(element('div', 'html-game-ui__intimacy-bonus-value', value));
       if (detail) row.append(element('div', 'html-game-ui__intimacy-bonus-detail', detail));
       bonusList.append(row);
     };
-    const formatEffect = (name, description, effect) => {
+    const formatEffect = (name, effect) => {
       const category = getIntimacyCategory(effect);
       const scaled = getIntimacyEffectValue(effect, qualityId, progress.level);
       if (!category || !scaled) return false;
@@ -788,7 +788,7 @@ export default class HtmlPanel {
                     : effect.type === 'apply-status' ? String(effect.status || 'Efeito').replaceAll('-', ' ')
                       : effect.type === 'damage-modifier' ? (effect.direction === 'incoming' ? 'Redução de dano recebido' : 'Dano adicional')
                         : config.label;
-      addBonus(name, description, label + ': ' + value + target + condition,
+      addBonus(name, label + ': ' + value + target + condition,
         'Base: ' + base + ' · Intimidade: ' + bonus + ' · ' + rule);
       return true;
     };
@@ -805,20 +805,16 @@ export default class HtmlPanel {
     const ability = definition?.activeAbility;
     if (ability) {
       for (const effect of flattenEffects(ability.effects).filter(effect => getIntimacyCategory(effect))) {
-        formatEffect(ability.name, ability.flavorDescription || ability.description, effect);
+        formatEffect(ability.name, effect);
       }
     }
     for (const passive of definition?.passiveAbilities || []) {
-      const description = passive.flavorDescription || passive.description || '';
       const effects = passive.effect ? [{ ...passive.effect, type: 'modify-stat' }]
         : [...(Array.isArray(passive.effects) ? flattenEffects(passive.effects) : []),
            ...(Array.isArray(passive.modifiers) ? passive.modifiers : [])];
       const rendered = effects.filter(effect => getIntimacyCategory(effect))
-        .map(effect => formatEffect(passive.name, description, effect)).some(Boolean);
-      if (!rendered && (passive.statusSummary || passive.description)) {
-        addBonus(passive.name, description, passive.statusSummary || passive.description,
-          'Efeito sem valor numérico escalável na configuração atual.');
-      }
+        .map(effect => formatEffect(passive.name, effect)).some(Boolean);
+
     }
     if (!bonusList.children.length) bonusList.append(element('p', 'html-game-ui__intimacy-empty-bonus', 'Esta carta ainda não possui bônus de atributo ou efeitos passivos cadastrados.'));
     bonuses.append(bonusList);

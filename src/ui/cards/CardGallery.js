@@ -50,8 +50,8 @@ function currentActiveAbilityDescription(ability, qualityId, intimacyLevel) {
 }
 
 function currentPassiveAbilityDescription(passive, qualityId, intimacyLevel) {
-  if (!passive) return '';
-  const scaled = { ...passive, combatEffect: undefined };
+  if (!passive) return { base: '', current: '' };
+  const scaled = { ...passive };
   if (passive.effect) {
     scaled.effect = scaleIntimacyEffect(
       { ...passive.effect, type: 'modify-stat' }, qualityId, intimacyLevel
@@ -61,9 +61,20 @@ function currentPassiveAbilityDescription(passive, qualityId, intimacyLevel) {
     scaled.effects = scaleAbilityEffects(passive.effects, qualityId, intimacyLevel);
   }
   if (Array.isArray(passive.modifiers)) {
-    scaled.modifiers = passive.modifiers.map(effect =>
-      scaleIntimacyEffect(effect, qualityId, intimacyLevel)
-    );
+    scaled.modifiers = scaleAbilityEffects(passive.modifiers, qualityId, intimacyLevel);
+  }
+  if (passive.combatEffect) {
+    const combat = { ...passive.combatEffect };
+    if (combat.type === 'damage-to-energy') {
+      const gain = scaled.effects?.find(effect => effect.type === 'gain-energy');
+      if (Number.isFinite(gain?.amount)) combat.amount = gain.amount;
+    } else if (combat.type === 'damage-per-kill') {
+      const modifier = scaled.modifiers?.find(effect => effect.type === 'damage-modifier' && effect.perStack);
+      const duration = scaled.effects?.find(effect => effect.type === 'apply-status');
+      if (Number.isFinite(modifier?.value)) combat.bonusPerStack = modifier.value;
+      if (Number.isFinite(duration?.durationMs)) combat.durationMs = duration.durationMs;
+    }
+    scaled.combatEffect = combat;
   }
   return buildPassiveAbilityDescription(scaled);
 }
@@ -306,7 +317,7 @@ export default class CardGallery {
 
     const back = node('div', 'html-game-ui__card-face html-game-ui__card-face--back');
     back.append(node('span', 'html-game-ui__card-detail-title', entry.name));
-    back.append(node('span', 'html-game-ui__card-back-subtitle', entry.description ? 'DESCRIÇÃO' : 'STATUS'));
+    back.append(node('span', 'html-game-ui__card-back-subtitle', 'STATUS'));
     if (entry.category === 'waifu') {
       if (entry.role) {
         back.append(node('span', 'html-game-ui__card-back-section-title', 'FUNÇÃO'));
@@ -314,7 +325,6 @@ export default class CardGallery {
         role.append(node('strong', '', entry.role));
         back.append(role);
       }
-      back.append(node('p', 'html-game-ui__card-description', entry.description || 'Descrição ainda não cadastrada.'));
       if (entry.activeAbility) {
         const active = node('div', 'html-game-ui__card-back-active');
         active.append(node('strong', 'html-game-ui__card-back-active-title', entry.activeAbility.name));
@@ -340,7 +350,6 @@ export default class CardGallery {
       if (entry.skin) {
         const skin = node('div', 'html-game-ui__card-back-item');
         skin.append(node('strong', '', 'SKIN: ' + entry.skin.name));
-        skin.append(node('span', '', entry.skin.description || 'Skin vinculada à carta.'));
         back.append(skin);
       }
       if (entry.quantity > 1) back.append(node('span', 'html-game-ui__card-back-quantity', 'Quantidade na coleção: ' + entry.quantity));

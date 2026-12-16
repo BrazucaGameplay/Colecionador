@@ -1,3 +1,10 @@
+## 2.40.9 — descrições exclusivamente mecânicas
+
+- Catálogo de waifus sem textos narrativos ou campos textuais de descrição; permanecem nomes, efeitos, parâmetros e dados de progressão.
+- Painéis apresentam valores operacionais gerados a partir dos efeitos cadastrados, com unidades padronizadas e comparação BASE/ATUAL.
+- Passivas especiais preservam os dados de combate e refletem os modificadores de qualidade/intimidade na apresentação.
+- Nenhuma alteração nas regras de combate, inventário ou persistência.
+
 ## 2.40.8 — alinhar dinâmica visual do painel da Casa
 
 - A composição agora segue o painel padrão: carta à esquerda, informações à direita, rolagem independente e ações no rodapé.

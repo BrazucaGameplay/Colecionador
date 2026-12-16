@@ -22,7 +22,7 @@ function seconds(milliseconds) { return number(milliseconds / 1000); }
 function signed(value) { return (value > 0 ? '+' : '') + number(value); }
 function statDescription(effect) {
   const label = STAT_LABELS[effect.stat] || effect.stat || 'Atributo';
-  const suffix = effect.mode === 'percent' ? '%' : '';
+  const suffix = effect.mode === 'percent' ? '%' : ['healthRegen', 'energyRegen'].includes(effect.stat) ? '/s' : '';
   return label + ': ' + signed(effect.value) + suffix;
 }
 
@@ -37,6 +37,9 @@ export function buildActiveAbilityDescription(ability) {
   const heals = effects.filter(effect => effect.type === 'heal' && Number.isFinite(effect.value));
   const projectile = effects.find(effect => effect.type === 'projectile');
   const hits = Math.max(1, Number(projectile?.hits) || 1);
+  const directScalesWithSkillPower = damages.some(effect => effect.multiplier?.stat === 'skillPower');
+  const dotScalesWithSkillPower = dots.some(effect => effect.multiplier?.stat === 'skillPower');
+  const scalesWithSkillPower = directScalesWithSkillPower || dotScalesWithSkillPower;
   const directTotal = damages.reduce((sum, effect) => sum + effect.value, 0) * hits;
   const dotTotal = dots.reduce((sum, effect) => {
     const ticks = effect.durationMs / Math.max(1, effect.intervalMs || 1000);
@@ -46,13 +49,13 @@ export function buildActiveAbilityDescription(ability) {
   if (damages.length) {
     const perImpact = damages.reduce((sum, effect) => sum + effect.value, 0);
     parts.push(hits > 1
-      ? 'Dano por impacto: ' + number(perImpact) + ' · Impactos: ' + hits + ' · Dano total potencial: ' + number(directTotal)
-      : 'Dano: ' + number(perImpact));
+      ? (directScalesWithSkillPower ? 'Dano base por impacto: ' : 'Dano por impacto: ') + number(perImpact) + ' · Impactos: ' + hits + ' · ' + (directScalesWithSkillPower ? 'Dano total potencial base: ' : 'Dano total potencial: ') + number(directTotal)
+      : (directScalesWithSkillPower ? 'Dano base: ' : 'Dano: ') + number(perImpact));
   }
   for (const dot of dots) {
     const perSecond = dot.value * 1000 / Math.max(1, dot.intervalMs || 1000);
     const total = dot.value * (dot.durationMs / Math.max(1, dot.intervalMs || 1000));
-    parts.push((dot.descriptionLabel || 'Dano contínuo') + ': ' + number(perSecond) + '/s por ' +
+    parts.push((dot.descriptionLabel || (dotScalesWithSkillPower ? 'Dano contínuo base' : 'Dano contínuo')) + ': ' + number(perSecond) + '/s por ' +
       seconds(dot.durationMs) + ' s (' + number(total) + ' no total por alvo)');
   }
   for (const hot of hots) {
@@ -63,7 +66,7 @@ export function buildActiveAbilityDescription(ability) {
   }
   for (const heal of heals) parts.push('Cura: ' + number(heal.value) + ' de vida por aplicação');
   if (dots.length && damages.length) {
-    parts.push('Dano combinado por alvo: ' + number(directTotal + dotTotal));
+    parts.push((scalesWithSkillPower ? 'Dano combinado por alvo (base): ' : 'Dano combinado por alvo: ') + number(directTotal + dotTotal));
   } else if (dots.length && hits > 1) {
     parts.push('Dano total potencial: ' + number(dotTotal * hits));
   }
@@ -99,6 +102,7 @@ export function buildActiveAbilityDescription(ability) {
     }
   }
 
+  if (scalesWithSkillPower) parts.push('Escala com Poder da Habilidade');
   if (projectile && Number.isFinite(projectile.speed)) parts.push('Velocidade do projétil: ' + number(projectile.speed));
   if (Number.isFinite(ability.cooldownMs) && ability.cooldownMs > 0) parts.push('Recarga: ' + seconds(ability.cooldownMs) + ' s');
   const energy = ability.cost?.energy ?? ability.energyCost;
@@ -114,12 +118,12 @@ export function buildPassiveAbilityDescription(passive) {
     return 'Energia recebida ao sofrer dano: +' + number(combat.amount) + ' por golpe';
   }
   if (combat?.type === 'damage-vs-marked') {
-    return 'Dano adicional contra inimigos marcados: +' + number(combat.bonus);
+    return 'Dano adicional: +' + number(combat.bonus) + ' contra inimigos marcados';
   }
   if (combat?.type === 'damage-per-kill') {
     const perKill = Number(combat.bonusPerStack) || 0;
     const maximum = perKill * Math.max(1, Number(combat.maxStacks) || 1);
-    return 'Dano: +' + number(perKill) + ' por eliminação · Máximo: +' + number(maximum) +
+    return 'Dano adicional: +' + number(perKill) + ' por eliminação · Máximo: +' + number(maximum) +
       ' · Duração: ' + seconds(combat.durationMs) + ' s';
   }
 
@@ -138,15 +142,17 @@ export function buildPassiveAbilityDescription(passive) {
     } else if (effect.type === 'damage-modifier' && Number.isFinite(effect.value)) {
       if (effect.direction === 'incoming' || effect.value < 0) {
         const condition = effect.condition?.sourceSpeciesIds?.length ? ' contra criaturas de gelo' : '';
-        parts.push('Redução de dano recebido: ' + number(Math.abs(effect.value)) + condition);
+        const suffix = effect.mode === 'percent' ? '%' : '';
+        parts.push('Redução de dano recebido: ' + number(Math.abs(effect.value)) + suffix + condition);
       } else {
         const condition = effect.condition?.targetHasStatus === 'hecathria-ruin'
           ? ' contra inimigos afetados pelo Decreto da Ruína'
           : effect.condition?.targetHasStatus ? ' contra inimigos sob efeito' : '';
-        parts.push('Dano adicional: +' + number(effect.value) + condition);
+        const suffix = effect.mode === 'percent' ? '%' : '';
+        parts.push('Dano adicional: +' + number(effect.value) + suffix + condition);
       }
     }
   }
   if (parts.length) return [...new Set(parts)].join(' · ');
-  return passive.statusSummary || passive.valueDescription || passive.description || '';
+  return '';
 }

@@ -1,3 +1,10 @@
+## 2.40.9 — remover textos narrativos e padronizar efeitos das waifus (16/12/2026)
+
+- Removidos do catálogo os textos narrativos de personagens e habilidades, incluindo campos de flavor, descrições livres e resumos textuais redundantes.
+- Painéis de cartas e progressão de intimidade exibem somente nomes e efeitos mecânicos derivados dos dados estruturados.
+- Padronizadas as unidades de regeneração por segundo e corrigidos os valores-base/atuais das passivas especiais com escala de qualidade e intimidade.
+- Indicada a dependência de Poder da Habilidade nos efeitos de dano que usam multiplicador, evitando apresentar o valor como dano final fixo.
+
 ## 2.40.8 — alinhar composição do painel da Casa ao padrão (16/12/2026)
 
 - Substituída a grade assimétrica por composição horizontal: carta à esquerda e detalhes à direita, como no painel padrão.

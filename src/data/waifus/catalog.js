@@ -12,12 +12,10 @@ export const WAIFU_CATALOG = Object.freeze([
     name: 'Hécathria',
     displaySpeciesName: 'Hécathria',
     rarity: 'Lendário',
-    description: 'Uma presença abissal que domina a ruína e transforma a resistência dos inimigos em vantagem para sua invocadora.',
     cardAsset: 'assets/cards/waifus/Hécathria.webp',
     activeAbility: createActiveAbility({
       id: 'hecathria-decreto-da-ruina',
       name: 'Decreto da Ruína',
-      flavorDescription: 'Cria um campo centrado na protagonista que causa dano contínuo aos inimigos próximos.',
       kind: 'area-damage-over-time',
       iconAsset: 'assets/ui/abilities/hecathria-decree-of-ruin.svg',
       radius: 450,
@@ -35,35 +33,23 @@ export const WAIFU_CATALOG = Object.freeze([
       Object.freeze({
         id: 'hecathria-pacto-infernal',
         name: 'Pacto Infernal',
-        description: 'Energia recebida ao sofrer dano: +5 por golpe',
-        valueDescription: '+5 de energia a cada golpe recebido.',
-        flavorDescription: 'Concede 5 pontos de energia sempre que recebe um golpe.',
         combatEffect: Object.freeze({ type: 'damage-to-energy', amount: 5 }),
         trigger: 'damage-taken',
-        effects: Object.freeze([Object.freeze({ type: 'gain-energy', amount: 5 })]),
-        statusSummary: 'Concede 5 pontos de energia por golpe recebido.'
+        effects: Object.freeze([Object.freeze({ type: 'gain-energy', amount: 5 })])
       }),
       Object.freeze({
         id: 'hecathria-marca-da-condenacao',
         name: 'Marca da Condenação',
-        description: 'Dano adicional contra inimigos afetados pelo Decreto da Ruína: +35',
-        valueDescription: '+35 de dano contra alvos sob o efeito do Decreto da Ruína.',
-        flavorDescription: 'A protagonista causa 35 pontos adicionais de dano aos inimigos atingidos pelo dano contínuo do Decreto da Ruína.',
         trigger: 'always',
-        modifiers: Object.freeze([Object.freeze({ type: 'damage-modifier', mode: 'flat', value: 35, condition: Object.freeze({ targetHasStatus: 'hecathria-ruin' }) })]),
-        statusSummary: '+35 de dano contra inimigos afetados pelo Decreto da Ruína.'
+        modifiers: Object.freeze([Object.freeze({ type: 'damage-modifier', mode: 'flat', value: 35, condition: Object.freeze({ targetHasStatus: 'hecathria-ruin' }) })])
       }),
       Object.freeze({
         id: 'hecathria-heranca-abissal',
         name: 'Herança Abissal',
-        description: 'Dano: +10 por eliminação | Máximo: +50 | Duração: 6 s',
-        valueDescription: '+10 de dano por eliminação, até +50, durante 6 segundos.',
-        flavorDescription: 'Cada inimigo eliminado concede +10 de dano temporário, até +50; novas eliminações renovam a duração.',
         combatEffect: Object.freeze({ type: 'damage-per-kill', bonusPerStack: 10, maxStacks: 5, durationMs: 6000 }),
         trigger: 'kill',
         effects: Object.freeze([Object.freeze({ type: 'apply-status', target: 'self', status: 'hecathria-abyssal-inheritance', durationMs: 6000, stackOn: 'stack', maxStacks: 5, stacks: 1 })]),
-        modifiers: Object.freeze([Object.freeze({ type: 'damage-modifier', mode: 'flat', value: 10, perStack: true, stackTarget: 'caster', stackStatus: 'hecathria-abyssal-inheritance' })]),
-        statusSummary: '+10 de dano por eliminação, até +50, durante 6 segundos.'
+        modifiers: Object.freeze([Object.freeze({ type: 'damage-modifier', mode: 'flat', value: 10, perStack: true, stackTarget: 'caster', stackStatus: 'hecathria-abyssal-inheritance' })])
       })
     ])
   }),
@@ -73,13 +59,10 @@ export const WAIFU_CATALOG = Object.freeze([
     displaySpeciesName: 'Orca',
     rarity: 'Incomum',
     cardAsset: 'assets/cards/waifus/ogra.webp',
-    description: 'Uma guerreira orc de força impressionante e espírito resiliente. Sua presença firme inspira resistência diante dos perigos.',
     activeAbility: createActiveAbility({
       id: 'orca-regeneracao-orca',
       name: 'Regeneração Orca',
       iconAsset: 'assets/ui/abilities/ogra-regeneration.svg',
-
-      flavorDescription: 'A vitalidade da Orca restaura gradualmente a vida do protagonista.',
       kind: 'heal-over-time',
       cooldownMs: 15000,
       cost: Object.freeze({ energy: 0 }),
@@ -89,10 +72,8 @@ export const WAIFU_CATALOG = Object.freeze([
     }),
     passiveAbilities: Object.freeze([
       Object.freeze({ id: 'orca-regeneracao-brutal', name: 'Regeneração Brutal',
-        description: 'Regeneração de vida: +8/s', flavorDescription: 'A constituição resistente da Orca acelera a recuperação de vida fora de combate.',
         effect: Object.freeze({ stat: 'healthRegen', mode: 'flat', value: 8 }) }),
       Object.freeze({ id: 'orca-vitalidade-colossal', name: 'Vitalidade Colossal',
-        description: 'Vida máxima: +250', flavorDescription: 'A força vital da Orca amplia a vida máxima do protagonista.',
         effect: Object.freeze({ stat: 'maxHealth', mode: 'flat', value: 250 }) })
     ])
   }),
@@ -100,12 +81,9 @@ export const WAIFU_CATALOG = Object.freeze([
     id: 'azrathia', name: 'Azrathia', displaySpeciesName: 'Azrathia',
     rarity: 'Épico',
     cardAsset: 'assets/cards/waifus/azrathia.webp',
-    description: 'Uma guardiã ligada ao poder do Sentinela Caído. Azrathia domina a força sísmica e carrega a determinação de proteger aqueles que lutam ao seu lado.',
     activeAbility: createActiveAbility({
       id: 'azrathia-seismic-rupture',
       name: 'Ruptura Sísmica',
-
-      flavorDescription: 'Canaliza a força do Sentinela Caído no solo, liberando uma onda sísmica que fere e atordoa os inimigos próximos.',
       kind: 'area-stun',
       iconAsset: 'assets/ui/abilities/azrathia-seismic-impact.webp',
       cooldownMs: 12000,
@@ -116,13 +94,10 @@ export const WAIFU_CATALOG = Object.freeze([
     }),
     passiveAbilities: Object.freeze([
       Object.freeze({ id: 'azrathia-sentinel-armor', name: 'Couraça do Sentinela',
-        description: 'Defesa: +5', flavorDescription: 'A resistência do antigo guardião reforça a defesa de quem equipa Azrathia.',
         effect: Object.freeze({ stat: 'defense', mode: 'flat', value: 5 }) }),
       Object.freeze({ id: 'azrathia-ancient-fury', name: 'Fúria Ancestral',
-        description: 'Velocidade de ataque: +25%', flavorDescription: 'A fúria do Sentinela acelera os ataques do jogador.',
         effect: Object.freeze({ stat: 'attackSpeed', mode: 'percent', value: 25 }) }),
       Object.freeze({ id: 'azrathia-colossal-resilience', name: 'Resistência Colossal',
-        description: 'Vida máxima: +200', flavorDescription: 'A robustez colossal do Sentinela amplia a vida máxima do jogador.',
         effect: Object.freeze({ stat: 'maxHealth', mode: 'flat', value: 200 }) })
     ])
   }),
@@ -132,22 +107,18 @@ export const WAIFU_CATALOG = Object.freeze([
     displaySpeciesName: 'Slime',
     rarity: 'Comum',
     cardAsset: 'assets/cards/waifus/card_slime.webp',
-    description: 'Uma criatura gelatinosa que aprendeu a assumir uma forma humanoide. Sua resistência incomum protege quem a equipa, enquanto sua gosma azul atinge os inimigos à distância.',
-    activeAbility: createActiveAbility({ id: 'blue-slime-projectile', name: 'Gosma Azul', flavorDescription: 'Dispara um projétil de gosma azul contra o inimigo.', kind: 'projectile', iconAsset: 'assets/ui/abilities/blue-slime-skill-final.png', cooldownMs: 10000, cost: Object.freeze({ energy: 10 }), targeting: Object.freeze({ type: 'current-target' }), effects: Object.freeze([Object.freeze({ type: 'projectile', speed: 520, onHit: Object.freeze([Object.freeze({ type: 'damage', target: 'target', value: 300, multiplier: Object.freeze({ stat: 'skillPower' }) })]) })]) }),
+    activeAbility: createActiveAbility({ id: 'blue-slime-projectile', name: 'Gosma Azul', kind: 'projectile', iconAsset: 'assets/ui/abilities/blue-slime-skill-final.png', cooldownMs: 10000, cost: Object.freeze({ energy: 10 }), targeting: Object.freeze({ type: 'current-target' }), effects: Object.freeze([Object.freeze({ type: 'projectile', speed: 520, onHit: Object.freeze([Object.freeze({ type: 'damage', target: 'target', value: 300, multiplier: Object.freeze({ stat: 'skillPower' }) })]) })]) }),
     passiveAbilities: Object.freeze([
-      Object.freeze({ id: 'slime-vitality', name: 'Vitalidade Gelatinosa', description: 'Vida máxima: +250', flavorDescription: 'A constituição gelatinosa aumenta a resistência e a vida máxima.', valueDescription: 'Vida máxima', effect: Object.freeze({ stat: 'maxHealth', mode: 'flat', value: 250 }) }),
-      Object.freeze({ id: 'slime-natural-defense', name: 'Defesa Natural', description: 'Defesa: +5', flavorDescription: 'A camada gelatinosa reforça a defesa contra ataques.', valueDescription: 'Defesa', effect: Object.freeze({ stat: 'defense', mode: 'flat', value: 5 }) })
+      Object.freeze({ id: 'slime-vitality', name: 'Vitalidade Gelatinosa', effect: Object.freeze({ stat: 'maxHealth', mode: 'flat', value: 250 }) }),
+      Object.freeze({ id: 'slime-natural-defense', name: 'Defesa Natural', effect: Object.freeze({ stat: 'defense', mode: 'flat', value: 5 }) })
     ]),
-    skin: Object.freeze({ id: 'slime-skin-transformation', name: 'Transformação Slime', description: 'Alterna manualmente entre a aparência básica e a Skin 2.', skinId: 'skin_2' })
+    skin: Object.freeze({ id: 'slime-skin-transformation', name: 'Transformação Slime', skinId: 'skin_2' })
   }),
   Object.freeze({
     id: 'globina', name: 'Globina', displaySpeciesName: 'Globina', rarity: 'Comum',
     cardAsset: 'assets/cards/waifus/globina.webp',
-    description: 'Uma ladina goblin ágil e astuta. Suas adagas envenenadas enfraquecem os inimigos, enquanto sua precisão e mobilidade favorecem ataques rápidos.',
     activeAbility: createActiveAbility({
       id: 'globina-adaga-envenenada', name: 'Adaga Envenenada',
-
-      flavorDescription: 'Lança uma adaga envenenada contra o alvo, causando dano no impacto e dano contínuo por veneno.',
       kind: 'projectile', iconAsset: 'assets/ui/abilities/globina-poison-dagger.svg',
       cooldownMs: 12000,
       cost: Object.freeze({ energy: 12 }),
@@ -155,12 +126,8 @@ export const WAIFU_CATALOG = Object.freeze([
       effects: Object.freeze([Object.freeze({ type: 'projectile', speed: 560, onHit: Object.freeze([Object.freeze({ type: 'damage-over-time', statusId: 'globina-poison', descriptionLabel: 'Veneno', value: 40, intervalMs: 1000, durationMs: 3000, multiplier: Object.freeze({ stat: 'skillPower' }) }), Object.freeze({ type: 'damage', target: 'target', value: 180, damageType: 'skill', multiplier: Object.freeze({ stat: 'skillPower' }) })]) })])
     }),
     passiveAbilities: Object.freeze([
-      Object.freeze({ id: 'globina-precisao-goblin', name: 'Precisão Goblin',
-        description: 'Penetração: +30', flavorDescription: 'A precisão natural da Globina melhora a capacidade de atravessar a defesa dos inimigos.',
-        valueDescription: 'Penetração', effect: Object.freeze({ stat: 'penetration', mode: 'flat', value: 30 }) }),
-      Object.freeze({ id: 'globina-agilidade-sombria', name: 'Agilidade Sombria',
-        description: 'Velocidade de movimento: +15%', flavorDescription: 'A leveza e a astúcia da Globina aumentam a velocidade de movimento da protagonista.',
-        valueDescription: 'Velocidade de movimento', effect: Object.freeze({ stat: 'movementSpeed', mode: 'percent', value: 15 }) })
+      Object.freeze({ id: 'globina-precisao-goblin', name: 'Precisão Goblin', effect: Object.freeze({ stat: 'penetration', mode: 'flat', value: 30 }) }),
+      Object.freeze({ id: 'globina-agilidade-sombria', name: 'Agilidade Sombria', effect: Object.freeze({ stat: 'movementSpeed', mode: 'percent', value: 15 }) })
     ])
   }),
 
@@ -170,12 +137,9 @@ export const WAIFU_CATALOG = Object.freeze([
     displaySpeciesName: 'Yuki',
     rarity: 'Comum',
     cardAsset: 'assets/cards/waifus/yuki.webp',
-    description: 'Uma loba das neves ágil e resistente, capaz de enfraquecer inimigos com ataques congelantes.',
     activeAbility: createActiveAbility({
       id: 'yuki-mordida-congelante',
       name: 'Mordida Congelante',
-
-      flavorDescription: 'Uma mordida envolta em gelo causa dano e reduz temporariamente a velocidade do alvo.',
       kind: 'single-target-control',
       cooldownMs: 10000,
       cost: Object.freeze({ energy: 12 }),
@@ -187,12 +151,8 @@ export const WAIFU_CATALOG = Object.freeze([
     }),
     passiveAbilities: Object.freeze([
       Object.freeze({ id: 'yuki-instinto-invernal', name: 'Instinto Invernal',
-        description: 'Velocidade de movimento: +15%', valueDescription: 'Velocidade de movimento',
-        flavorDescription: 'O instinto aguçado aumenta a velocidade de movimento.',
         effect: Object.freeze({ stat: 'movementSpeed', mode: 'percent', value: 15 }) }),
       Object.freeze({ id: 'yuki-pelagem-espessa', name: 'Pelagem Espessa',
-        description: 'Defesa: +5', valueDescription: 'Defesa',
-        flavorDescription: 'A pelagem densa aumenta a defesa.',
         effect: Object.freeze({ stat: 'defense', mode: 'flat', value: 5 }) })
     ])
   }),
@@ -202,12 +162,9 @@ export const WAIFU_CATALOG = Object.freeze([
     displaySpeciesName: 'Diana',
     rarity: 'Incomum',
     cardAsset: 'assets/cards/waifus/diana.webp',
-    description: 'Uma guerreira de grande força e resistência, especializada em golpes pesados.',
     activeAbility: createActiveAbility({
       id: 'diana-golpe-esmagador',
       name: 'Golpe Esmagador',
-
-      flavorDescription: 'Desfere um golpe pesado contra um único inimigo.',
       kind: 'single-target-damage',
       cooldownMs: 10000,
       iconAsset: 'assets/ui/abilities/diana-golpe-esmagador.webp',
@@ -229,17 +186,11 @@ export const WAIFU_CATALOG = Object.freeze([
       Object.freeze({
         id: 'diana-forca-colossal',
         name: 'Força Colossal',
-        description: 'Ataque: +35',
-        valueDescription: 'Ataque',
-        flavorDescription: 'A força de Diana aumenta o poder de ataque.',
         effect: Object.freeze({ stat: 'attack', mode: 'flat', value: 35 })
       }),
       Object.freeze({
         id: 'diana-pele-resistente',
         name: 'Pele Resistente',
-        description: 'Defesa: +5',
-        valueDescription: 'Defesa',
-        flavorDescription: 'A resistência de Diana aumenta a defesa.',
         effect: Object.freeze({ stat: 'defense', mode: 'flat', value: 5 })
       })
     ])
@@ -247,11 +198,8 @@ export const WAIFU_CATALOG = Object.freeze([
   Object.freeze({
     id: 'thea', name: 'Thea', displaySpeciesName: 'Thea', rarity: 'Raro',
     cardAsset: 'assets/cards/waifus/thea.webp',
-    description: 'Uma especialista em magia glacial, capaz de erguer pilares de gelo e resistir ao frio extremo.',
     activeAbility: createActiveAbility({
       id: 'thea-pilar-de-gelo', name: 'Pilar de Gelo',
-
-      flavorDescription: 'Ergue um pilar de gelo sob os pés do inimigo, causando dano.',
       kind: 'single-target-damage', cooldownMs: 12000,
       iconAsset: 'assets/ui/abilities/thea-ice-pillar.svg',
       cost: Object.freeze({ energy: 18 }),
@@ -262,8 +210,6 @@ export const WAIFU_CATALOG = Object.freeze([
     passiveAbilities: Object.freeze([
       Object.freeze({
         id: 'thea-resistencia-glacial', name: 'Resistência Glacial',
-        description: 'Dano recebido de criaturas de gelo: -10',
-        flavorDescription: 'Reduz em 10 o dano recebido de criaturas de gelo.',
         trigger: 'always',
         modifiers: Object.freeze([Object.freeze({
           type: 'damage-modifier', mode: 'flat', value: -10, direction: 'incoming', minimumDamage: 1,
@@ -272,12 +218,10 @@ export const WAIFU_CATALOG = Object.freeze([
       }),
       Object.freeze({
         id: 'thea-forca-glacial', name: 'Força Glacial',
-        description: 'Ataque: +35', flavorDescription: 'A energia glacial aumenta o poder de ataque.',
         effect: Object.freeze({ stat: 'attack', mode: 'flat', value: 35 })
       }),
       Object.freeze({
         id: 'thea-vitalidade-invernal', name: 'Vitalidade Invernal',
-        description: 'Vida máxima: +200', flavorDescription: 'A resistência ao frio aumenta a vida máxima.',
         effect: Object.freeze({ stat: 'maxHealth', mode: 'flat', value: 200 })
       })
     ])
@@ -288,11 +232,9 @@ export const WAIFU_CATALOG = Object.freeze([
     displaySpeciesName: 'Sylvaria',
     rarity: 'Raro',
     cardAsset: 'assets/cards/waifus/sylvaria.webp',
-    description: 'Uma guardiã ligada à natureza que dispara um projétil de energia teleguiado capaz de atingir inimigos em sequência.',
     activeAbility: createActiveAbility({
       id: 'sylvaria-orbe-perseguidor',
       name: 'Projétil Perseguidor',
-      flavorDescription: 'Lança um projétil de energia natural que persegue inimigos e causa cinco impactos consecutivos. Quando há menos de cinco inimigos disponíveis, os impactos restantes atingem novamente os alvos vivos.',
       kind: 'multi-target-projectile',
       iconAsset: 'assets/effects/waifus/sylvaria/flecha-perseguidora.svg',
       cooldownMs: 10000,
@@ -311,23 +253,17 @@ export const WAIFU_CATALOG = Object.freeze([
       Object.freeze({
         id: 'sylvaria-essencia-ancestral',
         name: 'Essência Ancestral',
-        description: 'Ataque: +25',
-        flavorDescription: 'A força ancestral da floresta amplia o poder de ataque da protagonista.',
         effect: Object.freeze({ stat: 'attack', mode: 'flat', value: 25 })
       }),
       Object.freeze({
         id: 'sylvaria-vitalidade-da-floresta',
         name: 'Vitalidade da Floresta',
-        description: 'Vida restaurada por eliminação: 50',
-        flavorDescription: 'A energia vital absorvida da natureza restaura 50 pontos de vida sempre que a protagonista elimina um inimigo.',
         trigger: 'kill',
         effects: Object.freeze([Object.freeze({ type: 'heal', value: 50 })])
       }),
       Object.freeze({
         id: 'sylvaria-casca-ancestral',
         name: 'Casca Ancestral',
-        description: 'Defesa: +5',
-        flavorDescription: 'Uma camada de energia vegetal fortalece a defesa da protagonista.',
         effect: Object.freeze({ stat: 'defense', mode: 'flat', value: 5 })
       })
     ])
