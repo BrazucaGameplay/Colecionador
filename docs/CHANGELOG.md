@@ -1,7 +1,8 @@
-## 2.41.9 — ajustar escala das estruturas da Ilha-Base (16/12/2026)
+## 2.41.10 — restaurar escala e encaixar as estruturas da Ilha-Base na muralha (16/12/2026)
 
-- Reduzida a escala da Loja e do Bestiário para aproximar a proporção visual das demais estruturas e do personagem.
-- Ajustadas as colisões correspondentes sem alterar as posições das âncoras ou o terreno original.
+- Restaurada a altura original de 500 unidades da Loja e do Bestiário, com colisões compatíveis com a base de pedra de cada construção.
+- Ajustada a posição do Bestiário para acompanhar a linha da muralha superior; mantida a posição da Loja.
+- Preservados os assets, o terreno, o baú, a jaula, a câmera e os controles.
 
 ## 2.41.8 — aproximar loja e Bestiário da muralha da Ilha-Base (16/12/2026)
 
