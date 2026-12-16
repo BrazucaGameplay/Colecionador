@@ -1,7 +1,7 @@
 # Plano técnico de posicionamento e câmera — Ilha-Base
 
 **Status:** estudo geométrico concluído; especificação de produção de assets.  
-**Escopo:** casa, loja e bestiário.  
+**Escopo:** loja e bestiário.  
 **Este documento não altera o layout ativo:** os pontos abaixo são a referência aprovada para a próxima etapa de criação e integração. Não tratar as posições antigas do código como posições finais.
 
 ## 1. Fontes e sistema de coordenadas
@@ -69,7 +69,7 @@ V = (0.894427, -0.447214)
 - Renderizar cada prédio em 3/4 isométrico, com telhado e **duas faces laterais visíveis**.
 - Não usar fachada frontal plana, câmera de frente, perspectiva de um ponto ou vista superior.
 - Não inclinar os eixos verticais; paredes, portas, pilares e janelas permanecem verticais.
-- Não alterar a câmera entre casa, loja e bestiário.
+- Não alterar a câmera entre loja e bestiário.
 - A orientação de cada edifício deve ser aplicada como rotação 3D em torno do eixo vertical **antes do render**. Não tentar corrigir a perspectiva girando o WebP no Phaser.
 - A fachada de entrada deve apontar para o centro da área caminhável, conforme o yaw individual da tabela da seção 4.
 - A base deve reproduzir a mesma projeção dos losangos do piso; não usar uma base frontal retangular sem profundidade isométrica.
@@ -103,7 +103,7 @@ O centroide geométrico calculado desse polígono é:
 - Não encostar a fundação no contorno dourado do piso.
 - A distância é medida entre a geometria completa da pegada projetada e a borda do polígono, não entre o centro do prédio e a muralha.
 
-## 4. Implantação planejada das três estruturas
+## 4. Implantação planejada das duas estruturas
 
 As posições abaixo foram escolhidas no terreno completo, com as pegadas orientadas para o centroide do pátio. A coordenada de layout `x,y` é o **vértice inferior da pegada projetada** (ponto de apoio do sprite); o centro da pegada é informado separadamente para posicionar a colisão.
 
@@ -111,35 +111,12 @@ As posições abaixo foram escolhidas no terreno completo, com as pegadas orient
 
 | Estrutura | Centro da pegada raster | Ponto de apoio raster | Ponto de apoio no mundo | Yaw do edifício | Altura visual alvo |
 |---|---:|---:|---:|---:|---:|
-| Casa | (355, 400) | (349.8, 465.1) | **(990, 1316)** | **+13.7°** | **380** |
 | Loja | (615, 255) | (533.4, 283.0) | **(1509, 801)** | **−37.1°** | **350** |
 | Bestiário | (1040, 455) | (1010.9, 514.1) | **(2860, 1454)** | **−121.0°** | **420** |
 
 Altura visual alvo está em unidades do mundo Phaser e representa a altura total do sprite renderizado, não a altura física de uma parede.
 
-### 4.1 Casa
-
-- Zona: lateral superior-esquerda do pátio, próxima à faixa verde, sem ocupar a passagem da muralha.
-- Centro da pegada: raster **(355, 400)**; mundo **(1004, 1131)**.
-- Ponto de apoio inferior: raster **(349.8, 465.1)**; mundo **(990, 1316)**.
-- Pegada no plano local: **180 × 100 px raster**, equivalente a aproximadamente **509 × 283 unidades de mundo**.
-- Caixa projetada da pegada: raster X **234.9–475.1**, Y **334.9–465.1**.
-- Folga mínima até o limite caminhável: **37.4 px** (aprox. **106 unidades de mundo**).
-- Direção da entrada no raster: para o centro do pátio, vetor unitário aproximado **(+0.957, +0.291)**.
-- Yaw de produção: **+13.7°**, medido no plano do piso a partir do eixo +U em direção a +V.
-- Altura visual alvo: **380 unidades de mundo**.
-- Escala pretendida: residência de porte médio/grande, com corpo principal amplo e espaço interno visualmente legível; não cabana, quiosque ou torre estreita.
-
-Vértices da pegada, em ordem, raster:
-
-```text
-(468.2, 367.8)
-(349.8, 465.1)  <- ponto de apoio do sprite
-(241.8, 432.2)
-(360.2, 334.9)
-```
-
-### 4.2 Loja
+### 4.1 Loja
 
 - Zona: faixa superior do pátio, à esquerda do portal, mantendo livre a escadaria e a área de aproximação do portal.
 - Centro da pegada: raster **(615, 255)**; mundo **(1740, 721)**.
@@ -161,7 +138,7 @@ Vértices da pegada, em ordem, raster:
 (696.6, 227.0)
 ```
 
-### 4.3 Bestiário
+### 4.2 Bestiário
 
 - Zona: lateral superior-direita do pátio, próxima à faixa verde e afastada da jaula existente.
 - Centro da pegada: raster **(1040, 455)**; mundo **(2942, 1287)**.
@@ -202,7 +179,6 @@ O gerenciador atual aceita elipse ou retângulo alinhado aos eixos; não aceita 
 
 | Estrutura | offsetX | offsetY | halfWidth | halfHeight |
 |---|---:|---:|---:|---:|
-| Casa | +15 | −184 | 320 | 184 |
 | Loja | +231 | −79 | 265 | 79 |
 | Bestiário | +82 | −167 | 230 | 167 |
 
@@ -224,16 +200,12 @@ Todos os valores de colisão estão em unidades do mundo. O retângulo conservad
 
 O catálogo de animação do protagonista usa quadros de **384 × 384 px** e escala padrão **1.35**. Isso resulta em canvas nominal de 518 unidades de mundo, mas inclui transparência ao redor do personagem. As alturas 350–420 das estruturas são alvos de composição, não equivalem diretamente à altura visível do protagonista. A aprovação final de escala deve comparar a silhueta visível da construção e do personagem no mesmo zoom do jogo.
 
-## 7. Conflitos com o layout atualmente cadastrado
+## 7. Estado do layout e integração
 
-No layout consultado, as posições antigas ainda são:
-
-- Loja: `(1320, 820)`, altura 440.
-- Casa: `(2350, 1350)`, altura 500.
-- Baú: `(950, 1700)`.
-- Jaula: `(3150, 1700)`.
-
-A próxima integração deve substituir as posições da loja e da casa pelas âncoras deste documento e cadastrar o bestiário. Baú e jaula permanecem nas posições atuais. Não manter a loja antiga junto da nova posição, pois isso duplicaria a estrutura. A pegada planejada mantém afastamento das colisões existentes do baú e da jaula.
+- Loja ativa: âncora inferior central `(1509, 801)`, altura visual `350`, yaw incorporado ao asset `−37.1°`.
+- Colisão da loja: retângulo conservador com centro relativo `(+231, −79)` e semieixos `265 × 79` unidades.
+- Baú e jaula permanecem nas posições `(950, 1700)` e `(3150, 1700)`.
+- Bestiário permanece como especificação planejada nesta etapa; ainda não integra o layout ativo.
 
 ## 8. Critérios de aprovação antes de integrar
 
@@ -250,5 +222,5 @@ A próxima integração deve substituir as posições da loja e da casa pelas â
 
 - Coordenadas, polígono e escala vêm dos arquivos reais do projeto.
 - Os ângulos da câmera foram inferidos da malha do piso rasterizada; não há metadados 3D no WebP.
-- Os três pontos foram selecionados matematicamente dentro do polígono caminhável, com folga calculada até sua borda e sem sobreposição entre as pegadas.
+- Os dois pontos foram selecionados matematicamente dentro do polígono caminhável, com folga calculada até sua borda e sem sobreposição entre as pegadas.
 - A altura visual e o desenho final de cada construção continuam sendo parâmetros de produção a validar na prévia; este documento não afirma que os novos assets já foram gerados ou aprovados.

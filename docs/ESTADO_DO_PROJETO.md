@@ -1,3 +1,9 @@
+## 2.41.21 — substituir loja e remover casa da Ilha-Base
+
+- Substituído o asset antigo da loja pelo WebP `loja_ilha_base_isometrica.webp` (1381 × 991, com alfa), com altura visual de 350 unidades.
+- Loja posicionada na âncora planejada (1509, 801), com colisão retangular conservadora conforme o plano técnico.
+- Removidas do layout, carregamento, validação e pasta da Ilha-Base a casa anterior e a loja antiga; baú, jaula, terreno, área caminhável e spawn preservados.
+
 ## 2.41.19 — integrar casa na Ilha-Base
 
 - Registrada a casa `casa_fantasia_ilha_base_512px_q90.webp` (512 × 378, WebP com alfa) como estrutura independente.
