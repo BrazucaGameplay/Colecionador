@@ -1,3 +1,10 @@
+## 2.41.7 — aplicar estruturas independentes na Ilha-Base
+
+- Loja, Bestiário, baú e jaula carregados como quatro objetos independentes sobre o terreno original, sem modificar ou recomprimir a arte da ilha.
+- Loja e Bestiário posicionados junto à muralha superior; baú e jaula distribuídos nas laterais da praça.
+- Cada objeto possui escala de mundo, ordenação por profundidade e área de colisão próprias. O validador confere os quatro WebP, dimensões, canal alfa, posições e colisões.
+- As estruturas são visuais e bloqueiam passagem; interações com os painéis correspondentes não foram alteradas nesta etapa.
+
 ## 2.41.6 — integrar a Ilha-Base ao catálogo de mundos
 
 - Ilha-Base (island-07) cadastrada como destino disponível, usando o WebP original 1448 × 1086 sem conversão ou recompressão.

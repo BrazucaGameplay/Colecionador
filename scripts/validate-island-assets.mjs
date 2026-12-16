@@ -32,6 +32,17 @@ function readWebpInfo(buffer, label) {
   return { width, height, hasAlpha };
 }
 
+function isPointInsidePolygon(x, y, polygon) {
+  let inside = false;
+  for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
+    const [xi, yi] = polygon[i], [xj, yj] = polygon[j];
+    const intersects = ((yi > y) !== (yj > y)) &&
+      (x < ((xj - xi) * (y - yi)) / (yj - yi) + xi);
+    if (intersects) inside = !inside;
+  }
+  return inside;
+}
+
 async function requireAsset(asset, islandId, label) {
   if (!asset?.path || !asset.path.startsWith('assets/')) throw new Error('Caminho de asset inválido em ' + islandId + ' (' + label + ').');
   const absolutePath = resolve(publicRoot, asset.path);
@@ -237,10 +248,37 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
           point[0] < 0 || point[0] > terrain.width || point[1] < 0 || point[1] > terrain.height)) {
       throw new Error('A área caminhável da Ilha-Base deve ser um polígono válido dentro da arte original.');
     }
-    if (layout.length !== 0 || assetKeys.size !== 0 ||
+    const expectedAssets = new Map([
+      ['island-07-shop', { path: 'assets/world/islands/Island_base/loja_256px_q90.webp', width: 256, height: 225 }],
+      ['island-07-bestiary', { path: 'assets/world/islands/Island_base/bestiario_256px_q90.webp', width: 256, height: 279 }],
+      ['island-07-chest', { path: 'assets/world/islands/Island_base/bau_256px_q90.webp', width: 256, height: 233 }],
+      ['island-07-cage', { path: 'assets/world/islands/Island_base/jaula_256px_q90.webp', width: 256, height: 269 }]
+    ]);
+    if (layout.length !== expectedAssets.size || assetKeys.size !== expectedAssets.size ||
+        config.assets?.structures?.length !== expectedAssets.size ||
         config.assets?.portal || config.assets?.trees?.length ||
         config.spawnZones?.length !== 0 || config.interactions?.islandHub) {
-      throw new Error('A primeira integração da Ilha-Base deve usar somente o terreno original, sem estruturas, árvores, spawns ou interação externa duplicada.');
+      throw new Error('A Ilha-Base deve possuir somente loja, Bestiário, baú e jaula como estruturas independentes, sem árvores, spawns ou interação externa duplicada.');
+    }
+    for (const [id, expected] of expectedAssets) {
+      const item = layout.find(entry => entry.id === id);
+      const asset = config.assets.structures.find(entry => entry.key === id);
+      if (!item || item.assetKey !== id || !asset || asset.path !== expected.path ||
+          !(item.targetHeight > 0) || !Array.isArray(item.collision?.shapes) ||
+          item.collision.shapes.length !== 1 || item.collision.shapes[0].type !== 'ellipse' ||
+          !(item.collision.shapes[0].radiusX > 0) || !(item.collision.shapes[0].radiusY > 0)) {
+        throw new Error('Definição visual ou colisão inválida para a estrutura da Ilha-Base: ' + id);
+      }
+      const sourceX = item.x * terrain.width / config.world.width;
+      const sourceY = item.y * terrain.height / config.world.height;
+      if (!isPointInsidePolygon(sourceX, sourceY, polygon)) {
+        throw new Error('A base da estrutura está fora da área caminhável da Ilha-Base: ' + id);
+      }
+      const structurePath = await requireAsset(asset, entry.id, id);
+      const info = readWebpInfo(await readFile(structurePath), 'public/' + asset.path);
+      if (!info.hasAlpha || info.width !== expected.width || info.height !== expected.height) {
+        throw new Error('Asset da Ilha-Base deve preservar dimensões e canal alfa: ' + asset.path);
+      }
     }
   }
 

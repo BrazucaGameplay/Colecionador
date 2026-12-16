@@ -1,3 +1,5 @@
+import { ISLAND_07_LAYOUT } from '../../map-layout/island-07.js';
+
 export const ISLAND_07_CONFIG = Object.freeze({
   id: 'island-07',
   name: 'Ilha-Base',
@@ -14,18 +16,23 @@ export const ISLAND_07_CONFIG = Object.freeze({
     [588, 818], [514, 784], [438, 741], [364, 692], [294, 640],
     [230, 585], [183, 529], [178, 478], [202, 425], [238, 369]
   ]),
-  assetVersion: '20261216-island-07-base-v1',
+  assetVersion: '20261216-island-07-base-v2',
   assets: Object.freeze({
     terrain: Object.freeze({
       key: 'island-07-terrain',
       path: 'assets/world/islands/Island_base/ilha_base.webp'
     }),
     trees: Object.freeze([]),
-    structures: Object.freeze([])
+    structures: Object.freeze([
+      Object.freeze({ key: 'island-07-shop', path: 'assets/world/islands/Island_base/loja_256px_q90.webp' }),
+      Object.freeze({ key: 'island-07-bestiary', path: 'assets/world/islands/Island_base/bestiario_256px_q90.webp' }),
+      Object.freeze({ key: 'island-07-chest', path: 'assets/world/islands/Island_base/bau_256px_q90.webp' }),
+      Object.freeze({ key: 'island-07-cage', path: 'assets/world/islands/Island_base/jaula_256px_q90.webp' })
+    ])
   }),
   treeKeyMap: Object.freeze({}),
   treeLayout: Object.freeze([]),
-  structureLayout: Object.freeze([]),
+  structureLayout: ISLAND_07_LAYOUT,
   validatedTreeIds: Object.freeze([]),
   treeTextureKeys: Object.freeze([]),
   spawnZones: Object.freeze([]),

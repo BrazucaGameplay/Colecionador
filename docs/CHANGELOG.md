@@ -1,3 +1,9 @@
+## 2.41.7 — aplicar estruturas independentes na Ilha-Base (16/12/2026)
+
+- Integrados os assets WebP da loja, Bestiário, baú e jaula ao carregamento da Ilha-Base.
+- Criado layout próprio com âncoras, escalas, profundidade e colisões individuais; o terreno original e sua máscara caminhável permanecem inalterados.
+- Validador atualizado para conferir os quatro assets, dimensões, canal alfa, posições dentro da área caminhável e colisões.
+
 ## 2.41.5 — tornar objetiva a descrição do Vigia do Pântano (16/12/2026)
 
 - A descrição do Bestiário agora informa diretamente o comportamento real do Boss: estacionário, com disparo de raio laser roxo pelo olho a cada 3 segundos.
