@@ -1,3 +1,10 @@
+## 2.41.6 — integrar a Ilha-Base ao catálogo de mundos
+
+- Ilha-Base (island-07) cadastrada como destino disponível, usando o WebP original 1448 × 1086 sem conversão ou recompressão.
+- Mundo 4096 × 3072 proporcional à arte; navegação limitada por polígono sobreposto à máscara alfa para excluir muralhas, penhascos e elementos elevados.
+- Spawn definido no piso central inferior. Sem árvores, estruturas, monstros ou interação externa nesta etapa; o portal já faz parte da arte do terreno.
+- Validador de assets atualizado para conferir dimensões, posicionamento, polígono e escopo inicial da ilha.
+
 ## 2.41.5 — tornar objetiva a descrição do Vigia do Pântano
 
 - Descrição do Bestiário substituída por uma informação funcional: Boss estacionário que dispara um raio laser roxo pelo olho a cada 3 segundos.

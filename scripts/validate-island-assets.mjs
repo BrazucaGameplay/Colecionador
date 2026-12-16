@@ -219,5 +219,30 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
       throw new Error('A Ilha 3 deve possuir portal carregável e ponto de interação configurado.');
     }
   }
+
+  if (entry.id === 'island-07') {
+    const placement = config.terrainPlacement;
+    const polygon = config.walkableArea;
+    if (terrain.width !== 1448 || terrain.height !== 1086 ||
+        config.world.width !== 4096 || config.world.height !== 3072 ||
+        placement?.x !== 0 || placement?.y !== 0 ||
+        placement?.width !== 4096 || placement?.height !== 3072 ||
+        config.shape?.centerX !== 2048 || config.shape?.centerY !== 1536 ||
+        config.spawn?.x !== 2048 || config.spawn?.y !== 1900) {
+      throw new Error('A Ilha-Base deve preservar o terreno original 1448 × 1086, proporcional ao mundo 4096 × 3072, com spawn central inferior.');
+    }
+    if (!Array.isArray(polygon) || polygon.length < 3 ||
+        polygon.some(point => !Array.isArray(point) || point.length !== 2 ||
+          !Number.isFinite(point[0]) || !Number.isFinite(point[1]) ||
+          point[0] < 0 || point[0] > terrain.width || point[1] < 0 || point[1] > terrain.height)) {
+      throw new Error('A área caminhável da Ilha-Base deve ser um polígono válido dentro da arte original.');
+    }
+    if (layout.length !== 0 || assetKeys.size !== 0 ||
+        config.assets?.portal || config.assets?.trees?.length ||
+        config.spawnZones?.length !== 0 || config.interactions?.islandHub) {
+      throw new Error('A primeira integração da Ilha-Base deve usar somente o terreno original, sem estruturas, árvores, spawns ou interação externa duplicada.');
+    }
+  }
+
   console.log('Terreno de ' + entry.name + ' válido: ' + terrain.width + ' × ' + terrain.height + ' WebP com alfa; ' + layout.length + ' estruturas.');
 }
