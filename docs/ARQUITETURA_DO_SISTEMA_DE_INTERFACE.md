@@ -99,6 +99,8 @@ Para outras galerias, usar a grade responsiva compartilhada e permitir que o con
 
 ## 6. Painel Casa
 
+Jaula e Casa são duas áreas de um único inventário de instâncias, cuja fonte canônica é `WaifuCollectionStore`. A coleção mantém os dados de cada carta; `WaifuHouseManager` registra apenas quais `instanceId` ocupam os doze espaços da Casa. `getAvailableCards()` retorna para a Jaula somente as cartas não alocadas na Casa; ao retirar uma carta da Casa, ela volta automaticamente a ficar disponível na Jaula. Não criar listas ou cópias independentes de cartas por área.
+
 Casa é um painel independente, com estado e ações próprios. Reutiliza a mesma moldura vertical e a mesma área útil visual da Jaula, mas **não reutiliza sua grade nem as regras de layout da galeria**: a Casa possui grade CSS própria em `html-game-ui.css`, isolada da classe genérica `card-grid`. Apresenta doze células individuais em três colunas, com proporção 2:3; cada carta ocupa integralmente sua célula e cada célula vazia exibe somente um botão de adicionar centralizado e translúcido. A grade tem rolagem vertical própria (`overflow-y: auto`), contenção de overscroll, ancoragem de scroll desativada e suporte a gesto vertical por toque (`touch-action: pan-y`), evitando que atualizações de conteúdo reposicionem a rolagem. A seleção usa instâncias da coleção Jaula e reutiliza `WaifuCardLayers`; a interface oferece adicionar, retirar, substituir e mover/trocar posições, sem duplicar dados nem implementar regras de domínio.
 
 ## 7. Ferramentas e dependências

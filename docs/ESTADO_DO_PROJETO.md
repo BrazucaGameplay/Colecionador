@@ -1,3 +1,10 @@
+## 2.40.1 — inventário compartilhado entre Jaula e Casa
+
+- Jaula e Casa exibem áreas diferentes do mesmo inventário canônico. As instâncias continuam armazenadas uma única vez na coleção; os espaços da Casa guardam apenas referências `instanceId`.
+- A Jaula lista apenas cartas livres. Cartas colocadas na Casa deixam de aparecer na Jaula; ao retirar da Casa, retornam à Jaula.
+- A seleção da Casa, a oferenda da estátua e a contagem de cartas livres usam `WaifuHouseManager.getAvailableCards()` como consulta comum.
+- A persistência atual de `waifus` e `waifuHouseSlots` já representa esse modelo; não foi alterado o schema nem exigida migração.
+
 ## 2.40.0 — painel compartilhado de detalhes das cartas
 
 - `WaifuCardDetailsPanel` é a apresentação única dos detalhes completos de uma instância de waifu.

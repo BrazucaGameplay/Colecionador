@@ -451,11 +451,8 @@ export default class Game extends Phaser.Scene {
   }
 
   getStatueExchangeState() {
-    const housedIds = new Set((this.waifuHouse?.getSlots?.() || [])
-      .filter(slot => slot?.instanceId)
-      .map(slot => slot.instanceId));
-    const availableCards = (this.waifuCollection || [])
-      .filter(card => card?.instanceId && card?.waifuId && !housedIds.has(card.instanceId)).length;
+    const availableCards = (this.waifuHouse?.getAvailableCards?.() || [])
+      .filter(card => card?.waifuId).length;
     const { offeredCount } = normalizeStatueOffering(this.statueOffering);
     return {
       requiredCards: STATUE_REQUIRED_CARDS,
@@ -479,12 +476,7 @@ export default class Game extends Phaser.Scene {
       || selectedInstanceIds.some(id => typeof id !== 'string' || !id)) {
       return { changed: false, reason: 'invalid-selection' };
     }
-    const housedIds = new Set((this.waifuHouse?.getSlots?.() || [])
-      .filter(slot => slot?.instanceId)
-      .map(slot => slot.instanceId));
-    const validCards = this.waifuCollection.filter(card =>
-      card?.instanceId && card?.waifuId && !housedIds.has(card.instanceId)
-    );
+    const validCards = this.waifuHouse?.getAvailableCards?.().filter(card => card?.waifuId) || [];
     const cardsById = new Map(validCards.map(card => [card.instanceId, card]));
     if (cardsById.size !== validCards.length) return { changed: false, reason: 'invalid-selection' };
     const consumed = selectedInstanceIds.map(id => cardsById.get(id));

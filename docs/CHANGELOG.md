@@ -1,3 +1,10 @@
+## 2.40.1 — unificar Jaula e Casa no mesmo inventário (16/12/2026)
+
+- A coleção principal permanece como fonte única das instâncias; a Casa registra apenas os IDs alocados em seus espaços.
+- A galeria da Jaula agora lista somente cartas não alocadas na Casa. Ao colocar uma carta na Casa, ela deixa de aparecer na Jaula; ao retirá-la, volta a ficar disponível.
+- A seleção da Casa, a oferenda da estátua e a contagem de cartas disponíveis passam a consultar a mesma regra centralizada em `WaifuHouseManager.getAvailableCards()`.
+- Mantidos qualidade, intimidade, IDs, equipamentos e estrutura de save existentes; nenhuma migração de save é necessária.
+
 ## 2.40.0 — compartilhar detalhes das cartas entre Perfil, Jaula e Casa (16/12/2026)
 
 - Perfil, Jaula e Casa passam a abrir a mesma rota e o mesmo painel de detalhes da instância da waifu.

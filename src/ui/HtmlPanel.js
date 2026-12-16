@@ -338,7 +338,8 @@ export default class HtmlPanel {
 
   renderWaifuCollection() {
     if (!this.cardGallery) return;
-    const collection = Array.isArray(this.game?.waifuCollection) ? this.game.waifuCollection : [];
+    const collection = this.game?.waifuHouse?.getAvailableCards?.() ||
+      (Array.isArray(this.game?.waifuCollection) ? this.game.waifuCollection : []);
     const stacks = new Map();
     for (const acquisition of collection) {
       if (!acquisition || !WAIFU_CARD_ASSETS[acquisition.waifuId]) continue;
@@ -864,10 +865,8 @@ export default class HtmlPanel {
     this.houseHost.append(element('div', 'html-game-ui__house-heading', 'ESCOLHA UMA CARTA · ESPAÇO ' + (slot + 1)),
       element('p', 'html-game-ui__house-help', 'Cópias idênticas ficam agrupadas. Toque na pilha para adicionar uma unidade à Casa.'));
     const grid = element('div', 'html-game-ui__house-chooser-grid');
-    const housedElsewhere = new Set(this.game.waifuHouse.getSlots()
-      .filter(item => item.instanceId && item.slotId !== slot).map(item => item.instanceId));
-    const available = (this.game.waifuCollection || []).filter(card =>
-      card?.instanceId && !housedElsewhere.has(card.instanceId) && WAIFU_CARD_ASSETS[card.waifuId]);
+    const available = this.game.waifuHouse.getAvailableCards({ excludingSlot: slot })
+      .filter(card => WAIFU_CARD_ASSETS[card.waifuId]);
     const stacks = new Map();
     for (const card of available) {
       const intimacy = this.game.waifuIntimacy?.getProgress(card.instanceId);

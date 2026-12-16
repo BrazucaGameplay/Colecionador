@@ -72,13 +72,11 @@ export default class StatueExchangePanel {
 
 
   getCollectionEntries() {
-    const collection = Array.isArray(this.game?.waifuCollection) ? this.game.waifuCollection : [];
-    const housedIds = new Set((this.game?.waifuHouse?.getSlots?.() || [])
-      .filter(slot => slot?.instanceId)
-      .map(slot => slot.instanceId));
+    const collection = this.game?.waifuHouse?.getAvailableCards?.() ||
+      (Array.isArray(this.game?.waifuCollection) ? this.game.waifuCollection : []);
     const stacks = new Map();
     for (const acquisition of collection) {
-      if (!acquisition?.instanceId || !acquisition?.waifuId || housedIds.has(acquisition.instanceId)) continue;
+      if (!acquisition?.instanceId || !acquisition?.waifuId) continue;
       const definition = getWaifuDefinition(acquisition.waifuId);
       if (!definition?.cardAsset) continue;
       const intimacyLevel = this.game?.waifuIntimacy?.getProgress(acquisition.instanceId)?.level || 1;

@@ -28,6 +28,16 @@ export default class WaifuHouseManager {
     this.collection = Array.isArray(collection) ? collection : [];
     if (this.reconcile()) this.notifyChange();
   }
+  /** Cartas disponíveis na Jaula: coleção canônica menos as instâncias alocadas na Casa. */
+  getAvailableCards({ excludingSlot = null } = {}) {
+    const excludedSlot = Number.isInteger(excludingSlot) &&
+      excludingSlot >= 0 && excludingSlot < WAIFU_HOUSE_CAPACITY
+      ? excludingSlot
+      : null;
+    const housedIds = new Set(this.slots
+      .filter((instanceId, slotId) => instanceId && slotId !== excludedSlot));
+    return this.collection.filter(card => card?.instanceId && !housedIds.has(card.instanceId));
+  }
   getSlots() {
     return this.slots.map((instanceId, slotId) => ({
       slotId, instanceId,
