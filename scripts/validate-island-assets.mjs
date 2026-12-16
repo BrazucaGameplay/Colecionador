@@ -261,7 +261,7 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
     }
     const shop = layout.find(item => item.id === 'island-07-shop');
     const shopCollision = shop?.collision?.shapes?.[0];
-    if (shop?.x !== 1320 || shop?.y !== 620 || shop?.targetHeight !== 440 ||
+    if (shop?.x !== 1320 || shop?.y !== 820 || shop?.targetHeight !== 440 ||
         shopCollision?.type !== 'ellipse' || shopCollision.radiusX !== 180 ||
         shopCollision.radiusY !== 64 || shopCollision.offsetY !== -20) {
       throw new Error('Âncora, escala ou colisão divergente para a loja da Ilha-Base.');

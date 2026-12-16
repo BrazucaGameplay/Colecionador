@@ -1,3 +1,8 @@
+## 2.41.18 — reposicionar a loja no piso interno da Ilha-Base (16/12/2026)
+
+- Ajustada a posição da loja de (1320, 620) para (1320, 820), levando a fundação para dentro do piso de pedra e afastando-a da grama da muralha.
+- Preservados asset, escala, colisão e demais elementos da ilha.
+
 ## 2.41.17 — aproximar a loja da borda superior da Ilha-Base (16/12/2026)
 
 - Ajustada a posição da loja de (1320, 720) para (1320, 620), aproximando a construção da muralha superior.

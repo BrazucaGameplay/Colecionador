@@ -1,3 +1,8 @@
+## 2.41.18 — reposicionar a loja no piso interno da Ilha-Base
+
+- Loja deslocada 200 unidades para dentro da ilha, com âncora inferior central em (1320, 820), afastando a fundação da faixa de grama junto à muralha.
+- Mantidas escala visual, arte, colisão, baú, jaula, terreno e área caminhável.
+
 ## 2.41.17 — aproximar a loja da borda superior da Ilha-Base
 
 - Loja deslocada para fora, em direção à muralha superior, com âncora inferior central em (1320, 620).
