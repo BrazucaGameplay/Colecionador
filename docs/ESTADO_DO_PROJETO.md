@@ -1,3 +1,8 @@
+## 2.41.5 — tornar objetiva a descrição do Vigia do Pântano
+
+- Descrição do Bestiário substituída por uma informação funcional: Boss estacionário que dispara um raio laser roxo pelo olho a cada 3 segundos.
+- Removido o texto narrativo; nome, carta, atributos e mecânica permanecem inalterados.
+
 ## 2.41.4 — restaurar a carta do Vigia do Pântano no Bestiário
 
 - Restaurado o asset original `vigia_do_pântano.webp` na pasta de cartas dos Bosses e vinculado ao catálogo do Bestiário.

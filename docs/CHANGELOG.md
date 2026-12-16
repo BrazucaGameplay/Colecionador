@@ -1,3 +1,8 @@
+## 2.41.5 — tornar objetiva a descrição do Vigia do Pântano (16/12/2026)
+
+- A descrição do Bestiário agora informa diretamente o comportamento real do Boss: estacionário, com disparo de raio laser roxo pelo olho a cada 3 segundos.
+- Removido o texto narrativo sem alterar combate, parâmetros ou asset.
+
 ## 2.41.4 — restaurar a carta do Vigia do Pântano no Bestiário (16/12/2026)
 
 - Restaurado o arquivo original `public/assets/cards/bosses/vigia_do_pântano.webp`, recuperado do histórico do repositório.
