@@ -251,8 +251,8 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
     const expectedAssets = new Map([
       ['island-07-chest', { path: 'assets/world/islands/Island_base/bau_256px_q90.webp', width: 256, height: 233 }],
       ['island-07-cage', { path: 'assets/world/islands/Island_base/jaula_256px_q90.webp', width: 256, height: 269 }],
-      ['island-07-shop', { path: 'assets/world/islands/Island_base/loja_356px.webp', width: 356, height: 356 }],
-      ['island-07-house', { path: 'assets/world/islands/Island_base/casa.webp', width: 356, height: 356 }]
+      ['island-07-shop', { path: 'assets/world/islands/Island_base/loja_356px.webp', width: 356, height: 356, targetHeight: 360, offsetY: -20, radiusX: 90, radiusY: 51 }],
+      ['island-07-house', { path: 'assets/world/islands/Island_base/casa.webp', width: 356, height: 356, targetHeight: 380, offsetY: -22, radiusX: 98, radiusY: 56 }]
     ]);
     if (layout.length !== expectedAssets.size || assetKeys.size !== expectedAssets.size ||
         config.assets?.structures?.length !== expectedAssets.size ||
@@ -268,8 +268,9 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
         ? shape.radiusX > 0 && shape.radiusY > 0
         : shape?.type === 'rectangle' && shape.halfWidth > 0 && shape.halfHeight > 0;
       if (!item || item.assetKey !== id || !asset || asset.path !== expected.path ||
-          !(item.targetHeight > 0) || !Array.isArray(item.collision?.shapes) ||
-          item.collision.shapes.length !== 1 || !validShape) {
+          (expected.targetHeight ? item.targetHeight !== expected.targetHeight : !(item.targetHeight > 0)) || !Array.isArray(item.collision?.shapes) ||
+          item.collision.shapes.length !== 1 || !validShape ||
+          (expected.targetHeight && (shape.offsetY !== expected.offsetY || shape.radiusX !== expected.radiusX || shape.radiusY !== expected.radiusY))) {
         throw new Error('Definição visual ou colisão inválida para a estrutura da Ilha-Base: ' + id);
       }
       const sourceX = item.x * terrain.width / config.world.width;
