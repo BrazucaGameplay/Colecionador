@@ -1,8 +1,7 @@
-## 2.41.33 — corrigir escala da loja e da casa na Ilha-Base
+## 2.41.34 — restaurar escala original da loja e da casa
 
-- Reduzida a altura visual da loja de 620 para 360 unidades e da casa de 620 para 380, aproximando as proporções da composição de referência.
-- Mantidas as âncoras (1640, 650) e (2970, 1120); colisões reduzidas proporcionalmente e validador sincronizado para conferir escala e área de colisão exatas.
-- Assets originais, terreno, baú, jaula, área caminhável e spawn preservados.
+- Restauradas as alturas visuais anteriores de 620 unidades para a loja e a casa, com as colisões originais correspondentes.
+- Mantidas as posições, os assets e as demais estruturas da Ilha-Base; removidas do validador as restrições específicas da redução anterior.
 
 ## 2.41.31 — remover loja da Ilha-Base
 
