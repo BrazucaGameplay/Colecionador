@@ -1,13 +1,14 @@
-## 2.41.24 — integrar nova loja à Ilha-Base
+## 2.41.25 — remover integralmente a loja da Ilha-Base
 
-- Reintegrada a loja usando `loja_ilha_base_800px.webp` (800 × 800, WebP com alfa).
-- Âncora inferior (1509, 801), altura visual 350 e colisão retangular conforme a pegada informada.
-- Ilha-Base mantém baú e jaula; Casa e Bestiário continuam fora do layout ativo.
+- Removidos do layout, configuração e validação o registro, a colisão e a referência da loja.
+- Excluído o asset `loja_ilha_base_800px.webp`; a Ilha-Base mantém somente baú e jaula como estruturas independentes.
+- Terreno, área caminhável, spawn, baú e jaula preservados.
 
 ## 2.41.23 — remover loja e referências de estruturas antigas da Ilha-Base
 
-- A loja foi removida nessa versão; a nova integração foi registrada na 2.41.24.
-- Casa e Bestiário permaneceram ausentes do layout ativo.
+- Ilha-Base mantém somente baú e jaula como estruturas independentes; terreno original, portal integrado à arte, área caminhável e spawn permanecem.
+- Removidos do layout, configuração, validação e pasta da ilha os assets da loja e arquivos obsoletos; não há estruturas de Casa ou Bestiário ativas na ilha.
+- Atualizados os critérios do validador para exigir exatamente baú e jaula.
 
 ## 2.41.21 — substituir loja e remover casa da Ilha-Base
 
