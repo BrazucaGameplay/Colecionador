@@ -1,3 +1,8 @@
+## 2.41.29 — triplicar a escala da loja da Ilha-Base
+
+- Aumentada a altura de renderização da loja de 350 para 1.050 unidades (3×), preservando a posição e ampliando proporcionalmente sua área de colisão.
+- Mantido o asset original sem alterações.
+
 ## 2.41.28 — corrigir dimensão registrada da loja da Ilha-Base
 
 - Validador ajustado para a dimensão real do asset `loja.webp`: 556 × 556, WebP com alfa.
