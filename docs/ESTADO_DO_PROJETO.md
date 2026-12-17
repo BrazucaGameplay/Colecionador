@@ -1,3 +1,8 @@
+## 2.41.28 — corrigir dimensão registrada da loja da Ilha-Base
+
+- Validador ajustado para a dimensão real do asset `loja.webp`: 556 × 556, WebP com alfa.
+- Preservada a posição corrigida dentro da área caminhável (3300, 1450), altura visual 350, colisão e arte original.
+
 ## 2.41.27 — corrigir posição da loja na área caminhável da Ilha-Base
 
 - Loja reposicionada para a âncora inferior (3300, 1450), mantendo altura visual 350 e colisão elíptica.

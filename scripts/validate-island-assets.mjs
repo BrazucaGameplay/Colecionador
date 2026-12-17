@@ -249,7 +249,7 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
       throw new Error('A área caminhável da Ilha-Base deve ser um polígono válido dentro da arte original.');
     }
     const expectedAssets = new Map([
-      ['island-07-shop', { path: 'assets/world/islands/Island_base/loja.webp', width: 555, height: 555 }],
+      ['island-07-shop', { path: 'assets/world/islands/Island_base/loja.webp', width: 556, height: 556 }],
       ['island-07-chest', { path: 'assets/world/islands/Island_base/bau_256px_q90.webp', width: 256, height: 233 }],
       ['island-07-cage', { path: 'assets/world/islands/Island_base/jaula_256px_q90.webp', width: 256, height: 269 }]
     ]);

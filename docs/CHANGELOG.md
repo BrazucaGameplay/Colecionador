@@ -1,3 +1,8 @@
+## 2.41.28 — corrigir dimensão registrada da loja da Ilha-Base (17/12/2026)
+
+- Corrigida a dimensão esperada no validador de 555 × 555 para 556 × 556, conforme o cabeçalho real do WebP versionado.
+- Mantida a posição dentro do polígono caminhável, sem modificar o asset original ou demais estruturas.
+
 ## 2.41.27 — corrigir posição da loja na área caminhável da Ilha-Base (17/12/2026)
 
 - Corrigida a âncora inferior da loja de (3608, 1598) para (3300, 1450), mantendo altura visual 350 e colisão elíptica.
