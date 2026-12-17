@@ -1,3 +1,9 @@
+## 2.41.32 — integrar loja e casa na Ilha-Base
+
+- Integrados os assets existentes `loja_356px.webp` e `casa.webp` como estruturas independentes, preservando os arquivos originais.
+- Loja posicionada na área superior esquerda (âncora inferior 1640, 650) e Casa na área superior direita (2970, 1120), reproduzindo a composição da referência.
+- Atualizados o registro de assets, o layout e o validador para exigir os dois WebP 356 × 356 com alfa; baú, jaula, terreno, área caminhável e spawn preservados.
+
 ## 2.41.31 — remover loja da Ilha-Base
 
 - Removida a instância da loja, sua colisão, o registro do asset e a validação específica de posição/escala.

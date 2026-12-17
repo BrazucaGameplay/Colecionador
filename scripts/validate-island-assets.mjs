@@ -250,13 +250,15 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
     }
     const expectedAssets = new Map([
       ['island-07-chest', { path: 'assets/world/islands/Island_base/bau_256px_q90.webp', width: 256, height: 233 }],
-      ['island-07-cage', { path: 'assets/world/islands/Island_base/jaula_256px_q90.webp', width: 256, height: 269 }]
+      ['island-07-cage', { path: 'assets/world/islands/Island_base/jaula_256px_q90.webp', width: 256, height: 269 }],
+      ['island-07-shop', { path: 'assets/world/islands/Island_base/loja_356px.webp', width: 356, height: 356 }],
+      ['island-07-house', { path: 'assets/world/islands/Island_base/casa.webp', width: 356, height: 356 }]
     ]);
     if (layout.length !== expectedAssets.size || assetKeys.size !== expectedAssets.size ||
         config.assets?.structures?.length !== expectedAssets.size ||
         config.assets?.portal || config.assets?.trees?.length ||
         config.spawnZones?.length !== 0 || config.interactions?.islandHub) {
-      throw new Error('A Ilha-Base deve manter baú e jaula como estruturas independentes, sem árvores, spawns ou interação externa duplicada.');
+      throw new Error('A Ilha-Base deve manter baú, jaula, loja e casa como estruturas independentes, sem árvores, spawns ou interação externa duplicada.');
     }
     for (const [id, expected] of expectedAssets) {
       const item = layout.find(entry => entry.id === id);

@@ -11,13 +11,15 @@ export const ISLAND_07_CONFIG = Object.freeze({
     [980, 716], [892, 765], [806, 807], [730, 834], [660, 838], [588, 818], [514, 784], [438, 741], [364, 692], [294, 640],
     [230, 585], [183, 529], [178, 478], [202, 425], [238, 369]
   ]),
-  assetVersion: '20261217-island-07-base-v12',
+  assetVersion: '20261217-island-07-base-v13',
   assets: Object.freeze({
     terrain: Object.freeze({ key: 'island-07-terrain', path: 'assets/world/islands/Island_base/ilha_base.webp' }),
     trees: Object.freeze([]),
     structures: Object.freeze([
       Object.freeze({ key: 'island-07-chest', path: 'assets/world/islands/Island_base/bau_256px_q90.webp' }),
-      Object.freeze({ key: 'island-07-cage', path: 'assets/world/islands/Island_base/jaula_256px_q90.webp' })
+      Object.freeze({ key: 'island-07-cage', path: 'assets/world/islands/Island_base/jaula_256px_q90.webp' }),
+      Object.freeze({ key: 'island-07-shop', path: 'assets/world/islands/Island_base/loja_356px.webp' }),
+      Object.freeze({ key: 'island-07-house', path: 'assets/world/islands/Island_base/casa.webp' })
     ])
   }),
   treeKeyMap: Object.freeze({}), treeLayout: Object.freeze([]), structureLayout: ISLAND_07_LAYOUT,
