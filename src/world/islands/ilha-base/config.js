@@ -16,7 +16,6 @@ export const ISLAND_07_CONFIG = Object.freeze({
     terrain: Object.freeze({ key: 'island-07-terrain', path: 'assets/world/islands/Island_base/ilha_base.webp' }),
     trees: Object.freeze([]),
     structures: Object.freeze([
-      Object.freeze({ key: 'island-07-shop', path: 'assets/world/islands/Island_base/loja.webp' }),
       Object.freeze({ key: 'island-07-chest', path: 'assets/world/islands/Island_base/bau_256px_q90.webp' }),
       Object.freeze({ key: 'island-07-cage', path: 'assets/world/islands/Island_base/jaula_256px_q90.webp' })
     ])

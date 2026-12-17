@@ -1,3 +1,8 @@
+## 2.41.31 — remover loja da Ilha-Base
+
+- Removida a loja do layout, do registro de estruturas e das regras específicas do validador.
+- Excluído o asset `public/assets/world/islands/Island_base/loja.webp` e preservados o terreno, o baú, a jaula, a área caminhável e o spawn.
+
 ## 2.41.30 — corrigir escala e validação da loja da Ilha-Base
 
 - Mantida a altura visual de 1.050 unidades (3×) e corrigido o deslocamento vertical da colisão para -315, com raios 450 × 144.
