@@ -1,3 +1,9 @@
+## 2.41.23 — remover loja e referências de estruturas antigas da Ilha-Base
+
+- Ilha-Base mantém somente baú e jaula como estruturas independentes; terreno original, portal integrado à arte, área caminhável e spawn permanecem.
+- Removidos do layout, configuração, validação e pasta da ilha os assets da loja e arquivos obsoletos; não há estruturas de Casa ou Bestiário ativas na ilha.
+- Atualizados os critérios do validador para exigir exatamente baú e jaula.
+
 ## 2.41.21 — substituir loja e remover casa da Ilha-Base
 
 - Substituído o asset antigo da loja pelo WebP `loja_ilha_base_isometrica.webp` (1381 × 991, com alfa), com altura visual de 350 unidades.

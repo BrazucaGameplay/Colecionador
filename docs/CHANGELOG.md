@@ -1,3 +1,10 @@
+## 2.41.23 — remover loja e referências de estruturas antigas da Ilha-Base (16/12/2026)
+
+- Removida a loja da Ilha-Base do layout e do registro de assets.
+- Validador ajustado para aceitar exclusivamente baú e jaula como estruturas independentes da ilha.
+- Excluídos o WebP da loja, o arquivo residual inválido e o plano de estruturas obsoleto; terreno, baú, jaula, área caminhável e spawn preservados.
+- Casa e Bestiário permanecem ausentes do layout ativo; painéis e sistemas globais não foram alterados.
+
 ## 2.41.22 — corrigir critérios de geração dos assets da Ilha-Base (16/12/2026)
 
 - Revisado o plano de estruturas com validação geométrica da câmera e da orientação, sem tratar yaw não comprovado como exato.
