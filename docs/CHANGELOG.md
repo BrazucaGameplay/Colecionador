@@ -1,3 +1,8 @@
+## 2.41.30 — corrigir escala e validação da loja da Ilha-Base
+
+- Corrigido o validador para aceitar a altura visual de 1.050 unidades e a colisão proporcional (deslocamento -315; raios 450 × 144).
+- Mantida a posição (3300, 1450) e o asset original sem alterações.
+
 ## 2.41.29 — triplicar a escala da loja da Ilha-Base
 
 - Aumentada a altura de renderização da loja de 350 para 1.050 unidades (3×), preservando a posição e ampliando proporcionalmente sua área de colisão.
