@@ -1,0 +1,1 @@
+export const ANIMATION_SPEED_MULTIPLIER = 1.5;

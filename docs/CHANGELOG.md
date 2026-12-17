@@ -1,0 +1,603 @@
+## 2.41.35 — restaurar integridade do repositório
+
+- Recuperados os arquivos removidos acidentalmente na operação anterior, incluindo configuração, documentação, código e assets.
+- Preservada a restauração das dimensões originais da loja e da casa.
+- Sincronizados os campos de versão de package.json e package-lock.json.
+
+## 2.41.34 — restaurar escala original da loja e da casa
+
+- Restauradas as alturas visuais anteriores de 620 unidades para a loja e a casa, com as colisões originais correspondentes.
+- Mantidas as posições, os assets e as demais estruturas da Ilha-Base; removidas do validador as restrições específicas da redução anterior.
+
+## 2.41.31 — remover loja da Ilha-Base
+
+- Removida a instância da loja, sua colisão, o registro do asset e a validação específica de posição/escala.
+- Excluído `public/assets/world/islands/Island_base/loja.webp`; baú, jaula e demais elementos da ilha preservados.
+
+## 2.41.30 — corrigir escala e validação da loja da Ilha-Base
+
+- Corrigido o validador para aceitar a altura visual de 1.050 unidades e a colisão proporcional (deslocamento -315; raios 450 × 144).
+- Mantida a posição (3300, 1450) e o asset original sem alterações.
+
+## 2.41.29 — triplicar a escala da loja da Ilha-Base
+
+- Aumentada a altura de renderização da loja de 350 para 1.050 unidades (3×), preservando a posição e ampliando proporcionalmente sua área de colisão.
+- Mantido o asset original sem alterações.
+
+## 2.41.28 — corrigir dimensão registrada da loja da Ilha-Base (17/12/2026)
+
+- Corrigida a dimensão esperada no validador de 555 × 555 para 556 × 556, conforme o cabeçalho real do WebP versionado.
+- Mantida a posição dentro do polígono caminhável, sem modificar o asset original ou demais estruturas.
+
+## 2.41.27 — corrigir posição da loja na área caminhável da Ilha-Base (17/12/2026)
+
+- Corrigida a âncora inferior da loja de (3608, 1598) para (3300, 1450), mantendo altura visual 350 e colisão elíptica.
+- A posição anterior falhava no validador por ficar fora do polígono caminhável; a nova coordenada mantém a base dentro da área permitida.
+- Asset original, baú, jaula, terreno, área caminhável e spawn preservados.
+
+## 2.41.26 — posicionar loja no leste da Ilha-Base (17/12/2026)
+
+- Integrado `loja.webp` (555 × 555, WebP com alfa) ao carregamento da Ilha-Base.
+- Âncora inferior (3608, 1598), altura visual 350 e colisão elíptica ajustada à base da construção.
+- Loja posicionada junto à grama interna do setor leste; baú, jaula, terreno, área caminhável e spawn preservados.
+
+## 2.41.25 — remover integralmente a loja da Ilha-Base (16/12/2026)
+
+- Removidos do layout, configuração e validador o registro, a colisão e a referência da loja.
+- Excluído `loja_ilha_base_800px.webp` do repositório; Ilha-Base volta a exigir somente baú e jaula.
+- Preservados terreno, área caminhável, spawn, baú e jaula; Casa e Bestiário seguem fora do layout ativo.
+
+## 2.41.23 — remover loja e referências de estruturas antigas da Ilha-Base (16/12/2026)
+
+- Removida a loja da Ilha-Base do layout e do registro de assets.
+- Validador ajustado para aceitar exclusivamente baú e jaula como estruturas independentes da ilha.
+- Excluídos o WebP da loja, o arquivo residual inválido e o plano de estruturas obsoleto; terreno, baú, jaula, área caminhável e spawn preservados.
+- Casa e Bestiário permanecem ausentes do layout ativo; painéis e sistemas globais não foram alterados.
+
+## 2.41.22 — corrigir critérios de geração dos assets da Ilha-Base (16/12/2026)
+
+- Revisado o plano de estruturas com validação geométrica da câmera e da orientação, sem tratar yaw não comprovado como exato.
+- Definidas proporções arquitetônicas obrigatórias da porta, paredes e altura total em relação à caixa visível do protagonista.
+- Tornada obrigatória a composição em escala 1:1 sobre o terreno e a aprovação da fundação, afastamento da grama e alinhamento à malha antes da integração.
+- Registradas as falhas da tentativa anterior e os critérios para impedir repetição.
+
+## 2.41.21 — substituir loja e remover casa da Ilha-Base (16/12/2026)
+
+- Substituído o asset anterior pelo WebP `loja_ilha_base_isometrica.webp` (1381 × 991, com alfa), na âncora (1509, 801) e altura visual 350.
+- Aplicada colisão retangular conservadora definida no plano técnico.
+- Removidas do runtime e do repositório a loja antiga e a casa anterior, incluindo assets, referências e validações específicas.
+- Preservados baú, jaula, terreno, área caminhável e spawn.
+
+## 2.41.19 — integrar casa na Ilha-Base (16/12/2026)
+
+- Integrado o asset `casa_fantasia_ilha_base_512px_q90.webp` (512 × 378, WebP com alfa) ao carregamento da Ilha-Base.
+- Casa posicionada na área interna indicada pelo jogador, próxima à vegetação da muralha, com altura visual de 500 unidades e colisão elíptica.
+- Atualizados o cache de assets e o validador para reconhecer as quatro estruturas da Ilha-Base.
+
+## 2.41.18 — reposicionar a loja no piso interno da Ilha-Base (16/12/2026)
+
+- Ajustada a posição da loja de (1320, 620) para (1320, 820), levando a fundação para dentro do piso de pedra e afastando-a da grama da muralha.
+- Preservados asset, escala, colisão e demais elementos da ilha.
+
+## 2.41.17 — aproximar a loja da borda superior da Ilha-Base (16/12/2026)
+
+- Ajustada a posição da loja de (1320, 720) para (1320, 620), aproximando a construção da muralha superior.
+- Preservados asset, escala, colisão e demais elementos da Ilha-Base.
+
+## 2.41.16 — integrar nova loja na Ilha-Base (16/12/2026)
+
+- Integrado o asset `loja_fantasia_356px_q90.webp` (356 × 315, WebP com alfa) ao carregamento da Ilha-Base.
+- Construção posicionada junto à faixa interna da muralha superior esquerda, com altura visual de 440 unidades e colisão compatível com a fundação.
+- Preservados terreno, área caminhável, spawn, baú e jaula.
+
+## 2.41.15 — limpar as três construções da Ilha-Base (16/12/2026)
+
+- Removidos do runtime o layout, as referências e as regras de validação da Casa, loja e Bestiário.
+- Excluídos os arquivos de imagem finais e versões antigas dessas três construções.
+- Preservados terreno, área caminhável, spawn, baú e jaula.
+
+## 2.41.14 — aplicar loja curva na Ilha-Base (16/12/2026)
+
+- Ativado o novo WebP curvo da loja, com 1767 × 777 px e canal alfa.
+- Âncora inferior central em (1300, 900), altura 440 e largura proporcional de 1000 unidades; construção assentada no piso, com fachada voltada à praça.
+- Colisão e validador atualizados; demais estruturas e terreno preservados.
+
+## 2.41.13 — aplicar Casa e Bestiário na Ilha-Base (16/12/2026)
+
+- Ativadas as duas construções com assets WebP enviados, posicionamento planejado e colisões próprias.
+- Bestiário substituído pela arte final de 500 px; loja, baú, jaula e terreno preservados.
+- Validador ampliado para conferir os novos assets, dimensões, âncoras e colisões.
+
+## 2.41.12 — planejar Casa e Bestiário na faixa superior da Ilha-Base (16/12/2026)
+
+- Registradas em arquivo separado as âncoras, escala, afastamento da muralha, tangente local e orientação das entradas para as duas estruturas.
+- Nenhum asset binário foi adicionado e o layout ativo da Ilha-Base permanece inalterado; os dados serão ativados após o upload dos WebP finais.
+
+## 2.41.11 — corrigir âncora do Bestiário na faixa caminhável (16/12/2026)
+
+- Mantida a altura original de 500 unidades da Loja e do Bestiário, com colisões compatíveis com a base de pedra.
+- Âncora do Bestiário fixada em Y=960, dentro da faixa caminhável junto à muralha; Loja permanece em Y=720.
+- Preservados os assets, o terreno, o baú, a jaula, a câmera e os controles.
+
+## 2.41.10 — restaurar escala e encaixar as estruturas da Ilha-Base na muralha (16/12/2026)
+
+- Restaurada a altura original de 500 unidades da Loja e do Bestiário, com colisões compatíveis com a base de pedra de cada construção.
+- Ajustada a posição do Bestiário para acompanhar a linha da muralha superior; mantida a posição da Loja.
+- Preservados os assets, o terreno, o baú, a jaula, a câmera e os controles.
+
+## 2.41.8 — aproximar loja e Bestiário da muralha da Ilha-Base (16/12/2026)
+
+- Reposicionadas as duas estruturas na faixa interna da muralha superior, sem alterar os assets ou as demais estruturas.
+
+## 2.41.7 — aplicar estruturas independentes na Ilha-Base (16/12/2026)
+
+- Integrados os assets WebP da loja, Bestiário, baú e jaula ao carregamento da Ilha-Base.
+- Criado layout próprio com âncoras, escalas, profundidade e colisões individuais; o terreno original e sua máscara caminhável permanecem inalterados.
+- Validador atualizado para conferir os quatro assets, dimensões, canal alfa, posições dentro da área caminhável e colisões.
+
+## 2.41.5 — tornar objetiva a descrição do Vigia do Pântano (16/12/2026)
+
+- A descrição do Bestiário agora informa diretamente o comportamento real do Boss: estacionário, com disparo de raio laser roxo pelo olho a cada 3 segundos.
+- Removido o texto narrativo sem alterar combate, parâmetros ou asset.
+
+## 2.41.4 — restaurar a carta do Vigia do Pântano no Bestiário (16/12/2026)
+
+- Restaurado o arquivo original `public/assets/cards/bosses/vigia_do_pântano.webp`, recuperado do histórico do repositório.
+- O catálogo volta a exibir o Vigia por meio de `bestiary.cardAsset`; a carta antiga do Guardião permanece removida.
+
+## 2.41.3 — corrigir a folha de repouso do Gigante de Gelo Ancião (16/12/2026)
+
+- Corrigido o carregamento do estado `spritesheet-frame`: o asset de repouso é carregado com dimensões de quadro 256 × 256 e exibe somente o quadro selecionado, sem renderizar os oito quadros lado a lado.
+- Mantidos o asset original e os estados de corrida, combate e morte.
+
+## 2.41.2 — remover a carta do Vigia do Bestiário (16/12/2026)
+
+- O catálogo de Bosses do Bestiário agora inclui somente definições com `bestiary.cardAsset`; o Vigia do Pântano permanece jogável, mas não aparece na galeria.
+- Excluídas as cartas antigas do Guardião/Vigia do Pântano da pasta de cartas dos Bosses.
+- Removida a exigência de carta no validador do Boss estacionário; sprites, laser, atributos e encontro foram preservados.
+
+## 2.41.1 — renomear a terceira ilha para Pântano dos Olhos (16/12/2026)
+
+- Substituído o nome provisório Nova Ilha por Pântano dos Olhos no catálogo e na configuração da ilha 3.
+- Atualizada a descrição exibida e as referências técnicas ativas, preservando a identidade do encontro do Vigia do Pântano.
+- Mantidos o ID `island-03`, os caminhos dos assets, as posições, as conexões e os dados persistidos.
+
+## 2.41.0 — implementar laser HTML do Vigia do Pântano (16/12/2026)
+
+- Adicionado laser roxo emitido pelo olho, com um disparo a cada 3 segundos.
+- Feixe HTML/CSS cresce a partir do olho e acompanha a posição atual do jogador; dano de `stats.attack` aplicado somente no contato.
+- Laser é a única forma de dano do Vigia; sem ataque básico, projéteis antigos ou habilidades de área.
+- Elemento HTML tem limpeza explícita em impacto, morte, cancelamento e encerramento da cena.
+
+## 2.40.19 — desacelerar a animação de repouso do Vigia do Pântano (16/12/2026)
+
+- Reduzida a taxa declarada da spritesheet de repouso de 8 para 2 quadros por segundo (3 quadros por segundo após o multiplicador global de animação).
+- Mantidos os oito quadros, a repetição contínua, a imagem estática de combate e todos os parâmetros do Boss.
+
+## 2.40.18 — substituir o Guardião pelo Vigia do Pântano (16/12/2026)
+
+- O Boss da Ilha 3 passa a ser o Vigia do Pântano, estacionário e sem ataque/habilidade ativa nesta etapa; o raio laser fica para implementação posterior.
+- Integradas as imagens enviadas: repouso em spritesheet 4 × 2 (8 quadros de 128 × 128) e pose estática de combate 128 × 128.
+- Removidos os sprites antigos de corrida, combate, repouso e Campo do Pântano; mantido o ID técnico legado para preservar encontro, descoberta e respawn salvos.
+- Renderizador, carregador e validador agora aceitam spritesheet de repouso e imagem estática de combate.
+- A carta do Bestiário existente foi preservada porque nenhuma carta nova foi enviada.
+
+## 2.40.17 — organizar valores das habilidades nas cartas (16/12/2026)
+
+- Jaula e Perfil: painel compartilhado mantém todos os valores originais e escalados, sem os rótulos BASE/ATUAL; a identificação visual é feita por dourado-claro e azul-ciano.
+- Casa: aplica a mesma hierarquia cromática na tela própria, mantém os dois conjuntos completos e remove a duplicação da habilidade ativa.
+- Bestiário, estrutura dos painéis, navegação, dados e regras de progressão não foram alterados.
+
+## 2.40.16 — corrigir crescimento da EXP necessária para 4% por nível (16/12/2026)
+
+- Corrigido o multiplicador do jogador de 1,03 para 1,04, conforme o valor solicitado: a EXP necessária cresce 4% por nível.
+- Recompensas de monstros e Bosses permanecem em 1,02 (2% por nível).
+- Save schema 6 converte a EXP acumulada dos saves schema 5 de 1,03 para 1,04, preservando o percentual da barra, nível, pontos, atributos e demais dados. Migrações antigas mantêm suas taxas históricas e o backup existente.
+
+## 2.40.15 — separar crescimento de EXP do jogador e dos monstros (16/12/2026)
+
+- Experiência necessária por nível do jogador cresce 3% por nível (1,03); recompensas de monstros e Bosses crescem 2% por nível (1,02).
+- Save schema 5 converte a EXP acumulada dos saves schema 4 para a nova curva do jogador, preservando o percentual da barra, o nível, pontos, atributos e demais dados. A migração sequencial mantém o backup anterior.
+
+## 2.40.14 — corrigir atribuição durante migração do save (16/12/2026)
+
+- Corrigida a variável de trabalho da migração para permitir a substituição do objeto retornado por cada etapa sequencial, preservando o fluxo do schema 3 para 4.
+
+## 2.40.13 — reduzir a escala numérica da experiência sem alterar o ritmo de progressão (16/12/2026)
+
+- Curva compartilhada de experiência alterada de multiplicador 2 para 1,02 por nível, aplicada igualmente à experiência necessária e às recompensas de monstros/Bosses; a proporção de recompensas por nível permanece igual.
+- Save schema 4 converte a experiência acumulada dos saves schema 3 para a nova escala, preservando nível e percentual de progresso. A migração permanece centralizada no SaveManager e usa o backup existente.
+
+## 2.40.12 — alinhar validador à nova área oceânica da Ilha Glacial (16/12/2026)
+
+- Atualizada a validação da Ilha Glacial para o mundo 6000 × 10800, centro Y=5400 e 2400 unidades de oceano abaixo do terreno.
+- Corrigida a causa da falha de publicação: o validador ainda exigia a dimensão anterior de 6000 × 8400.
+
+## 2.40.11 — corrigir enquadramento inicial dos mapas e centralizar a Ilha Glacial (16/12/2026)
+
+- A câmera inicial passa a usar as dimensões reais do canvas e recalcula os limites do oceano antes do primeiro enquadramento, evitando áreas sem fundo ao entrar no mapa ou atualizar a página.
+- A Ilha Glacial passa a ter 2400 unidades de oceano abaixo e acima do terreno, com o centro geométrico alinhado ao centro do mundo.
+- Mantidos terreno, estruturas, portal, spawn e posições persistidas da ilha.
+
+## 2.40.10 — organizar painéis de detalhes das waifus (16/12/2026)
+
+- Painel compartilhado de Perfil e Jaula: identidade, qualidade, intimidade e seções de habilidade com hierarquia visual própria.
+- Rótulos BASE/ATUAL separados dos valores; efeitos longos divididos em linhas e valores inalterados não repetidos.
+- Painel específico da Casa preserva progresso e ações próprias, mas passa a exibir os mesmos dados mecânicos estruturados sem fallbacks narrativos.
+- Ajustados contraste, tipografia, espaçamento e responsividade dos valores de habilidades.
+
+## 2.40.9 — remover textos narrativos e padronizar efeitos das waifus (16/12/2026)
+
+- Removidos do catálogo os textos narrativos de personagens e habilidades, incluindo campos de flavor, descrições livres e resumos textuais redundantes.
+- Painéis de cartas e progressão de intimidade exibem somente nomes e efeitos mecânicos derivados dos dados estruturados.
+- Padronizadas as unidades de regeneração por segundo e corrigidos os valores-base/atuais das passivas especiais com escala de qualidade e intimidade.
+- Indicada a dependência de Poder da Habilidade nos efeitos de dano que usam multiplicador, evitando apresentar o valor como dano final fixo.
+
+## 2.40.8 — alinhar composição do painel da Casa ao padrão (16/12/2026)
+
+- Substituída a grade assimétrica por composição horizontal: carta à esquerda e detalhes à direita, como no painel padrão.
+- Aumentado moderadamente o tamanho responsivo da carta, preservando a proporção 2:3.
+- Mantida a rolagem independente das informações e as ações fixas no rodapé.
+- Preservadas as ações e toda a lógica de cartas, habilidades e intimidade.
+
+## 2.40.7 — remover descrições narrativas do painel da Casa (16/12/2026)
+
+- Removidas a descrição geral da waifu e as descrições narrativas das habilidades.
+- Mantidos nomes, qualidade, progressão de intimidade e resumos dos efeitos mecânicos.
+- Eliminada a duplicação da descrição geral que aparecia duas vezes.
+
+## 2.40.6 — exibir apresentação narrativa da waifu (16/12/2026)
+
+- Incluída a descrição geral da waifu no cabeçalho reorganizado da Casa, antes da progressão de intimidade e das habilidades.
+
+## 2.40.5 — reorganizar painel de ações da Casa (16/12/2026)
+
+- Substituídos os cartões de qualidade/intimidade por identificação textual da qualidade e progresso compacto.
+- Habilidade ativa e passivas agora têm hierarquia própria, descrição narrativa visível e apresentação sem cartões; a descrição geral da waifu também é exibida.
+- Ações agrupadas no rodapé com áreas de toque consistentes; lógica de inventário e progressão preservada.
+
+## 2.40.4 — corrigir painel da Casa (16/12/2026)
+
+- Corrigida a ordem de declaração de `formatNumber()` antes do primeiro uso na montagem do selo de intimidade. O erro de inicialização impedia a renderização do painel de ações.
+- Correção restrita à ordem da declaração; sem mudanças estruturais ou na persistência.
+
+## 2.40.3 — refinar painel da Casa e remover movimentação de espaços (16/12/2026)
+
+- Removidos o cabeçalho "ESPAÇO N", o botão de ajuda e a ação MOVER.
+- Qualidade e intimidade receberam apresentação visual própria; Rainha ganha selo dourado de destaque e a intimidade exibe progresso de EXP.
+- Excluída a lógica de movimentação/troca de espaços do painel e de WaifuHouseManager, além dos estilos exclusivos dessa função.
+- Preservadas as ações de substituir, retirar e consultar intimidade; os textos explicativos da progressão continuam no código como referência interna.
+
+## 2.40.2 — especializar o painel de ações da Casa (16/12/2026)
+
+- A Casa deixa de abrir o painel compartilhado de detalhes; a arte no painel de ações passa a ser apenas visual.
+- Exibidas separadamente a qualidade e a intimidade da instância, mantendo habilidade ativa e passivas escalonadas.
+- Ativadas as ações de substituir carta e mover/trocar espaços que já possuíam seus fluxos próprios, ao lado de retirar carta e consultar intimidade.
+- O painel compartilhado continua atendendo ao Perfil e à Jaula. Nenhuma regra de domínio, instância ou persistência foi alterada.
+
+## 2.40.1 — unificar Jaula e Casa no mesmo inventário (16/12/2026)
+
+- A coleção principal permanece como fonte única das instâncias; a Casa registra apenas os IDs alocados em seus espaços.
+- A galeria da Jaula agora lista somente cartas não alocadas na Casa. Ao colocar uma carta na Casa, ela deixa de aparecer na Jaula; ao retirá-la, volta a ficar disponível.
+- A seleção da Casa, a oferenda da estátua e a contagem de cartas disponíveis passam a consultar a mesma regra centralizada em `WaifuHouseManager.getAvailableCards()`.
+- Mantidos qualidade, intimidade, IDs, equipamentos e estrutura de save existentes; nenhuma migração de save é necessária.
+
+## 2.40.0 — compartilhar detalhes das cartas entre Perfil, Jaula e Casa (16/12/2026)
+
+- Perfil, Jaula e Casa passam a abrir a mesma rota e o mesmo painel de detalhes da instância da waifu.
+- Na Jaula, tocar na carta abre diretamente os detalhes; pilhas resolvem uma instância real da coleção para preservar qualidade e intimidade individuais.
+- No Perfil e na Casa, tocar na arte ou usar DETALHES abre o painel compartilhado. A apresentação BASE/ATUAL permanece centralizada, sem duplicação por contexto.
+- O retorno usa o histórico de painéis para restaurar o local de origem.
+
+## 2.39.121 — diferenciar status-base e status atuais (16/12/2026)
+
+- No painel de detalhes da carta, habilidades ativas e passivas agora identificam explicitamente BASE e ATUAL.
+- Valores-base usam dourado; valores atuais, já escalados por qualidade e intimidade, usam azul-ciano. Os cálculos de combate e progressão permanecem inalterados.
+
+## 2.39.120 — abrir detalhes da carta em painel independente (15/12/2026)
+
+- DETALHES no equipamento abre um painel próprio com a mesma moldura e navegação da Casa.
+- A arte 2:3 fica ao lado da descrição, habilidade ativa e passivas escaladas pela qualidade e intimidade; o retorno restaura o equipamento do Perfil.
+- Removida a camada sobreposta e o fluxo de galeria/flip usado na tentativa anterior.
+
+## 2.39.119 — alinhar detalhes do Perfil à estrutura da Jaula (15/12/2026)
+
+- Corrigido o detalhe ampliado das cartas equipadas: a galeria passa a usar o mesmo escopo visual e o mesmo contêiner de galeria da Jaula, ativando o posicionamento 2:3, o verso oculto até virar e o efeito de flip.
+- Mantidos o resumo de status na página inicial, os dados da carta e o botão VOLTAR.
+
+## 2.39.118 — abrir detalhes ampliados das cartas equipadas (15/12/2026)
+
+- Mantido o resumo dos status passivos na página inicial do equipamento do Perfil.
+- O botão DETALHES abre a carta selecionada ampliada, com frente/verso, gesto de virar e descrições de habilidade ativa e passivas escaladas pela qualidade e intimidade. O botão VOLTAR retorna ao resumo anterior.
+
+## 2.39.117 — ajustar os controles do Perfil e da Jaula (15/12/2026)
+
+- Removidos os botões de fechar e voltar do Perfil; a navegação entre suas páginas permanece pelos gestos e controles internos.
+- Habilitado o botão voltar na Jaula, usando a posição inferior central já definida para esse painel.
+
+## 2.39.116 — corrigir espaços vazios no equipamento do Perfil (16/12/2026)
+
+- O agregador de passivas ignora espaços vazios na lista posicional de cartas equipadas. Remover uma carta de um espaço anterior não causa mais acesso a `waifuId` de `null` durante a montagem do Perfil.
+
+## 2.39.115 — corrigir a abertura e o fechamento do Perfil (16/12/2026)
+
+- A captura global de ponteiros ignora eventos originados na camada HTML antes de registrar o gesto, preservando a geração do evento `click` dos controles do Perfil e demais painéis.
+- O Perfil passa a oferecer controles explícitos de voltar e fechar, mantendo a navegação entre suas páginas.
+
+## 2.39.114 — corrigir fechamento da visualização de passivas (16/12/2026)
+
+- Corrigido o fechamento excedente introduzido ao restaurar a visualização individual das passivas, que impedia a compilação da interface.
+
+## 2.39.113 — restaurar detalhes das cartas e corrigir toque no Perfil (15/12/2026)
+
+- Restaurado o botão DETALHES em cada carta equipada; a visualização individual das passivas convive com o resumo agregado.
+- A seleção individual permanece durante atualizações de intimidade/equipamento enquanto a mesma instância continuar equipada; ao removê-la, o painel retorna ao resumo geral.
+- A detecção de toque do retrato do Perfil considera a área real do botão no viewport, em vez de depender apenas de coordenadas estimadas.
+
+## 2.39.112 — resumir bônus atuais das cartas equipadas (15/12/2026)
+
+- O Perfil agora apresenta uma lista única dos atributos passivos somados das cartas equipadas, sem nomes de personagens ou de passivas.
+- Efeitos condicionais de energia por dano recebido, dano contra inimigos marcados e dano por eliminação continuam identificados pela condição, sem agrupar personagens.
+- Removidos os botões de detalhes individuais; o resumo acompanha o conjunto de cartas equipado.
+
+## 2.39.111 — corrigir sobreposição das passivas e restaurar detalhes por carta (15/12/2026)
+
+- O equipamento do Perfil passou a usar fluxo vertical para separar estruturalmente as cartas da área de status, eliminando o posicionamento absoluto que causava sobreposição.
+- Restaurado o botão DETALHES em cada carta; ele filtra a área inferior para as passivas daquela waifu, com ação para voltar à visão de todas as cartas.
+- Mantida a exibição dos valores efetivos das passivas, sem descrições narrativas.
+
+## 2.39.110 — corrigir leitura dos atributos passivos e ajuste em telas baixas (15/12/2026)
+
+- A leitura das passivas agora reconhece também os efeitos de atributo cadastrados sem o campo explícito `type`, aplicando a escala de qualidade e intimidade.
+- O espaço das cartas e o painel de status mantêm posições separadas também em viewports com pouca altura.
+
+## 2.39.109 — exibir passivas das waifus equipadas no Perfil (15/12/2026)
+
+- Cartas equipadas foram reposicionadas na parte superior do painel e o botão individual de detalhes foi substituído por uma área permanente abaixo delas.
+- A nova área lista os nomes das passivas e somente seus valores efetivos, escalados pela qualidade e intimidade de cada instância; textos narrativos e descrições foram omitidos.
+- Ações de remover cartas e alternar skins foram preservadas.
+
+## 2.39.108 — corrigir dimensionamento da grade e posição inicial dos status do Perfil (15/12/2026)
+
+- Removida a herança de cinco linhas fixas da grade de cada grupo; cada grupo agora cria somente as linhas necessárias para seus próprios status.
+- Ao entrar na página de status, a rolagem retorna ao início, evitando abrir no meio do conteúdo após navegação anterior.
+- Preservados a ordem, os valores, os cálculos e a organização dos status.
+
+## 2.39.107 — corrigir espaçamento vertical dos status do Perfil (15/12/2026)
+
+- A página de status passa a alinhar o conteúdo desde o topo e os grupos ofensivo, defensivo e recursos/mobilidade passam a ocupar somente a altura de seus próprios itens.
+- Removido o espaçamento vertical extra aplicado em telas baixas; valores e ordem dos status permanecem inalterados.
+
+## 2.39.106 — compactar os grupos de status do Perfil (15/12/2026)
+
+- Removido o espaço vertical excessivo entre os grupos de status; os grupos agora ficam empilhados em sequência, mantendo a separação visual discreta.
+- Mantidos os valores, a ordem e a organização dos status.
+
+## 2.39.105 — simplificar descrições das habilidades (15/12/2026)
+
+- Galeria de cartas, detalhes do Perfil, Casa e painel de intimidade passam a exibir somente o nome da habilidade e seu efeito objetivo, sem textos narrativos ou categorias redundantes.
+- Mantidos os valores calculados pela qualidade e intimidade da instância; catálogo, efeitos e regras de combate não foram alterados.
+
+## 2.39.104 — exibir valores reais das cartas equipadas no Perfil (15/12/2026)
+
+- Os detalhes de cada carta equipada passam a calcular a habilidade ativa e as passivas com a qualidade e o nível de intimidade da própria instância, consultado por `instanceId`.
+- Incluídos os valores atuais de atributos e efeitos condicionais suportados pelos dados da carta, sem alterar catálogo, IDs, regras de combate ou persistência.
+- Versão PATCH: 2.39.103 → 2.39.104.
+
+## 2.39.103 — reforçar ataque e defesa e restringir velocidade de ataque por intimidade (15/12/2026)
+
+- Ataque e defesa das passivas crescem +3 por nível de intimidade acima do nível 1.
+- Velocidade de ataque cresce somente +0,1 ponto percentual por nível; o bônus é aditivo ao percentual da passiva e aplicado após agregação das cartas equipadas.
+- Atualizados o painel de progressão e a documentação de integração.
+- Versão PATCH: 2.39.102 → 2.39.103.
+
+## 2.39.102 — fortalecer o crescimento de atributos por intimidade (15/12/2026)
+
+- Aumentados os ganhos por nível de intimidade para ataque, defesa, penetração, velocidade de ataque e movimento, vida e energia máximas, regenerações, tenacidade e Poder da Habilidade.
+- Energia recebida por efeitos de ganho de energia passa a crescer +0,3 por nível; conversão de dano em energia recebe +1 ponto percentual por nível.
+- Mantidos dano e cura em +5% por nível, controle em +2% da duração-base e proteção em +5% da redução-base.
+- Atualizada a tabela informativa da progressão para refletir todos os valores.
+- Versão PATCH: 2.39.101 → 2.39.102.
+
+## 2.39.101 — exibir valores atuais das instâncias nos detalhes da Casa (15/12/2026)
+
+- O painel de detalhes das cartas armazenadas na Casa passa a apresentar os parâmetros atuais da habilidade ativa, escalonados pela qualidade e intimidade da própria instância.
+- Valores numéricos das passivas, incluindo modificadores condicionais, ganho de energia, atributos e durações de controle, passam a refletir os mesmos escalonadores utilizados pelo combate.
+- Mantidos os valores-base e bônus separados na tela específica de progressão de intimidade; nenhuma definição de catálogo, raridade, ID ou dado persistido foi alterado.
+- Versão PATCH: 2.39.100 → 2.39.101.
+
+## 2.39.100 — exibir valores atuais de cada instância na Jaula (15/12/2026)
+
+- O verso das cartas da Jaula calcula os valores da habilidade ativa e das passivas com a qualidade e a intimidade registradas na aquisição.
+- O cálculo reutiliza os escalonadores do combate para manter a mesma regra de qualidade e progressão por instância.
+- A enciclopédia do Bestiário continua exibindo os valores-base; raridade e IDs das cartas não são alterados.
+- Versão PATCH: 2.39.99 → 2.39.100.
+
+## 2.39.99 — priorizar habilidade ativa no verso das cartas de waifu (15/12/2026)
+
+- Removido o bloco informativo de qualidade Plebeia, intimidade nível 1 e Poder da Habilidade 1 do verso das cartas no Bestiário.
+- Reordenado o conteúdo: habilidade ativa primeiro, com destaque visual próprio; passivas abaixo.
+- Mantidos os efeitos e valores de combate das habilidades e passivas, sem alterar catálogo, IDs ou instâncias.
+- Versão PATCH: 2.39.98 → 2.39.99.
+
+## 2.39.98 — exibir valores-base completos das waifus no Bestiário (15/12/2026)
+
+- O verso das cartas de waifu no Bestiário passa a apresentar efeitos e valores-base derivados exclusivamente do catálogo, usando qualidade Plebeia, intimidade nível 1 e Poder da Habilidade 1.
+- As descrições incluem dano, cura, efeitos contínuos, quantidade de impactos, controle, área, conjuração, recarga, custo e valores das passivas condicionais quando declarados nos dados.
+- A galeria mantém os IDs canônicos das definições do catálogo; a apresentação não cria, substitui ou deriva IDs de cartas.
+- Versão PATCH: 2.39.97 → 2.39.98.
+
+## 2.39.97 — aumentar levemente a escala do projétil de Sylvaria (15/12/2026)
+
+- Aumentado o núcleo visual do projétil de 132 × 33 para 150 × 38, mantendo sua proporção e origem.
+- Ampliadas proporcionalmente as três camadas da trilha curva para preservar a leitura visual do efeito.
+- Mantidos movimento, perseguição, colisões e parâmetros de combate.
+- Versão PATCH: 2.39.96 → 2.39.97.
+
+## 2.39.96 — fazer a cauda de energia acompanhar as curvas de Sylvaria (15/12/2026)
+
+- Separado o núcleo visual do projétil de uma trilha dinâmica desenhada a partir das posições recentes do voo.
+- A trilha mantém o percurso anterior em camadas de brilho e acompanha as mudanças de direção, formando curvas visíveis em vez de uma cauda rígida que apenas gira com a imagem.
+- Preservados aquisição e perseguição de alvos, cinco impactos, dano, custo e recarga.
+- Versão PATCH: 2.39.95 → 2.39.96.
+
+## 2.39.95 — evitar varreduras repetidas durante a perseguição de Sylvaria (15/12/2026)
+
+- Corrigida a reacquisição de alvos: quando o projétil fica sem alvo, agora faz uma única busca e encerra o voo se não houver inimigos válidos, em vez de varrer a lista duas vezes a cada frame durante até 8 segundos.
+- A busca por novos alvos continua ocorrendo após cada impacto ou quando o alvo atual deixa de ser válido; a perseguição curva e o raio de 1.200 unidades foram preservados.
+- Corrigido o cálculo de projeção do segmento percorrido para usar a distância do passo, mantendo a verificação de impacto proporcional à velocidade.
+- Mantidos cinco impactos máximos, dano, pipeline, custo e recarga.
+- Versão PATCH: 2.39.94 → 2.39.95.
+
+## 2.39.94 — ampliar a busca e permitir curvas no projétil de Sylvaria (15/12/2026)
+
+- A aquisição de alvos agora considera inimigos vivos em um raio de 1.200 unidades ao redor do projétil, sem exigir que estejam à frente da trajetória.
+- A direção muda progressivamente durante a perseguição, permitindo curvas suaves e reacquisição de alvos após cada impacto.
+- Removido o encerramento prematuro após 120 unidades sem alvo; o projétil pode continuar buscando alvos durante até 8 segundos, respeitando o limite de cinco impactos.
+- Mantidos dano por impacto, pipeline de habilidade, escala visual, custo, recarga e passivas.
+- Versão PATCH: 2.39.93 → 2.39.94.
+
+## 2.39.93 — alinhar o ícone de Sylvaria ao projétil de energia (15/12/2026)
+
+- O ícone da habilidade passa a apontar para o mesmo arquivo SVG usado no projétil renderizado no combate; não existe mais uma ilustração separada de flecha.
+- Nome e descrições atualizados para Projétil Perseguidor, refletindo a habilidade como projétil de energia natural.
+- Mantidos comportamento, escala, trajetória, dano, custo e recarga.
+- Versão PATCH: 2.39.92 → 2.39.93.
+
+## 2.39.92 — ampliar a Flecha Perseguidora e redesenhar seu ícone (15/12/2026)
+
+- Aumentada em 50% a dimensão visual do projétil no combate, de 192 × 48 para 288 × 72, sem alterar a lógica de perseguição ou dano.
+- Redesenhado o ícone SVG para comunicar claramente uma flecha vegetal, com haste, ponta e penas traseiras reconhecíveis.
+- Versão PATCH: 2.39.91 → 2.39.92.
+
+## 2.39.91 — corrigir a trajetória perfurante da Flecha Perseguidora (15/12/2026)
+
+- A flecha agora atravessa cada inimigo atingido e procura o próximo alvo à frente, sem voltar para trás por causa da ordem da lista de entidades.
+- Preservados velocidade, dano por impacto, efeitos de impacto e limite de cinco acertos; ao não encontrar mais alvos à frente, o projétil segue adiante e termina.
+- Versão PATCH: 2.39.90 → 2.39.91.
+
+## 2.39.90 — corrigir o validador do SVG de Sylvaria (15/12/2026)
+
+- Ajustada a verificação da tag inicial do SVG para validar corretamente o asset da Flecha Perseguidora no prebuild.
+- Nenhuma alteração visual ou de combate.
+- Versão PATCH: 2.39.89 → 2.39.90.
+
+## 2.39.89 — aplicar o visual de energia da referência 5 à Flecha Perseguidora (15/12/2026)
+
+- Substituída a seta geométrica por uma composição SVG orgânica com rastros verdes entrelaçados, núcleo luminoso e filtros de brilho, usando a quinta referência aprovada.
+- Integrada ao preload do jogo e ao validador de VFX; preservados o direcionamento, a escala de 3×, a perseguição e os cinco impactos.
+- Versão PATCH: 2.39.88 → 2.39.89.
+
+## 2.39.88 — ampliar a escala da Flecha Perseguidora (15/12/2026)
+
+- Aumentada para 3× a escala visual do projétil de Sylvaria, sem alterar velocidade, seleção de alvos ou dano.
+- Versão PATCH: 2.39.87 → 2.39.88.
+
+## 2.39.87 — substituir o orbe de Sylvaria por flecha teleguiada (15/12/2026)
+
+- Substituída a esfera verde do projétil encadeado por uma flecha vegetal com haste luminosa, ponta definida e penas traseiras.
+- A orientação visual acompanha a trajetória até cada alvo; os cinco impactos e a seleção sequencial de inimigos foram preservados.
+- Renomeada a habilidade exibida para Flecha Perseguidora.
+- Versão PATCH: 2.39.86 → 2.39.87.
+
+## 2.39.86 — criar e integrar ícone do Orbe Perseguidor (15/12/2026)
+
+- Adicionado o ícone vetorial SVG da flecha verde de folhas, com fundo transparente e brilho verde-limão.
+- Vinculado o asset à habilidade Orbe Perseguidor de Sylvaria pelo catálogo; exibido no botão HTML da HUD existente.
+- Versão PATCH: 2.39.85 → 2.39.86.
+
+## 2.39.85 — implementar o Orbe Perseguidor de Sylvaria (15/12/2026)
+
+- Substituída a Armadilha de Raízes por um projétil de energia natural renderizado no mundo Phaser, com perseguição contínua do alvo.
+- O projétil realiza cinco impactos em sequência, priorizando alvos distintos e repetindo nos alvos vivos disponíveis quando houver menos de cinco.
+- Cada impacto aplica 180 de dano de habilidade por meio do pipeline compartilhado, mantendo custo de 25 de energia, recarga de 10 segundos e passivas de Sylvaria.
+- Versão PATCH: 2.39.84 → 2.39.85.
+
+## 2.39.84 — cadastrar as três passivas de Sylvaria (15/12/2026)
+
+- Cadastradas Essência Ancestral (+25 de ataque), Vitalidade da Floresta (50 de vida restaurada por eliminação) e Casca Ancestral (+5 de defesa).
+- Vitalidade da Floresta é executada pelo evento de eliminação, com escala de qualidade e intimidade aplicada pelo runtime compartilhado.
+- Estendido o validador de passivas para aceitar o efeito de cura.
+- Versão PATCH: 2.39.83 → 2.39.84.
+
+## 2.39.83 — ampliar a esfera durante a conjuração (15/12/2026)
+
+- A esfera de energia acima da cabeça do Guardião da Floresta passa a usar escala 1,6× durante a preparação, com a pulsação preservada.
+- Versão PATCH: 2.39.82 → 2.39.83.
+
+## 2.39.82 — ampliar e reposicionar a esfera de energia do Guardião da Floresta (15/12/2026)
+
+- A esfera que persegue o jogador recebe escala visual 1,6× e raio de colisão proporcional ao novo tamanho.
+- Durante a conjuração, a esfera fica centralizada acima da cabeça do Guardião da Floresta e usa a profundidade de primeiro plano relativa ao ponto de apoio do Boss.
+- Durante o voo, a profundidade do projétil acompanha sua coordenada Y pelo WorldDepthManager.
+- Versão PATCH: 2.39.81 → 2.39.82.
+
+## 2.39.81 — finalizar colisão e limpeza do projétil teleguiado (15/12/2026)
+
+- Corrigida a detecção de impacto para considerar o deslocamento do projétil no passo atual da simulação, evitando atravessar o jogador entre atualizações.
+- Projéteis e esferas em conjuração são removidos imediatamente quando o jogador morre; o dano continua restrito à colisão confirmada.
+- Versão PATCH: 2.39.80 → 2.39.81.
+
+## 2.39.80 — substituir o ataque básico do Guardião da Floresta por projétil teleguiado (15/12/2026)
+
+- O ataque básico do Guardião da Floresta agora conjura uma esfera de energia natural que se desloca continuamente em direção à posição atual do jogador.
+- O projétil atualiza sua trajetória durante a simulação, verifica colisão espacial e só aplica o dano do ataque básico quando atinge o jogador.
+- Projéteis que expiram, perdem seu alvo válido ou pertencem a um Boss removido são destruídos sem causar dano.
+- A Emboscada de Raízes, seus efeitos, duração, área, dano periódico e lentidão permanecem inalterados.
+- Versão PATCH: 2.39.79 → 2.39.80.
+
+## 2.39.79 — vincular Sylvaria ao drop do Guardião da Floresta (15/12/2026)
+
+- Adicionada Sylvaria à tabela `boss:guardiao-da-floresta`, usando o ID já existente no catálogo de waifus e a carta oficial cadastrada.
+- Ao derrotar o Guardião da Floresta, o resolvedor passa a rolar a obtenção de Sylvaria com 20% de chance e qualidade conforme os pesos compartilhados das demais recompensas de Boss.
+- Mantido o fluxo existente de aquisição, coleção, equipamento, Casa e persistência; nenhum sistema de carta de Boss foi criado.
+- Versão PATCH: 2.39.78 → 2.39.79.
+
+## 2.39.78 — exibir descrições das habilidades nas cartas de Boss (15/12/2026)
+
+- Corrigida a rolagem do verso das cartas do Bestiário para permitir ler a descrição completa e todas as seções de habilidades em telas móveis.
+- Adicionada a descrição enciclopédica do ataque básico do Gigante de Gelo Ancião e sua exibição como Ataque Básico.
+- Mantidas as habilidades, passivas, parâmetros de combate e o runtime independente de Tharion.
+
+## 2.39.77 — aprimorar descrições dos Bosses do catálogo (15/12/2026)
+
+- Reescritas as descrições enciclopédicas do Sentinela Caído, Guardião do Pântano, Guardião da Floresta e Gigante de Gelo Ancião, diferenciando suas identidades e refletindo os comportamentos já cadastrados.
+- Preservados habilidades, atributos, parâmetros de combate, assets e encontros.
+
+## 2.39.76 — cadastrar descrições enciclopédicas das habilidades de Tharion (15/12/2026)
+
+- Adicionadas descrições narrativas em português às seis habilidades de Tharion, alinhadas aos alvos e efeitos definidos na ficha.
+- Mantidos intactos os parâmetros de combate, a rotação e o runtime independente do Boss.
+
+## 2.39.75 — integrar Tharion ao Bestiário e criar HUD próprio (15/12/2026)
+
+- Registrada a carta de Tharion, Carrasco de Gelo, no Bestiário por metadados próprios, sem incluí-lo no catálogo comum de spawn.
+- Atualizado o nome exibido e adicionado HUD independente com nível e barra de HP vinculada à vida real do Boss.
+- Preservados o runtime, o controlador, o renderer e o encontro dedicados da Masmorra Glacial.
+
+## 2.39.74 — integrar cartas do Bestiário e corrigir a descrição de Sylvaria (15/12/2026)
+
+- Registrada a carta Lobo de Gelo na espécie existente Lobo Invernal, sem duplicar a definição de monstro nem alterar seu balanceamento.
+- Conectada a carta existente do Guardião da Floresta ao registro de Boss e incluída na validação obrigatória de carta.
+- Corrigida a descrição de Sylvaria para corresponder ao funcionamento da Armadilha de Raízes.
+
+## 2.39.73 — integrar a Armadilha de Raízes de Sylvaria (15/12/2026)
+
+- Cadastrada Sylvaria como Raro e implementada a Armadilha de Raízes como área persistente fixa, com verificação periódica de novos inimigos e aplicação única de dano por alvo.
+- Adicionado o status genérico Enraizamento, que impede movimento sem bloquear ataques; armadilhas são canceladas ao remover a carta equipada.
+- Parâmetros: raio 180, campo 3 s, dano 180, enraizamento até 3 s, energia 25 e recarga 10 s. Animação e ícone permanecem para etapa posterior.
+
+## 2.39.72 — tornar a remoção da Lentidão de Raízes determinística (15/12/2026)
+
+- Transferida a propriedade do modificador de velocidade da Lentidão de Raízes para o ciclo de vida da área no BossAbilitySystem.
+- Cada área controla seu próprio modificador no Player; a saída do raio, o fim da duração e a destruição removem diretamente esse identificador.
+- O status root-vines-slow deixa de aplicar velocidade por callbacks compartilhados. A lentidão de Yuki e outros modificadores seguem independentes.
+- Versão PATCH: 2.39.71 → 2.39.72.
+
+## 2.39.71 — corrigir a saída da Lentidão de Raízes (15/12/2026)
+
+- Movida a verificação espacial da lentidão para depois da atualização de movimento, removendo o modificador no mesmo passo em que o jogador cruza o raio efetivo.
+- A verificação da área ativa não depende da atualização de IA do Boss; o campo lançado mantém sua duração mesmo após a morte ou remoção do Boss.
+- Preservados os parâmetros da habilidade e a composição multiplicativa dos modificadores de velocidade.
+- Versão PATCH: 2.39.70 → 2.39.71.
+
