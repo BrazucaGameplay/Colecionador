@@ -1,3 +1,9 @@
+## 2.41.26 — posicionar loja no leste da Ilha-Base (17/12/2026)
+
+- Integrado `loja.webp` (555 × 555, WebP com alfa) ao carregamento da Ilha-Base.
+- Âncora inferior (3608, 1598), altura visual 350 e colisão elíptica ajustada à base da construção.
+- Loja posicionada junto à grama interna do setor leste; baú, jaula, terreno, área caminhável e spawn preservados.
+
 ## 2.41.25 — remover integralmente a loja da Ilha-Base (16/12/2026)
 
 - Removidos do layout, configuração e validador o registro, a colisão e a referência da loja.

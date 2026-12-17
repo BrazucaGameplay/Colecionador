@@ -1,3 +1,9 @@
+## 2.41.26 — posicionar loja no leste da Ilha-Base
+
+- Integrado o asset `loja.webp` como estrutura independente, com altura visual de 350 unidades.
+- Posicionada no setor leste, âncora inferior (3608, 1598), próxima à faixa de grama interna da borda da ilha.
+- Validador atualizado para exigir a loja, o baú e a jaula; demais elementos da Ilha-Base preservados.
+
 ## 2.41.25 — remover integralmente a loja da Ilha-Base
 
 - Removidos do layout, configuração e validação o registro, a colisão e a referência da loja.
