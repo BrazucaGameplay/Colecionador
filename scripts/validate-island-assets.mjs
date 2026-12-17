@@ -249,6 +249,7 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
       throw new Error('A área caminhável da Ilha-Base deve ser um polígono válido dentro da arte original.');
     }
     const expectedAssets = new Map([
+      ['island-07-shop', { path: 'assets/world/islands/Island_base/loja_ilha_base_800px.webp', width: 800, height: 800 }],
       ['island-07-chest', { path: 'assets/world/islands/Island_base/bau_256px_q90.webp', width: 256, height: 233 }],
       ['island-07-cage', { path: 'assets/world/islands/Island_base/jaula_256px_q90.webp', width: 256, height: 269 }]
     ]);
@@ -256,7 +257,15 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
         config.assets?.structures?.length !== expectedAssets.size ||
         config.assets?.portal || config.assets?.trees?.length ||
         config.spawnZones?.length !== 0 || config.interactions?.islandHub) {
-      throw new Error('A Ilha-Base deve manter somente baú e jaula como estruturas independentes, sem árvores, spawns ou interação externa duplicada.');
+      throw new Error('A Ilha-Base deve manter loja, baú e jaula como estruturas independentes, sem árvores, spawns ou interação externa duplicada.');
+    }
+    const shop = layout.find(item => item.id === 'island-07-shop');
+    const shopCollision = shop?.collision;
+    const shopShape = shopCollision?.shapes?.[0];
+    if (shop?.x !== 1509 || shop?.y !== 801 || shop?.targetHeight !== 350 ||
+        shopCollision?.offsetX !== 231 || shopCollision?.offsetY !== -79 ||
+        shopShape?.type !== 'rectangle' || shopShape.halfWidth !== 265 || shopShape.halfHeight !== 79) {
+      throw new Error('Âncora, escala ou colisão divergente para a loja da Ilha-Base.');
     }
     for (const [id, expected] of expectedAssets) {
       const item = layout.find(entry => entry.id === id);

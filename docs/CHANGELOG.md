@@ -1,3 +1,9 @@
+## 2.41.24 — integrar nova loja à Ilha-Base (17/12/2026)
+
+- Integrada `loja_ilha_base_800px.webp` (800 × 800, WebP com alfa) como estrutura independente.
+- Restaurada a âncora inferior (1509, 801), altura visual 350 e colisão retangular baseada na caixa projetada da pegada.
+- Validador atualizado para exigir a loja, o baú e a jaula; Casa e Bestiário continuam fora do layout.
+
 ## 2.41.23 — remover loja e referências de estruturas antigas da Ilha-Base (16/12/2026)
 
 - Removida a loja da Ilha-Base do layout e do registro de assets.
