@@ -1,3 +1,9 @@
+## 2.41.27 — corrigir posição da loja na área caminhável da Ilha-Base (17/12/2026)
+
+- Corrigida a âncora inferior da loja de (3608, 1598) para (3300, 1450), mantendo altura visual 350 e colisão elíptica.
+- A posição anterior falhava no validador por ficar fora do polígono caminhável; a nova coordenada mantém a base dentro da área permitida.
+- Asset original, baú, jaula, terreno, área caminhável e spawn preservados.
+
 ## 2.41.26 — posicionar loja no leste da Ilha-Base (17/12/2026)
 
 - Integrado `loja.webp` (555 × 555, WebP com alfa) ao carregamento da Ilha-Base.

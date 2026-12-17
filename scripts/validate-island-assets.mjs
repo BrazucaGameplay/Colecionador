@@ -260,7 +260,7 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
       throw new Error('A Ilha-Base deve manter loja, baú e jaula como estruturas independentes, sem árvores, spawns ou interação externa duplicada.');
     }
     const shop = layout.find(item => item.id === 'island-07-shop');
-    if (shop?.x !== 3608 || shop?.y !== 1598 || shop?.targetHeight !== 350 ||
+    if (shop?.x !== 3300 || shop?.y !== 1450 || shop?.targetHeight !== 350 ||
         shop?.collision?.shapes?.[0]?.radiusX !== 150 || shop?.collision?.shapes?.[0]?.radiusY !== 48) {
       throw new Error('Posição, escala ou colisão divergente para a loja no leste da Ilha-Base.');
     }

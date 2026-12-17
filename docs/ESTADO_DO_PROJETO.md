@@ -1,3 +1,8 @@
+## 2.41.27 — corrigir posição da loja na área caminhável da Ilha-Base
+
+- Loja reposicionada para a âncora inferior (3300, 1450), mantendo altura visual 350 e colisão elíptica.
+- Ajuste mantém a fundação dentro do polígono caminhável no setor leste, sem alterar terreno, baú, jaula ou spawn.
+
 ## 2.41.26 — posicionar loja no leste da Ilha-Base
 
 - Integrado o asset `loja.webp` como estrutura independente, com altura visual de 350 unidades.
