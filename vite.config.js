@@ -1,29 +1,17 @@
 import { defineConfig } from 'vite';
-import { readFileSync } from 'node:fs';
-
-const commitShort = (process.env.VITE_COMMIT_SHA || 'local').slice(0, 7);
-
-const packageJson = JSON.parse(
-  readFileSync(new URL('./package.json', import.meta.url), 'utf8')
-);
+import { GAME_VERSION } from './src/core/config/game-version.js';
 
 export default defineConfig({
   // GitHub Pages publica este projeto no subcaminho /Colecionador/.
   base: '/Colecionador/',
   plugins: [
     {
-      name: 'inject-app-version',
+      name: 'inject-game-version',
       transformIndexHtml(html) {
-        return html.replaceAll('__APP_VERSION__', packageJson.version).replaceAll('__APP_COMMIT__', commitShort);
+        return html.replaceAll('__APP_VERSION__', GAME_VERSION);
       }
     }
   ],
-  server: {
-    host: true,
-    port: 5173
-  },
-  build: {
-    outDir: 'dist',
-    assetsInlineLimit: 0
-  }
+  server: { host: true, port: 5173 },
+  build: { outDir: 'dist', assetsInlineLimit: 0 }
 });

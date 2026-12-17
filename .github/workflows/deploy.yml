@@ -27,17 +27,6 @@ jobs:
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
-      - name: Verify package and lockfile versions
-        run: |
-          node --input-type=module <<'NODE'
-          import { readFileSync } from 'node:fs';
-          const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
-          const lock = JSON.parse(readFileSync('package-lock.json', 'utf8'));
-          if (pkg.version !== lock.version || pkg.version !== lock.packages?.['']?.version) {
-            throw new Error(`Version mismatch: package.json=${pkg.version}, package-lock.json=${lock.version}, lock root=${lock.packages?.['']?.version}`);
-          }
-          console.log(`Source and lockfile versions match: ${pkg.version}`);
-          NODE
       - name: Install dependencies
         run: npm ci
       - name: Audit all dependencies
@@ -66,17 +55,6 @@ jobs:
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
-      - name: Verify package and lockfile versions
-        run: |
-          node --input-type=module <<'NODE'
-          import { readFileSync } from 'node:fs';
-          const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
-          const lock = JSON.parse(readFileSync('package-lock.json', 'utf8'));
-          if (pkg.version !== lock.version || pkg.version !== lock.packages?.['']?.version) {
-            throw new Error(`Version mismatch: package.json=${pkg.version}, package-lock.json=${lock.version}, lock root=${lock.packages?.['']?.version}`);
-          }
-          console.log(`Source and lockfile versions match: ${pkg.version}`);
-          NODE
       - name: Install dependencies
         run: npm ci
       - name: Audit all dependencies
@@ -98,10 +76,10 @@ jobs:
         run: |
           node --input-type=module <<'NODE'
           import { readFileSync } from 'node:fs';
+          import { GAME_VERSION } from './src/core/config/game-version.js';
 
-          const { version } = JSON.parse(readFileSync('package.json', 'utf8'));
           const html = readFileSync('dist/index.html', 'utf8');
-          const expected = `COLECIONADOR · v${version}`;
+          const expected = `v${GAME_VERSION}`;
 
           if (!html.includes(expected)) {
             throw new Error(`Version mismatch: expected "${expected}" in dist/index.html`);
@@ -110,7 +88,7 @@ jobs:
             throw new Error('Unresolved application version placeholder in dist/index.html');
           }
 
-          console.log(`Built application version verified: ${version}`);
+          console.log(`Built application version verified: ${GAME_VERSION}`);
           NODE
       - name: Validate sprite foot anchors in source and build
         run: |
@@ -168,7 +146,6 @@ jobs:
             throw new Error('Build manifest is missing index.html or JavaScript bundles.');
           }
           await writeFile(join(root, 'build-manifest.json'), JSON.stringify({
-            version: JSON.parse(await readFile('package.json', 'utf8')).version,
             files
           }, null, 2) + '\n');
           console.log(`Created integrity manifest for ${files.length} deployed code files.`);
@@ -199,7 +176,7 @@ jobs:
         env:
           PAGE_URL: ${{ steps.deployment.outputs.page_url }}
         run: |
-          APP_VERSION="$(node --input-type=module -e "import { readFileSync } from 'node:fs'; console.log(JSON.parse(readFileSync('package.json', 'utf8')).version)")"
+          APP_VERSION="$(node --input-type=module -e "import { GAME_VERSION } from './src/core/config/game-version.js'; console.log(GAME_VERSION)")"
           echo "Checking published application at ${PAGE_URL} for version ${APP_VERSION}"
           for attempt in $(seq 1 18); do
             if PAGE_URL="${PAGE_URL}" APP_VERSION="${APP_VERSION}" GITHUB_SHA="${GITHUB_SHA}" node --input-type=module <<'NODE'
@@ -219,11 +196,8 @@ jobs:
           try {
             const manifestBytes = await fetchText('build-manifest.json');
             const manifest = JSON.parse(manifestBytes.toString('utf8'));
-            if (manifest.version !== expectedVersion) {
-              throw new Error(`Manifest version mismatch: ${manifest.version} != ${expectedVersion}`);
-            }
             const html = (await fetchText('index.html')).toString('utf8');
-            const expectedLabel = `COLECIONADOR · v${expectedVersion}`;
+            const expectedLabel = `v${expectedVersion}`;
             if (!html.includes(expectedLabel) || html.includes('__APP_VERSION__')) {
               throw new Error('Published HTML does not contain the expected application version.');
             }

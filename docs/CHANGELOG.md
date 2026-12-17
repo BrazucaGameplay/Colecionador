@@ -1,3 +1,9 @@
+## 2.41.36 — centralizar a versão exibida no jogo
+
+- Criada uma única fonte de versão em `src/core/config/game-version.js`.
+- Canto inferior da tela, Vite e verificações de publicação consomem a mesma constante.
+- Removida a versão de jogo dos metadados npm e da tela de carregamento; o workflow não exige sincronização de versões npm.
+
 ## 2.41.35 — restaurar integridade do repositório
 
 - Recuperados os arquivos removidos acidentalmente na operação anterior, incluindo configuração, documentação, código e assets.

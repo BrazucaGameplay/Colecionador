@@ -37,7 +37,9 @@ A versão que importa para o autor é a **versão visível na tela do jogo**, us
 - Não alterar `package.json` ou `package-lock.json` apenas para fazer o número exibido avançar.
 - Atualizar o `package-lock.json` somente quando houver mudança real nas dependências ou quando a ferramenta de gerenciamento de pacotes exigir isso para manter o projeto instalável.
 - Não fazer sincronizações manuais de versão no lockfile sem necessidade.
-- Antes de alterar a versão visual, localizar sua fonte real no código e atualizá-la em um único lugar, evitando números duplicados.
+- A única fonte da versão do jogo é `src/core/config/game-version.js`. Atualizar somente `GAME_VERSION` nesse arquivo a cada publicação.
+- Tela, Vite e verificações de publicação devem consumir essa constante; nunca manter números da versão do jogo em `package.json`, `package-lock.json`, HTML, workflow ou documentação operacional.
+- `package.json` e `package-lock.json` não definem a versão do jogo. Não adicionar nem sincronizar campos `version` nesses arquivos.
 
 ## 4. Publicação e encerramento
 

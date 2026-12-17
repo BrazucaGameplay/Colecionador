@@ -1,3 +1,9 @@
+## Estado atual
+
+- A versão identificadora do jogo é definida exclusivamente em `src/core/config/game-version.js` e exibida no canto inferior da tela.
+- Vite e GitHub Actions consomem essa mesma fonte; os metadados npm não controlam a versão do jogo.
+- O histórico abaixo é apenas registro de alterações anteriores, não uma fonte de versão.
+
 ## 2.41.34 — restaurar escala original da loja e da casa
 
 - Restauradas as alturas visuais anteriores de 620 unidades para a loja e a casa, com as colisões originais correspondentes.
