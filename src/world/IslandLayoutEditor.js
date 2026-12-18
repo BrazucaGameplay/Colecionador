@@ -25,7 +25,7 @@ export default class IslandLayoutEditor {
     }
     this.scene = scene;
     this.islandId = islandId;
-    this.storageKey = STORAGE_KEY_PREFIX + islandId + '-v1';
+    this.storageKey = STORAGE_KEY_PREFIX + islandId + '-v2';
     this.enabled = true;
     this.dragPointerId = null;
     this.dragOffset = { x: 0, y: 0 };
