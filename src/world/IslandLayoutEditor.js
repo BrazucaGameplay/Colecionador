@@ -119,9 +119,11 @@ export default class IslandLayoutEditor {
     if (!parent) throw new Error('Container #game não encontrado para o editor.');
     this.root = document.createElement('section');
     this.root.setAttribute('aria-label', 'Editor de assets da Ilha-Base');
+    this.root.dataset.htmlGameUi = 'true';
     Object.assign(this.root.style, {
-      position: 'absolute', zIndex: '15000', top: 'max(10px, env(safe-area-inset-top))',
-      left: '10px', right: '10px', display: 'grid', gap: '7px', padding: '9px',
+      position: 'absolute', zIndex: '15000', top: 'max(8px, env(safe-area-inset-top))',
+      left: '8px', right: '8px', maxHeight: 'min(44dvh, 340px)', overflowY: 'auto',
+      boxSizing: 'border-box', display: 'grid', gap: '6px', padding: '8px', touchAction: 'pan-y',
       border: '1px solid rgba(245, 195, 105, .9)', borderRadius: '10px',
       background: 'rgba(10, 15, 27, .95)', color: '#fff',
       font: '600 13px/1.35 system-ui, sans-serif', pointerEvents: 'auto',
@@ -176,13 +178,31 @@ export default class IslandLayoutEditor {
       this.createButton('Descartar rascunho', () => this.discardDraft()),
       this.createButton('Fechar editor', () => this.close())
     );
+    actions.append(this.createButton('Ocultar painel', () => this.hideToolbar()));
     this.root.append(actions);
+
+    this.toggleButton = document.createElement('button');
+    this.toggleButton.type = 'button';
+    this.toggleButton.textContent = 'Abrir editor';
+    this.toggleButton.setAttribute('aria-label', 'Abrir controles do editor');
+    this.toggleButton.dataset.htmlGameUi = 'true';
+    Object.assign(this.toggleButton.style, {
+      position: 'absolute', zIndex: '15001', top: 'max(8px, env(safe-area-inset-top))',
+      right: '8px', minHeight: '44px', padding: '8px 13px', border: '1px solid #b88b4b',
+      borderRadius: '9px', background: 'rgba(30, 23, 18, .96)', color: '#fff',
+      font: '700 13px system-ui, sans-serif', display: 'none', pointerEvents: 'auto'
+    });
+    this.toggleButton.addEventListener('pointerdown', event => event.stopPropagation());
+    this.toggleButton.addEventListener('click', event => {
+      event.preventDefault(); event.stopPropagation(); this.showToolbar();
+    });
+    parent.append(this.toggleButton);
 
     this.readout = document.createElement('textarea');
     this.readout.readOnly = true;
     this.readout.setAttribute('aria-label', 'Posição e altura visual de todos os assets');
     Object.assign(this.readout.style, {
-      width: '100%', minHeight: '116px', maxHeight: '24vh', resize: 'vertical',
+      width: '100%', minHeight: '54px', maxHeight: '12vh', resize: 'vertical',
       padding: '7px', border: '1px solid rgba(255,255,255,.25)',
       borderRadius: '6px', background: '#111827', color: '#e5e7eb',
       font: '11px/1.4 ui-monospace, monospace'
@@ -194,6 +214,18 @@ export default class IslandLayoutEditor {
     this.status.style.color = '#d1d5db';
     this.root.append(this.status);
     parent.append(this.root);
+  }
+
+  hideToolbar() {
+    if (!this.enabled || !this.root) return;
+    this.root.style.display = 'none';
+    if (this.toggleButton) this.toggleButton.style.display = 'block';
+  }
+
+  showToolbar() {
+    if (!this.enabled || !this.root) return;
+    this.root.style.display = 'grid';
+    if (this.toggleButton) this.toggleButton.style.display = 'none';
   }
 
   createButton(label, onClick) {
@@ -259,11 +291,22 @@ export default class IslandLayoutEditor {
   handlePointerDown(point) {
     if (!this.enabled || this.dragPointerId !== null || !this.selected) return false;
     const world = this.toWorldPoint(point);
-    const bounds = this.selected.getBounds();
     const margin = 22;
-    const inside = world.x >= bounds.left - margin && world.x <= bounds.right + margin &&
-      world.y >= bounds.top - margin && world.y <= bounds.bottom + margin;
-    if (!inside) return false;
+    let hitId = null;
+    let hitDistance = Infinity;
+    for (const [id, target] of this.targets) {
+      const bounds = target.object.getBounds();
+      const inside = world.x >= bounds.left - margin && world.x <= bounds.right + margin &&
+        world.y >= bounds.top - margin && world.y <= bounds.bottom + margin;
+      if (!inside) continue;
+      const distance = Math.hypot(target.object.x - world.x, target.object.y - world.y);
+      if (distance < hitDistance) { hitDistance = distance; hitId = id; }
+    }
+    if (!hitId) return false;
+    this.selectedId = hitId;
+    if (this.selector) this.selector.value = hitId;
+    this.refreshReadout();
+    this.refreshSelectedHeight();
     this.dragPointerId = point.id;
     this.dragOffset.x = this.selected.x - world.x;
     this.dragOffset.y = this.selected.y - world.y;
@@ -354,7 +397,9 @@ export default class IslandLayoutEditor {
     this.enabled = false;
     this.dragPointerId = null;
     this.root?.remove();
+    this.toggleButton?.remove();
     this.root = null;
+    this.toggleButton = null;
     const url = new URL(window.location.href);
     url.searchParams.delete('layoutEditor');
     window.history.replaceState({}, '', url.pathname + url.search + url.hash);

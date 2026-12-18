@@ -1,3 +1,9 @@
+## 2.41.40 — tornar o editor da Ilha-Base utilizável em telas móveis
+
+- O painel de controles agora pode ser ocultado, liberando a área inteira do mapa; um botão compacto permite reabri-lo.
+- Tocar e arrastar diretamente sobre qualquer estrutura seleciona e move o asset, sem exigir seleção prévia na lista.
+- O painel aberto tem altura limitada e rolagem interna; o arraste em áreas vazias continua disponível para movimentar a câmera.
+
 ## 2.41.39 — permitir ajustar posição e tamanho dos assets da Ilha-Base
 
 - Editor da Ilha-Base permite mover individualmente baú, três jaulas, Bestiário, loja e casa, além de ajustar a altura visual em passos de 10 unidades.
