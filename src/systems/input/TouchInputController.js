@@ -27,7 +27,8 @@ export default class TouchInputController {
   }
 
   getScreenPoint(event) {
-    const rect = this.inputElement.getBoundingClientRect();
+    const canvas = this.scene.sys?.game?.canvas || this.scene.game?.canvas;
+    const rect = canvas?.getBoundingClientRect?.();
     if (!rect?.width || !rect?.height) return null;
     const width = this.scene.scale?.width || rect.width;
     const height = this.scene.scale?.height || rect.height;

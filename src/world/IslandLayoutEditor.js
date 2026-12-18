@@ -62,6 +62,12 @@ export default class IslandLayoutEditor {
     this.selectedId = this.targets.keys().next().value;
     this.applyLocalDraft();
     this.createToolbar();
+    this.anchorMarker = scene.add.graphics().setDepth(20000);
+    this.anchorLabel = scene.add.text(0, 0, '', {
+      fontFamily: 'system-ui, sans-serif', fontSize: '14px', fontStyle: 'bold',
+      color: '#ffffff', backgroundColor: '#111827', padding: { x: 6, y: 4 },
+      stroke: '#111827', strokeThickness: 3
+    }).setDepth(20001).setScrollFactor(1);
     this.refreshReadout();
     this.refreshSelectedHeight();
   }
@@ -171,6 +177,11 @@ export default class IslandLayoutEditor {
     this.sizeReadout.style.color = '#e5e7eb';
     this.root.append(this.sizeReadout);
 
+    this.positionReadout = document.createElement('div');
+    this.positionReadout.setAttribute('aria-live', 'polite');
+    this.positionReadout.style.color = '#f6d28b';
+    this.root.append(this.positionReadout);
+
     const actions = document.createElement('div');
     Object.assign(actions.style, { display: 'flex', gap: '6px', flexWrap: 'wrap' });
     actions.append(
@@ -277,10 +288,11 @@ export default class IslandLayoutEditor {
     if (!this.enabled || !this.root) return false;
     const rect = this.root.getBoundingClientRect();
     const game = this.scene.scale;
-    const parent = this.root.parentElement?.getBoundingClientRect();
-    if (!parent?.width || !parent?.height) return false;
-    const cssX = parent.left + x * parent.width / game.width;
-    const cssY = parent.top + y * parent.height / game.height;
+    const canvas = this.scene.sys?.game?.canvas || this.scene.game?.canvas;
+    const viewport = canvas?.getBoundingClientRect?.();
+    if (!viewport?.width || !viewport?.height) return false;
+    const cssX = viewport.left + x * viewport.width / game.width;
+    const cssY = viewport.top + y * viewport.height / game.height;
     return cssX >= rect.left && cssX <= rect.right && cssY >= rect.top && cssY <= rect.bottom;
   }
 
@@ -360,8 +372,25 @@ export default class IslandLayoutEditor {
   }
 
   refreshReadout() {
-    if (!this.readout) return;
-    this.readout.value = JSON.stringify(this.getPositions(), null, 2);
+    if (this.readout) this.readout.value = JSON.stringify(this.getPositions(), null, 2);
+    const target = this.targets.get(this.selectedId);
+    if (target && this.positionReadout) {
+      this.positionReadout.textContent = 'Âncora no mundo: X ' + Math.round(target.object.x) + ' · Y ' + Math.round(target.object.y);
+    }
+    this.refreshAnchorMarker();
+  }
+
+  refreshAnchorMarker() {
+    const target = this.targets.get(this.selectedId);
+    if (!target || !this.anchorMarker || !this.anchorLabel) return;
+    const { x, y } = target.object;
+    this.anchorMarker.clear();
+    this.anchorMarker.lineStyle(3, 0xffe08a, 1);
+    this.anchorMarker.strokeCircle(x, y, 13);
+    this.anchorMarker.lineBetween(x - 21, y, x + 21, y);
+    this.anchorMarker.lineBetween(x, y - 21, x, y + 21);
+    this.anchorLabel.setPosition(x + 18, y - 30);
+    this.anchorLabel.setText('X ' + Math.round(x) + ' / Y ' + Math.round(y));
   }
 
   async copyPositions() {
@@ -398,6 +427,10 @@ export default class IslandLayoutEditor {
     this.dragPointerId = null;
     this.root?.remove();
     this.toggleButton?.remove();
+    this.anchorMarker?.destroy();
+    this.anchorLabel?.destroy();
+    this.anchorMarker = null;
+    this.anchorLabel = null;
     this.root = null;
     this.toggleButton = null;
     const url = new URL(window.location.href);
