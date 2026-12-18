@@ -25,7 +25,7 @@ export default class IslandLayoutEditor {
     }
     this.scene = scene;
     this.islandId = islandId;
-    this.storageKey = STORAGE_KEY_PREFIX + islandId + '-v2';
+    this.storageKey = STORAGE_KEY_PREFIX + islandId + '-v3';
     this.enabled = true;
     this.dragPointerId = null;
     this.dragOffset = { x: 0, y: 0 };
@@ -148,7 +148,7 @@ export default class IslandLayoutEditor {
       border: '1px solid #b88b4b', borderRadius: '6px',
       background: '#202938', color: '#fff', font: '600 13px system-ui, sans-serif'
     });
-    for (const [id, target] of this.targets) {
+    for (const [id] of this.targets) {
       const option = document.createElement('option');
       option.value = id;
       option.textContent = TARGET_LABELS[id] || id;
@@ -181,6 +181,40 @@ export default class IslandLayoutEditor {
     this.positionReadout.setAttribute('aria-live', 'polite');
     this.positionReadout.style.color = '#f6d28b';
     this.root.append(this.positionReadout);
+
+    const coordinateControls = document.createElement('div');
+    Object.assign(coordinateControls.style, {
+      display: 'grid', gridTemplateColumns: '1fr 1fr auto', gap: '6px', alignItems: 'end'
+    });
+    const createCoordinateField = (label, key) => {
+      const wrapper = document.createElement('label');
+      Object.assign(wrapper.style, { display: 'grid', gap: '3px', color: '#e5e7eb' });
+      const caption = document.createElement('span');
+      caption.textContent = label;
+      const input = document.createElement('input');
+      input.type = 'number';
+      input.inputMode = 'numeric';
+      input.step = '1';
+      input.min = '0';
+      input.max = String(key === 'x' ? this.worldWidth : this.worldHeight);
+      input.setAttribute('aria-label', label + ' da âncora');
+      Object.assign(input.style, {
+        width: '100%', minWidth: '0', minHeight: '44px', boxSizing: 'border-box',
+        padding: '7px', border: '1px solid #b88b4b', borderRadius: '6px',
+        background: '#202938', color: '#fff', font: '600 14px ui-monospace, monospace'
+      });
+      input.addEventListener('pointerdown', event => event.stopPropagation());
+      input.addEventListener('change', () => this.applyCoordinateInputs());
+      wrapper.append(caption, input);
+      return { wrapper, input };
+    };
+    const xField = createCoordinateField('X', 'x');
+    const yField = createCoordinateField('Y', 'y');
+    this.xInput = xField.input;
+    this.yInput = yField.input;
+    coordinateControls.append(xField.wrapper, yField.wrapper,
+      this.createButton('Aplicar X/Y', () => this.applyCoordinateInputs()));
+    this.root.append(coordinateControls);
 
     const actions = document.createElement('div');
     Object.assign(actions.style, { display: 'flex', gap: '6px', flexWrap: 'wrap' });
@@ -221,7 +255,7 @@ export default class IslandLayoutEditor {
     this.root.append(this.readout);
 
     this.status = document.createElement('div');
-    this.status.textContent = 'Arraste o asset selecionado para mover. Use os controles para ajustar sua altura.';
+    this.status.textContent = 'Arraste o asset selecionado ou informe X/Y para posicionamento preciso.';
     this.status.style.color = '#d1d5db';
     this.root.append(this.status);
     parent.append(this.root);
@@ -256,6 +290,20 @@ export default class IslandLayoutEditor {
       onClick();
     });
     return button;
+  }
+
+  applyCoordinateInputs() {
+    if (!this.selected) return;
+    const x = Number(this.xInput?.value);
+    const y = Number(this.yInput?.value);
+    if (!Number.isFinite(x) || !Number.isFinite(y)) {
+      this.status.textContent = 'Informe valores numéricos válidos para X e Y.';
+      return;
+    }
+    this.applyPosition(this.selectedId, x, y);
+    this.saveLocalDraft();
+    this.refreshReadout();
+    this.status.textContent = 'Coordenadas aplicadas ao preview e salvas neste aparelho.';
   }
 
   adjustSelectedHeight(delta) {
@@ -376,6 +424,8 @@ export default class IslandLayoutEditor {
     const target = this.targets.get(this.selectedId);
     if (target && this.positionReadout) {
       this.positionReadout.textContent = 'Âncora no mundo: X ' + Math.round(target.object.x) + ' · Y ' + Math.round(target.object.y);
+      if (this.xInput && document.activeElement !== this.xInput) this.xInput.value = String(Math.round(target.object.x));
+      if (this.yInput && document.activeElement !== this.yInput) this.yInput.value = String(Math.round(target.object.y));
     }
     this.refreshAnchorMarker();
   }
@@ -427,6 +477,8 @@ export default class IslandLayoutEditor {
     this.dragPointerId = null;
     this.root?.remove();
     this.toggleButton?.remove();
+    this.xInput = null;
+    this.yInput = null;
     this.anchorMarker?.destroy();
     this.anchorLabel?.destroy();
     this.anchorMarker = null;
