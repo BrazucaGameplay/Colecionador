@@ -129,7 +129,7 @@ export default class IslandLayoutEditor {
     Object.assign(this.root.style, {
       position: 'absolute', zIndex: '15000', top: 'max(8px, env(safe-area-inset-top))',
       left: '8px', right: '8px', maxHeight: 'min(44dvh, 340px)', overflowY: 'auto',
-      boxSizing: 'border-box', display: 'grid', gap: '6px', padding: '8px', touchAction: 'pan-y',
+      boxSizing: 'border-box', display: 'none', gap: '6px', padding: '8px', touchAction: 'pan-y',
       border: '1px solid rgba(245, 195, 105, .9)', borderRadius: '10px',
       background: 'rgba(10, 15, 27, .95)', color: '#fff',
       font: '600 13px/1.35 system-ui, sans-serif', pointerEvents: 'auto',
@@ -220,10 +220,8 @@ export default class IslandLayoutEditor {
     Object.assign(actions.style, { display: 'flex', gap: '6px', flexWrap: 'wrap' });
     actions.append(
       this.createButton('Copiar ajustes', () => this.copyPositions()),
-      this.createButton('Descartar rascunho', () => this.discardDraft()),
-      this.createButton('Fechar editor', () => this.close())
+      this.createButton('Descartar rascunho', () => this.discardDraft())
     );
-    actions.append(this.createButton('Ocultar painel', () => this.hideToolbar()));
     this.root.append(actions);
 
     this.toggleButton = document.createElement('button');
@@ -232,14 +230,14 @@ export default class IslandLayoutEditor {
     this.toggleButton.setAttribute('aria-label', 'Abrir controles do editor');
     this.toggleButton.dataset.htmlGameUi = 'true';
     Object.assign(this.toggleButton.style, {
-      position: 'absolute', zIndex: '15001', top: 'max(8px, env(safe-area-inset-top))',
+      position: 'absolute', zIndex: '15001', bottom: 'max(8px, env(safe-area-inset-bottom))',
       right: '8px', minHeight: '44px', padding: '8px 13px', border: '1px solid #b88b4b',
       borderRadius: '9px', background: 'rgba(30, 23, 18, .96)', color: '#fff',
-      font: '700 13px system-ui, sans-serif', display: 'none', pointerEvents: 'auto'
+      font: '700 13px system-ui, sans-serif', display: 'block', pointerEvents: 'auto'
     });
     this.toggleButton.addEventListener('pointerdown', event => event.stopPropagation());
     this.toggleButton.addEventListener('click', event => {
-      event.preventDefault(); event.stopPropagation(); this.showToolbar();
+      event.preventDefault(); event.stopPropagation(); this.toggleToolbar();
     });
     parent.append(this.toggleButton);
 
@@ -264,13 +262,26 @@ export default class IslandLayoutEditor {
   hideToolbar() {
     if (!this.enabled || !this.root) return;
     this.root.style.display = 'none';
-    if (this.toggleButton) this.toggleButton.style.display = 'block';
+    if (this.toggleButton) {
+      this.toggleButton.style.display = 'block';
+      this.toggleButton.textContent = 'Abrir editor';
+      this.toggleButton.setAttribute('aria-label', 'Abrir controles do editor');
+    }
   }
 
   showToolbar() {
     if (!this.enabled || !this.root) return;
     this.root.style.display = 'grid';
-    if (this.toggleButton) this.toggleButton.style.display = 'none';
+    if (this.toggleButton) {
+      this.toggleButton.style.display = 'block';
+      this.toggleButton.textContent = 'Ocultar editor';
+      this.toggleButton.setAttribute('aria-label', 'Ocultar controles do editor');
+    }
+  }
+
+  toggleToolbar() {
+    if (this.root?.style.display === 'none') this.showToolbar();
+    else this.hideToolbar();
   }
 
   createButton(label, onClick) {
