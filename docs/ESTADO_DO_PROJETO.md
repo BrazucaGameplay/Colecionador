@@ -1,7 +1,7 @@
-## 2.41.37 — atualizar estruturas da Ilha-Base
+## 2.41.38 — editor temporário da Ilha-Base
 
-- A Ilha-Base contém três jaulas usando `jaula2_256px.webp` e uma estrutura do Bestiário usando `bestiario_256px.webp`.
-- O asset da jaula antiga foi removido; baú, loja, casa, terreno, área caminhável e spawn foram preservados.
+- Reutilizado o editor de posicionamento por toque para mover as estruturas da Ilha-Base, salvar rascunho local e copiar as coordenadas para integração.
+- O editor é aberto por `?layoutEditor=1` somente na Ilha-Base; o layout publicado e os assets originais não são alterados pelo rascunho.
 
 ## Estado atual
 

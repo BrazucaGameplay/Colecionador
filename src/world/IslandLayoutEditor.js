@@ -1,14 +1,14 @@
 const STORAGE_KEY_PREFIX = 'colecionador-layout-editor-';
 
 /**
- * Editor temporário da Ilha Glacial. O rascunho fica somente neste aparelho;
+ * Editor temporário da Ilha-Base. O rascunho fica somente neste aparelho;
  * as coordenadas definitivas continuam sendo controladas pelo catálogo.
  */
 export default class IslandLayoutEditor {
   constructor(scene) {
     const islandId = scene?.activeIslandId || scene?.islandConfig?.id;
-    if (!scene?.add || islandId !== 'island-04' || !scene.cameraController) {
-      throw new TypeError('O editor de posição exige a Ilha Glacial e a câmera inicializada.');
+    if (!scene?.add || islandId !== 'island-07' || !scene.cameraController) {
+      throw new TypeError('O editor de posição exige a Ilha-Base e a câmera inicializada.');
     }
     this.scene = scene;
     this.islandId = islandId;
@@ -91,7 +91,7 @@ export default class IslandLayoutEditor {
     });
 
     const heading = document.createElement('div');
-    heading.textContent = 'EDITOR DA ILHA GLACIAL — selecione e arraste uma estrutura';
+    heading.textContent = 'EDITOR DA ILHA-BASE — selecione e arraste uma estrutura';
     heading.style.color = '#f6d28b';
     this.root.append(heading);
 

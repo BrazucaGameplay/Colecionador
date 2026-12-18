@@ -309,7 +309,7 @@ export default class Game extends Phaser.Scene {
     this.cameraController = new CameraController(this);
     this.camera = this.cameraController.initialize(this.characterRenderer.sprite);
 
-    if (this.activeIslandId === 'island-04' && new URLSearchParams(window.location.search).get('layoutEditor') === '1') {
+    if (this.activeIslandId === 'island-07' && new URLSearchParams(window.location.search).get('layoutEditor') === '1') {
       this.layoutEditor = new IslandLayoutEditor(this);
     }
 

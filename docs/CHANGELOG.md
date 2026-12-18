@@ -1,3 +1,8 @@
+## 2.41.38 — disponibilizar editor temporário da Ilha-Base
+
+- Reutilizado o editor de posicionamento por toque, agora habilitado na Ilha-Base para baú, jaulas, Bestiário, loja e casa.
+- O editor salva rascunho somente no aparelho e permite copiar as coordenadas para integração no layout; não altera os assets originais nem publica posições automaticamente.
+
 ## 2.41.37 — atualizar estruturas da Ilha-Base
 
 - Substituída a jaula antiga por três instâncias do novo asset `jaula2_256px.webp`.
