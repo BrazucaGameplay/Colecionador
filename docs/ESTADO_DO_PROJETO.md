@@ -1,3 +1,8 @@
+## 2.41.37 — atualizar estruturas da Ilha-Base
+
+- A Ilha-Base contém três jaulas usando `jaula2_256px.webp` e uma estrutura do Bestiário usando `bestiario_256px.webp`.
+- O asset da jaula antiga foi removido; baú, loja, casa, terreno, área caminhável e spawn foram preservados.
+
 ## Estado atual
 
 - A versão identificadora do jogo é definida exclusivamente em `src/core/config/game-version.js` e exibida no canto inferior da tela.

@@ -1,3 +1,9 @@
+## 2.41.37 — atualizar estruturas da Ilha-Base
+
+- Substituída a jaula antiga por três instâncias do novo asset `jaula2_256px.webp`.
+- Adicionado o asset do Bestiário como estrutura independente na ilha.
+- Preservados o baú, a loja, a casa e o terreno; removida a referência e o arquivo da jaula antiga.
+
 ## 2.41.36 — centralizar a versão exibida no jogo
 
 - Criada uma única fonte de versão em `src/core/config/game-version.js`.
