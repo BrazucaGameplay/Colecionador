@@ -239,8 +239,8 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
         placement?.x !== 0 || placement?.y !== 0 ||
         placement?.width !== 4096 || placement?.height !== 3072 ||
         config.shape?.centerX !== 2048 || config.shape?.centerY !== 1536 ||
-        config.spawn?.x !== 2048 || config.spawn?.y !== 1900) {
-      throw new Error('A Ilha-Base deve preservar o terreno original 1448 × 1086, proporcional ao mundo 4096 × 3072, com spawn central inferior.');
+        config.spawn?.x !== 2048 || config.spawn?.y !== 1536) {
+      throw new Error('A Ilha-Base deve preservar o terreno original 1448 × 1086, proporcional ao mundo 4096 × 3072, com spawn central.');
     }
     if (!Array.isArray(polygon) || polygon.length < 3 ||
         polygon.some(point => !Array.isArray(point) || point.length !== 2 ||

@@ -2,18 +2,26 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { getIslandCatalog, getIslandDefinition, isIslandAvailable } from '../src/world/islands/IslandCatalog.js';
 
-test('catálogo registra as quatro ilhas disponíveis e mantém destinos futuros bloqueados', () => {
+test('catálogo coloca a Ilha-Base em primeiro lugar e mantém os sete destinos disponíveis', () => {
   const entries = getIslandCatalog();
-  assert.deepEqual(entries.slice(0, 4).map(({ id, name, available }) => [id, name, available]), [
+  assert.deepEqual(entries.slice(0, 7).map(({ id, name, available }) => [id, name, available]), [
+    ['island-07', 'Ilha-Base', true],
     ['island-01', 'Floresta dos Novatos', true],
     ['island-02', 'Cordilheira Nefasta', true],
-    ['island-03', 'Nova Ilha', true],
-    ['island-04', 'Ilha Glacial', true]
+    ['island-03', 'Pântano dos Olhos', true],
+    ['island-04', 'Ilha Glacial', true],
+    ['island-05', 'Masmorra Glacial', true],
+    ['island-06', 'Ilha do Bosque', true]
   ]);
-  assert.equal(entries[4].id, 'future-islands');
-  assert.equal(entries[4].available, false);
-  assert.equal(entries[4].placeholder, true);
+  assert.equal(entries[7].id, 'future-islands');
+  assert.equal(entries[7].available, false);
+  assert.equal(entries[7].placeholder, true);
   assert.equal(new Set(entries.map(entry => entry.id)).size, entries.length);
+});
+
+test('Ilha-Base usa o centro do mundo como ponto de nascimento', async () => {
+  const { ISLAND_07_CONFIG } = await import('../src/world/islands/ilha-base/config.js');
+  assert.deepEqual(ISLAND_07_CONFIG.spawn, { x: 2048, y: 1536 });
 });
 test('somente ilhas disponíveis possuem configuração carregável', () => {
   assert.equal(getIslandDefinition('island-01').id, 'island-01');
