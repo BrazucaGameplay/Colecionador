@@ -1,6 +1,6 @@
 ## 2.41.39 — permitir ajustar posição e tamanho dos assets da Ilha-Base
 
-- Editor da Ilha-Base permite mover individualmente baú, três jaulas, Bestiário, loja e casa, além de ajustar a altura visual em passos de 10 px.
+- Editor da Ilha-Base permite mover individualmente baú, três jaulas, Bestiário, loja e casa, além de ajustar a altura visual em passos de 10 unidades.
 - Rascunho local preserva posição e altura; exportação inclui `id`, `x`, `y` e `targetHeight` para integração no layout. Assets originais e layout publicado permanecem intactos.
 
 ## 2.41.38 — disponibilizar editor temporário da Ilha-Base

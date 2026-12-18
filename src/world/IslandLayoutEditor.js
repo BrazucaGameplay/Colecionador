@@ -158,8 +158,8 @@ export default class IslandLayoutEditor {
     const sizeControls = document.createElement('div');
     Object.assign(sizeControls.style, { display: 'flex', gap: '6px', flexWrap: 'wrap' });
     sizeControls.append(
-      this.createButton('−10 px', () => this.adjustSelectedHeight(-HEIGHT_STEP)),
-      this.createButton('+10 px', () => this.adjustSelectedHeight(HEIGHT_STEP)),
+      this.createButton('−10', () => this.adjustSelectedHeight(-HEIGHT_STEP)),
+      this.createButton('+10', () => this.adjustSelectedHeight(HEIGHT_STEP)),
       this.createButton('Restaurar tamanho', () => this.restoreSelectedHeight())
     );
     this.root.append(sizeControls);
@@ -237,7 +237,7 @@ export default class IslandLayoutEditor {
 
   refreshSelectedHeight() {
     if (this.sizeReadout) {
-      this.sizeReadout.textContent = 'Altura visual: ' + this.getSelectedHeight() + ' px';
+      this.sizeReadout.textContent = 'Altura visual: ' + this.getSelectedHeight() + ' unidades';
     }
   }
 
