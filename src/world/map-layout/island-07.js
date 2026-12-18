@@ -8,11 +8,11 @@ const collision = (offsetY, radiusX, radiusY) => Object.freeze({
   ])
 });
 export const ISLAND_07_LAYOUT = Object.freeze([
-  Object.freeze({ id: 'island-07-chest', assetKey: 'island-07-chest', x: 950, y: 1700, targetHeight: 260, depthRole: 'structure', collision: collision(-18, 92, 58) }),
-  Object.freeze({ id: 'island-07-cage-1', assetKey: 'island-07-cage', x: 2300, y: 1700, targetHeight: 340, depthRole: 'structure', collision: collision(-24, 112, 68) }),
-  Object.freeze({ id: 'island-07-cage-2', assetKey: 'island-07-cage', x: 2750, y: 1700, targetHeight: 340, depthRole: 'structure', collision: collision(-24, 112, 68) }),
-  Object.freeze({ id: 'island-07-cage-3', assetKey: 'island-07-cage', x: 3200, y: 1700, targetHeight: 340, depthRole: 'structure', collision: collision(-24, 112, 68) }),
-  Object.freeze({ id: 'island-07-bestiary', assetKey: 'island-07-bestiary', x: 2200, y: 900, targetHeight: 340, depthRole: 'structure', collision: collision(-24, 112, 68) }),
-  Object.freeze({ id: 'island-07-shop', assetKey: 'island-07-shop', x: 1640, y: 650, targetHeight: 620, depthRole: 'structure', collision: collision(-34, 155, 88) }),
-  Object.freeze({ id: 'island-07-house', assetKey: 'island-07-house', x: 2970, y: 1120, targetHeight: 620, depthRole: 'structure', collision: collision(-36, 160, 92) })
+  Object.freeze({ id: 'island-07-chest', assetKey: 'island-07-chest', x: 1489, y: 759, targetHeight: 260, depthRole: 'structure', collision: collision(-18, 92, 58) }),
+  Object.freeze({ id: 'island-07-cage-1', assetKey: 'island-07-cage', x: 3144, y: 1564, targetHeight: 340, depthRole: 'structure', collision: collision(-24, 112, 68) }),
+  Object.freeze({ id: 'island-07-cage-2', assetKey: 'island-07-cage', x: 3362, y: 1436, targetHeight: 340, depthRole: 'structure', collision: collision(-24, 112, 68) }),
+  Object.freeze({ id: 'island-07-cage-3', assetKey: 'island-07-cage', x: 3575, y: 1321, targetHeight: 340, depthRole: 'structure', collision: collision(-24, 112, 68) }),
+  Object.freeze({ id: 'island-07-bestiary', assetKey: 'island-07-bestiary', x: 1136, y: 832, targetHeight: 340, depthRole: 'structure', collision: collision(-24, 112, 68) }),
+  Object.freeze({ id: 'island-07-shop', assetKey: 'island-07-shop', x: 1901, y: 768, targetHeight: 620, depthRole: 'structure', collision: collision(-34, 155, 88) }),
+  Object.freeze({ id: 'island-07-house', assetKey: 'island-07-house', x: 3017, y: 1115, targetHeight: 700, depthRole: 'structure', collision: collision(-36, 160, 92) })
 ]);
