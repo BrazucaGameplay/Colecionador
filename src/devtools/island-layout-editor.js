@@ -14,8 +14,8 @@ const TARGET_LABELS = Object.freeze({
 });
 
 /**
- * Editor temporário da Ilha-Base. Posição e altura visual ficam em rascunho
- * local; o layout definitivo continua sendo controlado pelo catálogo da ilha.
+ * Ferramenta exclusiva de desenvolvimento para posicionar estruturas da Ilha-Base
+ * e copiar coordenadas. Nunca faz parte do bundle de produção.
  */
 export default class IslandLayoutEditor {
   constructor(scene) {
