@@ -6,13 +6,45 @@
 
 Este é o documento normativo principal do projeto. Em caso de conflito entre instruções, prevalece a instrução explícita mais recente do autor. Os demais documentos descrevem o projeto e suas decisões técnicas; não criam fluxos de trabalho paralelos.
 
-## 1. Início de cada tarefa
+## 1. Protocolo obrigatório de entrada e execução
 
-1. Consultar este arquivo diretamente no repositório, na branch `main`, e confirmar o HEAD atual.
-2. Ler as regras aplicáveis ao pedido e consultar os arquivos envolvidos. Não usar memória, resumos ou cópias antigas como substitutos.
-3. Conferir se existe publicação anterior pendente. Não iniciar outra tarefa enquanto o deploy anterior não terminar.
-4. Definir a menor alteração necessária. Não ampliar o escopo, criar mecanismos, dependências ou documentação sem necessidade.
-5. Antes de gravar, confirmar como a ferramenta escolhida altera o repositório. Se não for possível preservar os arquivos e o histórico com segurança, não gravar.
+Este protocolo é um bloqueio operacional, não uma lista opcional. Deve ser executado no começo de **toda tarefa**, inclusive continuações em conversas já abertas. Memória, resumos e mensagens anteriores não substituem nenhuma consulta ao estado atual.
+
+### Fase A — Pré-verificação (antes de analisar ou alterar o projeto)
+
+1. Ler este arquivo diretamente da branch `main` e registrar o SHA do blob consultado.
+2. Consultar a branch `main` e registrar o HEAD atual.
+3. Consultar os workflows recentes e verificar se existe deploy em andamento para qualquer commit da `main`.
+4. Se houver deploy em andamento, **parar**. Não ler/editar arquivos para adiantar outra tarefa, não criar commits e não iniciar outra publicação. Aguardar o deploy terminar e conferir o resultado.
+5. Se o deploy anterior falhou, investigar e resolver primeiro o problema da publicação anterior, sem misturar uma nova solicitação.
+6. Se não for possível consultar o arquivo, o HEAD ou o estado do deploy, **não modificar o repositório**. Informar precisamente qual verificação ficou indisponível.
+
+### Fase B — Delimitação
+
+1. Identificar o pedido atual e as regras deste arquivo que se aplicam.
+2. Consultar no GitHub os arquivos atuais diretamente relacionados ao pedido. Não confiar em versões lembradas, resumos ou trechos de conversas antigas.
+3. Definir e declarar internamente o menor conjunto de arquivos que precisa mudar. Não ampliar o escopo.
+4. Confirmar que o HEAD não mudou desde a pré-verificação. Se mudou, reiniciar a Fase A com o novo estado.
+5. Escolher uma operação Git que preserve todo o conteúdo fora do escopo. Se não for possível garantir isso, interromper antes de gravar.
+
+### Fase C — Alteração e conferência
+
+1. Fazer somente as alterações delimitadas, diretamente na `main`, respeitando as regras da seção 2.
+2. Antes de publicar, inspecionar o commit criado e comparar com seu pai. A lista de arquivos alterados deve corresponder exatamente ao escopo aprovado.
+3. Se houver arquivo inesperado, remoção, diferença não explicada ou HEAD divergente, **não atualizar a `main`**. Corrigir a preparação e conferir novamente.
+4. Não declarar testes, auditorias ou validações manuais que não foram solicitados e executados.
+
+### Fase D — Publicação e encerramento
+
+1. Após atualizar a `main`, localizar o workflow associado ao SHA exato do commit.
+2. Acompanhar o workflow até o estado terminal. Não encerrar a resposta enquanto estiver pendente, salvo impedimento técnico real; nesse caso, informar claramente que a publicação não foi confirmada e não iniciar outra tarefa.
+3. Só informar conclusão quando o workflow desse SHA estiver `completed` e `success`.
+4. Se falhar, consultar os logs, corrigir apenas a causa dentro do escopo e acompanhar o novo workflow até o fim.
+5. No encerramento, informar somente: arquivos/alterações, versão exibida, SHA do commit e estado real do deploy. Diferenciar explicitamente o que foi alterado, conferido e publicado.
+
+### Regra para tarefas sem alteração no repositório
+
+Mesmo em perguntas, análises ou consultorias sobre o projeto, executar a Fase A antes de responder com orientação específica sobre o estado atual. Não criar commit nem incrementar versão quando não houver publicação.
 
 O autor é a autoridade máxima sobre as decisões do projeto. Uma instrução explícita pode alterar ou dispensar uma regra deste documento, mas não elimina limitações técnicas reais.
 
