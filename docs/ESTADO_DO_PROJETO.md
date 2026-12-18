@@ -1,7 +1,7 @@
-## 2.41.38 — editor temporário da Ilha-Base
+## 2.41.39 — editor de posição e escala visual da Ilha-Base
 
-- Reutilizado o editor de posicionamento por toque para mover as estruturas da Ilha-Base, salvar rascunho local e copiar as coordenadas para integração.
-- O editor é aberto por `?layoutEditor=1` somente na Ilha-Base; o layout publicado e os assets originais não são alterados pelo rascunho.
+- Editor temporário ajusta individualmente posição e altura visual das sete estruturas da Ilha-Base, com controles touch-only.
+- Rascunho fica no aparelho; exportação fornece `id`, `x`, `y` e `targetHeight` para integração aprovada. O layout publicado e os arquivos de imagem originais não são alterados.
 
 ## Estado atual
 

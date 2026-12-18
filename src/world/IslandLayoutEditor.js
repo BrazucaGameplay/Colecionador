@@ -1,8 +1,21 @@
 const STORAGE_KEY_PREFIX = 'colecionador-layout-editor-';
+const HEIGHT_STEP = 10;
+const MIN_HEIGHT = 80;
+const MAX_HEIGHT = 1600;
+
+const TARGET_LABELS = Object.freeze({
+  'island-07-chest': 'Baú',
+  'island-07-cage-1': 'Jaula 1',
+  'island-07-cage-2': 'Jaula 2',
+  'island-07-cage-3': 'Jaula 3',
+  'island-07-bestiary': 'Bestiário',
+  'island-07-shop': 'Loja',
+  'island-07-house': 'Casa'
+});
 
 /**
- * Editor temporário da Ilha-Base. O rascunho fica somente neste aparelho;
- * as coordenadas definitivas continuam sendo controladas pelo catálogo.
+ * Editor temporário da Ilha-Base. Posição e altura visual ficam em rascunho
+ * local; o layout definitivo continua sendo controlado pelo catálogo da ilha.
  */
 export default class IslandLayoutEditor {
   constructor(scene) {
@@ -38,16 +51,29 @@ export default class IslandLayoutEditor {
     if (!this.targets.size) throw new Error('Nenhuma estrutura disponível para edição.');
 
     for (const [id, target] of this.targets) {
-      this.originalPositions.set(id, { x: target.object.x, y: target.object.y });
+      this.originalPositions.set(id, {
+        x: target.object.x,
+        y: target.object.y,
+        targetHeight: target.object.displayHeight || target.definition.targetHeight,
+        scaleX: target.object.scaleX,
+        scaleY: target.object.scaleY
+      });
     }
     this.selectedId = this.targets.keys().next().value;
     this.applyLocalDraft();
     this.createToolbar();
     this.refreshReadout();
+    this.refreshSelectedHeight();
   }
 
   get selected() {
     return this.targets.get(this.selectedId)?.object || null;
+  }
+
+  getSelectedHeight() {
+    const original = this.originalPositions.get(this.selectedId);
+    if (!original || !Number.isFinite(original.scaleY) || original.scaleY === 0) return 0;
+    return Math.round(original.targetHeight * this.selected.scaleY / original.scaleY);
   }
 
   applyPosition(id, x, y) {
@@ -63,12 +89,24 @@ export default class IslandLayoutEditor {
     }
   }
 
+  applyHeight(id, height) {
+    const target = this.targets.get(id);
+    const original = this.originalPositions.get(id);
+    if (!target || !original || !(original.targetHeight > 0) || !Number.isFinite(height)) return;
+    const nextHeight = Math.max(MIN_HEIGHT, Math.min(MAX_HEIGHT, Math.round(height)));
+    const ratio = nextHeight / original.targetHeight;
+    target.object.setScale(original.scaleX * ratio, original.scaleY * ratio);
+  }
+
   applyLocalDraft() {
     try {
       const draft = JSON.parse(window.localStorage.getItem(this.storageKey) || '{}');
       for (const [id, position] of Object.entries(draft)) {
         if (Number.isFinite(position?.x) && Number.isFinite(position?.y)) {
           this.applyPosition(id, position.x, position.y);
+        }
+        if (Number.isFinite(position?.targetHeight)) {
+          this.applyHeight(id, position.targetHeight);
         }
       }
     } catch {
@@ -80,7 +118,7 @@ export default class IslandLayoutEditor {
     const parent = document.getElementById('game');
     if (!parent) throw new Error('Container #game não encontrado para o editor.');
     this.root = document.createElement('section');
-    this.root.setAttribute('aria-label', 'Editor de posicionamento da ilha');
+    this.root.setAttribute('aria-label', 'Editor de assets da Ilha-Base');
     Object.assign(this.root.style, {
       position: 'absolute', zIndex: '15000', top: 'max(10px, env(safe-area-inset-top))',
       left: '10px', right: '10px', display: 'grid', gap: '7px', padding: '9px',
@@ -91,12 +129,12 @@ export default class IslandLayoutEditor {
     });
 
     const heading = document.createElement('div');
-    heading.textContent = 'EDITOR DA ILHA-BASE — selecione e arraste uma estrutura';
+    heading.textContent = 'EDITOR DA ILHA-BASE — posição e tamanho dos assets';
     heading.style.color = '#f6d28b';
     this.root.append(heading);
 
     this.selector = document.createElement('select');
-    this.selector.setAttribute('aria-label', 'Estrutura selecionada');
+    this.selector.setAttribute('aria-label', 'Asset selecionado');
     Object.assign(this.selector.style, {
       width: '100%', minHeight: '44px', padding: '7px',
       border: '1px solid #b88b4b', borderRadius: '6px',
@@ -105,9 +143,7 @@ export default class IslandLayoutEditor {
     for (const [id, target] of this.targets) {
       const option = document.createElement('option');
       option.value = id;
-      option.textContent = id === target.definition.id && target.type === 'portal'
-        ? 'Portal de pedra — ' + id
-        : id;
+      option.textContent = TARGET_LABELS[id] || id;
       this.selector.append(option);
     }
     this.selector.value = this.selectedId;
@@ -115,13 +151,28 @@ export default class IslandLayoutEditor {
     this.selector.addEventListener('change', () => {
       this.selectedId = this.selector.value;
       this.refreshReadout();
+      this.refreshSelectedHeight();
     });
     this.root.append(this.selector);
+
+    const sizeControls = document.createElement('div');
+    Object.assign(sizeControls.style, { display: 'flex', gap: '6px', flexWrap: 'wrap' });
+    sizeControls.append(
+      this.createButton('−10 px', () => this.adjustSelectedHeight(-HEIGHT_STEP)),
+      this.createButton('+10 px', () => this.adjustSelectedHeight(HEIGHT_STEP)),
+      this.createButton('Restaurar tamanho', () => this.restoreSelectedHeight())
+    );
+    this.root.append(sizeControls);
+
+    this.sizeReadout = document.createElement('div');
+    this.sizeReadout.setAttribute('aria-live', 'polite');
+    this.sizeReadout.style.color = '#e5e7eb';
+    this.root.append(this.sizeReadout);
 
     const actions = document.createElement('div');
     Object.assign(actions.style, { display: 'flex', gap: '6px', flexWrap: 'wrap' });
     actions.append(
-      this.createButton('Copiar todas as coordenadas', () => this.copyPositions()),
+      this.createButton('Copiar ajustes', () => this.copyPositions()),
       this.createButton('Descartar rascunho', () => this.discardDraft()),
       this.createButton('Fechar editor', () => this.close())
     );
@@ -129,7 +180,7 @@ export default class IslandLayoutEditor {
 
     this.readout = document.createElement('textarea');
     this.readout.readOnly = true;
-    this.readout.setAttribute('aria-label', 'Coordenadas de todas as estruturas e do portal');
+    this.readout.setAttribute('aria-label', 'Posição e altura visual de todos os assets');
     Object.assign(this.readout.style, {
       width: '100%', minHeight: '116px', maxHeight: '24vh', resize: 'vertical',
       padding: '7px', border: '1px solid rgba(255,255,255,.25)',
@@ -139,7 +190,7 @@ export default class IslandLayoutEditor {
     this.root.append(this.readout);
 
     this.status = document.createElement('div');
-    this.status.textContent = 'Arraste o objeto selecionado. Em áreas vazias, arraste para mover a câmera.';
+    this.status.textContent = 'Arraste o asset selecionado para mover. Use os controles para ajustar sua altura.';
     this.status.style.color = '#d1d5db';
     this.root.append(this.status);
     parent.append(this.root);
@@ -150,7 +201,7 @@ export default class IslandLayoutEditor {
     button.type = 'button';
     button.textContent = label;
     Object.assign(button.style, {
-      minHeight: '44px', flex: '1 1 130px', padding: '7px 10px',
+      minHeight: '44px', flex: '1 1 110px', padding: '7px 10px',
       border: '1px solid #b88b4b', borderRadius: '7px',
       background: '#30251b', color: '#fff',
       font: '700 12px system-ui, sans-serif', touchAction: 'manipulation'
@@ -162,6 +213,32 @@ export default class IslandLayoutEditor {
       onClick();
     });
     return button;
+  }
+
+  adjustSelectedHeight(delta) {
+    if (!this.selected) return;
+    const nextHeight = this.getSelectedHeight() + delta;
+    this.applyHeight(this.selectedId, nextHeight);
+    this.saveLocalDraft();
+    this.refreshReadout();
+    this.refreshSelectedHeight();
+    this.status.textContent = 'Altura visual ajustada. Rascunho salvo neste aparelho.';
+  }
+
+  restoreSelectedHeight() {
+    const original = this.originalPositions.get(this.selectedId);
+    if (!original) return;
+    this.applyHeight(this.selectedId, original.targetHeight);
+    this.saveLocalDraft();
+    this.refreshReadout();
+    this.refreshSelectedHeight();
+    this.status.textContent = 'Altura original restaurada para ' + (TARGET_LABELS[this.selectedId] || this.selectedId) + '.';
+  }
+
+  refreshSelectedHeight() {
+    if (this.sizeReadout) {
+      this.sizeReadout.textContent = 'Altura visual: ' + this.getSelectedHeight() + ' px';
+    }
   }
 
   isUiPointer(x, y) {
@@ -190,7 +267,7 @@ export default class IslandLayoutEditor {
     this.dragPointerId = point.id;
     this.dragOffset.x = this.selected.x - world.x;
     this.dragOffset.y = this.selected.y - world.y;
-    this.status.textContent = 'Arrastando ' + this.selectedId + '…';
+    this.status.textContent = 'Arrastando ' + (TARGET_LABELS[this.selectedId] || this.selectedId) + '…';
     return true;
   }
 
@@ -205,7 +282,7 @@ export default class IslandLayoutEditor {
     if (point.id !== this.dragPointerId) return;
     this.dragPointerId = null;
     this.saveLocalDraft();
-    this.status.textContent = 'Rascunho salvo neste aparelho. Copie as coordenadas quando terminar.';
+    this.status.textContent = 'Rascunho salvo neste aparelho. Copie os ajustes quando terminar.';
     this.refreshReadout();
   }
 
@@ -217,16 +294,25 @@ export default class IslandLayoutEditor {
     return [...this.targets.entries()].map(([id, target]) => ({
       id,
       x: Math.round(target.object.x),
-      y: Math.round(target.object.y)
+      y: Math.round(target.object.y),
+      targetHeight: this.getTargetHeight(id)
     }));
+  }
+
+  getTargetHeight(id) {
+    const original = this.originalPositions.get(id);
+    if (!original || !Number.isFinite(original.scaleY) || original.scaleY === 0) return 0;
+    return Math.round(original.targetHeight * this.targets.get(id).object.scaleY / original.scaleY);
   }
 
   saveLocalDraft() {
     try {
-      const draft = Object.fromEntries(this.getPositions().map(({ id, x, y }) => [id, { x, y }]));
+      const draft = Object.fromEntries(this.getPositions().map(({ id, x, y, targetHeight }) => [
+        id, { x, y, targetHeight }
+      ]));
       window.localStorage.setItem(this.storageKey, JSON.stringify(draft));
     } catch {
-      if (this.status) this.status.textContent = 'Falha ao salvar localmente; copie as coordenadas antes de fechar.';
+      if (this.status) this.status.textContent = 'Falha ao salvar localmente; copie os ajustes antes de fechar.';
     }
   }
 
@@ -240,25 +326,27 @@ export default class IslandLayoutEditor {
     this.refreshReadout();
     try {
       await navigator.clipboard.writeText(text);
-      this.status.textContent = 'Todas as coordenadas foram copiadas. Envie o bloco na conversa.';
+      this.status.textContent = 'Posições e alturas copiadas. Envie o bloco na conversa para integração no layout.';
     } catch {
       this.readout.focus();
       this.readout.select();
-      this.status.textContent = 'Selecione e copie o bloco de coordenadas exibido acima.';
+      this.status.textContent = 'Selecione e copie o bloco de ajustes exibido acima.';
     }
   }
 
   discardDraft() {
     for (const [id, position] of this.originalPositions) {
       this.applyPosition(id, position.x, position.y);
+      this.applyHeight(id, position.targetHeight);
     }
     try {
       window.localStorage.removeItem(this.storageKey);
-      this.status.textContent = 'Rascunho descartado. Posições originais restauradas.';
+      this.status.textContent = 'Rascunho descartado. Posições e tamanhos originais restaurados.';
     } catch {
-      this.status.textContent = 'Posições originais restauradas, mas não foi possível limpar o rascunho local.';
+      this.status.textContent = 'Posições e tamanhos originais restaurados, mas não foi possível limpar o rascunho local.';
     }
     this.refreshReadout();
+    this.refreshSelectedHeight();
   }
 
   close() {
