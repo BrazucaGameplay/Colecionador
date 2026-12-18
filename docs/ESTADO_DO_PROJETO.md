@@ -1,3 +1,9 @@
+## 2.41.51 — tornar a Ilha-Base a primeira ilha e ponto de retorno
+
+- Ilha-Base aparece como destino 01 e permanece identificada internamente como `island-07`, preservando saves, assets e referências existentes.
+- A abertura de uma nova sessão inicia na Ilha-Base, no ponto central caminhável; posições salvas não deslocam o nascimento nessa ilha.
+- Ao morrer em outra ilha, o jogador retorna à Ilha-Base, no mesmo ponto central, com vida e energia restauradas.
+
 ## 2.41.39 — editor de posição e escala visual da Ilha-Base
 
 - Editor temporário ajusta individualmente posição e altura visual das sete estruturas da Ilha-Base, com controles touch-only.

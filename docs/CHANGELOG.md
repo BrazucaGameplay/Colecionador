@@ -1,3 +1,10 @@
+## 2.41.51 — organizar o catálogo de ilhas e centralizar o retorno do jogador
+
+- Ilha-Base promovida à primeira posição do catálogo sem renumerar seu ID técnico `island-07` nem os IDs das demais ilhas.
+- Novas sessões iniciam na Ilha-Base; transições internas continuam respeitando o destino registrado na cena.
+- Spawn da Ilha-Base centralizado em (2048, 1536), com ajuste automático para o ponto caminhável mais próximo.
+- Morte em outras ilhas retorna à Ilha-Base, restaurando vida e energia e preservando os demais dados do jogador.
+
 ## 2.41.40 — tornar o editor da Ilha-Base utilizável em telas móveis
 
 - O painel de controles agora pode ser ocultado, liberando a área inteira do mapa; um botão compacto permite reabri-lo.

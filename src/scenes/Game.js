@@ -84,9 +84,9 @@ export default class Game extends Phaser.Scene {
         console.warn('A posição antiga da Ilha Glacial será migrada novamente após uma gravação bem-sucedida.');
       }
     }
-    // Novos jogos começam na Ilha 1; viagens retomam a ilha salva ou selecionada no registro.
-    const requestedIslandId = this.savedProgress.currentIslandId || this.registry.get('activeIslandId') || 'island-01';
-    this.islandConfig = getIslandDefinition(requestedIslandId) || getIslandDefinition('island-01');
+    // A entrada do jogo é sempre a Ilha-Base. Transições internas preservam o destino no registry.
+    const requestedIslandId = this.registry.get('activeIslandId') || 'island-07';
+    this.islandConfig = getIslandDefinition(requestedIslandId) || getIslandDefinition('island-07');
     this.activeIslandId = this.islandConfig.id;
     this.islandLoader = new IslandLoader(this);
     try {
@@ -165,7 +165,7 @@ export default class Game extends Phaser.Scene {
       return;
     }
     if (this._shutdownRequested) return;
-    const savedPosition = this.savedProgress.islandPositions?.[this.activeIslandId];
+    const savedPosition = this.activeIslandId === 'island-07' ? null : this.savedProgress.islandPositions?.[this.activeIslandId];
     const playerSpawn = savedPosition && Number.isFinite(savedPosition.x) && Number.isFinite(savedPosition.y)
       ? (this.navigation.findNearestWalkablePoint(savedPosition.x, savedPosition.y) || defaultSpawn)
       : defaultSpawn;
@@ -622,21 +622,32 @@ export default class Game extends Phaser.Scene {
     else this.time.delayedCall(900, startDefeatSequence);
   }
 
-  getPortalRespawnPoint() {
-    const interaction = this.islandConfig?.interactions?.islandHub;
-    if (!interaction || interaction.type === 'bridge') return this.navigation?.findNearestWalkablePoint(this.islandConfig?.spawn?.x ?? 0, this.islandConfig?.spawn?.y ?? 0) || { x: this.player.x, y: this.player.y };
-    const approach = interaction.approach;
-    const distance = approach ? Math.hypot(approach.x - interaction.x, approach.y - interaction.y) : Infinity;
-    const candidate = distance <= 500 && distance > 0 ? approach : { x: interaction.x, y: interaction.y + 180 };
-    return this.navigation?.findNearestWalkablePoint(candidate.x, candidate.y, 64)
-      || (approach ? this.navigation?.findNearestWalkablePoint(approach.x, approach.y, 64) : null)
-      || this.navigation?.findNearestWalkablePoint(this.islandConfig?.spawn?.x ?? 0, this.islandConfig?.spawn?.y ?? 0)
-      || { x: this.player.x, y: this.player.y };
+  getBaseRespawnPoint() {
+    const baseSpawn = getIslandDefinition('island-07')?.spawn || { x: 2048, y: 1536 };
+    return this.navigation?.findNearestWalkablePoint(baseSpawn.x, baseSpawn.y, 64)
+      || { x: baseSpawn.x, y: baseSpawn.y };
   }
 
   respawnPlayer() {
     if (!this._deathFlowStarted || !this.player || this.player.alive) return false;
-    const point = this.getPortalRespawnPoint();
+
+    if (this.activeIslandId !== 'island-07') {
+      const playerData = this.player.toSaveData();
+      playerData.health = this.player.maxHealth;
+      playerData.energy = this.player.maxEnergy;
+      const islandPositions = {
+        ...(this.saveManager.data?.islandPositions || {}),
+        'island-07': { ...getIslandDefinition('island-07').spawn }
+      };
+      if (!this.saveManager.save({ player: playerData, currentIslandId: 'island-07', islandPositions })) return false;
+      this._islandTransitionPending = true;
+      this.registry.set('activeIslandId', 'island-07');
+      this.showLoadingScreen?.('Retornando à Ilha-Base...');
+      this.scene.restart();
+      return true;
+    }
+
+    const point = this.getBaseRespawnPoint();
     this.player.setPosition(point.x, point.y);
     this.player.alive = true;
     this.player.health = this.player.maxHealth;

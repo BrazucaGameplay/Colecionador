@@ -1,7 +1,7 @@
 # Arquitetura do mundo por ilhas
 
 **Projeto:** Conquistador de Waifu's  
-**Status:** sete ilhas cadastradas e carregadas isoladamente; a Ilha-Base (island-07) usa o terreno WebP original 1448 × 1086, mundo proporcional 4096 × 3072 e navegação restrita ao piso interno. A arte mantém muralhas, penhascos e portal integrados; somente baú e jaula são estruturas independentes com carregamento e colisões próprios. Loja, Casa e Bestiário não integram o layout da Ilha-Base. Árvores, spawns e interações adicionais não estão cadastrados. A Ilha 5 (`island-05`, Masmorra Glacial) usa como terreno o asset WebP alfa original da Dungeon, transferido da Ilha 4 sem recompressão. A Ilha Glacial mantém o terreno principal, 28 estruturas, portal de retorno e seus encontros. As demais ilhas e a regra de uma ilha jogável por vez permanecem preservadas; revisão visual e de desempenho no Android continua pendente.
+**Status:** sete ilhas cadastradas e carregadas isoladamente. A Ilha-Base é a primeira do catálogo e o ponto inicial/de retorno; seu ID interno permanece `island-07` para preservar saves e referências. Usa o terreno WebP original 1448 × 1086, mundo 4096 × 3072, navegação restrita ao piso interno e spawn central em (2048, 1536), ajustado à célula caminhável mais próxima. O portal permanece integrado ao terreno; baú, jaulas, Bestiário, loja e Casa são estruturas independentes conforme o layout ativo. Árvores e spawns de monstros não estão cadastrados na Ilha-Base. A Ilha 5 (`island-05`, Masmorra Glacial) mantém o terreno WebP alfa original; as demais ilhas e a regra de uma ilha jogável por vez permanecem preservadas. Revisão visual e de desempenho no Android continua pendente.
 **Data:** 16/12/2026  
 **Branch de referência:** main
 
