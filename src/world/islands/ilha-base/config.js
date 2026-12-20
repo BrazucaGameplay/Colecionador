@@ -25,5 +25,18 @@ export const ISLAND_07_CONFIG = Object.freeze({
   }),
   treeKeyMap: Object.freeze({}), treeLayout: Object.freeze([]), structureLayout: ISLAND_07_LAYOUT,
   validatedTreeIds: Object.freeze([]), treeTextureKeys: Object.freeze([]), spawnZones: Object.freeze([]),
-  spawn: Object.freeze({ x: 2048, y: 1536 })
+  spawn: Object.freeze({ x: 2048, y: 1536 }),
+  interactions: Object.freeze({
+    islandHub: Object.freeze({
+      id: 'island-07-main-portal',
+      type: 'portal',
+      x: 2450,
+      y: 420,
+      radiusX: 330,
+      radiusY: 430,
+      activationRange: 520,
+      approach: Object.freeze({ x: 2450, y: 850 }),
+      showPortalMarker: false
+    })
+  })
 });

@@ -7,7 +7,8 @@ import { ANIMATION_SPEED_MULTIPLIER } from '../core/config/animation.js';
 export function createIslandPortal(scene, config) {
   const definition = config?.interactions?.islandHub;
   const isBridge = definition?.type === 'bridge';
-  if (!definition || (isBridge && definition.showPortalMarker !== true) ||
+  if (!definition || definition.showPortalMarker === false ||
+      (isBridge && definition.showPortalMarker !== true) ||
       !Number.isFinite(definition.x) || !Number.isFinite(definition.y)) return null;
 
   const asset = config?.assets?.portal;

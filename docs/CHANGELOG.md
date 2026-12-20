@@ -1,3 +1,9 @@
+## 2.41.52 — ativar o portal integrado da Ilha-Base
+
+- Ativada a interação no portal com cristal azul incorporado ao terreno da Ilha-Base.
+- O toque no portal direciona o jogador ao ponto de aproximação e abre o painel de destinos ao alcançar o alcance de interação.
+- O marcador adicional do sistema de portais fica oculto nessa ilha para preservar a arte original, sem duplicar o portal visual.
+
 ## 2.41.51 — organizar o catálogo de ilhas e centralizar o retorno do jogador
 
 - Ilha-Base promovida à primeira posição do catálogo sem renumerar seu ID técnico `island-07` nem os IDs das demais ilhas.

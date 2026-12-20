@@ -1,3 +1,8 @@
+## 2.41.52 — ativar o portal integrado da Ilha-Base
+
+- O portal com cristal azul já incorporado ao terreno passa a aceitar toque e abre o painel de destinos.
+- A interação usa uma área de toque e um ponto de aproximação no piso; nenhum asset ou marcador visual adicional é criado sobre a arte original.
+
 ## 2.41.51 — tornar a Ilha-Base a primeira ilha e ponto de retorno
 
 - Ilha-Base aparece como destino 01 e permanece identificada internamente como `island-07`, preservando saves, assets e referências existentes.
