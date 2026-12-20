@@ -429,6 +429,9 @@ export default class Game extends Phaser.Scene {
       if (approach) this.gameplayCommands?.enqueue({ type: 'move-player', x: approach.x, y: approach.y });
       return true;
     }
+    if (this.activeIslandId !== 'island-07') {
+      return this.worldTransition?.travelTo('island-07') === true;
+    }
     this.uiScene?.openPanel('islands');
     return true;
   }

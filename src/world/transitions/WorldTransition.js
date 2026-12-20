@@ -9,6 +9,9 @@ export default class WorldTransition {
     const game = this.game;
     if (this.transitioning || !isIslandAvailable(islandId)) return false;
     if (islandId === game.activeIslandId) return true;
+    // A Ilha-Base é o único ponto de conexão entre planetas.
+    // De qualquer outro planeta, somente é permitido regressar à base.
+    if (game.activeIslandId !== 'island-07' && islandId !== 'island-07') return false;
     if (!game.player?.alive) return false;
     this.transitioning = true;
     game.movementEngine?.clearManualDestination();

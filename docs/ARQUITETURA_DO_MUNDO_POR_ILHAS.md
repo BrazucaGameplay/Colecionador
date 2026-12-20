@@ -43,14 +43,16 @@ Uma ilha poderá conter:
 
 Os elementos decorativos e entidades devem ser independentes do terreno quando isso permitir movimentação, colisão, animação ou interação própria. A área caminhável deve ser definida por dados de navegação, não inferida cegamente de toda a transparência visual da arte.
 
-## 5. Transições entre ilhas
+## 5. Transições entre planetas
+
+A Ilha-Base é o planeta central e o único ponto de conexão para os demais planetas. Cada ilha cadastrada representa um planeta independente. O jogador só pode sair da Ilha-Base para escolher outro planeta; não existem viagens diretas entre dois planetas externos. Em qualquer planeta externo, seu portal ou saída permite somente o retorno à Ilha-Base. Ao retornar, o jogador pode escolher outro destino a partir do portal da base.
 
 Pontes e portais são pontos de conexão, não carregadores de dois mundos completos.
 
 Fluxo pretendido:
 
-1. Jogador alcança e ativa a saída.
-2. O jogo valida a conexão e registra o estado/posição de retorno da ilha atual.
+1. Na Ilha-Base, o jogador alcança e ativa o portal central para abrir a seleção de planetas. Em um planeta externo, alcança e ativa sua saída para retornar diretamente à Ilha-Base.
+2. O jogo valida a direção permitida (Base → planeta externo ou planeta externo → Base) e registra o estado/posição de retorno do planeta atual.
 3. A transição apresenta um efeito visual adequado (por exemplo, câmera, fade ou passagem pela ponte).
 4. A ilha atual encerra entidades, colisões, navegação, listeners e recursos específicos.
 5. O carregador obtém a configuração e os assets da ilha de destino.

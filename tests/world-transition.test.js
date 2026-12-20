@@ -22,7 +22,7 @@ test('destinos indisponíveis são bloqueados sem efeitos', () => {
 });
 test('a ilha atual não reinicia a cena', () => {
   const { game, calls } = setup();
-  assert.equal(new WorldTransition(game).travelTo('island-01'), true);
+  assert.equal(new WorldTransition(game).travelTo('island-07'), true);
   assert.deepEqual(calls, []);
 });
 

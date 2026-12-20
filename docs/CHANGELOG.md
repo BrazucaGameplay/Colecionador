@@ -1,3 +1,9 @@
+## 2.41.53 — centralizar viagens entre planetas na Ilha-Base
+
+- Ilha-Base funciona como planeta central e único ponto de partida para os demais planetas.
+- Os portais/saídas dos outros planetas retornam à Ilha-Base, sem permitir viagens diretas entre eles.
+- A regra é aplicada na interação, no painel e na camada de transição para impedir desvios por chamadas internas.
+
 ## 2.41.52 — ativar o portal integrado da Ilha-Base
 
 - Ativada a interação no portal com cristal azul incorporado ao terreno da Ilha-Base.

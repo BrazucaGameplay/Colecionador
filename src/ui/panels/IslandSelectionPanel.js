@@ -5,14 +5,21 @@ export default class IslandSelectionPanel {
   constructor(game, host, { onSelect = () => {} } = {}) {
     this.game = game; this.host = host; this.onSelect = onSelect;
     this.root = element('div', 'html-game-ui__island-selector');
-    this.root.append(element('div', 'html-game-ui__island-heading', 'DESTINOS DO MUNDO'));
-    this.root.append(element('p', 'html-game-ui__island-hint', 'Escolha uma ilha para viajar.'));
+    const atBase = this.game?.activeIslandId === 'island-07';
+    this.root.append(element('div', 'html-game-ui__island-heading', atBase ? 'DESTINOS DO MUNDO' : 'RETORNO À BASE'));
+    this.root.append(element('p', 'html-game-ui__island-hint', atBase
+      ? 'Escolha um planeta para viajar.'
+      : 'A Ilha-Base é o único caminho para outros planetas.'));
     this.list = element('div', 'html-game-ui__island-list');
     this.root.append(this.list); host.append(this.root); this.render();
   }
   render() {
     this.list.replaceChildren();
-    for (const island of getIslandCatalog()) {
+    const catalog = getIslandCatalog();
+    const destinations = this.game?.activeIslandId === 'island-07'
+      ? catalog
+      : catalog.filter(island => island.id === 'island-07');
+    for (const island of destinations) {
       const current = island.id === this.game?.activeIslandId, locked = !island.available;
       const button = element('button', 'html-game-ui__island-entry' + (locked ? ' is-locked' : '') + (current ? ' is-current' : ''));
       button.type = 'button'; button.disabled = locked || current;
