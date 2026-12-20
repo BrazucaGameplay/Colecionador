@@ -255,11 +255,19 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
       ['island-07-shop', { path: 'assets/world/islands/Island_base/loja_356px.webp', width: 356, height: 356, count: 1 }],
       ['island-07-house', { path: 'assets/world/islands/Island_base/casa.webp', width: 356, height: 356, count: 1 }]
     ]);
+    const portalInteraction = config.interactions?.islandHub;
     if (layout.length !== 7 || assetKeys.size !== expectedAssets.size ||
         config.assets?.structures?.length !== expectedAssets.size ||
         config.assets?.portal || config.assets?.trees?.length ||
-        config.spawnZones?.length !== 0 || config.interactions?.islandHub) {
-      throw new Error('A Ilha-Base deve manter baú, três jaulas, bestiário, loja e casa como estruturas independentes, sem árvores, spawns ou interação externa duplicada.');
+        config.spawnZones?.length !== 0 ||
+        portalInteraction?.id !== 'island-07-main-portal' ||
+        portalInteraction?.type !== 'portal' ||
+        portalInteraction?.x !== 2450 || portalInteraction?.y !== 420 ||
+        portalInteraction?.radiusX !== 330 || portalInteraction?.radiusY !== 430 ||
+        portalInteraction?.activationRange !== 520 ||
+        portalInteraction?.approach?.x !== 2450 || portalInteraction?.approach?.y !== 850 ||
+        portalInteraction?.showPortalMarker !== false) {
+      throw new Error('A Ilha-Base deve preservar as estruturas independentes e usar o portal incorporado ao terreno com interação configurada, sem asset ou marcador duplicado.');
     }
     for (const [key, expected] of expectedAssets) {
       const items = layout.filter(item => item.assetKey === key);
