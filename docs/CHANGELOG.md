@@ -1,3 +1,9 @@
+## 2.41.105 — reduzir ataque-base do Gigante de Gelo Ancião
+
+- Reduzido o ataque-base do Gigante de Gelo Ancião de 175 para 160.
+- Mantidos o crescimento de atributos por nível, defesa, vida, velocidade de ataque, habilidades e demais parâmetros do Boss.
+- Versão PATCH: 2.41.104 → 2.41.105.
+
 ## 2.41.104 — tornar a defesa sensível à força do golpe
 
 - A mitigação passa a considerar a Defesa efetiva após penetração em relação ao dano bruto recebido: Defesa ÷ (Defesa + dano).
