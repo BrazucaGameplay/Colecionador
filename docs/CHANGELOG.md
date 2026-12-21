@@ -1,3 +1,10 @@
+## 2.41.72 — adicionar Poção de Energia à loja
+
+- Integrada a arte existente `public/assets/items/energy-potion.webp` no catálogo de itens.
+- Definidos restauração de 25 pontos de energia e preço de 35 Gold por unidade.
+- A loja apresenta a poção e sua quantidade; o inventário permite comprá-la, empilhá-la e utilizá-la.
+- O consumo usa `Player.restoreEnergy`, respeita a energia máxima e não consome o item se a energia já estiver cheia ou o jogador estiver morto.
+
 ## 2.41.71 — adicionar Poção de Vida à loja
 
 - Cadastrada a Poção de Vida com a arte WebP já existente em `public/assets/items/health-potion.webp`.

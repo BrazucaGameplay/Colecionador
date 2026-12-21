@@ -646,24 +646,27 @@ export default class Game extends Phaser.Scene {
   useItem(itemId) {
     const item = getItemDefinition(itemId);
     const player = this.player;
-    if (!item || !Number.isFinite(item.healthRestore) || item.healthRestore <= 0) {
-      return { changed: false, reason: 'item-not-usable' };
-    }
+    const resource = Number.isFinite(item?.healthRestore) && item.healthRestore > 0
+      ? { key: 'health', current: 'health', maximum: 'maxHealth', restore: 'restoreHealth', amount: item.healthRestore }
+      : Number.isFinite(item?.energyRestore) && item.energyRestore > 0
+        ? { key: 'energy', current: 'energy', maximum: 'maxEnergy', restore: 'restoreEnergy', amount: item.energyRestore }
+        : null;
+    if (!resource) return { changed: false, reason: 'item-not-usable' };
     if (!player?.alive) return { changed: false, reason: 'player-unavailable' };
-    if (player.health >= player.maxHealth) return { changed: false, reason: 'health-full' };
+    if (player[resource.current] >= player[resource.maximum]) return { changed: false, reason: resource.key + '-full' };
     if ((this.itemInventory?.getQuantity(itemId) || 0) < 1) {
       return { changed: false, reason: 'insufficient-items' };
     }
-    const previousHealth = player.health;
-    const health = player.restoreHealth(item.healthRestore);
-    const restored = Math.max(0, health - previousHealth);
+    const previous = player[resource.current];
+    const value = player[resource.restore](resource.amount);
+    const restored = Math.max(0, value - previous);
     if (restored <= 0) return { changed: false, reason: 'no-effect' };
     const consumed = this.itemInventory.consume(itemId);
     if (!consumed.changed) {
-      player.health = previousHealth;
+      player[resource.current] = previous;
       return consumed;
     }
-    return { changed: true, restored, health };
+    return { changed: true, restored, resource: resource.key, value };
   }
 
   giveGiftToWaifu(instanceId, itemId) {

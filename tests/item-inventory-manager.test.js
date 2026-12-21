@@ -45,3 +45,16 @@ test('Gold é acumulado, validado e restaurado separadamente dos itens', () => {
   assert.equal(restored.getGold(), 40);
   assert.deepEqual(restored.toSaveData(), {});
 });
+
+
+test('Poção de Energia usa a arte cadastrada e define restauração e preço', () => {
+  const potion = getItemDefinition('energy-potion');
+  assert.equal(potion.name, 'Poção de Energia');
+  assert.equal(potion.iconAsset, 'assets/items/energy-potion.webp');
+  assert.equal(potion.energyRestore, 25);
+  assert.equal(potion.shopPrice, 35);
+  const manager = new ItemInventoryManager();
+  manager.add('energy-potion', 2);
+  const restored = new ItemInventoryManager({ items: manager.toSaveData() });
+  assert.equal(restored.getQuantity('energy-potion'), 2);
+});

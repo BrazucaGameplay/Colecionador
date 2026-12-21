@@ -42,7 +42,9 @@ export default class ShopPanel {
       const details = element('div', 'html-game-ui__shop-product-details');
       const name = element('h3', 'html-game-ui__shop-product-name', item.name);
       const description = element('p', 'html-game-ui__shop-product-description', item.description);
-      const effect = element('p', 'html-game-ui__shop-product-effect', '+' + item.healthRestore + ' VIDA');
+      const effectText = Number.isFinite(item.healthRestore) ? '+' + item.healthRestore + ' VIDA'
+        : Number.isFinite(item.energyRestore) ? '+' + item.energyRestore + ' ENERGIA' : '';
+      const effect = element('p', 'html-game-ui__shop-product-effect', effectText);
       const price = element('strong', 'html-game-ui__shop-product-price', item.shopPrice.toLocaleString('pt-BR') + ' GOLD');
       const quantity = element('span', 'html-game-ui__shop-product-owned', 'Possui: 0');
       const action = element('button', 'html-game-ui__shop-product-buy', 'COMPRAR');

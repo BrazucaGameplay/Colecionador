@@ -2,6 +2,7 @@
 export const ITEM_CATALOG = Object.freeze({
   rose: Object.freeze({ id: 'rose', name: 'Rosa', description: 'Dê de presente a uma waifu e ganhe 1 EXP de intimidade.', giftExperience: 1, iconAsset: 'assets/items/rose.webp', stackable: true }),
   'diamond-necklace': Object.freeze({ id: 'diamond-necklace', name: 'Colar de Diamantes', description: 'Um presente raro dos Bosses. Dê a uma waifu e ganhe 10 EXP de intimidade.', giftExperience: 10, iconAsset: 'assets/items/diamond-necklace.webp', stackable: true }),
-  'health-potion': Object.freeze({ id: 'health-potion', name: 'Poção de Vida', description: 'Restaura 250 pontos de vida.', healthRestore: 250, shopPrice: 50, iconAsset: 'assets/items/health-potion.webp', stackable: true })
+  'health-potion': Object.freeze({ id: 'health-potion', name: 'Poção de Vida', description: 'Restaura 250 pontos de vida.', healthRestore: 250, shopPrice: 50, iconAsset: 'assets/items/health-potion.webp', stackable: true }),
+  'energy-potion': Object.freeze({ id: 'energy-potion', name: 'Poção de Energia', description: 'Restaura 25 pontos de energia.', energyRestore: 25, shopPrice: 35, iconAsset: 'assets/items/energy-potion.webp', stackable: true })
 });
 export function getItemDefinition(itemId) { return ITEM_CATALOG[itemId] || null; }

@@ -82,15 +82,16 @@ export default class InventoryPanel {
         this.inventoryDetails.replaceChildren(description);
         this.inventoryUseButton = null;
         this.inventoryUseStatus = null;
-        if (selectedEntry.item.healthRestore > 0) {
+        if (selectedEntry.item.healthRestore > 0 || selectedEntry.item.energyRestore > 0) {
           this.inventoryUseButton = element('button', 'html-game-ui__inventory-use', 'USAR');
           this.inventoryUseButton.type = 'button';
           this.inventoryUseStatus = element('p', 'html-game-ui__inventory-use-status');
           this.inventoryUseStatus.setAttribute('aria-live', 'polite');
           this.inventoryUseButton.addEventListener('click', () => {
             const result = this.game?.useItem?.(selectedEntry.item.id);
-            if (result?.changed) this.inventoryUseStatus.textContent = 'Vida restaurada: +' + result.restored + '.';
+            if (result?.changed) this.inventoryUseStatus.textContent = (result.resource === 'energy' ? 'Energia restaurada: +' : 'Vida restaurada: +') + result.restored + '.';
             else if (result?.reason === 'health-full') this.inventoryUseStatus.textContent = 'A vida já está cheia.';
+            else if (result?.reason === 'energy-full') this.inventoryUseStatus.textContent = 'A energia já está cheia.';
             else if (result?.reason === 'player-unavailable') this.inventoryUseStatus.textContent = 'Não é possível usar agora.';
             else this.inventoryUseStatus.textContent = 'Não foi possível usar o item.';
             this.renderInventory();
