@@ -3,7 +3,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 
 const layoutPath = 'src/world/map-layout/island-01.js';
 const shapePath = 'src/world/IslandShape.js';
-const terrainPath = 'public/assets/world/terrain/ilha_terreno.webp';
+const terrainPath = 'public/assets/world/terrain/terreno-floresta.webp';
 const swampTerrainPath = 'public/assets/world/islands/island-02/terrain.webp';
 const swampPortalPath = 'public/assets/world/islands/island-02/portal_pedra_525.webp';
 const swampStructurePaths = [

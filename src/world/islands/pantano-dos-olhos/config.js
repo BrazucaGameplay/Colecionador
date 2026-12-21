@@ -10,10 +10,10 @@ export const ISLAND_03_CONFIG = Object.freeze({
   assets: Object.freeze({
     terrain: Object.freeze({
       key: 'island-03-terrain',
-      path: 'assets/world/islands/island-03/ilha_pantano_sem_arvores_3072x3072_q95.webp'
+      path: 'assets/world/islands/island-03/terreno-pantano-3072x3072-q95.webp'
     }),
     terrainExtensions: Object.freeze([
-      Object.freeze({ key: 'island-03-terrain-north-extension', path: 'assets/world/islands/island-03/ilha3_parte2.webp', x: 1379, y: 0, width: 1084, height: 1451 })
+      Object.freeze({ key: 'island-03-terrain-north-extension', path: 'assets/world/islands/island-03/extensao-norte.webp', x: 1379, y: 0, width: 1084, height: 1451 })
     ]),
     portal: Object.freeze({
       key: 'island-03-stone-portal',

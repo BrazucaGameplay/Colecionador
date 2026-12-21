@@ -1,6 +1,6 @@
-# Ilha Glacial — assets
+# Glacial — assets
 
-Este diretório é reservado aos arquivos finais da Ilha Glacial (futura `island-04`).
+Este diretório é reservado aos arquivos finais da Glacial (futura `island-04`).
 
 ## Terreno principal
 
@@ -19,4 +19,4 @@ Requisitos já definidos para o arquivo:
 
 Elementos independentes — portais, construções, cavernas, árvores e decoração — serão adicionados em arquivos separados somente quando existirem assets finais aprovados. Não misture esses elementos em `terrain.webp`.
 
-A pasta de configuração em `src/world/islands/ilha-glacial/`, o cadastro no `IslandCatalog` e a integração no carregador serão criados depois que o terreno for enviado e inspecionado. Até lá, esta ilha não deve aparecer como destino jogável.
+A pasta de configuração em `src/world/islands/glacial/`, o cadastro no `IslandCatalog` e a integração no carregador serão criados depois que o terreno for enviado e inspecionado. Até lá, esta ilha não deve aparecer como destino jogável.

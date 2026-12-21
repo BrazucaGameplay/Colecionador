@@ -1,6 +1,6 @@
 import { ISLAND_07_LAYOUT } from '../../map-layout/island-07.js';
 export const ISLAND_07_CONFIG = Object.freeze({
-  id: 'island-07', name: 'Ilha-Base',
+  id: 'island-07', name: 'Base',
   world: Object.freeze({ width: 4096, height: 3072 }),
   shape: Object.freeze({ centerX: 2048, centerY: 1536, coreRadius: 1260, baseRadius: 1900, inset: 32 }),
   oceanBounds: Object.freeze({ margin: 240, panBufferFactor: 1.02, minZoom: 0.18 }),
@@ -13,14 +13,14 @@ export const ISLAND_07_CONFIG = Object.freeze({
   ]),
   assetVersion: '20261218-island-07-base-v14',
   assets: Object.freeze({
-    terrain: Object.freeze({ key: 'island-07-terrain', path: 'assets/world/islands/Island_base/ilha_base.webp' }),
+    terrain: Object.freeze({ key: 'island-07-terrain', path: 'assets/world/islands/base/terreno-base.webp' }),
     trees: Object.freeze([]),
     structures: Object.freeze([
-      Object.freeze({ key: 'island-07-chest', path: 'assets/world/islands/Island_base/bau_256px_q90.webp' }),
-      Object.freeze({ key: 'island-07-cage', path: 'assets/world/islands/Island_base/jaula2_256px.webp' }),
-      Object.freeze({ key: 'island-07-bestiary', path: 'assets/world/islands/Island_base/bestiario_256px.webp' }),
-      Object.freeze({ key: 'island-07-shop', path: 'assets/world/islands/Island_base/loja_356px.webp' }),
-      Object.freeze({ key: 'island-07-house', path: 'assets/world/islands/Island_base/casa.webp' })
+      Object.freeze({ key: 'island-07-chest', path: 'assets/world/islands/base/bau_256px_q90.webp' }),
+      Object.freeze({ key: 'island-07-cage', path: 'assets/world/islands/base/jaula2_256px.webp' }),
+      Object.freeze({ key: 'island-07-bestiary', path: 'assets/world/islands/base/bestiario_256px.webp' }),
+      Object.freeze({ key: 'island-07-shop', path: 'assets/world/islands/base/loja_356px.webp' }),
+      Object.freeze({ key: 'island-07-house', path: 'assets/world/islands/base/casa.webp' })
     ])
   }),
   treeKeyMap: Object.freeze({}), treeLayout: Object.freeze([]), structureLayout: ISLAND_07_LAYOUT,

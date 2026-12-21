@@ -2,7 +2,7 @@ import { ISLAND_06_LAYOUT, ISLAND_06_STRUCTURE_LAYOUT } from '../../map-layout/i
 
 export const ISLAND_06_CONFIG = Object.freeze({
   id: 'island-06',
-  name: 'Ilha do Bosque',
+  name: 'Bosque do Guardião',
   world: Object.freeze({ width: 4096, height: 3598 }),
   shape: Object.freeze({ centerX: 2048, centerY: 1799, coreRadius: 1450, baseRadius: 1980, inset: 32 }),
   oceanBounds: Object.freeze({ margin: 240, panBufferFactor: 1.02, minZoom: 0.18 }),
@@ -22,14 +22,14 @@ export const ISLAND_06_CONFIG = Object.freeze({
   assetVersion: '20261215-island-06-v4',
   audioRegionId: 'island-01',
   assets: Object.freeze({
-    terrain: Object.freeze({ key: 'island-06-terrain', path: 'assets/world/islands/Island_bosque/ilha_bosque_1200.webp' }),
+    terrain: Object.freeze({ key: 'island-06-terrain', path: 'assets/world/islands/bosque-do-guardiao/terreno-bosque-1200.webp' }),
     trees: Object.freeze([
-      Object.freeze({ key: 'island-06-tree-autumn', path: 'assets/world/islands/Island_bosque/arvore_outonal_original_256.webp' }),
-      Object.freeze({ key: 'island-06-tree-purple', path: 'assets/world/islands/Island_bosque/arvore_roxa_256.webp' }),
-      Object.freeze({ key: 'island-06-tree-yellow', path: 'assets/world/islands/Island_bosque/árvore_copa_amarela.webp' })
+      Object.freeze({ key: 'island-06-tree-autumn', path: 'assets/world/islands/bosque-do-guardiao/arvore_outonal_original_256.webp' }),
+      Object.freeze({ key: 'island-06-tree-purple', path: 'assets/world/islands/bosque-do-guardiao/arvore_roxa_256.webp' }),
+      Object.freeze({ key: 'island-06-tree-yellow', path: 'assets/world/islands/bosque-do-guardiao/árvore_copa_amarela.webp' })
     ]),
     structures: Object.freeze([
-      Object.freeze({ key: 'island-06-bosque-log', path: 'assets/world/islands/Island_bosque/tronco_bosque_256.webp' })
+      Object.freeze({ key: 'island-06-bosque-log', path: 'assets/world/islands/bosque-do-guardiao/tronco_bosque_256.webp' })
     ])
   }),
   treeKeyMap: Object.freeze({

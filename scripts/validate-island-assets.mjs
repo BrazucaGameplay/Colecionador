@@ -7,13 +7,13 @@ const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const publicRoot = resolve(projectRoot, 'public');
 
 const ISLAND_TELEPORT_ICONS = Object.freeze({
-  'island-07': 'assets/ui/ícones_planetas/ilha-base-624x156.webp',
+  'island-07': 'assets/ui/ícones_planetas/base-624x156.webp',
   'island-01': 'assets/ui/ícones_planetas/floresta-dos-novatos-624x156.webp',
   'island-02': 'assets/ui/ícones_planetas/cordilheira-nefasta-624x156.webp',
   'island-03': 'assets/ui/ícones_planetas/pantano-do-vigia-624x156.webp',
-  'island-04': 'assets/ui/ícones_planetas/ilha-glacial-boss-624x156.webp',
+  'island-04': 'assets/ui/ícones_planetas/glacial-boss-624x156.webp',
   'island-05': 'assets/ui/ícones_planetas/masmorra-glacial-tharion-624x156-1.webp',
-  'island-06': 'assets/ui/ícones_planetas/ilha-do-bosque-guardiao-624x156.webp'
+  'island-06': 'assets/ui/ícones_planetas/bosque-do-guardiao-624x156.webp'
 });
 
 function readPngInfo(buffer, label) {
@@ -75,7 +75,7 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
     throw new Error('Ícone do teletransporte deve medir 624 × 156: ' + iconPath);
   }
   const config = getIslandDefinition(entry.id);
-  if (!config) throw new Error('Ilha disponível sem configuração: ' + entry.id);
+  if (!config) throw new Error('Destino disponível sem configuração: ' + entry.id);
   const terrainPath = await requireAsset(config.assets?.terrain, entry.id, 'terreno');
   const terrain = readWebpInfo(await readFile(terrainPath), 'public/' + config.assets.terrain.path);
   if (!terrain.hasAlpha) throw new Error('Terreno precisa de canal alfa para gerar a área caminhável: ' + entry.id);
@@ -87,9 +87,9 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
     const portalPath = await requireAsset(portal, entry.id, 'portal animado');
     const portalInfo = readPngInfo(await readFile(portalPath), 'public/' + portal.path);
     if (portalInfo.width !== 1728 || portalInfo.height !== 192 || portal.frameWidth !== 192 || portal.frameHeight !== 192 || portal.frameCount !== 9) {
-      throw new Error('O portal animado da Ilha Glacial deve ser uma spritesheet PNG de 1728 × 192, com nove quadros de 192 × 192.');
+      throw new Error('O portal animado da região Glacial deve ser uma spritesheet PNG de 1728 × 192, com nove quadros de 192 × 192.');
     }
-    if (config.interactions?.islandHub?.type !== 'portal') throw new Error('A Ilha Glacial deve possuir interação configurada para o portal.');
+    if (config.interactions?.islandHub?.type !== 'portal') throw new Error('A região Glacial deve possuir interação configurada para o portal.');
   }
 
   for (const extension of config.assets?.terrainExtensions || []) {
@@ -99,7 +99,7 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
     if (!Number.isFinite(extension.x) || !Number.isFinite(extension.y) || !(extension.width > 0) || !(extension.height > 0) || extension.x < 0 || extension.y < 0 || extension.x + extension.width > config.world.width || extension.y + extension.height > config.world.height) {
       throw new Error('Posicionamento inválido para extensão de terreno em ' + entry.id + ': ' + extension.key);
     }
-    if (entry.id === 'island-03' && (info.width !== 1084 || info.height !== 1451)) throw new Error('A extensão norte da Ilha 3 deve medir 1084 × 1451: ' + extension.path);
+    if (entry.id === 'island-03' && (info.width !== 1084 || info.height !== 1451)) throw new Error('A extensão norte da Pântano dos Olhos deve medir 1084 × 1451: ' + extension.path);
   }
 
   if (entry.id === 'island-06') {
@@ -108,27 +108,27 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
     const bridge = config.interactions?.islandHub;
     if (terrain.width !== 1200 || terrain.height !== 1054 || config.world.width !== 4096 || config.world.height !== 3598 ||
         placement?.x !== 0 || placement?.y !== 0 || placement?.width !== 4096 || placement?.height !== 3598) {
-      throw new Error('A Ilha do Bosque deve preservar o terreno original 1200 × 1054, proporcional ao mundo 4096 × 3598.');
+      throw new Error('O Bosque do Guardião deve preservar o terreno original 1200 × 1054, proporcional ao mundo 4096 × 3598.');
     }
     if (config.assets?.portal || bridge?.type !== 'bridge' ||
         Math.hypot(bridge.approach.x - bridge.x, bridge.approach.y - bridge.y) > bridge.activationRange) {
-      throw new Error('A Ilha do Bosque deve usar a ponte como saída, sem portal, com aproximação dentro do alcance.');
+      throw new Error('O Bosque do Guardião deve usar a ponte como saída, sem portal, com aproximação dentro do alcance.');
     }
     if (config.treeLayout?.length !== 9 || config.assets?.trees?.length !== 3 ||
         config.treeLayout.some(item => !config.validatedTreeIds.includes(item.id)) ||
         counts('tree-bosque-autumn') !== 3 || counts('tree-bosque-purple') !== 3 || counts('tree-bosque-yellow') !== 3) {
-      throw new Error('A Ilha do Bosque deve possuir exatamente três árvores de cada uma das três espécies visuais.');
+      throw new Error('O Bosque do Guardião deve possuir exatamente três árvores de cada uma das três espécies visuais.');
     }
     if (config.structureLayout?.length !== 1 || config.assets?.structures?.length !== 1 ||
         config.structureLayout[0].assetKey !== 'island-06-bosque-log' || config.assets.structures[0].key !== 'island-06-bosque-log' ||
         config.navigationObstacles?.length !== 3 || config.spawnZones?.length !== 0) {
-      throw new Error('A Ilha do Bosque deve possuir um tronco, três obstáculos de água e nenhuma zona de monstros nesta etapa.');
+      throw new Error('O Bosque do Guardião deve possuir um tronco, três obstáculos de água e nenhuma zona de monstros nesta etapa.');
     }
     for (const obstacle of config.navigationObstacles) {
       if (!Number.isFinite(obstacle.x) || !Number.isFinite(obstacle.y) || !(obstacle.radiusX > 0) || !(obstacle.radiusY > 0) ||
           obstacle.x - obstacle.radiusX < 0 || obstacle.y - obstacle.radiusY < 0 ||
           obstacle.x + obstacle.radiusX > config.world.width || obstacle.y + obstacle.radiusY > config.world.height) {
-        throw new Error('Obstáculo de água fora dos limites da Ilha do Bosque.');
+        throw new Error('Obstáculo de água fora dos limites da Bosque do Guardião.');
       }
     }
   }
@@ -155,7 +155,7 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
       ['island-04-crystal-l3', 2]
     ]);
     if (layout.length !== 28 || assetKeys.size !== expected.size) {
-      throw new Error('A Ilha 4 deve possuir 29 instâncias e nove assets decorativos registrados.');
+      throw new Error('A região Glacial deve possuir 29 instâncias e nove assets decorativos registrados.');
     }
     const placement = config.terrainPlacement;
     if (config.world.width !== 6000 || config.world.height !== 10800 ||
@@ -164,7 +164,7 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
         placement?.width !== 6000 || placement?.height !== 6000 ||
         placement.y !== 2400 || placement.y + placement.height !== 8400 ||
         config.world.height - (placement.y + placement.height) !== 2400) {
-      throw new Error('A Ilha Glacial deve manter o terreno 6000 × 6000 em Y=2400, centralizado no mundo 6000 × 10800, com 2400 unidades de oceano abaixo.');
+      throw new Error('A região Glacial deve manter o terreno 6000 × 6000 em Y=2400, centralizado no mundo 6000 × 10800, com 2400 unidades de oceano abaixo.');
     }
     if (!config.spawn || config.spawn.y < placement.y || config.spawn.y > placement.y + placement.height ||
         layout.some(item => item.y < placement.y || item.y > placement.y + placement.height)) {
@@ -172,14 +172,14 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
     }
     for (const [key, count] of expected) {
       if (!assetKeys.has(key) || layout.filter(item => item.assetKey === key).length !== count) {
-        throw new Error('Quantidade de estruturas inválida na Ilha 4: ' + key);
+        throw new Error('Quantidade de estruturas inválida na região Glacial: ' + key);
       }
     }
     const wells = layout.filter(item => item.assetKey === 'island-04-ice-well');
     if (wells.length !== 5 || wells.some(item =>
       item.targetHeight !== 460 || item.depthRole !== 'ground' || item.collision !== undefined
     )) {
-      throw new Error('Os cinco poços da Ilha Glacial devem ser decoração de chão, sem colisão e com altura visual 460.');
+      throw new Error('Os cinco poços da região Glacial devem ser decoração de chão, sem colisão e com altura visual 460.');
     }
   }
 
@@ -192,7 +192,7 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
           Math.abs(collision.offsetY + item.targetHeight / 2) > 0.001 ||
           Math.abs(collision.halfWidth - item.targetHeight / 2) > 0.001 ||
           Math.abs(collision.halfHeight - item.targetHeight / 2) > 0.001) {
-        throw new Error('Colisão retangular não corresponde à área visual da estrutura da Nova Ilha: ' + item.id);
+        throw new Error('Colisão retangular não corresponde à área visual da estrutura do Pântano dos Olhos: ' + item.id);
       }
     }
   }
@@ -201,12 +201,12 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
     const absolutePath = await requireAsset(asset, entry.id, 'estrutura');
     const info = readWebpInfo(await readFile(absolutePath), 'public/' + asset.path);
     if (!info.hasAlpha) throw new Error('Estrutura sem canal alfa em ' + entry.id + ': ' + asset.path);
-    if (entry.id === 'island-03' && (info.width !== 256 || info.height !== 256)) throw new Error('Os assets decorativos da Ilha 3 devem medir 256 × 256: ' + asset.path);
+    if (entry.id === 'island-03' && (info.width !== 256 || info.height !== 256)) throw new Error('Os assets decorativos da Pântano dos Olhos devem medir 256 × 256: ' + asset.path);
   }
 
 
   if (entry.id === 'island-04' && config.assets.structures.some(asset => asset.path.endsWith('/dungeon_glacial.webp'))) {
-    throw new Error('O asset da Dungeon Glacial deve estar fora da Ilha 4 após a transferência.');
+    throw new Error('O asset da Dungeon Glacial deve estar fora da região Glacial após a transferência.');
   }
 
   if (entry.id === 'island-05') {
@@ -232,24 +232,24 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
         hub?.type !== 'portal' || hub.visualScale !== 3.375 ||
         hub.x !== 2787 || hub.y !== 2925 ||
         hub.approach?.x !== 2787 || hub.approach?.y !== 2625) {
-      throw new Error('A Ilha 5 deve manter o portal animado no padrão visual da Ilha 4, com spawn e aproximação proporcionais.');
+      throw new Error('A Masmorra Glacial deve manter o portal animado no padrão visual da região Glacial, com spawn e aproximação proporcionais.');
     }
   }
 
   if (entry.id === 'island-04' && (terrain.width !== 1500 || terrain.height !== 1500)) {
-    throw new Error('O terreno da Ilha Glacial deve medir 1500 × 1500: ' + config.assets.terrain.path);
+    throw new Error('O terreno da região Glacial deve medir 1500 × 1500: ' + config.assets.terrain.path);
   }
 
   if (entry.id === 'island-03') {
     const uniqueAssetCount = new Set(layout.map(item => item.assetKey)).size;
     if (layout.length !== 15 || assetKeys.size !== 8 || uniqueAssetCount !== 8 || assetKeys.has('island-03-jaws-plant') || assetKeys.has('island-03-rock3')) {
-      throw new Error('A Ilha 3 deve possuir 15 instâncias, oito assets decorativos distintos e nenhuma referência à armadilha removida.');
+      throw new Error('A Pântano dos Olhos deve possuir 15 instâncias, oito assets decorativos distintos e nenhuma referência à armadilha removida.');
     }
     for (const key of ['island-03-spike-plant', 'island-03-bones', 'island-03-many-eyes-plant', 'island-03-tentacle-plant']) {
-      if (layout.filter(item => item.assetKey === key).length !== 2) throw new Error('A Ilha 3 deve possuir duas instâncias de ' + key + '.');
+      if (layout.filter(item => item.assetKey === key).length !== 2) throw new Error('A Pântano dos Olhos deve possuir duas instâncias de ' + key + '.');
     }
     if (!config.assets?.portal || config.interactions?.islandHub?.type !== 'portal') {
-      throw new Error('A Ilha 3 deve possuir portal carregável e ponto de interação configurado.');
+      throw new Error('A Pântano dos Olhos deve possuir portal carregável e ponto de interação configurado.');
     }
   }
 
@@ -262,20 +262,20 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
         placement?.width !== 4096 || placement?.height !== 3072 ||
         config.shape?.centerX !== 2048 || config.shape?.centerY !== 1536 ||
         config.spawn?.x !== 2048 || config.spawn?.y !== 1536) {
-      throw new Error('A Ilha-Base deve preservar o terreno original 1448 × 1086, proporcional ao mundo 4096 × 3072, com spawn central.');
+      throw new Error('A Base deve preservar o terreno original 1448 × 1086, proporcional ao mundo 4096 × 3072, com spawn central.');
     }
     if (!Array.isArray(polygon) || polygon.length < 3 ||
         polygon.some(point => !Array.isArray(point) || point.length !== 2 ||
           !Number.isFinite(point[0]) || !Number.isFinite(point[1]) ||
           point[0] < 0 || point[0] > terrain.width || point[1] < 0 || point[1] > terrain.height)) {
-      throw new Error('A área caminhável da Ilha-Base deve ser um polígono válido dentro da arte original.');
+      throw new Error('A área caminhável da Base deve ser um polígono válido dentro da arte original.');
     }
     const expectedAssets = new Map([
-      ['island-07-chest', { path: 'assets/world/islands/Island_base/bau_256px_q90.webp', width: 256, height: 233, count: 1 }],
-      ['island-07-cage', { path: 'assets/world/islands/Island_base/jaula2_256px.webp', count: 3 }],
-      ['island-07-bestiary', { path: 'assets/world/islands/Island_base/bestiario_256px.webp', count: 1 }],
-      ['island-07-shop', { path: 'assets/world/islands/Island_base/loja_356px.webp', width: 356, height: 356, count: 1 }],
-      ['island-07-house', { path: 'assets/world/islands/Island_base/casa.webp', width: 356, height: 356, count: 1 }]
+      ['island-07-chest', { path: 'assets/world/islands/base/bau_256px_q90.webp', width: 256, height: 233, count: 1 }],
+      ['island-07-cage', { path: 'assets/world/islands/base/jaula2_256px.webp', count: 3 }],
+      ['island-07-bestiary', { path: 'assets/world/islands/base/bestiario_256px.webp', count: 1 }],
+      ['island-07-shop', { path: 'assets/world/islands/base/loja_356px.webp', width: 356, height: 356, count: 1 }],
+      ['island-07-house', { path: 'assets/world/islands/base/casa.webp', width: 356, height: 356, count: 1 }]
     ]);
     const portalInteraction = config.interactions?.islandHub;
     if (layout.length !== 7 || assetKeys.size !== expectedAssets.size ||
@@ -289,13 +289,13 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
         portalInteraction?.activationRange !== 520 ||
         portalInteraction?.approach?.x !== 2450 || portalInteraction?.approach?.y !== 850 ||
         portalInteraction?.showPortalMarker !== false) {
-      throw new Error('A Ilha-Base deve preservar as estruturas independentes e usar o portal incorporado ao terreno com interação configurada, sem asset ou marcador duplicado.');
+      throw new Error('A Base deve preservar as estruturas independentes e usar o portal incorporado ao terreno com interação configurada, sem asset ou marcador duplicado.');
     }
     for (const [key, expected] of expectedAssets) {
       const items = layout.filter(item => item.assetKey === key);
       const asset = config.assets.structures.find(entry => entry.key === key);
       if (items.length !== expected.count || !asset || asset.path !== expected.path) {
-        throw new Error('Quantidade, registro ou caminho inválido para a estrutura da Ilha-Base: ' + key);
+        throw new Error('Quantidade, registro ou caminho inválido para a estrutura da Base: ' + key);
       }
       for (const item of items) {
         const shape = item.collision?.shapes?.[0];
@@ -305,19 +305,19 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
         if (!item.id || !Number.isFinite(item.x) || !Number.isFinite(item.y) ||
             !(item.targetHeight > 0) || !Array.isArray(item.collision?.shapes) ||
             item.collision.shapes.length !== 1 || !validShape) {
-          throw new Error('Definição visual ou colisão inválida para a estrutura da Ilha-Base: ' + item.id);
+          throw new Error('Definição visual ou colisão inválida para a estrutura da Base: ' + item.id);
         }
         const sourceX = item.x * terrain.width / config.world.width;
         const sourceY = item.y * terrain.height / config.world.height;
         if (!isPointInsidePolygon(sourceX, sourceY, polygon)) {
-          throw new Error('A base da estrutura está fora da área caminhável da Ilha-Base: ' + item.id);
+          throw new Error('A base da estrutura está fora da área caminhável da Base: ' + item.id);
         }
       }
       const structurePath = await requireAsset(asset, entry.id, key);
       const info = readWebpInfo(await readFile(structurePath), 'public/' + asset.path);
       if (!info.hasAlpha || (expected.width && info.width !== expected.width) ||
           (expected.height && info.height !== expected.height)) {
-        throw new Error('Asset da Ilha-Base deve preservar canal alfa e dimensões definidas: ' + asset.path);
+        throw new Error('Asset da Base deve preservar canal alfa e dimensões definidas: ' + asset.path);
       }
     }
   }

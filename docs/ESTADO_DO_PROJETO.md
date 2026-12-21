@@ -1,3 +1,9 @@
+## 2.41.57 — remover “Ilha” dos nomes dos destinos
+
+- Destinos exibidos: Base, Floresta dos Novatos, Cordilheira Nefasta, Pântano dos Olhos, Glacial, Masmorra Glacial e Bosque do Guardião.
+- Diretórios de configuração, ícones, terrenos e vegetação renomeados sem alterar os bytes dos assets.
+- Catálogo, painel de teletransporte e validadores atualizados; IDs técnicos `island-01` a `island-07` preservados.
+
 ## 2.41.56 — adicionar informações aos destinos do teletransporte
 
 - Cada imagem de destino agora é acompanhada pelo nome do local, classificação de dificuldade, população máxima por espécie, quantidade máxima de Bosses e tempos de respawn.

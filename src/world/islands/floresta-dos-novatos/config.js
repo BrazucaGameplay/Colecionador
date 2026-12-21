@@ -10,10 +10,10 @@ export const ISLAND_01_CONFIG = Object.freeze({
   shape: ISLAND_SHAPE,
   assetVersion: '20261201-island-01-v1',
   assets: Object.freeze({
-    terrain: Object.freeze({ key: 'island-01-terrain', path: 'assets/world/terrain/ilha_terreno.webp' }),
+    terrain: Object.freeze({ key: 'island-01-terrain', path: 'assets/world/terrain/terreno-floresta.webp' }),
     trees: Object.freeze([
-      Object.freeze({ key: 'island-01-tree-forest-broad', path: 'assets/world/vegetation/arvore_ilha_webp_256.webp' }),
-      Object.freeze({ key: 'island-01-tree-forest-pine', path: 'assets/world/vegetation/pinheiro_ilha_webp_384.webp' }),
+      Object.freeze({ key: 'island-01-tree-forest-broad', path: 'assets/world/vegetation/arvore-floresta-256.webp' }),
+      Object.freeze({ key: 'island-01-tree-forest-pine', path: 'assets/world/vegetation/pinheiro-floresta-384.webp' }),
       Object.freeze({ key: 'island-01-tree-ancestral', path: 'assets/world/vegetation/arvore_ancestral_toca_webp_640.webp' })
     ])
   }),
