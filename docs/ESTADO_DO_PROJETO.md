@@ -1,3 +1,8 @@
+## 2.41.74 — alinhar slots de poção à HUD de habilidades
+
+- Reorganizados os dois slots de poção para ficarem ao lado da coluna de habilidades, em linha horizontal.
+- Slots de poção reutilizam o formato circular, dimensões, moldura dourada e acabamento visual dos botões de habilidade.
+
 ## 2.41.73 — adicionar slots rápidos de poção à HUD
 
 - Adicionados dois espaços horizontais de poção junto aos controles de combate; cada espaço abre a seleção das poções que o jogador possui no inventário.

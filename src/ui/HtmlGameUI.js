@@ -56,6 +56,7 @@ export default class HtmlGameUI {
     this.combatControls = element('div', 'html-game-ui__combat-controls');
     this.combatControls.setAttribute('aria-label', 'Controles de combate');
     this.skillButtons = [];
+    this.skillColumn = element('div', 'html-game-ui__skill-column');
     for (let index = 0; index < 3; index++) {
       const container = element('div', 'html-game-ui__skill-entry');
       const button = element('button', 'html-game-ui__skill-button html-game-ui__skill-button--empty');
@@ -93,9 +94,11 @@ export default class HtmlGameUI {
       });
       container.append(button, autoToggle);
       this.skillButtons.push(entry);
-      this.combatControls.append(container);
+      this.skillColumn.append(container);
     }
     this.potionSlots = [];
+    this.combatSkillGroup = element('div', 'html-game-ui__combat-skill-group');
+    this.combatSkillGroup.append(this.skillColumn);
     this.potionRow = element('div', 'html-game-ui__potion-row');
     this.potionRow.setAttribute('aria-label', 'Poções rápidas');
     for (let index = 0; index < 2; index += 1) {
@@ -130,7 +133,8 @@ export default class HtmlGameUI {
     this.potionPicker = element('div', 'html-game-ui__potion-picker');
     this.potionPicker.hidden = true;
     this.potionPicker.setAttribute('aria-label', 'Escolher poção');
-    this.combatControls.append(this.potionRow, this.potionPicker);
+    this.combatSkillGroup.append(this.potionRow);
+    this.combatControls.append(this.combatSkillGroup, this.potionPicker);
 
     this.autoAttackStatus = element('div', 'html-game-ui__auto-attack');
     this.autoAttackStatus.setAttribute('role', 'img');
@@ -313,9 +317,9 @@ export default class HtmlGameUI {
       const skillSize = Math.max(44, Math.min(52, this.scene.scale.width * 0.12));
       const autoAttackSize = height <= 620 ? 48 : 56;
       const gap = height <= 620 ? 4 : 6;
-      const controlsHeight = 3 * skillSize + 44 + autoAttackSize + 5 * gap;
+      const controlsHeight = 3 * skillSize + autoAttackSize + 4 * gap;
       const top = height - Math.max(12, 12) - controlsHeight;
-      if (x >= 8 && x <= 8 + Math.max(skillSize + 4, 96) && y >= top - 4 && y <= height - 12) return true;
+      if (x >= 8 && x <= 8 + 2 * skillSize + 20 && y >= top - 4 && y <= height - 12) return true;
     }
     if (!this.portraitButton || this.portraitButton.hidden || !this.scene) return false;
     const width = this.scene.scale.width;
@@ -394,6 +398,8 @@ export default class HtmlGameUI {
     this.portraitImage = null;
     this.combatControls = null;
     this.skillButtons = null;
+    this.skillColumn = null;
+    this.combatSkillGroup = null;
     this.potionSlots = null;
     this.potionPicker = null;
     this.potionRow = null;
