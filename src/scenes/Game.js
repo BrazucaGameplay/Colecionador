@@ -625,6 +625,47 @@ export default class Game extends Phaser.Scene {
     return this.abilityRuntime.activate(instanceId, target, now);
   }
 
+  purchaseShopItem(itemId, quantity = 1) {
+    const item = getItemDefinition(itemId);
+    const count = Number(quantity);
+    if (!item || !Number.isSafeInteger(count) || count < 1 || count > 99 || !Number.isSafeInteger(item.shopPrice) || item.shopPrice < 1) {
+      return { changed: false, reason: 'invalid-purchase' };
+    }
+    const totalCost = item.shopPrice * count;
+    if (!Number.isSafeInteger(totalCost)) return { changed: false, reason: 'invalid-purchase' };
+    const payment = this.itemInventory?.spendGold(totalCost);
+    if (!payment?.changed) return payment || { changed: false, reason: 'inventory-unavailable' };
+    const addition = this.itemInventory.add(itemId, count);
+    if (!addition.changed) {
+      this.itemInventory.addGold(totalCost);
+      return addition;
+    }
+    return { changed: true, quantity: addition.quantity, totalCost, gold: this.itemInventory.getGold() };
+  }
+
+  useItem(itemId) {
+    const item = getItemDefinition(itemId);
+    const player = this.player;
+    if (!item || !Number.isFinite(item.healthRestore) || item.healthRestore <= 0) {
+      return { changed: false, reason: 'item-not-usable' };
+    }
+    if (!player?.alive) return { changed: false, reason: 'player-unavailable' };
+    if (player.health >= player.maxHealth) return { changed: false, reason: 'health-full' };
+    if ((this.itemInventory?.getQuantity(itemId) || 0) < 1) {
+      return { changed: false, reason: 'insufficient-items' };
+    }
+    const previousHealth = player.health;
+    const health = player.restoreHealth(item.healthRestore);
+    const restored = Math.max(0, health - previousHealth);
+    if (restored <= 0) return { changed: false, reason: 'no-effect' };
+    const consumed = this.itemInventory.consume(itemId);
+    if (!consumed.changed) {
+      player.health = previousHealth;
+      return consumed;
+    }
+    return { changed: true, restored, health };
+  }
+
   giveGiftToWaifu(instanceId, itemId) {
     if (!this.waifuGifts) return { changed: false, reason: 'gift-system-unavailable' };
     return this.waifuGifts.giveGift(instanceId, itemId);

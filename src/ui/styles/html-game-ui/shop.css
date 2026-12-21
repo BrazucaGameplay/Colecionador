@@ -121,3 +121,84 @@
   .html-game-ui__shop-header { gap: 6px; padding-right: 52px; }
   .html-game-ui__shop-balance { gap: 5px; padding: 0 9px; }
 }
+
+
+/* Produto disponível na loja. */
+.html-game-ui__shop-products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 420px));
+  align-content: start;
+  gap: 16px;
+  width: 100%;
+  padding-top: 16px;
+}
+.html-game-ui__shop-product {
+  display: grid;
+  grid-template-columns: minmax(76px, 104px) minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid rgba(235, 194, 111, .35);
+  border-radius: 8px;
+  background: rgba(5, 10, 19, .58);
+}
+.html-game-ui__shop-product-art {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: contain;
+}
+.html-game-ui__shop-product-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+}
+.html-game-ui__shop-product-name {
+  margin: 0;
+  color: #ffe3a3;
+  font-family: Georgia, serif;
+  font-size: clamp(17px, 4vw, 21px);
+}
+.html-game-ui__shop-product-description,
+.html-game-ui__shop-product-effect,
+.html-game-ui__shop-product-owned,
+.html-game-ui__shop-product-status,
+.html-game-ui__inventory-use-status {
+  margin: 0;
+  color: rgba(255, 239, 214, .82);
+  font-size: 13px;
+  line-height: 1.35;
+}
+.html-game-ui__shop-product-effect,
+.html-game-ui__shop-product-price {
+  color: #a8e7b7;
+  font-weight: 700;
+}
+.html-game-ui__shop-product-buy,
+.html-game-ui__inventory-use {
+  min-width: 112px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid rgba(235, 194, 111, .72);
+  border-radius: 5px;
+  background: rgba(99, 61, 23, .72);
+  color: #fff0d2;
+  font: 700 12px Georgia, serif;
+  letter-spacing: .1em;
+  touch-action: manipulation;
+}
+.html-game-ui__shop-product-buy:disabled,
+.html-game-ui__inventory-use:disabled {
+  opacity: .42;
+}
+.html-game-ui__shop-product-status {
+  min-height: 17px;
+  color: #b8e8c0;
+}
+@media (max-width: 380px) {
+  .html-game-ui__shop-product { grid-template-columns: 76px minmax(0, 1fr); gap: 9px; padding: 8px; }
+  .html-game-ui__shop-product-buy { width: 100%; }
+}

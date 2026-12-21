@@ -1,3 +1,9 @@
+## 2.41.71 — adicionar Poção de Vida à loja
+
+- Cadastrada a Poção de Vida usando o asset existente `assets/items/health-potion.webp`.
+- A poção restaura 250 pontos de vida por uso e custa 50 Gold; pode ser comprada na loja, empilhada no inventário e consumida pelo jogador vivo quando houver vida a recuperar.
+- Compras e consumo atualizam o inventário persistente; o uso respeita o limite de vida máxima.
+
 ## 2.41.70 — adicionar painel de loja em tela cheia
 
 - A estrutura Loja da Base passa a abrir um painel HTML de tela cheia sobre o mapa, sem a moldura pesada dos painéis tradicionais.

@@ -5,6 +5,8 @@ import { getPanelDefinition } from '../src/ui/core/PanelRegistry.js';
 import { createPanelFrame } from '../src/ui/frames/PanelFrame.js';
 import { ISLAND_07_CONFIG } from '../src/world/islands/base/config.js';
 import { installFakeDom } from './helpers/fake-dom.js';
+import ItemInventoryManager from '../src/systems/items/ItemInventoryManager.js';
+import { getItemDefinition } from '../src/data/items/catalog.js';
 
 test('loja usa painel próprio de tela cheia sem moldura convencional', () => {
   const definition = getPanelDefinition('shop');
@@ -22,22 +24,40 @@ test('loja usa painel próprio de tela cheia sem moldura convencional', () => {
   }
 });
 
-test('módulo da loja atualiza o saldo sem assumir catálogo ou regras de compra', () => {
+test('loja apresenta a poção, compra e atualiza o saldo e a quantidade', () => {
   const dom = installFakeDom();
   try {
     const host = dom.document.createElement('div');
-    const game = { itemInventory: { getGold: () => 1250 } };
+    let gold = 1250, quantity = 0;
+    const game = {
+      itemInventory: { getGold: () => gold, getQuantity: () => quantity },
+      purchaseShopItem: (itemId, count) => {
+        if (gold < 50 * count) return { changed: false, reason: 'insufficient-gold' };
+        gold -= 50 * count;
+        quantity += count;
+        return { changed: true, quantity, totalCost: 50 * count, gold };
+      }
+    };
     const panel = new ShopPanel(game, host);
     assert.equal(panel.balanceValue.textContent, '1.250');
-    assert.equal(panel.emptyState.textContent, 'Nenhum produto cadastrado.');
-    game.itemInventory.getGold = () => 2000;
-    panel.refresh();
-    assert.equal(panel.balanceValue.textContent, '2.000');
+    assert.equal(panel.emptyState.hidden, true);
+    assert.equal(panel.productNodes.get('health-potion').quantity.textContent, 'Possui: 0');
+    panel.productNodes.get('health-potion').action.click();
+    assert.equal(panel.balanceValue.textContent, '1.200');
+    assert.equal(panel.productNodes.get('health-potion').quantity.textContent, 'Possui: 1');
     panel.destroy();
     assert.equal(host.children.length, 0);
   } finally {
     dom.restore();
   }
+});
+
+test('preço da poção e débito de Gold são validados pelo inventário', () => {
+  assert.equal(getItemDefinition('health-potion').shopPrice, 50);
+  const manager = new ItemInventoryManager({ gold: 80 });
+  assert.deepEqual(manager.spendGold(50), { changed: true, quantity: 30 });
+  assert.deepEqual(manager.spendGold(50), { changed: false, reason: 'insufficient-gold' });
+  assert.deepEqual(manager.spendGold(0), { changed: false, reason: 'invalid-quantity' });
 });
 
 test('interação da loja está vinculada à estrutura da Base e usa aproximação', () => {

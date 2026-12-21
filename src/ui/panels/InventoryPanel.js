@@ -37,9 +37,7 @@ export default class InventoryPanel {
       row.remove();
       this.inventoryRows.delete(itemId);
     }
-    if (this.selectedInventoryItemId && !ownedIds.has(this.selectedInventoryItemId)) {
-      this.selectedInventoryItemId = null;
-    }
+    if (this.selectedInventoryItemId && !ownedIds.has(this.selectedInventoryItemId)) this.selectedInventoryItemId = null;
 
     for (const { item, quantity } of ownedItems) {
       let row = this.inventoryRows.get(item.id);
@@ -58,7 +56,6 @@ export default class InventoryPanel {
         const quantityNode = element('span', 'html-game-ui__inventory-item-quantity', String(quantity));
         row.append(icon, quantityNode);
         row.quantityNode = quantityNode;
-        row.setAttribute('aria-label', item.name + ', quantidade ' + quantity);
         row.addEventListener('click', () => {
           this.selectedInventoryItemId = this.selectedInventoryItemId === item.id ? null : item.id;
           this.renderInventory();
@@ -66,14 +63,11 @@ export default class InventoryPanel {
         this.inventoryRows.set(item.id, row);
         this.inventoryItems.append(row);
       }
-
-      const quantityText = String(quantity);
-      if (row.quantityNode.textContent !== quantityText) row.quantityNode.textContent = quantityText;
+      row.quantityNode.textContent = String(quantity);
+      row.setAttribute('aria-label', item.name + ', quantidade ' + quantity);
       const selected = this.selectedInventoryItemId === item.id;
       row.classList.toggle('is-selected', selected);
-      if (row.getAttribute('aria-pressed') !== String(selected)) {
-        row.setAttribute('aria-pressed', String(selected));
-      }
+      row.setAttribute('aria-pressed', String(selected));
     }
 
     const selectedEntry = ownedItems.find(({ item }) => item.id === this.selectedInventoryItemId);
@@ -81,26 +75,40 @@ export default class InventoryPanel {
     this.inventoryItems.hidden = ownedItems.length === 0;
     this.inventoryList.classList.toggle('is-detail', Boolean(selectedEntry));
     if (selectedEntry) {
-      if (this.inventoryDetails.parentNode !== this.inventoryList) {
-        this.inventoryList.append(this.inventoryDetails);
-      }
+      if (this.inventoryDetails.parentNode !== this.inventoryList) this.inventoryList.append(this.inventoryDetails);
       this.inventoryDetails.hidden = false;
       if (this.inventoryDetailItemId !== selectedEntry.item.id) {
-        this.inventoryDetails.replaceChildren(
-          element('div', 'html-game-ui__inventory-item-description', selectedEntry.item.description)
-        );
+        const description = element('div', 'html-game-ui__inventory-item-description', selectedEntry.item.description);
+        this.inventoryDetails.replaceChildren(description);
+        this.inventoryUseButton = null;
+        this.inventoryUseStatus = null;
+        if (selectedEntry.item.healthRestore > 0) {
+          this.inventoryUseButton = element('button', 'html-game-ui__inventory-use', 'USAR');
+          this.inventoryUseButton.type = 'button';
+          this.inventoryUseStatus = element('p', 'html-game-ui__inventory-use-status');
+          this.inventoryUseStatus.setAttribute('aria-live', 'polite');
+          this.inventoryUseButton.addEventListener('click', () => {
+            const result = this.game?.useItem?.(selectedEntry.item.id);
+            if (result?.changed) this.inventoryUseStatus.textContent = 'Vida restaurada: +' + result.restored + '.';
+            else if (result?.reason === 'health-full') this.inventoryUseStatus.textContent = 'A vida já está cheia.';
+            else if (result?.reason === 'player-unavailable') this.inventoryUseStatus.textContent = 'Não é possível usar agora.';
+            else this.inventoryUseStatus.textContent = 'Não foi possível usar o item.';
+            this.renderInventory();
+          });
+          this.inventoryDetails.append(this.inventoryUseButton, this.inventoryUseStatus);
+        }
         this.inventoryDetailItemId = selectedEntry.item.id;
       }
+      if (this.inventoryUseButton) this.inventoryUseButton.disabled = selectedEntry.quantity < 1;
     } else {
       this.inventoryDetails.remove();
       this.inventoryDetails.hidden = true;
-      if (this.inventoryDetailItemId !== null) {
-        this.inventoryDetails.replaceChildren();
-        this.inventoryDetailItemId = null;
-      }
+      this.inventoryDetails.replaceChildren();
+      this.inventoryDetailItemId = null;
+      this.inventoryUseButton = null;
+      this.inventoryUseStatus = null;
     }
   }
-
 
   refresh() { this.renderInventory(); }
 

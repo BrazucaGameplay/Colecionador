@@ -28,6 +28,15 @@ export default class ItemInventoryManager {
     return { changed: true, quantity: this.gold };
   }
 
+  spendGold(amount = 1) {
+    const count = Number(amount);
+    if (!Number.isSafeInteger(count) || count < 1) return { changed: false, reason: 'invalid-quantity' };
+    if (this.gold < count) return { changed: false, reason: 'insufficient-gold' };
+    this.gold -= count;
+    this.onChange?.(this.toSaveData());
+    return { changed: true, quantity: this.gold };
+  }
+
   add(itemId, quantity = 1) {
     if (!getItemDefinition(itemId)) return { changed: false, reason: 'unknown-item' };
     const count = Math.floor(Number(quantity));

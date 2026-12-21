@@ -1,3 +1,11 @@
+## 2.41.71 — adicionar Poção de Vida à loja
+
+- Cadastrada a Poção de Vida com a arte WebP já existente em `public/assets/items/health-potion.webp`.
+- Definidos cura de 250 pontos de vida e preço de 50 Gold por unidade.
+- A loja passa a exibir o produto, o preço e a quantidade possuída, validando o saldo antes da compra.
+- O inventário permite consumir a poção; a cura é limitada à vida máxima e não funciona com o jogador morto ou com a vida cheia.
+- O saldo Gold e a quantidade de poções continuam integrados ao save existente.
+
 ## 2.41.70 — adicionar painel de loja em tela cheia
 
 - A estrutura Loja da Base passa a abrir um painel HTML de tela cheia sobre o mapa, sem a moldura pesada dos painéis tradicionais.
