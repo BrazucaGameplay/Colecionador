@@ -1,3 +1,8 @@
+## 2.41.82 — indicador da loja na Base
+
+- Adicionado à construção da loja o mesmo padrão de indicador usado nas demais construções da Base: título, instrução de toque e brilho pulsante.
+- O indicador é destruído corretamente ao descarregar a ilha.
+
 ## 2.41.81 — intervalo e animação de recarga das poções
 
 - Corrigido o controle do intervalo para usar exclusivamente o relógio da simulação do jogo.

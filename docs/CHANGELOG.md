@@ -1,3 +1,7 @@
+## 2.41.82 — indicador da loja na Base
+
+- Adicionado indicador visual “LOJA / TOQUE PARA ABRIR” acima da construção, seguindo o padrão das demais construções da Base.
+
 ## 2.41.81 — intervalo e animação de recarga das poções
 
 - Unificado o relógio do intervalo de 5 segundos com o relógio da simulação.
