@@ -9,7 +9,7 @@ A definição, a entidade, o runtime, a rotação, a execução das habilidades 
 
 ## Atributos
 
-Ataque 175; defesa 50; penetração 40; velocidade de ataque 0 (sem AA); movimento 0,75; vida-base 5.000; energia 100; regeneração de vida 3/s; regeneração de energia 2/s; tenacidade 3.
+Ataque 170; defesa 100; penetração 45; velocidade de ataque 0 (sem AA); movimento 0,75; vida-base 6.000; energia 100; regeneração de vida 3/s; regeneração de energia 2/s; tenacidade 3.
 
 ## Habilidades
 
