@@ -1,3 +1,10 @@
+## 2.41.92 — integrar itens de Boss e Chave na loja
+
+- Cadastrados Coração de Gelo e Olho como itens sem efeito, com drops garantidos de Tharion e do Vigia do Pântano, respectivamente.
+- Cadastrada a Chave na loja por 1.000 Gold.
+- Todo Boss derrotado concede um Troféu Boss, incluindo o Vigia do Pântano e Tharion.
+- Versão PATCH: 2.41.91 → 2.41.92.
+
 ## 2.41.90 — substituir artes antigas dos itens
 
 - Atualizadas as artes da Poção de Vida e da Poção de Energia para os novos WebP enviados em `public/assets/items/`.

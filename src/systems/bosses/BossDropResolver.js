@@ -44,8 +44,15 @@ export function rollBossDrops(bossId, { random = Math.random } = {}) {
       quality: resolveWeightedQuality(entry.qualityWeights, random)
     }));
   }
-  // Todo Boss derrotado concede um Colar de Diamantes e sua recompensa fixa de Gold.
+  // Todo Boss derrotado concede um Colar de Diamantes, um Troféu Boss e sua recompensa fixa de Gold.
   results.push(Object.freeze({ kind: 'item', dropId: bossId + '-diamond-necklace', itemId: 'diamond-necklace', name: 'Colar de Diamantes' }));
+  results.push(Object.freeze({ kind: 'item', dropId: bossId + '-boss-trophy', itemId: 'boss-trophy', name: 'Troféu Boss' }));
+  if (bossId === 'northern-gothic-war-chieftain') {
+    results.push(Object.freeze({ kind: 'item', dropId: bossId + '-ice-heart', itemId: 'ice-heart', name: 'Coração de Gelo' }));
+  }
+  if (bossId === 'guardiao-do-pantano') {
+    results.push(Object.freeze({ kind: 'item', dropId: bossId + '-swamp-watcher-eye', itemId: 'swamp-watcher-eye', name: 'Olho' }));
+  }
   const gold = getBossGoldReward(bossId);
   if (gold > 0) results.push(Object.freeze({ kind: 'gold', dropId: bossId + '-gold', amount: gold }));
   return Object.freeze(results);

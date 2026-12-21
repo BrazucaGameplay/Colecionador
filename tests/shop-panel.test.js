@@ -43,6 +43,8 @@ test('loja apresenta a poção, compra e atualiza o saldo e a quantidade', () =>
     assert.equal(panel.emptyState.hidden, true);
     assert.equal(panel.productNodes.get('health-potion').quantity.textContent, 'Possui: 0');
     assert.equal(panel.productNodes.has('energy-potion'), true);
+    assert.equal(panel.productNodes.has('key'), true);
+    assert.equal(getItemDefinition('key').shopPrice, 1000);
     panel.productNodes.get('health-potion').action.click();
     assert.equal(panel.balanceValue.textContent, '1.200');
     assert.equal(panel.productNodes.get('health-potion').quantity.textContent, 'Possui: 1');

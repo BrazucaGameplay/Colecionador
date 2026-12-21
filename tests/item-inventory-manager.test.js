@@ -65,3 +65,21 @@ test('Poção de Energia usa a arte cadastrada e define restauração e preço',
   const restored = new ItemInventoryManager({ items: manager.toSaveData() });
   assert.equal(restored.getQuantity('energy-potion'), 2);
 });
+
+test('itens sem efeito e Chave usam os assets cadastrados', () => {
+  const iceHeart = getItemDefinition('ice-heart');
+  const eye = getItemDefinition('swamp-watcher-eye');
+  const key = getItemDefinition('key');
+  const trophy = getItemDefinition('boss-trophy');
+  assert.equal(iceHeart.iconAsset, 'assets/items/coracao-congelado.webp');
+  assert.equal(eye.iconAsset, 'assets/items/olho-vigia-do-pantano.webp');
+  assert.equal(key.iconAsset, 'assets/items/chave.webp');
+  assert.equal(key.shopPrice, 1000);
+  assert.equal(trophy.iconAsset, 'assets/items/trofeu-boss.webp');
+  for (const item of [iceHeart, eye, trophy]) {
+    assert.equal(item.healthRestore, undefined);
+    assert.equal(item.energyRestore, undefined);
+    assert.equal(item.giftExperience, undefined);
+    assert.equal(item.shopPrice, undefined);
+  }
+});
