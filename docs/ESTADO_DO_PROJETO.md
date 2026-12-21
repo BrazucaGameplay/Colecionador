@@ -1,3 +1,9 @@
+## 2.41.111 — reduzir o ganho de Poder da Habilidade por Poder Interno
+
+- Reduzido o ganho de Poder da Habilidade por ponto de Poder Interno de 20% para 10%.
+- Mantido o ganho de 1 ponto de Recuperação de energia por ponto de Poder Interno.
+- Versão PATCH: 2.41.110 → 2.41.111.
+
 ## 2.41.109 — isolar completamente o escalonamento de Tharion
 
 - Removida a dependência de Tharion do resolvedor compartilhado; seu encontro próprio calcula a faixa de nível e escala ataque, defesa, penetração e vida máxima em 5% por nível.
