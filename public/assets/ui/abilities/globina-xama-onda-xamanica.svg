@@ -1,14 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" fill="none">
   <defs>
-    <radialGradient id="core"><stop stop-color="#F5FFFF"/><stop offset=".42" stop-color="#8BEFFF"/><stop offset="1" stop-color="#5578FF" stop-opacity=".12"/></radialGradient>
-    <linearGradient id="ring" x1="28" y1="40" x2="226" y2="218" gradientUnits="userSpaceOnUse"><stop stop-color="#67F0FF"/><stop offset=".52" stop-color="#A78BFA"/><stop offset="1" stop-color="#E8FFFF"/></linearGradient>
-    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
+    <linearGradient id="blade" x1="44" y1="190" x2="205" y2="48" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7C63F5"/><stop offset=".48" stop-color="#62DFFF"/><stop offset="1" stop-color="#E8FFFF"/>
+    </linearGradient>
+    <filter id="glow" x="0" y="0" width="256" height="256" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
   </defs>
-  <circle cx="128" cy="128" r="92" stroke="#61E8FF" stroke-width="24" stroke-opacity=".35" filter="url(#glow)"/>
-  <circle cx="128" cy="128" r="83" stroke="url(#ring)" stroke-width="13" stroke-dasharray="34 13" stroke-linecap="round"/>
-  <circle cx="128" cy="128" r="62" stroke="#B7A1FF" stroke-width="6" stroke-opacity=".9"/>
-  <circle cx="128" cy="128" r="43" fill="url(#core)" fill-opacity=".8"/>
-  <circle cx="128" cy="128" r="23" fill="#DFFFFF" fill-opacity=".92"/>
-  <path d="M128 12V38M128 218V244M12 128H38M218 128H244M46 46L64 64M192 192L210 210M210 46L192 64M64 192L46 210" stroke="#E7FFFF" stroke-width="7" stroke-linecap="round"/>
-  <circle cx="128" cy="128" r="103" stroke="#8CEEFF" stroke-width="2" stroke-opacity=".7"/>
+  <path d="M42 190C58 93 132 32 211 38C163 57 125 105 111 157C100 198 70 217 42 190Z" fill="#55DFFF" fill-opacity=".42" filter="url(#glow)"/>
+  <path d="M42 190C58 93 132 32 211 38C163 57 125 105 111 157C100 198 70 217 42 190Z" fill="url(#blade)" stroke="#E9FFFF" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M58 177C82 112 137 69 190 51C145 84 118 123 105 165C91 190 73 197 58 177Z" fill="#E8FFFF" fill-opacity=".62"/>
+  <path d="M203 29L214 8L220 34L245 43L220 51L211 76L204 52L180 44L203 29Z" fill="#F1FFFF"/>
+  <path d="M222 88L233 78L230 96L245 107L226 108L215 123L216 104L201 94L220 94L222 88Z" fill="#7CEBFF"/>
+  <path d="M30 215L39 202L43 219L58 226L42 230L35 246L31 230L16 223L30 215Z" fill="#9B86FF"/>
 </svg>

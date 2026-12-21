@@ -1,10 +1,10 @@
-## 2.41.121 — corrigir alcance e onda circular da Onda Xamânica
+## 2.41.122 — corrigir lâmina e explosão da Onda Xamânica
 
-- Removida a aura da espada; a energia agora é lançada como projétil circular e forma uma expansão concêntrica ampliada no impacto.
-- Corrigido o acompanhamento automático: durante os 5 segundos ativos, o jogador interrompe a aproximação a 6 metros e o resolvedor mantém o alcance adicional de 4 metros.
-- A animação captura a posição do alvo antes do dano, então também aparece quando o ataque elimina o inimigo.
-- Mantidos raio de dano de 1,5 metro, dano adicional de 75%, duração de 5 segundos, recarga de 10 segundos e custo zero.
-- Versão PATCH: 2.41.120 → 2.41.121.
+- Substituído o projétil circular por uma lâmina de energia em formato crescente, orientada na direção do alvo.
+- A lâmina percorre o trajeto até o inimigo e só então produz uma explosão localizada, formada por fragmentos de energia; removidos os anéis completos que ocupavam grande parte da tela.
+- Corrigido o raio visual para respeitar os 1,5 metro configurados, sem aplicar o mínimo incorreto de 12 metros.
+- Mantidos o alcance adicional de 4 metros, dano adicional de 75%, duração de 5 segundos, recarga de 10 segundos e custo zero.
+- Versão PATCH: 2.41.121 → 2.41.122.
 
 ## 2.41.119 — adicionar Globina Xamã
 
