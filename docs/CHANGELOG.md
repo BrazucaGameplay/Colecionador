@@ -1,3 +1,9 @@
+## 2.41.114 — reposicionar o Guardião da Floresta
+
+- Movido o ponto de surgimento do Guardião da Floresta para a clareira sudoeste do Bosque do Guardião, no lado oposto à entrada da ilha.
+- Mantidos nível, raio de surgimento, respawn e limite de Bosses vivos.
+- Versão PATCH: 2.41.113 → 2.41.114.
+
 ## 2.41.113 — exigir Chave para entrar no Bosque do Guardião
 
 - A viagem da Base para o Bosque do Guardião (island-06) passa a exigir e consumir uma unidade do item existente Chave.
