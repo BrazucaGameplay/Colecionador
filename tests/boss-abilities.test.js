@@ -69,7 +69,7 @@ test('stun bloqueia movimento e ataque do jogador durante sua duração', () => 
   combat.destroy(); movement.destroy();
 });
 
-test('Vigia do Pântano dispara o laser roxo e causa dano a cada 3 segundos', () => {
+test('Vigia do Pântano dispara laser progressivo que acompanha o jogador e causa dano no impacto', () => {
   const scene = createScene();
   const player = new Player({ x: 100, y: 0 });
   const boss = new Monster({
@@ -79,28 +79,28 @@ test('Vigia do Pântano dispara o laser roxo e causa dano a cada 3 segundos', ()
     definition: getBossDefinition('guardiao-do-pantano'),
     spawnZoneId: 'test'
   });
-  const manager = { entries: new Map([[boss.id, { entity: boss, renderer: { sprite: { displayHeight: 700 } } }]]) };
+  const manager = { entries: new Map([[boss.id, { entity: boss, renderer: { sprite: { displayHeight: 700 }, play() {} } }]]) };
   const effectRuntime = createEffectRuntime();
   const abilities = new BossAbilitySystem(scene, { manager, player, movement: { unregisterActor() {} }, effectRuntime });
 
-  assert.equal(boss.definition.basicAttack.kind, 'eye-laser');
-  assert.equal(boss.definition.basicAttack.cooldownMs, 3000);
-  abilities.update(0);
-  const healthAfterFirstShot = player.health;
-  assert.ok(healthAfterFirstShot < player.maxHealth);
-  assert.equal(scene.beams.length, 1);
-  assert.ok(scene.beams[0].commands.some(command => command.type === 'lineStyle' && command.color === 0xa855f7));
-  assert.ok(scene.beams[0].commands.some(command => command.type === 'lineStyle' && command.width === 72));
+  assert.equal(boss.definition.basicAttack, null);
+  assert.equal(boss.definition.laserAttack.cooldownMs, 3000);
+  abilities.update(0, 16);
+  const healthBeforeImpact = player.health;
+  const beamState = abilities.laserStates.get(boss.id);
+  assert.ok(beamState?.beam);
+  assert.equal(beamState.beam.travelled, 0);
+  assert.equal(player.health, healthBeforeImpact);
 
-  abilities.update(2999);
-  assert.equal(player.health, healthAfterFirstShot);
-  abilities.update(3000);
-  assert.ok(player.health < healthAfterFirstShot);
-  const healthAfterSecondShot = player.health;
-
-  player.setPosition(100000, 0);
-  abilities.update(6000);
-  assert.equal(player.health, healthAfterSecondShot);
+  player.setPosition(200, 0);
+  abilities.update(100, 100);
+  assert.ok(beamState.beam.travelled > 0);
+  assert.equal(player.health, healthBeforeImpact);
+  abilities.update(200, 100);
+  assert.equal(player.health, healthBeforeImpact);
+  abilities.update(300, 100);
+  assert.ok(player.health < healthBeforeImpact);
+  assert.equal(beamState.beam, null);
 
   abilities.destroy();
   effectRuntime.destroy();

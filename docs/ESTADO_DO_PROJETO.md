@@ -1,3 +1,9 @@
+## 2.41.95 — restaurar o laser progressivo do Vigia
+
+- Restaurada a implementação original do laser HTML/CSS: feixe roxo que avança do olho em direção ao jogador, acompanha seu deslocamento e causa dano somente no impacto.
+- Mantidos o alcance de 1.500 unidades, a velocidade do feixe e o intervalo de 3 segundos; o Vigia continua estacionário e sem ataque básico automático.
+- Versão PATCH: 2.41.94 → 2.41.95.
+
 ## 2.41.93 — corrigir ataque do Vigia do Pântano
 
 - Corrigido o ataque básico do Vigia: o Boss estacionário dispara o laser roxo contra o jogador dentro do alcance, causando o dano já definido a cada 3 segundos.

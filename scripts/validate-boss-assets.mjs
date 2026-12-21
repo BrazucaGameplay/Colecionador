@@ -95,9 +95,10 @@ async function validateStationaryBossAssets(boss, label) {
   if (combat.width !== 128 || combat.height !== 128 || boss.animation.states.combat.kind !== 'static-image') {
     throw new Error('Combate do ' + label + ' deve ser uma imagem estática 128 × 128.');
   }
-  const basicAttack = boss.basicAttack;
-  if (boss.assets.run || boss.abilities.length ||
-      basicAttack?.kind !== 'eye-laser' || basicAttack.cooldownMs !== 3000) {
+  const laserAttack = boss.laserAttack;
+  if (boss.assets.run || boss.abilities.length || boss.basicAttack !== null ||
+      laserAttack?.cooldownMs !== 3000 || laserAttack.range !== 1500 ||
+      laserAttack.projectileSpeed !== 2800 || laserAttack.maxFlightMs !== 1800) {
     throw new Error(label + ' deve permanecer estacionário e usar somente o laser roxo a cada 3 segundos.');
   }
 }
