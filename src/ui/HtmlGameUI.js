@@ -111,6 +111,17 @@ export default class HtmlGameUI {
       button.addEventListener('click', event => {
         event.preventDefault();
         event.stopPropagation();
+        const itemId = this.potionSlots[index]?.itemId;
+        if (itemId) {
+          this.gameScene?.useItem?.(itemId);
+          this.refreshCombatControls();
+          return;
+        }
+        this.openPotionPicker(index);
+      });
+      button.addEventListener('contextmenu', event => {
+        event.preventDefault();
+        event.stopPropagation();
         this.openPotionPicker(index);
       });
       this.potionSlots.push({ button, image, quantity, itemId: null });
@@ -217,9 +228,9 @@ export default class HtmlGameUI {
       }
       entry.quantity.textContent = entry.itemId ? String(quantity) : '+';
       entry.button.setAttribute('aria-label', entry.itemId
-        ? item.name + ', quantidade ' + quantity + '. Toque para escolher outra poção.'
+        ? item.name + ', quantidade ' + quantity + '. Toque para usar; pressione e segure para trocar.'
         : 'Escolher poção para o espaço ' + (index + 1));
-      entry.button.title = entry.itemId ? item.name + ' (' + quantity + ')' : 'Adicionar poção';
+      entry.button.title = entry.itemId ? item.name + ' (' + quantity + ') — toque para usar, segure para trocar' : 'Adicionar poção';
     });
     const cooldown = game.combatResolver?.getPlayerAttackCooldown?.(now) || { remainingMs: 0, durationMs: 0, progress: 1, ready: true };
     const remaining = cooldown.remainingMs || 0;
@@ -302,9 +313,9 @@ export default class HtmlGameUI {
       const skillSize = Math.max(44, Math.min(52, this.scene.scale.width * 0.12));
       const autoAttackSize = height <= 620 ? 48 : 56;
       const gap = height <= 620 ? 4 : 6;
-      const controlsHeight = 3 * skillSize + autoAttackSize + 4 * gap;
+      const controlsHeight = 3 * skillSize + 44 + autoAttackSize + 5 * gap;
       const top = height - Math.max(12, 12) - controlsHeight;
-      if (x >= 8 && x <= 8 + skillSize + 4 && y >= top - 4 && y <= height - 12) return true;
+      if (x >= 8 && x <= 8 + Math.max(skillSize + 4, 96) && y >= top - 4 && y <= height - 12) return true;
     }
     if (!this.portraitButton || this.portraitButton.hidden || !this.scene) return false;
     const width = this.scene.scale.width;
