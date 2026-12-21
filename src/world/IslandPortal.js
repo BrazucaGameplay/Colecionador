@@ -59,39 +59,38 @@ export function createIslandPortal(scene, config) {
   const markerY = -labelOffset;
   const marker = scene.add.container(0, 0)
     .setScale(Number(definition.portalMarkerScale) > 0 ? Number(definition.portalMarkerScale) : 1);
-  const glow = scene.add.circle(0, markerY - 52, 24, 0x54d9ff, 0.18)
-    .setStrokeStyle(3, 0x9cecff, 0.95);
-  const core = scene.add.circle(0, markerY - 52, 9, 0x9cecff, 0.95);
+  const glow = scene.add.circle(0, markerY - 58, 28, 0xf4c76a, 0.2)
+    .setStrokeStyle(4, 0xffe0a0, 0.95);
   const titleText = scene.add.text(0, markerY, title, {
     fontFamily: 'Almendra, Georgia, serif',
-    fontSize: '22px',
+    fontSize: '32px',
     fontStyle: 'bold',
     color: '#ffe8a6',
     stroke: '#281307',
-    strokeThickness: 5,
-    backgroundColor: 'rgba(20, 12, 28, 0.88)',
-    padding: { x: 12, y: 7 },
+    strokeThickness: 7,
+    backgroundColor: 'rgba(20, 12, 28, 0.9)',
+    padding: { x: 16, y: 8 },
     align: 'center'
   }).setOrigin(0.5);
-  const actionText = scene.add.text(0, markerY + 39, 'TOQUE PARA VIAJAR', {
+  const actionText = scene.add.text(0, markerY + 48, 'TOQUE PARA VIAJAR', {
     fontFamily: 'Cormorant Garamond, Georgia, serif',
-    fontSize: '18px',
+    fontSize: '21px',
     fontStyle: 'bold',
     color: '#ffffff',
-    stroke: '#10202d',
-    strokeThickness: 5,
-    backgroundColor: 'rgba(12, 35, 54, 0.9)',
-    padding: { x: 11, y: 6 },
+    stroke: '#21150d',
+    strokeThickness: 6,
+    backgroundColor: 'rgba(38, 24, 12, 0.92)',
+    padding: { x: 14, y: 7 },
     align: 'center'
   }).setOrigin(0.5);
 
-  marker.add([glow, core, titleText, actionText]);
+  marker.add([glow, titleText, actionText]);
   container.add(marker);
   scene.tweens.add({
-    targets: [glow, core],
-    alpha: { from: 0.58, to: 1 },
+    targets: glow,
+    alpha: { from: 0.5, to: 1 },
     scale: { from: 0.86, to: 1.18 },
-    duration: 850,
+    duration: 900,
     yoyo: true,
     repeat: -1,
     ease: 'Sine.easeInOut'

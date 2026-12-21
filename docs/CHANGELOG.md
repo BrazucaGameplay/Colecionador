@@ -1,3 +1,7 @@
+## 2.41.83 — padronizar indicador visual do portal
+
+- Aplicado ao indicador do portal o círculo dourado pulsante e a tipografia/organização visual usada no indicador da loja, mantendo a instrução de viagem.
+
 ## 2.41.82 — indicador da loja na Base
 
 - Adicionado indicador visual “LOJA / TOQUE PARA ABRIR” acima da construção, seguindo o padrão das demais construções da Base.

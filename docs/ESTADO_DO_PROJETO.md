@@ -1,3 +1,7 @@
+## 2.41.83 — padronizar indicador visual do portal
+
+- O indicador do portal passa a usar o mesmo padrão visual dourado da loja e das demais construções da Base, preservando os textos “PORTAL” e “TOQUE PARA VIAJAR”.
+
 ## 2.41.82 — indicador da loja na Base
 
 - Adicionado à construção da loja o mesmo padrão de indicador usado nas demais construções da Base: título, instrução de toque e brilho pulsante.
