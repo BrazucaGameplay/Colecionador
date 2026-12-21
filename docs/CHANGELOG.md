@@ -1,3 +1,10 @@
+## 2.41.115 — integrar a carta do Goblin Xamã ao Bestiário
+
+- Vinculada a carta WebP existente do Goblin Xamã à definição da espécie e adicionada sua descrição enciclopédica.
+- Atualizado o teste do catálogo para conferir a nova entrada, a descrição e o caminho da carta.
+- Preservados atributos, combate, surgimento e recompensas.
+- Versão PATCH: 2.41.114 → 2.41.115.
+
 ## 2.41.114 — reposicionar o Guardião da Floresta
 
 - Movido o ponto de surgimento do Guardião da Floresta para a clareira sudoeste do Bosque do Guardião, no lado oposto à entrada da ilha.

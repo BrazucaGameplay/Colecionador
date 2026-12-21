@@ -1,3 +1,10 @@
+## 2.41.115 — integrar a carta do Goblin Xamã ao Bestiário
+
+- Cadastrada a carta existente `assets/cards/monsters/globin-xama/globin_xama.webp` na definição do Goblin Xamã.
+- Adicionada descrição enciclopédica objetiva, refletindo os rituais e o ataque à distância com energia roxa já implementados.
+- O catálogo de monstros do Bestiário passa a incluir o Goblin Xamã sem alterar atributos, combate, surgimento ou recompensas.
+- Versão PATCH: 2.41.114 → 2.41.115.
+
 ## 2.41.114 — reposicionar o Guardião da Floresta
 
 - O Guardião da Floresta passa da clareira nordeste para a clareira sudoeste do Bosque do Guardião, no lado oposto à entrada da ilha.

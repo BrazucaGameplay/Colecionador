@@ -212,6 +212,10 @@ export const MONSTER_DEFINITIONS = Object.freeze({
       healthRegen: 0.25, energyRegen: 0.4, tenacity: 0
     }),
     experience: 350, drops: getMonsterDropTable('goblin-xama'),
+    bestiary: Object.freeze({
+      description: 'Um goblin conjurador que realiza rituais e ataca à distância com esferas de energia roxa.',
+      cardAsset: 'assets/cards/monsters/globin-xama/globin_xama.webp'
+    }),
     collision: Object.freeze({ radius: 22 }), attackRangeMeters: 10, deathDurationMs: 1000,
     visual: Object.freeze({
       enabled: true, scale: 1.75, shadowScale: 1.7, originX: 0.5, originY: 0.92,
