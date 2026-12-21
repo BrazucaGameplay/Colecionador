@@ -3,6 +3,7 @@ import PanelNavigationHistory from './PanelNavigationHistory.js';
 import { getPanelDefinition } from './core/PanelRegistry.js';
 import HtmlPanel from './HtmlPanel.js';
 import { createElement as element, getAssetUrl as asset } from './dom.js';
+import { ITEM_CATALOG } from '../data/items/catalog.js';
 
 const HUD_PORTRAIT_DROP = 10;
 
@@ -94,6 +95,32 @@ export default class HtmlGameUI {
       this.skillButtons.push(entry);
       this.combatControls.append(container);
     }
+    this.potionSlots = [];
+    this.potionRow = element('div', 'html-game-ui__potion-row');
+    this.potionRow.setAttribute('aria-label', 'Poções rápidas');
+    for (let index = 0; index < 2; index += 1) {
+      const button = element('button', 'html-game-ui__potion-button html-game-ui__potion-button--empty');
+      button.type = 'button';
+      const image = element('img', 'html-game-ui__potion-icon');
+      image.alt = '';
+      image.draggable = false;
+      const quantity = element('span', 'html-game-ui__potion-quantity');
+      button.append(image, quantity);
+      button.setAttribute('aria-label', 'Escolher poção para o espaço ' + (index + 1));
+      button.addEventListener('pointerdown', event => event.stopPropagation());
+      button.addEventListener('click', event => {
+        event.preventDefault();
+        event.stopPropagation();
+        this.openPotionPicker(index);
+      });
+      this.potionSlots.push({ button, image, quantity, itemId: null });
+      this.potionRow.append(button);
+    }
+    this.potionPicker = element('div', 'html-game-ui__potion-picker');
+    this.potionPicker.hidden = true;
+    this.potionPicker.setAttribute('aria-label', 'Escolher poção');
+    this.combatControls.append(this.potionRow, this.potionPicker);
+
     this.autoAttackStatus = element('div', 'html-game-ui__auto-attack');
     this.autoAttackStatus.setAttribute('role', 'img');
     this.autoAttackStatus.setAttribute('aria-label', 'Autoataque pronto');
@@ -175,6 +202,25 @@ export default class HtmlGameUI {
         : 'Espaço de habilidade ' + (index + 1) + ' vazio');
       button.title = slot ? slot.name : 'Espaço vazio';
     });
+    const quickSlots = game.getQuickPotionSlots?.() || [null, null];
+    this.potionSlots.forEach((entry, index) => {
+      const itemId = quickSlots[index] || null;
+      const item = itemId ? ITEM_CATALOG[itemId] : null;
+      const quantity = itemId ? game.itemInventory?.getQuantity(itemId) || 0 : 0;
+      entry.itemId = item && quantity > 0 ? itemId : null;
+      entry.button.classList.toggle('html-game-ui__potion-button--empty', !entry.itemId);
+      if (entry.itemId && item.iconAsset) {
+        const icon = asset(item.iconAsset);
+        if (entry.image.getAttribute('src') !== icon) entry.image.src = icon;
+      } else {
+        entry.image.removeAttribute('src');
+      }
+      entry.quantity.textContent = entry.itemId ? String(quantity) : '+';
+      entry.button.setAttribute('aria-label', entry.itemId
+        ? item.name + ', quantidade ' + quantity + '. Toque para escolher outra poção.'
+        : 'Escolher poção para o espaço ' + (index + 1));
+      entry.button.title = entry.itemId ? item.name + ' (' + quantity + ')' : 'Adicionar poção';
+    });
     const cooldown = game.combatResolver?.getPlayerAttackCooldown?.(now) || { remainingMs: 0, durationMs: 0, progress: 1, ready: true };
     const remaining = cooldown.remainingMs || 0;
     const progress = Math.max(0, Math.min(1, cooldown.progress ?? 1));
@@ -182,6 +228,56 @@ export default class HtmlGameUI {
     this.autoAttackStatus.setAttribute('aria-label', remaining > 0
       ? 'Autoataque em recarga por ' + (remaining / 1000).toFixed(1) + ' segundos'
       : 'Autoataque pronto');
+  }
+
+  openPotionPicker(slotIndex) {
+    if (!this.potionPicker || !this.gameScene) return;
+    this.potionPicker.replaceChildren();
+    const heading = element('div', 'html-game-ui__potion-picker-title', 'ESCOLHER POÇÃO');
+    this.potionPicker.append(heading);
+    const available = Object.values(ITEM_CATALOG).filter(item =>
+      (item.healthRestore > 0 || item.energyRestore > 0) &&
+      (this.gameScene.itemInventory?.getQuantity(item.id) || 0) > 0
+    );
+    for (const item of available) {
+      const option = element('button', 'html-game-ui__potion-option');
+      option.type = 'button';
+      const icon = element('img', 'html-game-ui__potion-option-icon');
+      icon.src = asset(item.iconAsset);
+      icon.alt = '';
+      icon.draggable = false;
+      const label = element('span', 'html-game-ui__potion-option-label', item.name);
+      const count = element('span', 'html-game-ui__potion-option-count', '×' + this.gameScene.itemInventory.getQuantity(item.id));
+      option.append(icon, label, count);
+      option.addEventListener('pointerdown', event => event.stopPropagation());
+      option.addEventListener('click', event => {
+        event.preventDefault();
+        event.stopPropagation();
+        this.gameScene.setQuickPotionSlot(slotIndex, item.id);
+        this.closePotionPicker();
+        this.refreshCombatControls();
+      });
+      this.potionPicker.append(option);
+    }
+    if (!available.length) this.potionPicker.append(element('p', 'html-game-ui__potion-picker-empty', 'Nenhuma poção disponível no inventário.'));
+    const clear = element('button', 'html-game-ui__potion-clear', 'REMOVER DO ESPAÇO');
+    clear.type = 'button';
+    clear.addEventListener('pointerdown', event => event.stopPropagation());
+    clear.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopPropagation();
+      this.gameScene.setQuickPotionSlot(slotIndex, null);
+      this.closePotionPicker();
+      this.refreshCombatControls();
+    });
+    this.potionPicker.append(clear);
+    this.potionPicker.hidden = false;
+  }
+
+  closePotionPicker() {
+    if (!this.potionPicker) return;
+    this.potionPicker.hidden = true;
+    this.potionPicker.replaceChildren();
   }
 
   toggleWaifuSkin(abilityId) {
@@ -247,6 +343,7 @@ export default class HtmlGameUI {
     this.activePanel = panel;
     // Painéis modais ocupam a tela inteira: ocultar as habilidades da HUD
     // evita que os ícones de combate apareçam sobre o perfil/menu.
+    this.closePotionPicker();
     this.combatControls.hidden = true;
     shade.append(panel.node);
     this.root.append(shade);
@@ -286,6 +383,9 @@ export default class HtmlGameUI {
     this.portraitImage = null;
     this.combatControls = null;
     this.skillButtons = null;
+    this.potionSlots = null;
+    this.potionPicker = null;
+    this.potionRow = null;
     this.autoAttackStatus = null;
     this.gameScene = null;
     this.onPanelVisibilityChange = null;

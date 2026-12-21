@@ -1,3 +1,9 @@
+## 2.41.73 — adicionar slots rápidos de poção à HUD
+
+- Adicionados dois espaços horizontais de poção junto aos controles de combate; cada espaço abre a seleção das poções que o jogador possui no inventário.
+- A escolha de cada espaço é independente e persistida no save; o jogador pode substituir ou remover a poção atribuída.
+- A HUD apresenta a arte e a quantidade disponível de cada poção atribuída.
+
 ## 2.41.72 — adicionar Poção de Energia à loja
 
 - Cadastrada a Poção de Energia com a arte existente `assets/items/energy-potion.webp`.

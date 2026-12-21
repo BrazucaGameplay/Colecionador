@@ -144,6 +144,13 @@ export default class Game extends Phaser.Scene {
 
     this.waifuIntimacy = new WaifuIntimacyManager({ store: this.waifuCollectionStore });
     this.itemInventory = new ItemInventoryManager({ items: this.savedProgress.inventoryItems, gold: this.savedProgress.inventoryGold, onChange: () => this.persistProgress() });
+    this.quickPotionSlots = Array.isArray(this.savedProgress.quickPotionSlots)
+      ? Array.from({ length: 2 }, (_, index) => {
+        const itemId = this.savedProgress.quickPotionSlots[index];
+        const item = getItemDefinition(itemId);
+        return item && (item.healthRestore > 0 || item.energyRestore > 0) ? itemId : null;
+      })
+      : [null, null];
     this.waifuGifts = new WaifuGiftManager({
       inventory: this.itemInventory,
       intimacy: this.waifuIntimacy,
@@ -643,6 +650,27 @@ export default class Game extends Phaser.Scene {
     return { changed: true, quantity: addition.quantity, totalCost, gold: this.itemInventory.getGold() };
   }
 
+  getQuickPotionSlots() {
+    return [...(this.quickPotionSlots || [null, null])];
+  }
+
+  setQuickPotionSlot(index, itemId) {
+    if (!Number.isInteger(index) || index < 0 || index > 1) return { changed: false, reason: 'invalid-slot' };
+    const item = itemId ? getItemDefinition(itemId) : null;
+    if (itemId && (!item || !(item.healthRestore > 0 || item.energyRestore > 0))) {
+      return { changed: false, reason: 'item-not-usable' };
+    }
+    if (itemId && (this.itemInventory?.getQuantity(itemId) || 0) < 1) {
+      return { changed: false, reason: 'insufficient-items' };
+    }
+    if (!Array.isArray(this.quickPotionSlots)) this.quickPotionSlots = [null, null];
+    if (this.quickPotionSlots[index] === (itemId || null)) return { changed: false, reason: 'unchanged' };
+    this.quickPotionSlots[index] = itemId || null;
+    this.persistProgress();
+    this.uiScene?.htmlUI?.refresh?.();
+    return { changed: true, slots: this.getQuickPotionSlots() };
+  }
+
   useItem(itemId) {
     const item = getItemDefinition(itemId);
     const player = this.player;
@@ -690,6 +718,7 @@ export default class Game extends Phaser.Scene {
       waifuHouseSlots: this.waifuHouse?.toSaveData() || Array(12).fill(null),
       inventoryItems: this.itemInventory?.toSaveData() || {},
       inventoryGold: this.itemInventory?.getGold() || 0,
+      quickPotionSlots: this.getQuickPotionSlots(),
       statueOffering: this.statueOffering || { offeredCount: 0 },
       activeWaifuSkinIds: this.waifuAbilities?.getActiveSkinIds() || [],
       currentIslandId: this.activeIslandId || 'island-01', islandPositions,
