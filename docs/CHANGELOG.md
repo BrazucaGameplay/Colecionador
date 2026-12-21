@@ -1,3 +1,9 @@
+## 2.41.54 — usar imagens dos planetas no teletransporte
+
+- Substituídas as opções em cartões do painel de teletransporte por imagens panorâmicas clicáveis, sem retângulos ou descrições individuais.
+- Mantidos a ordem dos destinos, a navegação e o retorno obrigatório à Ilha-Base.
+- Validação de existência e dimensões 624 × 156 adicionada para os sete ícones.
+
 ## 2.41.53 — centralizar viagens entre planetas na Ilha-Base
 
 - Ilha-Base funciona como planeta central e único ponto de partida para os demais planetas.

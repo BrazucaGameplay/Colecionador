@@ -6,6 +6,16 @@ import { getIslandCatalog, getIslandDefinition } from '../src/world/islands/Isla
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const publicRoot = resolve(projectRoot, 'public');
 
+const ISLAND_TELEPORT_ICONS = Object.freeze({
+  'island-07': 'assets/ui/ícones_planetas/ilha-base-card-%3Fx156.webp',
+  'island-01': 'assets/ui/ícones_planetas/floresta-dos-novatos-624x156.webp',
+  'island-02': 'assets/ui/ícones_planetas/cordilheira-nefasta-624x156.webp',
+  'island-03': 'assets/ui/ícones_planetas/pantano-do-vigia-624x156.webp',
+  'island-04': 'assets/ui/ícones_planetas/ilha-glacial-boss-624x156.webp',
+  'island-05': 'assets/ui/ícones_planetas/masmorra-glacial-tharion-624x156-1.webp',
+  'island-06': 'assets/ui/ícones_planetas/ilha-do-bosque-guardiao-624x156.webp'
+});
+
 function readPngInfo(buffer, label) {
   const signature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
   if (buffer.length < 24 || !buffer.subarray(0, 8).equals(signature)) throw new Error('Asset não é um PNG válido: ' + label);
@@ -52,6 +62,13 @@ async function requireAsset(asset, islandId, label) {
 }
 
 for (const entry of getIslandCatalog().filter(item => item.available)) {
+  const iconPath = ISLAND_TELEPORT_ICONS[entry.id];
+  if (!iconPath) throw new Error('Ícone de teletransporte não registrado: ' + entry.id);
+  const iconAbsolutePath = await requireAsset({ path: iconPath }, entry.id, 'ícone do teletransporte');
+  const iconInfo = readWebpInfo(await readFile(iconAbsolutePath), 'public/' + iconPath);
+  if (iconInfo.width !== 624 || iconInfo.height !== 156) {
+    throw new Error('Ícone do teletransporte deve medir 624 × 156: ' + iconPath);
+  }
   const config = getIslandDefinition(entry.id);
   if (!config) throw new Error('Ilha disponível sem configuração: ' + entry.id);
   const terrainPath = await requireAsset(config.assets?.terrain, entry.id, 'terreno');

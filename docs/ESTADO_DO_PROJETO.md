@@ -1,3 +1,9 @@
+## 2.41.54 — usar imagens dos planetas no teletransporte
+
+- As opções do painel de teletransporte exibem somente os ícones panorâmicos correspondentes aos sete destinos, sem cartões, retângulos ou descrições individuais.
+- A seleção e o bloqueio do destino atual permanecem funcionais; fora da Ilha-Base, o painel continua mostrando somente o ícone de retorno à base.
+- O validador de assets confere a existência e as dimensões 624 × 156 dos sete ícones.
+
 ## 2.41.53 — centralizar viagens entre planetas na Ilha-Base
 
 - Ilha-Base definida como planeta central: somente a partir dela o jogador pode escolher e viajar para outros planetas.

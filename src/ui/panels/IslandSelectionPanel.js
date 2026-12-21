@@ -1,5 +1,15 @@
 import { getIslandCatalog } from '../../world/islands/IslandCatalog.js';
-import { createElement as element } from '../dom.js';
+import { createElement as element, getAssetUrl as asset } from '../dom.js';
+
+const ISLAND_ICON_PATHS = Object.freeze({
+  'island-07': 'assets/ui/ícones_planetas/ilha-base-card-%3Fx156.webp',
+  'island-01': 'assets/ui/ícones_planetas/floresta-dos-novatos-624x156.webp',
+  'island-02': 'assets/ui/ícones_planetas/cordilheira-nefasta-624x156.webp',
+  'island-03': 'assets/ui/ícones_planetas/pantano-do-vigia-624x156.webp',
+  'island-04': 'assets/ui/ícones_planetas/ilha-glacial-boss-624x156.webp',
+  'island-05': 'assets/ui/ícones_planetas/masmorra-glacial-tharion-624x156-1.webp',
+  'island-06': 'assets/ui/ícones_planetas/ilha-do-bosque-guardiao-624x156.webp'
+});
 
 export default class IslandSelectionPanel {
   constructor(game, host, { onSelect = () => {} } = {}) {
@@ -20,14 +30,22 @@ export default class IslandSelectionPanel {
       ? catalog
       : catalog.filter(island => island.id === 'island-07');
     for (const island of destinations) {
+      const iconPath = ISLAND_ICON_PATHS[island.id];
+      if (!iconPath) continue;
       const current = island.id === this.game?.activeIslandId, locked = !island.available;
       const button = element('button', 'html-game-ui__island-entry' + (locked ? ' is-locked' : '') + (current ? ' is-current' : ''));
-      button.type = 'button'; button.disabled = locked || current;
+      button.type = 'button';
+      button.disabled = locked || current;
       button.setAttribute('aria-disabled', String(locked || current));
-      const number = element('span', 'html-game-ui__island-number', island.placeholder ? '···' : String(island.order).padStart(2, '0'));
-      const details = element('span', 'html-game-ui__island-details');
-      details.append(element('strong', 'html-game-ui__island-name', island.name), element('span', 'html-game-ui__island-description', island.description));
-      button.append(number, details, element('span', 'html-game-ui__island-status', current ? 'VOCÊ ESTÁ AQUI' : locked ? 'INDISPONÍVEL' : 'DISPONÍVEL'));
+      button.setAttribute('aria-label', island.name + (current ? ', você está aqui' : locked ? ', indisponível' : ', disponível'));
+      const image = element('img', 'html-game-ui__island-icon');
+      image.src = asset(iconPath);
+      image.alt = '';
+      image.draggable = false;
+      image.loading = 'lazy';
+      image.decoding = 'async';
+      image.setAttribute('aria-hidden', 'true');
+      button.append(image);
       if (!locked && !current) button.addEventListener('click', () => this.onSelect(island.id));
       this.list.append(button);
     }
