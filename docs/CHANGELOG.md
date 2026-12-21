@@ -1,3 +1,11 @@
+## 2.41.104 — tornar a defesa sensível à força do golpe
+
+- A mitigação passa a considerar a Defesa efetiva após penetração em relação ao dano bruto recebido: Defesa ÷ (Defesa + dano).
+- Mantido o limite de 75% de mitigação e o dano mínimo de 1; golpes menores são mitigados proporcionalmente melhor que golpes fortes.
+- A mesma regra é compartilhada por jogador e monstros, sem alterar atributos, saves, valores-base de ataque/defesa ou a progressão.
+- Adicionados testes automatizados específicos para curva, penetração, limite e entradas inválidas; não executados nesta tarefa.
+- Versão PATCH: 2.41.103 → 2.41.104.
+
 ## 2.41.98 — adicionar Goblin Xamã ao Pântano dos Olhos
 
 - Adicionada a espécie Goblin Xamã com atributos próprios, experiência e tabela de drop independente, além de uma zona de surgimento exclusiva no Pântano.
