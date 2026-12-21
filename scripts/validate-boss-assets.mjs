@@ -95,8 +95,10 @@ async function validateStationaryBossAssets(boss, label) {
   if (combat.width !== 128 || combat.height !== 128 || boss.animation.states.combat.kind !== 'static-image') {
     throw new Error('Combate do ' + label + ' deve ser uma imagem estática 128 × 128.');
   }
-  if (boss.assets.run || boss.abilities.length || boss.basicAttack) {
-    throw new Error(label + ' não deve manter movimento ou habilidades antigas cadastradas.');
+  const basicAttack = boss.basicAttack;
+  if (boss.assets.run || boss.abilities.length ||
+      basicAttack?.kind !== 'eye-laser' || basicAttack.cooldownMs !== 3000) {
+    throw new Error(label + ' deve permanecer estacionário e usar somente o laser roxo a cada 3 segundos.');
   }
 }
 await validateStationaryBossAssets(VIGIA_DO_PANTANO_BOSS, 'Vigia do Pântano');
