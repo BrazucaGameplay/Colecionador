@@ -102,6 +102,13 @@ export function buildActiveAbilityDescription(ability) {
     }
   }
 
+  if (ability.basicAttackModifier) {
+    const modifier = ability.basicAttackModifier;
+    parts.push('Duração: ' + seconds(modifier.durationMs) + ' s');
+    parts.push('Alcance adicional: +' + number(modifier.rangeBonusMeters) + ' m');
+    parts.push('Onda de energia: ' + number((modifier.damageRatio || 0) * 100) +
+      '% do ataque em área de ' + number(modifier.areaRadiusMeters) + ' m');
+  }
   if (scalesWithSkillPower) parts.push('Escala com Poder da Habilidade');
   if (projectile && Number.isFinite(projectile.speed)) parts.push('Velocidade do projétil: ' + number(projectile.speed));
   if (Number.isFinite(ability.cooldownMs) && ability.cooldownMs > 0) parts.push('Recarga: ' + seconds(ability.cooldownMs) + ' s');

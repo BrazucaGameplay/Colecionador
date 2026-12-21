@@ -133,6 +133,20 @@ export default class AbilityRuntime {
     return scaled;
   }
 
+  getPlayerAttackModifier(now = 0) {
+    if (this.destroyed || !this.services.caster?.alive) return null;
+    for (const card of this.equipment.getEquipped()) {
+      const modifier = this.getDefinition(card.waifuId)?.activeAbility?.basicAttackModifier;
+      if (!modifier?.statusId || !this.services.status?.has(this.services.caster, modifier.statusId)) continue;
+      return {
+        rangeBonusMeters: Math.max(0, Number(modifier.rangeBonusMeters) || 0),
+        areaRadiusMeters: Math.max(0, Number(modifier.areaRadiusMeters) || 0),
+        damageRatio: Math.max(0, Number(modifier.damageRatio) || 0)
+      };
+    }
+    return null;
+  }
+
   getActiveAbilitySlots(now = 0) {
     if (this.destroyed || !this.equipment) return [null, null, null];
     const cards = this.equipment.getEquippedSlots().slice(0, 3).concat([null, null, null]).slice(0, 3);

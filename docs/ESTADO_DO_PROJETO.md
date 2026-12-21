@@ -1,3 +1,10 @@
+## 2.41.119 — adicionar Globina Xamã
+
+- Cadastrada Globina Xamã como waifu Incomum, usando a carta final existente e drop exclusivo de 20% no Goblin Xamã, com a distribuição de qualidade padrão.
+- Adicionadas as passivas Ataque +50 e Penetração +20.
+- Implementada a Onda Xamânica: por 5 segundos, ataques básicos ganham 4 metros de alcance e causam uma onda adicional em área de 1,5 metro, com dano equivalente a 75% do ataque. Recarga de 10 segundos e sem custo de energia.
+- Versão PATCH: 2.41.118 → 2.41.119.
+
 ## 2.41.116 — corrigir o caminho da carta do Goblin Xamã
 
 - Corrigido o caminho da carta no Bestiário para o arquivo existente `assets/cards/monsters/globin-xama/globin_xama_630x945.webp`.

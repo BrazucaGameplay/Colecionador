@@ -132,6 +132,30 @@ export const WAIFU_CATALOG = Object.freeze([
   }),
 
   Object.freeze({
+    id: 'globina-xama', name: 'Globina Xamã', displaySpeciesName: 'Globina Xamã', rarity: 'Incomum',
+    cardAsset: 'assets/cards/waifus/globina_xama_630x945_sem_nome.webp',
+    activeAbility: createActiveAbility({
+      id: 'globina-xama-onda-xamanica', name: 'Onda Xamânica',
+      kind: 'basic-attack-enhancement', cooldownMs: 10000,
+      cost: Object.freeze({ energy: 0 }),
+      targeting: Object.freeze({ type: 'self' }),
+      basicAttackModifier: Object.freeze({
+        statusId: 'globina-xama-onda-ativa', durationMs: 5000,
+        rangeBonusMeters: 4, areaRadiusMeters: 1.5, damageRatio: 0.75
+      }),
+      effects: Object.freeze([Object.freeze({
+        type: 'apply-status', target: 'self', status: 'globina-xama-onda-ativa',
+        durationMs: 5000, descriptionLabel: 'Onda Xamânica'
+      })])
+    }),
+    passiveAbilities: Object.freeze([
+      Object.freeze({ id: 'globina-xama-poder-ritual', name: 'Poder Ritual',
+        effect: Object.freeze({ stat: 'attack', mode: 'flat', value: 50 }) }),
+      Object.freeze({ id: 'globina-xama-penetracao-arcana', name: 'Penetração Arcana',
+        effect: Object.freeze({ stat: 'penetration', mode: 'flat', value: 20 }) })
+    ])
+  }),
+  Object.freeze({
     id: 'yuki',
     name: 'Yuki',
     displaySpeciesName: 'Yuki',

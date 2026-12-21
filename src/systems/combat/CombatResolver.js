@@ -1,8 +1,9 @@
 import { PLAYER_ATTACK_RANGE_WORLD_UNITS, WORLD_UNITS_PER_METER } from '../../core/config/index.js';
 
 export default class CombatResolver {
-  constructor({ player, getTargets, getAttackers, onPlayerAttack = () => {}, onPlayerAbility = () => false, eventPipeline = null, attackRange = PLAYER_ATTACK_RANGE_WORLD_UNITS } = {}) {
-    this.player = player; this.getTargets = getTargets; this.getAttackers = getAttackers; this.onPlayerAttack = onPlayerAttack; this.onPlayerAbility = onPlayerAbility; this.eventPipeline = eventPipeline;
+  constructor({ player, getTargets, getAttackers, onPlayerAttack = () => {}, onPlayerAbility = () => false, getPlayerAttackModifier = () => null, eventPipeline = null, attackRange = PLAYER_ATTACK_RANGE_WORLD_UNITS } = {}) {
+    this.player = player; this.getTargets = getTargets; this.getAttackers = getAttackers; this.onPlayerAttack = onPlayerAttack; this.onPlayerAbility = onPlayerAbility; this.getPlayerAttackModifier = getPlayerAttackModifier; this.eventPipeline = eventPipeline;
+    this.attackRange = attackRange;
     this.attackRangeSquared = attackRange * attackRange; this.nextPlayerAttackAt = 0; this.lastPlayerAttackInterval = 0; this.destroyed = false;
   }
   update(now) {
@@ -16,12 +17,15 @@ export default class CombatResolver {
       const abilityUsed = this.onPlayerAbility(target, now) === true;
       if (abilityUsed) this.player.markCombat(now);
       const dx = target.x - this.player.x, dy = target.y - this.player.y;
-      if (!abilityUsed && dx * dx + dy * dy <= this.attackRangeSquared && now >= this.nextPlayerAttackAt) {
+      const attackModifier = this.getPlayerAttackModifier?.(now) || null;
+      const effectiveRange = this.attackRange +
+        Math.max(0, Number(attackModifier?.rangeBonusMeters) || 0) * WORLD_UNITS_PER_METER;
+      if (!abilityUsed && dx * dx + dy * dy <= effectiveRange * effectiveRange && now >= this.nextPlayerAttackAt) {
         const aps = Math.max(0.1, Number(this.player.stats?.attackSpeed) || 1);
         const interval = 1000 / aps; this.lastPlayerAttackInterval = interval; this.nextPlayerAttackAt = now + interval;
         this.player.markCombat(now);
         const damage = Math.max(1, Number(this.player.stats?.attack) || 1);
-        this.onPlayerAttack(target, damage, now, this.player.stats?.penetration || 0, interval);
+        this.onPlayerAttack(target, damage, now, this.player.stats?.penetration || 0, interval, attackModifier);
       }
     }
     for (const entry of this.getAttackers?.() || []) {
@@ -66,5 +70,5 @@ export default class CombatResolver {
     return { remainingMs, durationMs, progress: durationMs > 0 ? 1 - remainingMs / durationMs : 1, ready: remainingMs <= 0 };
   }
   setTarget(id) { this.targetId = id; }
-  destroy() { this.destroyed = true; this.player = null; this.getTargets = null; this.getAttackers = null; this.onPlayerAttack = null; this.onPlayerAbility = null; this.eventPipeline = null; }
+  destroy() { this.destroyed = true; this.player = null; this.getTargets = null; this.getAttackers = null; this.onPlayerAttack = null; this.onPlayerAbility = null; this.getPlayerAttackModifier = null; this.eventPipeline = null; }
 }

@@ -22,6 +22,7 @@ import { getWaifuDefinition } from '../../data/waifus/catalog.js';
 import MonsterAIController from '../../systems/monsters/MonsterAIController.js';
 import BossAbilitySystem from '../../systems/bosses/BossAbilitySystem.js';
 import ActorRendererSync from '../../systems/gameplay/ActorRendererSync.js';
+import { WORLD_UNITS_PER_METER } from '../config/index.js';
 
 /** Monta e encerra a simulação de gameplay e seus adaptadores de cena. */
 export default class GameSystemsBootstrap {
@@ -281,21 +282,38 @@ export default class GameSystemsBootstrap {
       getTargets: () => collectTargets(),
       getAttackers: () => collectAttackers(),
       eventPipeline: scene.combatEventPipeline,
+      getPlayerAttackModifier: now => scene.abilityRuntime?.getPlayerAttackModifier?.(now) || null,
       onPlayerAbility: (target, now) => {
         const result = scene.abilityRuntime?.activateNextReadyAbility?.(target, now);
         if (!result?.changed) return false;
         characterRenderer.playAction('combat', { durationMs: 450 });
         return true;
       },
-      onPlayerAttack: (target, damage, now, penetration, interval) => {
+      onPlayerAttack: (target, damage, now, penetration, interval, attackModifier) => {
         characterRenderer.playAction('combat', { durationMs: interval });
         scene.audioManager?.playEffect('combat.sword');
-        if (target === northernGothicWarChieftainEncounter?.runtime?.entity) {
-          scene.combatEventPipeline.applyDamage({ source: player, target, amount: damage, penetration, now, damageType: 'physical', apply: value => ({ applied: target.applyDamage(value), dead: !target.alive }) });
-          return;
+        const applyBasicDamage = (victim, amount) => {
+          if (victim === northernGothicWarChieftainEncounter?.runtime?.entity) {
+            scene.combatEventPipeline.applyDamage({
+              source: player, target: victim, amount, penetration, now, damageType: 'physical',
+              apply: value => ({ applied: victim.applyDamage(value), dead: !victim.alive })
+            });
+            return;
+          }
+          const manager = victim.isBoss ? bossManager : monsterManager;
+          manager?.damage(victim.id, amount, now, penetration);
+        };
+        applyBasicDamage(target, damage);
+        if (!attackModifier?.areaRadiusMeters || !attackModifier?.damageRatio) return;
+        const radius = attackModifier.areaRadiusMeters * WORLD_UNITS_PER_METER;
+        const radiusSquared = radius * radius;
+        const waveDamage = Math.max(1, damage * attackModifier.damageRatio);
+        for (const victim of collectTargets()) {
+          if (!victim?.alive) continue;
+          const dx = victim.x - target.x, dy = victim.y - target.y;
+          if (dx * dx + dy * dy > radiusSquared) continue;
+          applyBasicDamage(victim, waveDamage);
         }
-        const manager = target.isBoss ? bossManager : monsterManager;
-        manager?.damage(target.id, damage, now, penetration);
       }
     });
     scene.monsterAI = new MonsterAIController({
