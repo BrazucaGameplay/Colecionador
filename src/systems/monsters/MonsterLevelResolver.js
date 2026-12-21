@@ -1,6 +1,6 @@
 import { getMonsterExperienceMultiplier } from '../progression/ExperienceCurve.js';
 
-const SCALING_STATS = new Set(['attack', 'defense', 'penetration', 'maxHealth']);
+const SCALING_STATS = new Set(['attack', 'defense', 'maxHealth']);
 const toLevel = (value, fallback = 1) => {
   const parsed = Number(value);
   return Number.isFinite(parsed) ? Math.max(1, Math.floor(parsed)) : fallback;

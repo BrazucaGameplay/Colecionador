@@ -1,3 +1,10 @@
+## 2.41.109 — isolar completamente o escalonamento de Tharion
+
+- Removida a dependência de Tharion do resolvedor compartilhado; seu encontro próprio calcula a faixa de nível e escala ataque, defesa, penetração e vida máxima em 5% por nível.
+- Restaurado o conjunto de atributos escalonados pelo resolvedor compartilhado, sem penetração. Outros Bosses e monstros não recebem a alteração específica de Tharion.
+- Mantidos os atributos-base, habilidades, multiplicadores e rotação de Tharion.
+- Versão PATCH: 2.41.108 → 2.41.109.
+
 ## 2.41.108 — atualizar atributos e escalonamento de Tharion
 
 - Atualizados os atributos-base: ataque 175, vida máxima 5.000, defesa 50 e penetração 40.

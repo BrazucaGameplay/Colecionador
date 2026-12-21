@@ -1,5 +1,4 @@
 import { NorthernGothicWarChieftainRuntime } from '../../systems/bosses/northern-gothic-war-chieftain/NorthernGothicWarChieftainRuntime.js';
-import MonsterLevelResolver from '../../systems/monsters/MonsterLevelResolver.js';
 import { NORTHERN_GOTHIC_WAR_CHIEFTAIN } from '../../systems/bosses/northern-gothic-war-chieftain/definition.js';
 
 const ENGAGEMENT_RADIUS = 1500;
@@ -19,7 +18,6 @@ export default class NorthernGothicWarChieftainEncounter {
     this.player = player;
     this.navigation = navigation;
     this.runtime = null;
-    this.levelResolver = new MonsterLevelResolver();
     this.active = false;
     this.destroyed = false;
     this.nextPlayerAttackAt = 0;
@@ -52,14 +50,21 @@ export default class NorthernGothicWarChieftainEncounter {
     if (this.destroyed || this.runtime) return Promise.resolve(this);
     this.deathHandled = false;
     const scene = this.scene;
-    const resolved = this.levelResolver.resolve(
-      NORTHERN_GOTHIC_WAR_CHIEFTAIN,
-      { baseLevel: 40, minLevel: 40 },
-      this.player?.level || 1,
-      this.player?.baseStats || this.player?.stats || null
-    );
+    const playerLevel = Math.max(1, Math.floor(Number(this.player?.level) || 1));
+    const spawnMin = Math.max(40, playerLevel - 2);
+    const spawnMax = Math.max(spawnMin, playerLevel + 2);
+    const level = spawnMin + Math.floor(Math.random() * (spawnMax - spawnMin + 1));
+    const statMultiplier = 1 + Math.max(0, level - 1) * 0.05;
+    const stats = Object.freeze(Object.fromEntries(
+      Object.entries(NORTHERN_GOTHIC_WAR_CHIEFTAIN.stats).map(([key, value]) => [
+        key,
+        ['attack', 'defense', 'penetration', 'maxHealth'].includes(key)
+          ? Math.max(0, Math.round(value * statMultiplier * 100) / 100)
+          : value
+      ])
+    ));
     const runtime = new NorthernGothicWarChieftainRuntime(scene, {
-      x: this.spawn.x, y: this.spawn.y, level: resolved.level, stats: resolved.stats, scale: 3.3, depth: 0,
+      x: this.spawn.x, y: this.spawn.y, level, stats, scale: 3.3, depth: 0,
       selectTargets: ({ ability, boss }) => {
         if (ability.target === 'self' || !this.active || !this.player?.alive) return [];
         return Math.hypot(this.player.x - boss.x, this.player.y - boss.y) <= ABILITY_RANGE ? [this.player] : [];

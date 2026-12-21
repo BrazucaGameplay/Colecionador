@@ -28,7 +28,7 @@ O dano de cada habilidade ofensiva é calculado no momento da execução: `round
 
 ## Nível e escalonamento
 
-O encontro chama `MonsterLevelResolver` com nível-base 40 e nível mínimo 40. O nível do jogador centraliza a faixa aleatória de surgimento em até dois níveis abaixo ou acima: o limite inferior é `max(40, nível do jogador - 2)` e o superior é `max(limite inferior, nível do jogador + 2)`. Portanto, Tharion não recebe necessariamente o nível exato do jogador. O resolvedor aplica crescimento de 5% por nível acima do nível 1 aos atributos `attack`, `defense`, `penetration` e `maxHealth`; os demais atributos da definição permanecem sem esse escalonamento.
+O encontro próprio de Tharion calcula seu nível sem chamar MonsterLevelResolver ou qualquer resolvedor compartilhado. O nível do jogador centraliza a faixa aleatória de surgimento em até dois níveis abaixo ou acima, respeitando o piso 40. No próprio encontro, os atributos attack, defense, penetration e maxHealth recebem crescimento de 5% por nível acima do nível 1; os demais atributos permanecem sem escalonamento. Nenhum outro Boss ou monstro utiliza essa regra.
 
 ## Assets e API
 
