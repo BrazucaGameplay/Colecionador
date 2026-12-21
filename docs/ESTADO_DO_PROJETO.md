@@ -1,3 +1,11 @@
+## 2.41.127 — atualizar atributos-base do Gigante de Gelo Ancião
+
+- Ataque-base: 150.
+- Defesa-base: 100.
+- Penetração-base: 50.
+- Vida-base: 4.500.
+- Versão PATCH: 2.41.126 → 2.41.127.
+
 ## 2.41.126 — corrigir origem da onda e destacar explosão
 
 - A onda passa a partir da mão armada, calculada pela área visível do sprite e pela direção do ataque, em vez do ponto de apoio do jogador.
