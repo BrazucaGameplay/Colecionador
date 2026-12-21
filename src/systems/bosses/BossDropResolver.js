@@ -1,6 +1,7 @@
 import { getWaifuDropTable } from '../../data/waifus/drop-tables.js';
 import { getWaifuDefinition } from '../../data/waifus/catalog.js';
 import { isWaifuQuality } from '../../data/waifus/classification.js';
+import { getBossGoldReward } from '../../data/economy/gold-rewards.js';
 
 function randomUnit(random) {
   const value = Number(random());
@@ -43,7 +44,9 @@ export function rollBossDrops(bossId, { random = Math.random } = {}) {
       quality: resolveWeightedQuality(entry.qualityWeights, random)
     }));
   }
-  // Todo Boss derrotado concede um Colar de Diamantes, sem rolagem de chance.
+  // Todo Boss derrotado concede um Colar de Diamantes e sua recompensa fixa de Gold.
   results.push(Object.freeze({ kind: 'item', dropId: bossId + '-diamond-necklace', itemId: 'diamond-necklace', name: 'Colar de Diamantes' }));
+  const gold = getBossGoldReward(bossId);
+  if (gold > 0) results.push(Object.freeze({ kind: 'gold', dropId: bossId + '-gold', amount: gold }));
   return Object.freeze(results);
 }

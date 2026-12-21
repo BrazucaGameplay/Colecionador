@@ -1,4 +1,5 @@
 import { getMonsterDropTable } from '../../data/monsters/drop-tables.js';
+import { getMonsterGoldReward } from '../../data/economy/gold-rewards.js';
 import { isWaifuQuality } from '../../data/waifus/classification.js';
 import { getWaifuDefinition } from '../../data/waifus/catalog.js';
 
@@ -46,5 +47,7 @@ export function rollMonsterDrops(speciesId, { random = Math.random } = {}) {
       ...(entry.name ? { name: entry.name } : {})
     }));
   }
+  const gold = getMonsterGoldReward(speciesId);
+  if (gold > 0) results.push(Object.freeze({ kind: 'gold', dropId: speciesId + '-gold', amount: gold }));
   return Object.freeze(results);
 }

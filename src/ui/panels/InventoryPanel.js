@@ -7,6 +7,8 @@ export default class InventoryPanel {
 
   build() {
     this.inventoryList = element('div', 'html-game-ui__inventory-list');
+    this.inventoryGold = element('div', 'html-game-ui__inventory-gold');
+    this.inventoryGold.setAttribute('aria-label', 'Saldo de Gold');
     this.inventoryEmpty = element('div', 'html-game-ui__inventory-empty', 'Seu inventário está vazio.');
     this.inventoryItems = element('div', 'html-game-ui__inventory-items');
     this.inventoryDetails = element('section', 'html-game-ui__inventory-details');
@@ -14,13 +16,17 @@ export default class InventoryPanel {
     this.inventoryRows = new Map();
     this.inventoryDetailItemId = null;
     this.selectedInventoryItemId = null;
-    this.inventoryList.append(this.inventoryEmpty, this.inventoryItems);
+    this.inventoryList.append(this.inventoryGold, this.inventoryEmpty, this.inventoryItems);
     this.content.append(this.inventoryList);
     this.renderInventory();
   }
 
   renderInventory() {
     if (!this.inventoryList) return;
+    const gold = Math.max(0, Number(this.game?.itemInventory?.getGold?.()) || 0);
+    const goldText = 'GOLD ' + gold.toLocaleString('pt-BR');
+    if (this.inventoryGold.textContent !== goldText) this.inventoryGold.textContent = goldText;
+    this.inventoryGold.setAttribute('aria-label', 'Gold: ' + gold.toLocaleString('pt-BR'));
     const ownedItems = Object.values(ITEM_CATALOG)
       .map(item => ({ item, quantity: this.game?.itemInventory?.getQuantity(item.id) || 0 }))
       .filter(entry => entry.quantity > 0);
@@ -71,7 +77,7 @@ export default class InventoryPanel {
     }
 
     const selectedEntry = ownedItems.find(({ item }) => item.id === this.selectedInventoryItemId);
-    this.inventoryEmpty.hidden = ownedItems.length > 0;
+    this.inventoryEmpty.hidden = ownedItems.length > 0 || gold > 0;
     this.inventoryItems.hidden = ownedItems.length === 0;
     this.inventoryList.classList.toggle('is-detail', Boolean(selectedEntry));
     if (selectedEntry) {
@@ -101,6 +107,7 @@ export default class InventoryPanel {
   destroy() {
     this.inventoryRows?.clear();
     this.inventoryList?.remove();
+    this.inventoryGold = null;
     this.inventoryList = null;
     this.content = null;
     this.game = null;

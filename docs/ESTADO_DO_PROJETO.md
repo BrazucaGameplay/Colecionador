@@ -1,3 +1,11 @@
+## 2.41.69 — adicionar Gold como moeda do jogo
+
+- Adicionada uma única moeda persistente, Gold, acumulada automaticamente ao derrotar monstros e Bosses.
+- Recompensas fixas por espécie: Slime 5, Goblin 10, Orc 15, Lobo Invernal 25 e Gigante de Gelo 40 Gold.
+- Recompensas de Boss: Sentinela Caído 250, Vigia do Pântano 400, Guardião da Floresta 500, Gigante de Gelo Ancião 1.000 e Northern Gothic War Chieftain 1.500 Gold.
+- O saldo é salvo em inventoryGold, separado dos itens empilháveis, e exibido no topo do inventário.
+- Saves existentes começam com 0 Gold sem migração destrutiva; a estrutura atual de itens e presentes permanece preservada.
+
 ## 2.41.68 — reorganizar as opções do menu
 
 - Removida a opção Ilhas do menu.

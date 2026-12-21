@@ -16,12 +16,12 @@ test('cada espécie possui tabela própria e espécie sem cadastro não herda dr
 
 test('Slime tem 20% de chance de conceder a carta Slime', () => {
   const drop = rollMonsterDrops('slime', { random: sequence(0.199999, 0.999999) });
-  assert.equal(drop.length, 1);
+  assert.equal(drop.length, 2);
   assert.deepEqual(
     { waifuId: drop[0].waifuId, name: drop[0].name, quality: drop[0].quality },
     { waifuId: 'slime-maiden', name: 'Slime', quality: 'D' }
   );
-  assert.deepEqual(rollMonsterDrops('slime', { random: sequence(0.2) }), []);
+  assert.equal(rollMonsterDrops('slime', { random: sequence(0.2) }).some(entry => entry.kind === 'waifu-card'), false);
 });
 
 test('qualidades respeitam exatamente S 1%, A 2%, B 3%, C 4%, D 90%', () => {
@@ -41,13 +41,13 @@ test('qualidades respeitam exatamente S 1%, A 2%, B 3%, C 4%, D 90%', () => {
 test('Slime tem 30% de chance de conceder uma Rosa', () => {
   const [drop] = rollMonsterDrops('slime', { random: sequence(0.9, 0.299999) });
   assert.deepEqual(drop, { kind: 'item', dropId: 'slime-rose', itemId: 'rose', name: 'Rosa' });
-  assert.deepEqual(rollMonsterDrops('slime', { random: sequence(0.9, 0.3) }), []);
+  assert.equal(rollMonsterDrops('slime', { random: sequence(0.9, 0.3) }).some(entry => entry.itemId === 'rose'), false);
 });
 
 test('qualidade só é sorteada quando a carta cai', () => {
   let calls = 0;
   const random = () => { calls++; return 0.5; };
-  assert.deepEqual(rollMonsterDrops('slime', { random }), []);
+  assert.equal(rollMonsterDrops('slime', { random }).some(entry => entry.kind === 'waifu-card'), false);
   assert.equal(calls, 2);
 });
 
@@ -63,4 +63,14 @@ test('o drop carrega somente a qualidade variável, sem metadado de raridade', (
     assert.equal(Object.hasOwn(item, 'rarity'), false);
     assert.equal(item.quality, expected[index]);
   }
+});
+
+
+test('cada espécie concede Gold fixo e proporcional ao porte', () => {
+  const expected = { slime: 5, goblin: 10, orc: 15, 'lobo-invernal': 25, 'ice-golem': 40 };
+  for (const [speciesId, amount] of Object.entries(expected)) {
+    const gold = rollMonsterDrops(speciesId, { random: () => 0.999999 }).find(entry => entry.kind === 'gold');
+    assert.deepEqual(gold, { kind: 'gold', dropId: speciesId + '-gold', amount });
+  }
+  assert.equal(rollMonsterDrops('unknown-species').some(entry => entry.kind === 'gold'), false);
 });

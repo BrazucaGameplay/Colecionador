@@ -2,8 +2,9 @@ import { getItemDefinition } from '../../data/items/catalog.js';
 
 /** Inventário empilhável e persistente por ID de item. */
 export default class ItemInventoryManager {
-  constructor({ items = {}, onChange = () => {} } = {}) {
+  constructor({ items = {}, gold = 0, onChange = () => {} } = {}) {
     this.items = {};
+    this.gold = Math.min(Number.MAX_SAFE_INTEGER, Math.max(0, Math.floor(Number(gold) || 0)));
     this.onChange = onChange;
     for (const [itemId, quantity] of Object.entries(items || {})) {
       if (!getItemDefinition(itemId)) continue;
@@ -14,6 +15,17 @@ export default class ItemInventoryManager {
 
   getQuantity(itemId) {
     return this.items[itemId] || 0;
+  }
+
+  getGold() { return this.gold; }
+
+  addGold(amount = 1) {
+    const count = Number(amount);
+    if (!Number.isSafeInteger(count) || count < 1) return { changed: false, reason: 'invalid-quantity' };
+    if (!Number.isSafeInteger(this.gold + count)) return { changed: false, reason: 'quantity-overflow' };
+    this.gold += count;
+    this.onChange?.(this.toSaveData());
+    return { changed: true, quantity: this.gold };
   }
 
   add(itemId, quantity = 1) {
@@ -44,6 +56,7 @@ export default class ItemInventoryManager {
 
   destroy() {
     this.items = {};
+    this.gold = 0;
     this.onChange = null;
   }
 }

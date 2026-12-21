@@ -33,3 +33,15 @@ test('Rosa tem a descrição e o efeito de presente definidos', () => {
   assert.equal(rose.description, 'Dê de presente a uma waifu e ganhe 1 EXP de intimidade.');
   assert.equal(rose.giftExperience, 1);
 });
+
+
+test('Gold é acumulado, validado e restaurado separadamente dos itens', () => {
+  const manager = new ItemInventoryManager({ gold: 25 });
+  assert.equal(manager.getGold(), 25);
+  assert.deepEqual(manager.addGold(15), { changed: true, quantity: 40 });
+  assert.deepEqual(manager.addGold(0), { changed: false, reason: 'invalid-quantity' });
+  assert.deepEqual(manager.addGold(1.5), { changed: false, reason: 'invalid-quantity' });
+  const restored = new ItemInventoryManager({ items: manager.toSaveData(), gold: manager.getGold() });
+  assert.equal(restored.getGold(), 40);
+  assert.deepEqual(restored.toSaveData(), {});
+});

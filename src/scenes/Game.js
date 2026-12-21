@@ -143,7 +143,7 @@ export default class Game extends Phaser.Scene {
     });
 
     this.waifuIntimacy = new WaifuIntimacyManager({ store: this.waifuCollectionStore });
-    this.itemInventory = new ItemInventoryManager({ items: this.savedProgress.inventoryItems, onChange: () => this.persistProgress() });
+    this.itemInventory = new ItemInventoryManager({ items: this.savedProgress.inventoryItems, gold: this.savedProgress.inventoryGold, onChange: () => this.persistProgress() });
     this.waifuGifts = new WaifuGiftManager({
       inventory: this.itemInventory,
       intimacy: this.waifuIntimacy,
@@ -215,8 +215,11 @@ export default class Game extends Phaser.Scene {
         const drops = rollMonsterDrops(monster?.definition?.id);
         for (const drop of drops) {
           if (drop.kind === 'item') {
-            const added = this.itemInventory?.add(drop.itemId);
-            // O item é armazenado sem gerar aviso flutuante na tela.
+            this.itemInventory?.add(drop.itemId);
+            continue;
+          }
+          if (drop.kind === 'gold') {
+            this.itemInventory?.addGold(drop.amount);
             continue;
           }
           if (drop.kind !== 'waifu-card') continue;
@@ -251,6 +254,10 @@ export default class Game extends Phaser.Scene {
             this.itemInventory?.add(drop.itemId);
             continue;
           }
+          if (drop.kind === 'gold') {
+            this.itemInventory?.addGold(drop.amount);
+            continue;
+          }
           if (drop.kind !== 'waifu-card') continue;
           const acquisition = {
             waifuId: drop.waifuId,
@@ -277,6 +284,7 @@ export default class Game extends Phaser.Scene {
           this.score += 1;
           for (const drop of rollBossDrops(monster?.id)) {
             if (drop.kind === 'item') { this.itemInventory?.add(drop.itemId); continue; }
+            if (drop.kind === 'gold') { this.itemInventory?.addGold(drop.amount); continue; }
             if (drop.kind !== 'waifu-card') continue;
             const acquisition = {
               waifuId: drop.waifuId, name: drop.name, quality: drop.quality,
@@ -621,6 +629,7 @@ export default class Game extends Phaser.Scene {
       equippedWaifuIds: this.waifuEquipment?.toSaveData() || [],
       waifuHouseSlots: this.waifuHouse?.toSaveData() || Array(12).fill(null),
       inventoryItems: this.itemInventory?.toSaveData() || {},
+      inventoryGold: this.itemInventory?.getGold() || 0,
       statueOffering: this.statueOffering || { offeredCount: 0 },
       activeWaifuSkinIds: this.waifuAbilities?.getActiveSkinIds() || [],
       currentIslandId: this.activeIslandId || 'island-01', islandPositions,
