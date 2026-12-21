@@ -1,3 +1,7 @@
+## 2.41.88 — centralizar e aproximar indicador do portal
+
+- Corrigidos os dois eixos do indicador: centralizado horizontalmente e deslocado para baixo, mais próximo do portal.
+
 ## 2.41.87 — reposicionar indicador do portal na Base
 
 - Ajustada a posição horizontal e vertical do indicador para ficar centralizado e mais próximo do portal.

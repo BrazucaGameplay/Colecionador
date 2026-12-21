@@ -1,3 +1,7 @@
+## 2.41.88 — centralizar e aproximar indicador do portal
+
+- Removido o deslocamento horizontal do indicador e reduzido o deslocamento vertical de 330 para 180, posicionando-o no eixo central do portal e mais abaixo, próximo ao arco.
+
 ## 2.41.87 — reposicionar indicador do portal na Base
 
 - Deslocado o indicador para baixo e alinhado horizontalmente ao centro visual do portal da Base. O deslocamento é configurado na interação, sem alterar a posição nem a área de interação do portal.
