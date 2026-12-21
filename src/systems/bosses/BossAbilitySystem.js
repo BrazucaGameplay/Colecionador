@@ -91,7 +91,7 @@ export default class BossAbilitySystem {
     const spriteHeight = Number(entry.renderer?.sprite?.displayHeight) || 128;
     const startX = boss.x, startY = boss.y - Math.max(48, spriteHeight * 0.55);
     const beam = this.scene.add.graphics();
-    for (const [width, color, alpha] of [[22, 0x7e22ce, 0.24], [9, 0xa855f7, 0.92], [2, 0xf3e8ff, 1]]) {
+    for (const [width, color, alpha] of [[72, 0x7e22ce, 0.38], [32, 0xa855f7, 0.96], [10, 0xf3e8ff, 1]]) {
       beam.lineStyle(width, color, alpha).beginPath().moveTo(startX, startY).lineTo(this.player.x, this.player.y).strokePath();
     }
     if (this.scene.depthManager?.apply) this.scene.depthManager.apply(beam, Math.max(startY, this.player.y), 'foreground');
@@ -100,9 +100,9 @@ export default class BossAbilitySystem {
     state.beam = beam;
     const removeBeam = () => { if (state.beam === beam) state.beam = null; beam.destroy(); };
     if (this.scene.tweens?.add) {
-      this.scene.tweens.add({ targets: beam, alpha: 0, duration: 180, ease: 'Cubic.easeOut', onComplete: removeBeam });
+      this.scene.tweens.add({ targets: beam, alpha: 0, duration: 360, ease: 'Cubic.easeOut', onComplete: removeBeam });
     } else if (this.scene.time?.delayedCall) {
-      state.beamTimer = this.scene.time.delayedCall(180, removeBeam);
+      state.beamTimer = this.scene.time.delayedCall(360, removeBeam);
     } else removeBeam();
 
     boss.setFacing?.(dx, dy);

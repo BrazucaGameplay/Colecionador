@@ -1,3 +1,8 @@
+## 2.41.94 — reforçar a visibilidade do laser do Vigia
+
+- Ampliadas as três camadas visuais do laser roxo e sua duração de exibição, sem alterar alcance, dano ou intervalo de 3 segundos.
+- Versão PATCH: 2.41.93 → 2.41.94.
+
 ## 2.41.93 — corrigir ataque do Vigia do Pântano
 
 - Corrigido o ataque básico do Vigia: o Boss estacionário dispara o laser roxo contra o jogador dentro do alcance, causando o dano já definido a cada 3 segundos.

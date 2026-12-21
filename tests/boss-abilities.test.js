@@ -90,6 +90,7 @@ test('Vigia do Pântano dispara o laser roxo e causa dano a cada 3 segundos', ()
   assert.ok(healthAfterFirstShot < player.maxHealth);
   assert.equal(scene.beams.length, 1);
   assert.ok(scene.beams[0].commands.some(command => command.type === 'lineStyle' && command.color === 0xa855f7));
+  assert.ok(scene.beams[0].commands.some(command => command.type === 'lineStyle' && command.width === 72));
 
   abilities.update(2999);
   assert.equal(player.health, healthAfterFirstShot);
