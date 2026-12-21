@@ -1,3 +1,9 @@
+## 2.41.81 — intervalo e animação de recarga das poções
+
+- Corrigido o controle do intervalo para usar exclusivamente o relógio da simulação do jogo.
+- O intervalo global de 5 segundos agora é aplicado a qualquer uso de poção, manual ou automático; tentativas durante a espera não consomem itens.
+- Os dois slots equipados exibem a animação circular de recarga, reutilizando o indicador visual das habilidades, e ficam temporariamente indisponíveis até o fim do intervalo.
+
 ## 2.41.80 — uso automático de poções equipadas
 
 - Cada slot de poção possui ativação automática individual, usando o mesmo botão “A” e os mesmos estados visuais dos slots de habilidade; a configuração é salva.

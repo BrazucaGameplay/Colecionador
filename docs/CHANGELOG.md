@@ -1,3 +1,9 @@
+## 2.41.81 — intervalo e animação de recarga das poções
+
+- Unificado o relógio do intervalo de 5 segundos com o relógio da simulação.
+- Aplicado intervalo entre todos os usos de poção, manuais ou automáticos.
+- Adicionado indicador circular animado de recarga nos slots, reutilizando o componente das habilidades.
+
 ## 2.41.80 — uso automático de poções equipadas
 
 - Adicionado uso automático individual por slot, com botão “A” igual ao das habilidades e estado persistente.

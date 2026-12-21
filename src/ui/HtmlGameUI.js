@@ -108,13 +108,15 @@ export default class HtmlGameUI {
       image.alt = '';
       image.draggable = false;
       const quantity = element('span', 'html-game-ui__potion-quantity');
-      button.append(image, quantity);
+      const cooldown = element('span', 'html-game-ui__skill-cooldown');
+      cooldown.hidden = true;
+      button.append(image, cooldown, quantity);
       const autoToggle = element('button', 'html-game-ui__skill-auto-toggle');
       autoToggle.type = 'button';
       autoToggle.textContent = 'A';
       autoToggle.hidden = true;
       autoToggle.setAttribute('aria-label', 'Alternar uso automático da poção');
-      const entry = { container, button, image, quantity, autoToggle, itemId: null, autoEnabled: true };
+      const entry = { container, button, image, quantity, cooldown, autoToggle, itemId: null, autoEnabled: true };
       autoToggle.addEventListener('pointerdown', event => event.stopPropagation());
       autoToggle.addEventListener('click', event => {
         event.preventDefault();
@@ -234,6 +236,7 @@ export default class HtmlGameUI {
     });
     const quickSlots = game.getQuickPotionSlots?.() || [null, null];
     const quickAutoEnabled = game.getQuickPotionAutoEnabled?.() || [true, true];
+    const potionCooldown = game.getQuickPotionCooldown?.(now) || { remainingMs: 0, cooldownMs: 5000, progress: 1, ready: true };
     this.potionSlots.forEach((entry, index) => {
       const itemId = quickSlots[index] || null;
       const item = itemId ? ITEM_CATALOG[itemId] : null;
@@ -248,6 +251,12 @@ export default class HtmlGameUI {
       }
       entry.quantity.textContent = entry.itemId ? '' : '+';
       entry.quantity.hidden = Boolean(entry.itemId);
+      const remaining = potionCooldown.remainingMs || 0;
+      const cooldownProgress = Math.max(0, Math.min(1, potionCooldown.progress ?? 1));
+      entry.button.classList.toggle('html-game-ui__skill-button--cooldown', Boolean(entry.itemId && remaining > 0));
+      entry.cooldown.hidden = !entry.itemId || remaining <= 0;
+      entry.cooldown.style.setProperty('--cooldown-progress', String(cooldownProgress));
+      entry.button.disabled = !entry.itemId || remaining > 0;
       entry.autoEnabled = quickAutoEnabled[index] !== false;
       entry.autoToggle.hidden = !entry.itemId;
       entry.autoToggle.disabled = !entry.itemId;

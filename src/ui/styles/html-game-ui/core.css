@@ -654,6 +654,7 @@
 .html-game-ui__skill-column { display:flex; flex-direction:column; align-items:center; gap:6px; pointer-events:none; }
 .html-game-ui__potion-row { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; pointer-events:none; }
 .html-game-ui__skill-button--potion::before { display: none; }
+.html-game-ui__potion-row .html-game-ui__skill-button--cooldown .html-game-ui__skill-icon { filter: grayscale(.72) brightness(.58); }
 .html-game-ui__potion-row .html-game-ui__skill-icon {
   position: absolute;
   top: 50%;
