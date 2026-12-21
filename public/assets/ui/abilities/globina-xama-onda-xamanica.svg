@@ -1,16 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" fill="none">
   <defs>
-    <linearGradient id="blade" x1="44" y1="190" x2="205" y2="48" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#7C63F5"/><stop offset=".48" stop-color="#62DFFF"/><stop offset="1" stop-color="#E8FFFF"/>
+    <linearGradient id="wave" x1="28" y1="202" x2="225" y2="53" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1769D8"/><stop offset=".48" stop-color="#43DDFB"/><stop offset="1" stop-color="#F1FFFF"/>
     </linearGradient>
     <filter id="glow" x="0" y="0" width="256" height="256" filterUnits="userSpaceOnUse">
-      <feGaussianBlur stdDeviation="9"/>
+      <feGaussianBlur stdDeviation="8"/>
     </filter>
   </defs>
-  <path d="M42 190C58 93 132 32 211 38C163 57 125 105 111 157C100 198 70 217 42 190Z" fill="#55DFFF" fill-opacity=".42" filter="url(#glow)"/>
-  <path d="M42 190C58 93 132 32 211 38C163 57 125 105 111 157C100 198 70 217 42 190Z" fill="url(#blade)" stroke="#E9FFFF" stroke-width="5" stroke-linejoin="round"/>
-  <path d="M58 177C82 112 137 69 190 51C145 84 118 123 105 165C91 190 73 197 58 177Z" fill="#E8FFFF" fill-opacity=".62"/>
-  <path d="M203 29L214 8L220 34L245 43L220 51L211 76L204 52L180 44L203 29Z" fill="#F1FFFF"/>
-  <path d="M222 88L233 78L230 96L245 107L226 108L215 123L216 104L201 94L220 94L222 88Z" fill="#7CEBFF"/>
-  <path d="M30 215L39 202L43 219L58 226L42 230L35 246L31 230L16 223L30 215Z" fill="#9B86FF"/>
+  <path d="M22 204C73 69 171 24 235 31C190 53 153 91 134 133C109 187 67 220 22 204Z" fill="#36CFFF" fill-opacity=".55" filter="url(#glow)"/>
+  <path d="M22 204C73 69 171 24 235 31C190 53 153 91 134 133C109 187 67 220 22 204Z" fill="url(#wave)" stroke="#DDFEFF" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M37 190C82 103 153 56 214 39C159 77 125 126 106 163C85 194 58 204 37 190Z" fill="#E8FFFF" fill-opacity=".42"/>
+  <path d="M49 180C89 120 139 85 183 60" stroke="#F5FFFF" stroke-width="5" stroke-linecap="round"/>
+  <path d="M176 36L191 13L196 42L222 53L194 60L184 85L178 59L153 49L176 36Z" fill="#F3FFFF"/>
 </svg>

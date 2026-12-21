@@ -1,10 +1,10 @@
-## 2.41.122 — corrigir lâmina e explosão da Onda Xamânica
+## 2.41.123 — transformar a Onda Xamânica em onda ampla de energia
 
-- Substituído o projétil circular por uma lâmina de energia em formato crescente, orientada na direção do alvo.
-- A lâmina percorre o trajeto até o inimigo e só então produz uma explosão localizada, formada por fragmentos de energia; removidos os anéis completos que ocupavam grande parte da tela.
-- Corrigido o raio visual para respeitar os 1,5 metro configurados, sem aplicar o mínimo incorreto de 12 metros.
-- Mantidos o alcance adicional de 4 metros, dano adicional de 75%, duração de 5 segundos, recarga de 10 segundos e custo zero.
-- Versão PATCH: 2.41.121 → 2.41.122.
+- Substituída a pequena lâmina crescente por uma onda larga e curva, em formato de arco/fan, que parte do jogador e avança na direção do alvo.
+- A onda usa preenchimento azul-ciano, bordas luminosas e rastros curvos para reproduzir o golpe amplo da referência; não desenha um círculo completo.
+- Ao alcançar o alvo, a frente da onda termina em uma explosão curta de fragmentos de energia localizada no impacto.
+- Mantidos alcance adicional de 4 metros, área de dano de 1,5 metro, dano adicional de 75%, duração de 5 segundos, recarga de 10 segundos e custo zero.
+- Versão PATCH: 2.41.122 → 2.41.123.
 
 ## 2.41.119 — adicionar Globina Xamã
 
