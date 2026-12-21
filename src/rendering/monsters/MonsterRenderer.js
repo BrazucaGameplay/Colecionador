@@ -235,29 +235,116 @@ export default class MonsterRenderer {
   }
 
   throwPurpleOrbAt(target, onImpact, launchNow = 0) {
-    if (this.destroyed || !this.scene?.add?.circle || !this.scene?.tweens || !this.monster?.alive || !target?.alive) return false;
+    if (this.destroyed || !this.scene?.add?.graphics || !this.scene?.add?.container ||
+        !this.scene?.tweens || !this.monster?.alive || !target?.alive) return false;
     const dx = target.x - this.monster.x;
     const dy = target.y - this.monster.y;
     const distance = Math.hypot(dx, dy);
     if (!Number.isFinite(distance) || distance < 1) return false;
+
     const angle = Math.atan2(dy, dx);
     const startX = this.monster.x + Math.cos(angle) * 28;
     const startY = this.monster.y - 34 + Math.sin(angle) * 12;
-    const glow = this.scene.add.circle(0, 0, 17, 0x8b2cff, 0.24);
-    const aura = this.scene.add.circle(0, 0, 10, 0xb34cff, 0.72);
-    const core = this.scene.add.circle(0, 0, 5, 0xf0d7ff, 1);
-    const orb = this.scene.add.container(startX, startY, [glow, aura, core]).setDepth(1200);
-    const entry = { container: orb, tween: null };
+
+    // Projétil arcano em camadas: chama traseira, aura, núcleo facetado e faíscas.
+    const energy = this.scene.add.graphics();
+    energy.fillStyle(0x5b159f, 0.16);
+    energy.fillCircle(0, 0, 25);
+    energy.fillStyle(0x8428e8, 0.28);
+    energy.fillCircle(0, 0, 18);
+    energy.fillStyle(0x9e42ff, 0.92);
+    energy.fillPoints([
+      { x: -22, y: 0 }, { x: -13, y: -11 }, { x: -2, y: -15 },
+      { x: 10, y: -10 }, { x: 17, y: -2 }, { x: 14, y: 8 },
+      { x: 3, y: 15 }, { x: -10, y: 11 }
+    ], true);
+    energy.fillStyle(0x6f1bc4, 0.9);
+    energy.fillPoints([
+      { x: -13, y: -5 }, { x: -34, y: -13 }, { x: -25, y: -2 },
+      { x: -41, y: 2 }, { x: -23, y: 5 }, { x: -30, y: 14 },
+      { x: -9, y: 9 }
+    ], true);
+    energy.fillStyle(0xc77aff, 0.92);
+    energy.fillPoints([
+      { x: -8, y: -7 }, { x: -20, y: -17 }, { x: -14, y: -5 },
+      { x: -24, y: 0 }, { x: -10, y: 2 }
+    ], true);
+    energy.lineStyle(2, 0xe6c5ff, 0.95);
+    energy.beginPath();
+    energy.moveTo(-11, 0);
+    energy.lineTo(-4, -8);
+    energy.lineTo(5, -10);
+    energy.lineTo(13, -3);
+    energy.lineTo(11, 6);
+    energy.lineTo(2, 11);
+    energy.lineTo(-7, 7);
+    energy.closePath();
+    energy.strokePath();
+    energy.lineStyle(1.4, 0xf4ddff, 0.9);
+    energy.strokeCircle(1, 0, 8);
+    energy.fillStyle(0xf0d9ff, 1);
+    energy.fillCircle(4, -1, 5);
+    energy.fillStyle(0xffffff, 1);
+    energy.fillCircle(6, -3, 2);
+    energy.fillStyle(0xf0c4ff, 0.95);
+    energy.fillPoints([
+      { x: 19, y: -11 }, { x: 22, y: -7 }, { x: 19, y: -3 }, { x: 16, y: -7 }
+    ], true);
+    energy.fillPoints([
+      { x: -1, y: 19 }, { x: 2, y: 23 }, { x: -1, y: 27 }, { x: -4, y: 23 }
+    ], true);
+
+    const orb = this.scene.add.container(startX, startY, [energy]).setDepth(1200);
+    const trail = this.scene.add.graphics().setDepth(1199);
+    const trailPoints = [{ x: startX, y: startY }];
+    const entry = { container: orb, trail, tween: null, finished: false };
     this.projectiles.add(entry);
+
     const finish = () => {
+      if (entry.finished) return;
+      entry.finished = true;
       this.projectiles.delete(entry);
+      if (trail.active) trail.destroy();
       if (orb.active) orb.destroy();
     };
-    const duration = Math.min(1400, Math.max(220, distance / 700 * 1000));
+    const duration = Math.min(1250, Math.max(320, distance / 620 * 1000));
+    const driver = { progress: 0 };
     entry.tween = this.scene.tweens.add({
-      targets: orb, x: target.x, y: target.y - 12, scale: 1.35, duration, ease: 'Linear',
+      targets: driver,
+      progress: 1,
+      duration,
+      ease: 'Sine.InOut',
+      onUpdate: () => {
+        if (entry.finished) return;
+        if (!this.monster?.alive || !target?.alive) {
+          entry.tween?.stop?.();
+          finish();
+          return;
+        }
+        const progress = driver.progress;
+        const endX = target.x;
+        const endY = target.y - 12;
+        const arc = Math.sin(progress * Math.PI) * Math.min(26, distance * 0.045);
+        const x = startX + (endX - startX) * progress;
+        const y = startY + (endY - startY) * progress - arc;
+        const heading = Math.atan2(endY - y, endX - x);
+        orb.setPosition(x, y).setRotation(heading);
+        orb.setScale(0.96 + Math.sin(progress * Math.PI * 8) * 0.08);
+
+        trailPoints.push({ x, y });
+        if (trailPoints.length > 9) trailPoints.shift();
+        trail.clear();
+        for (let i = 1; i < trailPoints.length; i++) {
+          const strength = i / (trailPoints.length - 1);
+          trail.lineStyle(2 + strength * 3.5, strength > 0.65 ? 0xd9a4ff : 0x8b31ed, 0.12 + strength * 0.55);
+          trail.beginPath();
+          trail.moveTo(trailPoints[i - 1].x, trailPoints[i - 1].y);
+          trail.lineTo(trailPoints[i].x, trailPoints[i].y);
+          trail.strokePath();
+        }
+      },
       onComplete: () => {
-        if (this.monster?.alive && target?.alive) {
+        if (!entry.finished && this.monster?.alive && target?.alive) {
           const currentNow = Number(this.scene?.time?.now);
           onImpact?.(Number.isFinite(currentNow) ? currentNow : launchNow + duration);
         }
