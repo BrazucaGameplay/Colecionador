@@ -1,3 +1,8 @@
+## 2.41.76 — posicionar poções acima das habilidades
+
+- Corrigida a ordem da HUD: dois slots de poção empilhados verticalmente acima dos três slots de habilidade.
+- Os cinco slots compartilham a mesma coluna e o mesmo componente/estilo de habilidade.
+
 ## 2.41.75 — reutilizar integralmente os slots de habilidade nas poções
 
 - Eliminado o modelo visual independente dos slots de poção; ambos reutilizam os componentes e estilos reais dos slots de habilidade.

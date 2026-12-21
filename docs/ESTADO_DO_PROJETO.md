@@ -1,3 +1,8 @@
+## 2.41.76 — posicionar poções acima das habilidades
+
+- Os dois slots de poção passam a ocupar as duas primeiras posições da mesma coluna vertical dos slots de habilidade.
+- Mantido o componente real de habilidade para os slots de poção, sem modelo visual ou alinhamento lateral independente.
+
 ## 2.41.75 — reutilizar integralmente os slots de habilidade nas poções
 
 - Removida a implementação visual própria dos slots de poção.
