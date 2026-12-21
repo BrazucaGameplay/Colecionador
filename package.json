@@ -19,13 +19,13 @@
     "predev": "node scripts/validate-tree-layout.mjs"
   },
   "dependencies": {
-    "@capacitor/android": "^8.6.2",
-    "@capacitor/core": "^8.6.2",
+    "@capacitor/android": "^8.7.1",
+    "@capacitor/core": "^8.7.1",
     "phaser": "^4.2.1",
     "posthog-js": "^1.455.4"
   },
   "devDependencies": {
-    "@capacitor/cli": "^8.6.2",
+    "@capacitor/cli": "^8.7.1",
     "@playwright/test": "^1.65.1",
     "happy-dom": "^21.0.4",
     "vite": "^8.3.8"
@@ -33,6 +33,7 @@
   "overrides": {
     "cross-spawn": "7.1.2",
     "tar": "8.0.4",
-    "minimatch": "11.0.10"
+    "minimatch": "11.0.10",
+    "plist": "5.2.2"
   }
 }
