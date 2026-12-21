@@ -1,3 +1,8 @@
+## 2.41.61 — exibir Tharion na descrição da Masmorra Glacial
+
+- Adicionado Tharion, Carrasco de Gelo, à linha de Boss da Masmorra Glacial no seletor de destinos, com limite de 1.
+- Nenhuma alteração no encontro, no combate ou no respawn.
+
 ## 2.41.60 — ajustar classificação e nome do destino congelado
 
 - Removida a classificação da Base e aplicadas as dificuldades aprovadas aos seis destinos externos.

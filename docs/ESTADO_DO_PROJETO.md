@@ -1,3 +1,8 @@
+## 2.41.61 — exibir Tharion na descrição da Masmorra Glacial
+
+- A descrição do destino Masmorra Glacial passa a listar Tharion, Carrasco de Gelo, como Boss (máximo de 1), usando a definição oficial do Boss.
+- O encontro especial, seu respawn e as regras de combate permanecem inalterados.
+
 ## 2.41.60 — ajustar classificação e nome do destino congelado
 
 - Removida a classificação da Base; Floresta e Pântano definidos como Fácil, Cordilheira como Médio, Tundra Boreal e Bosque como Difícil e Masmorra Glacial como Extremo.

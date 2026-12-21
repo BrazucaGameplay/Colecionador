@@ -2,6 +2,7 @@ import { getIslandCatalog, getIslandDefinition } from '../../world/islands/Islan
 import { getBossDefinition } from '../../data/bosses/index.js';
 import { getBossEncountersForIsland } from '../../world/boss-encounters/index.js';
 import { MONSTER_DEFINITIONS } from '../../data/monsters/index.js';
+import { NORTHERN_GOTHIC_WAR_CHIEFTAIN } from '../../systems/bosses/northern-gothic-war-chieftain/definition.js';
 import { createElement as element, getAssetUrl as asset } from '../dom.js';
 
 const ISLAND_ICON_PATHS = Object.freeze({
@@ -42,6 +43,9 @@ function getIslandDetails(islandId) {
     maxAlive: encounter.maxAlive,
     respawnMs: encounter.respawnMs
   }));
+  if (islandId === 'island-05') {
+    bosses.push({ name: NORTHERN_GOTHIC_WAR_CHIEFTAIN.name, maxAlive: 1, respawnMs: null });
+  }
   return { monsters, bosses };
 }
 
