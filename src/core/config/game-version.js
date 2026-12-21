@@ -1,1 +1,2 @@
-// Fonte única da versão exibida no jogo.\nexport const GAME_VERSION = '2.41.112';\n
+// Fonte única da versão exibida no jogo.
+export const GAME_VERSION = '2.41.112';
