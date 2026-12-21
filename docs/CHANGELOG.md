@@ -1,3 +1,9 @@
+## 2.41.97 — remover spawn de Orcs do Pântano
+
+- Removida exclusivamente a zona de nascimento dos Orcs do Pântano dos Olhos.
+- Mantidos sem alterações o spawn dos Orcs na Floresta dos Novatos e todas as zonas de Goblins, inclusive no Pântano.
+- Versão PATCH: 2.41.96 → 2.41.97.
+
 ## 2.41.96 — dano verdadeiro no Feixe de Energia do Vigia
 
 - O Feixe de Energia ignora 100% da Defesa do jogador e aplica dano verdadeiro diretamente à Vida, mantendo o pipeline compartilhado de eventos de combate e a proteção temporária de invulnerabilidade.
