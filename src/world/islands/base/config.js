@@ -35,9 +35,9 @@ export const ISLAND_07_CONFIG = Object.freeze({
     }),
     house: Object.freeze({
       id: 'island-07-house', x: 3017, y: 1115,
-      hitArea: Object.freeze({ radiusX: 190, radiusY: 175 }),
-      activationRange: 420,
-      approach: Object.freeze({ x: 3017, y: 1370 })
+      hitArea: Object.freeze({ radiusX: 320, radiusY: 270 }),
+      activationRange: 500,
+      approach: Object.freeze({ x: 3017, y: 1410 })
     }),
     islandHub: Object.freeze({
       id: 'island-07-main-portal',

@@ -174,7 +174,9 @@ test('menu abre painéis informativos e o toque fora ou o X fecha o overlay', ()
 
     ui.openPanel('menu');
     const menuGrid = findByClass(ui.activePanel.node, 'html-game-ui__menu-grid');
-    assert.equal(menuGrid.children.length, 4, 'o menu mantém somente Bestiário, Jaula, Casa e Ilhas');
+    assert.equal(menuGrid.children.length, 3, 'o menu mantém somente Bestiário, Jaula e Ilhas');
+    assert.equal([...menuGrid.children].some(button => button.textContent.includes('Casa')), false,
+      'a Casa é acessada pela estrutura no mundo, não pelo menu');
     assert.equal([...menuGrid.children].some(button => button.textContent.includes('Inventário')), false,
       'o inventário não deve ter atalho no menu');
 

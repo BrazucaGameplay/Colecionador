@@ -469,12 +469,6 @@ export default class Game extends Phaser.Scene {
     return true;
   }
 
-  navigateToHouse() {
-    const interaction = this.activeIslandId === 'island-07' ? this.islandConfig?.interactions?.house : null;
-    if (!interaction) return false;
-    return this.tryInteractWithHouse(interaction.x, interaction.y);
-  }
-
   tryInteractWithInventoryChest(worldX, worldY) {
     const interaction = this.activeIslandId === 'island-07' ? this.islandConfig?.interactions?.inventoryChest : null;
     if (!interaction || !this.player?.alive || !Number.isFinite(worldX) || !Number.isFinite(worldY)) return false;

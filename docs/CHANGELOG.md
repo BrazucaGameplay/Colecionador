@@ -1,3 +1,9 @@
+## 2.41.65 — destacar e ampliar a interação da Casa
+
+- Adicionado acima da estrutura um indicador maior com a instrução “TOQUE PARA ENTRAR”.
+- Ampliada a área de toque da Casa de 190 × 175 para 320 × 270 e ajustados o alcance e o ponto de aproximação.
+- Removida a opção Casa do menu; o acesso permanece pela estrutura clicável na Base.
+
 ## 2.41.64 — tornar a Casa uma interação do mundo
 
 - A estrutura Casa na Base recebe área de toque própria e aproximação automática; ao alcançar o ponto de interação, abre o painel da Casa.
