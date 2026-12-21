@@ -1,3 +1,10 @@
+## 2.41.116 — corrigir o caminho da carta do Goblin Xamã
+
+- Corrigido o caminho da carta no Bestiário para o arquivo existente `assets/cards/monsters/globin-xama/globin_xama_630x945.webp`.
+- Corrigido o teste do catálogo para conferir o caminho real do asset.
+- A publicação anterior falhou porque o caminho cadastrado não correspondia ao nome do arquivo versionado.
+- Versão PATCH: 2.41.115 → 2.41.116.
+
 ## 2.41.115 — integrar a carta do Goblin Xamã ao Bestiário
 
 - Cadastrada a carta existente `assets/cards/monsters/globin-xama/globin_xama.webp` na definição do Goblin Xamã.
