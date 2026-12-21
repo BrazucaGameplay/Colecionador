@@ -1,3 +1,8 @@
+## 2.41.60 — ajustar classificação e nome do destino congelado
+
+- Removida a classificação da Base; Floresta e Pântano definidos como Fácil, Cordilheira como Médio, Tundra Boreal e Bosque como Difícil e Masmorra Glacial como Extremo.
+- Destino anteriormente chamado Glacial renomeado para Tundra Boreal; ID interno, assets e configuração do mundo preservados.
+
 ## 2.41.59 — ocultar informações inexistentes nos destinos
 
 - Linhas de monstros, Boss e respawn aparecem somente quando há dados válidos para exibir.

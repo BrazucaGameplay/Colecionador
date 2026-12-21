@@ -9,7 +9,7 @@ test('catálogo coloca a Base em primeiro lugar e mantém os sete destinos dispo
     ['island-01', 'Floresta dos Novatos', true],
     ['island-02', 'Cordilheira Nefasta', true],
     ['island-03', 'Pântano dos Olhos', true],
-    ['island-04', 'Glacial', true],
+    ['island-04', 'Tundra Boreal', true],
     ['island-05', 'Masmorra Glacial', true],
     ['island-06', 'Bosque do Guardião', true]
   ]);

@@ -1,3 +1,8 @@
+## 2.41.60 — ajustar classificação e nome do destino congelado
+
+- Removida a classificação da Base e aplicadas as dificuldades aprovadas aos seis destinos externos.
+- Renomeado Glacial para Tundra Boreal no catálogo e na configuração, preservando o ID interno e os assets.
+
 ## 2.41.59 — ocultar informações inexistentes nos destinos
 
 - Removidas as linhas de monstros, Boss e respawn quando não há dados válidos; informações existentes continuam sendo exibidas.

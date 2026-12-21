@@ -2,7 +2,7 @@ import { ISLAND_04_LAYOUT } from '../../map-layout/island-04.js';
 
 export const ISLAND_04_CONFIG = Object.freeze({
   id: 'island-04',
-  name: 'Glacial',
+  name: 'Tundra Boreal',
   world: Object.freeze({ width: 6000, height: 10800 }),
   shape: Object.freeze({ centerX: 3000, centerY: 5400, coreRadius: 2051, baseRadius: 2889, inset: 47 }),
   oceanBounds: Object.freeze({ margin: 240, panBufferFactor: 1.02, minZoom: 0.18 }),

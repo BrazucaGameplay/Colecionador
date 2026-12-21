@@ -15,12 +15,11 @@ const ISLAND_ICON_PATHS = Object.freeze({
 });
 
 const ISLAND_DIFFICULTY = Object.freeze({
-  'island-07': 'Fácil',
   'island-01': 'Fácil',
   'island-02': 'Médio',
-  'island-03': 'Difícil',
-  'island-04': 'Extremo',
-  'island-05': 'Não definida',
+  'island-03': 'Fácil',
+  'island-04': 'Difícil',
+  'island-05': 'Extremo',
   'island-06': 'Difícil'
 });
 
@@ -96,7 +95,8 @@ export default class IslandSelectionPanel {
       const info = element('div', 'html-game-ui__island-details');
       const heading = element('div', 'html-game-ui__island-details-heading');
       heading.append(element('h3', 'html-game-ui__island-name', island.name));
-      heading.append(element('span', 'html-game-ui__island-difficulty', ISLAND_DIFFICULTY[island.id] || 'Não definida'));
+      const difficulty = ISLAND_DIFFICULTY[island.id];
+      if (difficulty) heading.append(element('span', 'html-game-ui__island-difficulty', difficulty));
       info.append(heading);
 
       if (details.monsters.length) {
