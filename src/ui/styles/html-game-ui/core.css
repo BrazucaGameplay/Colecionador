@@ -158,41 +158,15 @@
   position: absolute;
   left: 10%;
   right: 10%;
-  top: 12%;
-  height: 66%;
+  top: 25%;
+  height: 50%;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-rows: repeat(3, minmax(44px, 1fr));
-  gap: 3% 6%;
+  grid-template-rows: minmax(44px, 1fr);
+  gap: 0 6%;
 }
 .html-game-ui__panel--menu .html-game-ui__menu-grid .html-game-ui__button {
   font-size: clamp(11px, 3.4vw, 17px);
-}
-.html-game-ui__panel--menu .html-game-ui__menu-grid .html-game-ui__button:nth-child(5) {
-  grid-column: 1 / -1;
-  width: 48%;
-  justify-self: center;
-}
-.html-game-ui__panel--menu .html-game-ui__fps-button {
-  position: absolute;
-  left: 14%;
-  bottom: 17%;
-  width: 20%;
-  height: 6%;
-  padding: 0 4px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  color: #ffe5a8;
-  font-size: clamp(9px, 2.3vw, 12px);
-  font-weight: 800;
-  letter-spacing: .06em;
-  text-shadow: 0 1px 2px #35100b;
-}
-.html-game-ui__panel--menu .html-game-ui__fps-button[aria-pressed="true"] {
-  border: 0;
-  box-shadow: none;
 }
 .html-game-ui__info-title {
   position: absolute; top: 23%; left: 15%; right: 15%;
@@ -657,13 +631,6 @@
 }
 
 
-/* Audio settings: compact controls sized for portrait mobile panels. */
-.html-game-ui__panel--menu .html-game-ui__audio-settings-button {
-  position: absolute; right: 14%; bottom: 17%; width: 20%; height: 6%;
-  padding: 0 4px; border: 0; border-radius: 0;
-  background: transparent; box-shadow: none;
-  color: #ffe5a8; font-size: clamp(9px, 2.3vw, 12px);
-}
 .html-game-ui__panel--audio-settings .html-game-ui__audio-settings {
   position: absolute; inset: 22% 15% 19%; display: flex; flex-direction: column;
   justify-content: center; gap: clamp(12px, 3vh, 22px);

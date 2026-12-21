@@ -102,23 +102,18 @@ export default class HtmlPanel {
   }
 
   buildMenu() {
-    const entries = [['Ilhas','islands']];
     const grid = element('div', 'html-game-ui__menu-grid');
-    for (const [label, key] of entries) {
-      grid.append(imageButton(label, UI.button400, () => this.owner.openPanel(key)));
-    }
-    this.content.append(grid);
-    const audio = imageButton('ÁUDIO', null, () => this.owner.openPanel('audio-settings'), 'html-game-ui__audio-settings-button');
-    this.content.append(audio);
-    const monitor = imageButton('FPS', null, () => {
-      const target = this.owner.scene.scene.get('Game')?.performanceMonitor;
+    grid.append(imageButton('ÁUDIO', UI.button400, () => this.owner.openPanel('audio-settings')));
+    const target = this.owner.scene.scene.get('Game')?.performanceMonitor;
+    const monitor = imageButton(target?.enabled ? 'FPS ON' : 'FPS', UI.button400, () => {
       const enabled = !Boolean(target?.enabled);
       target?.setEnabled(enabled);
       monitor.setAttribute('aria-pressed', String(enabled));
       monitor.querySelector('span').textContent = enabled ? 'FPS ON' : 'FPS';
-    }, 'html-game-ui__fps-button');
-    monitor.setAttribute('aria-pressed', 'false');
-    this.content.append(monitor);
+    });
+    monitor.setAttribute('aria-pressed', String(Boolean(target?.enabled)));
+    grid.append(monitor);
+    this.content.append(grid);
   }
 
 

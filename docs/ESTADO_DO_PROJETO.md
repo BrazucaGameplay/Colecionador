@@ -1,3 +1,9 @@
+## 2.41.68 — reorganizar as opções do menu
+
+- Removida a opção Ilhas do menu.
+- Mantidas as opções Áudio e FPS, agora exibidas dentro dos botões gráficos já utilizados pelo menu.
+- O FPS mantém sua alternância de ativação e indicação de estado.
+
 ## 2.41.67 — transferir o acesso ao Bestiário para a Base
 
 - A estrutura Bestiário da Base passa a abrir o painel de registros; o asset existente é mantido.
