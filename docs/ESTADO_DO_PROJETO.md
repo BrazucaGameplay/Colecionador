@@ -1,3 +1,10 @@
+## 2.41.125 — aumentar bônus de alcance da Onda Xamânica
+
+- Aumentado o bônus de alcance de ataque da Globina Xamã de +4 m para +8 m.
+- O alcance efetivo durante os 5 segundos do status passa de 6 m para 10 m (2 m base + 8 m de bônus).
+- A perseguição automática e o CombatResolver já consultam o mesmo modificador ativo; não foi necessário alterar o cálculo de movimento ou dano.
+- Versão PATCH: 2.41.124 → 2.41.125.
+
 ## 2.41.123 — transformar a Onda Xamânica em onda ampla de energia
 
 - Substituída a pequena lâmina crescente por uma onda larga e curva, em formato de arco/fan, que parte do jogador e avança na direção do alvo.

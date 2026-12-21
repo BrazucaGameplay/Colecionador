@@ -141,7 +141,7 @@ export const WAIFU_CATALOG = Object.freeze([
       targeting: Object.freeze({ type: 'self' }),
       basicAttackModifier: Object.freeze({
         statusId: 'globina-xama-onda-ativa', durationMs: 5000,
-        rangeBonusMeters: 4, areaRadiusMeters: 1.5, damageRatio: 0.75
+        rangeBonusMeters: 8, areaRadiusMeters: 1.5, damageRatio: 0.75
       }),
       effects: Object.freeze([Object.freeze({
         type: 'apply-status', target: 'self', status: 'globina-xama-onda-ativa',
