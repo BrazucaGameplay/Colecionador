@@ -38,6 +38,11 @@ function readWebpInfo(buffer, label) {
     width = 1 + b0 + ((b1 & 0x3f) << 8);
     height = 1 + ((b1 >> 6) | (b2 << 2) | ((b3 & 0x0f) << 10));
     hasAlpha = Boolean(b3 & 0x10);
+  } else if (chunk === 'VP8 ' && buffer.length >= dataOffset + 10 &&
+      buffer[dataOffset + 3] === 0x9d && buffer[dataOffset + 4] === 0x01 && buffer[dataOffset + 5] === 0x2a) {
+    width = buffer.readUInt16LE(dataOffset + 6) & 0x3fff;
+    height = buffer.readUInt16LE(dataOffset + 8) & 0x3fff;
+    hasAlpha = false;
   } else throw new Error('Cabeçalho WebP não suportado: ' + label);
   return { width, height, hasAlpha };
 }
