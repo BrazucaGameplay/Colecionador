@@ -2,7 +2,7 @@ import { getIslandCatalog } from '../../world/islands/IslandCatalog.js';
 import { createElement as element, getAssetUrl as asset } from '../dom.js';
 
 const ISLAND_ICON_PATHS = Object.freeze({
-  'island-07': 'assets/ui/ícones_planetas/ilha-base-card-%3Fx156.webp',
+  'island-07': 'assets/ui/ícones_planetas/ilha-base-624x156.webp',
   'island-01': 'assets/ui/ícones_planetas/floresta-dos-novatos-624x156.webp',
   'island-02': 'assets/ui/ícones_planetas/cordilheira-nefasta-624x156.webp',
   'island-03': 'assets/ui/ícones_planetas/pantano-do-vigia-624x156.webp',

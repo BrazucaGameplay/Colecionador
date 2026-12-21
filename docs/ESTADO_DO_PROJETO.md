@@ -1,3 +1,8 @@
+## 2.41.55 — corrigir URL do ícone da Ilha-Base
+
+- Renomeado o arquivo do ícone para `ilha-base-624x156.webp`, removendo `%3F` do caminho público.
+- Atualizadas as referências no painel de teletransporte e no validador; os bytes da imagem foram preservados.
+
 ## 2.41.54 — usar imagens dos planetas no teletransporte
 
 - As opções do painel de teletransporte exibem somente os ícones panorâmicos correspondentes aos sete destinos, sem cartões, retângulos ou descrições individuais.

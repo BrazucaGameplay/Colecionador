@@ -1,3 +1,8 @@
+## 2.41.55 — corrigir URL do ícone da Ilha-Base
+
+- Corrigido o caminho público do ícone da Ilha-Base para um nome sem codificação de caractere reservado.
+- Mantidos os bytes e as dimensões originais do WebP; painel e validador usam o novo caminho.
+
 ## 2.41.54 — usar imagens dos planetas no teletransporte
 
 - Substituídas as opções em cartões do painel de teletransporte por imagens panorâmicas clicáveis, sem retângulos ou descrições individuais.
