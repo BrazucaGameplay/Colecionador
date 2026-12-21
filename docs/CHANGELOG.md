@@ -1,3 +1,8 @@
+## 2.41.75 — reutilizar integralmente os slots de habilidade nas poções
+
+- Eliminado o modelo visual independente dos slots de poção; ambos reutilizam os componentes e estilos reais dos slots de habilidade.
+- Mantidos os dois espaços horizontais, o seletor de poções e a quantidade disponível.
+
 ## 2.41.74 — alinhar slots de poção à HUD de habilidades
 
 - Corrigido o posicionamento dos slots de poção: ficam lado a lado à coluna vertical de habilidades.

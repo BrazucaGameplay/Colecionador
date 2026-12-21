@@ -1,3 +1,9 @@
+## 2.41.75 — reutilizar integralmente os slots de habilidade nas poções
+
+- Removida a implementação visual própria dos slots de poção.
+- Os dois espaços agora usam diretamente os mesmos elementos, classes e estilos `html-game-ui__skill-entry`, `html-game-ui__skill-button` e `html-game-ui__skill-icon` dos slots de habilidade; somente o contador de unidades é um indicador adicional.
+- Mantidos seleção, substituição, remoção, consumo e persistência das poções.
+
 ## 2.41.74 — alinhar slots de poção à HUD de habilidades
 
 - Reorganizados os dois slots de poção para ficarem ao lado da coluna de habilidades, em linha horizontal.

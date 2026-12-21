@@ -102,13 +102,15 @@ export default class HtmlGameUI {
     this.potionRow = element('div', 'html-game-ui__potion-row');
     this.potionRow.setAttribute('aria-label', 'Poções rápidas');
     for (let index = 0; index < 2; index += 1) {
-      const button = element('button', 'html-game-ui__potion-button html-game-ui__potion-button--empty');
+      const container = element('div', 'html-game-ui__skill-entry');
+      const button = element('button', 'html-game-ui__skill-button html-game-ui__skill-button--empty');
       button.type = 'button';
-      const image = element('img', 'html-game-ui__potion-icon');
+      const image = element('img', 'html-game-ui__skill-icon');
       image.alt = '';
       image.draggable = false;
       const quantity = element('span', 'html-game-ui__potion-quantity');
       button.append(image, quantity);
+      container.append(button);
       button.setAttribute('aria-label', 'Escolher poção para o espaço ' + (index + 1));
       button.addEventListener('pointerdown', event => event.stopPropagation());
       button.addEventListener('click', event => {
@@ -127,8 +129,8 @@ export default class HtmlGameUI {
         event.stopPropagation();
         this.openPotionPicker(index);
       });
-      this.potionSlots.push({ button, image, quantity, itemId: null });
-      this.potionRow.append(button);
+      this.potionSlots.push({ container, button, image, quantity, itemId: null });
+      this.potionRow.append(container);
     }
     this.potionPicker = element('div', 'html-game-ui__potion-picker');
     this.potionPicker.hidden = true;
@@ -223,7 +225,7 @@ export default class HtmlGameUI {
       const item = itemId ? ITEM_CATALOG[itemId] : null;
       const quantity = itemId ? game.itemInventory?.getQuantity(itemId) || 0 : 0;
       entry.itemId = item && quantity > 0 ? itemId : null;
-      entry.button.classList.toggle('html-game-ui__potion-button--empty', !entry.itemId);
+      entry.button.classList.toggle('html-game-ui__skill-button--empty', !entry.itemId);
       if (entry.itemId && item.iconAsset) {
         const icon = asset(item.iconAsset);
         if (entry.image.getAttribute('src') !== icon) entry.image.src = icon;
@@ -319,7 +321,7 @@ export default class HtmlGameUI {
       const gap = height <= 620 ? 4 : 6;
       const controlsHeight = 3 * skillSize + autoAttackSize + 4 * gap;
       const top = height - Math.max(12, 12) - controlsHeight;
-      if (x >= 8 && x <= 8 + 2 * skillSize + 20 && y >= top - 4 && y <= height - 12) return true;
+      if (x >= 8 && x <= 8 + 3 * skillSize + 24 && y >= top - 4 && y <= height - 12) return true;
     }
     if (!this.portraitButton || this.portraitButton.hidden || !this.scene) return false;
     const width = this.scene.scale.width;
