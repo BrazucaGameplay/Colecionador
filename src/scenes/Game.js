@@ -151,6 +151,10 @@ export default class Game extends Phaser.Scene {
         return item && (item.healthRestore > 0 || item.energyRestore > 0) ? itemId : null;
       })
       : [null, null];
+    this.quickPotionAutoEnabled = Array.isArray(this.savedProgress.quickPotionAutoEnabled)
+      ? Array.from({ length: 2 }, (_, index) => this.savedProgress.quickPotionAutoEnabled[index] !== false)
+      : [true, true];
+    this.nextAutoPotionAt = 0;
     this.waifuGifts = new WaifuGiftManager({
       inventory: this.itemInventory,
       intimacy: this.waifuIntimacy,
@@ -654,6 +658,43 @@ export default class Game extends Phaser.Scene {
     return [...(this.quickPotionSlots || [null, null])];
   }
 
+  getQuickPotionAutoEnabled() {
+    return [...(this.quickPotionAutoEnabled || [true, true])];
+  }
+
+  setQuickPotionAutoEnabled(index, enabled) {
+    if (!Number.isInteger(index) || index < 0 || index > 1) return { changed: false, reason: 'invalid-slot' };
+    if (!Array.isArray(this.quickPotionAutoEnabled)) this.quickPotionAutoEnabled = [true, true];
+    const value = enabled === true;
+    if (this.quickPotionAutoEnabled[index] === value) return { changed: false, reason: 'unchanged' };
+    this.quickPotionAutoEnabled[index] = value;
+    this.persistProgress();
+    this.uiScene?.htmlUI?.refreshCombatControls?.();
+    return { changed: true, enabled: value, slots: this.getQuickPotionAutoEnabled() };
+  }
+
+  tryUseAutomaticPotion(now = this.time?.now || 0) {
+    const player = this.player;
+    if (!player?.alive || Number(now) < this.nextAutoPotionAt) return false;
+    const slots = this.getQuickPotionSlots();
+    const enabled = this.getQuickPotionAutoEnabled();
+    const healthLow = player.health <= player.maxHealth * 0.7;
+    const energyLow = player.energy <= player.maxEnergy * 0.3;
+    for (let index = 0; index < slots.length; index += 1) {
+      if (!enabled[index] || !slots[index] || (this.itemInventory?.getQuantity(slots[index]) || 0) < 1) continue;
+      const item = getItemDefinition(slots[index]);
+      const restoresHealth = Number.isFinite(item?.healthRestore) && item.healthRestore > 0;
+      const restoresEnergy = Number.isFinite(item?.energyRestore) && item.energyRestore > 0;
+      if ((restoresHealth && !healthLow) || (restoresEnergy && !energyLow) || (!restoresHealth && !restoresEnergy)) continue;
+      const result = this.useItem(slots[index]);
+      if (!result.changed) continue;
+      this.nextAutoPotionAt = Number(now) + 5000;
+      this.uiScene?.htmlUI?.refreshCombatControls?.();
+      return true;
+    }
+    return false;
+  }
+
   setQuickPotionSlot(index, itemId) {
     if (!Number.isInteger(index) || index < 0 || index > 1) return { changed: false, reason: 'invalid-slot' };
     const item = itemId ? getItemDefinition(itemId) : null;
@@ -719,6 +760,7 @@ export default class Game extends Phaser.Scene {
       inventoryItems: this.itemInventory?.toSaveData() || {},
       inventoryGold: this.itemInventory?.getGold() || 0,
       quickPotionSlots: this.getQuickPotionSlots(),
+      quickPotionAutoEnabled: this.getQuickPotionAutoEnabled(),
       statueOffering: this.statueOffering || { offeredCount: 0 },
       activeWaifuSkinIds: this.waifuAbilities?.getActiveSkinIds() || [],
       currentIslandId: this.activeIslandId || 'island-01', islandPositions,
@@ -743,6 +785,7 @@ export default class Game extends Phaser.Scene {
     }
     this.movementEngine?.setPaused(false);
     this.gameplaySimulation?.advance(delta, this.time.now, this.camera);
+    this.tryUseAutomaticPotion(time);
     if (!this.player?.alive) {
       this.beginPlayerDefeat();
       this.cameraController?.update(delta);

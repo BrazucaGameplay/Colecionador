@@ -109,7 +109,21 @@ export default class HtmlGameUI {
       image.draggable = false;
       const quantity = element('span', 'html-game-ui__potion-quantity');
       button.append(image, quantity);
-      container.append(button);
+      const autoToggle = element('button', 'html-game-ui__skill-auto-toggle');
+      autoToggle.type = 'button';
+      autoToggle.textContent = 'A';
+      autoToggle.hidden = true;
+      autoToggle.setAttribute('aria-label', 'Alternar uso automático da poção');
+      const entry = { container, button, image, quantity, autoToggle, itemId: null, autoEnabled: true };
+      autoToggle.addEventListener('pointerdown', event => event.stopPropagation());
+      autoToggle.addEventListener('click', event => {
+        event.preventDefault();
+        event.stopPropagation();
+        if (!entry.itemId) return;
+        this.gameScene?.setQuickPotionAutoEnabled?.(index, !entry.autoEnabled);
+        this.refreshCombatControls();
+      });
+      container.append(button, autoToggle);
       button.setAttribute('aria-label', 'Escolher poção para o espaço ' + (index + 1));
       button.addEventListener('pointerdown', event => event.stopPropagation());
       button.addEventListener('click', event => {
@@ -128,7 +142,7 @@ export default class HtmlGameUI {
         event.stopPropagation();
         this.openPotionPicker(index);
       });
-      this.potionSlots.push({ container, button, image, quantity, itemId: null });
+      this.potionSlots.push(entry);
       this.potionRow.append(container);
     }
     this.potionPicker = element('div', 'html-game-ui__potion-picker');
@@ -219,6 +233,7 @@ export default class HtmlGameUI {
       button.title = slot ? slot.name : 'Espaço vazio';
     });
     const quickSlots = game.getQuickPotionSlots?.() || [null, null];
+    const quickAutoEnabled = game.getQuickPotionAutoEnabled?.() || [true, true];
     this.potionSlots.forEach((entry, index) => {
       const itemId = quickSlots[index] || null;
       const item = itemId ? ITEM_CATALOG[itemId] : null;
@@ -233,6 +248,15 @@ export default class HtmlGameUI {
       }
       entry.quantity.textContent = entry.itemId ? '' : '+';
       entry.quantity.hidden = Boolean(entry.itemId);
+      entry.autoEnabled = quickAutoEnabled[index] !== false;
+      entry.autoToggle.hidden = !entry.itemId;
+      entry.autoToggle.disabled = !entry.itemId;
+      entry.autoToggle.classList.toggle('html-game-ui__skill-auto-toggle--enabled', Boolean(entry.autoEnabled));
+      entry.autoToggle.classList.toggle('html-game-ui__skill-auto-toggle--disabled', Boolean(!entry.autoEnabled));
+      entry.autoToggle.setAttribute('aria-label', entry.itemId
+        ? (entry.autoEnabled ? 'Desativar uso automático de ' : 'Ativar uso automático de ') + item.name
+        : 'Uso automático indisponível');
+      entry.autoToggle.title = entry.itemId ? 'Uso automático: ' + (entry.autoEnabled ? 'ligado' : 'desligado') : '';
       entry.button.setAttribute('aria-label', entry.itemId
         ? item.name + '. Toque para usar; pressione e segure para trocar.'
         : 'Adicionar poção ao espaço ' + (index + 1));

@@ -1,3 +1,10 @@
+## 2.41.80 — uso automático de poções equipadas
+
+- Cada slot de poção possui ativação automática individual, usando o mesmo botão “A” e os mesmos estados visuais dos slots de habilidade; a configuração é salva.
+- Por padrão, o uso automático fica ativado nos dois slots.
+- Poção de vida é acionada quando a vida chega a 70% ou menos; poção de energia, quando a energia chega a 30% ou menos.
+- O sistema usa no máximo uma poção automática a cada 5 segundos, considerando os slots equipados e o estoque disponível.
+
 ## 2.41.79 — remover contador e centralizar o sinal de adição
 
 - Removido o número de unidades exibido sobre o ícone da poção e também dos rótulos/tooltip.

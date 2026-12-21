@@ -1,3 +1,8 @@
+## 2.41.80 — uso automático de poções equipadas
+
+- Adicionado uso automático individual por slot, com botão “A” igual ao das habilidades e estado persistente.
+- Limites: vida ≤ 70%; energia ≤ 30%. Intervalo global de 5 segundos entre usos automáticos.
+
 ## 2.41.79 — remover contador e centralizar o sinal de adição
 
 - Removido o contador visual de quantidade das poções.
