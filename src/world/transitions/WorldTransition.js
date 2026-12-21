@@ -1,7 +1,7 @@
 import { isIslandAvailable } from '../islands/IslandCatalog.js';
 
 const KEY_ACCESS_ISLAND_IDS = new Set(['island-05', 'island-06']);
-const GLACIAL_DUNGEON_KEY_ID = 'key';
+const ACCESS_KEY_ITEM_ID = 'key';
 
 export default class WorldTransition {
   constructor(gameScene) {
@@ -18,12 +18,12 @@ export default class WorldTransition {
     if (!game.player?.alive) return false;
 
     const requiresKey = KEY_ACCESS_ISLAND_IDS.has(islandId);
-    if (requiresKey && (game.itemInventory?.getQuantity(GLACIAL_DUNGEON_KEY_ID) || 0) < 1) return false;
+    if (requiresKey && (game.itemInventory?.getQuantity(ACCESS_KEY_ITEM_ID) || 0) < 1) return false;
 
     this.transitioning = true;
     game.movementEngine?.clearManualDestination();
     if (requiresKey) {
-      const consumed = game.itemInventory.consume(GLACIAL_DUNGEON_KEY_ID, 1);
+      const consumed = game.itemInventory.consume(ACCESS_KEY_ITEM_ID, 1);
       if (!consumed.changed) {
         this.transitioning = false;
         return false;
@@ -33,7 +33,7 @@ export default class WorldTransition {
     game.flushProgress?.();
     if (!game.writeProgress?.({ currentIslandId: islandId })) {
       if (requiresKey) {
-        game.itemInventory.add(GLACIAL_DUNGEON_KEY_ID, 1);
+        game.itemInventory.add(ACCESS_KEY_ITEM_ID, 1);
         game.flushProgress?.();
       }
       this.transitioning = false;
