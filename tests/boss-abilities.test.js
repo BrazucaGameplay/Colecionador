@@ -99,7 +99,8 @@ test('Vigia do Pântano dispara laser progressivo que acompanha o jogador e caus
   abilities.update(200, 100);
   assert.equal(player.health, healthBeforeImpact);
   abilities.update(300, 100);
-  assert.ok(player.health < healthBeforeImpact);
+  assert.equal(player.stats.defense > 0, true);
+  assert.equal(healthBeforeImpact - player.health, boss.stats.attack);
   assert.equal(beamState.beam, null);
 
   abilities.destroy();

@@ -22,6 +22,9 @@ export const VIGIA_DO_PANTANO_BOSS = Object.freeze({
   behavior: Object.freeze({ kind: 'stationary' }),
   basicAttack: null,
   laserAttack: Object.freeze({
+    id: 'eye-laser', name: 'Feixe de Energia',
+    description: 'O feixe roxo ignora 100% da Defesa do alvo e causa dano verdadeiro diretamente à Vida.',
+    bestiaryDescription: 'O feixe de energia roxo ignora 100% da Defesa do alvo e causa dano verdadeiro diretamente à Vida.',
     cooldownMs: 3000, range: 1500, projectileSpeed: 2800, maxFlightMs: 1800,
     eyeAnchor: Object.freeze({ x: 0, y: 0.78 })
   }),

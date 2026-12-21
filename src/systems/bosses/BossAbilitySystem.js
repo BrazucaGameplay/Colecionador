@@ -243,12 +243,14 @@ export default class BossAbilitySystem {
 
   applyVigiaLaserDamage(beam, now) {
     const amount = Math.max(1, Number(beam.source?.stats?.attack) || 1);
-    const penetration = Number(beam.source?.stats?.penetration) || 0;
-    const apply = (value, defensePenetration) => this.player.takeDamage(value, now, defensePenetration);
+    const penetration = Math.max(0, Number(this.player.stats?.defense) || 0);
+    const apply = value => this.player.takeDamage(
+      value, now, Math.max(penetration, Number(this.player.stats?.defense) || 0)
+    );
     if (this.effectRuntime) {
       this.effectRuntime.applyDamage({
         source: beam.source, target: this.player, amount, penetration, now,
-        damageType: 'skill', apply
+        damageType: 'true-damage', apply
       });
     } else {
       apply(amount, penetration);

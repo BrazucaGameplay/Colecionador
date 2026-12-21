@@ -1,3 +1,9 @@
+## 2.41.96 — dano verdadeiro no Feixe de Energia do Vigia
+
+- O Feixe de Energia ignora 100% da Defesa do jogador e aplica dano verdadeiro diretamente à Vida, mantendo o pipeline compartilhado de eventos de combate e a proteção temporária de invulnerabilidade.
+- A carta do Vigia no Bestiário identifica a habilidade e informa explicitamente a penetração total da Defesa e o dano verdadeiro.
+- Versão PATCH: 2.41.95 → 2.41.96.
+
 ## 2.41.95 — restaurar o laser progressivo do Vigia
 
 - Restaurada a implementação original do laser HTML/CSS: feixe roxo que avança do olho em direção ao jogador, acompanha seu deslocamento e causa dano somente no impacto.

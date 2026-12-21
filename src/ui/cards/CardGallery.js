@@ -361,7 +361,11 @@ export default class CardGallery {
       }
       if (entry.description) back.append(node('p', 'html-game-ui__card-description', entry.description));
       if (entry.category === 'boss') {
-        const abilities = entry.definition?.abilities || [];
+        const laserAttack = entry.definition?.laserAttack;
+        const abilities = [
+          ...(entry.definition?.abilities || []),
+          ...(laserAttack?.bestiaryDescription ? [laserAttack] : [])
+        ];
         if (abilities.length) {
           back.append(node('span', 'html-game-ui__card-back-section-title', 'HABILIDADES'));
           const list = node('div', 'html-game-ui__card-back-list');
