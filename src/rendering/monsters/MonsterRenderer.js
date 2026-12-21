@@ -329,7 +329,7 @@ export default class MonsterRenderer {
         const y = startY + (endY - startY) * progress - arc;
         const heading = Math.atan2(endY - y, endX - x);
         orb.setPosition(x, y).setRotation(heading);
-        orb.setScale(0.96 + Math.sin(progress * Math.PI * 8) * 0.08);
+        orb.setScale((0.96 + Math.sin(progress * Math.PI * 8) * 0.08) * 2);
 
         trailPoints.push({ x, y });
         if (trailPoints.length > 9) trailPoints.shift();
