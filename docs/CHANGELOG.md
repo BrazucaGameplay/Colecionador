@@ -1,3 +1,7 @@
+## 2.41.59 — ocultar informações inexistentes nos destinos
+
+- Removidas as linhas de monstros, Boss e respawn quando não há dados válidos; informações existentes continuam sendo exibidas.
+
 ## 2.41.58 — alinhar textos e referências dos destinos
 
 - Atualizados os textos de carregamento/retorno, ferramenta de edição, comentários e referências dos Bosses para os nomes atuais.

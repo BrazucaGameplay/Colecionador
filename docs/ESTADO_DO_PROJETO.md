@@ -1,3 +1,8 @@
+## 2.41.59 — ocultar informações inexistentes nos destinos
+
+- Linhas de monstros, Boss e respawn aparecem somente quando há dados válidos para exibir.
+- Destinos sem encontros não exibem mensagens de ausência nem campos vazios.
+
 ## 2.41.58 — alinhar textos de retorno e referências dos destinos
 
 - Textos de carregamento e retorno usam Base e destino, sem o nome anterior.

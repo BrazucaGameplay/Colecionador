@@ -99,19 +99,29 @@ export default class IslandSelectionPanel {
       heading.append(element('span', 'html-game-ui__island-difficulty', ISLAND_DIFFICULTY[island.id] || 'Não definida'));
       info.append(heading);
 
-      const monsterText = details.monsters.length
-        ? details.monsters.map(monster => monster.name + ' ×' + monster.maxAlive).join(' · ')
-        : 'Nenhum cadastrado';
-      const bossText = details.bosses.length
-        ? details.bosses.map(boss => boss.name + ' ×' + boss.maxAlive).join(' · ')
-        : 'Nenhum cadastrado';
+      if (details.monsters.length) {
+        const monsterText = details.monsters
+          .map(monster => monster.name + ' ×' + monster.maxAlive)
+          .join(' · ');
+        info.append(createInfoLine('Monstros', monsterText));
+      }
+      if (details.bosses.length) {
+        const bossText = details.bosses
+          .map(boss => boss.name + ' ×' + boss.maxAlive)
+          .join(' · ');
+        info.append(createInfoLine('Boss', bossText));
+      }
       const respawnEntries = [
-        ...details.monsters.map(monster => monster.name + ' ' + formatRespawn(monster.respawnMs)),
-        ...details.bosses.map(boss => boss.name + ' ' + formatRespawn(boss.respawnMs))
+        ...details.monsters
+          .filter(monster => Number.isFinite(monster.respawnMs) && monster.respawnMs > 0)
+          .map(monster => monster.name + ' ' + formatRespawn(monster.respawnMs)),
+        ...details.bosses
+          .filter(boss => Number.isFinite(boss.respawnMs) && boss.respawnMs > 0)
+          .map(boss => boss.name + ' ' + formatRespawn(boss.respawnMs))
       ];
-      info.append(createInfoLine('Monstros', monsterText));
-      info.append(createInfoLine('Boss', bossText));
-      info.append(createInfoLine('Respawn', respawnEntries.length ? respawnEntries.join(' · ') : '—'));
+      if (respawnEntries.length) {
+        info.append(createInfoLine('Respawn', respawnEntries.join(' · ')));
+      }
       item.append(info);
       this.list.append(item);
     }
