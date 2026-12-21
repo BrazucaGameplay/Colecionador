@@ -1,3 +1,8 @@
+## 2.41.77 — centralizar ícone das poções nos slots
+
+- Ajustado o alinhamento e a escala interna da arte da poção para centralizá-la visualmente no círculo.
+- Preservado o componente compartilhado dos slots de habilidade.
+
 ## 2.41.76 — posicionar poções acima das habilidades
 
 - Corrigida a ordem da HUD: dois slots de poção empilhados verticalmente acima dos três slots de habilidade.

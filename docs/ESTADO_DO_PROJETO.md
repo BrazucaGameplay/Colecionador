@@ -1,3 +1,8 @@
+## 2.41.77 — centralizar ícone das poções nos slots
+
+- Ajustado o enquadramento do ícone da poção dentro do círculo compartilhado com as habilidades, com escala interna de 90%, alinhamento central e pequeno ajuste vertical.
+- O componente, a moldura e o tamanho externo do slot permanecem os mesmos das habilidades.
+
 ## 2.41.76 — posicionar poções acima das habilidades
 
 - Os dois slots de poção passam a ocupar as duas primeiras posições da mesma coluna vertical dos slots de habilidade.
