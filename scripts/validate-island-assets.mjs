@@ -288,8 +288,8 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
         portalInteraction?.radiusX !== 330 || portalInteraction?.radiusY !== 430 ||
         portalInteraction?.activationRange !== 520 ||
         portalInteraction?.approach?.x !== 2450 || portalInteraction?.approach?.y !== 850 ||
-        portalInteraction?.showPortalMarker !== false) {
-      throw new Error('A Base deve preservar as estruturas independentes e usar o portal incorporado ao terreno com interação configurada, sem asset ou marcador duplicado.');
+        portalInteraction?.showPortalMarker !== true) {
+      throw new Error('A Base deve preservar as estruturas independentes e usar o portal incorporado ao terreno com interação configurada, sem asset de portal duplicado; o marcador textual é permitido.');
     }
     for (const [key, expected] of expectedAssets) {
       const items = layout.filter(item => item.assetKey === key);

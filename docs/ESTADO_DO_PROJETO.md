@@ -1,3 +1,7 @@
+## 2.41.85 — alinhar validação do marcador do portal
+
+- Atualizada a regra da Base para permitir o marcador textual do portal, sem permitir asset de portal duplicado. A validação continua conferindo a interação e as estruturas originais.
+
 ## 2.41.84 — habilitar indicador do portal na Base
 
 - Ativada a exibição do indicador do portal, que estava explicitamente desabilitada na configuração da Base. Mantido o padrão visual dourado e a instrução “TOQUE PARA VIAJAR”.

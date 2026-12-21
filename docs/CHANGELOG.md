@@ -1,3 +1,7 @@
+## 2.41.85 — alinhar validação do marcador do portal
+
+- O validador passa a exigir o marcador textual habilitado na Base e continua proibindo asset de portal duplicado.
+
 ## 2.41.84 — habilitar indicador do portal na Base
 
 - Corrigida a configuração `showPortalMarker` para exibir o indicador dourado do portal na Base.
