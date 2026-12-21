@@ -1,3 +1,7 @@
+## 2.41.87 — reposicionar indicador do portal na Base
+
+- Deslocado o indicador para baixo e alinhado horizontalmente ao centro visual do portal da Base. O deslocamento é configurado na interação, sem alterar a posição nem a área de interação do portal.
+
 ## 2.41.86 — corrigir nome do indicador do portal
 
 - O título do indicador passa a exibir somente “PORTAL”, sem o complemento “DA ÁRVORE ANCESTRAL”.

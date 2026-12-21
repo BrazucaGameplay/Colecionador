@@ -56,6 +56,8 @@ export const ISLAND_07_CONFIG = Object.freeze({
       radiusY: 430,
       activationRange: 520,
       approach: Object.freeze({ x: 2450, y: 850 }),
+      discoveryLabelOffsetX: 190,
+      discoveryLabelOffsetY: 330,
       showPortalMarker: true
     })
   })

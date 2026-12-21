@@ -1,3 +1,7 @@
+## 2.41.87 — reposicionar indicador do portal na Base
+
+- Ajustada a posição horizontal e vertical do indicador para ficar centralizado e mais próximo do portal.
+
 ## 2.41.86 — corrigir nome do indicador do portal
 
 - Padronizado o título do indicador para “PORTAL”.

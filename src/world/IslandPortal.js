@@ -55,7 +55,7 @@ export function createIslandPortal(scene, config) {
 
   const title = 'PORTAL';
   const markerY = -labelOffset;
-  const marker = scene.add.container(0, 0)
+  const marker = scene.add.container(Number(definition.discoveryLabelOffsetX) || 0, 0)
     .setScale(Number(definition.portalMarkerScale) > 0 ? Number(definition.portalMarkerScale) : 1);
   const glow = scene.add.circle(0, markerY - 58, 28, 0xf4c76a, 0.2)
     .setStrokeStyle(4, 0xffe0a0, 0.95);
