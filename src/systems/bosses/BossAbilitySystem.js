@@ -1,4 +1,5 @@
 import { ANIMATION_SPEED_MULTIPLIER } from '../../core/config/animation.js';
+import { WORLD_UNITS_PER_METER } from '../../core/config/index.js';
 
 const PROJECTILE_RADIUS = 16;
 const PROJECTILE_SCALE = 1.6;
@@ -19,6 +20,7 @@ export default class BossAbilitySystem {
       if (!boss.alive) continue;
       const basicAttack = boss.definition.basicAttack;
       if (basicAttack?.kind === 'green-orb' && this.player?.alive) this.updateGreenOrb(entry, basicAttack, now);
+      if (basicAttack?.kind === 'eye-laser' && this.player?.alive) this.updateEyeLaser(entry, basicAttack, now);
       const swampAbility = boss.definition.abilities?.find(item => item.id === 'swamp-field');
       if (swampAbility && this.player?.alive) this.updateSwampField(boss, swampAbility, now);
       const ability = boss.definition.abilities?.find(item => item.id === 'seismic-stun');
@@ -63,16 +65,55 @@ export default class BossAbilitySystem {
         state.telegraph?.destroy(); state.telegraph = null;
         this.destroyProjectile(state);
         this.destroyChargingOrb(state);
+        this.destroyBeam(state);
         if (!state.areaActive) this.states.delete(id);
       } else if (!boss.alive) {
         state.telegraph?.destroy(); state.telegraph = null;
         this.destroyProjectile(state);
         this.destroyChargingOrb(state);
+        this.destroyBeam(state);
         state.castUntil = 0; boss.isCasting = false;
       }
     }
     this.updateProjectiles(now, delta);
   }
+  updateEyeLaser(entry, ability, now) {
+    const boss = entry.entity;
+    let state = this.states.get(boss.id);
+    if (!state) { state = { eyeLaserCooldownUntil: 0, beam: null }; this.states.set(boss.id, state); }
+    if (boss.isStunned?.(now) || now < state.eyeLaserCooldownUntil) return;
+    const dx = this.player.x - boss.x, dy = this.player.y - boss.y;
+    const range = Number.isFinite(ability.range) ? Math.max(0, ability.range)
+      : Math.max(0, Number(boss.definition.attackRangeMeters) || 0) * WORLD_UNITS_PER_METER;
+    if (dx * dx + dy * dy > range * range) return;
+    state.eyeLaserCooldownUntil = now + Math.max(1, Number(ability.cooldownMs) || 3000);
+
+    const spriteHeight = Number(entry.renderer?.sprite?.displayHeight) || 128;
+    const startX = boss.x, startY = boss.y - Math.max(48, spriteHeight * 0.55);
+    const beam = this.scene.add.graphics();
+    for (const [width, color, alpha] of [[22, 0x7e22ce, 0.24], [9, 0xa855f7, 0.92], [2, 0xf3e8ff, 1]]) {
+      beam.lineStyle(width, color, alpha).beginPath().moveTo(startX, startY).lineTo(this.player.x, this.player.y).strokePath();
+    }
+    if (this.scene.depthManager?.apply) this.scene.depthManager.apply(beam, Math.max(startY, this.player.y), 'foreground');
+    else beam.setDepth(PROJECTILE_DEPTH);
+    this.destroyBeam(state);
+    state.beam = beam;
+    const removeBeam = () => { if (state.beam === beam) state.beam = null; beam.destroy(); };
+    if (this.scene.tweens?.add) {
+      this.scene.tweens.add({ targets: beam, alpha: 0, duration: 180, ease: 'Cubic.easeOut', onComplete: removeBeam });
+    } else if (this.scene.time?.delayedCall) {
+      state.beamTimer = this.scene.time.delayedCall(180, removeBeam);
+    } else removeBeam();
+
+    boss.setFacing?.(dx, dy);
+    this.effectRuntime?.applyDamage({
+      source: boss, target: this.player, amount: Math.max(1, Number(boss.stats?.attack) || 1),
+      penetration: boss.stats?.penetration || 0, now, damageType: 'basic-attack',
+      apply: (amount, penetration) => this.player.takeDamage(amount, now, penetration)
+    });
+    this.player.markCombat?.(now);
+  }
+
   updateGreenOrb(entry, ability, now) {
     const boss = entry.entity;
     let state = this.states.get(boss.id);
@@ -212,8 +253,15 @@ export default class BossAbilitySystem {
     for (const state of this.states.values()) {
       this.destroyChargingOrb(state);
       this.destroyProjectile(state);
+      this.destroyBeam(state);
       state.castUntil = 0;
     }
+  }
+  destroyBeam(state) {
+    state?.beamTimer?.remove?.(false);
+    if (state) state.beamTimer = null;
+    state?.beam?.destroy();
+    if (state) state.beam = null;
   }
   destroyChargingOrb(state) {
     if (!state?.orb) return;
@@ -331,6 +379,7 @@ export default class BossAbilitySystem {
       state.telegraph?.destroy();
       this.destroyChargingOrb(state);
       this.destroyProjectile(state);
+      this.destroyBeam(state);
       state.areaSprite?.destroy(); state.areaTimer?.remove?.(false);
       this.clearRootVinesSlow(state);
     }

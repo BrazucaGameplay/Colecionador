@@ -20,7 +20,7 @@ export const VIGIA_DO_PANTANO_BOSS = Object.freeze({
   }),
   stats, experience: 10000, collision: Object.freeze({ radius: 24 }), deathDurationMs: 650,
   behavior: Object.freeze({ kind: 'stationary' }),
-  basicAttack: null,
+  basicAttack: Object.freeze({ id: 'eye-laser', kind: 'eye-laser', cooldownMs: 3000 }),
   abilities: Object.freeze([]),
   activity: Object.freeze({ activation: 'within-combat-radius', combatRadius: 1500, aiEnabledOutsideCombatRadius: false }),
   animation: Object.freeze({

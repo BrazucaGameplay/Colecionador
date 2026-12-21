@@ -15,8 +15,11 @@ function createEffectRuntime() {
   return new EffectRuntime({ pipeline: new CombatEventPipeline(), scheduler: new EffectScheduler() });
 }
 function createScene() {
-  const circles = [];
-  return { circles, add: { circle(x, y, radius) {
+  const circles = [], beams = [];
+  return { circles, beams, tweens: { add(config) { config.onComplete?.(); } }, add: { graphics() {
+    const beam = { commands: [], destroyed: false, lineStyle(width, color, alpha) { this.commands.push({ type: 'lineStyle', width, color, alpha }); return this; }, beginPath() { this.commands.push({ type: 'beginPath' }); return this; }, moveTo(x, y) { this.commands.push({ type: 'moveTo', x, y }); return this; }, lineTo(x, y) { this.commands.push({ type: 'lineTo', x, y }); return this; }, strokePath() { this.commands.push({ type: 'strokePath' }); return this; }, setDepth() { return this; }, destroy() { this.destroyed = true; } };
+    beams.push(beam); return beam;
+  }, circle(x, y, radius) {
     const circle = { x, y, radius, fillColor: arguments[3], fillAlpha: arguments[4], destroyed: false, setStrokeStyle(lineWidth, color, alpha) { this.strokeStyle = { lineWidth, color, alpha }; return this; }, setDepth() { return this; },
       setPosition(nx, ny) { this.x = nx; this.y = ny; return this; }, destroy() { this.destroyed = true; } };
     circles.push(circle); return circle;
@@ -64,4 +67,40 @@ test('stun bloqueia movimento e ataque do jogador durante sua duração', () => 
   combat.setTarget(target.id); combat.update(1000);
   assert.equal(player.isStunned(2999), true); assert.equal(player.isStunned(3000), false);
   combat.destroy(); movement.destroy();
+});
+
+test('Vigia do Pântano dispara o laser roxo e causa dano a cada 3 segundos', () => {
+  const scene = createScene();
+  const player = new Player({ x: 100, y: 0 });
+  const boss = new Monster({
+    id: 'boss-guardiao-do-pantano-test',
+    speciesId: 'guardiao-do-pantano',
+    x: 0, y: 0,
+    definition: getBossDefinition('guardiao-do-pantano'),
+    spawnZoneId: 'test'
+  });
+  const manager = { entries: new Map([[boss.id, { entity: boss, renderer: { sprite: { displayHeight: 700 } } }]]) };
+  const effectRuntime = createEffectRuntime();
+  const abilities = new BossAbilitySystem(scene, { manager, player, movement: { unregisterActor() {} }, effectRuntime });
+
+  assert.equal(boss.definition.basicAttack.kind, 'eye-laser');
+  assert.equal(boss.definition.basicAttack.cooldownMs, 3000);
+  abilities.update(0);
+  const healthAfterFirstShot = player.health;
+  assert.ok(healthAfterFirstShot < player.maxHealth);
+  assert.equal(scene.beams.length, 1);
+  assert.ok(scene.beams[0].commands.some(command => command.type === 'lineStyle' && command.color === 0xa855f7));
+
+  abilities.update(2999);
+  assert.equal(player.health, healthAfterFirstShot);
+  abilities.update(3000);
+  assert.ok(player.health < healthAfterFirstShot);
+  const healthAfterSecondShot = player.health;
+
+  player.setPosition(100000, 0);
+  abilities.update(6000);
+  assert.equal(player.health, healthAfterSecondShot);
+
+  abilities.destroy();
+  effectRuntime.destroy();
 });

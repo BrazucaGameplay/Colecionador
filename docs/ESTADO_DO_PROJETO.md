@@ -1,3 +1,9 @@
+## 2.41.93 — corrigir ataque do Vigia do Pântano
+
+- Corrigido o ataque básico do Vigia: o Boss estacionário dispara o laser roxo contra o jogador dentro do alcance, causando o dano já definido a cada 3 segundos.
+- O ataque respeita o alcance, o intervalo e o estado de atordoamento, e aplica dano pelo pipeline compartilhado.
+- Versão PATCH: 2.41.92 → 2.41.93.
+
 ## 2.41.92 — integrar itens de Boss e Chave na loja
 
 - Cadastrados Coração de Gelo e Olho como itens sem efeito, com drops garantidos de Tharion e do Vigia do Pântano, respectivamente.
