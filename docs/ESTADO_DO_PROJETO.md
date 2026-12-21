@@ -1,3 +1,10 @@
+## 2.41.126 — corrigir origem da onda e destacar explosão
+
+- A onda passa a partir da mão armada, calculada pela área visível do sprite e pela direção do ataque, em vez do ponto de apoio do jogador.
+- Explosão ampliada e reforçada com fragmentos mais largos, contornos luminosos, núcleo branco e duas ondas de choque.
+- O aumento é exclusivamente visual; raio de dano de 1,5 m e dano adicional de 75% permanecem inalterados.
+- Versão PATCH: 2.41.125 → 2.41.126.
+
 ## 2.41.125 — aumentar bônus de alcance da Onda Xamânica
 
 - Aumentado o bônus de alcance de ataque da Globina Xamã de +4 m para +8 m.

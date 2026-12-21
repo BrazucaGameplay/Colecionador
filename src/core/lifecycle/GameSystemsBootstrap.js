@@ -269,7 +269,7 @@ export default class GameSystemsBootstrap {
         stats: { set: modifiers => player.setWaifuPassiveModifiers?.(modifiers) },
       }
     }) : null;
-    scene.globinaXamaVfx = new GlobinaXamaVfx(scene, player);
+    scene.globinaXamaVfx = new GlobinaXamaVfx(scene, player, characterRenderer);
     scene.damageNumberSystem = new DamageNumberSystem(scene, {
       pipeline: scene.combatEventPipeline, player, monsterManager, bossManager
     });
