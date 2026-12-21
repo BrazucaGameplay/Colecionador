@@ -1,3 +1,8 @@
+## 2.41.89 — corrigir nomes dos assets e aproximar indicador do portal
+
+- Corrigidos os nomes de quatro assets de itens sem recomprimir ou modificar as imagens; `chave.webp` permanece inalterado.
+- Aproximado o indicador do portal pelo ajuste de seu deslocamento vertical relativo ao ponto de ancoragem.
+
 ## 2.41.88 — centralizar e aproximar indicador do portal
 
 - Corrigidos os dois eixos do indicador: centralizado horizontalmente e deslocado para baixo, mais próximo do portal.

@@ -1,3 +1,8 @@
+## 2.41.89 — corrigir nomes dos assets e aproximar indicador do portal
+
+- Renomeados quatro assets com caracteres não permitidos para nomes ASCII compatíveis com o validador, preservando os blobs originais e seus bytes. O asset `chave.webp` foi mantido sem alteração.
+- O indicador mantém o alinhamento horizontal no ponto de referência do portal e passa a usar deslocamento vertical de 110 unidades.
+
 ## 2.41.88 — centralizar e aproximar indicador do portal
 
 - Removido o deslocamento horizontal do indicador e reduzido o deslocamento vertical de 330 para 180, posicionando-o no eixo central do portal e mais abaixo, próximo ao arco.
