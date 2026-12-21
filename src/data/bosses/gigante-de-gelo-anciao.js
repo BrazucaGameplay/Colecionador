@@ -4,7 +4,7 @@ const runSouth = asset('run', 'south', 'corrida_frente.png');
 const stats = Object.freeze({ attack: 175, defense: 95, penetration: 0, attackSpeed: 1.5, movementSpeed: 0.8, maxHealth: 4000, maxEnergy: 100, healthRegen: 2, energyRegen: 1, tenacity: 80 });
 export const GIGANTE_DE_GELO_ANCIAO_BOSS = Object.freeze({
   id: 'gigante-de-gelo-anciao', category: 'boss', name: 'Gigante de Gelo Ancião', unique: true, speed: 200, attackRangeMeters: 8, visualScaleMultiplier: 2,
-  bestiary: Object.freeze({ name: 'Gigante de Gelo Ancião', description: 'Uma criatura colossal e ancestral que domina as terras congeladas da Ilha Glacial. Seu porte imponente e seus ataques corpo a corpo fazem dele uma presença temida por qualquer aventureiro que ouse atravessar seu território.', cardAsset: 'assets/cards/bosses/gigante_de_gelo_anciao.webp' }),
+  bestiary: Object.freeze({ name: 'Gigante de Gelo Ancião', description: 'Uma criatura colossal e ancestral que domina as região Glacial. Seu porte imponente e seus ataques corpo a corpo fazem dele uma presença temida por qualquer aventureiro que ouse atravessar seu território.', cardAsset: 'assets/cards/bosses/gigante_de_gelo_anciao.webp' }),
   stats, experience: 20000, collision: Object.freeze({ radius: 48 }), deathDurationMs: 667,
   behavior: Object.freeze({ kind: 'basic-melee', attacks: Object.freeze(['basic-attack']) }),
   basicAttack: Object.freeze({ id: 'basic-attack', kind: 'melee', name: 'Golpe do Colosso', bestiaryDescription: 'O Gigante de Gelo Ancião ergue seus braços enormes e desfere um golpe corpo a corpo devastador, usando sua força colossal para esmagar quem se aproxima.', animation: Object.freeze({

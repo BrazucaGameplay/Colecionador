@@ -1,5 +1,5 @@
 /**
- * Posicionamento inicial da decoração da Ilha Glacial.
+ * Posicionamento inicial da decoração da região Glacial.
  * Coordenadas no mundo 6000 × 8400; terreno começa em Y=2400; Y é a âncora inferior de cada asset.
  * As posições são uma primeira distribuição e poderão ser refinadas no editor.
  */

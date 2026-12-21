@@ -1,5 +1,5 @@
 /**
- * Estruturas da Ilha-Base.
+ * Estruturas da Base.
  * Coordenadas no mundo 4096 × 3072; Y ancora o centro inferior da fundação.
  */
 const collision = (offsetY, radiusX, radiusY) => Object.freeze({

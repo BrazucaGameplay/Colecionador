@@ -1,3 +1,9 @@
+## 2.41.58 — alinhar textos de retorno e referências dos destinos
+
+- Textos de carregamento e retorno usam Base e destino, sem o nome anterior.
+- Comentários, ferramenta de edição, encontros e documentação dos Bosses alinhados aos nomes Glacial e Bosque do Guardião.
+- Teste do catálogo reforçado para impedir que qualquer destino volte a conter “ilha” no nome.
+
 ## 2.41.57 — remover “Ilha” dos nomes dos destinos
 
 - Destinos exibidos: Base, Floresta dos Novatos, Cordilheira Nefasta, Pântano dos Olhos, Glacial, Masmorra Glacial e Bosque do Guardião.

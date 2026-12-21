@@ -108,7 +108,7 @@ A definição do Boss é global e independente do local. Cada aparição é uma 
 - O ponto de spawn e a ativação são dados do encontro; nunca devem ser gravados na definição global do Boss.
 - Assets ficam em `public/assets/bosses/<boss-id>/` e são compartilhados por todas as aparições.
 
-Os Bosses registrados são o Sentinela Caído (`sentinela-caido`), o Vigia do Pântano (`guardiao-do-pantano`), o Guardião da Floresta (`guardiao-da-floresta`) e o Gigante de Gelo Ancião (`gigante-de-gelo-anciao`). O ID técnico do Vigia mantém o valor legado para preservar descoberta, encontro e respawn dos saves existentes. O Vigia permanece estacionário, usa uma spritesheet de oito quadros para repouso e imagem estática para combate, e ataca exclusivamente com o laser roxo HTML/CSS. O encontro do Vigia fica na ilha isolada ao norte do Pântano dos Olhos (Ilha 3); o Guardião da Floresta aparece na clareira nordeste da Ilha do Bosque (Ilha 6).
+Os Bosses registrados são o Sentinela Caído (`sentinela-caido`), o Vigia do Pântano (`guardiao-do-pantano`), o Guardião da Floresta (`guardiao-da-floresta`) e o Gigante de Gelo Ancião (`gigante-de-gelo-anciao`). O ID técnico do Vigia mantém o valor legado para preservar descoberta, encontro e respawn dos saves existentes. O Vigia permanece estacionário, usa uma spritesheet de oito quadros para repouso e imagem estática para combate, e ataca exclusivamente com o laser roxo HTML/CSS. O encontro do Vigia fica na área isolada ao norte do Pântano dos Olhos (região 3); o Guardião da Floresta aparece na clareira nordeste da Ilha do Bosque (Ilha 6).
 
 ## 5. Bestiário e cartas
 

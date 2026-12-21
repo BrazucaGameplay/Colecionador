@@ -1,5 +1,5 @@
 /**
- * Estruturas fixas da Ilha do Bosque.
+ * Estruturas fixas do Bosque do Guardião.
  * Coordenadas no mundo 4096 × 3598, proporcionais ao terreno original 1200 × 1054.
  * Árvores distribuídas pelas bordas da clareira para preservar a área central de combate.
  */

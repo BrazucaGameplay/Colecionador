@@ -13,6 +13,7 @@ test('catálogo coloca a Base em primeiro lugar e mantém os sete destinos dispo
     ['island-05', 'Masmorra Glacial', true],
     ['island-06', 'Bosque do Guardião', true]
   ]);
+  assert.ok(entries.every(entry => !/ilha/i.test(entry.name)), 'nenhum destino deve conter “ilha” no nome');
   assert.equal(entries[7].id, 'future-islands');
   assert.equal(entries[7].available, false);
   assert.equal(entries[7].placeholder, true);

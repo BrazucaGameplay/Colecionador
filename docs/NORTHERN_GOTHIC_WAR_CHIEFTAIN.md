@@ -1,6 +1,6 @@
 # Northern Gothic War Chieftain
 
-**Estado:** runtime independente integrado e ativo na Ilha Glacial (Ilha 4).  
+**Estado:** runtime independente integrado e ativo na região Glacial (região 4).  
 **ID:** `northern-gothic-war-chieftain` — Boss especial.
 
 ## Arquitetura

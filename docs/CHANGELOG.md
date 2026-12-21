@@ -1,3 +1,8 @@
+## 2.41.58 — alinhar textos e referências dos destinos
+
+- Atualizados os textos de carregamento/retorno, ferramenta de edição, comentários e referências dos Bosses para os nomes atuais.
+- Adicionada uma asserção no teste do catálogo para impedir “ilha” nos nomes dos destinos.
+
 ## 2.41.57 — remover “Ilha” dos nomes dos destinos
 
 - Renomeados os destinos para Base, Floresta dos Novatos, Cordilheira Nefasta, Pântano dos Olhos, Glacial, Masmorra Glacial e Bosque do Guardião.

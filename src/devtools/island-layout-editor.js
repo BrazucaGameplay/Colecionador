@@ -14,14 +14,14 @@ const TARGET_LABELS = Object.freeze({
 });
 
 /**
- * Ferramenta exclusiva de desenvolvimento para posicionar estruturas da Ilha-Base
+ * Ferramenta exclusiva de desenvolvimento para posicionar estruturas da Base
  * e copiar coordenadas. Nunca faz parte do bundle de produção.
  */
 export default class IslandLayoutEditor {
   constructor(scene) {
     const islandId = scene?.activeIslandId || scene?.islandConfig?.id;
     if (!scene?.add || islandId !== 'island-07' || !scene.cameraController) {
-      throw new TypeError('O editor de posição exige a Ilha-Base e a câmera inicializada.');
+      throw new TypeError('O editor de posição exige a Base e a câmera inicializada.');
     }
     this.scene = scene;
     this.islandId = islandId;
@@ -124,7 +124,7 @@ export default class IslandLayoutEditor {
     const parent = document.getElementById('game');
     if (!parent) throw new Error('Container #game não encontrado para o editor.');
     this.root = document.createElement('section');
-    this.root.setAttribute('aria-label', 'Editor de assets da Ilha-Base');
+    this.root.setAttribute('aria-label', 'Editor de assets da Base');
     this.root.dataset.htmlGameUi = 'true';
     Object.assign(this.root.style, {
       position: 'absolute', zIndex: '15000', top: 'max(8px, env(safe-area-inset-top))',
@@ -137,7 +137,7 @@ export default class IslandLayoutEditor {
     });
 
     const heading = document.createElement('div');
-    heading.textContent = 'EDITOR DA ILHA-BASE — posição e tamanho dos assets';
+    heading.textContent = 'EDITOR DA BASE — posição e tamanho dos assets';
     heading.style.color = '#f6d28b';
     this.root.append(heading);
 

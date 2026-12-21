@@ -69,7 +69,7 @@ export default class Game extends Phaser.Scene {
       this.islandCoordinateVersions['island-03'] = 2;
       this.savedProgress.islandPositions = positions;
       if (!this.saveManager.save({ islandPositions: positions, islandCoordinateVersions: this.islandCoordinateVersions })) {
-        console.warn('A posição antiga da Nova Ilha será migrada novamente após uma gravação bem-sucedida.');
+        console.warn('A posição antiga do Pântano dos Olhos será migrada novamente após uma gravação bem-sucedida.');
       }
     }
     if ((Number(this.islandCoordinateVersions['island-04']) || 0) < 2) {
@@ -81,10 +81,10 @@ export default class Game extends Phaser.Scene {
       this.islandCoordinateVersions['island-04'] = 2;
       this.savedProgress.islandPositions = positions;
       if (!this.saveManager.save({ islandPositions: positions, islandCoordinateVersions: this.islandCoordinateVersions })) {
-        console.warn('A posição antiga da Ilha Glacial será migrada novamente após uma gravação bem-sucedida.');
+        console.warn('A posição antiga da região Glacial será migrada novamente após uma gravação bem-sucedida.');
       }
     }
-    // A entrada do jogo é sempre a Ilha-Base. Transições internas preservam o destino no registry.
+    // A entrada do jogo é sempre a Base. Transições internas preservam o destino no registry.
     const requestedIslandId = this.registry.get('activeIslandId') || 'island-07';
     this.islandConfig = getIslandDefinition(requestedIslandId) || getIslandDefinition('island-07');
     this.activeIslandId = this.islandConfig.id;
@@ -96,8 +96,8 @@ export default class Game extends Phaser.Scene {
     } catch (error) {
       this.handleInitializationFailure(
         error,
-        'Não foi possível carregar a ilha ativa.',
-        'Falha ao carregar a ilha. Recarregue o jogo.'
+        'Não foi possível carregar o destino ativo.',
+        'Falha ao carregar o destino. Recarregue o jogo.'
       );
       return;
     }
@@ -159,7 +159,7 @@ export default class Game extends Phaser.Scene {
     } catch (error) {
       this.handleInitializationFailure(
         error,
-        'Não foi possível montar o mundo da ilha.',
+        'Não foi possível montar o mundo do destino.',
         'Falha ao preparar o mapa e suas estruturas. Recarregue o jogo.'
       );
       return;
@@ -410,7 +410,7 @@ export default class Game extends Phaser.Scene {
 
   }
 
-  showLoadingScreen(message = 'Carregando a próxima ilha...') {
+  showLoadingScreen(message = 'Carregando o próximo destino...') {
     window.dispatchEvent(new CustomEvent('colecionador:loading-show', { detail: { message } }));
   }
 
@@ -645,7 +645,7 @@ export default class Game extends Phaser.Scene {
       if (!this.saveManager.save({ player: playerData, currentIslandId: 'island-07', islandPositions })) return false;
       this._islandTransitionPending = true;
       this.registry.set('activeIslandId', 'island-07');
-      this.showLoadingScreen?.('Retornando à Ilha-Base...');
+      this.showLoadingScreen?.('Retornando à Base...');
       this.scene.restart();
       return true;
     }
