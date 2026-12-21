@@ -1,3 +1,8 @@
+## 2.41.90 — substituir artes antigas dos itens
+
+- O catálogo usa `pocao-vida.webp` e `pocao-energia.webp` nas poções da loja e do inventário.
+- Removidas as artes antigas das duas poções, da chave, do coração congelado e do troféu; permanecem os novos arquivos enviados pelo autor.
+
 ## 2.41.89 — corrigir nomes dos assets e aproximar indicador do portal
 
 - Renomeados quatro assets com caracteres não permitidos para nomes ASCII compatíveis com o validador, preservando os blobs originais e seus bytes. O asset `chave.webp` foi mantido sem alteração.

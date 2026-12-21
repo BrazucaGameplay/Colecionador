@@ -35,6 +35,13 @@ test('Rosa tem a descrição e o efeito de presente definidos', () => {
 });
 
 
+test('Poção de Vida usa a arte transparente cadastrada', () => {
+  const potion = getItemDefinition('health-potion');
+  assert.equal(potion.iconAsset, 'assets/items/pocao-vida.webp');
+  assert.equal(potion.healthRestore, 250);
+  assert.equal(potion.shopPrice, 50);
+});
+
 test('Gold é acumulado, validado e restaurado separadamente dos itens', () => {
   const manager = new ItemInventoryManager({ gold: 25 });
   assert.equal(manager.getGold(), 25);
@@ -50,7 +57,7 @@ test('Gold é acumulado, validado e restaurado separadamente dos itens', () => {
 test('Poção de Energia usa a arte cadastrada e define restauração e preço', () => {
   const potion = getItemDefinition('energy-potion');
   assert.equal(potion.name, 'Poção de Energia');
-  assert.equal(potion.iconAsset, 'assets/items/energy-potion.webp');
+  assert.equal(potion.iconAsset, 'assets/items/pocao-energia.webp');
   assert.equal(potion.energyRestore, 25);
   assert.equal(potion.shopPrice, 35);
   const manager = new ItemInventoryManager();

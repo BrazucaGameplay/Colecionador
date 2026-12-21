@@ -1,3 +1,8 @@
+## 2.41.90 — substituir artes antigas dos itens
+
+- Atualizadas as artes da Poção de Vida e da Poção de Energia para os novos WebP enviados em `public/assets/items/`.
+- Removidos os cinco arquivos antigos de itens substituídos.
+
 ## 2.41.89 — corrigir nomes dos assets e aproximar indicador do portal
 
 - Corrigidos os nomes de quatro assets de itens sem recomprimir ou modificar as imagens; `chave.webp` permanece inalterado.
