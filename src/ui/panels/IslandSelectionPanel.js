@@ -1,4 +1,7 @@
-import { getIslandCatalog } from '../../world/islands/IslandCatalog.js';
+import { getIslandCatalog, getIslandDefinition } from '../../world/islands/IslandCatalog.js';
+import { getBossDefinition } from '../../data/bosses/index.js';
+import { getBossEncountersForIsland } from '../../world/boss-encounters/index.js';
+import { MONSTER_DEFINITIONS } from '../../data/monsters/index.js';
 import { createElement as element, getAssetUrl as asset } from '../dom.js';
 
 const ISLAND_ICON_PATHS = Object.freeze({
@@ -10,6 +13,45 @@ const ISLAND_ICON_PATHS = Object.freeze({
   'island-05': 'assets/ui/ícones_planetas/masmorra-glacial-tharion-624x156-1.webp',
   'island-06': 'assets/ui/ícones_planetas/ilha-do-bosque-guardiao-624x156.webp'
 });
+
+const ISLAND_DIFFICULTY = Object.freeze({
+  'island-07': 'Fácil',
+  'island-01': 'Fácil',
+  'island-02': 'Médio',
+  'island-03': 'Difícil',
+  'island-04': 'Extremo',
+  'island-05': 'Não definida',
+  'island-06': 'Difícil'
+});
+
+function formatRespawn(milliseconds) {
+  if (!Number.isFinite(milliseconds) || milliseconds <= 0) return '—';
+  const seconds = milliseconds / 1000;
+  return Number.isInteger(seconds) ? seconds + ' s' : seconds.toLocaleString('pt-BR') + ' s';
+}
+
+function getIslandDetails(islandId) {
+  const config = getIslandDefinition(islandId);
+  const zones = (config?.spawnZones || []).filter(zone => zone.enabled !== false);
+  const monsters = zones.map(zone => ({
+    name: MONSTER_DEFINITIONS[zone.speciesId]?.name || zone.speciesId,
+    maxAlive: zone.maxAlive,
+    respawnMs: zone.respawnMs
+  }));
+  const bosses = getBossEncountersForIsland(islandId, { enabledOnly: true }).map(encounter => ({
+    name: getBossDefinition(encounter.bossId)?.name || encounter.bossId,
+    maxAlive: encounter.maxAlive,
+    respawnMs: encounter.respawnMs
+  }));
+  return { monsters, bosses };
+}
+
+function createInfoLine(label, value) {
+  const line = element('p', 'html-game-ui__island-info-line');
+  line.append(element('span', 'html-game-ui__island-info-label', label + ': '));
+  line.append(document.createTextNode(value));
+  return line;
+}
 
 export default class IslandSelectionPanel {
   constructor(game, host, { onSelect = () => {} } = {}) {
@@ -33,6 +75,7 @@ export default class IslandSelectionPanel {
       const iconPath = ISLAND_ICON_PATHS[island.id];
       if (!iconPath) continue;
       const current = island.id === this.game?.activeIslandId, locked = !island.available;
+      const item = element('section', 'html-game-ui__island-item');
       const button = element('button', 'html-game-ui__island-entry' + (locked ? ' is-locked' : '') + (current ? ' is-current' : ''));
       button.type = 'button';
       button.disabled = locked || current;
@@ -47,7 +90,30 @@ export default class IslandSelectionPanel {
       image.setAttribute('aria-hidden', 'true');
       button.append(image);
       if (!locked && !current) button.addEventListener('click', () => this.onSelect(island.id));
-      this.list.append(button);
+      item.append(button);
+
+      const details = getIslandDetails(island.id);
+      const info = element('div', 'html-game-ui__island-details');
+      const heading = element('div', 'html-game-ui__island-details-heading');
+      heading.append(element('h3', 'html-game-ui__island-name', island.name));
+      heading.append(element('span', 'html-game-ui__island-difficulty', ISLAND_DIFFICULTY[island.id] || 'Não definida'));
+      info.append(heading);
+
+      const monsterText = details.monsters.length
+        ? details.monsters.map(monster => monster.name + ' ×' + monster.maxAlive).join(' · ')
+        : 'Nenhum cadastrado';
+      const bossText = details.bosses.length
+        ? details.bosses.map(boss => boss.name + ' ×' + boss.maxAlive).join(' · ')
+        : 'Nenhum cadastrado';
+      const respawnEntries = [
+        ...details.monsters.map(monster => monster.name + ' ' + formatRespawn(monster.respawnMs)),
+        ...details.bosses.map(boss => boss.name + ' ' + formatRespawn(boss.respawnMs))
+      ];
+      info.append(createInfoLine('Monstros', monsterText));
+      info.append(createInfoLine('Boss', bossText));
+      info.append(createInfoLine('Respawn', respawnEntries.length ? respawnEntries.join(' · ') : '—'));
+      item.append(info);
+      this.list.append(item);
     }
   }
   destroy() { this.root?.remove(); this.root = null; this.host = null; this.game = null; this.onSelect = null; }

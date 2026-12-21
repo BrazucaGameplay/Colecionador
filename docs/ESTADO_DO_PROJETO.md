@@ -1,3 +1,9 @@
+## 2.41.56 — adicionar informações aos destinos do teletransporte
+
+- Cada imagem de destino agora é acompanhada pelo nome do local, classificação de dificuldade, população máxima por espécie, quantidade máxima de Bosses e tempos de respawn.
+- Quantidades e respawns de monstros e Bosses são lidos dos catálogos e configurações atuais do mundo; destinos sem encontros cadastrados são identificados sem inventar população.
+- Adicionado espaçamento e separador ornamental discreto entre os destinos, preservando as imagens panorâmicas sem retângulos externos.
+
 ## 2.41.55 — corrigir URL do ícone da Ilha-Base
 
 - Renomeado o arquivo do ícone para `ilha-base-624x156.webp`, removendo `%3F` do caminho público.
