@@ -1,3 +1,10 @@
+## 2.41.120 — adicionar animação e ícone da Onda Xamânica
+
+- Adicionado ícone SVG transparente da espada energizada ao botão HTML da habilidade.
+- Implementada aura animada na lâmina durante os 5 segundos de efeito e onda visual emitida em cada ataque básico, com expansão na área de impacto.
+- Efeitos visuais encerrados no ciclo de vida da cena; valores, alcance, dano e recarga permanecem inalterados.
+- Versão PATCH: 2.41.119 → 2.41.120.
+
 ## 2.41.119 — adicionar Globina Xamã
 
 - Cadastrada Globina Xamã como waifu Incomum, usando a carta final existente e drop exclusivo de 20% no Goblin Xamã, com a distribuição de qualidade padrão.

@@ -22,6 +22,7 @@ import { getWaifuDefinition } from '../../data/waifus/catalog.js';
 import MonsterAIController from '../../systems/monsters/MonsterAIController.js';
 import BossAbilitySystem from '../../systems/bosses/BossAbilitySystem.js';
 import ActorRendererSync from '../../systems/gameplay/ActorRendererSync.js';
+import GlobinaXamaVfx from '../../systems/abilities/GlobinaXamaVfx.js';
 import { WORLD_UNITS_PER_METER } from '../config/index.js';
 
 /** Monta e encerra a simulação de gameplay e seus adaptadores de cena. */
@@ -268,6 +269,9 @@ export default class GameSystemsBootstrap {
         stats: { set: modifiers => player.setWaifuPassiveModifiers?.(modifiers) },
       }
     }) : null;
+    scene.globinaXamaVfx = new GlobinaXamaVfx(scene, player, () =>
+      Boolean(scene.abilityRuntime?.getPlayerAttackModifier?.(scene.time?.now || 0))
+    );
     scene.damageNumberSystem = new DamageNumberSystem(scene, {
       pipeline: scene.combatEventPipeline, player, monsterManager, bossManager
     });
@@ -305,6 +309,7 @@ export default class GameSystemsBootstrap {
         };
         applyBasicDamage(target, damage);
         if (!attackModifier?.areaRadiusMeters || !attackModifier?.damageRatio) return;
+        scene.globinaXamaVfx?.playWave(target, attackModifier.areaRadiusMeters);
         const radius = attackModifier.areaRadiusMeters * WORLD_UNITS_PER_METER;
         const radiusSquared = radius * radius;
         const waveDamage = Math.max(1, damage * attackModifier.damageRatio);
@@ -390,6 +395,7 @@ export default class GameSystemsBootstrap {
     scene.gameplaySimulation?.destroy(); scene.gameplaySimulation = null;
     scene.monsterManager?.setCombatEventPipeline?.(null);
     scene.bossManager?.setCombatEventPipeline?.(null);
+    scene.globinaXamaVfx?.destroy(); scene.globinaXamaVfx = null;
     scene.damageNumberSystem?.destroy(); scene.damageNumberSystem = null;
     scene.abilityRuntime?.destroy(); scene.abilityRuntime = null;
     scene.abilityVfx?.destroy(); scene.abilityVfx = null;

@@ -136,7 +136,7 @@ export const WAIFU_CATALOG = Object.freeze([
     cardAsset: 'assets/cards/waifus/globina_xama_630x945_sem_nome.webp',
     activeAbility: createActiveAbility({
       id: 'globina-xama-onda-xamanica', name: 'Onda Xamânica',
-      kind: 'basic-attack-enhancement', cooldownMs: 10000,
+      kind: 'basic-attack-enhancement', iconAsset: 'assets/ui/abilities/globina-xama-onda-xamanica.svg', cooldownMs: 10000,
       cost: Object.freeze({ energy: 0 }),
       targeting: Object.freeze({ type: 'self' }),
       basicAttackModifier: Object.freeze({
