@@ -163,7 +163,7 @@ export default class MonsterRenderer {
     this.shadow.setVisible(this.inView && this.currentState !== 'death');
   }
 
-  play(state, now = 0, target = null, durationMs = null) {
+  play(state, now = 0, target = null, durationMs = null, onAttackImpact = null) {
     if (this.destroyed || !this.sprite) return false;
     if (this.currentState === 'death' && state !== 'death') return false;
     if ((state === 'idle' || state === 'walking') &&
@@ -229,6 +229,42 @@ export default class MonsterRenderer {
       this.actionUntil = 0;
     }
     if (state === 'attack' && this.monster.speciesId === 'goblin') this.throwDaggerAt(target);
+    if (state === 'attack' && this.monster.speciesId === 'goblin-xama' &&
+        !this.throwPurpleOrbAt(target, onAttackImpact, now)) onAttackImpact?.(now);
+    return true;
+  }
+
+  throwPurpleOrbAt(target, onImpact, launchNow = 0) {
+    if (this.destroyed || !this.scene?.add?.circle || !this.scene?.tweens || !this.monster?.alive || !target?.alive) return false;
+    const dx = target.x - this.monster.x;
+    const dy = target.y - this.monster.y;
+    const distance = Math.hypot(dx, dy);
+    if (!Number.isFinite(distance) || distance < 1) return false;
+    const angle = Math.atan2(dy, dx);
+    const startX = this.monster.x + Math.cos(angle) * 28;
+    const startY = this.monster.y - 34 + Math.sin(angle) * 12;
+    const glow = this.scene.add.circle(0, 0, 17, 0x8b2cff, 0.24);
+    const aura = this.scene.add.circle(0, 0, 10, 0xb34cff, 0.72);
+    const core = this.scene.add.circle(0, 0, 5, 0xf0d7ff, 1);
+    const orb = this.scene.add.container(startX, startY, [glow, aura, core]).setDepth(1200);
+    const entry = { container: orb, tween: null };
+    this.projectiles.add(entry);
+    const finish = () => {
+      this.projectiles.delete(entry);
+      if (orb.active) orb.destroy();
+    };
+    const duration = Math.min(1400, Math.max(220, distance / 700 * 1000));
+    entry.tween = this.scene.tweens.add({
+      targets: orb, x: target.x, y: target.y - 12, scale: 1.35, duration, ease: 'Linear',
+      onComplete: () => {
+        if (this.monster?.alive && target?.alive) {
+          const currentNow = Number(this.scene?.time?.now);
+          onImpact?.(Number.isFinite(currentNow) ? currentNow : launchNow + duration);
+        }
+        finish();
+      },
+      onStop: finish
+    });
     return true;
   }
 

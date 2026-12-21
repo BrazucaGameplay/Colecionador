@@ -82,6 +82,9 @@ export const MONSTER_DROP_TABLES = Object.freeze({
     }),
     Object.freeze({ id: 'lobo-invernal-rose', kind: 'item', itemId: 'rose', name: 'Rosa', chance: 0.30 })
   ]),
+  'goblin-xama': Object.freeze([
+    Object.freeze({ id: 'goblin-xama-rose', kind: 'item', itemId: 'rose', name: 'Rosa', chance: 0.30 })
+  ]),
   goblin: Object.freeze([
     Object.freeze({
       id: 'goblin-globina-card', kind: 'waifu-card', waifuId: 'globina',

@@ -50,6 +50,19 @@ const goblinDirections = prefix => Object.freeze({
   east: prefix + '_direita.png',
   north: prefix + '_costas.png'
 });
+
+const goblinXamaSheet = (id, file, frameRate, loop, durationMs = 0) => Object.freeze({
+  id, key: 'monster-goblin-xama-' + id, path: 'assets/monsters/globin_xama/' + file,
+  frameWidth: 156, frameHeight: 156, frameCount: 8, frameRate, loop, durationMs,
+  directionRows: Object.freeze({ south: 0, west: 1, east: 2, north: 3 }), requireAlpha: true
+});
+const goblinXamaAnimations = Object.freeze({
+  idle: goblinXamaSheet('ritual', 'goblin_xama_ritual_156px_transparente.webp', 6, true),
+  walking: goblinXamaSheet('running', 'goblin_xama_corrida_156px_transparente.webp', 12, true),
+  attack: goblinXamaSheet('battle', 'goblin_xama_batalha_156px_transparente.webp', 10, false, 800),
+  death: goblinXamaSheet('death', 'goblin_xama_morte_156px_transparente.webp', 8, false, 1000)
+});
+
 const goblinAnimations = Object.freeze({
   idle: goblinStatic('idle', 'idle.png'),
   walking: goblinDirectionalSheet('running', goblinDirections('corrida'), 12, true),
@@ -187,6 +200,22 @@ export const MONSTER_DEFINITIONS = Object.freeze({
       originY: 0.92,
       attackDurationMs: 667,
       animations: goblinAnimations
+    })
+  }),
+
+  'goblin-xama': Object.freeze({
+    id: 'goblin-xama', name: 'Goblin Xamã', rarity: 'Comum', category: 'monster', spawnable: true,
+    maxHealth: 650, speed: 180, defense: 35,
+    stats: Object.freeze({
+      attack: 90, defense: 35, penetration: 0, attackSpeed: 0.55,
+      movementSpeed: 0.72, maxHealth: 650, maxEnergy: 80,
+      healthRegen: 0.25, energyRegen: 0.4, tenacity: 0
+    }),
+    experience: 350, drops: getMonsterDropTable('goblin-xama'),
+    collision: Object.freeze({ radius: 22 }), attackRangeMeters: 8, deathDurationMs: 1000,
+    visual: Object.freeze({
+      enabled: true, scale: 1.75, shadowScale: 1.7, originX: 0.5, originY: 0.92,
+      attackDurationMs: 800, animations: goblinXamaAnimations
     })
   }),
 

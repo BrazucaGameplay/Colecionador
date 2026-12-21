@@ -37,15 +37,28 @@ export default class CombatResolver {
       const interval = 1000 / Math.max(0.1, Number(monster.effectiveAttackSpeed ?? monster.stats?.attackSpeed) || 1);
       monster.nextMonsterAttackAt = now + interval;
       monster.markCombat(now);
-      const incomingDamage = Math.max(1, Number(monster.stats?.attack) || 1);
-      const penetration = monster.stats?.penetration || 0;
-      const apply = (amount, defensePenetration) => this.player.takeDamage(amount, now, defensePenetration);
-      if (this.eventPipeline) this.eventPipeline.applyDamage({ source: monster, target: this.player, amount: incomingDamage, penetration, now, apply });
-      else apply(incomingDamage, penetration);
+      if (monster.speciesId === 'goblin-xama') {
+        const launched = entry.renderer?.play?.('attack', now, this.player, null, impactNow => {
+          this.applyMonsterDamage(monster, impactNow);
+        });
+        if (!launched) this.applyMonsterDamage(monster, now);
+        continue;
+      }
+      this.applyMonsterDamage(monster, now);
       if (!this.player?.alive) break;
-      this.player.markCombat(now);
       entry.renderer?.play?.('attack', now, this.player);
     }
+  }
+  applyMonsterDamage(monster, now) {
+    if (!monster?.alive || !this.player?.alive) return { applied: 0, dead: false };
+    const amount = Math.max(1, Number(monster.stats?.attack) || 1);
+    const penetration = monster.stats?.penetration || 0;
+    const apply = (value, defensePenetration) => this.player.takeDamage(value, now, defensePenetration);
+    const result = this.eventPipeline
+      ? this.eventPipeline.applyDamage({ source: monster, target: this.player, amount, penetration, now, apply })
+      : apply(amount, penetration);
+    if (this.player?.alive) this.player.markCombat(now);
+    return result;
   }
   getPlayerAttackCooldown(now = 0) {
     const remainingMs = Math.max(0, this.nextPlayerAttackAt - now);

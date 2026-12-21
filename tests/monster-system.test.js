@@ -17,6 +17,7 @@ import {
 } from '../src/core/config/index.js';
 import { MONSTER_DEFINITIONS } from '../src/data/monsters/index.js';
 import { ISLAND_01_MONSTER_SPAWNS } from '../src/world/spawn-layout/island-01.js';
+import { ISLAND_03_CONFIG } from '../src/world/islands/pantano-dos-olhos/config.js';
 import WorldNavigation from '../src/world/WorldNavigation.js';
 
 const definition = { id: 'test-monster', maxHealth: 2, speed: 100, defense: 0, collision: { radius: 8 } };
@@ -50,6 +51,69 @@ test('slime usa os quatro WebP finais já existentes no repositório', () => {
   assert.equal(slime.visual.shadowScale, 1.5);
   assert.equal(slime.collision.radius, 18);
   assert.equal(slime.drops.length, 2);
+});
+
+test('Goblin Xamã usa os quatro spritesheets 8×4 de 156 px e alcance à distância', () => {
+  const shaman = MONSTER_DEFINITIONS['goblin-xama'];
+  assert.ok(shaman);
+  assert.equal(shaman.attackRangeMeters, 8);
+  assert.equal(shaman.stats.attack, 90);
+  assert.equal(shaman.stats.maxHealth, 650);
+  assert.deepEqual(Object.keys(shaman.visual.animations), ['idle', 'walking', 'attack', 'death']);
+  const expectedFiles = {
+    idle: 'goblin_xama_ritual_156px_transparente.webp',
+    walking: 'goblin_xama_corrida_156px_transparente.webp',
+    attack: 'goblin_xama_batalha_156px_transparente.webp',
+    death: 'goblin_xama_morte_156px_transparente.webp'
+  };
+  for (const [state, file] of Object.entries(expectedFiles)) {
+    const pack = shaman.visual.animations[state];
+    assert.equal(pack.path, 'assets/monsters/globin_xama/' + file);
+    assert.equal(pack.frameWidth, 156);
+    assert.equal(pack.frameHeight, 156);
+    assert.equal(pack.frameCount, 8);
+    assert.deepEqual({ ...pack.directionRows }, { south: 0, west: 1, east: 2, north: 3 });
+    assert.equal(pack.requireAlpha, true);
+  }
+  assert.equal(shaman.drops.length, 1);
+  assert.equal(shaman.drops[0].itemId, 'rose');
+});
+
+test('Goblin Xamã só causa dano quando o projétil alcança o jogador', () => {
+  const player = new Player({ x: 300, y: 0 });
+  const shaman = new Monster({
+    id: 'shaman-test', speciesId: 'goblin-xama', x: 0, y: 0,
+    definition: MONSTER_DEFINITIONS['goblin-xama'], spawnZoneId: 'shaman-zone'
+  });
+  let impact = null;
+  const entry = {
+    entity: shaman, mode: 'combat',
+    renderer: { currentState: null, actionUntil: 0, play(_state, _now, _target, _duration, callback) { impact = callback; return true; } }
+  };
+  const combat = new CombatResolver({ player, getTargets: () => [], getAttackers: () => new Set([entry]) });
+  combat.update(0);
+  assert.equal(player.health, 100);
+  assert.equal(typeof impact, 'function');
+  impact(500);
+  assert.equal(player.health, 10);
+  combat.destroy();
+});
+
+test('Goblin Xamã usa alcance de combate de 8 metros', () => {
+  const shaman = MONSTER_DEFINITIONS['goblin-xama'];
+  const player = { x: 0, y: 0 };
+  const modeAt = distance => getMonsterBehaviorMode(player, { x: distance, y: 0, definition: shaman });
+  assert.equal(modeAt(600), 'combat');
+  assert.equal(modeAt(600.01), 'pursuit');
+});
+
+test('Pântano adiciona zona própria do Goblin Xamã sem alterar o spawn do Goblin comum', () => {
+  const goblin = ISLAND_03_CONFIG.spawnZones.find(entry => entry.speciesId === 'goblin');
+  const shaman = ISLAND_03_CONFIG.spawnZones.find(entry => entry.speciesId === 'goblin-xama');
+  assert.equal(goblin.maxAlive, 60);
+  assert.equal(shaman.maxAlive, 10);
+  assert.equal(shaman.minLevel, 12);
+  assert.equal(shaman.spawnIntervalMs, 2500);
 });
 
 test('ilha mantém o limite de 100 slimes e sua zona de surgimento', () => {

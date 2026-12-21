@@ -1,3 +1,11 @@
+## 2.41.98 — adicionar Goblin Xamã ao Pântano dos Olhos
+
+- Adicionada a espécie Goblin Xamã com atributos próprios, experiência e tabela de drop independente, além de uma zona de surgimento exclusiva no Pântano.
+- Integrados os quatro spritesheets WebP existentes (ritual, corrida, batalha e morte), com quadros de 156 × 156, oito quadros e quatro direções.
+- Implementado ataque à distância com projétil de energia roxa; o dano é aplicado no impacto e utiliza o pipeline compartilhado de combate.
+- Mantida a zona e a configuração do Goblin comum sem alterações.
+- Versão PATCH: 2.41.97 → 2.41.98.
+
 ## 2.41.97 — remover spawn de Orcs do Pântano
 
 - Removida exclusivamente a zona de nascimento dos Orcs do Pântano dos Olhos.

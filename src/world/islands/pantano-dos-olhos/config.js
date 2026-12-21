@@ -51,6 +51,21 @@ export const ISLAND_03_CONFIG = Object.freeze({
       retryMs: 1000,
       spawnIntervalMs: 1000,
       enabled: true
+    }),
+    Object.freeze({
+      id: 'goblin-xama-island-03',
+      speciesId: 'goblin-xama',
+      minLevel: 12,
+      x: 1536,
+      y: 1536 + ISLAND_03_VERTICAL_OFFSET,
+      radius: 1000,
+      maxAlive: 10,
+      minPlayerDistance: 0,
+      collisionRadius: 22,
+      respawnMs: 1000,
+      retryMs: 1000,
+      spawnIntervalMs: 2500,
+      enabled: true
     })]),
   spawn: Object.freeze({ x: 1536, y: 1536 + ISLAND_03_VERTICAL_OFFSET }),
   interactions: Object.freeze({
