@@ -40,6 +40,7 @@ export const ISLAND_07_CONFIG = Object.freeze({
       approach: Object.freeze({ x: 3017, y: 1410 })
     }),
     cage: Object.freeze({ id: 'island-07-cage-2', x: 3362, y: 1436, hitArea: Object.freeze({ radiusX: 220, radiusY: 190 }), activationRange: 500, approach: Object.freeze({ x: 3362, y: 1690 }) }),
+    bestiary: Object.freeze({ id: 'island-07-bestiary', x: 1136, y: 832, hitArea: Object.freeze({ radiusX: 230, radiusY: 205 }), activationRange: 500, approach: Object.freeze({ x: 1136, y: 1090 }) }),
     islandHub: Object.freeze({
       id: 'island-07-main-portal',
       type: 'portal',

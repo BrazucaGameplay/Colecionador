@@ -1,3 +1,9 @@
+## 2.41.67 — transferir o acesso ao Bestiário para a Base
+
+- A estrutura Bestiário da Base passa a abrir o painel de registros; o asset existente é mantido.
+- Adicionado indicador de toque acima da estrutura, área de interação ampla e aproximação automática.
+- Removida a opção Bestiário do menu; o acesso ocorre pela estrutura no mundo.
+
 ## 2.41.66 — transferir o acesso à Jaula para a Base
 
 - A jaula central da Base passa a abrir o painel de waifus; as jaulas laterais permanecem decorativas.
