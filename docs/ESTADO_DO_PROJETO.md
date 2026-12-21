@@ -1,3 +1,12 @@
+## 2.41.106 — alinhar a documentação do Tharion ao runtime especial
+
+- Corrigidos na documentação os atributos-base e o cooldown individual conforme `definition.js`: vida 3.000 e cooldown 5.000 ms.
+- Documentada a diferença entre cooldown individual e intervalo mínimo de retorno da habilidade na rotação de seis etapas.
+- Registrados o nível mínimo 40, a faixa aleatória centralizada no nível do jogador (±2) e o escalonamento de 5% por nível para ataque, defesa e vida máxima.
+- Corrigida a descrição arquitetural: Tharion permanece fora de `BOSS_DEFINITIONS` e do `BossManager`, mas seu encontro é integrado à cena e ao combate por adaptadores próprios; sua definição é incluída diretamente no Bestiário.
+- Nenhum atributo, habilidade, comportamento ou regra de combate foi alterado.
+- Versão PATCH: 2.41.105 → 2.41.106.
+
 ## 2.41.105 — reduzir ataque-base do Gigante de Gelo Ancião
 
 - Reduzido o ataque-base do Gigante de Gelo Ancião de 175 para 160.

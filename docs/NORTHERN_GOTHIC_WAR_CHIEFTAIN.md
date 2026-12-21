@@ -5,15 +5,15 @@
 
 ## Arquitetura
 
-Código exclusivo em `src/systems/bosses/northern-gothic-war-chieftain/` e renderização exclusiva em `src/rendering/bosses/northern-gothic-war-chieftain/`. Não herda nem importa sistemas de monstros ou Bosses existentes. A fronteira com o hospedeiro limita-se aos adaptadores explícitos `selectTargets` e `applyDamage`; nenhum sistema existente foi alterado ou conectado.
+A definição, a entidade, o runtime, a rotação, a execução das habilidades e a renderização são exclusivos de Tharion, em `src/systems/bosses/northern-gothic-war-chieftain/` e `src/rendering/bosses/northern-gothic-war-chieftain/`. Tharion não é incluído em `BOSS_DEFINITIONS`, não é gerenciado pelo `BossManager` convencional e não usa o sistema compartilhado de habilidades de Bosses. O encontro próprio é instanciado pela cena da Ilha Glacial e conectado ao ciclo de vida do jogo. Os adaptadores `selectTargets` e `applyDamage` fazem a ponte com o jogador; `GameSystemsBootstrap` também o inclui explicitamente na coleta de alvos e no pipeline de combate. O Bestiário o inclui diretamente a partir de sua definição especial, sem movê-lo para o catálogo convencional.
 
 ## Atributos
 
-Ataque 30; defesa 12; penetração 5; velocidade de ataque 0 (sem AA); movimento 0,75; vida 4.500; energia 100; regeneração de vida 3/s; regeneração de energia 2/s; tenacidade 3.
+Ataque 30; defesa 12; penetração 5; velocidade de ataque 0 (sem AA); movimento 0,75; vida-base 3.000; energia 100; regeneração de vida 3/s; regeneração de energia 2/s; tenacidade 3.
 
 ## Habilidades
 
-Todas custam 2 de energia, têm cooldown de 6.000 ms contado do início e animação de 1.000 ms (8 frames a 8 FPS), sem loop.
+Todas custam 2 de energia, têm cooldown individual de 5.000 ms contado do início e animação de 1.000 ms (8 frames a 8 FPS), sem loop.
 
 | Ordem | Habilidade | Dano | Efeito/alvo |
 |---:|---|---:|---|
@@ -24,7 +24,11 @@ Todas custam 2 de energia, têm cooldown de 6.000 ms contado do início e anima�
 | 5 | Crown of the Endless Winter | 85 | Grande área ao redor do Boss |
 | 6 | Wolfblood Frost Oath | 90 | Alvo único |
 
-A próxima habilidade começa imediatamente após 1.000 ms; a rotação completa dura 6.000 ms e reinicia. A regeneração repõe os 12 pontos gastos por ciclo. Não há ataque básico, pausa ou intervalo adicional.
+A rotação tenta executar uma habilidade a cada 1.000 ms, seguindo a ordem cadastrada e reiniciando após a sexta. O cooldown gravado para cada habilidade é de 5.000 ms; como a sequência contém seis etapas de 1.000 ms, uma habilidade já executada só volta a ser elegível após pelo menos 6.000 ms na rotação normal. A regeneração repõe os 12 pontos gastos ao longo de cada ciclo completo. Não há ataque básico, pausa ou intervalo adicional.
+
+## Nível e escalonamento
+
+O encontro chama `MonsterLevelResolver` com nível-base 40 e nível mínimo 40. O nível do jogador centraliza a faixa aleatória de surgimento em até dois níveis abaixo ou acima: o limite inferior é `max(40, nível do jogador - 2)` e o superior é `max(limite inferior, nível do jogador + 2)`. Portanto, Tharion não recebe necessariamente o nível exato do jogador. O resolvedor aplica crescimento de 5% por nível acima do nível 1 aos atributos `attack`, `defense` e `maxHealth`; os demais atributos da definição permanecem sem esse escalonamento.
 
 ## Assets e API
 
@@ -32,4 +36,4 @@ Usa as spritesheets corporais e os três VFX existentes em `public/assets/bosses
 
 ## Limites
 
-A ficha não fornece distâncias, largura do cone, raios ou expiração do escudo. O escudo persiste até absorver 100 pontos; nova ativação renova o valor. Nenhum alcance fictício foi adicionado. O Boss permanece fora do catálogo e dos gerenciadores compartilhados. O encontro próprio o instancia na Ilha Glacial, inicia a rotação quando o jogador entra no raio de engajamento de 1.500 unidades e encerra todos os recursos no shutdown da cena. O jogador pode atacá-lo a 150 unidades. A seleção de alvo é o jogador único; geometrias individuais de cone/área continuam sem dimensões adicionais porque a ficha não as define.
+A ficha não fornece distâncias, largura do cone, raios ou expiração do escudo. O escudo persiste até absorver 100 pontos; nova ativação renova o valor. Nenhum alcance fictício foi adicionado. Tharion permanece fora do catálogo convencional de Bosses e dos gerenciadores compartilhados, mas é incluído diretamente no catálogo do Bestiário. O encontro próprio o instancia na Ilha Glacial, inicia a rotação quando o jogador entra no raio de engajamento de 1.500 unidades e encerra todos os recursos no shutdown da cena. O jogador pode atacá-lo a 150 unidades. A seleção de alvo é o jogador único; geometrias individuais de cone/área continuam sem dimensões adicionais porque a ficha não as define.
