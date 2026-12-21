@@ -1,3 +1,8 @@
+## 2.41.78 — ajustar acabamento e escala do ícone de poção
+
+- Removido o segundo círculo interno dos slots de poção.
+- Reduzido e centralizado o ícone da poção dentro do círculo.
+
 ## 2.41.77 — centralizar ícone das poções nos slots
 
 - Ajustado o alinhamento e a escala interna da arte da poção para centralizá-la visualmente no círculo.

@@ -1,3 +1,8 @@
+## 2.41.78 — ajustar acabamento e escala do ícone de poção
+
+- Removido o aro interno adicional dos slots de poção, preservando a moldura externa compartilhada com as habilidades.
+- Ícone da poção reduzido para 64% da área do botão e centralizado horizontal e verticalmente.
+
 ## 2.41.77 — centralizar ícone das poções nos slots
 
 - Ajustado o enquadramento do ícone da poção dentro do círculo compartilhado com as habilidades, com escala interna de 90%, alinhamento central e pequeno ajuste vertical.

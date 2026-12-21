@@ -102,7 +102,7 @@ export default class HtmlGameUI {
     this.potionRow.setAttribute('aria-label', 'Poções rápidas');
     for (let index = 0; index < 2; index += 1) {
       const container = element('div', 'html-game-ui__skill-entry');
-      const button = element('button', 'html-game-ui__skill-button html-game-ui__skill-button--empty');
+      const button = element('button', 'html-game-ui__skill-button html-game-ui__skill-button--empty html-game-ui__skill-button--potion');
       button.type = 'button';
       const image = element('img', 'html-game-ui__skill-icon');
       image.alt = '';
