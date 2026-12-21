@@ -173,12 +173,10 @@ test('menu abre painéis informativos e o toque fora ou o X fecha o overlay', ()
     assert.equal(ui.isUiPointer(20, 20), false);
 
     ui.openPanel('menu');
-    const inventoryMenuButton = findByClass(ui.activePanel.node, 'html-game-ui__menu-grid').children[2];
-    inventoryMenuButton.click();
-    assert.equal(ui.activePanel.key, 'inventory');
-    assert.equal(findByClass(ui.activePanel.node, 'html-game-ui__panel-back'), null, 'inventário não exibe seta de retorno');
-    findByClass(ui.activePanel.node, 'html-game-ui__close').click();
-    assert.equal(ui.activePanel, null, 'o X fecha o inventário sem voltar a outro painel');
+    const menuGrid = findByClass(ui.activePanel.node, 'html-game-ui__menu-grid');
+    assert.equal(menuGrid.children.length, 4, 'o menu mantém somente Bestiário, Jaula, Casa e Ilhas');
+    assert.equal([...menuGrid.children].some(button => button.textContent.includes('Inventário')), false,
+      'o inventário não deve ter atalho no menu');
 
     ui.openPanel('menu');
     findByClass(ui.activePanel.node, 'html-game-ui__close').click();
@@ -316,7 +314,7 @@ test('inventário começa vazio e revela somente a descrição ao selecionar ite
     assert.equal(findByClass(list, 'html-game-ui__inventory-item'), null);
 
     quantity = 1;
-    ui.activePanel.renderInventory();
+    ui.activePanel.inventoryPanel.renderInventory();
     list = findByClass(ui.activePanel.node, 'html-game-ui__inventory-list');
     const rose = findByClass(list, 'html-game-ui__inventory-item');
     assert.equal(rose.children[0].textContent, '🌹');
@@ -385,23 +383,23 @@ test('refresh periódico preserva os elementos do inventário e atualiza somente
     const ui = new HtmlGameUI(scene);
     ui.openPanel('inventory');
     const panel = ui.activePanel;
-    const row = findByClass(panel.inventoryList, 'html-game-ui__inventory-item');
+    const row = findByClass(panel.inventoryPanel.inventoryList, 'html-game-ui__inventory-item');
     const quantityNode = row.children[1];
-    const emptyState = panel.inventoryEmpty;
+    const emptyState = panel.inventoryPanel.inventoryEmpty;
 
     for (let index = 0; index < 10; index += 1) ui.refresh();
-    assert.equal(findByClass(panel.inventoryList, 'html-game-ui__inventory-item'), row,
+    assert.equal(findByClass(panel.inventoryPanel.inventoryList, 'html-game-ui__inventory-item'), row,
       'a atualização sem mudança de dados deve preservar a mesma carta/linha');
     assert.equal(row.children[1], quantityNode, 'o nó da quantidade deve permanecer estável');
-    assert.equal(panel.inventoryEmpty, emptyState, 'o estado vazio não deve ser recriado');
+    assert.equal(panel.inventoryPanel.inventoryEmpty, emptyState, 'o estado vazio não deve ser recriado');
 
     quantity = 3;
     ui.refresh();
-    assert.equal(findByClass(panel.inventoryList, 'html-game-ui__inventory-item'), row,
+    assert.equal(findByClass(panel.inventoryPanel.inventoryList, 'html-game-ui__inventory-item'), row,
       'alterar a quantidade não deve reconstruir a linha nem seus listeners');
     assert.equal(quantityNode.textContent, '3');
     row.click();
-    assert.equal(findByClass(panel.inventoryList, 'html-game-ui__inventory-details') !== null, true);
+    assert.equal(findByClass(panel.inventoryPanel.inventoryList, 'html-game-ui__inventory-details') !== null, true);
     ui.destroy();
   } finally { dom.restore(); }
 });

@@ -1,3 +1,10 @@
+## 2.41.63 — remover o inventário do menu e limpar referências antigas
+
+- O menu deixa de oferecer acesso ao inventário; o painel continua registrado e é aberto pelo baú da Base.
+- Removida a ponte de propriedades e métodos de inventário de `HtmlPanel`; o módulo `InventoryPanel` passa a ser instanciado e atualizado diretamente.
+- Atualizados os testes de interface e removidos seletores CSS sem elementos correspondentes.
+- Consultoria: inventário atual é uma lista de itens empilháveis com consulta de descrição; o uso de presentes continua concentrado na Casa.
+
 ## 2.41.62 — tornar o baú da Base o acesso oficial ao inventário
 
 - Integrado o baú como interação do mundo, com indicação visual e deslocamento até o ponto de aproximação.

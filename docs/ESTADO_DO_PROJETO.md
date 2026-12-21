@@ -1,3 +1,10 @@
+## 2.41.63 — remover o inventário do menu e limpar referências antigas
+
+- Removido o atalho de inventário do menu. O painel permanece registrado e é acessado pelo baú da Base.
+- Removida a camada intermediária de compatibilidade em `HtmlPanel`; o ciclo de vida do painel específico é gerenciado diretamente.
+- Limpos estilos sem uso e ajustados os testes automatizados para a nova rota de acesso.
+- O inventário continua lendo `ItemInventoryManager`; não houve alteração no formato de save, catálogo, drops ou consumo de presentes.
+
 ## 2.41.62 — tornar o baú da Base o acesso oficial ao inventário
 
 - O baú recebe área de toque própria, aproximação automática quando o jogador está distante e indicação visual de interação.

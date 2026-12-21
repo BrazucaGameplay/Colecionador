@@ -8,7 +8,6 @@ export default class MenuPanel {
     const entries = [
       ['Bestiário', 'bestiary'],
       ['Waifus', 'waifus'],
-      ['Inventário', 'inventory'],
       ['Casa', 'house']
     ];
 

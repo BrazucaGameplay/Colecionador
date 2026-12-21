@@ -473,9 +473,7 @@
   object-fit:contain;
   filter:drop-shadow(0 2px 4px rgba(0,0,0,.48));
 }
-.html-game-ui__inventory-detail-icon { text-align:center; font-family:system-ui,sans-serif; font-size:clamp(34px,10vw,48px); line-height:1.1; }
 .html-game-ui__inventory-item.is-selected { filter:drop-shadow(0 0 5px rgba(245,213,138,.75)); }
-.html-game-ui__inventory-item-name,.html-game-ui__inventory-detail-name { color:#F5D58A; font:700 clamp(14px,3.4vw,18px) "Almendra",Georgia,serif; }
 .html-game-ui__inventory-item-quantity {
   position:absolute;
   right:-5px;
@@ -496,15 +494,10 @@
   text-shadow:0 1px 2px #4a170d;
   white-space:nowrap;
 }
-.html-game-ui__inventory-detail-quantity { color:#E9C47E; font-size:clamp(12px,2.8vw,14px); font-weight:700; white-space:nowrap; }
-.html-game-ui__inventory-detail-quantity { text-align:center; }
 .html-game-ui__inventory-details { display:flex; flex-direction:column; align-items:center; gap:9px; width:min(100%,360px); min-width:0; padding:8px 4px; border:0; border-radius:0; background:transparent; text-align:center; }
 .html-game-ui__inventory-item-description { color:#F4E5D0; font-size:clamp(12px,2.9vw,15px); line-height:1.4; }
 
-.html-game-ui__inventory-targets { display:flex; flex-direction:column; gap:7px; padding-top:7px; border-top:1px solid rgba(220,177,105,.35); }
-.html-game-ui__inventory-targets-title { color:#F5D58A; font-size:clamp(12px,2.8vw,15px); }
-.html-game-ui__inventory-hint,.html-game-ui__inventory-empty { color:#E8DCC8; font-size:clamp(12px,2.9vw,15px); line-height:1.4; }
-.html-game-ui__inventory-empty { grid-column:1 / -1; align-self:center; text-align:center; padding:18px; }
+.html-game-ui__inventory-empty { grid-column:1 / -1; align-self:center; text-align:center; padding:18px; color:#E8DCC8; font-size:clamp(12px,2.9vw,15px); line-height:1.4; }
 .html-game-ui__inventory-list.is-detail { justify-content:flex-start; }
 .html-game-ui__inventory-list.is-detail .html-game-ui__inventory-items { flex:0 0 auto; }
 @media (max-width:420px) {

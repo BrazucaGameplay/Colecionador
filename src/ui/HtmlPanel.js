@@ -38,7 +38,6 @@ function formatCompactExperience(value) {
 const INFO = Object.freeze({
   bestiary: ['BESTIÁRIO', 'Registros ainda não conectados', 'O catálogo de espécies será preenchido quando os encontros e as derrotas forem integrados ao sistema de bestiário.'],
   waifus: ['WAIFUS', 'Sistema de vínculos pendente', 'Este painel aguarda a integração dos cards, dos vínculos, dos presentes e das habilidades. Nenhum personagem ou bônus fictício será criado.'],
-  inventory: ['INVENTÁRIO', 'Itens disponíveis', 'Itens obtidos durante a exploração. Presentes podem ser usados nas waifus armazenadas na Casa.'],
   house: ['CASA', 'Sistema ainda não implementado', 'A casa aguarda os sistemas de construção, melhorias e armazenamento. Abrir este painel não consome recursos nem altera o mundo.']
 });
 
@@ -88,6 +87,7 @@ export default class HtmlPanel {
     else if (key === 'menu') this.buildMenu();
     else if (key === 'islands') this.buildIslandSelection();
     else if (key === 'house') this.buildHouse();
+    else if (key === 'inventory') this.inventoryPanel = new InventoryPanel(this.game, this.content);
     else if (key === 'waifu-card-details') this.buildWaifuCardDetails();
     else if (key === 'statue-exchange') this.buildStatueExchange();
     else this.buildInfo();
@@ -102,7 +102,7 @@ export default class HtmlPanel {
   }
 
   buildMenu() {
-    const entries = [['Bestiário','bestiary'],['Jaula','waifus'],['Inventário','inventory'],['Casa','house'],['Ilhas','islands']];
+    const entries = [['Bestiário','bestiary'],['Jaula','waifus'],['Casa','house'],['Ilhas','islands']];
     const grid = element('div', 'html-game-ui__menu-grid');
     for (const [label, key] of entries) {
       grid.append(imageButton(label, UI.button400, () => this.owner.openPanel(key)));
@@ -176,7 +176,6 @@ export default class HtmlPanel {
   }
 
   buildInfo() {
-    if (this.key === 'inventory') { this.buildInventory(); return; }
     if (this.key === 'waifus') {
       this.waifuGalleryHost = element('div', 'html-game-ui__card-gallery-host');
       this.content.append(this.waifuGalleryHost);
@@ -246,13 +245,6 @@ export default class HtmlPanel {
     }
     this.updateBackButton();
   }
-
-  buildInventory() {
-    this.inventoryPanel = new InventoryPanel(this.game, this.content);
-    for (const key of ['inventoryList', 'inventoryEmpty', 'inventoryItems', 'inventoryDetails', 'inventoryRows']) this[key] = this.inventoryPanel[key];
-  }
-
-  renderInventory() { this.inventoryPanel?.renderInventory(); }
 
   renderWaifuCollection() {
     if (!this.cardGallery) return;
@@ -1588,7 +1580,6 @@ export default class HtmlPanel {
     }
     if (this.key === 'inventory') {
       this.inventoryPanel?.refresh();
-      this.updateBackButton();
       return;
     }
     if (this.key === 'waifus') {
