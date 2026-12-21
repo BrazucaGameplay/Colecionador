@@ -1,3 +1,8 @@
+## 2.41.79 — remover contador e centralizar o sinal de adição
+
+- Removido o número de unidades exibido sobre o ícone da poção e também dos rótulos/tooltip.
+- Slots de poção vazios exibem somente um sinal de “+” centralizado; slots preenchidos não exibem contador.
+
 ## 2.41.78 — ajustar acabamento e escala do ícone de poção
 
 - Removido o aro interno adicional dos slots de poção, preservando a moldura externa compartilhada com as habilidades.

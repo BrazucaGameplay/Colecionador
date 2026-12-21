@@ -231,11 +231,12 @@ export default class HtmlGameUI {
       } else {
         entry.image.removeAttribute('src');
       }
-      entry.quantity.textContent = entry.itemId ? String(quantity) : '+';
+      entry.quantity.textContent = entry.itemId ? '' : '+';
+      entry.quantity.hidden = Boolean(entry.itemId);
       entry.button.setAttribute('aria-label', entry.itemId
-        ? item.name + ', quantidade ' + quantity + '. Toque para usar; pressione e segure para trocar.'
-        : 'Escolher poção para o espaço ' + (index + 1));
-      entry.button.title = entry.itemId ? item.name + ' (' + quantity + ') — toque para usar, segure para trocar' : 'Adicionar poção';
+        ? item.name + '. Toque para usar; pressione e segure para trocar.'
+        : 'Adicionar poção ao espaço ' + (index + 1));
+      entry.button.title = entry.itemId ? item.name + ' — toque para usar, segure para trocar' : 'Adicionar poção';
     });
     const cooldown = game.combatResolver?.getPlayerAttackCooldown?.(now) || { remainingMs: 0, durationMs: 0, progress: 1, ready: true };
     const remaining = cooldown.remainingMs || 0;
