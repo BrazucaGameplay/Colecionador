@@ -34,6 +34,7 @@
     "cross-spawn": "7.1.2",
     "tar": "8.0.4",
     "minimatch": "11.0.10",
-    "plist": "5.2.2"
+    "plist": "5.2.2",
+    "@xmldom/xmldom": "0.9.12"
   }
 }
