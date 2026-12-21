@@ -17,11 +17,14 @@ export function createPanelFrame({ key, definition, onClose, onBack, showBack = 
   node.setAttribute('aria-label', definition.label);
   node.addEventListener('pointerdown', event => event.stopPropagation());
 
-  const art = createElement('img', 'html-game-ui__panel-art');
-  art.src = definition.frameAsset;
-  art.alt = '';
-  art.draggable = false;
-  node.append(art);
+  let art = null;
+  if (definition.frameAsset) {
+    art = createElement('img', 'html-game-ui__panel-art');
+    art.src = definition.frameAsset;
+    art.alt = '';
+    art.draggable = false;
+    node.append(art);
+  }
 
   let closeButton = null;
   if (definition.closeable) {

@@ -37,7 +37,7 @@ Cada chave aceita por `openPanel(key)` precisa existir no `PanelRegistry`. O reg
 
 - `label`: nome acessível do diálogo.
 - `className`: classes de geometria e estilo.
-- `frameAsset`: caminho da arte integral da moldura.
+- `frameAsset`: caminho da arte integral da moldura, quando o painel usar uma. Painéis com composição própria em tela cheia podem omitir o asset.
 - `closeable`: presença do botão de fechar.
 - `contentInsets`: área útil relativa à moldura, quando necessária.
 - `grid`: regras específicas da grade, quando aplicáveis.
@@ -53,7 +53,7 @@ Painel desconhecido deve falhar explicitamente antes de substituir o painel atua
 
 ### Adicionar um painel
 
-1. Adicionar sua definição ao registro com arte e classe existentes/aprovadas.
+1. Adicionar sua definição ao registro com a classe visual aprovada e arte de moldura quando aplicável.
 2. Criar apenas o conteúdo específico necessário em `HtmlPanel`.
 3. Reutilizar `PanelFrame` para moldura e controles.
 4. Reutilizar `CardGallery` e `GridLayout` quando o conteúdo for uma coleção.
@@ -144,3 +144,11 @@ A suíte automatizada não substitui a validação visual no aparelho. Não decl
 - Removido o reset `nth-child(n)` que só neutralizava esses offsets agora eliminados.
 - Mantidas as regras de Casa/Jaula efetivamente usadas, inclusive os estilos responsivos e de rolagem. Os demais overrides do Perfil que ainda fornecem tipografia, cores e espaçamento não foram fundidos nesta etapa para evitar alterar a cascata.
 - A alteração remove regras sem efeito no DOM atual; não altera a estrutura dos painéis, dimensões, assets, conteúdo ou comportamento.
+
+
+## 9. Loja em tela cheia
+
+- A loja é aberta pela interação da estrutura `island-07-shop` na Base e usa a camada HTML já montada pela cena `GameUI`.
+- `ShopPanel.js` responde somente pela apresentação e leitura do saldo de Gold. Não implementa catálogo, preços, compra ou persistência.
+- O registro usa uma apresentação sem imagem de moldura, com overlay de tela cheia translúcido; o mundo permanece renderizado ao fundo e o bloqueio de toque continua sob responsabilidade do fluxo existente de visibilidade modal.
+- A ausência de produtos no catálogo atual é explícita. Nenhum item ou preço foi inventado; o módulo de compra deve ser acrescentado somente quando produtos e valores forem definidos.

@@ -33,6 +33,12 @@ export const ISLAND_07_CONFIG = Object.freeze({
       activationRange: 270,
       approach: Object.freeze({ x: 1489, y: 1010 })
     }),
+    shop: Object.freeze({
+      id: 'island-07-shop', x: 1901, y: 768,
+      hitArea: Object.freeze({ radiusX: 220, radiusY: 190 }),
+      activationRange: 500,
+      approach: Object.freeze({ x: 1901, y: 1050 })
+    }),
     house: Object.freeze({
       id: 'island-07-house', x: 3017, y: 1115,
       hitArea: Object.freeze({ radiusX: 320, radiusY: 270 }),

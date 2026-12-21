@@ -10,6 +10,8 @@ Registro ativo: `src/ui/core/PanelRegistry.js`.
 - `painel_1200x1200.webp` — Inventário, quadrado 1:1.
 - `painel_1200x600.webp` — asset horizontal legado, não utilizado na Casa.
 
+- Loja — painel HTML de tela cheia sem asset de moldura; mantém o mapa visível ao fundo e utiliza somente os controles HTML existentes.
+
 ## Símbolos de qualidade
 
 - D — `simbolo_qualidade_D.webp`

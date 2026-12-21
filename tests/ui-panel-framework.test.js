@@ -4,15 +4,16 @@ import { applyGridLayout, resolveGridLayout } from '../src/ui/layout/GridLayout.
 import { getPanelDefinition, getRegisteredPanelKeys } from '../src/ui/core/PanelRegistry.js';
 
 test('registra todos os painéis HTML atualmente suportados', () => {
-  assert.deepEqual(getRegisteredPanelKeys(), ['profile', 'menu', 'bestiary', 'waifus', 'inventory', 'islands', 'audio-settings', 'house', 'statue-exchange']);
+  assert.deepEqual(getRegisteredPanelKeys(), ['profile', 'menu', 'bestiary', 'waifus', 'inventory', 'shop', 'islands', 'audio-settings', 'house', 'statue-exchange']);
 });
 
-test('cada painel registrado define moldura, classe e rótulo acessível', () => {
+test('cada painel registrado define classe e rótulo acessível; a moldura é opcional', () => {
   for (const key of getRegisteredPanelKeys()) {
     const definition = getPanelDefinition(key);
     assert.ok(definition.label);
     assert.ok(definition.className);
-    assert.ok(definition.frameAsset);
+    if (key === 'shop') assert.equal(definition.frameAsset, undefined);
+    else assert.ok(definition.frameAsset);
   }
 });
 

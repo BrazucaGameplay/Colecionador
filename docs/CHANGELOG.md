@@ -1,3 +1,9 @@
+## 2.41.70 — adicionar painel de loja em tela cheia
+
+- A estrutura Loja da Base passa a abrir um painel HTML de tela cheia sobre o mapa, sem a moldura pesada dos painéis tradicionais.
+- Criado o módulo visual independente ShopPanel, com saldo de Gold e área de produtos; o catálogo permanece vazio até existirem produtos e preços definidos.
+- A interação respeita aproximação automática e bloqueio de toque já usados pelas demais estruturas.
+
 ## 2.41.69 — adicionar Gold como moeda do jogo
 
 - Adicionada uma única moeda persistente, Gold, acumulada automaticamente ao derrotar monstros e Bosses.

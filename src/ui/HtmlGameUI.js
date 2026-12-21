@@ -237,7 +237,7 @@ export default class HtmlGameUI {
     }
     // Troca atômica: substituir o conteúdo não fecha nem reabre o modal.
     this.closePanel({ clearHistory: false, notifyVisibility: false });
-    const shade = element('div', 'html-game-ui__shade');
+    const shade = element('div', 'html-game-ui__shade' + (key === 'shop' ? ' html-game-ui__shade--shop' : ''));
     shade.addEventListener('pointerdown', event => {
       if (event.target === shade) this.closePanel();
       event.stopPropagation();

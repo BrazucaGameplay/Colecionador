@@ -16,6 +16,7 @@ import StatueExchangePanel from './panels/StatueExchangePanel.js';
 import IntimacyProgressionInfoPanel from './panels/IntimacyProgressionInfoPanel.js';
 import WaifuCardDetailsPanel from './panels/WaifuCardDetailsPanel.js';
 import InventoryPanel from './panels/InventoryPanel.js';
+import ShopPanel from './panels/ShopPanel.js';
 
 const WAIFU_CARD_ASSETS = Object.freeze(Object.fromEntries(WAIFU_CATALOG.map(card => [card.id, card.cardAsset])));
 const UI = Object.freeze({
@@ -88,6 +89,7 @@ export default class HtmlPanel {
     else if (key === 'islands') this.buildIslandSelection();
     else if (key === 'house') this.buildHouse();
     else if (key === 'inventory') this.inventoryPanel = new InventoryPanel(this.game, this.content);
+    else if (key === 'shop') this.shopPanel = new ShopPanel(this.game, this.content);
     else if (key === 'waifu-card-details') this.buildWaifuCardDetails();
     else if (key === 'statue-exchange') this.buildStatueExchange();
     else this.buildInfo();
@@ -1577,6 +1579,10 @@ export default class HtmlPanel {
       this.inventoryPanel?.refresh();
       return;
     }
+    if (this.key === 'shop') {
+      this.shopPanel?.refresh();
+      return;
+    }
     if (this.key === 'waifus') {
       if (this.waifuSlot !== null) this.buildWaifuSelection();
       else this.renderWaifuCollection();
@@ -1607,6 +1613,8 @@ export default class HtmlPanel {
     this.statueExchangePanel = null;
     this.inventoryPanel?.destroy();
     this.inventoryPanel = null;
+    this.shopPanel?.destroy();
+    this.shopPanel = null;
     this.waifuCardDetailsPanel?.destroy();
     this.waifuCardDetailsPanel = null;
     this.cardGallery?.destroy();
