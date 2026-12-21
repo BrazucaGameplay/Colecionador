@@ -207,7 +207,7 @@ export const MONSTER_DEFINITIONS = Object.freeze({
     id: 'goblin-xama', name: 'Goblin Xamã', rarity: 'Comum', category: 'monster', spawnable: true,
     maxHealth: 650, speed: 180, defense: 35,
     stats: Object.freeze({
-      attack: 90, defense: 35, penetration: 0, attackSpeed: 1.0,
+      attack: 85, defense: 35, penetration: 0, attackSpeed: 1.0,
       movementSpeed: 0.72, maxHealth: 650, maxEnergy: 80,
       healthRegen: 0.25, energyRegen: 0.4, tenacity: 0
     }),
