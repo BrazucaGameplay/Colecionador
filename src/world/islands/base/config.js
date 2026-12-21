@@ -27,6 +27,12 @@ export const ISLAND_07_CONFIG = Object.freeze({
   validatedTreeIds: Object.freeze([]), treeTextureKeys: Object.freeze([]), spawnZones: Object.freeze([]),
   spawn: Object.freeze({ x: 2048, y: 1536 }),
   interactions: Object.freeze({
+    inventoryChest: Object.freeze({
+      id: 'island-07-chest', x: 1489, y: 759,
+      hitArea: Object.freeze({ radiusX: 138, radiusY: 128 }),
+      activationRange: 270,
+      approach: Object.freeze({ x: 1489, y: 1010 })
+    }),
     islandHub: Object.freeze({
       id: 'island-07-main-portal',
       type: 'portal',

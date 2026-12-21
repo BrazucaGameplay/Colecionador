@@ -1,3 +1,9 @@
+## 2.41.62 — tornar o baú da Base o acesso oficial ao inventário
+
+- Integrado o baú como interação do mundo, com indicação visual e deslocamento até o ponto de aproximação.
+- Extraída a interface do inventário para `src/ui/panels/InventoryPanel.js`, mantendo a leitura do inventário persistente atual.
+- Mantido o botão do menu nesta etapa, conforme a sequência definida para removê-lo posteriormente.
+
 ## 2.41.61 — exibir Tharion na descrição da Masmorra Glacial
 
 - Adicionado Tharion, Carrasco de Gelo, à linha de Boss da Masmorra Glacial no seletor de destinos, com limite de 1.

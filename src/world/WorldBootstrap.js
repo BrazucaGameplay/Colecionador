@@ -95,6 +95,28 @@ export default class WorldBootstrap {
     }
 
 
+    const chestInteraction = config.interactions?.inventoryChest;
+    if (config.id === 'island-07' && chestInteraction) {
+      const chest = scene.worldObjects.find(object => object.getData?.('worldObjectId') === chestInteraction.id);
+      if (chest) {
+        scene.islandChestLabel = scene.add.container(chest.x, chest.y - chest.displayHeight - 34).setDepth(chest.depth + 2);
+        const title = scene.add.text(0, 0, 'BAÚ', {
+          fontFamily: 'Almendra, Georgia, serif', fontSize: '24px', fontStyle: 'bold',
+          color: '#ffe8a6', stroke: '#281307', strokeThickness: 6,
+          backgroundColor: 'rgba(20, 12, 28, 0.88)', padding: { x: 12, y: 7 }, align: 'center'
+        }).setOrigin(0.5);
+        const action = scene.add.text(0, 38, 'TOQUE PARA ABRIR', {
+          fontFamily: 'Cormorant Garamond, Georgia, serif', fontSize: '17px', fontStyle: 'bold',
+          color: '#ffffff', stroke: '#21150d', strokeThickness: 5,
+          backgroundColor: 'rgba(38, 24, 12, 0.9)', padding: { x: 10, y: 5 }, align: 'center'
+        }).setOrigin(0.5);
+        const glow = scene.add.circle(0, -43, 22, 0xf4c76a, 0.16).setStrokeStyle(3, 0xffe0a0, 0.9);
+        scene.islandChestLabel.add([glow, title, action]);
+        scene.tweens.add({ targets: glow, alpha: { from: 0.48, to: 1 }, scale: { from: 0.86, to: 1.16 },
+          duration: 900, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+      }
+    }
+
     // A navegabilidade por raio é armazenada sob demanda pelo próprio WorldNavigation.
     onProgress?.(0.96, 'Finalizando colisões e navegação...');
 
@@ -120,6 +142,8 @@ export default class WorldBootstrap {
     scene.collisionManager?.destroy();
     scene.worldObjects = [];
     scene.islandStatueLabel?.destroy();
+    scene.islandChestLabel?.destroy();
+    scene.islandChestLabel = null;
     scene.islandStatueLabel = null;
     const portalAnimationKey = scene.islandPortal?.getData?.('portalAnimationKey');
     scene.islandPortal?.destroy();

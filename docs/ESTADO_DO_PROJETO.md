@@ -1,3 +1,9 @@
+## 2.41.62 — tornar o baú da Base o acesso oficial ao inventário
+
+- O baú recebe área de toque própria, aproximação automática quando o jogador está distante e indicação visual de interação.
+- O painel do inventário foi separado em módulo próprio e consulta o ItemInventoryManager existente, preservando quantidades e salvamento.
+- O acesso pelo menu permanece temporariamente disponível; sua remoção fica para a etapa seguinte.
+
 ## 2.41.61 — exibir Tharion na descrição da Masmorra Glacial
 
 - A descrição do destino Masmorra Glacial passa a listar Tharion, Carrasco de Gelo, como Boss (máximo de 1), usando a definição oficial do Boss.

@@ -15,6 +15,7 @@ import IslandSelectionPanel from './panels/IslandSelectionPanel.js';
 import StatueExchangePanel from './panels/StatueExchangePanel.js';
 import IntimacyProgressionInfoPanel from './panels/IntimacyProgressionInfoPanel.js';
 import WaifuCardDetailsPanel from './panels/WaifuCardDetailsPanel.js';
+import InventoryPanel from './panels/InventoryPanel.js';
 
 const WAIFU_CARD_ASSETS = Object.freeze(Object.fromEntries(WAIFU_CATALOG.map(card => [card.id, card.cardAsset])));
 const UI = Object.freeze({
@@ -247,94 +248,11 @@ export default class HtmlPanel {
   }
 
   buildInventory() {
-    this.inventoryList = element('div', 'html-game-ui__inventory-list');
-    this.inventoryEmpty = element('div', 'html-game-ui__inventory-empty', 'Seu inventário está vazio.');
-    this.inventoryItems = element('div', 'html-game-ui__inventory-items');
-    this.inventoryDetails = element('section', 'html-game-ui__inventory-details');
-    this.inventoryDetails.hidden = true;
-    this.inventoryRows = new Map();
-    this.inventoryDetailItemId = null;
-    this.selectedInventoryItemId = null;
-    this.inventoryList.append(this.inventoryEmpty, this.inventoryItems);
-    this.content.append(this.inventoryList);
-    this.renderInventory();
+    this.inventoryPanel = new InventoryPanel(this.game, this.content);
+    for (const key of ['inventoryList', 'inventoryEmpty', 'inventoryItems', 'inventoryDetails', 'inventoryRows']) this[key] = this.inventoryPanel[key];
   }
 
-  renderInventory() {
-    if (!this.inventoryList) return;
-    const ownedItems = Object.values(ITEM_CATALOG)
-      .map(item => ({ item, quantity: this.game?.itemInventory?.getQuantity(item.id) || 0 }))
-      .filter(entry => entry.quantity > 0);
-    const ownedIds = new Set(ownedItems.map(({ item }) => item.id));
-
-    for (const [itemId, row] of this.inventoryRows) {
-      if (ownedIds.has(itemId)) continue;
-      row.remove();
-      this.inventoryRows.delete(itemId);
-    }
-    if (this.selectedInventoryItemId && !ownedIds.has(this.selectedInventoryItemId)) {
-      this.selectedInventoryItemId = null;
-    }
-
-    for (const { item, quantity } of ownedItems) {
-      let row = this.inventoryRows.get(item.id);
-      if (!row) {
-        row = element('button', 'html-game-ui__inventory-item');
-        row.type = 'button';
-        const icon = element('span', 'html-game-ui__inventory-item-icon', item.iconAsset ? '' : '📦');
-        icon.setAttribute('aria-hidden', 'true');
-        if (item.iconAsset) {
-          const art = element('img', 'html-game-ui__inventory-item-art');
-          art.src = asset(item.iconAsset);
-          art.alt = '';
-          art.draggable = false;
-          icon.append(art);
-        }
-        const quantityNode = element('span', 'html-game-ui__inventory-item-quantity', String(quantity));
-        row.append(icon, quantityNode);
-        row.quantityNode = quantityNode;
-        row.setAttribute('aria-label', item.name + ', quantidade ' + quantity);
-        row.addEventListener('click', () => {
-          this.selectedInventoryItemId = this.selectedInventoryItemId === item.id ? null : item.id;
-          this.renderInventory();
-        });
-        this.inventoryRows.set(item.id, row);
-        this.inventoryItems.append(row);
-      }
-
-      const quantityText = String(quantity);
-      if (row.quantityNode.textContent !== quantityText) row.quantityNode.textContent = quantityText;
-      const selected = this.selectedInventoryItemId === item.id;
-      row.classList.toggle('is-selected', selected);
-      if (row.getAttribute('aria-pressed') !== String(selected)) {
-        row.setAttribute('aria-pressed', String(selected));
-      }
-    }
-
-    const selectedEntry = ownedItems.find(({ item }) => item.id === this.selectedInventoryItemId);
-    this.inventoryEmpty.hidden = ownedItems.length > 0;
-    this.inventoryItems.hidden = ownedItems.length === 0;
-    this.inventoryList.classList.toggle('is-detail', Boolean(selectedEntry));
-    if (selectedEntry) {
-      if (this.inventoryDetails.parentNode !== this.inventoryList) {
-        this.inventoryList.append(this.inventoryDetails);
-      }
-      this.inventoryDetails.hidden = false;
-      if (this.inventoryDetailItemId !== selectedEntry.item.id) {
-        this.inventoryDetails.replaceChildren(
-          element('div', 'html-game-ui__inventory-item-description', selectedEntry.item.description)
-        );
-        this.inventoryDetailItemId = selectedEntry.item.id;
-      }
-    } else {
-      this.inventoryDetails.remove();
-      this.inventoryDetails.hidden = true;
-      if (this.inventoryDetailItemId !== null) {
-        this.inventoryDetails.replaceChildren();
-        this.inventoryDetailItemId = null;
-      }
-    }
-  }
+  renderInventory() { this.inventoryPanel?.renderInventory(); }
 
   renderWaifuCollection() {
     if (!this.cardGallery) return;
@@ -1669,7 +1587,7 @@ export default class HtmlPanel {
       return;
     }
     if (this.key === 'inventory') {
-      this.renderInventory();
+      this.inventoryPanel?.refresh();
       this.updateBackButton();
       return;
     }
@@ -1701,6 +1619,8 @@ export default class HtmlPanel {
     this.islandSelectionPanel = null;
     this.statueExchangePanel?.destroy();
     this.statueExchangePanel = null;
+    this.inventoryPanel?.destroy();
+    this.inventoryPanel = null;
     this.waifuCardDetailsPanel?.destroy();
     this.waifuCardDetailsPanel = null;
     this.cardGallery?.destroy();
