@@ -1,3 +1,11 @@
+## 2.41.113 — exigir Chave para entrar no Bosque do Guardião
+
+- A viagem da Base para o Bosque do Guardião (island-06) passa a exigir e consumir uma unidade do item existente Chave.
+- O painel de destinos informa o requisito e a quantidade disponível; a entrada fica desabilitada quando o inventário não possui a Chave.
+- A validação e o consumo também ocorrem na transição do mundo; a chave é restaurada se a gravação da transição falhar.
+- Mantida a exigência de uma Chave para a Masmorra Glacial. Cada destino consome sua própria unidade ao entrar.
+- Versão PATCH: 2.41.112 → 2.41.113.
+
 ## 2.41.112 — exigir Chave para entrar na Masmorra Glacial
 
 - A viagem da Base para a Masmorra Glacial (island-05) exige e consome uma unidade do item existente Chave.

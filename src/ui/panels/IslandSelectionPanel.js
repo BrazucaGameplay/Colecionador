@@ -79,7 +79,7 @@ export default class IslandSelectionPanel {
       const iconPath = ISLAND_ICON_PATHS[island.id];
       if (!iconPath) continue;
       const current = island.id === this.game?.activeIslandId;
-      const requiresKey = island.id === 'island-05';
+      const requiresKey = island.id === 'island-05' || island.id === 'island-06';
       const keyQuantity = requiresKey ? (this.game?.itemInventory?.getQuantity('key') || 0) : 0;
       const locked = !island.available || (requiresKey && keyQuantity < 1);
       const item = element('section', 'html-game-ui__island-item');
