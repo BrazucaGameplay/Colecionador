@@ -26,7 +26,7 @@ export const ISLAND_06_CONFIG = Object.freeze({
     trees: Object.freeze([
       Object.freeze({ key: 'island-06-tree-autumn', path: 'assets/world/islands/bosque-do-guardiao/arvore_outonal_original_256.webp' }),
       Object.freeze({ key: 'island-06-tree-purple', path: 'assets/world/islands/bosque-do-guardiao/arvore_roxa_256.webp' }),
-      Object.freeze({ key: 'island-06-tree-yellow', path: 'assets/world/islands/bosque-do-guardiao/árvore_copa_amarela.webp' })
+      Object.freeze({ key: 'island-06-tree-yellow', path: 'assets/world/islands/bosque-do-guardiao/arvore-copa-amarela.webp' })
     ]),
     structures: Object.freeze([
       Object.freeze({ key: 'island-06-bosque-log', path: 'assets/world/islands/bosque-do-guardiao/tronco_bosque_256.webp' })
