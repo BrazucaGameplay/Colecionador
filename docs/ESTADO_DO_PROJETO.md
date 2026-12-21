@@ -1,3 +1,9 @@
+## 2.41.64 — tornar a Casa uma interação do mundo
+
+- A estrutura Casa na Base recebe área de toque própria e aproximação automática; ao alcançar o ponto de interação, abre o painel da Casa.
+- A opção Casa do menu fecha o menu e direciona o jogador até a estrutura, usando a mesma interação do mundo.
+- Mantidos o painel, a gestão de waifus e os dados persistidos existentes.
+
 ## 2.41.63 — remover o inventário do menu e limpar referências antigas
 
 - Removido o atalho de inventário do menu. O painel permanece registrado e é acessado pelo baú da Base.

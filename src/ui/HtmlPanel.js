@@ -105,7 +105,14 @@ export default class HtmlPanel {
     const entries = [['Bestiário','bestiary'],['Jaula','waifus'],['Casa','house'],['Ilhas','islands']];
     const grid = element('div', 'html-game-ui__menu-grid');
     for (const [label, key] of entries) {
-      grid.append(imageButton(label, UI.button400, () => this.owner.openPanel(key)));
+      grid.append(imageButton(label, UI.button400, () => {
+        if (key === 'house') {
+          this.owner.closePanel();
+          this.game?.navigateToHouse?.();
+          return;
+        }
+        this.owner.openPanel(key);
+      }));
     }
     this.content.append(grid);
     const audio = imageButton('ÁUDIO', null, () => this.owner.openPanel('audio-settings'), 'html-game-ui__audio-settings-button');
