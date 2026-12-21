@@ -1,3 +1,10 @@
+## 2.41.108 — atualizar atributos e escalonamento de Tharion
+
+- Atualizados os atributos-base: ataque 175, vida máxima 5.000, defesa 50 e penetração 40.
+- A penetração passa a crescer 5% por nível, junto de ataque, defesa e vida máxima, pelo resolvedor compartilhado de níveis de Boss.
+- Mantidos os demais atributos, habilidades, multiplicadores, rotação e regras de encontro.
+- Versão PATCH: 2.41.107 → 2.41.108.
+
 ## 2.41.107 — escalar habilidades de Tharion pelos atributos
 
 - Habilidades ofensivas passam a calcular o dano como percentual do ATQ atual de Tharion: Glacierfang Cleave 110%, Crystal Axe Execution 145%, Frostfall War Decree 100%, Crown of the Endless Winter 130% e Wolfblood Frost Oath 160%.

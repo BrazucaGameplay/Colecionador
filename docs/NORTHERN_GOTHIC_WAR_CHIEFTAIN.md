@@ -9,7 +9,7 @@ A definição, a entidade, o runtime, a rotação, a execução das habilidades 
 
 ## Atributos
 
-Ataque 30; defesa 12; penetração 5; velocidade de ataque 0 (sem AA); movimento 0,75; vida-base 3.000; energia 100; regeneração de vida 3/s; regeneração de energia 2/s; tenacidade 3.
+Ataque 175; defesa 50; penetração 40; velocidade de ataque 0 (sem AA); movimento 0,75; vida-base 5.000; energia 100; regeneração de vida 3/s; regeneração de energia 2/s; tenacidade 3.
 
 ## Habilidades
 
@@ -28,7 +28,7 @@ O dano de cada habilidade ofensiva é calculado no momento da execução: `round
 
 ## Nível e escalonamento
 
-O encontro chama `MonsterLevelResolver` com nível-base 40 e nível mínimo 40. O nível do jogador centraliza a faixa aleatória de surgimento em até dois níveis abaixo ou acima: o limite inferior é `max(40, nível do jogador - 2)` e o superior é `max(limite inferior, nível do jogador + 2)`. Portanto, Tharion não recebe necessariamente o nível exato do jogador. O resolvedor aplica crescimento de 5% por nível acima do nível 1 aos atributos `attack`, `defense` e `maxHealth`; os demais atributos da definição permanecem sem esse escalonamento.
+O encontro chama `MonsterLevelResolver` com nível-base 40 e nível mínimo 40. O nível do jogador centraliza a faixa aleatória de surgimento em até dois níveis abaixo ou acima: o limite inferior é `max(40, nível do jogador - 2)` e o superior é `max(limite inferior, nível do jogador + 2)`. Portanto, Tharion não recebe necessariamente o nível exato do jogador. O resolvedor aplica crescimento de 5% por nível acima do nível 1 aos atributos `attack`, `defense`, `penetration` e `maxHealth`; os demais atributos da definição permanecem sem esse escalonamento.
 
 ## Assets e API
 
