@@ -758,7 +758,7 @@ export default class Game extends Phaser.Scene {
     return true;
   }
 
-  writeProgress() {
+  writeProgress(overrides = {}) {
     if (!this.player || !this.saveManager) return false;
     const islandPositions = { ...(this.saveManager.data?.islandPositions || {}) };
     islandPositions[this.activeIslandId || 'island-01'] = { x: this.player.x, y: this.player.y };

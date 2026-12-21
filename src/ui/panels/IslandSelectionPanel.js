@@ -3,6 +3,7 @@ import { getBossDefinition } from '../../data/bosses/index.js';
 import { getBossEncountersForIsland } from '../../world/boss-encounters/index.js';
 import { MONSTER_DEFINITIONS } from '../../data/monsters/index.js';
 import { NORTHERN_GOTHIC_WAR_CHIEFTAIN } from '../../systems/bosses/northern-gothic-war-chieftain/definition.js';
+import { ITEM_CATALOG } from '../../data/items/catalog.js';
 import { createElement as element, getAssetUrl as asset } from '../dom.js';
 
 const ISLAND_ICON_PATHS = Object.freeze({
@@ -77,13 +78,13 @@ export default class IslandSelectionPanel {
     for (const island of destinations) {
       const iconPath = ISLAND_ICON_PATHS[island.id];
       if (!iconPath) continue;
-      const current = island.id === this.game?.activeIslandId, locked = !island.available;
+      const current = island.id === this.game?.activeIslandId;\n      const requiresKey = island.id === 'island-05';\n      const keyQuantity = requiresKey ? (this.game?.itemInventory?.getQuantity('key') || 0) : 0;\n      const locked = !island.available || (requiresKey && keyQuantity < 1);
       const item = element('section', 'html-game-ui__island-item');
       const button = element('button', 'html-game-ui__island-entry' + (locked ? ' is-locked' : '') + (current ? ' is-current' : ''));
       button.type = 'button';
       button.disabled = locked || current;
       button.setAttribute('aria-disabled', String(locked || current));
-      button.setAttribute('aria-label', island.name + (current ? ', você está aqui' : locked ? ', indisponível' : ', disponível'));
+      button.setAttribute('aria-label', island.name + (current ? ', você está aqui' : requiresKey && keyQuantity < 1 ? ', requer uma ' + ITEM_CATALOG.key.name : locked ? ', indisponível' : ', disponível'));
       const image = element('img', 'html-game-ui__island-icon');
       image.src = asset(iconPath);
       image.alt = '';
@@ -103,7 +104,7 @@ export default class IslandSelectionPanel {
       if (difficulty) heading.append(element('span', 'html-game-ui__island-difficulty', difficulty));
       info.append(heading);
 
-      if (details.monsters.length) {
+      if (requiresKey) {\n        const keyLine = createInfoLine('Acesso', ITEM_CATALOG.key.name + ' ×1 · Possui: ' + keyQuantity);\n        keyLine.classList.add('html-game-ui__island-info-line--key');\n        info.append(keyLine);\n      }\n      if (details.monsters.length) {
         const monsterText = details.monsters
           .map(monster => monster.name + ' ×' + monster.maxAlive)
           .join(' · ');

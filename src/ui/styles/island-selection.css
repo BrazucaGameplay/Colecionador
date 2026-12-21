@@ -18,3 +18,4 @@
 .html-game-ui__island-entry.is-locked .html-game-ui__island-icon { filter: grayscale(1) brightness(.65); opacity: .62; }
 .html-game-ui__island-entry:active:not(:disabled) .html-game-ui__island-icon { transform: scale(.985); }
 .html-game-ui__island-entry:focus-visible .html-game-ui__island-icon { filter: drop-shadow(0 0 4px #ffe5a8); }
+\n.html-game-ui__island-info-line--key { color: #f4d18a; font-weight: 700; }\n.html-game-ui__island-entry.is-locked { cursor: not-allowed; }\n

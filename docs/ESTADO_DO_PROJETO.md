@@ -1,3 +1,11 @@
+## 2.41.112 — exigir Chave para entrar na Masmorra Glacial
+
+- A viagem da Base para a Masmorra Glacial (island-05) exige e consome uma unidade do item existente Chave.
+- O painel de destinos informa o requisito e a quantidade disponível; a entrada fica desabilitada quando o inventário não possui a Chave.
+- A validação e o consumo também ocorrem na transição do mundo, impedindo acesso sem chave por chamadas diretas; a chave é restaurada se a gravação da transição falhar.
+- As demais viagens e o retorno à Base permanecem sem custo.
+- Versão PATCH: 2.41.111 → 2.41.112.
+
 ## 2.41.111 — reduzir o ganho de Poder da Habilidade por Poder Interno
 
 - Reduzido o ganho de Poder da Habilidade por ponto de Poder Interno de 20% para 10%.

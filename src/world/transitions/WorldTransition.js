@@ -1,5 +1,8 @@
 import { isIslandAvailable } from '../islands/IslandCatalog.js';
 
+const GLACIAL_DUNGEON_ISLAND_ID = 'island-05';
+const GLACIAL_DUNGEON_KEY_ID = 'key';
+
 export default class WorldTransition {
   constructor(gameScene) {
     if (!gameScene?.scene?.restart || !gameScene?.saveManager) throw new TypeError('WorldTransition precisa da cena Game e de persistência.');
@@ -13,11 +16,28 @@ export default class WorldTransition {
     // De qualquer outro planeta, somente é permitido regressar à base.
     if (game.activeIslandId !== 'island-07' && islandId !== 'island-07') return false;
     if (!game.player?.alive) return false;
+
+    const requiresGlacialKey = islandId === GLACIAL_DUNGEON_ISLAND_ID;
+    if (requiresGlacialKey && (game.itemInventory?.getQuantity(GLACIAL_DUNGEON_KEY_ID) || 0) < 1) return false;
+
     this.transitioning = true;
     game.movementEngine?.clearManualDestination();
+    if (requiresGlacialKey) {
+      const consumed = game.itemInventory.consume(GLACIAL_DUNGEON_KEY_ID, 1);
+      if (!consumed.changed) {
+        this.transitioning = false;
+        return false;
+      }
+    }
+
     game.flushProgress?.();
-    if (!game.writeProgress?.() || !game.saveManager.save({ currentIslandId: islandId })) {
-      this.transitioning = false; return false;
+    if (!game.writeProgress?.({ currentIslandId: islandId })) {
+      if (requiresGlacialKey) {
+        game.itemInventory.add(GLACIAL_DUNGEON_KEY_ID, 1);
+        game.flushProgress?.();
+      }
+      this.transitioning = false;
+      return false;
     }
     game._islandTransitionPending = true;
     game.showLoadingScreen?.('Preparando o próximo destino...');
