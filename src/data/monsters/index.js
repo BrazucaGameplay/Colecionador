@@ -207,12 +207,12 @@ export const MONSTER_DEFINITIONS = Object.freeze({
     id: 'goblin-xama', name: 'Goblin Xamã', rarity: 'Comum', category: 'monster', spawnable: true,
     maxHealth: 650, speed: 180, defense: 35,
     stats: Object.freeze({
-      attack: 90, defense: 35, penetration: 0, attackSpeed: 0.55,
+      attack: 90, defense: 35, penetration: 0, attackSpeed: 1.0,
       movementSpeed: 0.72, maxHealth: 650, maxEnergy: 80,
       healthRegen: 0.25, energyRegen: 0.4, tenacity: 0
     }),
     experience: 350, drops: getMonsterDropTable('goblin-xama'),
-    collision: Object.freeze({ radius: 22 }), attackRangeMeters: 8, deathDurationMs: 1000,
+    collision: Object.freeze({ radius: 22 }), attackRangeMeters: 10, deathDurationMs: 1000,
     visual: Object.freeze({
       enabled: true, scale: 1.75, shadowScale: 1.7, originX: 0.5, originY: 0.92,
       attackDurationMs: 800, animations: goblinXamaAnimations
