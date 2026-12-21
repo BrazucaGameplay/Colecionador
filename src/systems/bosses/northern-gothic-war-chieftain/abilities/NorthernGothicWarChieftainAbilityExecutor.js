@@ -1,5 +1,3 @@
-import { NORTHERN_GOTHIC_WAR_CHIEFTAIN as DEFINITION } from '../definition.js';
-
 export class NorthernGothicWarChieftainAbilityExecutor {
   constructor({ entity, selectTargets, applyDamage, onAbilityStart = () => {}, onAbilityEnd = () => {} }) {
     if (!entity || typeof selectTargets !== 'function' || typeof applyDamage !== 'function') {
@@ -18,8 +16,14 @@ export class NorthernGothicWarChieftainAbilityExecutor {
       return false;
     }
     this.onAbilityStart({ ability, boss: this.entity, targets, startedAt, durationMs: 1000 });
-    if (ability.shield) this.entity.grantShield(ability.shield);
-    for (const target of targets) this.applyDamage(target, ability.damage, { source: this.entity, ability });
+    if (ability.shieldHealthMultiplier) {
+      const shield = Math.round(this.entity.stats.maxHealth * ability.shieldHealthMultiplier);
+      this.entity.grantShield(shield);
+    }
+    if (ability.damageMultiplier) {
+      const damage = Math.max(1, Math.round(this.entity.stats.attack * ability.damageMultiplier));
+      for (const target of targets) this.applyDamage(target, damage, { source: this.entity, ability });
+    }
     this.active.set(ability.id, startedAt + 1000);
     return true;
   }

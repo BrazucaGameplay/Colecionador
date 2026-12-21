@@ -1,3 +1,11 @@
+## 2.41.107 — escalar habilidades de Tharion pelos atributos
+
+- Habilidades ofensivas passam a calcular o dano como percentual do ATQ atual de Tharion: Glacierfang Cleave 110%, Crystal Axe Execution 145%, Frostfall War Decree 100%, Crown of the Endless Winter 130% e Wolfblood Frost Oath 160%.
+- Whitefur Iron Guard concede escudo equivalente a 8% da Vida Máxima atual de Tharion.
+- Os valores são calculados no momento da execução e acompanham o escalonamento de atributos por nível; o dano continua sujeito à mitigação normal do alvo.
+- Mantidos ordem, alvos, animações, custo de energia, cooldown e duração das habilidades.
+- Versão PATCH: 2.41.106 → 2.41.107.
+
 ## 2.41.106 — alinhar a documentação do Tharion ao runtime especial
 
 - Corrigidos na documentação os atributos-base e o cooldown individual conforme `definition.js`: vida 3.000 e cooldown 5.000 ms.
