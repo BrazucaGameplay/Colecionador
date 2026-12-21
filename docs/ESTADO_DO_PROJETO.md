@@ -1,3 +1,7 @@
+## 2.41.84 — habilitar indicador do portal na Base
+
+- Ativada a exibição do indicador do portal, que estava explicitamente desabilitada na configuração da Base. Mantido o padrão visual dourado e a instrução “TOQUE PARA VIAJAR”.
+
 ## 2.41.83 — padronizar indicador visual do portal
 
 - O indicador do portal passa a usar o mesmo padrão visual dourado da loja e das demais construções da Base, preservando os textos “PORTAL” e “TOQUE PARA VIAJAR”.

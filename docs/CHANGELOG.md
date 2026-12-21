@@ -1,3 +1,7 @@
+## 2.41.84 — habilitar indicador do portal na Base
+
+- Corrigida a configuração `showPortalMarker` para exibir o indicador dourado do portal na Base.
+
 ## 2.41.83 — padronizar indicador visual do portal
 
 - Aplicado ao indicador do portal o círculo dourado pulsante e a tipografia/organização visual usada no indicador da loja, mantendo a instrução de viagem.
