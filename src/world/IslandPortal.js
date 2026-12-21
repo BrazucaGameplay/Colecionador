@@ -53,9 +53,7 @@ export function createIslandPortal(scene, config) {
     ? (Number(definition.discoveryLabelOffsetY) || 0)
     : (Number(definition.discoveryLabelOffsetY) || (hasPortalAsset ? portalImageHeight + 70 : 590));
 
-  const title = hasPortalAsset || isBridge
-    ? 'PORTAL'
-    : 'PORTAL DA ÁRVORE ANCESTRAL';
+  const title = 'PORTAL';
   const markerY = -labelOffset;
   const marker = scene.add.container(0, 0)
     .setScale(Number(definition.portalMarkerScale) > 0 ? Number(definition.portalMarkerScale) : 1);

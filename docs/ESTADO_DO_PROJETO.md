@@ -1,3 +1,7 @@
+## 2.41.86 — corrigir nome do indicador do portal
+
+- O título do indicador passa a exibir somente “PORTAL”, sem o complemento “DA ÁRVORE ANCESTRAL”.
+
 ## 2.41.85 — alinhar validação do marcador do portal
 
 - Atualizada a regra da Base para permitir o marcador textual do portal, sem permitir asset de portal duplicado. A validação continua conferindo a interação e as estruturas originais.

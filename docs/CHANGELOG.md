@@ -1,3 +1,7 @@
+## 2.41.86 — corrigir nome do indicador do portal
+
+- Padronizado o título do indicador para “PORTAL”.
+
 ## 2.41.85 — alinhar validação do marcador do portal
 
 - O validador passa a exigir o marcador textual habilitado na Base e continua proibindo asset de portal duplicado.
