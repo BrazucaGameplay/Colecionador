@@ -78,7 +78,10 @@ export default class IslandSelectionPanel {
     for (const island of destinations) {
       const iconPath = ISLAND_ICON_PATHS[island.id];
       if (!iconPath) continue;
-      const current = island.id === this.game?.activeIslandId;\n      const requiresKey = island.id === 'island-05';\n      const keyQuantity = requiresKey ? (this.game?.itemInventory?.getQuantity('key') || 0) : 0;\n      const locked = !island.available || (requiresKey && keyQuantity < 1);
+      const current = island.id === this.game?.activeIslandId;
+      const requiresKey = island.id === 'island-05';
+      const keyQuantity = requiresKey ? (this.game?.itemInventory?.getQuantity('key') || 0) : 0;
+      const locked = !island.available || (requiresKey && keyQuantity < 1);
       const item = element('section', 'html-game-ui__island-item');
       const button = element('button', 'html-game-ui__island-entry' + (locked ? ' is-locked' : '') + (current ? ' is-current' : ''));
       button.type = 'button';
@@ -104,7 +107,12 @@ export default class IslandSelectionPanel {
       if (difficulty) heading.append(element('span', 'html-game-ui__island-difficulty', difficulty));
       info.append(heading);
 
-      if (requiresKey) {\n        const keyLine = createInfoLine('Acesso', ITEM_CATALOG.key.name + ' ×1 · Possui: ' + keyQuantity);\n        keyLine.classList.add('html-game-ui__island-info-line--key');\n        info.append(keyLine);\n      }\n      if (details.monsters.length) {
+      if (requiresKey) {
+        const keyLine = createInfoLine('Acesso', ITEM_CATALOG.key.name + ' ×1 · Possui: ' + keyQuantity);
+        keyLine.classList.add('html-game-ui__island-info-line--key');
+        info.append(keyLine);
+      }
+      if (details.monsters.length) {
         const monsterText = details.monsters
           .map(monster => monster.name + ' ×' + monster.maxAlive)
           .join(' · ');

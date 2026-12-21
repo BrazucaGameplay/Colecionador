@@ -773,7 +773,8 @@ export default class Game extends Phaser.Scene {
       statueOffering: this.statueOffering || { offeredCount: 0 },
       activeWaifuSkinIds: this.waifuAbilities?.getActiveSkinIds() || [],
       currentIslandId: this.activeIslandId || 'island-01', islandPositions,
-      islandCoordinateVersions: this.islandCoordinateVersions || {}
+      islandCoordinateVersions: this.islandCoordinateVersions || {},
+      ...overrides
     });
   }
 
