@@ -139,6 +139,19 @@ export default class WorldBootstrap {
       }
     }
 
+    const cageInteraction = config.interactions?.cage;
+    if (config.id === 'island-07' && cageInteraction) {
+      const cage = scene.worldObjects.find(object => object.getData?.('worldObjectId') === cageInteraction.id);
+      if (cage) {
+        scene.islandCageLabel = scene.add.container(cage.x, cage.y - cage.displayHeight - 42).setDepth(cage.depth + 2);
+        const title = scene.add.text(0, 0, 'JAULA', { fontFamily: 'Almendra, Georgia, serif', fontSize: '32px', fontStyle: 'bold', color: '#ffe8a6', stroke: '#281307', strokeThickness: 7, backgroundColor: 'rgba(20, 12, 28, 0.9)', padding: { x: 16, y: 8 }, align: 'center' }).setOrigin(0.5);
+        const action = scene.add.text(0, 48, 'TOQUE PARA ENTRAR', { fontFamily: 'Cormorant Garamond, Georgia, serif', fontSize: '21px', fontStyle: 'bold', color: '#ffffff', stroke: '#21150d', strokeThickness: 6, backgroundColor: 'rgba(38, 24, 12, 0.92)', padding: { x: 14, y: 7 }, align: 'center' }).setOrigin(0.5);
+        const glow = scene.add.circle(0, -58, 28, 0xf4c76a, 0.2).setStrokeStyle(4, 0xffe0a0, 0.95);
+        scene.islandCageLabel.add([glow, title, action]);
+        scene.tweens.add({ targets: glow, alpha: { from: 0.5, to: 1 }, scale: { from: 0.86, to: 1.18 }, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+      }
+    }
+
     // A navegabilidade por raio é armazenada sob demanda pelo próprio WorldNavigation.
     onProgress?.(0.96, 'Finalizando colisões e navegação...');
 
@@ -166,8 +179,10 @@ export default class WorldBootstrap {
     scene.islandStatueLabel?.destroy();
     scene.islandChestLabel?.destroy();
     scene.islandHouseLabel?.destroy();
+    scene.islandCageLabel?.destroy();
     scene.islandChestLabel = null;
     scene.islandHouseLabel = null;
+    scene.islandCageLabel = null;
     scene.islandStatueLabel = null;
     const portalAnimationKey = scene.islandPortal?.getData?.('portalAnimationKey');
     scene.islandPortal?.destroy();

@@ -1,3 +1,9 @@
+## 2.41.66 — transferir o acesso à Jaula para a Base
+
+- A jaula central da Base passa a abrir o painel de waifus; as jaulas laterais permanecem decorativas.
+- Adicionado indicador de toque sobre a jaula central e área de interação ampla, com aproximação automática.
+- Removida a opção Jaula do menu; o acesso ocorre pela estrutura no mundo.
+
 ## 2.41.65 — destacar e ampliar a interação da Casa
 
 - Adicionado acima da estrutura um indicador maior com a instrução “TOQUE PARA ENTRAR”.

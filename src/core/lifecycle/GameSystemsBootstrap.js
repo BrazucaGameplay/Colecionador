@@ -346,6 +346,7 @@ export default class GameSystemsBootstrap {
         if (scene.tryInteractWithIslandHub?.(point.x, point.y)) return;
         if (scene.tryInteractWithStatueExchange?.(point.x, point.y)) return;
         if (scene.tryInteractWithHouse?.(point.x, point.y)) return;
+        if (scene.tryInteractWithCage?.(point.x, point.y)) return;
         if (scene.tryInteractWithInventoryChest?.(point.x, point.y)) return;
         scene.gameplayCommands.enqueue({ type: 'move-player', x: point.x, y: point.y });
       }
