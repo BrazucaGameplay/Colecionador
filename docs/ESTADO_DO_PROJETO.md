@@ -1,3 +1,9 @@
+## 2.41.128 — reduzir ataque-base do Gigante de Gelo Ancião
+
+- Ataque-base reduzido de 150 para 140.
+- Mantidos defesa 100, penetração 50, vida máxima 4.500 e demais parâmetros.
+- Versão PATCH: 2.41.127 → 2.41.128.
+
 ## 2.41.127 — atualizar atributos-base do Gigante de Gelo Ancião
 
 - Ataque-base: 150.

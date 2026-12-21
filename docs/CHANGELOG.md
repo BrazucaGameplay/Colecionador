@@ -1,3 +1,8 @@
+## 2.41.128 — reduzir ataque-base do Gigante de Gelo Ancião
+
+- Ataque-base reduzido de 150 para 140, sem alterar os demais atributos ou parâmetros do Boss.
+- Versão exibida: 2.41.127 → 2.41.128.
+
 ## 2.41.127 — atualizar atributos-base do Gigante de Gelo Ancião
 
 - Ataque-base: 150.
