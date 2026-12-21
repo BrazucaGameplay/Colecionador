@@ -1,9 +1,10 @@
-## 2.41.120 — adicionar animação e ícone da Onda Xamânica
+## 2.41.121 — corrigir alcance e onda circular da Onda Xamânica
 
-- Adicionado ícone SVG transparente da espada energizada ao botão HTML da habilidade.
-- Implementada aura animada na lâmina durante os 5 segundos de efeito e onda visual emitida em cada ataque básico, com expansão na área de impacto.
-- Efeitos visuais encerrados no ciclo de vida da cena; valores, alcance, dano e recarga permanecem inalterados.
-- Versão PATCH: 2.41.119 → 2.41.120.
+- Removida a aura da espada; a energia agora é lançada como projétil circular e forma uma expansão concêntrica ampliada no impacto.
+- Corrigido o acompanhamento automático: durante os 5 segundos ativos, o jogador interrompe a aproximação a 6 metros e o resolvedor mantém o alcance adicional de 4 metros.
+- A animação captura a posição do alvo antes do dano, então também aparece quando o ataque elimina o inimigo.
+- Mantidos raio de dano de 1,5 metro, dano adicional de 75%, duração de 5 segundos, recarga de 10 segundos e custo zero.
+- Versão PATCH: 2.41.120 → 2.41.121.
 
 ## 2.41.119 — adicionar Globina Xamã
 

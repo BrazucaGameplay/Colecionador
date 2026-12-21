@@ -269,9 +269,7 @@ export default class GameSystemsBootstrap {
         stats: { set: modifiers => player.setWaifuPassiveModifiers?.(modifiers) },
       }
     }) : null;
-    scene.globinaXamaVfx = new GlobinaXamaVfx(scene, player, () =>
-      Boolean(scene.abilityRuntime?.getPlayerAttackModifier?.(scene.time?.now || 0))
-    );
+    scene.globinaXamaVfx = new GlobinaXamaVfx(scene, player);
     scene.damageNumberSystem = new DamageNumberSystem(scene, {
       pipeline: scene.combatEventPipeline, player, monsterManager, bossManager
     });
@@ -279,7 +277,8 @@ export default class GameSystemsBootstrap {
     bossManager?.setCombatEventPipeline?.(scene.combatEventPipeline);
     scene.combatDirector = new CombatDirector({
       player, movement: scene.movementEngine, intents: scene.movementIntents,
-      getTargets: () => collectTargets()
+      getTargets: () => collectTargets(),
+      getPlayerAttackModifier: now => scene.abilityRuntime?.getPlayerAttackModifier?.(now) || null
     });
     scene.combatResolver = new CombatResolver({
       player,
@@ -307,9 +306,11 @@ export default class GameSystemsBootstrap {
           const manager = victim.isBoss ? bossManager : monsterManager;
           manager?.damage(victim.id, amount, now, penetration);
         };
+        if (attackModifier?.areaRadiusMeters && attackModifier?.damageRatio) {
+          scene.globinaXamaVfx?.playWave(target, attackModifier.areaRadiusMeters);
+        }
         applyBasicDamage(target, damage);
         if (!attackModifier?.areaRadiusMeters || !attackModifier?.damageRatio) return;
-        scene.globinaXamaVfx?.playWave(target, attackModifier.areaRadiusMeters);
         const radius = attackModifier.areaRadiusMeters * WORLD_UNITS_PER_METER;
         const radiusSquared = radius * radius;
         const waveDamage = Math.max(1, damage * attackModifier.damageRatio);

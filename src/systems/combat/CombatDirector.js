@@ -1,6 +1,7 @@
 import {
   PLAYER_ATTACK_RANGE_WORLD_UNITS,
-  PLAYER_COMBAT_DETECTION_DISTANCE_WORLD_UNITS
+  PLAYER_COMBAT_DETECTION_DISTANCE_WORLD_UNITS,
+  WORLD_UNITS_PER_METER
 } from '../../core/config/index.js';
 export default class CombatDirector {
   constructor({ player, movement, intents, getTargets, attackRange = PLAYER_ATTACK_RANGE_WORLD_UNITS, detectionRange = PLAYER_COMBAT_DETECTION_DISTANCE_WORLD_UNITS } = {}) {
