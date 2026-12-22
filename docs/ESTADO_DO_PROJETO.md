@@ -1,3 +1,9 @@
+## 2.41.143 — organizar a interface do Altar Demoníaco
+
+- Reestruturados cabeçalho, saldo, instrução, contador de seleção, galeria e área fixa de confirmação.
+- Cartas exibidas em grade de três colunas no celular, preservando a arte 2:3 e sem molduras externas; recompensa e estado da seleção ficam abaixo de cada carta.
+- Recompensa total apresentada com texto claro e botão de confirmação descritivo.
+
 ## 2.41.142 — criar painel próprio para o Altar Demoníaco
 
 - Removida a moldura ornamental compartilhada; o altar agora usa painel independente de tela cheia, seguindo o padrão visual do Baú.
