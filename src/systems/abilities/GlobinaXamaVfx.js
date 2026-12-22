@@ -1,17 +1,90 @@
 import { WORLD_UNITS_PER_METER } from '../../core/config/index.js';
 
+const TEXTURE_PREFIX = 'globina-xama-vfx-';
+
+function smoothstep(edge0, edge1, value) {
+  const t = Math.max(0, Math.min(1, (value - edge0) / (edge1 - edge0)));
+  return t * t * (3 - 2 * t);
+}
+
+function createTexture(scene, key, width, height, pixel) {
+  if (scene.textures.exists(key)) return key;
+  const texture = scene.textures.createCanvas(key, width, height);
+  if (!texture) throw new Error('Não foi possível criar a textura da Onda Xamânica.');
+  const context = texture.getContext();
+  const image = context.createImageData(width, height);
+  const data = image.data;
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const color = pixel(x / (width - 1), y / (height - 1), x, y);
+      const index = (y * width + x) * 4;
+      data[index] = color[0];
+      data[index + 1] = color[1];
+      data[index + 2] = color[2];
+      data[index + 3] = color[3];
+    }
+  }
+  context.putImageData(image, 0, 0);
+  texture.refresh();
+  return key;
+}
+
+function createEnergyTextures(scene) {
+  const wave = createTexture(scene, TEXTURE_PREFIX + 'wave', 512, 256, (u, v) => {
+    const center = 0.5 + Math.sin(u * 10.5) * 0.035 + Math.sin(u * 23 + 0.8) * 0.018;
+    const fan = Math.pow(Math.max(0, Math.sin(Math.PI * u)), 0.72) * 0.43 + 0.018;
+    const turbulence = (Math.sin(u * 37 + v * 19) + Math.sin(u * 71 - v * 31) * 0.45 +
+      Math.sin(u * 113 + v * 53) * 0.22) * 0.012;
+    const distance = Math.abs(v - center) / (fan + turbulence);
+    const edge = 1 - smoothstep(0.72, 1.08, distance);
+    const wisps = Math.max(0, Math.sin(u * 54 + v * 17) * 0.5 + 0.5);
+    const core = 1 - smoothstep(0.08, 0.27, Math.abs(v - center));
+    const alpha = Math.max(0, edge * (0.68 + wisps * 0.22) * (0.9 - u * 0.18));
+    return [
+      Math.round(22 + core * 210),
+      Math.round(105 + core * 145),
+      255,
+      Math.round(alpha * 238)
+    ];
+  });
+  const burst = createTexture(scene, TEXTURE_PREFIX + 'burst', 256, 256, (u, v) => {
+    const dx = (u - 0.5) * 2, dy = (v - 0.5) * 2;
+    const angle = Math.atan2(dy, dx);
+    const radius = Math.hypot(dx, dy);
+    const turbulence = Math.sin(angle * 7 + radius * 11) * 0.075 +
+      Math.sin(angle * 13 - radius * 17) * 0.035 +
+      Math.sin(angle * 19 + radius * 23) * 0.018;
+    const tendrils = Math.pow(Math.max(0, Math.sin(angle * 9 + 0.7)), 5) * 0.13;
+    const edge = 1 - smoothstep(0.72 + turbulence, 1.02 + turbulence + tendrils, radius);
+    const center = 1 - smoothstep(0.05, 0.42, radius);
+    const alpha = Math.max(0, edge * (0.78 + center * 0.22));
+    return [
+      Math.round(30 + center * 225),
+      Math.round(145 + center * 110),
+      255,
+      Math.round(alpha * 242)
+    ];
+  });
+  const mote = createTexture(scene, TEXTURE_PREFIX + 'mote', 96, 96, (u, v) => {
+    const dx = (u - 0.5) * 2, dy = (v - 0.5) * 2;
+    const radius = Math.hypot(dx, dy);
+    const cloud = Math.sin(u * 31 + v * 17) * 0.035 + Math.sin(u * 13 - v * 29) * 0.025;
+    const alpha = 1 - smoothstep(0.2 + cloud, 0.98 + cloud, radius);
+    return [Math.round(100 + alpha * 155), 225, 255, Math.round(alpha * 210)];
+  });
+  return [wave, burst, mote];
+}
+
 export default class GlobinaXamaVfx {
   constructor(scene, player, characterRenderer = null) {
     if (!scene?.add || !scene?.events || !player) throw new TypeError('GlobinaXamaVfx exige cena e jogador.');
     this.scene = scene;
     this.player = player;
     this.characterRenderer = characterRenderer;
-    this.graphics = scene.add.graphics().setDepth(1250);
-    this.waves = [];
+    this.effects = new Set();
     this.destroyed = false;
-    this.onUpdate = (_time, delta) => this.update(delta);
+    this.textures = createEnergyTextures(scene);
     this.onShutdown = () => this.destroy();
-    scene.events.on('update', this.onUpdate);
     scene.events.once('shutdown', this.onShutdown);
   }
 
@@ -30,8 +103,18 @@ export default class GlobinaXamaVfx {
     };
   }
 
+  track(effect) {
+    this.effects.add(effect);
+    return effect;
+  }
+
+  release(effect) {
+    this.effects.delete(effect);
+    effect?.destroy?.();
+  }
+
   playWave(target, radiusMeters = 1.5) {
-    if (this.destroyed || !this.player?.alive || !target) return false;
+    if (this.destroyed || !this.player?.alive || !target || !this.scene?.tweens) return false;
     const targetX = Number(target.x), targetY = Number(target.y);
     if (!Number.isFinite(targetX) || !Number.isFinite(targetY)) return false;
     const dx = targetX - this.player.x, dy = targetY - this.player.y;
@@ -40,123 +123,85 @@ export default class GlobinaXamaVfx {
     const origin = this.getWeaponOrigin(angle);
     const distance = Math.hypot(targetX - origin.x, targetY - origin.y);
     const impactRadius = Math.max(0.1, Number(radiusMeters) || 1.5) * WORLD_UNITS_PER_METER;
-    this.waves.push({
-      originX: origin.x, originY: origin.y, targetX, targetY, angle, distance,
-      elapsed: 0, travelDuration: Math.min(360, Math.max(190, distance * 0.48)),
-      phase: 'sweep', impactElapsed: 0, impactDuration: 340,
-      halfWidth: Math.max(82, Math.min(178, distance * 0.42)),
-      impactRadius, impactVisualRadius: Math.max(92, impactRadius * 2.25)
+    const halfWidth = Math.max(82, Math.min(178, distance * 0.42));
+    const wave = this.track(this.scene.add.image(origin.x, origin.y, this.textures[0])
+      .setOrigin(0.025, 0.5)
+      .setRotation(angle)
+      .setDisplaySize(Math.max(1, distance), halfWidth * 2.2)
+      .setScale(0.025, 1)
+      .setAlpha(0.96)
+      .setDepth(1250));
+    const duration = Math.min(360, Math.max(190, distance * 0.48));
+    this.scene.tweens.add({
+      targets: wave,
+      scaleX: 1.08,
+      alpha: 0.78,
+      duration,
+      ease: 'Cubic.easeOut',
+      onComplete: () => {
+        if (this.destroyed) return;
+        this.release(wave);
+        this.playImpact(targetX, targetY, impactRadius, angle);
+      }
     });
-    if (this.waves.length > 4) this.waves.shift();
     return true;
   }
 
-  quadraticPoint(start, control, end, t) {
-    const inverse = 1 - t;
-    return {
-      x: inverse * inverse * start.x + 2 * inverse * t * control.x + t * t * end.x,
-      y: inverse * inverse * start.y + 2 * inverse * t * control.y + t * t * end.y
-    };
-  }
+  playImpact(x, y, impactRadius, angle) {
+    if (this.destroyed || !this.scene?.tweens) return;
+    const size = Math.max(92, impactRadius * 4.5);
+    const burst = this.track(this.scene.add.image(x, y, this.textures[1])
+      .setDisplaySize(size, size)
+      .setScale(0.2)
+      .setRotation(angle * 0.08)
+      .setAlpha(0.98)
+      .setDepth(1252));
+    this.scene.tweens.add({
+      targets: burst,
+      scale: 1.16,
+      alpha: 0,
+      angle: angle * 0.08 + 24,
+      duration: 340,
+      ease: 'Cubic.easeOut',
+      onComplete: () => this.release(burst)
+    });
 
-  transformPoint(wave, forward, lateral) {
-    const cosine = Math.cos(wave.angle), sine = Math.sin(wave.angle);
-    return {
-      x: wave.originX + forward * cosine - lateral * sine,
-      y: wave.originY + forward * sine + lateral * cosine
-    };
-  }
-
-  buildWaveShape(wave, progress, layer = 1) {
-    const length = wave.distance * progress;
-    const width = wave.halfWidth * Math.sin(Math.min(1, progress) * Math.PI * 0.5) * layer;
-    const points = [];
-    const outerStart = { x: 5, y: -width * 0.16 };
-    const outerControl = { x: length * 0.55, y: -width * 1.24 };
-    const outerEnd = { x: length, y: 0 };
-    const innerControl = { x: length * 0.56, y: width * 0.84 };
-    const innerEnd = { x: 5, y: width * 0.13 };
-    for (let i = 0; i <= 18; i++) points.push(this.quadraticPoint(outerStart, outerControl, outerEnd, i / 18));
-    for (let i = 1; i <= 18; i++) points.push(this.quadraticPoint(outerEnd, innerControl, innerEnd, i / 18));
-    return points.map(point => this.transformPoint(wave, point.x, point.y));
-  }
-
-  drawEnergyWave(wave, progress, alpha) {
-    const outerGlow = this.buildWaveShape(wave, progress, 1.12);
-    const body = this.buildWaveShape(wave, progress, 1);
-    const inner = this.buildWaveShape(wave, progress, 0.68);
-    this.graphics.fillStyle(0x1a8dff, 0.28 * alpha).fillPoints(outerGlow, true);
-    this.graphics.lineStyle(30, 0x36baff, 0.36 * alpha).strokePoints(outerGlow, true);
-    this.graphics.fillStyle(0x087de0, 0.84 * alpha).fillPoints(body, true);
-    this.graphics.fillStyle(0x35dfff, 0.8 * alpha).fillPoints(inner, true);
-    this.graphics.lineStyle(9, 0x72efff, 0.98 * alpha).strokePoints(body, true);
-    this.graphics.lineStyle(4, 0xf2ffff, alpha).strokePoints(inner, true);
-    for (let i = 0; i < 4; i++) {
-      const side = i / 3;
-      const start = this.transformPoint(wave, wave.distance * progress * 0.08, (side - 0.5) * wave.halfWidth * 0.25);
-      const control = this.transformPoint(wave, wave.distance * progress * (0.48 + side * 0.08), (side - 0.5) * wave.halfWidth * 1.1);
-      const end = this.transformPoint(wave, wave.distance * progress * (0.88 + side * 0.1), (side - 0.5) * wave.halfWidth * 0.2);
-      const curve = [];
-      for (let point = 0; point <= 10; point++) curve.push(this.quadraticPoint(start, control, end, point / 10));
-      this.graphics.lineStyle(i === 1 || i === 2 ? 6 : 3, i % 2 ? 0xc8ffff : 0x75dfff, alpha * (0.5 + side * 0.35)).strokePoints(curve, false);
-    }
-  }
-
-  drawImpact(wave, progress) {
-    const alpha = Math.pow(1 - progress, 0.72);
-    const radius = wave.impactVisualRadius * (0.62 + progress * 0.38);
-    for (let i = 0; i < 18; i++) {
-      const angle = Math.PI * 2 * i / 18 + wave.angle * 0.12;
-      const inner = radius * (0.12 + (i % 3) * 0.035);
-      const outer = radius * (0.78 + (i % 4) * 0.12);
-      const spread = 0.055 + (i % 2) * 0.025;
-      const points = [
-        { x: wave.targetX + Math.cos(angle - spread) * inner, y: wave.targetY + Math.sin(angle - spread) * inner },
-        { x: wave.targetX + Math.cos(angle - spread * 0.18) * outer, y: wave.targetY + Math.sin(angle - spread * 0.18) * outer },
-        { x: wave.targetX + Math.cos(angle + spread * 0.18) * outer, y: wave.targetY + Math.sin(angle + spread * 0.18) * outer },
-        { x: wave.targetX + Math.cos(angle + spread) * inner, y: wave.targetY + Math.sin(angle + spread) * inner }
-      ];
-      this.graphics.fillStyle(i % 3 === 0 ? 0xf4ffff : 0x53dfff, 0.96 * alpha).fillPoints(points, true);
-      this.graphics.lineStyle(2, 0xeaffff, 0.9 * alpha).strokePoints(points, true);
-    }
-    this.graphics.lineStyle(11 * (1 - progress * 0.45), 0x38dfff, 0.92 * alpha)
-      .strokeCircle(wave.targetX, wave.targetY, radius * 0.9);
-    this.graphics.lineStyle(5, 0xe9ffff, 0.98 * alpha)
-      .strokeCircle(wave.targetX, wave.targetY, radius * 0.52);
-    this.graphics.fillStyle(0x1dbfff, 0.32 * alpha).fillCircle(wave.targetX, wave.targetY, radius * 0.46);
-    this.graphics.fillStyle(0x8cf5ff, 0.98 * alpha).fillCircle(wave.targetX, wave.targetY, radius * 0.25);
-    this.graphics.fillStyle(0xffffff, alpha).fillCircle(wave.targetX, wave.targetY, radius * 0.11);
-  }
-
-  update(delta = 16) {
-    if (this.destroyed || !this.graphics?.active) return;
-    this.graphics.clear();
-    const step = Math.min(50, Math.max(0, Number(delta) || 16));
-    for (let i = this.waves.length - 1; i >= 0; i--) {
-      const wave = this.waves[i];
-      if (wave.phase === 'sweep') {
-        wave.elapsed += step;
-        const progress = Math.min(1, wave.elapsed / wave.travelDuration);
-        const eased = 1 - Math.pow(1 - progress, 1.35);
-        this.drawEnergyWave(wave, eased, Math.min(1, (1 - progress) * 2.4 + 0.2));
-        if (progress >= 1) { wave.phase = 'impact'; wave.impactElapsed = 0; }
-        continue;
-      }
-      wave.impactElapsed += step;
-      const progress = Math.min(1, wave.impactElapsed / wave.impactDuration);
-      this.drawImpact(wave, progress);
-      if (progress >= 1) this.waves.splice(i, 1);
+    for (let index = 0; index < 14; index++) {
+      const direction = (Math.PI * 2 * index) / 14 + angle * 0.11;
+      const distance = impactRadius * (0.62 + (index % 4) * 0.19);
+      const startX = x + Math.cos(direction) * impactRadius * 0.12;
+      const startY = y + Math.sin(direction) * impactRadius * 0.12;
+      const mote = this.track(this.scene.add.image(startX, startY, this.textures[2])
+        .setDisplaySize(18 + (index % 3) * 9, 18 + (index % 3) * 9)
+        .setScale(0.35)
+        .setRotation(direction)
+        .setAlpha(0.9)
+        .setDepth(1253));
+      this.scene.tweens.add({
+        targets: mote,
+        x: x + Math.cos(direction) * distance,
+        y: y + Math.sin(direction) * distance,
+        scale: 1.05 + (index % 3) * 0.18,
+        alpha: 0,
+        duration: 230 + (index % 4) * 35,
+        ease: 'Cubic.easeOut',
+        onComplete: () => this.release(mote)
+      });
     }
   }
 
   destroy() {
     if (this.destroyed) return;
     this.destroyed = true;
-    this.scene?.events?.off('update', this.onUpdate);
     this.scene?.events?.off('shutdown', this.onShutdown);
-    this.graphics?.destroy();
-    this.graphics = null;
-    this.waves.length = 0;
+    for (const effect of this.effects) {
+      this.scene?.tweens?.killTweensOf(effect);
+      effect.destroy?.();
+    }
+    this.effects.clear();
+    for (const key of this.textures || []) {
+      if (this.scene?.textures?.exists(key)) this.scene.textures.remove(key);
+    }
     this.player = null;
     this.characterRenderer = null;
     this.scene = null;

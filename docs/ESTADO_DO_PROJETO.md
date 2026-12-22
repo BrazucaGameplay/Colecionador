@@ -1,3 +1,10 @@
+## 2.41.130 — substituir formas geométricas da Onda Xamânica
+
+- A onda e a explosão da Globina Xamã passam a usar texturas orgânicas geradas em runtime no Phaser, com transparência, turbulência e variação de borda.
+- A animação combina expansão da onda, explosão difusa e partículas luminosas com tweens; não adiciona spritesheets nem assets externos.
+- Mantidos origem na mão armada, duração aproximada, raio de dano de 1,5 m e bônus de dano de 75%.
+- Versão PATCH: 2.41.129 → 2.41.130.
+
 ## 2.41.129 — sincronizar o viewport visual no Android
 
 - O controlador de resolução acompanha eventos de redimensionamento e deslocamento do `visualViewport`.
