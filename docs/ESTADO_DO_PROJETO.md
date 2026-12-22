@@ -1,3 +1,9 @@
+## 2.41.131 — reforçar as cores da Onda Xamânica
+
+- Aumentada moderadamente a opacidade da onda, da explosão e das partículas ciano, preservando as bordas orgânicas e as animações.
+- Mantidos origem, alcance, área de dano e parâmetros de combate.
+- Versão PATCH: 2.41.130 → 2.41.131.
+
 ## 2.41.130 — substituir formas geométricas da Onda Xamânica
 
 - A onda e a explosão da Globina Xamã passam a usar texturas orgânicas geradas em runtime no Phaser, com transparência, turbulência e variação de borda.

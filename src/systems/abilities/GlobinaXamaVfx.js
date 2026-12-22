@@ -39,12 +39,12 @@ function createEnergyTextures(scene) {
     const edge = 1 - smoothstep(0.72, 1.08, distance);
     const wisps = Math.max(0, Math.sin(u * 54 + v * 17) * 0.5 + 0.5);
     const core = 1 - smoothstep(0.08, 0.27, Math.abs(v - center));
-    const alpha = Math.max(0, edge * (0.68 + wisps * 0.22) * (0.9 - u * 0.18));
+    const alpha = Math.max(0, edge * (0.82 + wisps * 0.18) * (0.94 - u * 0.12));
     return [
       Math.round(22 + core * 210),
       Math.round(105 + core * 145),
       255,
-      Math.round(alpha * 238)
+      Math.round(alpha * 255)
     ];
   });
   const burst = createTexture(scene, TEXTURE_PREFIX + 'burst', 256, 256, (u, v) => {
@@ -62,7 +62,7 @@ function createEnergyTextures(scene) {
       Math.round(30 + center * 225),
       Math.round(145 + center * 110),
       255,
-      Math.round(alpha * 242)
+      Math.round(alpha * 255)
     ];
   });
   const mote = createTexture(scene, TEXTURE_PREFIX + 'mote', 96, 96, (u, v) => {
@@ -70,7 +70,7 @@ function createEnergyTextures(scene) {
     const radius = Math.hypot(dx, dy);
     const cloud = Math.sin(u * 31 + v * 17) * 0.035 + Math.sin(u * 13 - v * 29) * 0.025;
     const alpha = 1 - smoothstep(0.2 + cloud, 0.98 + cloud, radius);
-    return [Math.round(100 + alpha * 155), 225, 255, Math.round(alpha * 210)];
+    return [Math.round(100 + alpha * 155), 225, 255, Math.round(alpha * 238)];
   });
   return [wave, burst, mote];
 }
@@ -129,13 +129,13 @@ export default class GlobinaXamaVfx {
       .setRotation(angle)
       .setDisplaySize(Math.max(1, distance), halfWidth * 2.2)
       .setScale(0.025, 1)
-      .setAlpha(0.96)
+      .setAlpha(0.99)
       .setDepth(1250));
     const duration = Math.min(360, Math.max(190, distance * 0.48));
     this.scene.tweens.add({
       targets: wave,
       scaleX: 1.08,
-      alpha: 0.78,
+      alpha: 0.92,
       duration,
       ease: 'Cubic.easeOut',
       onComplete: () => {
