@@ -1,3 +1,12 @@
+## 2.41.141 — integrar o Altar Demoníaco
+
+- Adicionada interação por toque ao altar da Base e painel próprio com galeria de cartas disponíveis.
+- Cada carta rende 1 + nível da raridade + nível da qualidade em Moedas Demoníacas; Comum/Plebeia rende 1 e Lendária/Rainha rende 9.
+- As cartas são removidas da coleção e as moedas adicionadas ao inventário persistente; em falha de gravação, coleção e inventário são restaurados.
+- Preservada a oferenda separada da estátua de Hécathria.
+
+- Versão PATCH: 2.41.140 → 2.41.141.
+
 ## 2.41.140 — cadastrar Moeda Demoníaca
 
 - Adotado o upload `moeda-demoniaca(2).webp` como `public/assets/items/moeda-demoniaca.webp`, substituindo a versão anterior quadrada.

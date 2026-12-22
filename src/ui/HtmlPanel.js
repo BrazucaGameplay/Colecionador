@@ -13,6 +13,7 @@ import { createElement as element, getAssetUrl as asset } from './dom.js';
 import { getPanelDefinition } from './core/PanelRegistry.js';
 import IslandSelectionPanel from './panels/IslandSelectionPanel.js';
 import StatueExchangePanel from './panels/StatueExchangePanel.js';
+import DemonAltarPanel from './panels/DemonAltarPanel.js';
 import IntimacyProgressionInfoPanel from './panels/IntimacyProgressionInfoPanel.js';
 import WaifuCardDetailsPanel from './panels/WaifuCardDetailsPanel.js';
 import InventoryPanel from './panels/InventoryPanel.js';
@@ -92,6 +93,7 @@ export default class HtmlPanel {
     else if (key === 'shop') this.shopPanel = new ShopPanel(this.game, this.content);
     else if (key === 'waifu-card-details') this.buildWaifuCardDetails();
     else if (key === 'statue-exchange') this.buildStatueExchange();
+    else if (key === 'demon-altar') this.demonAltarPanel = new DemonAltarPanel(this.game, this.content);
     else this.buildInfo();
     this.updateBackButton();
     if (key === 'profile') this.bindProfileSwipe();
@@ -1552,6 +1554,7 @@ export default class HtmlPanel {
       this.statueExchangePanel?.refresh();
       return;
     }
+    if (this.key === 'demon-altar') { this.demonAltarPanel?.refresh(); return; }
     if (this.key === 'house') {
       if (this.houseMode === 'slots') {
         const count = this.houseHost?.querySelector('.html-game-ui__house-count');
@@ -1611,6 +1614,8 @@ export default class HtmlPanel {
     this.islandSelectionPanel = null;
     this.statueExchangePanel?.destroy();
     this.statueExchangePanel = null;
+    this.demonAltarPanel?.destroy();
+    this.demonAltarPanel = null;
     this.inventoryPanel?.destroy();
     this.inventoryPanel = null;
     this.shopPanel?.destroy();
