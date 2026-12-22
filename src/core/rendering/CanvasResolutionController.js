@@ -65,6 +65,9 @@ export default class CanvasResolutionController {
       this.inputManager.transformPointer = this.transformedPointer;
     }
     globalThis.window?.addEventListener?.('resize', this.handleWindowResize, { passive: true });
+    this.visualViewport = globalThis.window?.visualViewport || null;
+    this.visualViewport?.addEventListener?.('resize', this.handleViewportResize, { passive: true });
+    this.visualViewport?.addEventListener?.('scroll', this.handleViewportResize, { passive: true });
     this.apply();
     return this;
   }
@@ -74,7 +77,24 @@ export default class CanvasResolutionController {
   }
 
   handleWindowResize = () => {
-    this.apply();
+    this.handleViewportResize();
+  };
+
+  // Android Chrome can change the visible viewport without a reliable window resize.
+  handleViewportResize = () => {
+    const viewport = this.visualViewport;
+    const width = Number(viewport?.width);
+    const height = Number(viewport?.height);
+    if (!(width > 0) || !(height > 0) || !this.game) {
+      this.apply();
+      return;
+    }
+
+    const scale = this.game.scale;
+    if (Math.abs(scale.width - width) > 0.5 || Math.abs(scale.height - height) > 0.5) {
+      scale.resize(width, height);
+    }
+    this.apply({ width, height });
   };
 
   apply(gameSize = null) {
@@ -113,6 +133,9 @@ export default class CanvasResolutionController {
       this.inputManager.transformPointer = this.originalTransformPointer;
     }
     globalThis.window?.removeEventListener?.('resize', this.handleWindowResize);
+    this.visualViewport?.removeEventListener?.('resize', this.handleViewportResize);
+    this.visualViewport?.removeEventListener?.('scroll', this.handleViewportResize);
+    this.visualViewport = null;
     this.started = false;
     this.inputManager = null;
     this.originalTransformPointer = null;

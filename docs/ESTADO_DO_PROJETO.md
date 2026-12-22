@@ -1,3 +1,9 @@
+## 2.41.129 — sincronizar o viewport visual no Android
+
+- O controlador de resolução acompanha eventos de redimensionamento e deslocamento do `visualViewport`.
+- Quando a área visível muda no Chrome Android, atualiza as dimensões lógicas do Phaser e o buffer de renderização para evitar canvas com altura desatualizada.
+- Versão PATCH: 2.41.128 → 2.41.129.
+
 ## 2.41.128 — reduzir ataque-base do Gigante de Gelo Ancião
 
 - Ataque-base reduzido de 150 para 140.

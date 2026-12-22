@@ -1,3 +1,8 @@
+## 2.41.129 — sincronizar o viewport visual no Android
+
+- Adicionado acompanhamento do `visualViewport` para redimensionar o canvas e a escala do Phaser quando a área visível do navegador muda.
+- Versão exibida: 2.41.128 → 2.41.129.
+
 ## 2.41.128 — reduzir ataque-base do Gigante de Gelo Ancião
 
 - Ataque-base reduzido de 150 para 140, sem alterar os demais atributos ou parâmetros do Boss.
