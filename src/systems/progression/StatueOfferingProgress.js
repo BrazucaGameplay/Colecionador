@@ -17,9 +17,3 @@ export function advanceStatueOffering(offering, addedCards) {
     : { offeredCount: nextCount, rewarded: false };
 }
 
-const DEMON_RARITY = Object.freeze({ Comum: 0, Incomum: 1, Raro: 2, Épico: 3, Lendário: 4 });
-const DEMON_QUALITY = Object.freeze({ D: 0, C: 1, B: 2, A: 3, S: 4, Plebeia: 0, Nobre: 1, Dama: 2, Princesa: 3, Rainha: 4 });
-export function getDemonCoinValue({ rarity, quality } = {}) {
-  const r = DEMON_RARITY[rarity], q = DEMON_QUALITY[quality];
-  return 1 + (r === undefined ? 0 : r) + (q === undefined ? 0 : q);
-}

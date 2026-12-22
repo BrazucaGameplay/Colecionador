@@ -25,9 +25,9 @@ import WaifuCollectionStore from '../systems/waifus/WaifuCollectionStore.js';
 import WaifuGiftManager from '../systems/waifus/WaifuGiftManager.js';
 import ItemInventoryManager from '../systems/items/ItemInventoryManager.js';
 import { getItemDefinition } from '../data/items/catalog.js';
-import { getWaifuDefinition } from '../data/waifus/catalog.js';
 import AudioManager from '../systems/audio/AudioManager.js';
 import { advanceStatueOffering, normalizeStatueOffering, STATUE_REQUIRED_CARDS } from '../systems/progression/StatueOfferingProgress.js';
+import DemonAltarSystem from '../systems/progression/DemonAltarSystem.js';
 import { rollHecathriaQuality } from '../systems/progression/HecathriaQualityRoll.js';
 
 
@@ -145,6 +145,17 @@ export default class Game extends Phaser.Scene {
 
     this.waifuIntimacy = new WaifuIntimacyManager({ store: this.waifuCollectionStore });
     this.itemInventory = new ItemInventoryManager({ items: this.savedProgress.inventoryItems, gold: this.savedProgress.inventoryGold, onChange: () => this.persistProgress() });
+    this.demonAltarSystem = new DemonAltarSystem({
+      collectionStore: this.waifuCollectionStore,
+      house: this.waifuHouse,
+      inventory: this.itemInventory,
+      canUse: () => this.activeIslandId === 'island-07' && this.player?.alive === true,
+      save: () => {
+        if (this.saveManager?.corrupted) return { saved: false, reason: 'save-corrupted' };
+        if (this.saveManager?.incompatible) return { saved: false, reason: 'save-incompatible' };
+        return { saved: this.persistProgress() && this.flushProgress() };
+      }
+    });
     this.quickPotionSlots = Array.isArray(this.savedProgress.quickPotionSlots)
       ? Array.from({ length: 2 }, (_, index) => {
         const itemId = this.savedProgress.quickPotionSlots[index];
@@ -566,67 +577,6 @@ export default class Game extends Phaser.Scene {
     return true;
   }
 
-  getDemonAltarState() {
-    const cards = (this.waifuHouse?.getAvailableCards?.() || []).filter(card => card?.waifuId && card?.instanceId);
-    return { availableCards: cards.length, canSacrifice: this.activeIslandId === 'island-07' && !this._demonAltarPending && cards.length > 0, pending: this._demonAltarPending === true };
-  }
-
-  sacrificeCardsAtDemonAltar(ids) {
-    if (this.activeIslandId !== 'island-07' || !this.player?.alive) return { changed: false, reason: 'unavailable' };
-    if (this._demonAltarPending) return { changed: false, reason: 'pending' };
-    if (!Array.isArray(this.waifuCollection) || !Array.isArray(ids) || !ids.length || new Set(ids).size !== ids.length || ids.some(id => typeof id !== 'string' || !id)) return { changed: false, reason: 'invalid-selection' };
-    if (!this.saveManager || !this.saveScheduler || !this.itemInventory) return { changed: false, reason: 'save-unavailable' };
-    const available = this.waifuHouse?.getAvailableCards?.().filter(card => card?.waifuId && card?.instanceId) || [];
-    const byId = new Map(available.map(card => [card.instanceId, card]));
-    const consumed = ids.map(id => byId.get(id));
-    if (byId.size !== available.length || consumed.some(card => !card)) return { changed: false, reason: 'invalid-selection' };
-    const reward = consumed.reduce((sum, card) => sum + getDemonCoinValue({ rarity: getWaifuDefinition(card.waifuId)?.rarity, quality: card.quality }), 0);
-    if (!Number.isSafeInteger(reward) || reward < 1) return { changed: false, reason: 'invalid-selection' };
-
-    const oldCollection = this.waifuCollection.slice();
-    const oldItems = this.itemInventory.toSaveData();
-    this._demonAltarPending = true;
-    let failureReason = 'processing-failed';
-
-    try {
-      const selected = new Set(ids);
-      for (let index = this.waifuCollection.length - 1; index >= 0; index -= 1) {
-        if (selected.has(this.waifuCollection[index]?.instanceId)) this.waifuCollection.splice(index, 1);
-      }
-      const added = this.itemInventory.add('demon-coin', reward);
-      if (!added.changed) {
-        failureReason = added.reason || 'inventory-update-failed';
-        throw new Error(failureReason);
-      }
-      if (!this.persistProgress() || !this.flushProgress()) {
-        failureReason = 'save-failed';
-        throw new Error(failureReason);
-      }
-    } catch (error) {
-      this.waifuCollection.splice(0, this.waifuCollection.length, ...oldCollection);
-      // A Casa e os equipamentos compartilham a mesma coleção canônica.
-      // As cartas elegíveis ao altar são livres, portanto nenhuma referência
-      // de slot/equipamento muda durante o sacrifício ou sua reversão.
-      this.itemInventory.items = { ...oldItems };
-      try {
-        if (this.persistProgress()) this.flushProgress();
-      } catch (rollbackSaveError) {
-        console.warn('Não foi possível persistir a restauração do sacrifício.', rollbackSaveError);
-      }
-      console.warn('O sacrifício não foi concluído; coleção e inventário foram restaurados.', error);
-      return { changed: false, reason: failureReason };
-    } finally {
-      this._demonAltarPending = false;
-    }
-
-    try {
-      this.events.emit('waifu:collection-updated');
-    } catch (error) {
-      console.warn('Falha ao atualizar a interface após o sacrifício confirmado.', error);
-    }
-    return { changed: true, consumedCount: consumed.length, reward, balance: this.itemInventory.getQuantity('demon-coin') };
-  }
-
   getStatueExchangeState() {
     const availableCards = (this.waifuHouse?.getAvailableCards?.() || [])
       .filter(card => card?.waifuId).length;
@@ -1002,6 +952,7 @@ export default class Game extends Phaser.Scene {
     this.cameraController = null;
     this.camera = null;
     this.gameSystemsBootstrap?.destroy();
+    this.demonAltarSystem?.destroy(); this.demonAltarSystem = null;
     this.waifuAbilities?.destroy(); this.waifuAbilities = null;
     this.waifuEquipment?.destroy(); this.waifuEquipment = null;
     this.waifuHouse?.destroy(); this.waifuHouse = null;

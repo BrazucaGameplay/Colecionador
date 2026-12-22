@@ -93,7 +93,7 @@ export default class HtmlPanel {
     else if (key === 'shop') this.shopPanel = new ShopPanel(this.game, this.content);
     else if (key === 'waifu-card-details') this.buildWaifuCardDetails();
     else if (key === 'statue-exchange') this.buildStatueExchange();
-    else if (key === 'demon-altar') this.demonAltarPanel = new DemonAltarPanel(this.game, this.content, () => owner.closePanel());
+    else if (key === 'demon-altar') this.demonAltarPanel = new DemonAltarPanel(this.game?.demonAltarSystem, this.content, () => owner.closePanel());
     else this.buildInfo();
     this.updateBackButton();
     if (key === 'profile') this.bindProfileSwipe();

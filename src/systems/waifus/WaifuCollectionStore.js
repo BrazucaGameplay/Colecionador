@@ -50,6 +50,57 @@ export default class WaifuCollectionStore {
     this.notify('removed', card);
     return { changed: true, card };
   }
+  removeMany(instanceIds) {
+    if (!Array.isArray(instanceIds) || !instanceIds.length ||
+        new Set(instanceIds).size !== instanceIds.length ||
+        instanceIds.some(id => typeof id !== 'string' || !id)) {
+      return { changed: false, reason: 'invalid-selection' };
+    }
+    const records = instanceIds.map(instanceId => {
+      const index = this.collection.findIndex(card => card.instanceId === instanceId);
+      return index < 0 ? null : { index, card: this.collection[index] };
+    });
+    if (records.some(record => !record)) return { changed: false, reason: 'not-owned' };
+    for (const record of records.slice().sort((a, b) => b.index - a.index)) {
+      this.collection.splice(record.index, 1);
+    }
+    this.notifyMany('removed', records.map(record => record.card));
+    return { changed: true, records };
+  }
+  restoreMany(records) {
+    if (!Array.isArray(records) || !records.length) return { changed: false, reason: 'invalid-cards' };
+    const ids = records.map(record => record?.card?.instanceId);
+    if (ids.some(id => typeof id !== 'string' || !id) || new Set(ids).size !== ids.length ||
+        ids.some(id => this.get(id))) return { changed: false, reason: 'duplicate-instance' };
+    for (const record of records.slice().sort((a, b) => a.index - b.index)) {
+      const index = Math.max(0, Math.min(this.collection.length, Number(record.index) || 0));
+      this.collection.splice(index, 0, record.card);
+    }
+    this.notifyMany('restored', records.map(record => record.card));
+    return { changed: true };
+  }
+  notifyMany(type, cards) {
+    if (!Array.isArray(cards) || !cards.length) return;
+    const event = {
+      type,
+      instanceId: cards[0].instanceId,
+      card: cards[0],
+      instanceIds: cards.map(card => card.instanceId),
+      cards
+    };
+    try {
+      this.onChange?.(event);
+    } catch (error) {
+      console.warn('Falha ao notificar alteração em lote da coleção de waifus.', error);
+    }
+    for (const listener of this.listeners) {
+      try {
+        listener(event);
+      } catch (error) {
+        console.warn('Falha em observador da coleção de waifus.', error);
+      }
+    }
+  }
   subscribe(listener) {
     if (typeof listener !== 'function') return () => {};
     this.listeners.add(listener);

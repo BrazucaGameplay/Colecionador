@@ -1,11 +1,10 @@
 import { getWaifuDefinition } from '../../data/waifus/catalog.js';
-import { getDemonCoinValue } from '../../systems/progression/StatueOfferingProgress.js';
 import CardGallery from '../cards/CardGallery.js';
 import { createElement as element } from '../dom.js';
 
 export default class DemonAltarPanel {
-  constructor(game, host, onClose) {
-    this.game = game;
+  constructor(altarSystem, host, onClose) {
+    this.altarSystem = altarSystem;
     this.host = host;
     this.selectedIds = new Set();
     this.pending = false;
@@ -40,18 +39,18 @@ export default class DemonAltarPanel {
   }
 
   getCollectionStacks() {
-    const collection = this.game?.waifuHouse?.getAvailableCards?.() ||
-      (Array.isArray(this.game?.waifuCollection) ? this.game.waifuCollection : []);
+    const collection = this.altarSystem?.getAvailableCards?.() || [];
     const stacks = new Map();
     for (const acquisition of collection) {
       if (!acquisition?.instanceId || !acquisition?.waifuId) continue;
       const definition = getWaifuDefinition(acquisition.waifuId);
       if (!definition?.cardAsset) continue;
       const quality = acquisition.quality || 'D';
-      const intimacyLevel = this.game?.waifuIntimacy?.getProgress(acquisition.instanceId)?.level || 1;
+      const intimacyLevel = acquisition.intimacy?.level || 1;
       const key = JSON.stringify([acquisition.waifuId, quality, intimacyLevel]);
       const stack = stacks.get(key) || {
         ...definition,
+        waifuId: acquisition.waifuId,
         id: key,
         instanceIds: [],
         category: 'waifu',
@@ -71,14 +70,14 @@ export default class DemonAltarPanel {
     const stacks = this.getCollectionStacks();
     const available = new Set(stacks.flatMap(stack => stack.instanceIds));
     for (const id of this.selectedIds) if (!available.has(id)) this.selectedIds.delete(id);
-    const balance = this.game?.itemInventory?.getQuantity?.('demon-coin') || 0;
+    const balance = this.altarSystem?.getBalance?.() || 0;
     this.balanceValue.textContent = balance.toLocaleString('pt-BR');
     this.balance.setAttribute('aria-label', 'Saldo de Moedas Demoníacas: ' + this.balanceValue.textContent);
     const count = this.selectedIds.size;
     this.selectionCount.textContent = count + (count === 1 ? ' carta selecionada' : ' cartas selecionadas');
     const rewards = new Map();
     for (const stack of stacks) {
-      const value = getDemonCoinValue({ rarity: stack.rarity, quality: stack.quality });
+      const value = this.altarSystem?.getRewardForCard?.(stack) || 0;
       for (const id of stack.instanceIds) rewards.set(id, value);
     }
     let total = 0;
@@ -113,7 +112,7 @@ export default class DemonAltarPanel {
     this.refreshSummary();
     let result;
     try {
-      result = this.game?.sacrificeCardsAtDemonAltar?.([...this.selectedIds]);
+      result = this.altarSystem?.sacrifice?.([...this.selectedIds]);
     } catch (error) {
       console.warn('Falha inesperada ao confirmar o sacrifício.', error);
       result = { changed: false, reason: 'processing-failed' };
@@ -125,11 +124,20 @@ export default class DemonAltarPanel {
       this.instructions.textContent = result.consumedCount + ' cartas convertidas em ' +
         result.reward + ' Moedas Demoníacas.';
     } else {
-      this.instructions.textContent = result?.reason === 'save-failed'
-        ? 'Falha ao salvar. As cartas e o saldo foram restaurados.'
-        : result?.reason === 'processing-failed' || !result
-          ? 'Não foi possível concluir. As cartas e o saldo foram preservados.'
-          : 'A coleção mudou. Confira as pilhas e tente novamente.';
+      const messages = {
+        'save-failed': 'Falha ao salvar. As cartas e o saldo foram restaurados.',
+        'save-corrupted': 'O save está corrompido. O altar não pode gravar até a recuperação do save.',
+        'save-incompatible': 'O save usa um formato incompatível. A gravação foi bloqueada para proteger o progresso.',
+        'rollback-failed': 'Falha ao restaurar a operação. Recarregue o jogo antes de tentar novamente.',
+        'quantity-overflow': 'O saldo atingiria o limite permitido. Nenhuma carta foi removida.',
+        'save-unavailable': 'O sistema de salvamento não está disponível.',
+        'unavailable': 'O altar não está disponível neste momento.',
+        'pending': 'Já existe um sacrifício em processamento.',
+        'invalid-selection': 'Seleção inválida. Escolha somente cartas livres da Jaula.',
+        'not-owned': 'Uma das cartas não está mais disponível na Jaula.'
+      };
+      this.instructions.textContent = messages[result?.reason] ||
+        'Não foi possível concluir. Confira a coleção e tente novamente.';
     }
     this.render();
   }
@@ -143,7 +151,7 @@ export default class DemonAltarPanel {
     this.root = null;
     this.host = null;
     this.onClose = null;
-    this.game = null;
+    this.altarSystem = null;
     this.selectedIds.clear();
   }
 }

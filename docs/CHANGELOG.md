@@ -1,3 +1,12 @@
+## 2.41.148 — centralizar as responsabilidades do Altar Demoníaco
+
+- Criado `DemonAltarSystem` como responsável exclusivo por elegibilidade, recompensa, validação, remoção de instâncias e gravação do sacrifício.
+- O altar consulta somente as cartas livres retornadas pela Jaula; não usa a coleção inteira como alternativa.
+- A remoção em lote passa pelo `WaifuCollectionStore`, preserva os registros individuais e permite restauração na mesma ordem quando a gravação falha.
+- A definição de espécies permanece no catálogo; o sacrifício remove somente as instâncias adquiridas. A regra de moedas foi retirada do sistema da estátua.
+
+- Versão PATCH: 2.41.147 → 2.41.148.
+
 ## 2.41.147 — eliminar reconciliação redundante no Altar Demoníaco
 
 - O altar só aceita cartas livres, que não ocupam espaços da Casa nem podem estar equipadas; a remoção atualiza a coleção canônica compartilhada diretamente.
