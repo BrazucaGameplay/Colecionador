@@ -1,3 +1,11 @@
+## 2.41.147 — eliminar reconciliação redundante no Altar Demoníaco
+
+- O altar só aceita cartas livres, que não ocupam espaços da Casa nem podem estar equipadas; a remoção atualiza a coleção canônica compartilhada diretamente.
+- Removidas chamadas redundantes de `setCollection()` que reprocessavam Casa, equipamento, skins e passivas sem mudança nesses sistemas.
+- O rollback restaura coleção e inventário sem alterar referências de Casa/equipamento; a gravação continua sendo confirmada antes de informar sucesso.
+
+- Versão PATCH: 2.41.146 → 2.41.147.
+
 ## 2.41.146 — proteger o processamento do Altar Demoníaco
 
 - O sacrifício agora reverte coleção, Casa, equipamento e inventário quando a operação ou a persistência falha.

@@ -584,8 +584,6 @@ export default class Game extends Phaser.Scene {
     if (!Number.isSafeInteger(reward) || reward < 1) return { changed: false, reason: 'invalid-selection' };
 
     const oldCollection = this.waifuCollection.slice();
-    const oldSlots = this.waifuHouse?.toSaveData() || Array(12).fill(null);
-    const oldEquipped = this.waifuEquipment?.toSaveData() || [];
     const oldItems = this.itemInventory.toSaveData();
     this._demonAltarPending = true;
     let failureReason = 'processing-failed';
@@ -595,8 +593,6 @@ export default class Game extends Phaser.Scene {
       for (let index = this.waifuCollection.length - 1; index >= 0; index -= 1) {
         if (selected.has(this.waifuCollection[index]?.instanceId)) this.waifuCollection.splice(index, 1);
       }
-      this.waifuHouse?.setCollection(this.waifuCollection);
-      this.waifuEquipment?.setCollection(this.waifuCollection);
       const added = this.itemInventory.add('demon-coin', reward);
       if (!added.changed) {
         failureReason = added.reason || 'inventory-update-failed';
@@ -608,21 +604,10 @@ export default class Game extends Phaser.Scene {
       }
     } catch (error) {
       this.waifuCollection.splice(0, this.waifuCollection.length, ...oldCollection);
-      if (this.waifuHouse) {
-        this.waifuHouse.collection = this.waifuCollection;
-        this.waifuHouse.slots = oldSlots.slice();
-      }
-      if (this.waifuEquipment) {
-        this.waifuEquipment.collection = this.waifuCollection;
-        this.waifuEquipment.equippedIds = oldEquipped.slice();
-      }
+      // A Casa e os equipamentos compartilham a mesma coleção canônica.
+      // As cartas elegíveis ao altar são livres, portanto nenhuma referência
+      // de slot/equipamento muda durante o sacrifício ou sua reversão.
       this.itemInventory.items = { ...oldItems };
-      try {
-        this.waifuAbilities?.reconcileEquipment();
-        this.abilityRuntime?.reconcileEquipment();
-      } catch (rollbackError) {
-        console.warn('Falha ao reconciliar os sistemas após reverter o sacrifício.', rollbackError);
-      }
       try {
         if (this.persistProgress()) this.flushProgress();
       } catch (rollbackSaveError) {
