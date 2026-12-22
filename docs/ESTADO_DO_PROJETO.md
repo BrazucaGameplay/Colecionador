@@ -1,3 +1,10 @@
+## 2.41.140 — cadastrar Moeda Demoníaca
+
+- Corrigido o asset enviado: o arquivo com sufixo automático “(2)” foi adotado como `moeda-demoniaca.webp`, substituindo a imagem anterior de 256 × 256.
+- Asset final: WebP 256 × 384, proporção 2:3 e canal alfa; removido o arquivo duplicado com nome inválido.
+- Cadastrada Moeda Demoníaca no catálogo de itens, como item acumulável, com o ícone correto.
+- A geração da moeda por sacrifício e o painel do altar permanecem pendentes de implementação.
+
 ## 2.41.139 — reposicionar o altar na Base
 
 - Movido o altar de sacrifício para a área livre do lado esquerdo do pátio, junto à faixa de grama da borda.

@@ -1,3 +1,10 @@
+## 2.41.140 — cadastrar Moeda Demoníaca
+
+- Adotado o upload `moeda-demoniaca(2).webp` como `public/assets/items/moeda-demoniaca.webp`, substituindo a versão anterior quadrada.
+- Removido o arquivo duplicado com sufixo automático inválido para o validador.
+- Cadastrado o item Moeda Demoníaca no catálogo, acumulável e com arte WebP 256 × 384, alfa.
+- Versão PATCH: 2.41.139 → 2.41.140. O sistema de sacrifício ainda não foi implementado.
+
 ## 2.41.139 — reposicionar o altar na Base
 
 - Altar movido para as coordenadas de mundo X=850, Y=1550, aproximando sua base da vegetação da borda esquerda do pátio.

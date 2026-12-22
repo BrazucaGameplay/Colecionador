@@ -7,6 +7,7 @@ export const ITEM_CATALOG = Object.freeze({
   'ice-heart': Object.freeze({ id: 'ice-heart', name: 'Coração de Gelo', description: 'Item sem efeito ativo ou passivo.', iconAsset: 'assets/items/coracao-congelado.webp', stackable: true }),
   'swamp-watcher-eye': Object.freeze({ id: 'swamp-watcher-eye', name: 'Olho', description: 'Item sem efeito ativo ou passivo.', iconAsset: 'assets/items/olho-vigia-do-pantano.webp', stackable: true }),
   key: Object.freeze({ id: 'key', name: 'Chave', description: 'Item disponível na loja.', shopPrice: 1000, iconAsset: 'assets/items/chave.webp', stackable: true }),
-  'boss-trophy': Object.freeze({ id: 'boss-trophy', name: 'Troféu Boss', description: 'Item sem efeito ativo ou passivo.', iconAsset: 'assets/items/trofeu-boss.webp', stackable: true })
+  'boss-trophy': Object.freeze({ id: 'boss-trophy', name: 'Troféu Boss', description: 'Item sem efeito ativo ou passivo.', iconAsset: 'assets/items/trofeu-boss.webp', stackable: true }),
+  'demon-coin': Object.freeze({ id: 'demon-coin', name: 'Moeda Demoníaca', description: 'Moeda obtida ao sacrificar cartas no altar.', iconAsset: 'assets/items/moeda-demoniaca.webp', stackable: true })
 });
 export function getItemDefinition(itemId) { return ITEM_CATALOG[itemId] || null; }
