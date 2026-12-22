@@ -1,3 +1,9 @@
+## 2.41.146 — proteger o processamento do Altar Demoníaco
+
+- O sacrifício reverte coleção, Casa, equipamento e inventário quando a operação ou a persistência falha.
+- O processamento é liberado mesmo em exceções; falhas apresentam mensagem recuperável e permitem nova tentativa.
+- O sucesso só é informado após a confirmação da gravação do save.
+
 ## 2.41.145 — ajustar controles e contadores do Altar Demoníaco
 
 - Removido o botão ornamental de fechar herdado do painel compartilhado; o altar agora possui saída discreta integrada ao cabeçalho.

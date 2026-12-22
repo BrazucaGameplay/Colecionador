@@ -582,26 +582,63 @@ export default class Game extends Phaser.Scene {
     if (byId.size !== available.length || consumed.some(card => !card)) return { changed: false, reason: 'invalid-selection' };
     const reward = consumed.reduce((sum, card) => sum + getDemonCoinValue({ rarity: getWaifuDefinition(card.waifuId)?.rarity, quality: card.quality }), 0);
     if (!Number.isSafeInteger(reward) || reward < 1) return { changed: false, reason: 'invalid-selection' };
+
+    const oldCollection = this.waifuCollection.slice();
+    const oldSlots = this.waifuHouse?.toSaveData() || Array(12).fill(null);
+    const oldEquipped = this.waifuEquipment?.toSaveData() || [];
+    const oldItems = this.itemInventory.toSaveData();
     this._demonAltarPending = true;
-    const oldCollection = this.waifuCollection.slice(), oldSlots = this.waifuHouse?.toSaveData() || Array(12).fill(null);
-    const oldEquipped = this.waifuEquipment?.toSaveData() || [], oldItems = this.itemInventory.toSaveData();
-    const selected = new Set(ids);
-    for (let i = this.waifuCollection.length - 1; i >= 0; i--) if (selected.has(this.waifuCollection[i]?.instanceId)) this.waifuCollection.splice(i, 1);
-    this.waifuHouse?.setCollection(this.waifuCollection);
-    this.waifuEquipment?.setCollection(this.waifuCollection);
-    const added = this.itemInventory.add('demon-coin', reward);
-    this.persistProgress();
-    if (!added.changed || !this.flushProgress()) {
+    let failureReason = 'processing-failed';
+
+    try {
+      const selected = new Set(ids);
+      for (let index = this.waifuCollection.length - 1; index >= 0; index -= 1) {
+        if (selected.has(this.waifuCollection[index]?.instanceId)) this.waifuCollection.splice(index, 1);
+      }
+      this.waifuHouse?.setCollection(this.waifuCollection);
+      this.waifuEquipment?.setCollection(this.waifuCollection);
+      const added = this.itemInventory.add('demon-coin', reward);
+      if (!added.changed) {
+        failureReason = added.reason || 'inventory-update-failed';
+        throw new Error(failureReason);
+      }
+      if (!this.persistProgress() || !this.flushProgress()) {
+        failureReason = 'save-failed';
+        throw new Error(failureReason);
+      }
+    } catch (error) {
       this.waifuCollection.splice(0, this.waifuCollection.length, ...oldCollection);
-      if (this.waifuHouse) { this.waifuHouse.collection = this.waifuCollection; this.waifuHouse.slots = oldSlots; }
-      if (this.waifuEquipment) { this.waifuEquipment.collection = this.waifuCollection; this.waifuEquipment.equippedIds = oldEquipped; }
-      this.itemInventory.items = oldItems;
-      this.waifuAbilities?.reconcileEquipment(); this.abilityRuntime?.reconcileEquipment();
+      if (this.waifuHouse) {
+        this.waifuHouse.collection = this.waifuCollection;
+        this.waifuHouse.slots = oldSlots.slice();
+      }
+      if (this.waifuEquipment) {
+        this.waifuEquipment.collection = this.waifuCollection;
+        this.waifuEquipment.equippedIds = oldEquipped.slice();
+      }
+      this.itemInventory.items = { ...oldItems };
+      try {
+        this.waifuAbilities?.reconcileEquipment();
+        this.abilityRuntime?.reconcileEquipment();
+      } catch (rollbackError) {
+        console.warn('Falha ao reconciliar os sistemas após reverter o sacrifício.', rollbackError);
+      }
+      try {
+        if (this.persistProgress()) this.flushProgress();
+      } catch (rollbackSaveError) {
+        console.warn('Não foi possível persistir a restauração do sacrifício.', rollbackSaveError);
+      }
+      console.warn('O sacrifício não foi concluído; coleção e inventário foram restaurados.', error);
+      return { changed: false, reason: failureReason };
+    } finally {
       this._demonAltarPending = false;
-      return { changed: false, reason: 'save-failed' };
     }
-    this._demonAltarPending = false;
-    this.events.emit('waifu:collection-updated');
+
+    try {
+      this.events.emit('waifu:collection-updated');
+    } catch (error) {
+      console.warn('Falha ao atualizar a interface após o sacrifício confirmado.', error);
+    }
     return { changed: true, consumedCount: consumed.length, reward, balance: this.itemInventory.getQuantity('demon-coin') };
   }
 

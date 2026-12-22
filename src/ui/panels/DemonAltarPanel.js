@@ -111,8 +111,15 @@ export default class DemonAltarPanel {
     if (this.pending || !this.selectedIds.size) return;
     this.pending = true;
     this.refreshSummary();
-    const result = this.game?.sacrificeCardsAtDemonAltar?.([...this.selectedIds]);
-    this.pending = false;
+    let result;
+    try {
+      result = this.game?.sacrificeCardsAtDemonAltar?.([...this.selectedIds]);
+    } catch (error) {
+      console.warn('Falha inesperada ao confirmar o sacrifício.', error);
+      result = { changed: false, reason: 'processing-failed' };
+    } finally {
+      this.pending = false;
+    }
     if (result?.changed) {
       this.selectedIds.clear();
       this.instructions.textContent = result.consumedCount + ' cartas convertidas em ' +
@@ -120,7 +127,9 @@ export default class DemonAltarPanel {
     } else {
       this.instructions.textContent = result?.reason === 'save-failed'
         ? 'Falha ao salvar. As cartas e o saldo foram restaurados.'
-        : 'A coleção mudou. Confira as pilhas e tente novamente.';
+        : result?.reason === 'processing-failed' || !result
+          ? 'Não foi possível concluir. As cartas e o saldo foram preservados.'
+          : 'A coleção mudou. Confira as pilhas e tente novamente.';
     }
     this.render();
   }
