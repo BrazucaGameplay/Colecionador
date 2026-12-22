@@ -16,7 +16,7 @@ function createTexture(scene, key, width, height, pixel) {
   const data = image.data;
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
-      const color = pixel(x / (width - 1), y / (height - 1), x, y);
+      const color = pixel(x / (width - 1), y / (height - 1));
       const index = (y * width + x) * 4;
       data[index] = color[0];
       data[index + 1] = color[1];
@@ -30,19 +30,24 @@ function createTexture(scene, key, width, height, pixel) {
 }
 
 function createEnergyTextures(scene) {
-  const wave = createTexture(scene, TEXTURE_PREFIX + 'wave', 512, 256, (u, v) => {
-    const center = 0.5 + Math.sin(u * 10.5) * 0.035 + Math.sin(u * 23 + 0.8) * 0.018;
-    const fan = Math.pow(Math.max(0, Math.sin(Math.PI * u)), 0.72) * 0.43 + 0.018;
-    const turbulence = (Math.sin(u * 37 + v * 19) + Math.sin(u * 71 - v * 31) * 0.45 +
-      Math.sin(u * 113 + v * 53) * 0.22) * 0.012;
-    const distance = Math.abs(v - center) / (fan + turbulence);
-    const edge = 1 - smoothstep(0.72, 1.08, distance);
-    const wisps = Math.max(0, Math.sin(u * 54 + v * 17) * 0.5 + 0.5);
-    const core = 1 - smoothstep(0.08, 0.27, Math.abs(v - center));
-    const alpha = Math.max(0, edge * (0.82 + wisps * 0.18) * (0.94 - u * 0.12));
+  const blade = createTexture(scene, TEXTURE_PREFIX + 'blade', 256, 256, (u, v) => {
+    const dx = (u - 0.5) * 2, dy = (v - 0.5) * 2;
+    const radius = Math.hypot(dx, dy);
+    const angle = Math.atan2(dy, dx);
+    const turbulence = Math.sin(angle * 7 + radius * 13) * 0.025 +
+      Math.sin(angle * 13 - radius * 19) * 0.014;
+    const outer = 0.86 + turbulence;
+    const inner = 0.54 + turbulence * 0.55;
+    const outerMask = 1 - smoothstep(outer - 0.035, outer + 0.025, radius);
+    const innerMask = smoothstep(inner - 0.035, inner + 0.035, radius);
+    const segments = 0.78 + Math.pow(Math.max(0, Math.sin(angle * 8 + 0.4)), 8) * 0.22;
+    const ring = outerMask * innerMask * segments;
+    const hub = 1 - smoothstep(0.13, 0.2, radius);
+    const alpha = Math.max(ring, hub * 0.76);
+    const edge = 1 - smoothstep(0.015, 0.075, Math.min(Math.abs(radius - outer), Math.abs(radius - inner)));
     return [
-      Math.round(22 + core * 210),
-      Math.round(105 + core * 145),
+      Math.round(48 + edge * 190 + hub * 17),
+      Math.round(145 + edge * 100),
       255,
       Math.round(alpha * 255)
     ];
@@ -54,10 +59,10 @@ function createEnergyTextures(scene) {
     const turbulence = Math.sin(angle * 7 + radius * 11) * 0.075 +
       Math.sin(angle * 13 - radius * 17) * 0.035 +
       Math.sin(angle * 19 + radius * 23) * 0.018;
-    const tendrils = Math.pow(Math.max(0, Math.sin(angle * 9 + 0.7)), 5) * 0.13;
+    const tendrils = Math.pow(Math.max(0, Math.sin(angle * 9 + 0.7)), 5) * 0.16;
     const edge = 1 - smoothstep(0.72 + turbulence, 1.02 + turbulence + tendrils, radius);
     const center = 1 - smoothstep(0.05, 0.42, radius);
-    const alpha = Math.max(0, edge * (0.78 + center * 0.22));
+    const alpha = Math.max(0, edge * (0.8 + center * 0.2));
     return [
       Math.round(30 + center * 225),
       Math.round(145 + center * 110),
@@ -65,14 +70,23 @@ function createEnergyTextures(scene) {
       Math.round(alpha * 255)
     ];
   });
+  const shockwave = createTexture(scene, TEXTURE_PREFIX + 'shockwave', 256, 256, (u, v) => {
+    const dx = (u - 0.5) * 2, dy = (v - 0.5) * 2;
+    const angle = Math.atan2(dy, dx);
+    const radius = Math.hypot(dx, dy);
+    const edgeNoise = Math.sin(angle * 9) * 0.025 + Math.sin(angle * 17 + 0.6) * 0.012;
+    const ring = (1 - smoothstep(0.78 + edgeNoise, 0.84 + edgeNoise, radius)) *
+      smoothstep(0.68 + edgeNoise, 0.74 + edgeNoise, radius);
+    return [112, 235, 255, Math.round(ring * 245)];
+  });
   const mote = createTexture(scene, TEXTURE_PREFIX + 'mote', 96, 96, (u, v) => {
     const dx = (u - 0.5) * 2, dy = (v - 0.5) * 2;
     const radius = Math.hypot(dx, dy);
     const cloud = Math.sin(u * 31 + v * 17) * 0.035 + Math.sin(u * 13 - v * 29) * 0.025;
     const alpha = 1 - smoothstep(0.2 + cloud, 0.98 + cloud, radius);
-    return [Math.round(100 + alpha * 155), 225, 255, Math.round(alpha * 238)];
+    return [Math.round(100 + alpha * 155), 225, 255, Math.round(alpha * 245)];
   });
-  return [wave, burst, mote];
+  return [blade, burst, shockwave, mote];
 }
 
 export default class GlobinaXamaVfx {
@@ -123,24 +137,23 @@ export default class GlobinaXamaVfx {
     const origin = this.getWeaponOrigin(angle);
     const distance = Math.hypot(targetX - origin.x, targetY - origin.y);
     const impactRadius = Math.max(0.1, Number(radiusMeters) || 1.5) * WORLD_UNITS_PER_METER;
-    const halfWidth = Math.max(82, Math.min(178, distance * 0.42));
-    const wave = this.track(this.scene.add.image(origin.x, origin.y, this.textures[0])
-      .setOrigin(0.025, 0.5)
+    const diameter = Math.max(76, impactRadius * 1.85);
+    const blade = this.track(this.scene.add.image(origin.x, origin.y, this.textures[0])
+      .setDisplaySize(diameter, diameter)
       .setRotation(angle)
-      .setDisplaySize(Math.max(1, distance), halfWidth * 2.2)
-      .setScale(0.025, 1)
-      .setAlpha(0.99)
+      .setAlpha(1)
       .setDepth(1250));
-    const duration = Math.min(360, Math.max(190, distance * 0.48));
+    const duration = Math.min(420, Math.max(150, distance * 0.48));
     this.scene.tweens.add({
-      targets: wave,
-      scaleX: 1.08,
-      alpha: 0.92,
+      targets: blade,
+      x: targetX,
+      y: targetY,
+      angle: angle * 180 / Math.PI + 720,
       duration,
-      ease: 'Cubic.easeOut',
+      ease: 'Cubic.easeInOut',
       onComplete: () => {
         if (this.destroyed) return;
-        this.release(wave);
+        this.release(blade);
         this.playImpact(targetX, targetY, impactRadius, angle);
       }
     });
@@ -149,41 +162,57 @@ export default class GlobinaXamaVfx {
 
   playImpact(x, y, impactRadius, angle) {
     if (this.destroyed || !this.scene?.tweens) return;
-    const size = Math.max(92, impactRadius * 4.5);
+    const burstSize = Math.max(136, impactRadius * 6.2);
     const burst = this.track(this.scene.add.image(x, y, this.textures[1])
-      .setDisplaySize(size, size)
-      .setScale(0.2)
+      .setDisplaySize(burstSize, burstSize)
+      .setScale(0.16)
       .setRotation(angle * 0.08)
-      .setAlpha(0.98)
+      .setAlpha(1)
       .setDepth(1252));
     this.scene.tweens.add({
       targets: burst,
-      scale: 1.16,
+      scale: 1.34,
       alpha: 0,
-      angle: angle * 0.08 + 24,
-      duration: 340,
+      angle: angle * 0.08 + 32,
+      duration: 420,
       ease: 'Cubic.easeOut',
       onComplete: () => this.release(burst)
     });
 
-    for (let index = 0; index < 14; index++) {
-      const direction = (Math.PI * 2 * index) / 14 + angle * 0.11;
-      const distance = impactRadius * (0.62 + (index % 4) * 0.19);
-      const startX = x + Math.cos(direction) * impactRadius * 0.12;
-      const startY = y + Math.sin(direction) * impactRadius * 0.12;
-      const mote = this.track(this.scene.add.image(startX, startY, this.textures[2])
-        .setDisplaySize(18 + (index % 3) * 9, 18 + (index % 3) * 9)
-        .setScale(0.35)
+    const shockwaveSize = Math.max(150, impactRadius * 7.2);
+    const shockwave = this.track(this.scene.add.image(x, y, this.textures[2])
+      .setDisplaySize(shockwaveSize, shockwaveSize)
+      .setScale(0.12)
+      .setAlpha(0.95)
+      .setDepth(1251));
+    this.scene.tweens.add({
+      targets: shockwave,
+      scale: 1,
+      alpha: 0,
+      duration: 390,
+      ease: 'Cubic.easeOut',
+      onComplete: () => this.release(shockwave)
+    });
+
+    for (let index = 0; index < 18; index++) {
+      const direction = (Math.PI * 2 * index) / 18 + angle * 0.11;
+      const distance = impactRadius * (0.9 + (index % 4) * 0.28);
+      const startX = x + Math.cos(direction) * impactRadius * 0.1;
+      const startY = y + Math.sin(direction) * impactRadius * 0.1;
+      const moteSize = 24 + (index % 3) * 10;
+      const mote = this.track(this.scene.add.image(startX, startY, this.textures[3])
+        .setDisplaySize(moteSize, moteSize)
+        .setScale(0.3)
         .setRotation(direction)
-        .setAlpha(0.9)
+        .setAlpha(1)
         .setDepth(1253));
       this.scene.tweens.add({
         targets: mote,
         x: x + Math.cos(direction) * distance,
         y: y + Math.sin(direction) * distance,
-        scale: 1.05 + (index % 3) * 0.18,
+        scale: 1.12 + (index % 3) * 0.16,
         alpha: 0,
-        duration: 230 + (index % 4) * 35,
+        duration: 260 + (index % 4) * 35,
         ease: 'Cubic.easeOut',
         onComplete: () => this.release(mote)
       });

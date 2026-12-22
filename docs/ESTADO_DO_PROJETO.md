@@ -1,3 +1,9 @@
+## 2.41.132 — transformar a Onda Xamânica em lâmina circular
+
+- Substituída a faixa contínua por uma lâmina circular de energia que gira e voa da mão armada até a posição do alvo.
+- Ampliado o impacto com explosão orgânica maior, onda de choque e mais fragmentos luminosos.
+- Mantidos o raio de dano de 1,5 m e o bônus de dano de 75%; sem alteração nos parâmetros de combate.
+
 ## 2.41.131 — reforçar as cores da Onda Xamânica
 
 - Aumentada moderadamente a opacidade da onda, da explosão e das partículas ciano, preservando as bordas orgânicas e as animações.
