@@ -14,5 +14,6 @@ export const ISLAND_07_LAYOUT = Object.freeze([
   Object.freeze({ id: 'island-07-cage-3', assetKey: 'island-07-cage', x: 3575, y: 1321, targetHeight: 340, depthRole: 'structure', collision: collision(-24, 112, 68) }),
   Object.freeze({ id: 'island-07-bestiary', assetKey: 'island-07-bestiary', x: 1136, y: 832, targetHeight: 340, depthRole: 'structure', collision: collision(-24, 112, 68) }),
   Object.freeze({ id: 'island-07-shop', assetKey: 'island-07-shop', x: 1901, y: 768, targetHeight: 620, depthRole: 'structure', collision: collision(-34, 155, 88) }),
-  Object.freeze({ id: 'island-07-house', assetKey: 'island-07-house', x: 3017, y: 1115, targetHeight: 700, depthRole: 'structure', collision: collision(-36, 160, 92) })
+  Object.freeze({ id: 'island-07-house', assetKey: 'island-07-house', x: 3017, y: 1115, targetHeight: 700, depthRole: 'structure', collision: collision(-36, 160, 92) }),
+  Object.freeze({ id: 'island-07-altar-sacrifice', assetKey: 'island-07-altar', x: 2300, y: 1880, targetHeight: 500, depthRole: 'structure', animation: Object.freeze({ key: 'island-07-altar-sacrifice-loop', frameCount: 12, frameRate: 8, repeat: -1 }), collision: collision(-12, 132, 92) })
 ]);

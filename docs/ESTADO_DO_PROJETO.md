@@ -1,3 +1,9 @@
+## 2.41.138 — adicionar altar animado à Base
+
+- Integrado o altar de sacrifício como estrutura da Base, com spritesheet WebP de 12 quadros em grade 4 × 3 e animação contínua.
+- Adicionado carregamento de spritesheets nas estruturas e reprodução declarativa pelo WorldObjectManager.
+- Asset movido para a pasta de estruturas da Base; validador confere transparência, dimensões e os 12 quadros.
+
 ## 2.41.137 — ampliar a cobertura do oceano na Base e na Masmorra
 
 - Aumentada a margem de cobertura marítima para 1,3× a área necessária ao movimento da câmera, evitando que o fundo padrão apareça nas extremidades do viewport.

@@ -1,3 +1,10 @@
+## 2.41.138 — adicionar altar animado à Base
+
+- Adicionado o altar de sacrifício à Base, com animação contínua de 12 quadros a 8 FPS e colisão de estrutura.
+- Integrado o carregamento e a reprodução de spritesheets WebP pelo fluxo compartilhado de estruturas.
+- Asset: 624 × 468 px, alfa, 12 quadros de 156 × 156 px; movido da pasta de itens para a pasta de assets da Base.
+- Versão PATCH: 2.41.137 → 2.41.138.
+
 ## 2.41.137 — ampliar a cobertura do oceano na Base e na Masmorra
 
 - Aumentado o fator de cobertura marítima de 1,02 para 1,3 nos mapas Base e Masmorra Glacial.

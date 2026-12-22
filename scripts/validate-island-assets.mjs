@@ -275,10 +275,11 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
       ['island-07-cage', { path: 'assets/world/islands/base/jaula2_256px.webp', count: 3 }],
       ['island-07-bestiary', { path: 'assets/world/islands/base/bestiario_256px.webp', count: 1 }],
       ['island-07-shop', { path: 'assets/world/islands/base/loja_356px.webp', width: 356, height: 356, count: 1 }],
-      ['island-07-house', { path: 'assets/world/islands/base/casa.webp', width: 356, height: 356, count: 1 }]
+      ['island-07-house', { path: 'assets/world/islands/base/casa.webp', width: 356, height: 356, count: 1 }],
+      ['island-07-altar', { path: 'assets/world/islands/base/altar-sacrificio.webp', width: 624, height: 468, count: 1, frameWidth: 156, frameHeight: 156, frameCount: 12 }]
     ]);
     const portalInteraction = config.interactions?.islandHub;
-    if (layout.length !== 7 || assetKeys.size !== expectedAssets.size ||
+    if (layout.length !== 8 || assetKeys.size !== expectedAssets.size ||
         config.assets?.structures?.length !== expectedAssets.size ||
         config.assets?.portal || config.assets?.trees?.length ||
         config.spawnZones?.length !== 0 ||
@@ -318,6 +319,11 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
       if (!info.hasAlpha || (expected.width && info.width !== expected.width) ||
           (expected.height && info.height !== expected.height)) {
         throw new Error('Asset da Base deve preservar canal alfa e dimensões definidas: ' + asset.path);
+      }
+      if (expected.frameCount && (asset.frameWidth !== expected.frameWidth || asset.frameHeight !== expected.frameHeight ||
+          asset.frameCount !== expected.frameCount || info.width !== asset.frameWidth * 4 || info.height !== asset.frameHeight * 3 ||
+          items.some(item => item.animation?.frameCount !== expected.frameCount))) {
+        throw new Error('Spritesheet do altar deve possuir 12 quadros de 156 × 156 em grade 4 × 3: ' + asset.path);
       }
     }
   }

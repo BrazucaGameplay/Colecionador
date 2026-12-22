@@ -11,7 +11,7 @@ export const ISLAND_07_CONFIG = Object.freeze({
     [980, 716], [892, 765], [806, 807], [730, 834], [660, 838], [588, 818], [514, 784], [438, 741], [364, 692], [294, 640],
     [230, 585], [183, 529], [178, 478], [202, 425], [238, 369]
   ]),
-  assetVersion: '20261218-island-07-base-v14',
+  assetVersion: '20261222-island-07-base-v15',
   assets: Object.freeze({
     terrain: Object.freeze({ key: 'island-07-terrain', path: 'assets/world/islands/base/terreno-base.webp' }),
     trees: Object.freeze([]),
@@ -20,7 +20,8 @@ export const ISLAND_07_CONFIG = Object.freeze({
       Object.freeze({ key: 'island-07-cage', path: 'assets/world/islands/base/jaula2_256px.webp' }),
       Object.freeze({ key: 'island-07-bestiary', path: 'assets/world/islands/base/bestiario_256px.webp' }),
       Object.freeze({ key: 'island-07-shop', path: 'assets/world/islands/base/loja_356px.webp' }),
-      Object.freeze({ key: 'island-07-house', path: 'assets/world/islands/base/casa.webp' })
+      Object.freeze({ key: 'island-07-house', path: 'assets/world/islands/base/casa.webp' }),
+      Object.freeze({ key: 'island-07-altar', path: 'assets/world/islands/base/altar-sacrificio.webp', frameWidth: 156, frameHeight: 156, frameCount: 12 })
     ])
   }),
   treeKeyMap: Object.freeze({}), treeLayout: Object.freeze([]), structureLayout: ISLAND_07_LAYOUT,
