@@ -1,3 +1,8 @@
+## 2.41.136 — aumentar a vida-base do jogador e de Tharion
+
+- Vida máxima-base do jogador aumentada de 1.000 para 3.000 HP; os bônus de Vitalidade e das passivas permanecem aplicados normalmente.
+- Vida máxima-base de Tharion aumentada de 6.000 para 20.000 HP; preservado o escalonamento de 5% por nível acima do nível 1.
+
 ## 2.41.135 — manter ícones do Baú dentro dos espaços
 
 - Corrigido o dimensionamento dos elementos de ícone para respeitar os limites internos de cada espaço quadrado.
