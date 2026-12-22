@@ -29,3 +29,11 @@
 .html-game-ui__demon-altar-confirm:disabled{opacity:.4}
 @media(min-width:700px){.html-game-ui__demon-altar{padding:20px}.html-game-ui__demon-altar-gallery .html-game-ui__card-grid{grid-template-columns:repeat(auto-fill,minmax(135px,150px));gap:18px 14px}}
 @media(max-width:420px){.html-game-ui__demon-altar{gap:8px;padding-left:12px;padding-right:12px}.html-game-ui__demon-altar-header{gap:6px;padding-right:50px}.html-game-ui__demon-altar-balance{gap:5px;padding:0 8px}.html-game-ui__demon-altar-title{font-size:clamp(17px,5vw,21px)}.html-game-ui__demon-altar-gallery .html-game-ui__card-grid{gap:12px 7px}.html-game-ui__demon-altar-gallery .html-game-ui__card-tile{max-width:116px}.html-game-ui__demon-altar-footer{grid-template-columns:minmax(0,1fr) minmax(132px,43%);gap:8px}.html-game-ui__demon-altar-confirm{padding:0 6px}}
+
+/* Controles próprios do altar: saída discreta no cabeçalho e contadores sem colisão. */
+.html-game-ui__demon-altar-header{grid-template-columns:minmax(0,1fr) auto 36px;padding-right:0}
+.html-game-ui__demon-altar-exit{display:grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid rgba(221,190,125,.55);border-radius:50%;background:rgba(8,12,18,.7);color:#e9c779;font:400 29px/1 Georgia,serif;touch-action:manipulation}
+.html-game-ui__demon-altar-exit:active{background:rgba(190,160,111,.2)}
+.html-game-ui__demon-altar-gallery .html-game-ui__card-quantity{position:static;inset:auto;z-index:1;display:grid;place-items:center;align-self:center;min-width:28px;height:19px;margin-top:3px;padding:0 7px;border:1px solid rgba(255,224,165,.5);border-radius:10px;background:rgba(91,13,17,.92);color:#fff3d8;font-size:10px;line-height:1;font-weight:800;pointer-events:none}
+.html-game-ui__demon-altar-gallery .html-game-ui__card-selection-mark{top:5px;right:5px;min-width:24px;height:24px}
+@media(max-width:420px){.html-game-ui__demon-altar-header{grid-template-columns:minmax(0,1fr) auto 34px}.html-game-ui__demon-altar-exit{width:34px;height:34px}}

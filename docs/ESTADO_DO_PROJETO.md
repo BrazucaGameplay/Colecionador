@@ -1,3 +1,8 @@
+## 2.41.145 — ajustar controles e contadores do Altar Demoníaco
+
+- Removido o botão ornamental de fechar herdado do painel compartilhado; o altar agora possui saída discreta integrada ao cabeçalho.
+- Separada a quantidade total da pilha do marcador de cartas selecionadas: total abaixo da arte e seleção no canto superior.
+
 ## 2.41.144 — agrupar cartas idênticas no Altar Demoníaco
 
 - Reutilizada a galeria padrão com pilhas agrupadas por waifu, qualidade e nível de intimidade.

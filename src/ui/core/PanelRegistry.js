@@ -72,7 +72,7 @@ const definitions = {
     backable: true,
     contentInsets: '15% 10% 16%'
   },
-  'demon-altar': { label: 'Altar Demoníaco', className: 'html-game-ui__panel--fullscreen html-game-ui__panel--demon-altar', closeable: true },
+  'demon-altar': { label: 'Altar Demoníaco', className: 'html-game-ui__panel--fullscreen html-game-ui__panel--demon-altar', closeable: false },
   'statue-exchange': {
     label: 'Troca da estátua',
     className: 'html-game-ui__panel--vertical html-game-ui__panel--statue-exchange',

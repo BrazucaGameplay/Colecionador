@@ -4,11 +4,12 @@ import CardGallery from '../cards/CardGallery.js';
 import { createElement as element } from '../dom.js';
 
 export default class DemonAltarPanel {
-  constructor(game, host) {
+  constructor(game, host, onClose) {
     this.game = game;
     this.host = host;
     this.selectedIds = new Set();
     this.pending = false;
+    this.onClose = onClose;
     this.root = element('section', 'html-game-ui__demon-altar');
     this.header = element('header', 'html-game-ui__demon-altar-header');
     this.title = element('h2', 'html-game-ui__demon-altar-title', 'ALTAR DEMONÍACO');
@@ -16,7 +17,11 @@ export default class DemonAltarPanel {
     this.balanceLabel = element('span', 'html-game-ui__demon-altar-balance-label', 'SALDO');
     this.balanceValue = element('strong', 'html-game-ui__demon-altar-balance-value', '0');
     this.balance.append(this.balanceLabel, this.balanceValue);
-    this.header.append(this.title, this.balance);
+    this.exit = element('button', 'html-game-ui__demon-altar-exit', '×');
+    this.exit.type = 'button';
+    this.exit.setAttribute('aria-label', 'Sair do Altar Demoníaco');
+    this.exit.addEventListener('click', () => this.onClose?.());
+    this.header.append(this.title, this.balance, this.exit);
     this.instructions = element('p', 'html-game-ui__demon-altar-instructions', 'Selecione as pilhas. Cada toque adiciona uma carta da pilha.');
     this.selectionCount = element('p', 'html-game-ui__demon-altar-selection-count', '0 cartas selecionadas');
     this.galleryHost = element('div', 'html-game-ui__demon-altar-gallery');
@@ -128,6 +133,7 @@ export default class DemonAltarPanel {
     this.root?.remove();
     this.root = null;
     this.host = null;
+    this.onClose = null;
     this.game = null;
     this.selectedIds.clear();
   }
