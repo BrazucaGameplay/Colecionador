@@ -1,3 +1,9 @@
+## 2.41.135 — corrigir o encaixe dos ícones do Baú
+
+- Limitados os elementos de ícone e imagem à área interna de cada espaço quadrado, evitando que as artes ultrapassem os cartões.
+- Preservados o tamanho da grade, as quantidades e o comportamento de seleção dos itens.
+- Versão exibida: 2.41.134 → 2.41.135.
+
 ## 2.41.134 — alinhar a Loja ao visual do Baú
 
 - Substituído o fundo translúcido da Loja pelo painel amplo e opaco do padrão RPG usado no Baú.

@@ -1,3 +1,8 @@
+## 2.41.135 — manter ícones do Baú dentro dos espaços
+
+- Corrigido o dimensionamento dos elementos de ícone para respeitar os limites internos de cada espaço quadrado.
+- Impedida a expansão dos elementos de imagem por suas dimensões intrínsecas; mantida a proporção e o encaixe integral dos ícones.
+
 ## 2.41.134 — alinhar a Loja ao visual do Baú
 
 - Aplicado à Loja o mesmo painel amplo de fundo escuro, borda discreta, cabeçalho compacto e botão de fechar do Baú.
