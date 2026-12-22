@@ -1,3 +1,10 @@
+## 2.41.134 — alinhar a Loja ao visual do Baú
+
+- Substituído o fundo translúcido da Loja pelo painel amplo e opaco do padrão RPG usado no Baú.
+- Padronizados cabeçalho, saldo de Gold, cartões de produtos, preços, estados de compra e botão de fechar.
+- Grade responsiva com duas colunas em telas móveis; lógica de compra preservada.
+- Versão PATCH: 2.41.133 → 2.41.134.
+
 ## 2.41.133 — reorganizar o baú como inventário RPG
 
 - Substituída a moldura ilustrada por um painel amplo com fundo escuro, cabeçalho simples e botão de fechar convencional.

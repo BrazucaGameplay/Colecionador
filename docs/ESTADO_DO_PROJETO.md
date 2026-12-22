@@ -1,3 +1,9 @@
+## 2.41.134 — alinhar a Loja ao visual do Baú
+
+- Aplicado à Loja o mesmo painel amplo de fundo escuro, borda discreta, cabeçalho compacto e botão de fechar do Baú.
+- Reorganizados saldo de Gold e produtos em cartões escuros responsivos; no celular, a grade usa duas colunas.
+- Preservados catálogo, preços, quantidades, validação de saldo e fluxo de compra.
+
 ## 2.41.133 — reorganizar o baú como inventário RPG
 
 - Removida a moldura ornamental do baú e ampliada sua área para ocupar o espaço útil da tela.
