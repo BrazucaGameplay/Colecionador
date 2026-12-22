@@ -5,7 +5,7 @@ export const ISLAND_05_CONFIG = Object.freeze({
   name: 'Masmorra Glacial',
   world: Object.freeze({ width: 5574, height: 3240 }),
   shape: Object.freeze({ centerX: 2787, centerY: 1620, coreRadius: 1575, baseRadius: 2700, inset: 36 }),
-  oceanBounds: Object.freeze({ margin: 240, panBufferFactor: 1.02, minZoom: 0.18 }),
+  oceanBounds: Object.freeze({ margin: 240, panBufferFactor: 1.3, minZoom: 0.18 }),
   terrainPlacement: Object.freeze({ x: 0, y: 0, width: 5574, height: 3240 }),
   // Limite interno do piso em pixels da arte original 800 × 465; o muro permanece intransponível.
   walkableArea: Object.freeze([

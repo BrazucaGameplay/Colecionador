@@ -1,3 +1,8 @@
+## 2.41.137 — ampliar a cobertura do oceano na Base e na Masmorra
+
+- Aumentada a margem de cobertura marítima para 1,3× a área necessária ao movimento da câmera, evitando que o fundo padrão apareça nas extremidades do viewport.
+- Aplicado o mesmo ajuste à Base e à Masmorra Glacial; terreno, câmera e movimentação permanecem inalterados.
+
 ## 2.41.136 — aumentar a vida-base do jogador e de Tharion
 
 - Vida máxima-base do jogador aumentada de 1.000 para 3.000 HP; os bônus de Vitalidade e das passivas permanecem aplicados normalmente.

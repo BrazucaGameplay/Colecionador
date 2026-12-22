@@ -1,3 +1,9 @@
+## 2.41.137 — ampliar a cobertura do oceano na Base e na Masmorra
+
+- Aumentado o fator de cobertura marítima de 1,02 para 1,3 nos mapas Base e Masmorra Glacial.
+- O TileSprite do oceano passa a cobrir uma área maior em relação ao viewport e ao deslocamento permitido da câmera, sem alterar o terreno nem os controles.
+- Versão PATCH: 2.41.136 → 2.41.137.
+
 ## 2.41.136 — aumentar a vida-base do jogador e de Tharion
 
 - Jogador: vida máxima-base de 1.000 para 3.000 HP.
