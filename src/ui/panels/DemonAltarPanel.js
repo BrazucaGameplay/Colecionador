@@ -1,6 +1,6 @@
 import { getWaifuDefinition } from '../../data/waifus/catalog.js';
 import { getDemonCoinValue } from '../../systems/progression/StatueOfferingProgress.js';
-import { createWaifuCardArt } from '../../rendering/cards/WaifuCardLayers.js';
+import CardGallery from '../cards/CardGallery.js';
 import { createElement as element } from '../dom.js';
 
 export default class DemonAltarPanel {
@@ -9,7 +9,6 @@ export default class DemonAltarPanel {
     this.host = host;
     this.selectedIds = new Set();
     this.pending = false;
-
     this.root = element('section', 'html-game-ui__demon-altar');
     this.header = element('header', 'html-game-ui__demon-altar-header');
     this.title = element('h2', 'html-game-ui__demon-altar-title', 'ALTAR DEMONÍACO');
@@ -18,112 +17,105 @@ export default class DemonAltarPanel {
     this.balanceValue = element('strong', 'html-game-ui__demon-altar-balance-value', '0');
     this.balance.append(this.balanceLabel, this.balanceValue);
     this.header.append(this.title, this.balance);
-
-    this.instructions = element('p', 'html-game-ui__demon-altar-instructions', 'Toque nas cartas que deseja oferecer.');
+    this.instructions = element('p', 'html-game-ui__demon-altar-instructions', 'Selecione as pilhas. Cada toque adiciona uma carta da pilha.');
     this.selectionCount = element('p', 'html-game-ui__demon-altar-selection-count', '0 cartas selecionadas');
-    this.gallery = element('div', 'html-game-ui__demon-altar-gallery');
-
+    this.galleryHost = element('div', 'html-game-ui__demon-altar-gallery');
     this.footer = element('footer', 'html-game-ui__demon-altar-footer');
     this.rewardBlock = element('div', 'html-game-ui__demon-altar-reward');
-    this.rewardLabel = element('span', 'html-game-ui__demon-altar-reward-label', 'VOCÊ RECEBERÁ');
+    this.rewardLabel = element('span', 'html-game-ui__demon-altar-reward-label', 'RECOMPENSA TOTAL');
     this.rewardValue = element('strong', 'html-game-ui__demon-altar-reward-value', '0 moedas');
     this.rewardBlock.append(this.rewardLabel, this.rewardValue);
     this.confirm = element('button', 'html-game-ui__demon-altar-confirm', 'CONFIRMAR SACRIFÍCIO');
     this.confirm.type = 'button';
     this.confirm.addEventListener('click', () => this.confirmSacrifice());
     this.footer.append(this.rewardBlock, this.confirm);
-
-    this.root.append(this.header, this.instructions, this.selectionCount, this.gallery, this.footer);
+    this.root.append(this.header, this.instructions, this.selectionCount, this.galleryHost, this.footer);
     host.append(this.root);
     this.render();
   }
 
-  getAvailableCards() {
-    return (this.game?.waifuHouse?.getAvailableCards?.() || [])
-      .filter(card => card?.instanceId && card?.waifuId)
-      .map(card => {
-        const definition = getWaifuDefinition(card.waifuId);
-        if (!definition?.cardAsset) return null;
-        return {
-          ...card,
-          definition,
-          reward: getDemonCoinValue({ rarity: definition.rarity, quality: card.quality })
-        };
-      })
-      .filter(Boolean);
+  getCollectionStacks() {
+    const collection = this.game?.waifuHouse?.getAvailableCards?.() ||
+      (Array.isArray(this.game?.waifuCollection) ? this.game.waifuCollection : []);
+    const stacks = new Map();
+    for (const acquisition of collection) {
+      if (!acquisition?.instanceId || !acquisition?.waifuId) continue;
+      const definition = getWaifuDefinition(acquisition.waifuId);
+      if (!definition?.cardAsset) continue;
+      const quality = acquisition.quality || 'D';
+      const intimacyLevel = this.game?.waifuIntimacy?.getProgress(acquisition.instanceId)?.level || 1;
+      const key = JSON.stringify([acquisition.waifuId, quality, intimacyLevel]);
+      const stack = stacks.get(key) || {
+        ...definition,
+        id: key,
+        instanceIds: [],
+        category: 'waifu',
+        quantity: 0,
+        quality,
+        intimacyLevel,
+        name: definition.name
+      };
+      stack.instanceIds.push(acquisition.instanceId);
+      stack.quantity += 1;
+      stacks.set(key, stack);
+    }
+    return [...stacks.values()];
   }
 
-  getSelectedReward(cards) {
-    const byId = new Map(cards.map(card => [card.instanceId, card]));
+  refreshSummary() {
+    const stacks = this.getCollectionStacks();
+    const available = new Set(stacks.flatMap(stack => stack.instanceIds));
+    for (const id of this.selectedIds) if (!available.has(id)) this.selectedIds.delete(id);
+    const balance = this.game?.itemInventory?.getQuantity?.('demon-coin') || 0;
+    this.balanceValue.textContent = balance.toLocaleString('pt-BR');
+    this.balance.setAttribute('aria-label', 'Saldo de Moedas Demoníacas: ' + this.balanceValue.textContent);
+    const count = this.selectedIds.size;
+    this.selectionCount.textContent = count + (count === 1 ? ' carta selecionada' : ' cartas selecionadas');
+    const rewards = new Map();
+    for (const stack of stacks) {
+      const value = getDemonCoinValue({ rarity: stack.rarity, quality: stack.quality });
+      for (const id of stack.instanceIds) rewards.set(id, value);
+    }
     let total = 0;
-    for (const id of this.selectedIds) total += byId.get(id)?.reward || 0;
-    return total;
+    for (const id of this.selectedIds) total += rewards.get(id) || 0;
+    this.rewardValue.textContent = total.toLocaleString('pt-BR') + (total === 1 ? ' moeda' : ' moedas');
+    this.confirm.textContent = this.pending ? 'PROCESSANDO...' : 'CONFIRMAR SACRIFÍCIO';
+    this.confirm.disabled = this.pending || count === 0;
   }
 
   render() {
     if (!this.root) return;
-    const cards = this.getAvailableCards();
-    const availableIds = new Set(cards.map(card => card.instanceId));
-    for (const id of this.selectedIds) if (!availableIds.has(id)) this.selectedIds.delete(id);
-
-    const balance = this.game?.itemInventory?.getQuantity?.('demon-coin') || 0;
-    this.balanceValue.textContent = balance.toLocaleString('pt-BR');
-    this.balance.setAttribute('aria-label', 'Saldo de Moedas Demoníacas: ' + this.balanceValue.textContent);
-
-    const count = this.selectedIds.size;
-    this.selectionCount.textContent = count + (count === 1 ? ' carta selecionada' : ' cartas selecionadas');
-    this.gallery.replaceChildren();
-
-    for (const card of cards) {
-      const selected = this.selectedIds.has(card.instanceId);
-      const tile = element('button', 'html-game-ui__demon-altar-card' + (selected ? ' is-selected' : ''));
-      tile.type = 'button';
-      tile.setAttribute('aria-pressed', String(selected));
-      tile.setAttribute('aria-label', (card.definition.name || 'Waifu') + ': ' + card.reward + ' Moedas Demoníacas');
-
-      const art = createWaifuCardArt({
-        card: { ...card.definition, ...card },
-        alt: card.definition.name || 'Carta de waifu'
-      });
-      const artHost = element('span', 'html-game-ui__demon-altar-card-art');
-      artHost.append(art.node);
-
-      const reward = element('span', 'html-game-ui__demon-altar-card-reward', '+' + card.reward + ' moedas');
-      const state = element('span', 'html-game-ui__demon-altar-card-state', selected ? 'SELECIONADA' : 'TOQUE PARA SELECIONAR');
-      tile.append(artHost, reward, state);
-      tile.addEventListener('click', () => {
-        if (this.pending) return;
-        if (this.selectedIds.has(card.instanceId)) this.selectedIds.delete(card.instanceId);
-        else this.selectedIds.add(card.instanceId);
-        this.render();
-      });
-      this.gallery.append(tile);
-    }
-
-    if (!cards.length) {
-      this.gallery.append(element('p', 'html-game-ui__demon-altar-empty', 'Nenhuma carta disponível para sacrifício.'));
-    }
-
-    const reward = this.getSelectedReward(cards);
-    this.rewardValue.textContent = reward.toLocaleString('pt-BR') + (reward === 1 ? ' moeda' : ' moedas');
-    this.confirm.textContent = this.pending ? 'PROCESSANDO...' : 'CONFIRMAR SACRIFÍCIO';
-    this.confirm.disabled = this.pending || count === 0;
+    this.gallery?.destroy();
+    this.gallery = new CardGallery(this.galleryHost, {
+      entries: this.getCollectionStacks(),
+      category: 'waifus',
+      layout: { minColumnWidth: 76, maxColumns: 3, gap: 12 },
+      waifuPresentation: 'collection',
+      selectionMode: true,
+      selectedIds: [...this.selectedIds],
+      selectionLimit: Number.MAX_SAFE_INTEGER,
+      onSelectionChange: ids => {
+        this.selectedIds = new Set(ids);
+        this.refreshSummary();
+      }
+    });
+    this.refreshSummary();
   }
 
   confirmSacrifice() {
     if (this.pending || !this.selectedIds.size) return;
     this.pending = true;
-    this.render();
+    this.refreshSummary();
     const result = this.game?.sacrificeCardsAtDemonAltar?.([...this.selectedIds]);
     this.pending = false;
-
     if (result?.changed) {
       this.selectedIds.clear();
-      this.instructions.textContent = result.consumedCount + ' cartas convertidas em ' + result.reward + ' Moedas Demoníacas.';
+      this.instructions.textContent = result.consumedCount + ' cartas convertidas em ' +
+        result.reward + ' Moedas Demoníacas.';
     } else {
       this.instructions.textContent = result?.reason === 'save-failed'
         ? 'Falha ao salvar. As cartas e o saldo foram restaurados.'
-        : 'Não foi possível concluir. Atualize a seleção e tente novamente.';
+        : 'A coleção mudou. Confira as pilhas e tente novamente.';
     }
     this.render();
   }
@@ -131,6 +123,8 @@ export default class DemonAltarPanel {
   refresh() { this.render(); }
 
   destroy() {
+    this.gallery?.destroy();
+    this.gallery = null;
     this.root?.remove();
     this.root = null;
     this.host = null;

@@ -1,3 +1,11 @@
+## 2.41.144 — agrupar cartas idênticas no Altar Demoníaco
+
+- Reutilizada a galeria padrão com pilhas agrupadas por waifu, qualidade e nível de intimidade.
+- Cada toque seleciona uma unidade da pilha; o marcador mostra quantas cópias daquela pilha foram selecionadas.
+- Mantida a recompensa por instância, calculada pela raridade e qualidade.
+
+- Versão PATCH: 2.41.143 → 2.41.144.
+
 ## 2.41.143 — organizar a interface do Altar Demoníaco
 
 - Reestruturados cabeçalho, saldo, instrução, contador de seleção, galeria e área fixa de confirmação.
