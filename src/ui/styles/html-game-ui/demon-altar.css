@@ -37,3 +37,155 @@
 .html-game-ui__demon-altar-gallery .html-game-ui__card-quantity{position:static;inset:auto;z-index:1;display:grid;place-items:center;align-self:center;min-width:28px;height:19px;margin-top:3px;padding:0 7px;border:1px solid rgba(255,224,165,.5);border-radius:10px;background:rgba(91,13,17,.92);color:#fff3d8;font-size:10px;line-height:1;font-weight:800;pointer-events:none}
 .html-game-ui__demon-altar-gallery .html-game-ui__card-selection-mark{top:5px;right:5px;min-width:24px;height:24px}
 @media(max-width:420px){.html-game-ui__demon-altar-header{grid-template-columns:minmax(0,1fr) auto 34px}.html-game-ui__demon-altar-exit{width:34px;height:34px}}
+
+
+/* Identidade ritualística do Altar Demoníaco. */
+.html-game-ui__demon-altar{
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse at 50% 44%,rgba(113,24,28,.19),transparent 48%),
+    radial-gradient(ellipse at 50% 100%,rgba(104,35,23,.12),transparent 54%),
+    linear-gradient(145deg,rgba(27,25,29,.22),rgba(5,10,16,.18));
+}
+.html-game-ui__demon-altar::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  top:50%;
+  left:50%;
+  width:min(92vw,620px);
+  aspect-ratio:1;
+  transform:translate(-50%,-50%);
+  border:1px solid rgba(155,45,48,.12);
+  border-radius:50%;
+  box-shadow:0 0 0 18px rgba(130,36,39,.025),0 0 0 42px rgba(190,145,83,.025),inset 0 0 55px rgba(121,28,34,.055);
+  pointer-events:none;
+}
+.html-game-ui__demon-altar-header{
+  border-bottom-color:rgba(177,75,65,.48);
+  box-shadow:0 8px 18px -18px rgba(204,74,59,.8);
+}
+.html-game-ui__demon-altar-title{
+  color:#f0d18a;
+  text-shadow:0 2px 10px rgba(184,88,48,.24);
+}
+.html-game-ui__demon-altar-balance{
+  min-height:44px;
+  gap:7px;
+  padding:3px 10px 3px 7px;
+  border-color:rgba(204,157,91,.58);
+  border-radius:7px;
+  background:linear-gradient(145deg,rgba(31,25,24,.96),rgba(9,13,18,.96));
+  box-shadow:inset 0 1px rgba(255,231,181,.07),0 3px 12px rgba(0,0,0,.25);
+}
+.html-game-ui__demon-altar-coin-icon{
+  display:block;
+  width:21px;
+  height:31px;
+  flex:0 0 auto;
+  object-fit:contain;
+  filter:drop-shadow(0 0 5px rgba(198,91,53,.34));
+}
+.html-game-ui__demon-altar-balance-value{
+  color:#f4d895;
+  font-size:clamp(15px,3.8vw,18px);
+  font-weight:800;
+  text-shadow:0 1px 8px rgba(211,154,80,.2);
+}
+.html-game-ui__demon-altar-instructions{
+  position:relative;
+  display:flex;
+  align-items:center;
+  min-height:36px;
+  padding:8px 11px 8px 34px;
+  border:1px solid rgba(139,54,51,.42);
+  border-left:3px solid #8d3834;
+  border-radius:4px;
+  background:linear-gradient(90deg,rgba(73,23,27,.46),rgba(14,18,24,.72) 75%);
+  color:#e6d6c0;
+  font-family:"Almendra",Georgia,serif;
+  font-size:clamp(11px,2.8vw,13px);
+  font-weight:700;
+  letter-spacing:.055em;
+}
+.html-game-ui__demon-altar-instructions::before{
+  content:"✦";
+  position:absolute;
+  left:12px;
+  color:#d7a65e;
+  font-size:16px;
+  text-shadow:0 0 8px rgba(198,76,54,.6);
+}
+.html-game-ui__demon-altar-selection-count{
+  align-self:flex-start;
+  padding:4px 9px;
+  border:1px solid rgba(184,135,75,.3);
+  border-radius:3px;
+  background:rgba(18,15,17,.62);
+  color:#e6c887;
+  font-size:10px;
+  letter-spacing:.09em;
+}
+.html-game-ui__demon-altar-gallery .html-game-ui__card-grid{
+  scrollbar-color:rgba(157,65,56,.62) transparent;
+}
+.html-game-ui__demon-altar-gallery .html-game-ui__card-tile.is-selected .html-game-ui__waifu-card-art{
+  filter:drop-shadow(0 0 6px rgba(191,66,55,.72)) drop-shadow(0 0 12px rgba(172,109,54,.28));
+}
+.html-game-ui__demon-altar-gallery .html-game-ui__card-selection-mark{
+  border-color:#efc77c;
+  background:linear-gradient(145deg,#772b2b,#251316);
+  color:#fff0ce;
+  box-shadow:0 0 10px rgba(183,58,48,.42),0 2px 7px rgba(0,0,0,.6);
+}
+.html-game-ui__demon-altar-footer{
+  padding:12px 10px max(10px,env(safe-area-inset-bottom));
+  border:1px solid rgba(152,91,61,.46);
+  border-radius:7px;
+  background:
+    linear-gradient(145deg,rgba(38,25,24,.97),rgba(10,15,21,.98) 72%);
+  box-shadow:0 -8px 24px rgba(0,0,0,.24),inset 0 1px rgba(255,221,167,.06);
+}
+.html-game-ui__demon-altar-reward{gap:5px}
+.html-game-ui__demon-altar-reward-label{
+  color:#c5aa82;
+  font-family:"Almendra",Georgia,serif;
+  font-size:10px;
+  letter-spacing:.11em;
+}
+.html-game-ui__demon-altar-reward-value{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  color:#f1d18b;
+  font-size:clamp(20px,5vw,25px);
+  line-height:1;
+  text-shadow:0 1px 9px rgba(190,118,54,.2);
+}
+.html-game-ui__demon-altar-coin-icon--reward{width:24px;height:36px}
+.html-game-ui__demon-altar-confirm{
+  min-height:52px;
+  border-color:rgba(208,135,91,.8);
+  border-radius:5px;
+  background:linear-gradient(180deg,#71342f 0%,#47201f 52%,#281718 100%);
+  color:#ffebc9;
+  box-shadow:inset 0 1px rgba(255,220,172,.16),0 3px 10px rgba(0,0,0,.3);
+  text-shadow:0 1px 2px rgba(0,0,0,.65);
+  letter-spacing:.045em;
+}
+.html-game-ui__demon-altar-confirm:not(:disabled):active{
+  background:linear-gradient(180deg,#8a4038,#4c2020);
+  transform:translateY(1px);
+}
+.html-game-ui__demon-altar-confirm:disabled{
+  border-color:rgba(151,119,94,.36);
+  background:linear-gradient(180deg,#302727,#1d1a1b);
+  color:#9a8e82;
+  opacity:.62;
+  box-shadow:none;
+}
+@media(max-width:420px){
+  .html-game-ui__demon-altar-footer{padding:10px 8px max(9px,env(safe-area-inset-bottom))}
+  .html-game-ui__demon-altar-coin-icon{width:18px;height:27px}
+  .html-game-ui__demon-altar-coin-icon--reward{width:22px;height:33px}
+}

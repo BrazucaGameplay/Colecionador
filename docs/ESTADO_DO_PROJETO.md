@@ -1,3 +1,9 @@
+## 2.41.149 — renovar o visual do Altar Demoníaco
+
+- Painel com identidade ritualística em tons de pedra escura, vermelho e dourado.
+- Saldo e recompensa exibem o asset oficial da Moeda Demoníaca com os respectivos valores.
+- Preservados seleção, galeria, proporção das cartas e processamento do sacrifício.
+
 ## 2.41.148 — centralizar as responsabilidades do Altar Demoníaco
 
 - Criado `DemonAltarSystem` como responsável exclusivo por elegibilidade, recompensa, validação, remoção de instâncias e gravação do sacrifício.

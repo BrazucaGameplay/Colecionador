@@ -1,3 +1,11 @@
+## 2.41.149 — renovar o visual do Altar Demoníaco
+
+- Aplicada identidade visual ritualística em pedra escura, com detalhes vermelho-demoníaco e dourado envelhecido.
+- Saldo e recompensa agora exibem o ícone oficial de Moeda Demoníaca do inventário, junto à quantidade.
+- Reorganizados os destaques de seleção, recompensa e botão de sacrifício sem alterar a mecânica ou a proporção das cartas.
+
+- Versão PATCH: 2.41.148 → 2.41.149.
+
 ## 2.41.148 — centralizar as responsabilidades do Altar Demoníaco
 
 - Criado `DemonAltarSystem` como responsável exclusivo por elegibilidade, recompensa, validação, remoção de instâncias e gravação do sacrifício.

@@ -1,6 +1,7 @@
 import { getWaifuDefinition } from '../../data/waifus/catalog.js';
 import CardGallery from '../cards/CardGallery.js';
-import { createElement as element } from '../dom.js';
+import { createElement as element, getAssetUrl as asset } from '../dom.js';
+import { ITEM_CATALOG } from '../../data/items/catalog.js';
 
 export default class DemonAltarPanel {
   constructor(altarSystem, host, onClose) {
@@ -13,23 +14,33 @@ export default class DemonAltarPanel {
     this.header = element('header', 'html-game-ui__demon-altar-header');
     this.title = element('h2', 'html-game-ui__demon-altar-title', 'ALTAR DEMONÍACO');
     this.balance = element('div', 'html-game-ui__demon-altar-balance');
-    this.balanceLabel = element('span', 'html-game-ui__demon-altar-balance-label', 'SALDO');
+    this.balanceIcon = element('img', 'html-game-ui__demon-altar-coin-icon');
+    this.balanceIcon.src = asset(ITEM_CATALOG['demon-coin'].iconAsset);
+    this.balanceIcon.alt = '';
+    this.balanceIcon.draggable = false;
     this.balanceValue = element('strong', 'html-game-ui__demon-altar-balance-value', '0');
-    this.balance.append(this.balanceLabel, this.balanceValue);
+    this.balance.append(this.balanceIcon, this.balanceValue);
+    this.balance.setAttribute('aria-label', 'Saldo de Moedas Demoníacas');
     this.exit = element('button', 'html-game-ui__demon-altar-exit', '×');
     this.exit.type = 'button';
     this.exit.setAttribute('aria-label', 'Sair do Altar Demoníaco');
     this.exit.addEventListener('click', () => this.onClose?.());
     this.header.append(this.title, this.balance, this.exit);
-    this.instructions = element('p', 'html-game-ui__demon-altar-instructions', 'Selecione as pilhas. Cada toque adiciona uma carta da pilha.');
-    this.selectionCount = element('p', 'html-game-ui__demon-altar-selection-count', '0 cartas selecionadas');
+    this.instructions = element('p', 'html-game-ui__demon-altar-instructions', 'ESCOLHA AS CARTAS PARA SACRIFICAR');
+    this.selectionCount = element('p', 'html-game-ui__demon-altar-selection-count', '0 CARTAS SELECIONADAS');
     this.galleryHost = element('div', 'html-game-ui__demon-altar-gallery');
     this.footer = element('footer', 'html-game-ui__demon-altar-footer');
     this.rewardBlock = element('div', 'html-game-ui__demon-altar-reward');
-    this.rewardLabel = element('span', 'html-game-ui__demon-altar-reward-label', 'RECOMPENSA TOTAL');
-    this.rewardValue = element('strong', 'html-game-ui__demon-altar-reward-value', '0 moedas');
+    this.rewardLabel = element('span', 'html-game-ui__demon-altar-reward-label', 'MOEDAS A RECEBER');
+    this.rewardValue = element('strong', 'html-game-ui__demon-altar-reward-value');
+    this.rewardIcon = element('img', 'html-game-ui__demon-altar-coin-icon html-game-ui__demon-altar-coin-icon--reward');
+    this.rewardIcon.src = asset(ITEM_CATALOG['demon-coin'].iconAsset);
+    this.rewardIcon.alt = '';
+    this.rewardIcon.draggable = false;
+    this.rewardNumber = element('span', 'html-game-ui__demon-altar-reward-number', '0');
+    this.rewardValue.append(this.rewardIcon, this.rewardNumber);
     this.rewardBlock.append(this.rewardLabel, this.rewardValue);
-    this.confirm = element('button', 'html-game-ui__demon-altar-confirm', 'CONFIRMAR SACRIFÍCIO');
+    this.confirm = element('button', 'html-game-ui__demon-altar-confirm', 'REALIZAR SACRIFÍCIO');
     this.confirm.type = 'button';
     this.confirm.addEventListener('click', () => this.confirmSacrifice());
     this.footer.append(this.rewardBlock, this.confirm);
@@ -82,8 +93,9 @@ export default class DemonAltarPanel {
     }
     let total = 0;
     for (const id of this.selectedIds) total += rewards.get(id) || 0;
-    this.rewardValue.textContent = total.toLocaleString('pt-BR') + (total === 1 ? ' moeda' : ' moedas');
-    this.confirm.textContent = this.pending ? 'PROCESSANDO...' : 'CONFIRMAR SACRIFÍCIO';
+    this.rewardNumber.textContent = total.toLocaleString('pt-BR');
+    this.rewardValue.setAttribute('aria-label', total.toLocaleString('pt-BR') + (total === 1 ? ' moeda demoníaca' : ' moedas demoníacas'));
+    this.confirm.textContent = this.pending ? 'PROCESSANDO...' : 'REALIZAR SACRIFÍCIO';
     this.confirm.disabled = this.pending || count === 0;
   }
 
