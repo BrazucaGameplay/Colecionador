@@ -93,6 +93,7 @@ export default class CardGallery {
     this.encyclopedia = encyclopedia === true;
     this.selectionMode = selectionMode === true;
     this.selectedIds = new Set(selectedIds);
+    this.pendingBurnResolvers = new Set();
     this.selectionLimit = selectionLimit;
     this.onSelectionChange = onSelectionChange;
     this.onCardActivate = onCardActivate;
@@ -186,6 +187,7 @@ export default class CardGallery {
         this.page = 'detail';
         this.render();
       });
+      card.dataset.cardId = String(entry.id);
       card.setAttribute('aria-label', 'Carta de ' + entry.name);
       if (this.selectionMode) {
         card.setAttribute('aria-pressed', String(initiallySelected));
@@ -243,6 +245,41 @@ export default class CardGallery {
       grid.append(card);
     }
     this.gallery.append(grid);
+  }
+
+  async burnSelectedCards(instanceIds) {
+    const selected = new Set(instanceIds);
+    const entries = new Map(this.getEntries().map(entry => [String(entry.id), entry]));
+    const tiles = [...(this.gallery?.querySelectorAll('.html-game-ui__card-tile') || [])]
+      .filter(tile => {
+        const entry = entries.get(tile.dataset.cardId);
+        return entry?.instanceIds?.some(id => selected.has(id));
+      });
+    if (!tiles.length) return false;
+
+    const results = await Promise.all(tiles.map(tile => new Promise(resolve => {
+      let settled = false;
+      const finish = completed => {
+        if (settled) return;
+        settled = true;
+        tile.removeEventListener('animationend', onAnimationEnd);
+        tile.removeEventListener('animationcancel', onAnimationCancel);
+        this.pendingBurnResolvers.delete(cancel);
+        resolve(completed);
+      };
+      const onAnimationEnd = event => {
+        if (event.target === tile && event.animationName === 'altar-card-consumed') finish(true);
+      };
+      const onAnimationCancel = event => {
+        if (event.target === tile && event.animationName === 'altar-card-consumed') finish(false);
+      };
+      const cancel = () => finish(false);
+      this.pendingBurnResolvers.add(cancel);
+      tile.addEventListener('animationend', onAnimationEnd);
+      tile.addEventListener('animationcancel', onAnimationCancel);
+      tile.classList.add('is-burning');
+    })));
+    return results.every(Boolean);
   }
 
   setFlipped(value) {
@@ -432,6 +469,8 @@ export default class CardGallery {
   }
 
   destroy() {
+    for (const cancel of [...this.pendingBurnResolvers]) cancel();
+    this.pendingBurnResolvers.clear();
     this.container?.replaceChildren();
     this.container = null;
     this.gallery = null;

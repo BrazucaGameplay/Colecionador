@@ -1,3 +1,11 @@
+## 2.41.150 — animar o sacrifício das cartas
+
+- Ao confirmar o sacrifício, as cartas selecionadas recebem uma animação de fogo que avança da base até o topo, com desaparecimento em brasas.
+- O processamento do altar ocorre somente após o término da animação; se a transação falhar, a galeria é reconstruída com as cartas preservadas.
+- O botão de saída fica bloqueado durante a sequência para evitar interromper a operação visual.
+
+- Versão PATCH: 2.41.149 → 2.41.150.
+
 ## 2.41.149 — renovar o visual do Altar Demoníaco
 
 - Aplicada identidade visual ritualística em pedra escura, com detalhes vermelho-demoníaco e dourado envelhecido.

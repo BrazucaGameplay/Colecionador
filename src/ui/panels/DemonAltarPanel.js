@@ -118,40 +118,50 @@ export default class DemonAltarPanel {
     this.refreshSummary();
   }
 
-  confirmSacrifice() {
+  async confirmSacrifice() {
     if (this.pending || !this.selectedIds.size) return;
     this.pending = true;
+    this.exit.disabled = true;
     this.refreshSummary();
-    let result;
     try {
-      result = this.altarSystem?.sacrifice?.([...this.selectedIds]);
-    } catch (error) {
-      console.warn('Falha inesperada ao confirmar o sacrifício.', error);
-      result = { changed: false, reason: 'processing-failed' };
+      const animated = await this.gallery?.burnSelectedCards([...this.selectedIds]);
+      if (!animated || !this.root) return;
+
+      let result;
+      try {
+        result = this.altarSystem?.sacrifice?.([...this.selectedIds]);
+      } catch (error) {
+        console.warn('Falha inesperada ao confirmar o sacrifício.', error);
+        result = { changed: false, reason: 'processing-failed' };
+      }
+
+      if (result?.changed) {
+        this.selectedIds.clear();
+        this.instructions.textContent = result.consumedCount + ' cartas convertidas em ' +
+          result.reward + ' Moedas Demoníacas.';
+      } else {
+        const messages = {
+          'save-failed': 'Falha ao salvar. As cartas e o saldo foram restaurados.',
+          'save-corrupted': 'O save está corrompido. O altar não pode gravar até a recuperação do save.',
+          'save-incompatible': 'O save usa um formato incompatível. A gravação foi bloqueada para proteger o progresso.',
+          'rollback-failed': 'Falha ao restaurar a operação. Recarregue o jogo antes de tentar novamente.',
+          'quantity-overflow': 'O saldo atingiria o limite permitido. Nenhuma carta foi removida.',
+          'save-unavailable': 'O sistema de salvamento não está disponível.',
+          'unavailable': 'O altar não está disponível neste momento.',
+          'pending': 'Já existe um sacrifício em processamento.',
+          'invalid-selection': 'Seleção inválida. Escolha somente cartas livres da Jaula.',
+          'not-owned': 'Uma das cartas não está mais disponível na Jaula.'
+        };
+        this.instructions.textContent = messages[result?.reason] ||
+          'Não foi possível concluir. Confira a coleção e tente novamente.';
+      }
     } finally {
       this.pending = false;
+      if (this.root) {
+        this.exit.disabled = false;
+        this.render();
+      }
     }
-    if (result?.changed) {
-      this.selectedIds.clear();
-      this.instructions.textContent = result.consumedCount + ' cartas convertidas em ' +
-        result.reward + ' Moedas Demoníacas.';
-    } else {
-      const messages = {
-        'save-failed': 'Falha ao salvar. As cartas e o saldo foram restaurados.',
-        'save-corrupted': 'O save está corrompido. O altar não pode gravar até a recuperação do save.',
-        'save-incompatible': 'O save usa um formato incompatível. A gravação foi bloqueada para proteger o progresso.',
-        'rollback-failed': 'Falha ao restaurar a operação. Recarregue o jogo antes de tentar novamente.',
-        'quantity-overflow': 'O saldo atingiria o limite permitido. Nenhuma carta foi removida.',
-        'save-unavailable': 'O sistema de salvamento não está disponível.',
-        'unavailable': 'O altar não está disponível neste momento.',
-        'pending': 'Já existe um sacrifício em processamento.',
-        'invalid-selection': 'Seleção inválida. Escolha somente cartas livres da Jaula.',
-        'not-owned': 'Uma das cartas não está mais disponível na Jaula.'
-      };
-      this.instructions.textContent = messages[result?.reason] ||
-        'Não foi possível concluir. Confira a coleção e tente novamente.';
-    }
-    this.render();
   }
 
   refresh() { this.render(); }

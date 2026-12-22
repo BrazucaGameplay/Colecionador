@@ -1,3 +1,8 @@
+## 2.41.150 — animação de sacrifício
+
+- Cartas selecionadas são consumidas visualmente por chamas ascendentes antes da execução da transação.
+- Em caso de falha na transação, a galeria é reconstruída com as cartas restauradas; a lógica de elegibilidade, recompensa e persistência permanece no DemonAltarSystem.
+
 ## 2.41.149 — renovar o visual do Altar Demoníaco
 
 - Painel com identidade ritualística em tons de pedra escura, vermelho e dourado.
