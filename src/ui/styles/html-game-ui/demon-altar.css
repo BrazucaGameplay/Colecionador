@@ -1,1 +1,32 @@
-.html-game-ui__demon-altar{display:flex;flex-direction:column;gap:10px;width:100%;height:100%;min-height:0;color:#f1e8d5}.html-game-ui__demon-altar-title,.html-game-ui__demon-altar-description,.html-game-ui__demon-altar-total{margin:0;text-align:center}.html-game-ui__demon-altar-title{font-size:clamp(15px,3.5vw,22px);letter-spacing:.08em}.html-game-ui__demon-altar-description,.html-game-ui__demon-altar-total{font-size:12px}.html-game-ui__demon-altar-gallery{flex:1;min-height:0;overflow:auto}.html-game-ui__demon-altar-confirm{min-height:44px;border:1px solid #8d6541;border-radius:7px;background:#38251d;color:#fff0d5;font-weight:700}.html-game-ui__demon-altar-confirm:disabled{opacity:.45}
+/* Altar Demoníaco: painel próprio de tela cheia, sem moldura ornamental. */
+.html-game-ui__shade--demon-altar{display:block;padding:0;background:rgba(5,9,20,.72);overflow:hidden}
+.html-game-ui__panel--fullscreen.html-game-ui__panel--demon-altar{width:100%;height:100%;max-width:none;max-height:none;min-width:0;min-height:0;aspect-ratio:auto;overflow:hidden;border:1px solid rgba(190,160,111,.42);border-radius:8px;background:linear-gradient(180deg,rgba(27,31,39,.99),rgba(13,17,24,.99) 42%,rgba(9,13,19,.99));box-shadow:0 12px 36px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.045);filter:none}
+.html-game-ui__panel--demon-altar .html-game-ui__close{top:10px;right:10px;width:44px}
+.html-game-ui__panel--demon-altar .html-game-ui__panel-content{inset:0}
+.html-game-ui__demon-altar{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;min-width:0;min-height:0;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));color:#eee9df}
+.html-game-ui__demon-altar-header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;min-height:48px;padding:0 52px 10px 2px;border-bottom:1px solid rgba(190,160,111,.28)}
+.html-game-ui__demon-altar-title{min-width:0;margin:0;color:#e9dfca;font-family:"Almendra",Georgia,serif;font-size:clamp(19px,5vw,25px);letter-spacing:.09em}
+.html-game-ui__demon-altar-balance{display:flex;align-items:center;gap:7px;min-height:36px;padding:0 11px;border:1px solid rgba(190,160,111,.34);border-radius:6px;background:linear-gradient(145deg,rgba(48,53,61,.72),rgba(22,27,35,.88))}
+.html-game-ui__demon-altar-balance-label{color:#b9b4a9;font-size:10px;font-weight:700;letter-spacing:.06em}
+.html-game-ui__demon-altar-balance-value{color:#e9c779;font-size:15px;font-variant-numeric:tabular-nums}
+.html-game-ui__demon-altar-description{flex:0 0 auto;margin:0;color:#b9bfc9;font-size:13px;line-height:1.35}
+.html-game-ui__demon-altar-summary{flex:0 0 auto;color:#c9bda8;font-family:"Almendra",Georgia,serif;font-size:12px;letter-spacing:.06em}
+.html-game-ui__demon-altar-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,132px),1fr));align-content:start;gap:10px;min-height:0;flex:1 1 auto;overflow:auto;padding:2px 2px 12px;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:rgba(190,160,111,.5) transparent}
+.html-game-ui__demon-altar-card{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:7px;min-width:0;padding:8px;border:1px solid rgba(190,160,111,.24);border-radius:6px;background:linear-gradient(145deg,rgba(48,53,61,.92),rgba(22,27,35,.96));color:#eee9df;text-align:left;touch-action:manipulation}
+.html-game-ui__demon-altar-card.is-selected{border-color:#d9b66e;background:linear-gradient(145deg,rgba(82,66,39,.94),rgba(31,29,25,.98));box-shadow:inset 0 0 0 1px rgba(217,182,110,.28),0 0 12px rgba(217,182,110,.12)}
+.html-game-ui__demon-altar-card-art{display:block;width:min(100%,124px);align-self:center;aspect-ratio:2/3;overflow:hidden;border-radius:3px;background:rgba(9,13,19,.5)}
+.html-game-ui__demon-altar-card-art>*{display:block;width:100%;height:100%;object-fit:contain}
+.html-game-ui__demon-altar-card-info{display:flex;flex-direction:column;gap:4px;min-width:0}
+.html-game-ui__demon-altar-card-name{overflow:hidden;color:#e9dfca;font-family:"Almendra",Georgia,serif;font-size:13px;text-overflow:ellipsis;white-space:nowrap}
+.html-game-ui__demon-altar-card-quality{color:#b9bfc9;font-size:10px;letter-spacing:.06em}
+.html-game-ui__demon-altar-card-reward{color:#e9c779;font-size:11px;font-weight:700}
+.html-game-ui__demon-altar-card-check{position:absolute;top:7px;right:7px;display:grid;place-items:center;width:26px;height:26px;border:1px solid rgba(235,215,170,.75);border-radius:50%;background:rgba(10,13,18,.88);color:#f4d58c;font-weight:800}
+.html-game-ui__demon-altar-empty{grid-column:1/-1;display:grid;place-items:center;min-height:180px;margin:0;color:#aeb4bf;text-align:center}
+.html-game-ui__demon-altar-footer{display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,220px);align-items:center;gap:12px;flex:0 0 auto;padding-top:10px;border-top:1px solid rgba(190,160,111,.28)}
+.html-game-ui__demon-altar-reward{display:flex;flex-direction:column;gap:4px;min-width:0}
+.html-game-ui__demon-altar-reward-label{color:#b9b4a9;font-size:10px;font-weight:700;letter-spacing:.1em}
+.html-game-ui__demon-altar-reward-value{color:#e9c779;font-size:clamp(15px,3.8vw,19px);font-variant-numeric:tabular-nums}
+.html-game-ui__demon-altar-confirm{min-height:44px;padding:0 12px;border:1px solid rgba(221,190,125,.7);border-radius:5px;background:linear-gradient(#55442b,#302719);color:#f5e8ce;font-family:"Almendra",Georgia,serif;font-size:12px;font-weight:700;letter-spacing:.04em;touch-action:manipulation}
+.html-game-ui__demon-altar-confirm:disabled{opacity:.42}
+@media(min-width:700px){.html-game-ui__demon-altar{padding:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}.html-game-ui__demon-altar-gallery{grid-template-columns:repeat(auto-fill,minmax(150px,180px));gap:12px}.html-game-ui__demon-altar-header{min-height:52px}}
+@media(max-width:420px){.html-game-ui__demon-altar{gap:8px;padding-left:12px;padding-right:12px}.html-game-ui__demon-altar-header{gap:6px;padding-right:50px}.html-game-ui__demon-altar-balance{gap:5px;padding:0 7px}.html-game-ui__demon-altar-balance-label{max-width:72px;font-size:8px;line-height:1.15}.html-game-ui__demon-altar-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.html-game-ui__demon-altar-card{padding:6px}.html-game-ui__demon-altar-card-art{width:min(100%,112px)}.html-game-ui__demon-altar-footer{grid-template-columns:minmax(0,1fr) minmax(118px,42%);gap:8px}.html-game-ui__demon-altar-confirm{padding:0 7px;font-size:10px}}

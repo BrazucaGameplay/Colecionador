@@ -1,3 +1,11 @@
+## 2.41.142 — criar painel próprio para o Altar Demoníaco
+
+- Removida a moldura ornamental compartilhada; o altar agora usa painel independente de tela cheia, seguindo o padrão visual do Baú.
+- Reorganizados cabeçalho, saldo de Moedas Demoníacas, seleção individual das cartas, recompensa prevista e confirmação fixa.
+- Mantidos o cálculo de recompensa, os IDs das instâncias sacrificadas e a persistência do inventário.
+
+- Versão PATCH: 2.41.141 → 2.41.142.
+
 ## 2.41.141 — integrar o Altar Demoníaco
 
 - Adicionada interação por toque ao altar da Base e painel próprio com galeria de cartas disponíveis.
