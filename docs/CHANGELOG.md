@@ -1,3 +1,9 @@
+## 2.41.139 — reposicionar o altar na Base
+
+- Altar movido para as coordenadas de mundo X=850, Y=1550, aproximando sua base da vegetação da borda esquerda do pátio.
+- Preservados spritesheet, animação contínua, escala e colisão.
+- Versão PATCH: 2.41.138 → 2.41.139.
+
 ## 2.41.138 — adicionar altar animado à Base
 
 - Adicionado o altar de sacrifício à Base, com animação contínua de 12 quadros a 8 FPS e colisão de estrutura.

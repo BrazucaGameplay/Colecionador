@@ -1,3 +1,8 @@
+## 2.41.139 — reposicionar o altar na Base
+
+- Movido o altar de sacrifício para a área livre do lado esquerdo do pátio, junto à faixa de grama da borda.
+- Preservados tamanho, animação, profundidade e colisão do altar.
+
 ## 2.41.138 — adicionar altar animado à Base
 
 - Integrado o altar de sacrifício como estrutura da Base, com spritesheet WebP de 12 quadros em grade 4 × 3 e animação contínua.
