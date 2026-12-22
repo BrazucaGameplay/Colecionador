@@ -1,3 +1,10 @@
+## 2.41.133 — reorganizar o baú como inventário RPG
+
+- Substituída a moldura ilustrada por um painel amplo com fundo escuro, cabeçalho simples e botão de fechar convencional.
+- A grade de itens passa a aproveitar a largura disponível, com espaços individuais, quantidades legíveis e detalhes na base.
+- Preservada a lógica de inventário e uso de itens.
+- Versão PATCH: 2.41.132 → 2.41.133.
+
 ## 2.41.132 — transformar a Onda Xamânica em lâmina circular
 
 - Substituída a faixa contínua por uma lâmina circular de energia que gira e voa da mão armada até a posição do alvo.

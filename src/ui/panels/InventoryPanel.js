@@ -7,6 +7,8 @@ export default class InventoryPanel {
 
   build() {
     this.inventoryList = element('div', 'html-game-ui__inventory-list');
+    this.inventoryHeader = element('header', 'html-game-ui__inventory-header');
+    this.inventoryTitle = element('h2', 'html-game-ui__inventory-title', 'BAÚ');
     this.inventoryGold = element('div', 'html-game-ui__inventory-gold');
     this.inventoryGold.setAttribute('aria-label', 'Saldo de Gold');
     this.inventoryEmpty = element('div', 'html-game-ui__inventory-empty', 'Seu inventário está vazio.');
@@ -16,7 +18,8 @@ export default class InventoryPanel {
     this.inventoryRows = new Map();
     this.inventoryDetailItemId = null;
     this.selectedInventoryItemId = null;
-    this.inventoryList.append(this.inventoryGold, this.inventoryEmpty, this.inventoryItems);
+    this.inventoryHeader.append(this.inventoryTitle, this.inventoryGold);
+    this.inventoryList.append(this.inventoryHeader, this.inventoryEmpty, this.inventoryItems);
     this.content.append(this.inventoryList);
     this.renderInventory();
   }

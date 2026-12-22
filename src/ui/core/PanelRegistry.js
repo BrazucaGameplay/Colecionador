@@ -34,9 +34,8 @@ const definitions = {
     grid: { minColumnWidth: 68, maxColumns: 3, gap: 10 }
   },
   inventory: {
-    label: 'Inventário',
-    className: 'html-game-ui__panel--square',
-    frameAsset: asset('assets/ui/panels/painel_1200x1200.webp'),
+    label: 'Baú',
+    className: 'html-game-ui__panel--fullscreen html-game-ui__panel--inventory',
     closeable: true
   },
   shop: {

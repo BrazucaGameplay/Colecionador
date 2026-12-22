@@ -980,3 +980,178 @@
   font-variant-numeric: tabular-nums;
   text-shadow: 0 1px 2px rgba(35,12,7,.9);
 }
+
+
+/* Baú: inventário RPG em área ampla, sem moldura ornamental. */
+.html-game-ui__panel--inventory {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: auto;
+  overflow: hidden;
+  border: 1px solid rgba(190, 160, 111, .42);
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(27, 31, 39, .99), rgba(13, 17, 24, .99) 42%, rgba(9, 13, 19, .99));
+  box-shadow: 0 12px 36px rgba(0, 0, 0, .48), inset 0 1px rgba(255,255,255,.045);
+  filter: none;
+}
+.html-game-ui__panel--inventory .html-game-ui__close {
+  top: 10px;
+  right: 10px;
+  width: 44px;
+}
+.html-game-ui__panel--inventory .html-game-ui__panel-content {
+  min-width: 0;
+  min-height: 0;
+}
+.html-game-ui__panel--inventory .html-game-ui__inventory-list {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+  color: #eee9df;
+}
+.html-game-ui__inventory-header {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 56px;
+  min-height: 48px;
+  padding: 0 52px 10px 2px;
+  border-bottom: 1px solid rgba(190, 160, 111, .28);
+}
+.html-game-ui__inventory-title {
+  margin: 0;
+  color: #e9dfca;
+  font-family: "Almendra", Georgia, serif;
+  font-size: clamp(19px, 5vw, 25px);
+  font-weight: 700;
+  letter-spacing: .09em;
+}
+.html-game-ui__inventory-gold {
+  flex: 0 0 auto;
+  color: #e9c779;
+  font-size: clamp(12px, 3vw, 15px);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .045em;
+}
+.html-game-ui__panel--inventory .html-game-ui__inventory-items {
+  flex: 1 1 auto;
+  align-content: start;
+  justify-items: stretch;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  grid-auto-rows: max-content;
+  gap: 10px;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 4px 2px 10px;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(190, 160, 111, .5) transparent;
+}
+.html-game-ui__panel--inventory .html-game-ui__inventory-item {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  min-height: 64px;
+  aspect-ratio: 1;
+  padding: 7px;
+  border: 1px solid rgba(190, 160, 111, .24);
+  border-radius: 6px;
+  background: linear-gradient(145deg, rgba(48, 53, 61, .92), rgba(22, 27, 35, .96));
+  box-shadow: inset 0 1px rgba(255,255,255,.035), 0 2px 5px rgba(0,0,0,.22);
+  transition: border-color .12s ease, background .12s ease, filter .12s ease;
+}
+.html-game-ui__panel--inventory .html-game-ui__inventory-item.is-selected {
+  border-color: #d8b66f;
+  background: linear-gradient(145deg, rgba(91, 72, 42, .62), rgba(37, 33, 28, .98));
+  filter: drop-shadow(0 0 5px rgba(216, 182, 111, .26));
+}
+.html-game-ui__panel--inventory .html-game-ui__inventory-item:focus-visible {
+  outline: 2px solid #e9c779;
+  outline-offset: 2px;
+}
+.html-game-ui__panel--inventory .html-game-ui__inventory-item-icon {
+  width: 100%;
+  height: 100%;
+}
+.html-game-ui__panel--inventory .html-game-ui__inventory-item-art {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+.html-game-ui__panel--inventory .html-game-ui__inventory-item-quantity {
+  right: -5px;
+  bottom: -5px;
+  min-width: 22px;
+  height: 22px;
+  border-color: rgba(229, 205, 153, .85);
+  background: #34302a;
+  box-shadow: 0 1px 4px rgba(0,0,0,.75);
+  color: #f4e7c9;
+}
+.html-game-ui__panel--inventory .html-game-ui__inventory-empty {
+  flex: 1 1 auto;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  color: #aeb4bf;
+}
+.html-game-ui__panel--inventory .html-game-ui__inventory-details {
+  flex: 0 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px 4px max(4px, env(safe-area-inset-bottom));
+  border-top: 1px solid rgba(190, 160, 111, .28);
+  text-align: left;
+}
+.html-game-ui__panel--inventory .html-game-ui__inventory-item-description {
+  color: #e8e1d5;
+  font-size: clamp(12px, 3vw, 15px);
+  line-height: 1.4;
+}
+.html-game-ui__panel--inventory .html-game-ui__inventory-use {
+  min-width: 96px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid rgba(221, 190, 125, .7);
+  border-radius: 5px;
+  background: linear-gradient(#55442b, #302719);
+  color: #f5e8ce;
+  font-weight: 800;
+  letter-spacing: .06em;
+}
+.html-game-ui__panel--inventory .html-game-ui__inventory-use-status {
+  margin: 0;
+  color: #b9c3cf;
+  font-size: 12px;
+}
+@media (max-width: 420px) {
+  .html-game-ui__panel--inventory .html-game-ui__inventory-list {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .html-game-ui__panel--inventory .html-game-ui__inventory-items {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+}

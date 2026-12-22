@@ -1,3 +1,9 @@
+## 2.41.133 — reorganizar o baú como inventário RPG
+
+- Removida a moldura ornamental do baú e ampliada sua área para ocupar o espaço útil da tela.
+- Reorganizados cabeçalho, Gold, grade responsiva de itens, seleção e detalhes em um painel escuro de padrão RPG.
+- Preservados catálogo, quantidades, seleção e uso de consumíveis; os demais painéis não foram alterados.
+
 ## 2.41.132 — transformar a Onda Xamânica em lâmina circular
 
 - Substituída a faixa contínua por uma lâmina circular de energia que gira e voa da mão armada até a posição do alvo.
