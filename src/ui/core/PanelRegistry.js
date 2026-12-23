@@ -26,8 +26,7 @@ const definitions = {
   },
   waifus: {
     label: 'Jaula',
-    className: 'html-game-ui__panel--vertical html-game-ui__panel--waifus',
-    frameAsset: asset('assets/ui/panels/Painel_1440x2160.webp'),
+    className: 'html-game-ui__panel--fullscreen html-game-ui__panel--waifus html-game-ui__panel--cage',
     closeable: true,
     backable: true,
     contentInsets: '15% 10% 16%',

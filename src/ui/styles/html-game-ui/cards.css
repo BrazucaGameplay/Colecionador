@@ -453,3 +453,118 @@
 .html-game-ui__card-description { width: 100%; max-height: 27%; overflow-y: auto; margin: 0; color: #f2ddc4; font-size: clamp(9px, 2.1vw, 11px); line-height: 1.25; text-align: center; scrollbar-width: thin; }
 [data-panel-key="bestiary"] .html-game-ui__card-face--back .html-game-ui__card-stats { max-height: 55%; }
 
+
+
+/* Jaula: painel independente com estrutura de ferro e acabamento de masmorra. */
+.html-game-ui__panel--cage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: auto;
+  overflow: hidden;
+  border: 1px solid rgba(177, 151, 111, .62);
+  border-radius: 9px;
+  background:
+    linear-gradient(90deg, rgba(4, 8, 13, .96), transparent 9%, transparent 91%, rgba(4, 8, 13, .96)),
+    repeating-linear-gradient(90deg, rgba(116, 126, 139, .12) 0 3px, transparent 3px 38px),
+    radial-gradient(ellipse at 50% 0%, rgba(109, 75, 42, .24), transparent 52%),
+    linear-gradient(180deg, #1b222b 0%, #101720 48%, #090e15 100%);
+  box-shadow: 0 14px 42px rgba(0,0,0,.58), inset 0 0 0 5px rgba(17,23,31,.92), inset 0 0 0 7px rgba(135,115,83,.28);
+  filter: none;
+}
+.html-game-ui__panel--cage::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent 0 5%, rgba(145,151,157,.22) 5.2%, transparent 5.7% 94.3%, rgba(145,151,157,.22) 94.8%, transparent 95%),
+    linear-gradient(180deg, rgba(164,139,99,.22), transparent 13% 87%, rgba(164,139,99,.16));
+  box-shadow: inset 0 0 0 2px rgba(5,9,14,.8), inset 0 0 0 4px rgba(155,132,98,.14);
+}
+.html-game-ui__panel--cage::after {
+  content: "JAULA";
+  position: absolute;
+  z-index: 2;
+  top: max(20px, env(safe-area-inset-top));
+  left: 18px;
+  right: 76px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  padding-left: 8px;
+  border-bottom: 1px solid rgba(190,158,108,.42);
+  color: #e8c88f;
+  font-family: "Almendra", Georgia, serif;
+  font-size: clamp(21px, 5vw, 28px);
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-shadow: 0 2px 7px rgba(0,0,0,.8);
+  pointer-events: none;
+}
+.html-game-ui__panel--cage .html-game-ui__panel-content {
+  inset: 0;
+  overflow: hidden;
+}
+.html-game-ui__panel--cage .html-game-ui__card-gallery-host {
+  position: absolute;
+  inset: calc(max(20px, env(safe-area-inset-top)) + 58px) 16px max(18px, env(safe-area-inset-bottom));
+  width: auto;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  pointer-events: auto;
+}
+.html-game-ui__panel--cage .html-game-ui__card-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: none;
+  grid-auto-rows: max-content;
+  align-content: start;
+  justify-items: center;
+  gap: clamp(8px, 1.5dvh, 14px);
+  padding: 8px 5px 14px;
+}
+.html-game-ui__panel--cage .html-game-ui__card-tile {
+  height: auto;
+  min-height: 0;
+  justify-content: flex-start;
+  padding: 4px;
+  border: 1px solid rgba(159,139,111,.28);
+  border-radius: 7px;
+  background: linear-gradient(145deg, rgba(42,49,58,.72), rgba(12,18,26,.86));
+  box-shadow: inset 0 1px rgba(255,255,255,.045), 0 3px 10px rgba(0,0,0,.25);
+}
+.html-game-ui__panel--cage .html-game-ui__card-image {
+  max-height: min(23dvh, 230px);
+}
+.html-game-ui__panel--cage .html-game-ui__card-empty {
+  grid-column: 1 / -1;
+  justify-self: center;
+  align-self: center;
+  margin-top: 22px;
+  color: #d7c6a8;
+  font-size: clamp(12px, 3vw, 15px);
+}
+.html-game-ui__panel--cage .html-game-ui__close {
+  top: max(16px, env(safe-area-inset-top));
+  right: 16px;
+  width: 46px;
+}
+@media (max-width: 520px) {
+  .html-game-ui__panel--cage .html-game-ui__card-gallery-host {
+    inset-inline: 10px;
+  }
+  .html-game-ui__panel--cage .html-game-ui__card-grid {
+    gap: 8px;
+    padding-inline: 2px;
+  }
+  .html-game-ui__panel--cage .html-game-ui__card-tile {
+    padding: 3px;
+  }
+}

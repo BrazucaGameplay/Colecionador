@@ -1,3 +1,8 @@
+## 2.41.166 — atualizar o visual da Jaula
+
+- Painel de tela cheia sem a moldura ornamental antiga, com fundo de metal escuro, barras verticais e reforços que remetem à estrutura de uma jaula.
+- Galeria responsiva e navegação mantidas; as artes das cartas continuam sem molduras CSS externas.
+
 ## 2.41.165 — padronizar o saldo de Gold na Loja
 
 - Cabeçalho da Loja usa símbolo de moeda e valor numérico, sem rótulo textual ou cápsula decorativa, em alinhamento visual com o Baú.

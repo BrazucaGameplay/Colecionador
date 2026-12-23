@@ -1,3 +1,9 @@
+## 2.41.166 — renovar o painel da Jaula
+
+- Removida a moldura ornamental antiga; a Jaula passa a usar painel independente de tela cheia.
+- Aplicada identidade temática de jaula em metal escuro, barras verticais discretas e reforços metálicos, mantendo a galeria e as cartas sem molduras externas.
+- Preservados coleção, detalhes, seleção e navegação das cartas.
+
 ## 2.41.165 — simplificar a exibição de Gold na Loja
 
 - Removidos o rótulo textual e a cápsula do saldo no cabeçalho.
