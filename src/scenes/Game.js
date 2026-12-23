@@ -549,10 +549,11 @@ export default class Game extends Phaser.Scene {
   tryInteractWithShop(worldX, worldY) {
     const interaction = this.activeIslandId === 'island-07' ? this.islandConfig?.interactions?.shop : null;
     if (!interaction || !this.player?.alive || !Number.isFinite(worldX) || !Number.isFinite(worldY)) return false;
-    const dx = worldX - interaction.x, dy = worldY - interaction.y;
-    const radiusX = Number(interaction.hitArea?.radiusX) || 0;
-    const radiusY = Number(interaction.hitArea?.radiusY) || radiusX;
-    if (!(radiusX > 0) || !(radiusY > 0) || (dx * dx) / (radiusX ** 2) + (dy * dy) / (radiusY ** 2) > 1) return false;
+    const dx = worldX - interaction.x;
+    const hitWidth = Number(interaction.hitArea?.width) || 0;
+    const hitHeight = Number(interaction.hitArea?.height) || 0;
+    const hitCenterY = interaction.y + (Number(interaction.hitArea?.offsetY) || 0) + hitHeight / 2;
+    if (!(hitWidth > 0) || !(hitHeight > 0) || Math.abs(dx) > hitWidth / 2 || Math.abs(worldY - hitCenterY) > hitHeight / 2) return false;
     if (Math.hypot(this.player.x - interaction.x, this.player.y - interaction.y) > interaction.activationRange) {
       const approach = this.navigation?.findNearestWalkablePoint(interaction.approach.x, interaction.approach.y, 32);
       if (approach) this.gameplayCommands?.enqueue({ type: 'move-player', x: approach.x, y: approach.y });

@@ -1,3 +1,8 @@
+## 2.41.162 — corrigir a área clicável da loja
+
+- A interação cobre a extensão visual completa do asset de 620 × 620 unidades, respeitando a origem inferior central usada pela estrutura.
+- A área deixa de ficar abaixo da construção; ativação e aproximação permanecem inalteradas.
+
 ## 2.41.161 — área clicável completa do altar
 
 - Toques em qualquer ponto dentro dos limites de 500 × 500 unidades do asset do altar são reconhecidos para abrir o painel ou iniciar a aproximação do jogador.

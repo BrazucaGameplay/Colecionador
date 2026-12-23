@@ -68,6 +68,6 @@ test('interação da loja está vinculada à estrutura da Base e usa aproximaç�
   assert.equal(interaction.id, 'island-07-shop');
   assert.deepEqual({ x: interaction.x, y: interaction.y }, { x: 1901, y: 768 });
   assert.ok(interaction.activationRange > 0);
-  assert.ok(interaction.hitArea.radiusX > 0 && interaction.hitArea.radiusY > 0);
+  assert.deepEqual(interaction.hitArea, { width: 620, height: 620, offsetY: -310 });
   assert.ok(Number.isFinite(interaction.approach.x) && Number.isFinite(interaction.approach.y));
 });

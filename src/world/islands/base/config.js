@@ -37,7 +37,7 @@ export const ISLAND_07_CONFIG = Object.freeze({
     }),
     shop: Object.freeze({
       id: 'island-07-shop', x: 1901, y: 768,
-      hitArea: Object.freeze({ radiusX: 220, radiusY: 190 }),
+      hitArea: Object.freeze({ width: 620, height: 620, offsetY: -310 }),
       activationRange: 500,
       approach: Object.freeze({ x: 1901, y: 1050 })
     }),

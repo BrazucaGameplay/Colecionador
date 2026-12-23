@@ -1,3 +1,9 @@
+## 2.41.162 — alinhar a área clicável da loja ao asset
+
+- A área de interação da loja agora cobre o quadrado visual de 620 × 620 unidades, ancorado pelo centro inferior da estrutura.
+- O limite superior acompanha o topo do asset e o limite inferior termina na âncora da fundação; a região não fica deslocada para baixo.
+- Distância de ativação, ponto de aproximação e colisão física permanecem inalterados.
+
 ## 2.41.161 — ampliar a área de toque do Altar Demoníaco
 
 - A área interativa do altar agora corresponde a um retângulo de 500 × 500 unidades, cobrindo a extensão completa do asset animado.
