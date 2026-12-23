@@ -219,9 +219,11 @@ export default class Game extends Phaser.Scene {
     const playerSpawn = defaultSpawn;
 
     // Logical player state remains independent of its visual renderer.
-    this._initializationStage = 'criação do jogador e renderização';
+    this._initializationStage = 'criação do estado do jogador';
     this.player = new Player({ x: playerSpawn.x, y: playerSpawn.y, speed: 440, saveData: this.savedProgress.player });
+    this._initializationStage = 'inicialização dos efeitos consumíveis';
     this.consumableEffects = new ConsumableEffectManager({ player: this.player, activeEffects: this.savedProgress.activeConsumableEffects, onChange: () => this.persistProgress() });
+    this._initializationStage = 'criação do renderer do personagem';
     const initialCharacterSkinId = this.registry.get('initialCharacterSkinId') || 'skin_01';
     this.characterRenderer = new CharacterSpriteRenderer(this, {
       x: playerSpawn.x,
@@ -229,6 +231,7 @@ export default class Game extends Phaser.Scene {
       depthManager: this.depthManager,
       skinId: initialCharacterSkinId
     });
+    this._initializationStage = 'configuração do gerenciador de skins';
     // SkinManager usa DEFAULT_CHARACTER_SKIN como única fonte da aparência básica.
     this.skinManager = new SkinManager({
       selectedSkin: initialCharacterSkinId,
@@ -242,6 +245,7 @@ export default class Game extends Phaser.Scene {
         return result;
       }
     });
+    this._initializationStage = 'configuração das habilidades das waifus';
     this.waifuAbilities = new WaifuAbilitySystem({
       equipment: this.waifuEquipment,
       activeSkinIds: this.savedProgress.activeWaifuSkinIds,
@@ -251,8 +255,10 @@ export default class Game extends Phaser.Scene {
         this.persistProgress();
       }
     });
+    this._initializationStage = 'restauração das skins equipadas';
     this.waifuAbilities.restoreSkins();
 
+    this._initializationStage = 'criação do gerenciador de monstros';
     this.monsterManager = new MonsterManager(this, {
       navigation: this.navigation,
       player: this.player,
@@ -290,6 +296,7 @@ export default class Game extends Phaser.Scene {
       }
     });
 
+    this._initializationStage = 'criação do gerenciador de chefes';
     const bossEncounter = this.islandLoader.bossEncounters?.[0] || null;
     this.bossManager = bossEncounter ? new BossManager(this, {
       navigation: this.navigation,
@@ -326,6 +333,7 @@ export default class Game extends Phaser.Scene {
     }) : null;
 
     if (this.activeIslandId === 'island-05') {
+      this._initializationStage = 'inicialização do chefe da Masmorra Glacial';
       this.northernGothicWarChieftainEncounter = new NorthernGothicWarChieftainEncounter(this, {
         player: this.player,
         navigation: this.navigation,

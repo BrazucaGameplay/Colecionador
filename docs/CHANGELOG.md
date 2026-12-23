@@ -1,3 +1,8 @@
+## 2.41.197 — detalhar as etapas da inicialização do jogador
+
+- A etapa ampla de criação do jogador foi dividida em pontos específicos: estado do jogador, efeitos consumíveis, renderer, gerenciador de skins, habilidades/restauração das skins, gerenciadores de monstros e chefes.
+- A mensagem de falha agora identifica qual operação estava em execução quando a exceção ocorreu, permitindo localizar a origem do erro sem presumir que esteja no renderer.
+
 ## 2.41.196 — inicializar o personagem com a skin carregada
 
 - O preload agora carrega a skin padrão e a skin selecionada antes de iniciar a cena Game.
