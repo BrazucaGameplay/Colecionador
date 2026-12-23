@@ -358,14 +358,7 @@ export default class CardGallery {
         return;
       }
       const overlay = createBlackFlame(tile);
-      const artRect = art.getBoundingClientRect();
-      const tileRect = tile.getBoundingClientRect();
-      const flameWidth = artRect.width * 1.12;
-      const flameHeight = artRect.height * 1.12;
-      overlay.style.left = `${artRect.left - tileRect.left - artRect.width * .06}px`;
-      overlay.style.top = `${artRect.top - tileRect.top - artRect.height * .08}px`;
-      overlay.style.width = `${flameWidth}px`;
-      overlay.style.height = `${flameHeight}px`;
+      art.append(overlay);
       const finish = () => {
         if (settled) return;
         settled = true;
@@ -388,7 +381,6 @@ export default class CardGallery {
       overlay.addEventListener('animationend', onAnimationEnd);
       overlay.addEventListener('animationcancel', onAnimationCancel);
       tile.classList.add('is-burning');
-      tile.append(overlay);
       void overlay.getBoundingClientRect();
       timeout = globalThis.setTimeout(finish, 1800);
     })));

@@ -1,3 +1,8 @@
+## 2.41.160 — fixar o fogo dentro da carta sacrificada
+
+- O SVG das labaredas agora é anexado diretamente à área da arte, não ao tile que também contém o contador da pilha.
+- O overlay ocupa exatamente a área da carta e é recortado pelos seus limites, impedindo que a chama invada a linha seguinte ou cartas vizinhas.
+
 ## 2.41.159 — limitar a chama à carta sacrificada
 
 - O tamanho e a posição do SVG agora são calculados a partir da área real da arte da carta, em vez da altura total do tile que também inclui o contador.

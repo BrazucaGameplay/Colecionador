@@ -1,3 +1,7 @@
+## 2.41.160 — corrigir o posicionamento da chama no Altar Demoníaco
+
+- O fogo fica ancorado à área da arte da carta e respeita o recorte dessa área; o contador e o espaço entre linhas não participam do posicionamento.
+
 ## 2.41.159 — limitar a chama à carta sacrificada
 
 - O overlay recebe posição e dimensões calculadas pela área real da arte; o contador abaixo da carta não entra mais na referência de tamanho.
