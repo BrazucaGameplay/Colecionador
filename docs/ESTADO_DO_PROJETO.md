@@ -1,3 +1,10 @@
+## 2.41.173 — generalizar consumíveis e efeitos temporários
+
+- Consumíveis declaram efeitos no catálogo; restauração de vida/energia mantém compatibilidade com os itens existentes.
+- Estrutura de bônus temporários por atributo com renovação, acumulação configurável e expiração por horário real.
+- Efeitos ativos são persistidos com horário absoluto de vencimento; ao reabrir, somente bônus ainda válidos são restaurados.
+- Baú, Loja e espaços rápidos reconhecem consumíveis por seus efeitos, sem depender exclusivamente de campos de poção.
+
 ## 2.41.172 — normalizar nomes dos assets de poções
 
 - Renomeados os arquivos enviados com sublinhados para o padrão de nomes aceito pelo validador de itens, usando hífens; conteúdo binário preservado.

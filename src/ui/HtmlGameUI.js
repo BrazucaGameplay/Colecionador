@@ -3,7 +3,7 @@ import PanelNavigationHistory from './PanelNavigationHistory.js';
 import { getPanelDefinition } from './core/PanelRegistry.js';
 import HtmlPanel from './HtmlPanel.js';
 import { createElement as element, getAssetUrl as asset } from './dom.js';
-import { ITEM_CATALOG } from '../data/items/catalog.js';
+import { ITEM_CATALOG, getItemEffects, isUsableItem } from '../data/items/catalog.js';
 
 const HUD_PORTRAIT_DROP = 10;
 
@@ -258,8 +258,9 @@ export default class HtmlGameUI {
       entry.cooldown.style.setProperty('--cooldown-progress', String(cooldownProgress));
       entry.button.disabled = !entry.itemId || remaining > 0;
       entry.autoEnabled = quickAutoEnabled[index] !== false;
-      entry.autoToggle.hidden = !entry.itemId;
-      entry.autoToggle.disabled = !entry.itemId;
+      const supportsAutomaticUse = Boolean(entry.itemId && getItemEffects(item).some(effect => effect?.type === 'restore-resource'));
+      entry.autoToggle.hidden = !supportsAutomaticUse;
+      entry.autoToggle.disabled = !supportsAutomaticUse;
       entry.autoToggle.classList.toggle('html-game-ui__skill-auto-toggle--enabled', Boolean(entry.autoEnabled));
       entry.autoToggle.classList.toggle('html-game-ui__skill-auto-toggle--disabled', Boolean(!entry.autoEnabled));
       entry.autoToggle.setAttribute('aria-label', entry.itemId
@@ -283,10 +284,10 @@ export default class HtmlGameUI {
   openPotionPicker(slotIndex) {
     if (!this.potionPicker || !this.gameScene) return;
     this.potionPicker.replaceChildren();
-    const heading = element('div', 'html-game-ui__potion-picker-title', 'ESCOLHER POÇÃO');
+    const heading = element('div', 'html-game-ui__potion-picker-title', 'ESCOLHER CONSUMÍVEL');
     this.potionPicker.append(heading);
     const available = Object.values(ITEM_CATALOG).filter(item =>
-      (item.healthRestore > 0 || item.energyRestore > 0) &&
+      isUsableItem(item) &&
       (this.gameScene.itemInventory?.getQuantity(item.id) || 0) > 0
     );
     for (const item of available) {
@@ -309,7 +310,7 @@ export default class HtmlGameUI {
       });
       this.potionPicker.append(option);
     }
-    if (!available.length) this.potionPicker.append(element('p', 'html-game-ui__potion-picker-empty', 'Nenhuma poção disponível no inventário.'));
+    if (!available.length) this.potionPicker.append(element('p', 'html-game-ui__potion-picker-empty', 'Nenhum consumível disponível no inventário.'));
     const clear = element('button', 'html-game-ui__potion-clear', 'REMOVER DO ESPAÇO');
     clear.type = 'button';
     clear.addEventListener('pointerdown', event => event.stopPropagation());

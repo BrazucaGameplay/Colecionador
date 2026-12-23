@@ -26,6 +26,7 @@ export default class Player {
     this.attributes = normalizeAttributes(initial.attributes);
     this.baseStats = this.calculateBaseStats();
     this.waifuPassiveModifiers = {};
+    this.temporaryStatModifiers = {};
     this.movementSpeedModifiers = new Map();
     this.stats = { ...this.baseStats };
 
@@ -59,12 +60,26 @@ export default class Player {
 
   setWaifuPassiveModifiers(modifiers = {}) {
     this.waifuPassiveModifiers = modifiers && typeof modifiers === 'object' ? modifiers : {};
+    return this.recalculateStats();
+  }
+
+  setTemporaryStatModifiers(modifiers = {}) {
+    this.temporaryStatModifiers = modifiers && typeof modifiers === 'object' ? modifiers : {};
+    return this.recalculateStats();
+  }
+
+  recalculateStats() {
     this.baseStats = this.calculateBaseStats();
     this.stats = { ...this.baseStats };
     for (const [stat, effect] of Object.entries(this.waifuPassiveModifiers)) {
       if (!Object.hasOwn(this.baseStats, stat) || !effect ||
           !Number.isFinite(effect.flat) || !Number.isFinite(effect.percent)) continue;
-      this.stats[stat] = Math.max(0, (this.baseStats[stat] + effect.flat) * (1 + effect.percent / 100));
+      this.stats[stat] = Math.max(0, (this.stats[stat] + effect.flat) * (1 + effect.percent / 100));
+    }
+    for (const [stat, effect] of Object.entries(this.temporaryStatModifiers)) {
+      if (!Object.hasOwn(this.baseStats, stat) || !effect ||
+          !Number.isFinite(effect.flat) || !Number.isFinite(effect.percent)) continue;
+      this.stats[stat] = Math.max(0, (this.stats[stat] + effect.flat) * (1 + effect.percent / 100));
     }
     this.maxHealth = this.stats.maxHealth;
     this.maxEnergy = this.stats.maxEnergy;

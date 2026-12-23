@@ -1,4 +1,4 @@
-import { ITEM_CATALOG } from '../../data/items/catalog.js';
+import { ITEM_CATALOG, getItemEffectSummary } from '../../data/items/catalog.js';
 import { createElement as element, getAssetUrl as asset } from '../dom.js';
 
 /** Apresentação da loja; compras são validadas pelo domínio do jogo. */
@@ -43,8 +43,7 @@ export default class ShopPanel {
       const details = element('div', 'html-game-ui__shop-product-details');
       const name = element('h3', 'html-game-ui__shop-product-name', item.name);
       const description = element('p', 'html-game-ui__shop-product-description', item.description);
-      const effectText = Number.isFinite(item.healthRestore) ? '+' + item.healthRestore + ' VIDA'
-        : Number.isFinite(item.energyRestore) ? '+' + item.energyRestore + ' ENERGIA' : '';
+      const effectText = getItemEffectSummary(item);
       const effect = element('p', 'html-game-ui__shop-product-effect', effectText);
       const price = element('strong', 'html-game-ui__shop-product-price', item.shopPrice.toLocaleString('pt-BR') + ' GOLD');
       const quantity = element('span', 'html-game-ui__shop-product-owned', 'Possui: 0');

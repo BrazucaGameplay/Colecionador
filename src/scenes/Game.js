@@ -24,7 +24,8 @@ import WaifuIntimacyManager from '../systems/waifus/WaifuIntimacyManager.js';
 import WaifuCollectionStore from '../systems/waifus/WaifuCollectionStore.js';
 import WaifuGiftManager from '../systems/waifus/WaifuGiftManager.js';
 import ItemInventoryManager from '../systems/items/ItemInventoryManager.js';
-import { getItemDefinition } from '../data/items/catalog.js';
+import ConsumableEffectManager from '../systems/items/ConsumableEffectManager.js';
+import { getItemDefinition, getItemEffects, isUsableItem } from '../data/items/catalog.js';
 import AudioManager from '../systems/audio/AudioManager.js';
 import { advanceStatueOffering, normalizeStatueOffering, STATUE_REQUIRED_CARDS } from '../systems/progression/StatueOfferingProgress.js';
 import DemonAltarSystem from '../systems/progression/DemonAltarSystem.js';
@@ -160,7 +161,7 @@ export default class Game extends Phaser.Scene {
       ? Array.from({ length: 2 }, (_, index) => {
         const itemId = this.savedProgress.quickPotionSlots[index];
         const item = getItemDefinition(itemId);
-        return item && (item.healthRestore > 0 || item.energyRestore > 0) ? itemId : null;
+        return isUsableItem(item) ? itemId : null;
       })
       : [null, null];
     this.quickPotionAutoEnabled = Array.isArray(this.savedProgress.quickPotionAutoEnabled)
@@ -195,6 +196,7 @@ export default class Game extends Phaser.Scene {
 
     // Logical player state remains independent of its visual renderer.
     this.player = new Player({ x: playerSpawn.x, y: playerSpawn.y, speed: 220, saveData: this.savedProgress.player });
+    this.consumableEffects = new ConsumableEffectManager({ player: this.player, activeEffects: this.savedProgress.activeConsumableEffects, onChange: () => this.persistProgress() });
     const initialCharacterSkinId = this.registry.get('initialCharacterSkinId') || 'skin_01';
     this.characterRenderer = new CharacterSpriteRenderer(this, {
       x: playerSpawn.x,
@@ -717,9 +719,11 @@ export default class Game extends Phaser.Scene {
     for (let index = 0; index < slots.length; index += 1) {
       if (!enabled[index] || !slots[index] || (this.itemInventory?.getQuantity(slots[index]) || 0) < 1) continue;
       const item = getItemDefinition(slots[index]);
-      const restoresHealth = Number.isFinite(item?.healthRestore) && item.healthRestore > 0;
-      const restoresEnergy = Number.isFinite(item?.energyRestore) && item.energyRestore > 0;
-      if ((restoresHealth && !healthLow) || (restoresEnergy && !energyLow) || (!restoresHealth && !restoresEnergy)) continue;
+      const shouldRestore = getItemEffects(item).some(effect =>
+        effect?.type === 'restore-resource' &&
+        ((effect.resource === 'health' && healthLow) || (effect.resource === 'energy' && energyLow))
+      );
+      if (!shouldRestore) continue;
       const result = this.useItem(slots[index]);
       if (!result.changed) continue;
       this.uiScene?.htmlUI?.refreshCombatControls?.();
@@ -731,7 +735,7 @@ export default class Game extends Phaser.Scene {
   setQuickPotionSlot(index, itemId) {
     if (!Number.isInteger(index) || index < 0 || index > 1) return { changed: false, reason: 'invalid-slot' };
     const item = itemId ? getItemDefinition(itemId) : null;
-    if (itemId && (!item || !(item.healthRestore > 0 || item.energyRestore > 0))) {
+    if (itemId && !isUsableItem(item)) {
       return { changed: false, reason: 'item-not-usable' };
     }
     if (itemId && (this.itemInventory?.getQuantity(itemId) || 0) < 1) {
@@ -748,32 +752,43 @@ export default class Game extends Phaser.Scene {
   useItem(itemId) {
     const item = getItemDefinition(itemId);
     const player = this.player;
-    const resource = Number.isFinite(item?.healthRestore) && item.healthRestore > 0
-      ? { key: 'health', current: 'health', maximum: 'maxHealth', restore: 'restoreHealth', amount: item.healthRestore }
-      : Number.isFinite(item?.energyRestore) && item.energyRestore > 0
-        ? { key: 'energy', current: 'energy', maximum: 'maxEnergy', restore: 'restoreEnergy', amount: item.energyRestore }
-        : null;
-    if (!resource) return { changed: false, reason: 'item-not-usable' };
+    const effects = getItemEffects(item);
+    if (!isUsableItem(item)) return { changed: false, reason: 'item-not-usable' };
     if (!player?.alive) return { changed: false, reason: 'player-unavailable' };
     const now = this.gameplaySimulation?.getTime?.() ?? 0;
     const cooldown = this.getQuickPotionCooldown(now);
     if (!cooldown.ready) return { changed: false, reason: 'cooldown', remainingMs: cooldown.remainingMs };
-    if (player[resource.current] >= player[resource.maximum]) return { changed: false, reason: resource.key + '-full' };
-    if ((this.itemInventory?.getQuantity(itemId) || 0) < 1) {
-      return { changed: false, reason: 'insufficient-items' };
+    if ((this.itemInventory?.getQuantity(itemId) || 0) < 1) return { changed: false, reason: 'insufficient-items' };
+
+    const previousHealth = player.health;
+    const previousEnergy = player.energy;
+    const previousEffects = this.consumableEffects?.toSaveData() || [];
+    const restored = {};
+    for (const effect of effects) {
+      if (effect?.type !== 'restore-resource' || !Number.isFinite(effect.amount) || effect.amount <= 0) continue;
+      if (effect.resource === 'health') {
+        const before = player.health;
+        player.restoreHealth(effect.amount);
+        restored.health = (restored.health || 0) + player.health - before;
+      } else if (effect.resource === 'energy') {
+        const before = player.energy;
+        player.restoreEnergy(effect.amount);
+        restored.energy = (restored.energy || 0) + player.energy - before;
+      }
     }
-    const previous = player[resource.current];
-    const value = player[resource.restore](resource.amount);
-    const restored = Math.max(0, value - previous);
-    if (restored <= 0) return { changed: false, reason: 'no-effect' };
-    const consumed = this.itemInventory.consume(itemId);
-    if (!consumed.changed) {
-      player[resource.current] = previous;
-      return consumed;
+    const timedEffects = this.consumableEffects?.applyItem(item, Date.now());
+    const restoredTotal = Object.values(restored).reduce((sum, amount) => sum + amount, 0);
+    if (restoredTotal <= 0 && !timedEffects?.changed) return { changed: false, reason: 'no-effect' };
+    const consumed = this.itemInventory?.consume(itemId);
+    if (!consumed?.changed) {
+      player.health = previousHealth;
+      player.energy = previousEnergy;
+      this.consumableEffects?.replaceActiveEffects(previousEffects);
+      return consumed || { changed: false, reason: 'inventory-unavailable' };
     }
     this.nextPotionUseAt = now + 5000;
     this.uiScene?.htmlUI?.refreshCombatControls?.();
-    return { changed: true, restored, resource: resource.key, value };
+    return { changed: true, restored, restoredTotal, activeEffects: timedEffects?.count || 0, quantity: consumed.quantity };
   }
 
   giveGiftToWaifu(instanceId, itemId) {
@@ -799,6 +814,7 @@ export default class Game extends Phaser.Scene {
       inventoryGold: this.itemInventory?.getGold() || 0,
       quickPotionSlots: this.getQuickPotionSlots(),
       quickPotionAutoEnabled: this.getQuickPotionAutoEnabled(),
+      activeConsumableEffects: this.consumableEffects?.toSaveData() || [],
       statueOffering: this.statueOffering || { offeredCount: 0 },
       activeWaifuSkinIds: this.waifuAbilities?.getActiveSkinIds() || [],
       currentIslandId: this.activeIslandId || 'island-01', islandPositions,
@@ -814,6 +830,7 @@ export default class Game extends Phaser.Scene {
 
   update(time, delta = 16.67) {
     if (!this.initialized) return;
+    this.consumableEffects?.update(Date.now());
     this.waifuAbilities?.retryPendingAppearanceSync(time);
     const updateStartedAt = performance.now();
     if (!this.player?.alive) {
@@ -961,6 +978,7 @@ export default class Game extends Phaser.Scene {
     this.waifuGifts?.destroy(); this.waifuGifts = null;
     this.waifuIntimacy?.destroy(); this.waifuIntimacy = null;
     this.waifuCollectionStore?.destroy(); this.waifuCollectionStore = null;
+    this.consumableEffects?.destroy(); this.consumableEffects = null;
     this.itemInventory?.destroy(); this.itemInventory = null;
     this.gameSystemsBootstrap = null;
     this.saveManager = null;

@@ -1,4 +1,4 @@
-import { ITEM_CATALOG } from '../../data/items/catalog.js';
+import { ITEM_CATALOG, isUsableItem } from '../../data/items/catalog.js';
 import { createElement as element, getAssetUrl as asset } from '../dom.js';
 
 /** Painel oficial do baú, conectado ao inventário persistente do jogo. */
@@ -89,14 +89,16 @@ export default class InventoryPanel {
         this.inventoryDetails.replaceChildren(description);
         this.inventoryUseButton = null;
         this.inventoryUseStatus = null;
-        if (selectedEntry.item.healthRestore > 0 || selectedEntry.item.energyRestore > 0) {
+        if (isUsableItem(selectedEntry.item)) {
           this.inventoryUseButton = element('button', 'html-game-ui__inventory-use', 'USAR');
           this.inventoryUseButton.type = 'button';
           this.inventoryUseStatus = element('p', 'html-game-ui__inventory-use-status');
           this.inventoryUseStatus.setAttribute('aria-live', 'polite');
           this.inventoryUseButton.addEventListener('click', () => {
             const result = this.game?.useItem?.(selectedEntry.item.id);
-            if (result?.changed) this.inventoryUseStatus.textContent = (result.resource === 'energy' ? 'Energia restaurada: +' : 'Vida restaurada: +') + result.restored + '.';
+            if (result?.changed) this.inventoryUseStatus.textContent = result.restoredTotal > 0
+              ? 'Recursos restaurados: +' + result.restoredTotal + (result.activeEffects ? '. Bônus temporário ativado.' : '.')
+              : 'Consumível utilizado. Bônus temporário ativado.';
             else if (result?.reason === 'health-full') this.inventoryUseStatus.textContent = 'A vida já está cheia.';
             else if (result?.reason === 'energy-full') this.inventoryUseStatus.textContent = 'A energia já está cheia.';
             else if (result?.reason === 'player-unavailable') this.inventoryUseStatus.textContent = 'Não é possível usar agora.';

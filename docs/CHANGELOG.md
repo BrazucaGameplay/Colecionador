@@ -1,3 +1,10 @@
+## 2.41.173 — generalizar consumíveis e efeitos temporários
+
+- Catálogo declara efeitos de restauração e oferece estrutura para modificadores temporários de atributos.
+- Criado gerenciador de efeitos temporários com renovação, acumulação e vencimento em tempo real, inclusive com o jogo fechado.
+- Efeitos ativos são gravados no save e restaurados somente enquanto não vencerem.
+- Baú, Loja, seleção de consumíveis e espaços rápidos usam a definição de efeitos; uso automático continua restrito à recuperação de recursos.
+
 ## 2.41.172 — normalizar nomes dos assets de poções
 
 - Corrigidos os nomes dos assets enviados para o padrão a-z0-9-hífen exigido pelo validador; blobs originais preservados.
