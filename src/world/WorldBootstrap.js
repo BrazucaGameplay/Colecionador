@@ -91,84 +91,74 @@ export default class WorldBootstrap {
     const chestInteraction = config.interactions?.inventoryChest;
     if (config.id === 'island-07' && chestInteraction) {
       const chest = scene.worldObjects.find(object => object.getData?.('worldObjectId') === chestInteraction.id);
-      if (chest) {
-        scene.islandChestLabel = scene.add.container(chest.x, chest.y - chest.displayHeight - 34).setDepth(chest.depth + 2);
-        const title = scene.add.text(0, 0, 'BAÚ', {
+      if (chest) createInteractionLabel(scene, chest, 'islandChestLabel', {
+        title: 'BAÚ', action: 'TOQUE PARA ABRIR', offsetY: 34, actionY: 38,
+        titleStyle: {
           fontFamily: 'Almendra, Georgia, serif', fontSize: '24px', fontStyle: 'bold',
           color: '#ffe8a6', stroke: '#281307', strokeThickness: 6,
           backgroundColor: 'rgba(20, 12, 28, 0.88)', padding: { x: 12, y: 7 }, align: 'center'
-        }).setOrigin(0.5);
-        const action = scene.add.text(0, 38, 'TOQUE PARA ABRIR', {
+        },
+        actionStyle: {
           fontFamily: 'Cormorant Garamond, Georgia, serif', fontSize: '17px', fontStyle: 'bold',
           color: '#ffffff', stroke: '#21150d', strokeThickness: 5,
           backgroundColor: 'rgba(38, 24, 12, 0.9)', padding: { x: 10, y: 5 }, align: 'center'
-        }).setOrigin(0.5);
-        const glow = scene.add.circle(0, -43, 22, 0xf4c76a, 0.16).setStrokeStyle(3, 0xffe0a0, 0.9);
-        scene.islandChestLabel.add([glow, title, action]);
-        scene.tweens.add({ targets: glow, alpha: { from: 0.48, to: 1 }, scale: { from: 0.86, to: 1.16 },
-          duration: 900, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
-      }
+        },
+        glow: { y: -43, radius: 22, fill: 0xf4c76a, alpha: 0.16, strokeWidth: 3, strokeColor: 0xffe0a0, strokeAlpha: 0.9,
+          tweenAlpha: { from: 0.48, to: 1 }, tweenScale: { from: 0.86, to: 1.16 } }
+      });
     }
 
     const houseInteraction = config.interactions?.house;
     if (config.id === 'island-07' && houseInteraction) {
       const house = scene.worldObjects.find(object => object.getData?.('worldObjectId') === houseInteraction.id);
-      if (house) {
-        scene.islandHouseLabel = scene.add.container(house.x, house.y - house.displayHeight - 48).setDepth(house.depth + 2);
-        const title = scene.add.text(0, 0, 'CASA', {
+      if (house) createInteractionLabel(scene, house, 'islandHouseLabel', {
+        title: 'CASA', action: 'TOQUE PARA ENTRAR', offsetY: 48, actionY: 52,
+        titleStyle: {
           fontFamily: 'Almendra, Georgia, serif', fontSize: '34px', fontStyle: 'bold',
           color: '#ffe8a6', stroke: '#281307', strokeThickness: 7,
           backgroundColor: 'rgba(20, 12, 28, 0.9)', padding: { x: 17, y: 9 }, align: 'center'
-        }).setOrigin(0.5);
-        const action = scene.add.text(0, 52, 'TOQUE PARA ENTRAR', {
+        },
+        actionStyle: {
           fontFamily: 'Cormorant Garamond, Georgia, serif', fontSize: '23px', fontStyle: 'bold',
           color: '#ffffff', stroke: '#21150d', strokeThickness: 6,
           backgroundColor: 'rgba(38, 24, 12, 0.92)', padding: { x: 15, y: 8 }, align: 'center'
-        }).setOrigin(0.5);
-        const glow = scene.add.circle(0, -62, 30, 0xf4c76a, 0.2).setStrokeStyle(4, 0xffe0a0, 0.95);
-        scene.islandHouseLabel.add([glow, title, action]);
-        scene.tweens.add({ targets: glow, alpha: { from: 0.5, to: 1 }, scale: { from: 0.86, to: 1.18 },
-          duration: 900, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
-      }
+        },
+        glow: { y: -62, radius: 30, fill: 0xf4c76a, alpha: 0.2, strokeWidth: 4, strokeColor: 0xffe0a0, strokeAlpha: 0.95,
+          tweenAlpha: { from: 0.5, to: 1 }, tweenScale: { from: 0.86, to: 1.18 } }
+      });
     }
 
     const cageInteraction = config.interactions?.cage;
     if (config.id === 'island-07' && cageInteraction) {
       const cage = scene.worldObjects.find(object => object.getData?.('worldObjectId') === cageInteraction.id);
-      if (cage) {
-        scene.islandCageLabel = scene.add.container(cage.x, cage.y - cage.displayHeight - 42).setDepth(cage.depth + 2);
-        const title = scene.add.text(0, 0, 'JAULA', { fontFamily: 'Almendra, Georgia, serif', fontSize: '32px', fontStyle: 'bold', color: '#ffe8a6', stroke: '#281307', strokeThickness: 7, backgroundColor: 'rgba(20, 12, 28, 0.9)', padding: { x: 16, y: 8 }, align: 'center' }).setOrigin(0.5);
-        const action = scene.add.text(0, 48, 'TOQUE PARA ENTRAR', { fontFamily: 'Cormorant Garamond, Georgia, serif', fontSize: '21px', fontStyle: 'bold', color: '#ffffff', stroke: '#21150d', strokeThickness: 6, backgroundColor: 'rgba(38, 24, 12, 0.92)', padding: { x: 14, y: 7 }, align: 'center' }).setOrigin(0.5);
-        const glow = scene.add.circle(0, -58, 28, 0xf4c76a, 0.2).setStrokeStyle(4, 0xffe0a0, 0.95);
-        scene.islandCageLabel.add([glow, title, action]);
-        scene.tweens.add({ targets: glow, alpha: { from: 0.5, to: 1 }, scale: { from: 0.86, to: 1.18 }, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
-      }
+      if (cage) createInteractionLabel(scene, cage, 'islandCageLabel', {
+        title: 'JAULA', action: 'TOQUE PARA ENTRAR', offsetY: 42, actionY: 48,
+        titleStyle: STANDARD_INTERACTION_TITLE_STYLE,
+        actionStyle: STANDARD_ENTER_ACTION_STYLE,
+        glow: STANDARD_INTERACTION_GLOW
+      });
     }
 
     const bestiaryInteraction = config.interactions?.bestiary;
     if (config.id === 'island-07' && bestiaryInteraction) {
       const bestiary = scene.worldObjects.find(object => object.getData?.('worldObjectId') === bestiaryInteraction.id);
-      if (bestiary) {
-        scene.islandBestiaryLabel = scene.add.container(bestiary.x, bestiary.y - bestiary.displayHeight - 42).setDepth(bestiary.depth + 2);
-        const title = scene.add.text(0, 0, 'BESTIÁRIO', { fontFamily: 'Almendra, Georgia, serif', fontSize: '32px', fontStyle: 'bold', color: '#ffe8a6', stroke: '#281307', strokeThickness: 7, backgroundColor: 'rgba(20, 12, 28, 0.9)', padding: { x: 16, y: 8 }, align: 'center' }).setOrigin(0.5);
-        const action = scene.add.text(0, 48, 'TOQUE PARA ENTRAR', { fontFamily: 'Cormorant Garamond, Georgia, serif', fontSize: '21px', fontStyle: 'bold', color: '#ffffff', stroke: '#21150d', strokeThickness: 6, backgroundColor: 'rgba(38, 24, 12, 0.92)', padding: { x: 14, y: 7 }, align: 'center' }).setOrigin(0.5);
-        const glow = scene.add.circle(0, -58, 28, 0xf4c76a, 0.2).setStrokeStyle(4, 0xffe0a0, 0.95);
-        scene.islandBestiaryLabel.add([glow, title, action]);
-        scene.tweens.add({ targets: glow, alpha: { from: 0.5, to: 1 }, scale: { from: 0.86, to: 1.18 }, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
-      }
+      if (bestiary) createInteractionLabel(scene, bestiary, 'islandBestiaryLabel', {
+        title: 'BESTIÁRIO', action: 'TOQUE PARA ENTRAR', offsetY: 42, actionY: 48,
+        titleStyle: STANDARD_INTERACTION_TITLE_STYLE,
+        actionStyle: STANDARD_ENTER_ACTION_STYLE,
+        glow: STANDARD_INTERACTION_GLOW
+      });
     }
 
     const shopInteraction = config.interactions?.shop;
     if (config.id === 'island-07' && shopInteraction) {
       const shop = scene.worldObjects.find(object => object.getData?.('worldObjectId') === shopInteraction.id);
-      if (shop) {
-        scene.islandShopLabel = scene.add.container(shop.x, shop.y - shop.displayHeight - 42).setDepth(shop.depth + 2);
-        const title = scene.add.text(0, 0, 'LOJA', { fontFamily: 'Almendra, Georgia, serif', fontSize: '32px', fontStyle: 'bold', color: '#ffe8a6', stroke: '#281307', strokeThickness: 7, backgroundColor: 'rgba(20, 12, 28, 0.9)', padding: { x: 16, y: 8 }, align: 'center' }).setOrigin(0.5);
-        const action = scene.add.text(0, 48, 'TOQUE PARA ABRIR', { fontFamily: 'Cormorant Garamond, Georgia, serif', fontSize: '21px', fontStyle: 'bold', color: '#ffffff', stroke: '#21150d', strokeThickness: 6, backgroundColor: 'rgba(38, 24, 12, 0.92)', padding: { x: 14, y: 7 }, align: 'center' }).setOrigin(0.5);
-        const glow = scene.add.circle(0, -58, 28, 0xf4c76a, 0.2).setStrokeStyle(4, 0xffe0a0, 0.95);
-        scene.islandShopLabel.add([glow, title, action]);
-        scene.tweens.add({ targets: glow, alpha: { from: 0.5, to: 1 }, scale: { from: 0.86, to: 1.18 }, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
-      }
+      if (shop) createInteractionLabel(scene, shop, 'islandShopLabel', {
+        title: 'LOJA', action: 'TOQUE PARA ABRIR', offsetY: 42, actionY: 48,
+        titleStyle: STANDARD_INTERACTION_TITLE_STYLE,
+        actionStyle: STANDARD_OPEN_ACTION_STYLE,
+        glow: STANDARD_INTERACTION_GLOW
+      });
     }
 
     // A navegabilidade por raio é armazenada sob demanda pelo próprio WorldNavigation.
@@ -282,6 +272,44 @@ async function createIslandWalkableMask(scene, config) {
       scene.navigation.setAlphaMask(context.getImageData(0, 0, maskWidth, maskHeight).data, maskWidth, maskHeight, threshold);
     } finally { canvas.width = 0; canvas.height = 0; }
   }
+
+const STANDARD_INTERACTION_TITLE_STYLE = Object.freeze({
+  fontFamily: 'Almendra, Georgia, serif', fontSize: '32px', fontStyle: 'bold',
+  color: '#ffe8a6', stroke: '#281307', strokeThickness: 7,
+  backgroundColor: 'rgba(20, 12, 28, 0.9)', padding: { x: 16, y: 8 }, align: 'center'
+});
+const STANDARD_ENTER_ACTION_STYLE = Object.freeze({
+  fontFamily: 'Cormorant Garamond, Georgia, serif', fontSize: '21px', fontStyle: 'bold',
+  color: '#ffffff', stroke: '#21150d', strokeThickness: 6,
+  backgroundColor: 'rgba(38, 24, 12, 0.92)', padding: { x: 14, y: 7 }, align: 'center'
+});
+const STANDARD_OPEN_ACTION_STYLE = STANDARD_ENTER_ACTION_STYLE;
+const STANDARD_INTERACTION_GLOW = Object.freeze({
+  y: -58, radius: 28, fill: 0xf4c76a, alpha: 0.2, strokeWidth: 4, strokeColor: 0xffe0a0, strokeAlpha: 0.95,
+  tweenAlpha: { from: 0.5, to: 1 }, tweenScale: { from: 0.86, to: 1.18 }
+});
+
+function createInteractionLabel(scene, object, sceneProperty, options) {
+  const label = scene.add.container(object.x, object.y - object.displayHeight - options.offsetY)
+    .setDepth(object.depth + 2);
+  const title = scene.add.text(0, 0, options.title, options.titleStyle).setOrigin(0.5);
+  const action = scene.add.text(0, options.actionY, options.action, options.actionStyle).setOrigin(0.5);
+  const glowOptions = options.glow;
+  const glow = scene.add.circle(0, glowOptions.y, glowOptions.radius, glowOptions.fill, glowOptions.alpha)
+    .setStrokeStyle(glowOptions.strokeWidth, glowOptions.strokeColor, glowOptions.strokeAlpha);
+  label.add([glow, title, action]);
+  scene.tweens.add({
+    targets: glow,
+    alpha: glowOptions.tweenAlpha,
+    scale: glowOptions.tweenScale,
+    duration: 900,
+    yoyo: true,
+    repeat: -1,
+    ease: 'Sine.easeInOut'
+  });
+  scene[sceneProperty] = label;
+  return label;
+}
 
 function updateWorldBounds(scene, viewWidth, viewHeight, config = {}) {
     const shape = config.shape || ISLAND_SHAPE;
