@@ -1,3 +1,8 @@
+## 2.41.191 — corrigir retorno à Base após morte
+
+- O retorno por morte agora descarrega gravações pendentes antes de alterar o destino, evitando perder ou reaplicar estado de save durante o reinício da cena.
+- A transição por morte passa a usar `writeProgress`, persistindo o estado completo com `currentIslandId` na Base e removendo a posição da ilha de origem, alinhada ao fluxo do teletransporte.
+
 ## 2.41.190 — permitir equipar a poção de qualidade
 
 - O Inventário agora oferece os espaços rápidos para qualquer consumível utilizável, incluindo a Poção de Qualidade Máxima.

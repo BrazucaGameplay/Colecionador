@@ -897,10 +897,13 @@ export default class Game extends Phaser.Scene {
       const playerData = this.player.toSaveData();
       playerData.health = this.player.maxHealth;
       playerData.energy = this.player.maxEnergy;
+      // Drena gravações pendentes antes de mudar o destino, como no teletransporte.
+      // Em seguida persiste o estado completo usando o mesmo fluxo de escrita da transição normal.
+      this.flushProgress();
       const islandPositions = { ...(this.saveManager.data?.islandPositions || {}) };
       delete islandPositions[this.activeIslandId];
       islandPositions['island-07'] = { ...getIslandDefinition('island-07').spawn };
-      if (!this.saveManager.save({ player: playerData, currentIslandId: 'island-07', islandPositions })) return false;
+      if (!this.writeProgress({ player: playerData, currentIslandId: 'island-07', islandPositions })) return false;
       this._islandTransitionPending = true;
       this.registry.set('activeIslandId', 'island-07');
       this.showLoadingScreen?.('Retornando à Base...');
