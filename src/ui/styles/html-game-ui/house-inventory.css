@@ -423,6 +423,18 @@
 .html-game-ui__waifu-card-art[data-quality="B"] .html-game-ui__waifu-card-inscription-name { color: #78C7F2; }
 .html-game-ui__waifu-card-art[data-quality="A"] .html-game-ui__waifu-card-inscription-name { color: #C9A0F4; }
 .html-game-ui__waifu-card-art[data-quality="S"] .html-game-ui__waifu-card-inscription-name { color: #F4CF70; }
+.html-game-ui__waifu-card-inscription-level {
+  display: block;
+  max-width: 100%;
+  color: #FFF0D8;
+  font-family: Georgia, serif;
+  font-size: clamp(6px, 2.7cqw, 10px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .02em;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 2px rgba(38,12,8,.95), 0 0 4px rgba(38,12,8,.75);
+}
 
 
 /* Inventário: grade responsiva com uma área fixa e calculada para cada pilha. */

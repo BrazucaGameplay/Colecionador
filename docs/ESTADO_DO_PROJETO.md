@@ -1,3 +1,8 @@
+## 2.41.168 — exibir intimidade na carta
+
+- Cartas de waifu adquiridas exibem coração e nível de intimidade na faixa de inscrição inferior já existente, preservando a área ilustrada e o símbolo de qualidade.
+- O nível acompanha os dados individuais da instância; cartas enciclopédicas não recebem o marcador.
+
 ## 2.41.167 — atualizar o painel de detalhes da Jaula
 
 - Detalhes da carta usam a identidade visual de metal escuro e estrutura da Jaula, sem moldura ornamental antiga.

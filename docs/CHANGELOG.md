@@ -1,3 +1,8 @@
+## 2.41.168 — identificar intimidade diretamente na carta
+
+- Adicionado um marcador compacto de coração e nível na inscrição inferior já integrada à arte da carta, sem cobrir a ilustração nem criar moldura ou placa externa.
+- O marcador acompanha o nível individual da instância nas cartas da coleção, equipadas, na Casa e nos detalhes; o Bestiário continua sem dados de instância.
+
 ## 2.41.167 — renovar os detalhes da carta na Jaula
 
 - Painel aberto ao selecionar uma carta passa a usar o mesmo visual de jaula, sem a moldura vertical antiga.

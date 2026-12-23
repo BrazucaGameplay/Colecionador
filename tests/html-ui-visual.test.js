@@ -204,12 +204,12 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
     assert.equal(equipment.getEquipped()[0].waifuId, 'slime-maiden');
     assert.equal(ui.activePanel.key, 'profile');
     assert.equal(ui.activePanel.page, 2, 'a seleção retorna à terceira página do Perfil');
-    assert.equal(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-card-inscription-level'), null,
-      'nível de intimidade não aparece na inscrição da carta equipada');
+    const equippedIntimacy = findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-card-inscription-level');
+    assert.equal(equippedIntimacy.textContent, '♥ 1', 'nível de intimidade aparece discretamente na inscrição da carta equipada');
     intimacyProgress = { ...intimacyProgress, level: 17, experience: 2 };
     ui.activePanel.refresh();
-    assert.equal(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-card-inscription-level'), null,
-      'atualizações de intimidade não recolocam o nível na inscrição');
+    assert.equal(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-card-inscription-level').textContent, '♥ 17',
+      'o nível exibido acompanha as atualizações de intimidade');
     assert.ok(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-equip-card-image'));
     assert.ok(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-card-quality-symbol'));
     assert.equal(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-card-frame'), null);
@@ -289,7 +289,7 @@ test('painel Jaula exibe apenas cartas adquiridas sem nomes ou retângulos exter
     assert.ok(findByClass(panel.cardGallery.gallery, 'html-game-ui__waifu-card-quality-symbol'), 'selo da qualidade D é aplicado');
     const tile = findByClass(panel.cardGallery.gallery, 'html-game-ui__card-tile');
     assert.equal(findByClass(tile, 'html-game-ui__waifu-card-inscription-name').textContent, 'Plebeia Slime');
-    assert.equal(findByClass(tile, 'html-game-ui__waifu-card-inscription-level'), null, 'nível de intimidade não aparece na inscrição');
+    assert.equal(findByClass(tile, 'html-game-ui__waifu-card-inscription-level').textContent, '♥ 1', 'nível de intimidade aparece na faixa inferior da carta');
     assert.equal(findByClass(tile, 'html-game-ui__waifu-card-inscription-rarity'), null, 'raridade não aparece na inscrição');
     assert.equal(tile.getAttribute('aria-label'), 'Carta de Slime', 'o nome sem prefixo continua acessível por leitor de tela');
     assert.equal(findByClass(panel.cardGallery.gallery, 'html-game-ui__card-empty'), null);

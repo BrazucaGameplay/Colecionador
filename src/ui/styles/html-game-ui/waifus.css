@@ -488,7 +488,7 @@
 @media (max-height: 700px) {
   .html-game-ui__waifu-equip-details { inset-block: 19% 13%; }
 }
-/* Cartas waifu: a arte já inclui a moldura fixa; apenas o símbolo de qualidade é sobreposto. */
+/* Cartas waifu: moldura incorporada; qualidade no canto e intimidade na inscrição inferior. */
 .html-game-ui__waifu-card-art {
   position: relative; isolation: isolate; display: block; flex: 0 0 auto;
   width: 100%; height: auto; min-width: 0; min-height: 0;
