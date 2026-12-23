@@ -191,46 +191,29 @@
 }
 
 
-/* Sacrifício: fogo negro procedural cobre a carta antes de removê-la. */
-.html-game-ui__demon-altar-gallery .html-game-ui__card-tile.is-burning{
-  position:relative;
-  z-index:4;
-  pointer-events:none;
-}
-.html-game-ui__demon-altar-gallery .html-game-ui__card-tile.is-burning .html-game-ui__waifu-card-art{
-  isolation:isolate;
-}
+/* Sacrifício: labaredas negras orgânicas sobem e cobrem a carta. */
+.html-game-ui__demon-altar-gallery .html-game-ui__card-tile.is-burning{position:relative;z-index:12;pointer-events:none}
 .html-game-ui__demon-altar-gallery .altar-flame-overlay{
-  position:absolute;
-  z-index:8;
-  inset:-4% -5%;
-  display:block;
-  width:110%;
-  height:108%;
-  overflow:visible;
-  pointer-events:none;
-  opacity:0;
-  transform:translateY(18%) scaleY(.78);
-  transform-origin:50% 100%;
-  clip-path:inset(100% 0 0 0);
-  animation:altar-flame-cover 1180ms cubic-bezier(.18,.72,.25,1) both;
+  position:absolute;z-index:14;top:-34%;left:-12%;width:124%;height:142%;
+  display:block;overflow:visible;pointer-events:none;opacity:0;
+  transform:translate3d(0,30%,0) scaleY(.82);transform-origin:50% 100%;
+  animation:altar-flame-lift 1280ms cubic-bezier(.18,.7,.24,1) both;
 }
-.html-game-ui__demon-altar-gallery .altar-flame-overlay__smoke{
-  fill:#030207;
-  opacity:.96;
-  filter:blur(3px);
+.html-game-ui__demon-altar-gallery .altar-flame-overlay__body{
+  transform-box:fill-box;transform-origin:50% 100%;
+  animation:altar-flame-sway 210ms ease-in-out infinite alternate;
 }
-.html-game-ui__demon-altar-gallery .altar-flame-overlay__core{
-  fill:#170c20;
-  opacity:.92;
+.html-game-ui__demon-altar-gallery .altar-flame-overlay__smoke{fill:#030207;opacity:.96;filter:blur(2.4px)}
+.html-game-ui__demon-altar-gallery .altar-flame-overlay__core{opacity:.98}
+.html-game-ui__demon-altar-gallery .altar-flame-overlay__tongue{fill:#100817;opacity:.98}
+.html-game-ui__demon-altar-gallery .html-game-ui__card-tile.is-consumed .html-game-ui__waifu-card-art{visibility:hidden}
+@keyframes altar-flame-lift{
+  0%{opacity:.12;transform:translate3d(0,30%,0) scaleY(.82)}
+  16%{opacity:.9}
+  54%{opacity:1;transform:translate3d(0,2%,0) scaleY(1.04)}
+  100%{opacity:1;transform:translate3d(0,-5%,0) scaleY(1.12)}
 }
-.html-game-ui__demon-altar-gallery .html-game-ui__card-tile.is-consumed .html-game-ui__waifu-card-art{
-  visibility:hidden;
-}
-@keyframes altar-flame-cover{
-  0%{opacity:.2;transform:translateY(18%) scaleY(.78);clip-path:inset(82% 0 0 0)}
-  24%{opacity:1;transform:translateY(8%) scaleY(.92);clip-path:inset(48% 0 0 0)}
-  56%{opacity:1;transform:translateY(0) scaleY(1.08);clip-path:inset(12% 0 0 0)}
-  82%{opacity:1;transform:translateY(-2%) scaleY(1.12);clip-path:inset(0)}
-  100%{opacity:1;transform:translateY(-3%) scaleY(1.14);clip-path:inset(0)}
+@keyframes altar-flame-sway{
+  0%{transform:translateX(-1.8%) scaleX(.96) skewX(-1.5deg)}
+  100%{transform:translateX(1.8%) scaleX(1.04) skewX(1.5deg)}
 }

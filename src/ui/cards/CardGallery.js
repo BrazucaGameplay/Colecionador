@@ -284,14 +284,14 @@ export default class CardGallery {
       });
       const turbulence = makeSvgNode('feTurbulence', {
         type: 'fractalNoise',
-        baseFrequency: '.018 .046',
+        baseFrequency: '.022 .062',
         numOctaves: '3',
         seed: '9',
         result: 'flameNoise'
       });
       turbulence.append(makeSvgNode('animate', {
         attributeName: 'baseFrequency',
-        values: '.014 .035;.028 .072;.017 .052',
+        values: '.018 .048;.032 .078;.016 .056',
         dur: '.24s',
         repeatCount: 'indefinite'
       }));
@@ -300,7 +300,7 @@ export default class CardGallery {
         makeSvgNode('feDisplacementMap', {
           in: 'SourceGraphic',
           in2: 'flameNoise',
-          scale: '29',
+          scale: '24',
           xChannelSelector: 'R',
           yChannelSelector: 'G'
         })
@@ -321,16 +321,28 @@ export default class CardGallery {
       body.append(
         makeSvgNode('path', {
           class: 'altar-flame-overlay__smoke',
-          d: 'M0 150 C4 128 0 112 12 94 C17 85 16 70 24 57 C27 75 33 84 35 100 C38 76 34 57 45 34 C48 53 54 67 55 87 C62 65 64 43 75 22 C76 49 84 65 83 88 C91 77 94 61 100 54 L100 150 Z'
+          d: 'M0 150 C5 133 2 119 10 105 C15 96 14 80 22 65 C25 83 29 94 32 108 C34 85 31 64 42 42 C46 62 49 78 52 96 C57 73 58 51 69 29 C73 52 75 73 77 91 C83 75 88 65 96 57 C94 82 97 103 100 150 Z'
         }),
         makeSvgNode('path', {
           class: 'altar-flame-overlay__core',
-          d: 'M0 150 C8 128 12 113 18 98 C20 116 26 127 30 139 C34 113 40 93 47 74 C50 100 56 117 59 135 C66 110 70 91 78 78 C80 105 89 126 100 150 Z'
+          fill: 'url(#' + gradientId + ')',
+          d: 'M0 150 C8 133 14 117 20 103 C23 120 27 131 31 142 C37 116 40 97 49 77 C52 101 56 119 60 139 C68 113 72 96 81 83 C84 108 91 129 100 150 Z'
         }),
         makeSvgNode('path', {
-          fill: '#020106',
-          opacity: '.92',
-          d: 'M0 150 C8 133 8 112 16 103 C19 120 23 129 27 139 C33 111 35 88 44 71 C47 96 52 117 55 133 C63 108 68 88 76 70 C80 96 86 119 100 150 Z'
+          class: 'altar-flame-overlay__tongue',
+          d: 'M4 150 C13 128 12 109 20 94 C23 115 27 126 31 140 C36 116 37 91 47 66 C51 91 55 115 58 137 C65 113 69 91 78 72 C82 101 88 127 98 150 Z'
+        })
+      );
+      body.append(
+        makeSvgNode('path', {
+          class: 'altar-flame-overlay__tongue',
+          opacity: '.82',
+          d: 'M12 150 C18 132 17 116 27 101 C27 119 31 130 35 141 C40 117 41 99 48 87 C50 110 54 128 58 150 Z'
+        }),
+        makeSvgNode('path', {
+          class: 'altar-flame-overlay__tongue',
+          opacity: '.76',
+          d: 'M57 150 C65 131 64 113 72 96 C75 116 80 132 86 145 C88 124 88 108 96 94 L100 150 Z'
         })
       );
       svg.append(body);
@@ -358,17 +370,17 @@ export default class CardGallery {
         resolve(true);
       };
       const onAnimationEnd = event => {
-        if (event.target === overlay && event.animationName === 'altar-flame-cover') finish();
+        if (event.target === overlay && event.animationName === 'altar-flame-lift') finish();
       };
       const onAnimationCancel = event => {
-        if (event.target === overlay && event.animationName === 'altar-flame-cover') finish();
+        if (event.target === overlay && event.animationName === 'altar-flame-lift') finish();
       };
       const cancel = () => finish();
       this.pendingBurnResolvers.add(cancel);
       overlay.addEventListener('animationend', onAnimationEnd);
       overlay.addEventListener('animationcancel', onAnimationCancel);
       tile.classList.add('is-burning');
-      art.append(overlay);
+      tile.append(overlay);
       void overlay.getBoundingClientRect();
       timeout = globalThis.setTimeout(finish, 1800);
     })));

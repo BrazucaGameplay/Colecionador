@@ -1,3 +1,9 @@
+## 2.41.158 — aprimorar a chama do Altar Demoníaco
+
+- A chama negra não usa mais recorte progressivo: surge abaixo da carta e sobe com as pontas visíveis desde o início.
+- Overlay posicionado acima do tile, fora do contêiner interno da arte, evitando corte durante a subida.
+- Silhueta refinada com camadas de labaredas, ruído fractal e oscilação lateral.
+
 ## 2.41.157 — fogo negro procedural no Altar Demoníaco
 
 - Substituída a camada geométrica por labaredas SVG com ruído fractal animado e deslocamento orgânico; o fogo negro sobe e cobre a carta em aproximadamente 1,2 segundo.

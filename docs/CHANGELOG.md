@@ -1,3 +1,9 @@
+## 2.41.158 — aprimorar a subida das labaredas negras
+
+- Removido o recorte horizontal que escondia a parte superior da chama no início; o fogo agora sobe com a silhueta completa, partindo de baixo da carta.
+- O overlay foi posicionado no tile para não ser cortado pelos limites internos da arte.
+- Refinadas as silhuetas com línguas sobrepostas, turbulência fractal mais detalhada e oscilação lateral rápida.
+
 ## 2.41.157 — substituir a sobreposição geométrica por fogo negro procedural
 
 - O sacrifício usa um SVG com turbulência fractal animada e deslocamento de textura para deformar organicamente as labaredas negras, com núcleo violeta escuro e fumaça.
