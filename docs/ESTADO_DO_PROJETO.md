@@ -1,3 +1,9 @@
+## 2.41.206 — aplicar nuvens atrás do canvas
+
+- A textura de nuvens passa a ser o fundo CSS da página e do container do jogo, visível através do canvas transparente.
+- Removida a camada de nuvens do mundo Phaser; o oceano mantém sua textura original e continua sendo desenhado acima do fundo CSS.
+- A validação de assets confere a existência e as dimensões 512 × 512 da textura de fundo.
+
 ## 2.41.205 — aplicar textura real de nuvens ao fundo
 
 - Integrada a textura `textura_nuvens_seamless_512.webp` como camada repetida de fundo no Phaser, acima do oceano e abaixo do terreno da ilha.

@@ -6,6 +6,13 @@ import { getIslandCatalog, getIslandDefinition } from '../src/world/islands/Isla
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const publicRoot = resolve(projectRoot, 'public');
 
+const WORLD_BACKGROUND_TEXTURE = 'assets/world/terrain/textura_nuvens_seamless_512.webp';
+const worldBackgroundPath = await requireAsset({ path: WORLD_BACKGROUND_TEXTURE }, 'world', 'fundo de nuvens');
+const worldBackgroundInfo = readWebpInfo(await readFile(worldBackgroundPath), 'public/' + WORLD_BACKGROUND_TEXTURE);
+if (worldBackgroundInfo.width !== 512 || worldBackgroundInfo.height !== 512) {
+  throw new Error('A textura de fundo de nuvens deve medir 512 × 512: ' + WORLD_BACKGROUND_TEXTURE);
+}
+
 const ISLAND_TELEPORT_ICONS = Object.freeze({
   'island-07': 'assets/ui/ícones_planetas/base-624x156.webp',
   'island-01': 'assets/ui/ícones_planetas/floresta-dos-novatos-624x156.webp',

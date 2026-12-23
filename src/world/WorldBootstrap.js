@@ -28,7 +28,6 @@ export default class WorldBootstrap {
 
     onProgress?.(0.71, 'Montando o terreno da ilha...');
     createOceanBackground(scene, config);
-    createCloudBackground(scene);
     createGround(scene, config);
     scene.islandPortal = createIslandPortal(scene, config);
     onProgress?.(0.76, 'Preparando áreas caminháveis...');
@@ -221,8 +220,6 @@ export default class WorldBootstrap {
     scene.groundObjects = [];
     scene.groundObject = null;
     scene.terrain = null;
-    scene.cloudBackground?.destroy();
-    scene.cloudBackground = null;
     scene.oceanBackground?.destroy();
     scene.oceanBackground = null;
     scene.worldObjectManager = null;
@@ -285,8 +282,9 @@ function updateOceanBounds(scene, viewWidth, viewHeight, config = {}) {
 
     // O oceano é uma camada de tela, não um retângulo finito preso à ilha.
     // O tamanho cobre o viewport inteiro no menor zoom permitido pela câmera.
-    for (const background of [scene.oceanBackground, scene.cloudBackground]) {
-      background?.setPosition(viewWidth / 2, viewHeight / 2)
+    if (scene.oceanBackground) {
+      scene.oceanBackground
+        .setPosition(viewWidth / 2, viewHeight / 2)
         .setSize(viewWidth / OCEAN_BACKGROUND_MIN_ZOOM, viewHeight / OCEAN_BACKGROUND_MIN_ZOOM);
     }
   }
@@ -309,19 +307,4 @@ function createOceanBackground(scene, config = {}) {
     scene.oceanBackground.setTilePosition(0, 0);
   }
 
-function createCloudBackground(scene) {
-    const texture = scene.textures.get('clouds-pattern');
-    if (!texture?.getSourceImage?.()) {
-      throw new Error('A textura de nuvens não foi carregada.');
-    }
-
-    scene.cloudBackground = scene.add.tileSprite(
-      scene.scale.width / 2,
-      scene.scale.height / 2,
-      scene.scale.width / OCEAN_BACKGROUND_MIN_ZOOM,
-      scene.scale.height / OCEAN_BACKGROUND_MIN_ZOOM,
-      'clouds-pattern'
-    ).setOrigin(0.5).setScrollFactor(0).setDepth(-1100);
-    scene.cloudBackground.setTilePosition(0, 0);
-  }
 
