@@ -1,187 +1,85 @@
 import { getWaifuDefinition } from '../../data/waifus/catalog.js';
 import { createWaifuCardArt } from '../../rendering/cards/WaifuCardLayers.js';
-import CardGallery from '../cards/CardGallery.js';
 import { createElement as element, getAssetUrl } from '../dom.js';
 
-const REQUIRED_CARDS = 20;
+const HECATHRIA_PRICE = 1000;
 
 export default class StatueExchangePanel {
   constructor(game, host) {
     this.game = game;
     this.host = host;
     this.pending = false;
-    this.jailSelectedIds = new Set();
-
     const definition = getWaifuDefinition('hecathria');
     if (!definition) throw new Error('Hécathria não está cadastrada no catálogo de waifus.');
 
-    this.root = element('div', 'html-game-ui__statue-exchange');
-    this.mainView = element('div', 'html-game-ui__statue-exchange-main');
-    this.title = element('h2', 'html-game-ui__statue-exchange-title', 'QUEBRE O SELO DA ESTÁTUA');
-    this.reward = element('div', 'html-game-ui__statue-exchange-reward');
+    this.root = element('section', 'html-game-ui__statue-exchange');
+    this.header = element('header', 'html-game-ui__statue-exchange-header');
+    this.title = element('h2', 'html-game-ui__statue-exchange-title', 'ESTÁTUA DE HÉCATHRIA');
+    this.subtitle = element('p', 'html-game-ui__statue-exchange-subtitle', 'AQUISIÇÃO DA CARTA');
+    this.header.append(this.title, this.subtitle);
+    this.cardStage = element('div', 'html-game-ui__statue-exchange-card-stage');
     this.rewardCard = createWaifuCardArt({
       card: { ...definition, rarityLabel: 'Lendário' },
       alt: 'Carta de Hécathria',
       presentation: 'encyclopedia'
     });
-    this.reward.append(this.rewardCard.node);
+    this.cardStage.append(this.rewardCard.node);
 
-    this.description = element('p', 'html-game-ui__statue-exchange-description',
-      'Entregue 20 cartas da coleção e liberte a guardiã.');
-    this.progress = element('p', 'html-game-ui__statue-exchange-progress');
+    this.offer = element('div', 'html-game-ui__statue-exchange-offer');
+    this.priceLabel = element('div', 'html-game-ui__statue-exchange-price-label', 'PREÇO');
+    this.price = element('div', 'html-game-ui__statue-exchange-price');
+    this.coinIcon = element('img', 'html-game-ui__statue-exchange-coin');
+    this.coinIcon.src = getAssetUrl('assets/items/moeda-demoniaca.webp');
+    this.coinIcon.alt = '';
+    this.coinIcon.draggable = false;
+    this.priceAmount = element('strong', 'html-game-ui__statue-exchange-price-amount', '1.000');
+    this.price.append(this.coinIcon, this.priceAmount);
+    this.balance = element('p', 'html-game-ui__statue-exchange-balance');
+    this.status = element('p', 'html-game-ui__statue-exchange-status');
+    this.offer.append(this.priceLabel, this.price, this.balance, this.status);
 
-    this.addButton = element('button', 'html-game-ui__statue-exchange-button', 'ADICIONAR CARTAS');
-    this.addButton.type = 'button';
-    this.addButton.addEventListener('click', event => {
+    this.purchaseButton = element('button', 'html-game-ui__statue-exchange-purchase', 'ADQUIRIR HÉCATHRIA');
+    this.purchaseButton.type = 'button';
+    this.purchaseButton.addEventListener('click', event => {
       event.preventDefault();
       event.stopPropagation();
-      if (this.pending || this.addButton.disabled) return;
-      this.openJail();
+      this.purchase();
     });
-
-
-    this.mainView.append(this.title, this.reward, this.description,
-      this.progress, this.addButton);
-
-    this.jailView = element('section', 'html-game-ui__statue-exchange-jail');
-    this.jailView.hidden = true;
-    this.galleryHost = element('div', 'html-game-ui__statue-exchange-gallery');
-    this.jailActions = element('div', 'html-game-ui__statue-exchange-jail-actions');
-    this.confirmJailButton = element('button', 'html-game-ui__button html-game-ui__statue-exchange-action is-primary');
-    this.confirmJailButton.type = 'button';
-    this.confirmJailButton.setAttribute('aria-label', 'Confirmar oferenda');
-    const confirmArt = element('img');
-    confirmArt.src = getAssetUrl('assets/ui/buttons/botao_sem_ornamento_central_400x100.webp');
-    confirmArt.alt = '';
-    confirmArt.draggable = false;
-    this.confirmJailButton.append(confirmArt);
-    this.confirmLabel = element('span', 'html-game-ui__statue-exchange-confirm-label', 'CONFIRMAR · 0');
-    this.confirmJailButton.append(this.confirmLabel);
-    this.confirmJailButton.addEventListener('click', event => {
-      event.preventDefault();
-      event.stopPropagation();
-      this.confirmOffering();
-    });
-    this.jailActions.append(this.confirmJailButton);
-    this.jailView.append(this.galleryHost, this.jailActions);
-
-    this.root.append(this.mainView, this.jailView);
+    this.root.append(this.header, this.cardStage, this.offer, this.purchaseButton);
     this.host.append(this.root);
     this.refresh();
   }
 
-
-  getCollectionEntries() {
-    const collection = this.game?.waifuHouse?.getAvailableCards?.() ||
-      (Array.isArray(this.game?.waifuCollection) ? this.game.waifuCollection : []);
-    const stacks = new Map();
-    for (const acquisition of collection) {
-      if (!acquisition?.instanceId || !acquisition?.waifuId) continue;
-      const definition = getWaifuDefinition(acquisition.waifuId);
-      if (!definition?.cardAsset) continue;
-      const intimacyLevel = this.game?.waifuIntimacy?.getProgress(acquisition.instanceId)?.level || 1;
-      const quality = acquisition.quality || 'D';
-      const key = JSON.stringify([acquisition.waifuId, quality, intimacyLevel]);
-      const stack = stacks.get(key) || {
-        ...definition,
-        id: key,
-        instanceIds: [],
-        category: 'waifu',
-        quantity: 0,
-        quality,
-        intimacyLevel,
-        name: definition.name
-      };
-      stack.instanceIds.push(acquisition.instanceId);
-      stack.quantity += 1;
-      stacks.set(key, stack);
-    }
-    return [...stacks.values()];
-  }
-
-  openJail() {
-    const state = this.game?.getStatueExchangeState?.();
-    if (!state) return;
-    this.jailSelectedIds.clear();
-    this.jailView.hidden = false;
-    this.mainView.hidden = true;
-    this.gallery?.destroy();
-    this.gallery = new CardGallery(this.galleryHost, {
-      entries: this.getCollectionEntries(),
-      category: 'waifus',
-      layout: { minColumnWidth: 68, maxColumns: 3, gap: 10 },
-      waifuPresentation: 'collection',
-      selectionMode: true,
-      selectionLimit: state.remainingCards,
-      onSelectionChange: ids => {
-        this.jailSelectedIds = new Set(ids);
-        this.refreshJailCount();
-      }
-    });
-    this.refreshJailCount();
-  }
-
-  refreshJailCount() {
-    const state = this.game?.getStatueExchangeState?.() || { remainingCards: 0 };
-    this.confirmLabel.textContent = 'CONFIRMAR · ' + this.jailSelectedIds.size;
-    this.confirmJailButton.setAttribute('aria-label', 'Confirmar oferenda de ' + this.jailSelectedIds.size + ' cartas');
-    this.confirmJailButton.disabled = this.pending || this.jailSelectedIds.size < 1;
-  }
-
-  closeJail() {
-    this.gallery?.destroy();
-    this.gallery = null;
-    this.galleryHost.replaceChildren();
-    this.jailSelectedIds.clear();
-    this.jailView.hidden = true;
-    this.mainView.hidden = false;
-    this.refresh();
-  }
-
-  confirmOffering() {
-    if (this.pending || this.jailSelectedIds.size < 1 || this.confirmJailButton.disabled) return;
+  purchase() {
+    if (this.pending || this.purchaseButton.disabled) return;
     this.pending = true;
-    this.refreshJailCount();
-    const result = this.game?.offerCardsToStatue?.([...this.jailSelectedIds]);
-    this.pending = false;
-    if (result?.changed) {
-      this.jailSelectedIds.clear();
-      this.closeJail();
-      if (result.rewarded && result.acquisition) {
-        this.description.textContent = 'Hécathria foi adicionada à coleção.';
-      } else {
-        this.description.textContent = 'Oferenda registrada. Continue até completar 20 cartas.';
-      }
-    } else if (result?.reason === 'save-failed') {
-      this.description.textContent = 'Não foi possível salvar. Nenhuma carta foi consumida.';
-    } else if (result?.reason === 'invalid-selection') {
-      this.description.textContent = 'A seleção mudou. Escolha as cartas novamente.';
-    } else {
-      this.description.textContent = 'A oferenda não está disponível no momento.';
-    }
-    this.pending = false;
     this.refresh();
-    if (!this.jailView.hidden) this.refreshJailCount();
+    const result = this.game?.purchaseHecathriaFromStatue?.();
+    this.pending = false;
+    if (result?.changed) this.status.textContent = 'CARTA ADQUIRIDA';
+    else if (result?.reason === 'insufficient-demon-coins') this.status.textContent = 'MOEDAS DEMONÍACAS INSUFICIENTES';
+    else if (result?.reason === 'save-failed' || result?.reason === 'rollback-failed') this.status.textContent = 'FALHA AO SALVAR · COMPRA NÃO CONFIRMADA';
+    else this.status.textContent = 'COMPRA INDISPONÍVEL';
+    this.refresh();
   }
 
   refresh() {
     if (!this.root) return;
     const state = this.game?.getStatueExchangeState?.() || {
-      requiredCards: REQUIRED_CARDS, offeredCount: 0, remainingCards: REQUIRED_CARDS,
-      availableCards: 0, completed: false
+      price: HECATHRIA_PRICE, balance: 0, pending: false, canPurchase: false
     };
-    this.progress.textContent = 'CARTAS OFERTADAS  ·  ' + state.offeredCount + ' / ' + state.requiredCards;
-    this.addButton.disabled = this.pending || state.remainingCards <= 0 || state.availableCards <= 0;
+    const balance = Number(state.balance || 0);
+    this.balance.textContent = 'SALDO  ·  ' + balance.toLocaleString('pt-BR') + ' MOEDAS DEMONÍACAS';
+    if (balance < state.price) this.status.textContent = 'FALTAM ' + (state.price - balance).toLocaleString('pt-BR') + ' MOEDAS DEMONÍACAS';
+    else if (this.status.textContent.startsWith('FALTAM ')) this.status.textContent = '';
+    this.purchaseButton.disabled = this.pending || state.pending || !state.canPurchase;
   }
 
   destroy() {
-    this.gallery?.destroy();
     this.root?.remove();
-    this.gallery = null;
     this.root = null;
     this.host = null;
     this.game = null;
     this.rewardCard = null;
-    this.jailSelectedIds.clear();
   }
 }

@@ -1,3 +1,9 @@
+## 2.41.180 — vender Hécathria na estátua
+
+- Refatorado o painel da estátua para a estrutura comum de tela cheia, com apresentação própria em tons abissais, carta, preço, saldo e ação de compra.
+- Substituída a oferenda de 20 cartas pela compra direta da carta de Hécathria por 1.000 Moedas Demoníacas.
+- Implementada transação com débito, aquisição, persistência e reversão do saldo em caso de falha de gravação.
+
 ## 2.41.179 — refazer a composição visual do Bestiário
 
 - Substituída a moldura pesada por uma composição escura e compacta, com contorno dourado discreto.

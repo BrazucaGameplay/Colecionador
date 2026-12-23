@@ -1,3 +1,9 @@
+## 2.41.180 — vender Hécathria na estátua da Cordilheira Nefasta
+
+- O painel da estátua usa a estrutura HTML comum de tela cheia, com controles gerenciados pelo PanelFrame e conteúdo modular em StatueExchangePanel.
+- A carta de Hécathria é adquirida por 1.000 Moedas Demoníacas; o saldo é conferido e descontado do inventário persistente.
+- A aquisição mantém a rolagem de qualidade existente e a garantia de qualidade máxima, quando ativa. Falha ao salvar reverte a compra e restaura o saldo.
+
 ## 2.41.179 — refazer a composição visual do Bestiário
 
 - Removida a moldura vertical ornamental anterior e eliminada a dependência dos botões gráficos antigos neste painel.

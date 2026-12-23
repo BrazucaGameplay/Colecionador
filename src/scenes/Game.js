@@ -27,7 +27,6 @@ import ItemInventoryManager from '../systems/items/ItemInventoryManager.js';
 import ConsumableEffectManager from '../systems/items/ConsumableEffectManager.js';
 import { getItemDefinition, getItemEffects, isUsableItem } from '../data/items/catalog.js';
 import AudioManager from '../systems/audio/AudioManager.js';
-import { advanceStatueOffering, normalizeStatueOffering, STATUE_REQUIRED_CARDS } from '../systems/progression/StatueOfferingProgress.js';
 import DemonAltarSystem from '../systems/progression/DemonAltarSystem.js';
 import { rollHecathriaQuality } from '../systems/progression/HecathriaQualityRoll.js';
 
@@ -119,7 +118,6 @@ export default class Game extends Phaser.Scene {
       }
     });
     this.waifuCollection = this.waifuCollectionStore.collection;
-    this.statueOffering = normalizeStatueOffering(this.savedProgress.statueOffering);
     this.waifuHouse = new WaifuHouseManager({
       collection: this.waifuCollection,
       slots: this.savedProgress.waifuHouseSlots,
@@ -583,81 +581,56 @@ export default class Game extends Phaser.Scene {
   }
 
   getStatueExchangeState() {
-    const availableCards = (this.waifuHouse?.getAvailableCards?.() || [])
-      .filter(card => card?.waifuId).length;
-    const { offeredCount } = normalizeStatueOffering(this.statueOffering);
-    return {
-      requiredCards: STATUE_REQUIRED_CARDS,
-      offeredCount,
-      remainingCards: STATUE_REQUIRED_CARDS - offeredCount,
-      availableCards,
-      completed: false,
-      canAdd: this.activeIslandId === 'island-02' && !this._statueExchangePending && availableCards > 0,
-      pending: this._statueExchangePending === true
-    };
+    const price = 1000;
+    const balance = this.itemInventory?.getQuantity('demon-coin') || 0;
+    const available = this.activeIslandId === 'island-02' && this.player?.alive === true;
+    return { price, balance, pending: this._statueExchangePending === true,
+      canPurchase: available && !this._statueExchangePending && balance >= price };
   }
 
-  offerCardsToStatue(selectedInstanceIds) {
+  purchaseHecathriaFromStatue() {
     const state = this.getStatueExchangeState();
     if (this.activeIslandId !== 'island-02' || !this.player?.alive) return { changed: false, reason: 'unavailable' };
     if (this._statueExchangePending) return { changed: false, reason: 'pending' };
-    if (!Array.isArray(this.waifuCollection)) return { changed: false, reason: 'insufficient-cards' };
-    if (!Array.isArray(selectedInstanceIds) || selectedInstanceIds.length < 1
-      || selectedInstanceIds.length > state.remainingCards
-      || new Set(selectedInstanceIds).size !== selectedInstanceIds.length
-      || selectedInstanceIds.some(id => typeof id !== 'string' || !id)) {
-      return { changed: false, reason: 'invalid-selection' };
+    if (!this.itemInventory || !Array.isArray(this.waifuCollection) || !this.saveManager || !this.saveScheduler) {
+      return { changed: false, reason: 'save-unavailable' };
     }
-    const validCards = this.waifuHouse?.getAvailableCards?.().filter(card => card?.waifuId) || [];
-    const cardsById = new Map(validCards.map(card => [card.instanceId, card]));
-    if (cardsById.size !== validCards.length) return { changed: false, reason: 'invalid-selection' };
-    const consumed = selectedInstanceIds.map(id => cardsById.get(id));
-    if (consumed.some(card => !card)) return { changed: false, reason: 'invalid-selection' };
-    if (!this.saveManager || !this.saveScheduler) return { changed: false, reason: 'save-unavailable' };
+    if (state.balance < state.price) return { changed: false, reason: 'insufficient-demon-coins' };
 
     this._statueExchangePending = true;
     const previousCollection = this.waifuCollection.slice();
     const previousHouseSlots = this.waifuHouse?.toSaveData() || Array(12).fill(null);
     const previousEquippedIds = this.waifuEquipment?.toSaveData() || [];
-    const previousOffering = { ...this.statueOffering };
-    const previousGuaranteedCardQualityUntil = this.guaranteedCardQualityUntil;
-    const selected = new Set(selectedInstanceIds);
-    for (let index = this.waifuCollection.length - 1; index >= 0; index -= 1) {
-      if (selected.has(this.waifuCollection[index]?.instanceId)) this.waifuCollection.splice(index, 1);
+    const debit = this.itemInventory.consume('demon-coin', state.price);
+    if (!debit.changed) {
+      this._statueExchangePending = false;
+      return debit;
     }
 
-    const offeringResult = advanceStatueOffering(previousOffering, consumed.length);
-    this.statueOffering = { offeredCount: offeringResult.offeredCount };
-    let acquisition = null;
-    if (offeringResult.rewarded) {
-      acquisition = Object.freeze(this.applyGuaranteedCardQuality({
-        waifuId: 'hecathria',
-        name: 'Hécathria',
-        quality: rollHecathriaQuality(),
-        obtainedAt: Date.now(),
-        sourceInteractionId: 'cordilheira-wizard-statue',
-        instanceId: 'waifu-' + crypto.randomUUID()
-      }));
-      this.waifuCollection.push(acquisition);
-    }
-
+    const acquisition = Object.freeze(this.applyGuaranteedCardQuality({
+      waifuId: 'hecathria', name: 'Hécathria', quality: rollHecathriaQuality(),
+      obtainedAt: Date.now(), sourceInteractionId: 'cordilheira-wizard-statue',
+      instanceId: 'waifu-' + crypto.randomUUID()
+    }));
+    this.waifuCollection.push(acquisition);
     this.waifuHouse?.setCollection(this.waifuCollection);
     this.waifuEquipment?.setCollection(this.waifuCollection);
     this.persistProgress();
     const saved = this.flushProgress();
     if (!saved) {
       this.waifuCollection.splice(0, this.waifuCollection.length, ...previousCollection);
-      this.statueOffering = previousOffering;
-      this.guaranteedCardQualityUntil = previousGuaranteedCardQualityUntil;
       if (this.waifuHouse) { this.waifuHouse.collection = this.waifuCollection; this.waifuHouse.slots = previousHouseSlots; }
       if (this.waifuEquipment) { this.waifuEquipment.collection = this.waifuCollection; this.waifuEquipment.equippedIds = previousEquippedIds; }
+      const refund = this.itemInventory.add('demon-coin', state.price);
       this.waifuAbilities?.reconcileEquipment();
       this.abilityRuntime?.reconcileEquipment();
+      this.persistProgress();
+      this.flushProgress();
       this._statueExchangePending = false;
-      return { changed: false, reason: 'save-failed' };
+      return { changed: false, reason: refund.changed ? 'save-failed' : 'rollback-failed' };
     }
     this._statueExchangePending = false;
-    return { changed: true, offeredCount: this.statueOffering.offeredCount, remainingCards: STATUE_REQUIRED_CARDS - this.statueOffering.offeredCount, rewarded: offeringResult.rewarded, acquisition, consumedCount: consumed.length };
+    return { changed: true, acquisition, balance: this.itemInventory.getQuantity('demon-coin') };
   }
 
   activateWaifuAbility(instanceId) {
@@ -834,7 +807,6 @@ export default class Game extends Phaser.Scene {
       quickPotionAutoEnabled: this.getQuickPotionAutoEnabled(),
       activeConsumableEffects: this.consumableEffects?.toSaveData() || [],
       guaranteedCardQualityUntil: this.guaranteedCardQualityUntil || 0,
-      statueOffering: this.statueOffering || { offeredCount: 0 },
       activeWaifuSkinIds: this.waifuAbilities?.getActiveSkinIds() || [],
       currentIslandId: this.activeIslandId || 'island-01', islandPositions,
       islandCoordinateVersions: this.islandCoordinateVersions || {},

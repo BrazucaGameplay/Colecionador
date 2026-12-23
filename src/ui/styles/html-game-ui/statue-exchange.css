@@ -1,227 +1,82 @@
-.html-game-ui__panel--statue-exchange .html-game-ui__statue-exchange {
-  position: absolute;
-  inset: 13% 10% 15%;
-  min-width: 0;
-  min-height: 0;
-  overflow: hidden;
-}
-.html-game-ui__statue-exchange-main {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  grid-template-rows: min-content min-content min-content min-content min-content;
-  align-content: center;
-  align-items: center;
-  justify-items: center;
-  gap: clamp(12px, 2.1dvh, 20px);
-  text-align: center;
-}
-.html-game-ui__statue-exchange-main[hidden],
-.html-game-ui__statue-exchange-jail[hidden] { display: none !important; }
-.html-game-ui__statue-exchange-title,
-.html-game-ui__statue-exchange-jail-title {
-  max-width: 92%;
-  margin: 0;
-  color: #FFE4A8;
-  font: 700 clamp(17px, 4vw, 21px)/1.28 "Almendra", Georgia, serif;
-  letter-spacing: .025em;
-  text-shadow: 0 2px 4px rgba(20,5,4,.95), 0 0 12px rgba(245,183,77,.2);
-  text-wrap: balance;
-}
-.html-game-ui__statue-exchange-reward {
+/* Estátua de Hécathria: estrutura HTML comum de tela cheia com identidade abissal própria. */
+.html-game-ui__shade--statue-exchange {
   display: grid;
   place-items: center;
-  min-height: 0;
-  margin: 0;
+  padding: 0;
+  background: rgba(4, 5, 12, .78);
 }
-.html-game-ui__statue-exchange-reward > .html-game-ui__waifu-card-art {
-  display: block;
-  width: clamp(104px, 29vw, 132px);
-  height: auto;
+.html-game-ui__panel--fullscreen.html-game-ui__panel--statue-exchange {
+  width: 100%; height: 100%; max-width: none; max-height: none;
+  min-width: 0; min-height: 0; aspect-ratio: auto; overflow: hidden;
+  border: 1px solid rgba(145, 111, 173, .48);
+  border-radius: 10px;
+  background:
+    radial-gradient(ellipse at 50% 22%, rgba(91, 48, 117, .28), transparent 45%),
+    radial-gradient(ellipse at 50% 100%, rgba(115, 25, 48, .16), transparent 52%),
+    linear-gradient(180deg, #171322 0%, #10101a 48%, #090c14 100%);
+  box-shadow: inset 0 0 0 4px rgba(137, 105, 160, .08), inset 0 0 45px rgba(0,0,0,.58);
+  filter: none;
+}
+.html-game-ui__panel--statue-exchange .html-game-ui__panel-content { inset: 0; overflow: hidden; }
+.html-game-ui__panel--statue-exchange .html-game-ui__close {
+  top: max(14px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right)); width: 44px;
+}
+.html-game-ui__statue-exchange {
+  position: absolute; inset: 0; display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  align-items: center; justify-items: center;
+  gap: clamp(12px, 2.4dvh, 22px); min-width: 0; min-height: 0;
+  padding: max(24px, env(safe-area-inset-top)) max(22px, env(safe-area-inset-right)) max(22px, env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left));
+  box-sizing: border-box; color: #eee5f4;
+}
+.html-game-ui__statue-exchange-header {
+  width: min(100%, 560px); padding: 8px 52px 14px; box-sizing: border-box;
+  border-bottom: 1px solid rgba(169, 126, 195, .34); text-align: center;
+}
+.html-game-ui__statue-exchange-title {
+  margin: 0; color: #e9d8f4;
+  font: 700 clamp(22px, 5.5vw, 30px)/1.2 "Almendra", Georgia, serif;
+  letter-spacing: .1em; text-shadow: 0 2px 8px rgba(0,0,0,.9), 0 0 18px rgba(163, 93, 201, .32);
+}
+.html-game-ui__statue-exchange-subtitle {
+  margin: 7px 0 0; color: #b9a3c8;
+  font: 600 12px/1.3 system-ui, sans-serif; letter-spacing: .18em;
+}
+.html-game-ui__statue-exchange-card-stage { display: grid; place-items: center; align-self: center; width: 100%; min-height: 0; }
+.html-game-ui__statue-exchange-card-stage > .html-game-ui__waifu-card-art {
+  display: block; width: clamp(150px, 42vw, 230px); height: auto; max-height: 100%;
   aspect-ratio: 2 / 3;
-  filter: drop-shadow(0 5px 9px rgba(0,0,0,.55));
+  filter: drop-shadow(0 8px 20px rgba(0,0,0,.62)) drop-shadow(0 0 14px rgba(128,65,159,.18));
 }
-.html-game-ui__statue-exchange-description,
-.html-game-ui__statue-exchange-progress,
-.html-game-ui__statue-exchange-jail-count {
-  margin: 0;
-  max-width: 90%;
-  color: #F7EBDD;
-  font: 600 clamp(16px, 3.9vw, 19px)/1.35 "Cormorant Garamond", Georgia, serif;
-  text-align: center;
-  text-wrap: pretty;
+.html-game-ui__statue-exchange-offer {
+  display: grid; justify-items: center; gap: 7px; width: min(100%, 520px);
+  padding: 13px 16px; box-sizing: border-box;
+  border-top: 1px solid rgba(164, 126, 187, .3); border-bottom: 1px solid rgba(164, 126, 187, .3);
+  background: linear-gradient(90deg, transparent, rgba(47, 29, 57, .46), transparent); text-align: center;
 }
-.html-game-ui__statue-exchange-description {
-  max-width: 88%;
-  color: rgba(255,244,228,.96);
+.html-game-ui__statue-exchange-price-label { color: #a995b6; font: 700 11px/1.2 system-ui, sans-serif; letter-spacing: .2em; }
+.html-game-ui__statue-exchange-price { display: flex; align-items: center; justify-content: center; gap: 9px; color: #f0d8a7; }
+.html-game-ui__statue-exchange-coin { width: 30px; height: 30px; object-fit: contain; filter: drop-shadow(0 2px 4px rgba(0,0,0,.55)); }
+.html-game-ui__statue-exchange-price-amount {
+  font: 700 clamp(23px, 6vw, 30px)/1.1 "Almendra", Georgia, serif;
+  font-variant-numeric: tabular-nums; text-shadow: 0 2px 5px rgba(0,0,0,.8);
 }
-.html-game-ui__statue-exchange-progress {
-  color: #FFE5AD;
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-size: clamp(14px, 3.4vw, 16px);
-  font-weight: 750;
-  letter-spacing: .045em;
-  font-variant-numeric: tabular-nums;
+.html-game-ui__statue-exchange-balance { margin: 2px 0 0; color: #c8b9d1; font: 600 clamp(12px, 3vw, 14px)/1.35 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.html-game-ui__statue-exchange-status { min-height: 16px; margin: 0; color: #d5a7e8; font: 700 11px/1.35 system-ui, sans-serif; letter-spacing: .06em; }
+.html-game-ui__statue-exchange-purchase {
+  width: min(100%, 340px); min-height: 52px; padding: 12px 18px;
+  border: 1px solid rgba(186, 143, 209, .68); border-radius: 7px;
+  background: linear-gradient(180deg, #553367, #281b37 88%);
+  box-shadow: inset 0 1px rgba(255,255,255,.12), 0 4px 14px rgba(0,0,0,.42);
+  color: #f4e7fb; font: 700 clamp(15px, 3.8vw, 18px)/1.2 "Almendra", Georgia, serif;
+  letter-spacing: .08em; text-shadow: 0 2px 4px rgba(0,0,0,.85); touch-action: manipulation;
 }
-.html-game-ui__statue-exchange-button {
-  width: min(88%, 280px);
-  min-height: 52px;
-  padding: 10px 14px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  color: #FFE4A8;
-  font: 700 clamp(16px, 3.8vw, 19px)/1.2 "Almendra", Georgia, serif;
-  letter-spacing: .045em;
-  text-shadow: 0 2px 4px #35100b, 0 0 10px rgba(245,183,77,.55);
-  touch-action: manipulation;
-}
-.html-game-ui__statue-exchange-button:active:not(:disabled) { transform: translateY(1px); filter: brightness(1.18); }
-.html-game-ui__statue-exchange-button:disabled { opacity: .42; }
-.html-game-ui__statue-exchange-jail {
-  position: absolute;
-  z-index: 4;
-  inset: -1% -2%;
-  display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
-  gap: 8px;
-  min-width: 0;
-  min-height: 0;
-  padding: 8px 8px 4px;
-  box-sizing: border-box;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
-.html-game-ui__statue-exchange-gallery {
-  position: relative;
-  width: 100%;
-  height: auto;
-  min-width: 0;
-  min-height: 0;
-  overflow: hidden;
-  pointer-events: auto;
-  touch-action: pan-y;
-  overscroll-behavior-y: contain;
-}
-.html-game-ui__statue-exchange-gallery > .html-game-ui__card-gallery {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  max-height: 100%;
-  min-width: 0;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  touch-action: pan-y;
-}
-.html-game-ui__statue-exchange-gallery .html-game-ui__card-grid {
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior-y: contain;
-  touch-action: pan-y;
-}
-.html-game-ui__statue-exchange-gallery .html-game-ui__card-tile {
-  position: relative;
-  touch-action: pan-y;
-}
-.html-game-ui__statue-exchange-gallery .html-game-ui__card-tile.is-selected {
-  filter: brightness(1.12);
-}
-.html-game-ui__statue-exchange-gallery .html-game-ui__card-selection-mark {
-  position: absolute;
-  z-index: 3;
-  top: 4px;
-  right: 4px;
-  display: grid;
-  place-items: center;
-  width: 23px;
-  height: 23px;
-  min-width: 23px;
-  padding: 0;
-  border: 1px solid rgba(255,236,190,.95);
-  border-radius: 50%;
-  background: rgba(35,8,10,.92);
-  color: #FFE7A6;
-  font: 700 13px/1 system-ui, sans-serif;
-  pointer-events: auto;
-}
-.html-game-ui__statue-exchange-gallery .html-game-ui__card-quantity {
-  position: static;
-  inset: auto;
-  z-index: 3;
-  display: block;
-  flex: 0 0 22px;
-  width: 100%;
-  min-width: 0;
-  height: 22px;
-  padding: 1px 0 0;
-  box-sizing: border-box;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  color: #f5d58a;
-  font: 700 12px/21px system-ui, sans-serif;
-  text-align: center;
-}
-.html-game-ui__statue-exchange-jail-actions {
-  position: relative;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  min-width: 0;
-  min-height: 48px;
-  padding: 0;
-  background: transparent;
-  pointer-events: auto;
-}
-.html-game-ui__statue-exchange-jail-actions .html-game-ui__statue-exchange-action {
-  position: relative;
-  z-index: 1;
-  width: min(76%, 260px);
-  height: 52px;
-  min-width: 0;
-  min-height: 48px;
-  padding: 0 8px;
-  color: #FFE4A8;
-  font: 700 clamp(11px, 3vw, 15px)/1.05 "Almendra", Georgia, serif;
-  text-shadow: 0 1px 3px #35100b, 0 0 6px #35100b;
-  touch-action: manipulation;
-}
-.html-game-ui__statue-exchange-confirm-label {
-  position: relative;
-  z-index: 1;
-  pointer-events: none;
-}
-.html-game-ui__statue-exchange-jail-actions .html-game-ui__statue-exchange-action:active:not(:disabled) {
-  filter: brightness(1.25);
-  transform: scale(.97);
-}
-.html-game-ui__statue-exchange-jail-actions .html-game-ui__statue-exchange-action:disabled {
-  opacity: .4;
-  filter: grayscale(.55);
-}
-@media (max-height: 680px) {
-  .html-game-ui__panel--statue-exchange .html-game-ui__statue-exchange { inset: 10% 9% 13%; }
-  .html-game-ui__statue-exchange-reward > .html-game-ui__waifu-card-art { width: 90px; }
-  .html-game-ui__statue-exchange-main { gap: 9px; }
-  .html-game-ui__statue-exchange-gallery .html-game-ui__card-grid {
-    grid-template-columns: repeat(auto-fit, minmax(78px, 78px));
-  }
-  .html-game-ui__statue-exchange-gallery .html-game-ui__card-tile { width: 78px; }
-  .html-game-ui__statue-exchange-jail { grid-template-rows: minmax(0, 1fr) auto; gap: 6px; }
-  .html-game-ui__statue-exchange-jail-actions { min-height: 50px; }
-  .html-game-ui__statue-exchange-jail-actions .html-game-ui__statue-exchange-action { height: 48px; min-height: 44px; }
-}
-
-/* O botão padrão de retorno fica sobre a gema inferior da moldura nos dois estados da oferenda. */
-.html-game-ui__panel--statue-exchange .html-game-ui__panel-back {
-  bottom: 2.8%;
+.html-game-ui__statue-exchange-purchase:active:not(:disabled) { transform: translateY(1px); filter: brightness(1.15); }
+.html-game-ui__statue-exchange-purchase:disabled { opacity: .38; filter: grayscale(.45); }
+@media (max-height: 620px) {
+  .html-game-ui__statue-exchange { gap: 8px; padding-block: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-bottom)); }
+  .html-game-ui__statue-exchange-header { padding-bottom: 8px; }
+  .html-game-ui__statue-exchange-card-stage > .html-game-ui__waifu-card-art { width: clamp(100px, 27vh, 160px); }
+  .html-game-ui__statue-exchange-offer { padding-block: 7px; }
+  .html-game-ui__statue-exchange-purchase { min-height: 44px; }
 }
