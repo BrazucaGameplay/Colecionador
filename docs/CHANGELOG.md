@@ -1,3 +1,9 @@
+## 2.41.199 — padronizar a adaptação de viewport e cobertura do oceano
+
+- O dimensionamento padrão do oceano agora reserva margem de 1,3× para o viewport e o deslocamento da câmera, inclusive nos mapas que usam os limites padrão; a Tundra Boreal recebe o mesmo fator explícito.
+- A camada HTML acompanha eventos de redimensionamento do Phaser e recalcula o layout do retrato e o conteúdo do painel ativo.
+- Estilos compartilhados dos painéis passam a ocupar o viewport disponível, respeitar safe areas e limitar dimensões em telas estreitas e em paisagem.
+
 ## 2.41.198 — liberar animações junto com os assets da ilha
 
 - O encerramento de uma ilha agora remove as animações globais do Phaser que referenciam suas texturas antes de remover as próprias texturas.

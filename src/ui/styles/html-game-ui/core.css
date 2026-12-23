@@ -675,3 +675,52 @@
 .html-game-ui__potion-picker-empty { margin:4px 0; color:#e8d7c3; font:11px/1.4 Arial,sans-serif; text-align:center; }
 .html-game-ui__potion-clear { min-height:40px; border:1px solid rgba(190,160,125,.4); border-radius:7px; background:rgba(25,31,39,.9); color:#d9c7ae; font:700 10px/1 Arial,sans-serif; touch-action:manipulation; }
 @media (max-height:620px) { .html-game-ui__combat-controls{gap:4px;} .html-game-ui__skill-column{gap:4px;} .html-game-ui__combat-skill-group{gap:4px;} .html-game-ui__potion-row{gap:4px;} }
+
+
+/* Layout compartilhado: ocupa o viewport visível e respeita recortes físicos do dispositivo. */
+.html-game-ui {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  contain: layout paint;
+}
+.html-game-ui__shade {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding-top: max(12px, env(safe-area-inset-top, 0px));
+  padding-right: max(12px, env(safe-area-inset-right, 0px));
+  padding-bottom: max(12px, env(safe-area-inset-bottom, 0px));
+  padding-left: max(12px, env(safe-area-inset-left, 0px));
+}
+.html-game-ui__panel {
+  max-width: min(100%, 100vw);
+  max-height: 100%;
+}
+.html-game-ui__panel-content {
+  min-width: 0;
+  min-height: 0;
+}
+.html-game-ui button,
+.html-game-ui__shade button {
+  min-width: 0;
+  touch-action: manipulation;
+}
+@supports (height: 100svh) {
+  .html-game-ui__shade { max-height: 100svh; }
+}
+@media (max-width: 480px) {
+  .html-game-ui__shade {
+    padding-left: max(8px, env(safe-area-inset-left, 0px));
+    padding-right: max(8px, env(safe-area-inset-right, 0px));
+  }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .html-game-ui__shade {
+    padding-top: max(6px, env(safe-area-inset-top, 0px));
+    padding-bottom: max(6px, env(safe-area-inset-bottom, 0px));
+  }
+  .html-game-ui__panel { max-height: 100%; }
+}

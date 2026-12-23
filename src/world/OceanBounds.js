@@ -2,7 +2,7 @@ import { ISLAND_SHAPE } from './IslandShape.js';
 
 const OCEAN_MARGIN = 256;
 const OCEAN_RADIUS = ISLAND_SHAPE.baseRadius + OCEAN_MARGIN;
-const OCEAN_PAN_BUFFER_FACTOR = 1.15;
+const OCEAN_PAN_BUFFER_FACTOR = 1.3;
 const MIN_CAMERA_ZOOM = 0.2;
 
 /** Returns centered ocean bounds that preserve the coast margin and viewport pan buffer. */

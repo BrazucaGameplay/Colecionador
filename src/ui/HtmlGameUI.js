@@ -155,6 +155,11 @@ export default class HtmlGameUI {
     this.combatControls.append(this.autoAttackStatus);
     this.root.append(this.combatControls);
 
+    this.handleViewportResize = () => {
+      this.layout();
+      this.activePanel?.refresh?.();
+    };
+    this.scene.scale.on('resize', this.handleViewportResize);
     this.layout();
     this.refresh();
   }
@@ -416,6 +421,7 @@ export default class HtmlGameUI {
 
   destroy() {
     if (!this.root) return;
+    this.scene?.scale?.off('resize', this.handleViewportResize);
     this.closePanel();
     this.portraitButton?.remove();
     this.combatControls?.remove();
