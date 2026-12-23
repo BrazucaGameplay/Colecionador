@@ -1,3 +1,7 @@
+## 2.41.181 — aumentar o ataque inicial do jogador
+
+- Ataque-base padrão aumentado de 100 para 150; demais atributos e regras de progressão preservados.
+
 ## 2.41.180 — vender Hécathria na estátua
 
 - Refatorado o painel da estátua para a estrutura comum de tela cheia, com apresentação própria em tons abissais, carta, preço, saldo e ação de compra.

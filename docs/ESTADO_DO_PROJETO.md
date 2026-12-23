@@ -1,3 +1,7 @@
+## 2.41.181 — aumentar o ataque inicial do jogador
+
+- Ataque-base padrão do jogador aumentado de 100 para 150. O valor é aplicado pelo cálculo de atributos-base e não altera os bônus por atributo, waifus ou modificadores temporários.
+
 ## 2.41.180 — vender Hécathria na estátua da Cordilheira Nefasta
 
 - O painel da estátua usa a estrutura HTML comum de tela cheia, com controles gerenciados pelo PanelFrame e conteúdo modular em StatueExchangePanel.
