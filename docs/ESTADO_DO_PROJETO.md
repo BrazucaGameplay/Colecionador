@@ -1,3 +1,8 @@
+## 2.41.171 — intensificar cor e brilho da intimidade
+
+- O indicador evolui de rosa/vermelho para dourado conforme o nível aumenta, com saturação, luminosidade e brilho externo progressivos.
+- A escala visual cresce gradualmente até o nível 26 e permanece estável acima dele; dados e progressão de intimidade não são alterados.
+
 ## 2.41.170 — separar seleção do Altar e intimidade
 
 - No Altar Demoníaco, o marcador de seleção foi movido para a área abaixo da carta, ao lado do contador da pilha.

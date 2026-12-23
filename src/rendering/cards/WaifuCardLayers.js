@@ -39,9 +39,16 @@ export function createWaifuCardArt({ card, imageClass = 'html-game-ui__card-imag
     intimacy.textContent = '♥ ' + intimacyLevel;
     intimacy.setAttribute('aria-label', 'Intimidade nível ' + intimacyLevel);
     intimacy.setAttribute('data-intimacy-level', String(intimacyLevel));
-    const glow = Math.min(15, 3 + (intimacyLevel - 1) * 0.28);
-    intimacy.style.boxShadow = `0 0 ${glow}px rgba(255, 91, 143, .92), 0 0 ${glow * 1.8}px rgba(255, 177, 76, .58)`;
-    intimacy.style.textShadow = `0 0 ${Math.max(3, glow * .55)}px rgba(255, 126, 165, .95), 0 1px 2px #2a080d`;
+    const intensity = Math.min(1, (intimacyLevel - 1) / 25);
+    const hue = 345 + intensity * 55;
+    const saturation = 78 + intensity * 22;
+    const lightness = 27 + intensity * 17;
+    const glow = 4 + intensity * 20;
+    intimacy.style.color = `hsl(${hue} 100% ${82 + intensity * 12}%)`;
+    intimacy.style.borderColor = `hsl(${hue} 100% ${66 + intensity * 18}%)`;
+    intimacy.style.background = `linear-gradient(145deg, hsl(${hue} ${saturation}% ${lightness + 9}%), hsl(${hue} ${saturation}% ${Math.max(12, lightness - 9)}%))`;
+    intimacy.style.boxShadow = `0 0 ${glow}px hsla(${hue} 100% 68% / ${.55 + intensity * .4}), 0 0 ${glow * 2.2}px hsla(${hue} 100% 58% / ${.2 + intensity * .48}), inset 0 0 ${3 + intensity * 8}px rgba(255, 230, 190, ${.08 + intensity * .22})`;
+    intimacy.style.textShadow = `0 0 ${3 + intensity * 10}px hsla(${hue} 100% 78% / .98), 0 1px 2px #2a080d`;
     wrapper.append(intimacy);
   }
 
