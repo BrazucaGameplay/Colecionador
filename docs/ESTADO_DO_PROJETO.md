@@ -1,3 +1,7 @@
+## 2.41.172 — normalizar nomes dos assets de poções
+
+- Renomeados os arquivos enviados com sublinhados para o padrão de nomes aceito pelo validador de itens, usando hífens; conteúdo binário preservado.
+
 ## 2.41.171 — intensificar cor e brilho da intimidade
 
 - O indicador evolui de rosa/vermelho para dourado conforme o nível aumenta, com saturação, luminosidade e brilho externo progressivos.

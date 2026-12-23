@@ -1,3 +1,7 @@
+## 2.41.172 — normalizar nomes dos assets de poções
+
+- Corrigidos os nomes dos assets enviados para o padrão a-z0-9-hífen exigido pelo validador; blobs originais preservados.
+
 ## 2.41.171 — intensificar cor e brilho da intimidade
 
 - Reforçada a progressão visual do indicador: níveis baixos usam tons rosa/vermelho e níveis altos avançam para dourado, com brilho e luminosidade crescentes.
