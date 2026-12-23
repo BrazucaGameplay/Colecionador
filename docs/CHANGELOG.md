@@ -1,3 +1,9 @@
+## 2.41.188 — simplificar a seleção de poções automáticas
+
+- Restaurada a apresentação original dos espaços de poção, removendo os botões laterais EQUIPAR/TROCAR.
+- Um toque no próprio espaço abre diretamente a lista para equipar ou substituir a poção; o uso automático permanece controlado pelo botão A.
+- A seleção não depende de pressão prolongada nem de eventos de contexto do navegador.
+
 ## 2.41.187 — tornar explícita a troca de poções rápidas
 
 - Cada espaço de poção agora apresenta um botão permanente EQUIPAR/TROCAR; selecionar uma poção não depende de toque prolongado nem do evento `contextmenu` do navegador.
