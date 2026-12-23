@@ -1,3 +1,12 @@
+## 2.41.151 — tornar o sacrifício independente da animação
+
+- A transação não fica mais bloqueada aguardando indefinidamente os eventos de animação; há conclusão por evento ou tempo-limite.
+- Ausência de cartas visuais correspondentes e cancelamento da animação não impedem a validação e o processamento das instâncias selecionadas.
+- A seleção é capturada no início e bloqueada durante a confirmação, evitando que a animação e a transação operem sobre conjuntos diferentes.
+- Falhas visuais são registradas e não cancelam a operação de domínio; falhas de transação continuam preservando a mensagem e o rollback.
+
+- Versão PATCH: 2.41.150 → 2.41.151.
+
 ## 2.41.150 — animar o sacrifício das cartas
 
 - Ao confirmar o sacrifício, as cartas selecionadas recebem uma animação de fogo que avança da base até o topo, com desaparecimento em brasas.

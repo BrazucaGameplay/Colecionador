@@ -248,36 +248,44 @@ export default class CardGallery {
   }
 
   async burnSelectedCards(instanceIds) {
-    const selected = new Set(instanceIds);
+    const selected = new Set(Array.isArray(instanceIds) ? instanceIds : []);
+    if (!selected.size) return true;
+
     const entries = new Map(this.getEntries().map(entry => [String(entry.id), entry]));
     const tiles = [...(this.gallery?.querySelectorAll('.html-game-ui__card-tile') || [])]
       .filter(tile => {
         const entry = entries.get(tile.dataset.cardId);
         return entry?.instanceIds?.some(id => selected.has(id));
       });
-    if (!tiles.length) return false;
+
+    // A falta de um tile visual nunca pode bloquear a transação do altar.
+    if (!tiles.length) return true;
 
     const results = await Promise.all(tiles.map(tile => new Promise(resolve => {
       let settled = false;
-      const finish = completed => {
+      let timeout = null;
+      const finish = () => {
         if (settled) return;
         settled = true;
+        if (timeout !== null) globalThis.clearTimeout(timeout);
         tile.removeEventListener('animationend', onAnimationEnd);
         tile.removeEventListener('animationcancel', onAnimationCancel);
         this.pendingBurnResolvers.delete(cancel);
-        resolve(completed);
+        resolve(true);
       };
       const onAnimationEnd = event => {
-        if (event.target === tile && event.animationName === 'altar-card-consumed') finish(true);
+        if (event.target === tile && event.animationName === 'altar-card-consumed') finish();
       };
       const onAnimationCancel = event => {
-        if (event.target === tile && event.animationName === 'altar-card-consumed') finish(false);
+        if (event.target === tile && event.animationName === 'altar-card-consumed') finish();
       };
-      const cancel = () => finish(false);
+      const cancel = () => finish();
       this.pendingBurnResolvers.add(cancel);
       tile.addEventListener('animationend', onAnimationEnd);
       tile.addEventListener('animationcancel', onAnimationCancel);
       tile.classList.add('is-burning');
+      // Fallback para navegadores que não entregam animationend/animationcancel.
+      timeout = globalThis.setTimeout(finish, 1600);
     })));
     return results.every(Boolean);
   }

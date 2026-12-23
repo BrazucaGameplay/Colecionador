@@ -1,3 +1,9 @@
+## 2.41.151 — proteger o processamento do Altar Demoníaco
+
+- O sacrifício não depende exclusivamente dos eventos da animação: existe tempo-limite e o processamento continua mesmo sem tile visual correspondente ou com animação cancelada.
+- A seleção fica congelada durante a confirmação, garantindo que as instâncias animadas sejam as mesmas enviadas à transação.
+- Erros na camada visual não bloqueiam a lógica do altar; falhas da transação mantêm o rollback e informam a razão disponível.
+
 ## 2.41.150 — animação de sacrifício
 
 - Cartas selecionadas são consumidas visualmente por chamas ascendentes antes da execução da transação.

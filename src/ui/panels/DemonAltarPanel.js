@@ -120,16 +120,24 @@ export default class DemonAltarPanel {
 
   async confirmSacrifice() {
     if (this.pending || !this.selectedIds.size) return;
+    const instanceIds = [...this.selectedIds];
     this.pending = true;
     this.exit.disabled = true;
+    this.galleryHost.setAttribute('aria-busy', 'true');
+    this.galleryHost.style.pointerEvents = 'none';
     this.refreshSummary();
     try {
-      const animated = await this.gallery?.burnSelectedCards([...this.selectedIds]);
-      if (!animated || !this.root) return;
+      try {
+        await this.gallery?.burnSelectedCards(instanceIds);
+      } catch (error) {
+        // A camada visual é opcional: uma falha de animação não cancela o sacrifício.
+        console.warn('A animação do Altar Demoníaco falhou; continuando a transação.', error);
+      }
+      if (!this.root) return;
 
       let result;
       try {
-        result = this.altarSystem?.sacrifice?.([...this.selectedIds]);
+        result = this.altarSystem?.sacrifice?.(instanceIds);
       } catch (error) {
         console.warn('Falha inesperada ao confirmar o sacrifício.', error);
         result = { changed: false, reason: 'processing-failed' };
@@ -150,14 +158,17 @@ export default class DemonAltarPanel {
           'unavailable': 'O altar não está disponível neste momento.',
           'pending': 'Já existe um sacrifício em processamento.',
           'invalid-selection': 'Seleção inválida. Escolha somente cartas livres da Jaula.',
-          'not-owned': 'Uma das cartas não está mais disponível na Jaula.'
+          'not-owned': 'Uma das cartas não está mais disponível na Jaula.',
+          'collection-changed': 'A coleção mudou durante a confirmação. Revise a seleção e tente novamente.'
         };
         this.instructions.textContent = messages[result?.reason] ||
-          'Não foi possível concluir. Confira a coleção e tente novamente.';
+          'Não foi possível concluir. Nenhuma carta foi consumida; revise a seleção e tente novamente.';
       }
     } finally {
       this.pending = false;
       if (this.root) {
+        this.galleryHost.removeAttribute('aria-busy');
+        this.galleryHost.style.pointerEvents = '';
         this.exit.disabled = false;
         this.render();
       }
