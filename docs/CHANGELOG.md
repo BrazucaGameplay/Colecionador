@@ -1,3 +1,9 @@
+## 2.41.205 — aplicar textura real de nuvens ao fundo (23/12/2026)
+
+- Integrada a textura `textura_nuvens_seamless_512.webp` como camada repetida de fundo no Phaser, acima do oceano e abaixo do terreno da ilha.
+- A camada acompanha o redimensionamento do viewport, permanece fixa à tela e é removida no encerramento do mundo.
+- O preload trata a textura como recurso obrigatório; oceano, câmera, navegação e mecânicas da ilha permanecem inalterados.
+
 ## 2.41.204 — reforçar a textura de nuvens
 
 - Refeita a composição CSS com massas de nuvens em diferentes escalas, luz difusa e sombras azuis mais contrastadas; a textura fica claramente perceptível nas faixas externas ao canvas.

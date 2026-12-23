@@ -10,6 +10,7 @@ import { BOSS_DEFINITIONS } from '../data/bosses/index.js';
 const WORLD_ASSETS=[
  ['sylvaria-homing-arrow','assets/effects/waifus/sylvaria/flecha-perseguidora.svg'],
  ['ocean-pattern','assets/world/terrain/ocean-pattern-seamless-512.webp'],
+ ['clouds-pattern','assets/world/terrain/textura_nuvens_seamless_512.webp'],
  ['ui-button-menu','assets/ui/buttons/botao_menu_400x100_transparente.webp'],
  ['ui-hud-status','assets/ui/hud/moldura_hp_energia_sem_barras_600px.webp']
 ];
@@ -60,7 +61,7 @@ export default class Preload extends Phaser.Scene{
     notifyLoading(.2+progress*.6,'Carregando recursos do mundo...');
    });
    this.load.once(Phaser.Loader.Events.COMPLETE,resolve);
-   for(const [key,url] of WORLD_ASSETS)this.load.image(key,import.meta.env.BASE_URL+url+'?v=20261126-ocean-seamless-512-v36');
+   for(const [key,url] of WORLD_ASSETS)this.load.image(key,import.meta.env.BASE_URL+url+'?v=20261223-clouds-texture-v1');
    for (const definition of Object.values(BOSS_DEFINITIONS)) {
     for (const ability of definition.abilities || []) {
      const animation = ability.animation;
