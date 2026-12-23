@@ -17,12 +17,10 @@ const definitions = {
   },
   bestiary: {
     label: 'Bestiário',
-    className: 'html-game-ui__panel--vertical html-game-ui__panel--waifus html-game-ui__panel--bestiary',
-    frameAsset: asset('assets/ui/panels/Painel_1440x2160.webp'),
+    className: 'html-game-ui__panel--fullscreen html-game-ui__panel--bestiary',
     closeable: true,
     backable: true,
-    contentInsets: '15% 10% 16%',
-    grid: { minColumnWidth: 68, maxColumns: 3, gap: 10 }
+    grid: { minColumnWidth: 92, maxColumns: 3, gap: 10 }
   },
   waifus: {
     label: 'Jaula',

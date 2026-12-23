@@ -1,3 +1,8 @@
+## 2.41.176 — migrar o Bestiário para o painel de tela cheia
+
+- Substituída a moldura vertical antiga do Bestiário pelo painel de tela cheia no padrão atual da Jaula e da Loja.
+- Aplicado o novo layout à seleção inicial de categorias, às galerias de Monstros, Boss e Waifus e à navegação de retorno, preservando os dados e as cartas existentes.
+
 ## 2.41.175 — ampliar a cobertura do oceano no Bosque do Guardião
 
 - Aumentado o fator de cobertura marítima do Bosque do Guardião de 1,02 para 1,3, seguindo a correção aplicada à Base e à Masmorra.

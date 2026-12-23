@@ -1,3 +1,8 @@
+## 2.41.176 — migrar o Bestiário para o painel de tela cheia
+
+- A tela inicial do Bestiário e as categorias Monstros, Boss e Waifus passam a usar o painel HTML de tela cheia, com estrutura escura metálica, cabeçalho e controles de navegação alinhados ao padrão atual.
+- Mantidos o catálogo, a galeria compartilhada, os detalhes das cartas e o fluxo de retorno entre categorias.
+
 ## 2.41.175 — ampliar a cobertura do oceano no Bosque do Guardião
 
 - Aumentada a margem de cobertura marítima de 1,02× para 1,3× a área necessária ao deslocamento da câmera.

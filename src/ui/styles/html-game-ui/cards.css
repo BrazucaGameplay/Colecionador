@@ -568,3 +568,147 @@
     padding: 3px;
   }
 }
+
+
+/* Bestiário: migração integral para o painel HTML de tela cheia. */
+.html-game-ui__panel--fullscreen.html-game-ui__panel--bestiary {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  aspect-ratio: auto;
+  overflow: hidden;
+  filter: none;
+  border: 1px solid rgba(177, 151, 111, .62);
+  border-radius: 9px;
+  background:
+    linear-gradient(90deg, rgba(4, 8, 13, .96), transparent 9%, transparent 91%, rgba(4, 8, 13, .96)),
+    repeating-linear-gradient(90deg, rgba(116, 126, 139, .12) 0 3px, transparent 3px 38px),
+    radial-gradient(ellipse at 50% 0%, rgba(109, 75, 42, .24), transparent 52%),
+    linear-gradient(180deg, #1b222b 0%, #101720 48%, #090e15 100%);
+  box-shadow: 0 14px 42px rgba(0,0,0,.58), inset 0 0 0 5px rgba(17,23,31,.92), inset 0 0 0 7px rgba(135,115,83,.28);
+}
+.html-game-ui__panel--bestiary::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent 0 5%, rgba(145,151,157,.22) 5.2%, transparent 5.7% 94.3%, rgba(145,151,157,.22) 94.8%, transparent 95%),
+    linear-gradient(180deg, rgba(164,139,99,.22), transparent 13% 87%, rgba(164,139,99,.16));
+  box-shadow: inset 0 0 0 2px rgba(5,9,14,.8), inset 0 0 0 4px rgba(155,132,98,.14);
+}
+.html-game-ui__panel--bestiary::after {
+  content: "BESTIÁRIO";
+  position: absolute;
+  z-index: 2;
+  top: max(20px, env(safe-area-inset-top));
+  left: 76px;
+  right: 76px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid rgba(190,158,108,.42);
+  color: #e8c88f;
+  font-family: "Almendra", Georgia, serif;
+  font-size: clamp(21px, 5vw, 28px);
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-shadow: 0 2px 7px rgba(0,0,0,.8);
+  pointer-events: none;
+}
+.html-game-ui__panel--bestiary .html-game-ui__panel-content {
+  inset: 0;
+  overflow: hidden;
+}
+.html-game-ui__panel--bestiary .html-game-ui__close {
+  top: max(18px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  width: 46px;
+}
+.html-game-ui__panel--bestiary .html-game-ui__panel-back {
+  top: max(18px, env(safe-area-inset-top));
+  bottom: auto;
+  left: max(16px, env(safe-area-inset-left));
+  transform: none;
+  width: 46px;
+}
+.html-game-ui__panel--bestiary .html-game-ui__bestiary-categories {
+  position: absolute;
+  inset: calc(max(20px, env(safe-area-inset-top)) + 72px) 18px max(20px, env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: repeat(3, minmax(64px, 1fr));
+  align-content: center;
+  justify-items: stretch;
+  gap: clamp(10px, 2.2dvh, 18px);
+  padding: clamp(12px, 5vw, 34px) clamp(8px, 8vw, 64px);
+  box-sizing: border-box;
+}
+.html-game-ui__panel--bestiary .html-game-ui__bestiary-categories .html-game-ui__button {
+  min-height: 54px;
+  border: 1px solid rgba(190,158,108,.42);
+  border-radius: 7px;
+  background: linear-gradient(145deg, rgba(42,49,58,.72), rgba(12,18,26,.86));
+  box-shadow: inset 0 1px rgba(255,255,255,.045), 0 3px 10px rgba(0,0,0,.25);
+  color: #ffe8b8;
+  font-family: "Almendra", Georgia, serif;
+  font-size: clamp(17px, 4.2vw, 22px);
+  letter-spacing: .08em;
+  text-shadow: 0 2px 3px #35100b;
+}
+.html-game-ui__panel--bestiary .html-game-ui__card-gallery-host {
+  position: absolute;
+  inset: calc(max(20px, env(safe-area-inset-top)) + 62px) 16px max(18px, env(safe-area-inset-bottom));
+  width: auto;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  pointer-events: auto;
+}
+.html-game-ui__panel--bestiary .html-game-ui__card-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: none;
+  grid-auto-rows: max-content;
+  align-content: start;
+  justify-items: center;
+  gap: clamp(8px, 1.5dvh, 14px);
+  padding: 8px 5px 14px;
+}
+.html-game-ui__panel--bestiary .html-game-ui__card-tile {
+  height: auto;
+  min-height: 0;
+  justify-content: flex-start;
+  padding: 4px;
+  border: 1px solid rgba(159,139,111,.28);
+  border-radius: 7px;
+  background: linear-gradient(145deg, rgba(42,49,58,.72), rgba(12,18,26,.86));
+  box-shadow: inset 0 1px rgba(255,255,255,.045), 0 3px 10px rgba(0,0,0,.25);
+}
+.html-game-ui__panel--bestiary .html-game-ui__card-image {
+  max-height: min(23dvh, 230px);
+}
+.html-game-ui__panel--bestiary .html-game-ui__card-empty {
+  grid-column: 1 / -1;
+  justify-self: center;
+  align-self: center;
+  margin-top: 22px;
+  color: #d7c6a8;
+  font-size: clamp(12px, 3vw, 15px);
+}
+@media (max-width: 520px) {
+  .html-game-ui__panel--bestiary .html-game-ui__card-gallery-host { inset-inline: 10px; }
+  .html-game-ui__panel--bestiary .html-game-ui__card-grid { gap: 8px; padding-inline: 2px; }
+  .html-game-ui__panel--bestiary .html-game-ui__card-tile { padding: 3px; }
+}
+@media (max-height: 620px) {
+  .html-game-ui__panel--bestiary .html-game-ui__bestiary-categories {
+    inset-block: calc(max(16px, env(safe-area-inset-top)) + 62px) max(16px, env(safe-area-inset-bottom));
+    gap: 8px;
+    padding-block: 10px;
+  }
+  .html-game-ui__panel--bestiary .html-game-ui__bestiary-categories .html-game-ui__button { min-height: 44px; }
+}
