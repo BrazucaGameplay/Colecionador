@@ -488,8 +488,9 @@ export default class Game extends Phaser.Scene {
     const interaction = this.activeIslandId === 'island-07' ? this.islandConfig?.interactions?.demonAltar : null;
     if (!interaction || !this.player?.alive || !Number.isFinite(worldX) || !Number.isFinite(worldY)) return false;
     const dx = worldX - interaction.x, dy = worldY - interaction.y;
-    const rx = Number(interaction.hitArea?.radiusX) || 0, ry = Number(interaction.hitArea?.radiusY) || rx;
-    if (!(rx > 0) || !(ry > 0) || dx * dx / (rx * rx) + dy * dy / (ry * ry) > 1) return false;
+    const width = Number(interaction.hitArea?.width) || 0;
+    const height = Number(interaction.hitArea?.height) || 0;
+    if (!(width > 0) || !(height > 0) || Math.abs(dx) > width / 2 || Math.abs(dy) > height / 2) return false;
     if (Math.hypot(this.player.x - interaction.x, this.player.y - interaction.y) > interaction.activationRange) {
       const point = this.navigation?.findNearestWalkablePoint(interaction.approach.x, interaction.approach.y, 32);
       if (point) this.gameplayCommands?.enqueue({ type: 'move-player', x: point.x, y: point.y });

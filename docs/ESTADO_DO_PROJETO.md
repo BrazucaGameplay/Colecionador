@@ -1,3 +1,8 @@
+## 2.41.161 — área clicável completa do altar
+
+- Toques em qualquer ponto dentro dos limites de 500 × 500 unidades do asset do altar são reconhecidos para abrir o painel ou iniciar a aproximação do jogador.
+- A colisão física permanece independente da área de interação.
+
 ## 2.41.160 — corrigir o posicionamento da chama no Altar Demoníaco
 
 - O fogo fica ancorado à área da arte da carta e respeita o recorte dessa área; o contador e o espaço entre linhas não participam do posicionamento.

@@ -28,7 +28,7 @@ export const ISLAND_07_CONFIG = Object.freeze({
   validatedTreeIds: Object.freeze([]), treeTextureKeys: Object.freeze([]), spawnZones: Object.freeze([]),
   spawn: Object.freeze({ x: 2048, y: 1536 }),
   interactions: Object.freeze({
-    demonAltar: Object.freeze({ id: 'island-07-altar-sacrifice', x: 850, y: 1550, hitArea: Object.freeze({ radiusX: 170, radiusY: 130 }), activationRange: 390, approach: Object.freeze({ x: 850, y: 1800 }) }),
+    demonAltar: Object.freeze({ id: 'island-07-altar-sacrifice', x: 850, y: 1550, hitArea: Object.freeze({ width: 500, height: 500 }), activationRange: 390, approach: Object.freeze({ x: 850, y: 1800 }) }),
     inventoryChest: Object.freeze({
       id: 'island-07-chest', x: 1489, y: 759,
       hitArea: Object.freeze({ radiusX: 138, radiusY: 128 }),

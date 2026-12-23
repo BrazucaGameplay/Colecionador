@@ -1,3 +1,8 @@
+## 2.41.161 — ampliar a área de toque do Altar Demoníaco
+
+- A área interativa do altar agora corresponde a um retângulo de 500 × 500 unidades, cobrindo a extensão completa do asset animado.
+- A colisão física da estrutura e a distância necessária para abrir o painel permanecem inalteradas.
+
 ## 2.41.160 — fixar o fogo dentro da carta sacrificada
 
 - O SVG das labaredas agora é anexado diretamente à área da arte, não ao tile que também contém o contador da pilha.
