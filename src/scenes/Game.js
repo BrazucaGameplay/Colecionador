@@ -39,17 +39,19 @@ export default class Game extends Phaser.Scene {
   }
 
   create() {
+    this._initializationStage = 'início da cena Game';
     this.initialize().catch(error => {
       if (this._shutdownRequested || this._initializationFailed) return;
       this.handleInitializationFailure(
         error,
-        'Falha não tratada durante a inicialização da cena Game.',
-        'Falha ao concluir o carregamento do mapa. Recarregue o jogo.'
+        'Falha não tratada durante a inicialização da cena Game (' + this._initializationStage + ').',
+        'Etapa: ' + this._initializationStage + '. Detalhe: ' + (error?.message || String(error))
       );
     });
   }
 
   async initialize() {
+    this._initializationStage = 'carregamento do save';
     this.initialized = false;
     this._deathFlowStarted = false;
     this._shutdownRequested = false;
@@ -109,6 +111,7 @@ export default class Game extends Phaser.Scene {
       }
     }
     // A entrada do jogo é sempre a Base. Transições internas preservam o destino no registry.
+    this._initializationStage = 'seleção do mapa';
     const requestedIslandId = this.registry.get('activeIslandId') || 'island-07';
     this.islandConfig = getIslandDefinition(requestedIslandId) || getIslandDefinition('island-07');
     this.activeIslandId = this.islandConfig.id;
@@ -126,6 +129,7 @@ export default class Game extends Phaser.Scene {
       return;
     }
     if (this._shutdownRequested) return;
+    this._initializationStage = 'inicialização de áudio e sistemas de coleção';
     this.audioManager = new AudioManager(this);
     this.audioManager.setRegion(this.islandConfig.audioRegionId || this.activeIslandId);
     this.worldTransition = new WorldTransition(this);
@@ -195,6 +199,7 @@ export default class Game extends Phaser.Scene {
       onItemUsed: payload => this.events.emit('item:used', payload)
     });
 
+    this._initializationStage = 'montagem do mundo';
     this.worldBootstrap = new WorldBootstrap(this, { islandConfig: this.islandConfig });
     let defaultSpawn;
     try {
@@ -214,6 +219,7 @@ export default class Game extends Phaser.Scene {
     const playerSpawn = defaultSpawn;
 
     // Logical player state remains independent of its visual renderer.
+    this._initializationStage = 'criação do jogador e renderização';
     this.player = new Player({ x: playerSpawn.x, y: playerSpawn.y, speed: 440, saveData: this.savedProgress.player });
     this.consumableEffects = new ConsumableEffectManager({ player: this.player, activeEffects: this.savedProgress.activeConsumableEffects, onChange: () => this.persistProgress() });
     const initialCharacterSkinId = this.registry.get('initialCharacterSkinId') || 'skin_01';
@@ -357,6 +363,7 @@ export default class Game extends Phaser.Scene {
       if (this._shutdownRequested) return;
     }
 
+    this._initializationStage = 'configuração da câmera';
     this.cameraController = new CameraController(this);
     this.camera = this.cameraController.initialize(this.characterRenderer.sprite);
 
@@ -365,6 +372,7 @@ export default class Game extends Phaser.Scene {
       this.layoutEditor = new IslandLayoutEditor(this);
     }
 
+    this._initializationStage = 'inicialização dos sistemas de gameplay';
     this.gameSystemsBootstrap = new GameSystemsBootstrap(this);
     try {
       this.gameSystemsBootstrap.initialize({
@@ -389,6 +397,7 @@ export default class Game extends Phaser.Scene {
     }
 
     // Game permanece ativo enquanto a interface é exibida em cena própria.
+    this._initializationStage = 'abertura da interface';
     this.scene.launch('GameUI');
 
     this._cooldown = 0;
@@ -955,8 +964,14 @@ export default class Game extends Phaser.Scene {
   handleInitializationFailure(error, logMessage, userMessage) {
     console.error(logMessage, error);
     this._initializationFailed = true;
-    this.shutdown();
-    window.dispatchEvent(new CustomEvent('colecionador:loading-error', { detail: { message: userMessage } }));
+    try {
+      this.shutdown();
+    } catch (shutdownError) {
+      console.error('Falha ao liberar recursos após erro de inicialização.', shutdownError);
+    }
+    const detail = error?.message || String(error);
+    const message = userMessage.includes(detail) ? userMessage : userMessage + ' Detalhe: ' + detail;
+    window.dispatchEvent(new CustomEvent('colecionador:loading-error', { detail: { message: message.slice(0, 140) } }));
   }
 
   shutdown() {

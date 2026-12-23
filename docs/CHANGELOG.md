@@ -1,3 +1,8 @@
+## 2.41.195 — expor a causa real das falhas de inicialização
+
+- A inicialização da cena Game registra a etapa em execução. Exceções não tratadas passam a exibir a etapa e a mensagem técnica original na tela de carregamento, em vez de uma mensagem genérica.
+- O tratamento de falha protege a emissão do erro caso a liberação de recursos também lance uma exceção; ambos os erros permanecem no console.
+
 ## 2.41.194 — capturar falhas tardias de inicialização
 
 - A criação assíncrona da cena Game agora possui um limite de erro global. Exceções em etapas posteriores à preparação do ponto de entrada são encaminhadas ao fluxo de falha existente, encerrando o carregamento com mensagem de erro em vez de deixar a tela presa em 99%.
