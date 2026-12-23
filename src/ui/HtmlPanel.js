@@ -212,12 +212,19 @@ export default class HtmlPanel {
     this.cardGalleryHost = null;
     this.bestiaryCategories = element('div', 'html-game-ui__bestiary-categories');
     const options = [
-      ['Monstros', 'monsters', 'html-game-ui__bestiary-monsters'],
-      ['Boss', 'bosses', 'html-game-ui__bestiary-bosses'],
-      ['Waifus', 'waifus', 'html-game-ui__bestiary-waifus']
+      ['Monstros', 'monsters', 'html-game-ui__bestiary-monsters', 'assets/cards/monsters/slime/slime.webp', 'html-game-ui__bestiary-art--monsters'],
+      ['Boss', 'bosses', 'html-game-ui__bestiary-bosses', 'assets/cards/bosses/gigante_de_gelo_anciao.webp', 'html-game-ui__bestiary-art--bosses'],
+      ['Waifus', 'waifus', 'html-game-ui__bestiary-waifus', 'assets/cards/waifus/Hécathria.webp', 'html-game-ui__bestiary-art--waifus']
     ];
-    for (const [label, category, className] of options) {
+    for (const [label, category, className, artPath, artClass] of options) {
       const choice = imageButton(label, null, () => this.openBestiaryCategory(category), className);
+      choice.setAttribute('aria-label', 'Abrir categoria ' + label);
+      const art = element('img', 'html-game-ui__bestiary-category-art ' + artClass);
+      art.src = asset(artPath);
+      art.alt = '';
+      art.draggable = false;
+      const caption = choice.querySelector('span');
+      choice.insertBefore(art, caption);
       this.bestiaryCategories.append(choice);
     }
     this.content.append(this.bestiaryCategories);

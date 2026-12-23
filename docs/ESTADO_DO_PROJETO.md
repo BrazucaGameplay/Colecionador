@@ -1,3 +1,8 @@
+## 2.41.177 — reorganizar a navegação e a galeria do Bestiário
+
+- Substituídas as três opções geométricas por entradas ilustradas com artes existentes de monstro, Boss e waifu, em composição horizontal de códice.
+- Redimensionada e centralizada com segurança a grade de cartas do Bestiário, preservando a proporção 2:3 e o scroll quando houver mais conteúdo.
+
 ## 2.41.176 — migrar o Bestiário para o painel de tela cheia
 
 - A tela inicial do Bestiário e as categorias Monstros, Boss e Waifus passam a usar o painel HTML de tela cheia, com estrutura escura metálica, cabeçalho e controles de navegação alinhados ao padrão atual.

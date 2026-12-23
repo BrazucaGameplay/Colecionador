@@ -1,3 +1,8 @@
+## 2.41.177 — reorganizar a navegação e a galeria do Bestiário
+
+- Reformulada a seleção de categorias com imagens reais já cadastradas no projeto e acabamento visual de códice, sem reutilizar o visual de jaula.
+- Ajustada a escala e o alinhamento das cartas na galeria para reduzir o excesso visual e equilibrar o espaço livre em telas móveis.
+
 ## 2.41.176 — migrar o Bestiário para o painel de tela cheia
 
 - Substituída a moldura vertical antiga do Bestiário pelo painel de tela cheia no padrão atual da Jaula e da Loja.
