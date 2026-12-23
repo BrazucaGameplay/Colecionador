@@ -1,3 +1,8 @@
+## 2.41.175 — ampliar a cobertura do oceano no Bosque do Guardião
+
+- Aumentado o fator de cobertura marítima do Bosque do Guardião de 1,02 para 1,3, seguindo a correção aplicada à Base e à Masmorra.
+- O oceano passa a cobrir uma área maior em relação ao viewport e ao deslocamento permitido da câmera; terreno e controles permanecem inalterados.
+
 ## 2.41.174 — cadastrar poções de vida e qualidade máxima
 
 - Cadastradas as poções de vida Inferior, Média e Superior com restauração imediata de 250, 500 e 1.000 pontos e preços de 50, 500 e 1.000 Gold.

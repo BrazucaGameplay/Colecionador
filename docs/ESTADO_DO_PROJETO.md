@@ -1,3 +1,8 @@
+## 2.41.175 — ampliar a cobertura do oceano no Bosque do Guardião
+
+- Aumentada a margem de cobertura marítima de 1,02× para 1,3× a área necessária ao deslocamento da câmera.
+- Evita a exposição do fundo padrão no limite superior do viewport, sem alterar o terreno, a câmera ou os controles.
+
 ## 2.41.174 — cadastrar poções de vida e qualidade máxima
 
 - Cadastradas as poções de vida Inferior (250, 50 Gold), Média (500, 500 Gold) e Superior (1.000, 1.000 Gold), usando os quatro assets do último upload.
