@@ -1,3 +1,8 @@
+## 2.41.207 — remover textura do oceano (23/12/2026)
+
+- Removida a camada visual do oceano e sua textura do preload; a ilha permanece sobre o fundo de nuvens CSS.
+- Preservado o cálculo de limites do oceano usado pelo mundo, sem renderizar a textura marítima.
+
 ## 2.41.206 — aplicar nuvens atrás do canvas (23/12/2026)
 
 - A textura de nuvens passa a ser o fundo CSS da página e do container do jogo, visível através do canvas transparente.
