@@ -5,13 +5,6 @@ import WorldObjectManager from './WorldObjectManager.js';
 import { ISLAND_SHAPE } from './IslandShape.js';
 import { calculateOceanBounds } from './OceanBounds.js';
 import { createIslandPortal } from './IslandPortal.js';
-import {
-  getTerrainContentHash,
-  readWalkableGrid,
-  writeWalkableGrid,
-  WALKABLE_GRID_ALGORITHM_VERSION
-} from './WalkableGridCache.js';
-
 const ISLAND_DIAMETER = 4096;
 
 export default class WorldBootstrap {
@@ -258,18 +251,6 @@ async function createIslandWalkableMask(scene, config) {
     const maskWidth = Math.min(1024, source.width);
     const maskHeight = Math.ceil(maskWidth * scene.worldHeight / scene.worldWidth);
     const threshold = 160;
-    const terrainUrl = import.meta.env.BASE_URL + config.assets.terrain.path;
-    const terrainHash = await getTerrainContentHash(terrainUrl);
-    const cacheId = terrainHash ? [
-      'island-walkable', config.id, config.assetVersion || config.id, 'island-geometry-v2',
-      'grid-algorithm-' + WALKABLE_GRID_ALGORITHM_VERSION, scene.worldWidth + 'x' + scene.worldHeight,
-      scene.navigation.cols + 'x' + scene.navigation.rows, 'cell-24', 'mask-' + maskWidth + 'x' + maskHeight,
-      'alpha-' + threshold, 'inset-14', terrainHash
-    ].join(':') : null;
-    if (cacheId) {
-      const cachedGrid = await readWalkableGrid(cacheId, scene.navigation.cols * scene.navigation.rows);
-      if (cachedGrid) { scene.navigation.setWalkableGrid(cachedGrid); scene.walkableGridCacheStatus = 'hit'; return; }
-    }
     const canvas = document.createElement('canvas');
     canvas.width = maskWidth; canvas.height = maskHeight;
     const context = canvas.getContext('2d', { willReadFrequently: true });
@@ -287,8 +268,6 @@ async function createIslandWalkableMask(scene, config) {
       }
       scene.navigation.setAlphaMask(context.getImageData(0, 0, maskWidth, maskHeight).data, maskWidth, maskHeight, threshold);
     } finally { canvas.width = 0; canvas.height = 0; }
-    scene.walkableGridCacheStatus = 'rebuilt';
-    scene.walkableGridCacheSaved = cacheId ? await writeWalkableGrid(cacheId, scene.navigation.walkableGrid) : false;
   }
 
 function updateOceanBounds(scene, viewWidth, viewHeight, config = {}) {

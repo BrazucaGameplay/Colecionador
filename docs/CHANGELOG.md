@@ -1,3 +1,7 @@
+## 2.41.192 — padronizar a inicialização dos mapas
+
+- A grade caminhável passa a ser reconstruída em toda inicialização do mapa, sem recuperar uma versão persistida no IndexedDB. A montagem da navegação e a resolução do ponto de entrada seguem o mesmo fluxo da primeira visita em todas as entradas.
+
 ## 2.41.191 — corrigir retorno à Base após morte
 
 - O retorno por morte agora descarrega gravações pendentes antes de alterar o destino, evitando perder ou reaplicar estado de save durante o reinício da cena.
