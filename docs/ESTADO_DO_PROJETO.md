@@ -1,3 +1,9 @@
+## 2.41.187 — tornar explícita a troca de poções rápidas
+
+- Cada espaço de poção agora apresenta um botão permanente EQUIPAR/TROCAR; selecionar uma poção não depende de toque prolongado nem do evento `contextmenu` do navegador.
+- O toque no ícone continua usando a poção equipada, e o controle A mantém a ativação automática independente.
+- Ajustada a área de reconhecimento dos controles para incluir o novo botão lateral e reposicionado o seletor.
+
 ## 2.41.186 — fixar o nascimento em frente ao portal
 
 - Toda entrada de mapa usa o ponto caminhável `interactions.islandHub.approach` como spawn, inclusive na Base; `config.spawn` permanece como fallback.

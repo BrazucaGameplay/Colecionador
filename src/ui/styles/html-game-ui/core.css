@@ -652,7 +652,11 @@
 .html-game-ui__combat-controls { width: auto; align-items: flex-start; gap: 8px; }
 .html-game-ui__combat-skill-group { display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:6px; pointer-events:none; }
 .html-game-ui__skill-column { display:flex; flex-direction:column; align-items:center; gap:6px; pointer-events:none; }
-.html-game-ui__potion-row { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; pointer-events:none; }
+.html-game-ui__potion-row { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:6px; pointer-events:none; }
+.html-game-ui__potion-row .html-game-ui__skill-entry { width:100px; }
+.html-game-ui__potion-row .html-game-ui__skill-auto-toggle { right:46px; }
+.html-game-ui__potion-change { position:absolute; top:4px; right:0; width:44px; height:44px; padding:0 2px; border:1px solid rgba(255,224,160,.88); border-radius:8px; background:linear-gradient(155deg,#76501e,#35200f); color:#ffe7b3; font:800 9px/1 Arial,sans-serif; letter-spacing:-.03em; text-shadow:0 1px 2px #000; box-shadow:0 2px 5px rgba(0,0,0,.72),inset 0 0 5px rgba(255,220,145,.22); pointer-events:auto; touch-action:manipulation; cursor:pointer; }
+.html-game-ui__potion-change:active { filter:brightness(1.25); transform:scale(.96); }
 .html-game-ui__skill-button--potion::before { display: none; }
 .html-game-ui__potion-row .html-game-ui__skill-button--cooldown .html-game-ui__skill-icon { filter: grayscale(.72) brightness(.58); }
 .html-game-ui__potion-row .html-game-ui__skill-icon {
@@ -667,7 +671,7 @@
 }
 .html-game-ui__potion-quantity { position:absolute; z-index:2; inset:0; display:grid; place-items:center; padding:0; border:0; border-radius:50%; background:transparent; color:#f5d99a; font:700 25px/1 Arial,sans-serif; text-align:center; text-shadow:0 2px 4px #000,0 0 5px rgba(255,220,145,.45); pointer-events:none; }
 .html-game-ui__potion-quantity[hidden] { display:none; }
-.html-game-ui__potion-picker { position:absolute; left:62px; bottom:72px; z-index:20; display:flex; flex-direction:column; gap:5px; width:min(220px,calc(100vw - 80px)); padding:9px; border:1px solid rgba(235,204,143,.8); border-radius:10px; background:linear-gradient(155deg,rgba(36,24,24,.98),rgba(9,15,24,.98)); box-shadow:0 5px 18px rgba(0,0,0,.72),inset 0 0 12px rgba(226,181,103,.1); pointer-events:auto; }
+.html-game-ui__potion-picker { position:absolute; left:108px; bottom:72px; z-index:20; display:flex; flex-direction:column; gap:5px; width:min(220px,calc(100vw - 80px)); padding:9px; border:1px solid rgba(235,204,143,.8); border-radius:10px; background:linear-gradient(155deg,rgba(36,24,24,.98),rgba(9,15,24,.98)); box-shadow:0 5px 18px rgba(0,0,0,.72),inset 0 0 12px rgba(226,181,103,.1); pointer-events:auto; }
 .html-game-ui__potion-picker-title { color:#ffe2a5; font:800 11px/1.3 Arial,sans-serif; letter-spacing:.1em; text-align:center; }
 .html-game-ui__potion-option { display:grid; grid-template-columns:30px minmax(0,1fr) auto; align-items:center; gap:7px; min-height:44px; padding:4px 6px; border:1px solid rgba(226,190,125,.4); border-radius:7px; background:rgba(95,48,31,.42); color:#fff0d4; text-align:left; font:700 11px/1.2 Arial,sans-serif; touch-action:manipulation; }
 .html-game-ui__potion-option-icon { width:28px; height:28px; object-fit:contain; }

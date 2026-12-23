@@ -111,12 +111,21 @@ export default class HtmlGameUI {
       const cooldown = element('span', 'html-game-ui__skill-cooldown');
       cooldown.hidden = true;
       button.append(image, cooldown, quantity);
+      const changeButton = element('button', 'html-game-ui__potion-change', 'TROCAR');
+      changeButton.type = 'button';
+      changeButton.setAttribute('aria-label', 'Escolher ou trocar a poção deste espaço');
+      changeButton.addEventListener('pointerdown', event => event.stopPropagation());
+      changeButton.addEventListener('click', event => {
+        event.preventDefault();
+        event.stopPropagation();
+        this.openPotionPicker(index);
+      });
       const autoToggle = element('button', 'html-game-ui__skill-auto-toggle');
       autoToggle.type = 'button';
       autoToggle.textContent = 'A';
       autoToggle.hidden = true;
       autoToggle.setAttribute('aria-label', 'Alternar uso automático da poção');
-      const entry = { container, button, image, quantity, cooldown, autoToggle, itemId: null, autoEnabled: true };
+      const entry = { container, button, image, quantity, cooldown, changeButton, autoToggle, itemId: null, autoEnabled: true };
       autoToggle.addEventListener('pointerdown', event => event.stopPropagation());
       autoToggle.addEventListener('click', event => {
         event.preventDefault();
@@ -125,8 +134,8 @@ export default class HtmlGameUI {
         this.gameScene?.setQuickPotionAutoEnabled?.(index, !entry.autoEnabled);
         this.refreshCombatControls();
       });
-      container.append(button, autoToggle);
-      button.setAttribute('aria-label', 'Escolher poção para o espaço ' + (index + 1));
+      container.append(button, changeButton, autoToggle);
+      button.setAttribute('aria-label', 'Usar poção equipada no espaço ' + (index + 1) + '; use TROCAR para selecionar outra.');
       button.addEventListener('pointerdown', event => event.stopPropagation());
       button.addEventListener('click', event => {
         event.preventDefault();
@@ -268,9 +277,13 @@ export default class HtmlGameUI {
         : 'Uso automático indisponível');
       entry.autoToggle.title = entry.itemId ? 'Uso automático: ' + (entry.autoEnabled ? 'ligado' : 'desligado') : '';
       entry.button.setAttribute('aria-label', entry.itemId
-        ? item.name + '. Toque para usar; pressione e segure para trocar.'
-        : 'Adicionar poção ao espaço ' + (index + 1));
-      entry.button.title = entry.itemId ? item.name + ' — toque para usar, segure para trocar' : 'Adicionar poção';
+        ? item.name + '. Toque para usar. Use o botão TROCAR para selecionar outra.'
+        : 'Espaço vazio. Use TROCAR para escolher uma poção.');
+      entry.button.title = entry.itemId ? item.name + ' — toque para usar' : 'Espaço vazio';
+      entry.changeButton.textContent = entry.itemId ? 'TROCAR' : 'EQUIPAR';
+      entry.changeButton.setAttribute('aria-label', entry.itemId
+        ? 'Trocar poção do espaço ' + (index + 1)
+        : 'Equipar poção no espaço ' + (index + 1));
     });
     const cooldown = game.combatResolver?.getPlayerAttackCooldown?.(now) || { remainingMs: 0, durationMs: 0, progress: 1, ready: true };
     const remaining = cooldown.remainingMs || 0;
@@ -355,7 +368,7 @@ export default class HtmlGameUI {
       const gap = height <= 620 ? 4 : 6;
       const controlsHeight = 5 * skillSize + autoAttackSize + 6 * gap;
       const top = height - Math.max(12, 12) - controlsHeight;
-      if (x >= 8 && x <= 8 + skillSize + 12 && y >= top - 4 && y <= height - 12) return true;
+      if (x >= 8 && x <= 8 + 112 && y >= top - 4 && y <= height - 12) return true;
     }
     if (!this.portraitButton || this.portraitButton.hidden || !this.scene) return false;
     const width = this.scene.scale.width;
