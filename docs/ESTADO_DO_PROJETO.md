@@ -1,3 +1,8 @@
+## 2.41.200 — alinhar a cobertura do oceano à ilha ativa
+
+- O cálculo dos limites do oceano usa o centro e o raio da geometria da ilha carregada, em vez de reutilizar as coordenadas da ilha inicial nos mapas sem configuração própria de limites.
+- A dimensão do oceano é recalculada pelo formato atual do viewport, pelo zoom mínimo de 0,18 e pela margem de deslocamento da câmera, cobrindo o espaço visível ao redor da ilha.
+
 ## 2.41.199 — padronizar a adaptação de viewport e cobertura do oceano
 
 - O dimensionamento padrão do oceano agora reserva margem de 1,3× para o viewport e o deslocamento da câmera, inclusive nos mapas que usam os limites padrão; a Tundra Boreal recebe o mesmo fator explícito.
