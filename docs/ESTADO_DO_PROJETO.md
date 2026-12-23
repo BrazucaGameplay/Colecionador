@@ -1,3 +1,8 @@
+## 2.41.178 — corrigir a moldura e as ilustrações do Bestiário
+
+- Aplicada ao painel do Bestiário a moldura ornamental vertical existente, removendo o acabamento de grades metálicas usado na Jaula.
+- Corrigida a apresentação dos banners das categorias: proporção preservada, recorte central das artes para ocultar áreas de moldura/texto das cartas e contraste lateral para os rótulos.
+
 ## 2.41.177 — reorganizar a navegação e a galeria do Bestiário
 
 - Substituídas as três opções geométricas por entradas ilustradas com artes existentes de monstro, Boss e waifu, em composição horizontal de códice.

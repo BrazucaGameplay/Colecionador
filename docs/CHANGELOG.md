@@ -1,3 +1,8 @@
+## 2.41.178 — corrigir a moldura e as ilustrações do Bestiário
+
+- Substituída a caixa metálica do Bestiário pela moldura ornamental vermelha e dourada já existente no projeto.
+- Corrigida a distorção das imagens das categorias e reposicionados os rótulos em área de contraste, sem esticar as artes.
+
 ## 2.41.177 — reorganizar a navegação e a galeria do Bestiário
 
 - Reformulada a seleção de categorias com imagens reais já cadastradas no projeto e acabamento visual de códice, sem reutilizar o visual de jaula.

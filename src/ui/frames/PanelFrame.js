@@ -11,6 +11,7 @@ function createElement(tag, className, text) {
 /** Estrutura visual comum de todos os painéis HTML. O conteúdo é fornecido pelo painel. */
 export function createPanelFrame({ key, definition, onClose, onBack, showBack = Boolean(definition.backable) }) {
   const node = createElement('section', 'html-game-ui__panel ' + definition.className);
+  if (definition.frameAsset) node.style.setProperty('--panel-frame-asset', 'url("' + definition.frameAsset + '")');
   node.setAttribute('data-panel-key', key);
   node.setAttribute('role', 'dialog');
   node.setAttribute('aria-modal', 'true');

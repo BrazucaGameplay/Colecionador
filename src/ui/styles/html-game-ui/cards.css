@@ -845,3 +845,107 @@
   }
   .html-game-ui__bestiary-category-art { min-height: 54px; height: min(100%, 15dvh); }
 }
+
+
+/* Bestiário: moldura ilustrada original, sem a grade metálica compartilhada com a Jaula. */
+.html-game-ui__panel--fullscreen.html-game-ui__panel--bestiary {
+  border: clamp(18px, 5vw, 30px) solid transparent;
+  border-image-source: var(--panel-frame-asset);
+  border-image-slice: 180 105 fill;
+  border-image-width: clamp(18px, 5vw, 30px) clamp(14px, 4vw, 24px);
+  border-image-outset: 0;
+  border-image-repeat: stretch;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.html-game-ui__panel--bestiary::before { display: none; }
+.html-game-ui__panel--bestiary::after {
+  top: max(28px, env(safe-area-inset-top));
+  left: 76px;
+  right: 76px;
+  border-bottom: 1px solid rgba(255, 218, 153, .36);
+  color: #ffe4ae;
+  text-shadow: 0 2px 5px rgba(64, 9, 5, .95), 0 0 12px rgba(0,0,0,.8);
+}
+.html-game-ui__panel--bestiary .html-game-ui__bestiary-categories {
+  inset: calc(max(28px, env(safe-area-inset-top)) + 68px) 12px max(28px, env(safe-area-inset-bottom));
+  gap: clamp(10px, 2dvh, 17px);
+  padding: 8px 3px;
+}
+.html-game-ui__panel--bestiary .html-game-ui__bestiary-categories .html-game-ui__button {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  border: 2px solid rgba(226, 185, 112, .82);
+  border-radius: 9px;
+  background: #160d0b;
+  box-shadow: 0 4px 12px rgba(0,0,0,.48), inset 0 0 0 2px rgba(32,13,8,.85);
+  text-align: right;
+}
+.html-game-ui--bestiary .html-game-ui__bestiary-categories .html-game-ui__button > img,
+.html-game-ui__panel--bestiary .html-game-ui__bestiary-categories .html-game-ui__button > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 46%;
+  transform: scale(1.14);
+  opacity: .92;
+  filter: saturate(.9) contrast(1.04);
+}
+.html-game-ui__panel--bestiary .html-game-ui__bestiary-categories .html-game-ui__button::before {
+  z-index: 1;
+  inset: 0;
+  border: 0;
+  border-radius: 7px;
+  background: linear-gradient(90deg, rgba(8,7,8,.02) 0%, rgba(8,7,8,.08) 38%, rgba(12,7,8,.82) 72%, rgba(12,7,8,.94) 100%);
+}
+.html-game-ui__panel--bestiary .html-game-ui__bestiary-categories .html-game-ui__button::after {
+  z-index: 1;
+  top: auto;
+  right: 7%;
+  bottom: 28%;
+  width: 34%;
+  transform: none;
+  background: linear-gradient(90deg, transparent, rgba(255,214,144,.8), transparent);
+}
+.html-game-ui__panel--bestiary .html-game-ui__bestiary-category-art {
+  z-index: 0;
+  min-height: 0;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 46%;
+}
+.html-game-ui__panel--bestiary .html-game-ui__bestiary-categories .html-game-ui__button > span {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  right: clamp(12px, 5vw, 34px);
+  left: 52%;
+  transform: translateY(-50%);
+  padding: 0;
+  color: #ffe2a4;
+  font-size: clamp(19px, 5vw, 27px);
+  line-height: 1.15;
+  letter-spacing: .1em;
+  text-align: center;
+  text-shadow: 0 2px 5px #170805, 0 0 10px #170805;
+}
+.html-game-ui__panel--bestiary .html-game-ui__bestiary-categories .html-game-ui__button:active {
+  transform: scale(.985);
+}
+@media (max-width: 380px) {
+  .html-game-ui__panel--bestiary .html-game-ui__bestiary-categories { inset-inline: 8px; }
+  .html-game-ui__panel--bestiary .html-game-ui__bestiary-categories .html-game-ui__button > span {
+    left: 48%;
+    right: 8px;
+    font-size: 18px;
+  }
+}
+@media (max-height: 620px) {
+  .html-game-ui__panel--bestiary .html-game-ui__bestiary-categories {
+    inset-block: calc(max(20px, env(safe-area-inset-top)) + 60px) max(20px, env(safe-area-inset-bottom));
+  }
+}

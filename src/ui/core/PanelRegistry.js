@@ -18,6 +18,7 @@ const definitions = {
   bestiary: {
     label: 'Bestiário',
     className: 'html-game-ui__panel--fullscreen html-game-ui__panel--bestiary',
+    frameAsset: asset('assets/ui/panels/Painel_1440x2160.webp'),
     closeable: true,
     backable: true,
     grid: { minColumnWidth: 92, maxColumns: 3, gap: 10 }
