@@ -6,12 +6,12 @@ function setup() {
   const calls = [];
   const game = {
     scene: { restart: () => calls.push('restart') },
-    saveManager: { save: patch => { calls.push(['save', patch]); return true; } },
+    saveManager: { data: { islandPositions: { 'island-01': { x: 500, y: 600 }, 'island-03': { x: 700, y: 800 } } }, save: patch => { calls.push(['save', patch]); return true; } },
     registry: { set: (key, value) => calls.push(['registry', key, value]) },
     player: { alive: true }, activeIslandId: 'island-01',
     movementEngine: { clearManualDestination: () => calls.push('clear') },
     showLoadingScreen: message => calls.push(['loading', message]),
-    flushProgress: () => calls.push('flush'), writeProgress: () => { calls.push('write'); return true; }
+    flushProgress: () => calls.push('flush'), writeProgress: overrides => { calls.push(['write', overrides]); return true; }
   };
   return { game, calls };
 }
@@ -35,5 +35,8 @@ test('a troca válida exibe o carregamento antes de reiniciar e preserva o desti
   assert.ok(loadingIndex >= 0);
   assert.ok(restartIndex > loadingIndex);
   assert.equal(game._islandTransitionPending, true);
-  assert.ok(calls.some(call => Array.isArray(call) && call[0] === 'save' && call[1].currentIslandId === 'island-02'));
+  const write = calls.find(call => Array.isArray(call) && call[0] === 'write');
+  assert.equal(write[1].currentIslandId, 'island-02');
+  assert.equal(Object.hasOwn(write[1].islandPositions, 'island-01'), false);
+  assert.deepEqual(write[1].islandPositions['island-03'], { x: 700, y: 800 });
 });

@@ -1,3 +1,8 @@
+## 2.41.185 — resetar mapas ao retornar à Base
+
+- Ao sair de uma ilha externa para a Base por teletransporte, a posição anterior dessa ilha é removida do save; ao retornar, o mapa inicia no spawn padrão.
+- O retorno à Base por morte aplica a mesma limpeza, preservando posições salvas de outras ilhas e todo o progresso permanente do jogador.
+
 ## 2.41.184 — corrigir a detecção do primeiro acesso
 
 - SaveManager reconhece como novo o save que contém somente metadados, inclusive quando Preload o criou antes da cena Game.

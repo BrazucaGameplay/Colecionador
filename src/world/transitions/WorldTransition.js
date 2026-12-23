@@ -31,7 +31,11 @@ export default class WorldTransition {
     }
 
     game.flushProgress?.();
-    if (!game.writeProgress?.({ currentIslandId: islandId })) {
+    const islandPositions = { ...(game.saveManager.data?.islandPositions || {}) };
+    if (game.activeIslandId !== 'island-07' && islandId === 'island-07') {
+      delete islandPositions[game.activeIslandId];
+    }
+    if (!game.writeProgress?.({ currentIslandId: islandId, islandPositions })) {
       if (requiresKey) {
         game.itemInventory.add(ACCESS_KEY_ITEM_ID, 1);
         game.flushProgress?.();
