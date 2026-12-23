@@ -1,3 +1,8 @@
+## 2.41.184 — corrigir a detecção do primeiro acesso
+
+- SaveManager reconhece como novo o save que contém somente metadados, inclusive quando Preload o criou antes da cena Game.
+- O saldo inicial de 1.000 Gold passa a ser concedido nesse primeiro acesso; saves com progresso permanecem inalterados.
+
 ## 2.41.183 — conceder saldo inicial ao novo jogador
 
 - Novos saves recebem 1.000 Gold uma única vez, no primeiro carregamento; saves existentes mantêm o saldo atual.

@@ -66,6 +66,9 @@ export default class SaveManager {
         if (!saved) throw new TypeError('Estrutura de save inválida.');
         const migration = migrateSaveData(saved);
         this.data = migration.data;
+        // Preload também consulta o save para restaurar a skin e pode criar o save vazio antes de Game.
+        // Um save contendo apenas metadados continua sendo um primeiro acesso, não progresso existente.
+        this.isNewSave = Object.keys(this.data).every(key => key === 'schemaVersion' || key === 'at');
         this.corrupted = false;
         this.incompatible = !migration.supported;
         if (this.incompatible) {
