@@ -1,3 +1,9 @@
+## 2.41.174 — cadastrar poções de vida e qualidade máxima
+
+- Cadastradas as poções de vida Inferior (250, 50 Gold), Média (500, 500 Gold) e Superior (1.000, 1.000 Gold), usando os quatro assets do último upload.
+- Cadastrada a Poção de Qualidade Máxima (100 Gold): a próxima carta adquirida em até 60 segundos recebe qualidade S (Rainha).
+- Recarga compartilhada de 5 segundos preservada para todos os consumíveis; o prazo da garantia é persistido em horário absoluto e continua correndo com o jogo fechado.
+
 ## 2.41.173 — generalizar consumíveis e efeitos temporários
 
 - Consumíveis declaram efeitos no catálogo; restauração de vida/energia mantém compatibilidade com os itens existentes.

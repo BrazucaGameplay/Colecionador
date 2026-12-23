@@ -61,6 +61,7 @@ export default class Game extends Phaser.Scene {
     document.addEventListener('pause', this._flushOnNativePause);
     this.game.events.on(Phaser.Core.Events.PAUSE, this._flushOnNativePause);
     this.savedProgress = this.saveManager.load();
+    this.guaranteedCardQualityUntil = Math.max(0, Number(this.savedProgress.guaranteedCardQualityUntil) || 0);
     this.islandCoordinateVersions = { ...(this.savedProgress.islandCoordinateVersions || {}) };
     if ((Number(this.islandCoordinateVersions['island-03']) || 0) < 2) {
       const positions = { ...(this.savedProgress.islandPositions || {}) };
@@ -256,7 +257,7 @@ export default class Game extends Phaser.Scene {
             sourceSpeciesId: monster.definition.id,
             instanceId: `waifu-${crypto.randomUUID()}`
           };
-          this.waifuCollectionStore.add(acquisition);
+          this.waifuCollectionStore.add(this.applyGuaranteedCardQuality(acquisition));
           this.waifuEquipment?.setCollection(this.waifuCollection);
           this.waifuHouse?.setCollection(this.waifuCollection);
           // A carta entra na coleção e é salva sem gerar aviso flutuante na tela.
@@ -292,7 +293,7 @@ export default class Game extends Phaser.Scene {
             sourceBossId: monster.definition.id,
             instanceId: `waifu-${crypto.randomUUID()}`
           };
-          this.waifuCollectionStore.add(acquisition);
+          this.waifuCollectionStore.add(this.applyGuaranteedCardQuality(acquisition));
           this.waifuEquipment?.setCollection(this.waifuCollection);
           this.waifuHouse?.setCollection(this.waifuCollection);
         }
@@ -316,7 +317,7 @@ export default class Game extends Phaser.Scene {
               obtainedAt: Date.now(), sourceBossId: monster.id,
               instanceId: `waifu-${crypto.randomUUID()}`
             };
-            this.waifuCollectionStore.add(acquisition);
+            this.waifuCollectionStore.add(this.applyGuaranteedCardQuality(acquisition));
             this.waifuEquipment?.setCollection(this.waifuCollection);
             this.waifuHouse?.setCollection(this.waifuCollection);
           }
@@ -619,6 +620,7 @@ export default class Game extends Phaser.Scene {
     const previousHouseSlots = this.waifuHouse?.toSaveData() || Array(12).fill(null);
     const previousEquippedIds = this.waifuEquipment?.toSaveData() || [];
     const previousOffering = { ...this.statueOffering };
+    const previousGuaranteedCardQualityUntil = this.guaranteedCardQualityUntil;
     const selected = new Set(selectedInstanceIds);
     for (let index = this.waifuCollection.length - 1; index >= 0; index -= 1) {
       if (selected.has(this.waifuCollection[index]?.instanceId)) this.waifuCollection.splice(index, 1);
@@ -628,14 +630,14 @@ export default class Game extends Phaser.Scene {
     this.statueOffering = { offeredCount: offeringResult.offeredCount };
     let acquisition = null;
     if (offeringResult.rewarded) {
-      acquisition = Object.freeze({
+      acquisition = Object.freeze(this.applyGuaranteedCardQuality({
         waifuId: 'hecathria',
         name: 'Hécathria',
         quality: rollHecathriaQuality(),
         obtainedAt: Date.now(),
         sourceInteractionId: 'cordilheira-wizard-statue',
         instanceId: 'waifu-' + crypto.randomUUID()
-      });
+      }));
       this.waifuCollection.push(acquisition);
     }
 
@@ -646,6 +648,7 @@ export default class Game extends Phaser.Scene {
     if (!saved) {
       this.waifuCollection.splice(0, this.waifuCollection.length, ...previousCollection);
       this.statueOffering = previousOffering;
+      this.guaranteedCardQualityUntil = previousGuaranteedCardQualityUntil;
       if (this.waifuHouse) { this.waifuHouse.collection = this.waifuCollection; this.waifuHouse.slots = previousHouseSlots; }
       if (this.waifuEquipment) { this.waifuEquipment.collection = this.waifuCollection; this.waifuEquipment.equippedIds = previousEquippedIds; }
       this.waifuAbilities?.reconcileEquipment();
@@ -665,6 +668,12 @@ export default class Game extends Phaser.Scene {
       : this.combatDirector?.selectTarget(now);
     if (!this.abilityRuntime) return { changed: false, reason: 'ability-runtime-unavailable' };
     return this.abilityRuntime.activate(instanceId, target, now);
+  }
+
+  applyGuaranteedCardQuality(acquisition) {
+    if (!acquisition || this.guaranteedCardQualityUntil <= Date.now()) return acquisition;
+    this.guaranteedCardQualityUntil = 0;
+    return { ...acquisition, quality: 'S' };
   }
 
   purchaseShopItem(itemId, quantity = 1) {
@@ -763,6 +772,7 @@ export default class Game extends Phaser.Scene {
     const previousHealth = player.health;
     const previousEnergy = player.energy;
     const previousEffects = this.consumableEffects?.toSaveData() || [];
+    const previousGuaranteedCardQualityUntil = this.guaranteedCardQualityUntil;
     const restored = {};
     for (const effect of effects) {
       if (effect?.type !== 'restore-resource' || !Number.isFinite(effect.amount) || effect.amount <= 0) continue;
@@ -776,19 +786,27 @@ export default class Game extends Phaser.Scene {
         restored.energy = (restored.energy || 0) + player.energy - before;
       }
     }
+    let qualityBoostActivated = false;
+    for (const effect of effects) {
+      if (effect?.type !== 'guarantee-next-card-quality' || effect.quality !== 'S' ||
+          !Number.isFinite(effect.durationMs) || effect.durationMs <= 0) continue;
+      this.guaranteedCardQualityUntil = Date.now() + effect.durationMs;
+      qualityBoostActivated = true;
+    }
     const timedEffects = this.consumableEffects?.applyItem(item, Date.now());
     const restoredTotal = Object.values(restored).reduce((sum, amount) => sum + amount, 0);
-    if (restoredTotal <= 0 && !timedEffects?.changed) return { changed: false, reason: 'no-effect' };
+    if (restoredTotal <= 0 && !timedEffects?.changed && !qualityBoostActivated) return { changed: false, reason: 'no-effect' };
     const consumed = this.itemInventory?.consume(itemId);
     if (!consumed?.changed) {
       player.health = previousHealth;
       player.energy = previousEnergy;
       this.consumableEffects?.replaceActiveEffects(previousEffects);
+      this.guaranteedCardQualityUntil = previousGuaranteedCardQualityUntil;
       return consumed || { changed: false, reason: 'inventory-unavailable' };
     }
     this.nextPotionUseAt = now + 5000;
     this.uiScene?.htmlUI?.refreshCombatControls?.();
-    return { changed: true, restored, restoredTotal, activeEffects: timedEffects?.count || 0, quantity: consumed.quantity };
+    return { changed: true, restored, restoredTotal, activeEffects: timedEffects?.count || 0, qualityBoostActivated, quantity: consumed.quantity };
   }
 
   giveGiftToWaifu(instanceId, itemId) {
@@ -815,6 +833,7 @@ export default class Game extends Phaser.Scene {
       quickPotionSlots: this.getQuickPotionSlots(),
       quickPotionAutoEnabled: this.getQuickPotionAutoEnabled(),
       activeConsumableEffects: this.consumableEffects?.toSaveData() || [],
+      guaranteedCardQualityUntil: this.guaranteedCardQualityUntil || 0,
       statueOffering: this.statueOffering || { offeredCount: 0 },
       activeWaifuSkinIds: this.waifuAbilities?.getActiveSkinIds() || [],
       currentIslandId: this.activeIslandId || 'island-01', islandPositions,
