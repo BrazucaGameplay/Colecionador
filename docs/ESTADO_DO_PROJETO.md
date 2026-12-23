@@ -1,3 +1,7 @@
+## 2.41.155 — preservar a animação do Altar Demoníaco
+
+- `DemonAltarPanel.refresh()` compara a assinatura da coleção e só reconstrói a galeria quando as pilhas/instâncias mudam. Atualizações de saldo e resumo não destroem os tiles em animação nem reiniciam a rolagem.
+
 ## 2.41.154 — normalizar IDs das cartas animadas no altar
 
 - A busca das cartas selecionadas na galeria normaliza os IDs das instâncias, garantindo que a etapa de animação localize as pilhas correspondentes.

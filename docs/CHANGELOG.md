@@ -1,3 +1,8 @@
+## 2.41.155 — preservar a animação do Altar Demoníaco
+
+- A galeria deixa de ser reconstruída a cada atualização da HUD; só é recriada quando a coleção muda, preservando a animação de queima e a posição de rolagem.
+- O resumo, saldo e recompensa continuam sendo atualizados sem substituir os elementos animados.
+
 ## 2.41.154 — normalizar IDs das cartas animadas no altar
 
 - Corrigido o cruzamento entre instâncias selecionadas e pilhas visuais: os IDs são normalizados como texto antes da busca dos tiles.

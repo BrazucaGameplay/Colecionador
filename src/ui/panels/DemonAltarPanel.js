@@ -102,8 +102,9 @@ export default class DemonAltarPanel {
   render() {
     if (!this.root) return;
     this.gallery?.destroy();
+    const stacks = this.getCollectionStacks();
     this.gallery = new CardGallery(this.galleryHost, {
-      entries: this.getCollectionStacks(),
+      entries: stacks,
       category: 'waifus',
       layout: { minColumnWidth: 76, maxColumns: 3, gap: 12 },
       waifuPresentation: 'collection',
@@ -115,6 +116,10 @@ export default class DemonAltarPanel {
         this.refreshSummary();
       }
     });
+    this.gallerySignature = JSON.stringify(stacks.map(stack => [
+      stack.id,
+      stack.instanceIds.map(id => String(id))
+    ]));
     this.refreshSummary();
   }
 
@@ -175,7 +180,23 @@ export default class DemonAltarPanel {
     }
   }
 
-  refresh() { this.render(); }
+  getCollectionSignature() {
+    return JSON.stringify(this.getCollectionStacks().map(stack => [
+      stack.id,
+      stack.instanceIds.map(id => String(id))
+    ]));
+  }
+
+  refresh() {
+    if (!this.root) return;
+    // A HUD chama refresh periodicamente. Preservar a galeria evita cancelar
+    // a animação de queima e mantém a posição de rolagem durante o painel aberto.
+    if (!this.pending && this.getCollectionSignature() !== this.gallerySignature) {
+      this.render();
+      return;
+    }
+    this.refreshSummary();
+  }
 
   destroy() {
     this.gallery?.destroy();
