@@ -1,3 +1,8 @@
+## 2.41.159 — limitar a chama à carta sacrificada
+
+- O tamanho e a posição do SVG agora são calculados a partir da área real da arte da carta, em vez da altura total do tile que também inclui o contador.
+- Reduzida a expansão externa da chama e removido o empilhamento elevado do tile, evitando que o fogo invada cartas vizinhas e a linha seguinte.
+
 ## 2.41.158 — aprimorar a subida das labaredas negras
 
 - Removido o recorte horizontal que escondia a parte superior da chama no início; o fogo agora sobe com a silhueta completa, partindo de baixo da carta.

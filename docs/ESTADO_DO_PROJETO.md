@@ -1,3 +1,8 @@
+## 2.41.159 — limitar a chama à carta sacrificada
+
+- O overlay recebe posição e dimensões calculadas pela área real da arte; o contador abaixo da carta não entra mais na referência de tamanho.
+- A chama ultrapassa discretamente a borda da carta, sem ocupar o espaço das cartas vizinhas.
+
 ## 2.41.158 — aprimorar a chama do Altar Demoníaco
 
 - A chama negra não usa mais recorte progressivo: surge abaixo da carta e sobe com as pontas visíveis desde o início.

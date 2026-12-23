@@ -192,9 +192,9 @@
 
 
 /* Sacrifício: labaredas negras orgânicas sobem e cobrem a carta. */
-.html-game-ui__demon-altar-gallery .html-game-ui__card-tile.is-burning{position:relative;z-index:12;pointer-events:none}
+.html-game-ui__demon-altar-gallery .html-game-ui__card-tile.is-burning{position:relative;z-index:2;pointer-events:none}
 .html-game-ui__demon-altar-gallery .altar-flame-overlay{
-  position:absolute;z-index:14;top:-34%;left:-12%;width:124%;height:142%;
+  position:absolute;z-index:2;
   display:block;overflow:visible;pointer-events:none;opacity:0;
   transform:translate3d(0,30%,0) scaleY(.82);transform-origin:50% 100%;
   animation:altar-flame-lift 1280ms cubic-bezier(.18,.7,.24,1) both;
