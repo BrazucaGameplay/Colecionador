@@ -1,3 +1,8 @@
+## 2.41.193 — usar o ponto de entrada configurado
+
+- A inicialização deixa de executar uma busca variável na grade caminhável para decidir o nascimento. O jogador passa a nascer diretamente no ponto `approach` definido para o portal da ilha, com validação dos limites do mapa.
+- Isso remove a etapa de busca que podia impedir a conclusão do carregamento em entradas posteriores e mantém o spawn em frente ao portal em todas as visitas.
+
 ## 2.41.192 — padronizar a inicialização dos mapas
 
 - A grade caminhável passa a ser reconstruída em toda inicialização do mapa, sem recuperar uma versão persistida no IndexedDB. A montagem da navegação e a resolução do ponto de entrada seguem o mesmo fluxo da primeira visita em todas as entradas.

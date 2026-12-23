@@ -176,11 +176,15 @@ export default class WorldBootstrap {
 
     onProgress?.(0.99, 'Preparando ponto de entrada...');
     const entryPoint = config.interactions?.islandHub?.approach || config.spawn;
-    const spawn = scene.navigation.findNearestWalkablePoint(
-      entryPoint?.x ?? scene.worldWidth / 2,
-      entryPoint?.y ?? scene.worldHeight / 2
-    );
-    if (!spawn) throw new Error('Não foi encontrado um ponto caminhável para iniciar o jogador.');
+    if (!Number.isFinite(entryPoint?.x) || !Number.isFinite(entryPoint?.y) ||
+        entryPoint.x < 0 || entryPoint.y < 0 ||
+        entryPoint.x > scene.worldWidth || entryPoint.y > scene.worldHeight) {
+      throw new Error('Ponto de entrada inválido na configuração da ilha: ' + config.id);
+    }
+    // O ponto de aproximação do portal é o spawn oficial da ilha. Não procurar
+    // outro ponto pela grade de navegação: a busca podia falhar em reentradas
+    // apesar de o ponto de entrada configurado continuar sendo o mesmo.
+    const spawn = { x: entryPoint.x, y: entryPoint.y };
 
     this.initialized = true;
     return spawn;
