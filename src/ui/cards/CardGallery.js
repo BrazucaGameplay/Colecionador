@@ -284,8 +284,10 @@ export default class CardGallery {
       tile.addEventListener('animationend', onAnimationEnd);
       tile.addEventListener('animationcancel', onAnimationCancel);
       tile.classList.add('is-burning');
-      // Fallback para navegadores que não entregam animationend/animationcancel.
-      timeout = globalThis.setTimeout(finish, 1600);
+      // Confirma o estilo e inicia a animação antes de aguardar seu término.
+      void tile.offsetWidth;
+      // Fallback maior que a duração visual para não reconstruir a galeria antes da queima.
+      timeout = globalThis.setTimeout(finish, 3200);
     })));
     return results.every(Boolean);
   }

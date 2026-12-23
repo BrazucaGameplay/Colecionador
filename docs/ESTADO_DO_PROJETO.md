@@ -1,6 +1,11 @@
-## 2.41.152 — restaurar a animação do sacrifício
+## 2.41.153 — prolongar e iniciar explicitamente a queima das cartas
 
-- A animação de chamas mantém duração visível mesmo quando o sistema operacional solicita movimento reduzido; o altar não elimina o efeito visual.
+- A animação visual do sacrifício dura 2.600 ms; a galeria confirma o início do estilo antes de aguardar o fim do efeito.
+- A transação só é executada após a conclusão visual ou o tempo-limite de segurança de 3.200 ms.
+
+## 2.41.152 — remover a redução da animação do sacrifício
+
+- Removida a regra que reduzia a animação a 1 ms em dispositivos com movimento reduzido.
 
 ## 2.41.151 — proteger o processamento do Altar Demoníaco
 

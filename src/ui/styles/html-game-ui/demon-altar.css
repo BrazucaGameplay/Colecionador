@@ -197,7 +197,7 @@
   z-index:4;
   pointer-events:none;
   transform-origin:50% 100%;
-  animation:altar-card-consumed 1180ms cubic-bezier(.35,.02,.7,.42) both;
+  animation:altar-card-consumed 2600ms cubic-bezier(.35,.02,.7,.42) both;
 }
 .html-game-ui__demon-altar-gallery .html-game-ui__card-tile.is-burning .html-game-ui__waifu-card-art{
   isolation:isolate;
@@ -215,7 +215,7 @@
     linear-gradient(0deg,rgba(255,245,177,.98) 0%,rgba(255,137,32,.94) 12%,rgba(197,35,17,.78) 29%,rgba(78,18,17,.12) 56%,transparent 76%);
   mix-blend-mode:screen;
   clip-path:inset(100% -4% -4% -4%);
-  animation:altar-flame-rise 1180ms ease-in both;
+  animation:altar-flame-rise 2600ms ease-in both;
 }
 .html-game-ui__demon-altar-gallery .html-game-ui__card-tile.is-burning .html-game-ui__waifu-card-art::before{
   content:"";
@@ -229,7 +229,7 @@
     radial-gradient(circle at 43% 91%,#fff0bd 0 1px,transparent 2px),
     radial-gradient(circle at 86% 88%,#ff7c32 0 1px,transparent 2px);
   opacity:0;
-  animation:altar-embers 1180ms ease-out both;
+  animation:altar-embers 2600ms ease-out both;
 }
 @keyframes altar-flame-rise{
   0%{clip-path:inset(100% -4% -4% -4%);opacity:.2;filter:blur(2px)}

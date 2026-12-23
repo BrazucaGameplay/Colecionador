@@ -1,7 +1,13 @@
-## 2.41.152 — restaurar a animação do sacrifício
+## 2.41.153 — prolongar e iniciar explicitamente a queima das cartas
+
+- A sequência de chamas, brasas e desaparecimento passa de 1.180 ms para 2.600 ms, tornando a queima perceptível antes da conversão.
+- A galeria força a atualização do estilo após aplicar a classe de queima e aguarda até 3.200 ms como proteção para navegadores sem evento de animação.
+- Versão PATCH: 2.41.152 → 2.41.153.
+
+## 2.41.152 — remover a redução da animação do sacrifício
 
 - Removida a regra de movimento reduzido que reduzia as chamas e o desaparecimento das cartas a 1 ms, tornando o efeito invisível em dispositivos com essa preferência ativa.
-- Mantida a sequência visual de fogo de 1.180 ms antes da transação do altar.
+- Mantida a sequência visual de fogo antes da transação do altar.
 
 - Versão PATCH: 2.41.151 → 2.41.152.
 
