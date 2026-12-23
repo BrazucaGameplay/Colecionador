@@ -274,32 +274,35 @@ async function createIslandWalkableMask(scene, config) {
     } finally { canvas.width = 0; canvas.height = 0; }
   }
 
+const OCEAN_BACKGROUND_MIN_ZOOM = 0.18;
+
 function updateOceanBounds(scene, viewWidth, viewHeight, config = {}) {
     const shape = config.shape || ISLAND_SHAPE;
     scene.oceanBounds = calculateOceanBounds(viewWidth, viewHeight, shape, config.oceanBounds ? config.world : null, config.oceanBounds || null);
+
+    // O oceano é uma camada de tela, não um retângulo finito preso à ilha.
+    // O tamanho cobre o viewport inteiro no menor zoom permitido pela câmera.
     if (scene.oceanBackground) {
       scene.oceanBackground
-        .setPosition(shape.centerX, shape.centerY)
-        .setSize(scene.oceanBounds.width, scene.oceanBounds.height);
+        .setPosition(viewWidth / 2, viewHeight / 2)
+        .setSize(viewWidth / OCEAN_BACKGROUND_MIN_ZOOM, viewHeight / OCEAN_BACKGROUND_MIN_ZOOM);
     }
   }
 
 function createOceanBackground(scene, config = {}) {
-    const shape = config.shape || ISLAND_SHAPE;
     const texture = scene.textures.get('ocean-pattern');
     if (!texture?.getSourceImage?.()) {
       throw new Error('A textura original do oceano não foi carregada.');
     }
 
-    // A área visual do oceano acompanha a geometria e as dimensões da ilha ativa.
     updateOceanBounds(scene, scene.scale.width, scene.scale.height, config);
     scene.oceanBackground = scene.add.tileSprite(
-      shape.centerX,
-      shape.centerY,
-      scene.oceanBounds.width,
-      scene.oceanBounds.height,
+      scene.scale.width / 2,
+      scene.scale.height / 2,
+      scene.scale.width / OCEAN_BACKGROUND_MIN_ZOOM,
+      scene.scale.height / OCEAN_BACKGROUND_MIN_ZOOM,
       'ocean-pattern'
-    ).setOrigin(0.5).setDepth(-1200);
+    ).setOrigin(0.5).setScrollFactor(0).setDepth(-1200);
 
     scene.oceanBackground.setTilePosition(0, 0);
   }

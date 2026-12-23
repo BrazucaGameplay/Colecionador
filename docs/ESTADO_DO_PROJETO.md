@@ -1,3 +1,9 @@
+## 2.41.201 — fixar o oceano ao viewport
+
+- O oceano deixa de ser um retângulo finito centrado na ilha e passa a ser uma camada de fundo com deslocamento de câmera independente (`scrollFactor 0`).
+- A camada é centralizada no viewport e dimensionada para cobrir a tela inteira no menor zoom permitido; o redimensionamento do canvas recalcula sua posição e dimensão pelo viewport lógico atual.
+- Os limites de mundo continuam separados para o controle de deslocamento da câmera; não definem mais a área visual do oceano.
+
 ## 2.41.200 — alinhar a cobertura do oceano à ilha ativa
 
 - O cálculo dos limites do oceano usa o centro e o raio da geometria da ilha carregada, em vez de reutilizar as coordenadas da ilha inicial nos mapas sem configuração própria de limites.
