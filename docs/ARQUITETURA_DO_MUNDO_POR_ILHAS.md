@@ -2,7 +2,7 @@
 
 **Projeto:** Conquistador de Waifu's  
 **Status:** sete ilhas cadastradas e carregadas isoladamente. A Base é a primeira do catálogo e o ponto inicial/de retorno; seu ID interno permanece `island-07` para preservar saves e referências. Usa o terreno WebP original 1448 × 1086, mundo 4096 × 3072, navegação restrita ao piso interno e spawn central em (2048, 1536), ajustado à célula caminhável mais próxima. O portal com cristal azul, incorporado ao terreno, possui área de interação que abre o painel de destinos; não recebe arte ou marcador sobreposto. Baú, jaulas, Bestiário, loja e Casa são estruturas independentes conforme o layout ativo; a loja abre um painel HTML de tela cheia sobre o mapa e aguarda cadastro de produtos e preços. Árvores e spawns de monstros não estão cadastrados na Base. A Ilha 5 (`island-05`, Masmorra Glacial) mantém o terreno WebP alfa original; as demais ilhas e a regra de uma ilha jogável por vez permanecem preservadas. Revisão visual e de desempenho no Android continua pendente.
-**Data:** 16/12/2026  
+**Data:** 23/12/2026  
 **Branch de referência:** main
 
 ## 1. Decisão de produto
@@ -115,24 +115,23 @@ Isso é uma arquitetura-alvo, não uma afirmação de que tais módulos já exis
 - `island-04` (Tundra Boreal) está cadastrada em `src/world/islands/glacial/config.js`, com mundo 6000 × 10800, terreno 6000 × 6000 em Y=2400 e faixas oceânicas de 2400 unidades acima e abaixo; o centro do terreno e do mundo coincide em Y=5400. O terreno WebP de 1500 × 1500 é carregado sob demanda e a navegação é calculada pelo alfa. Após a transferência da Dungeon, o layout contém 28 instâncias de oito assets decorativos: fortaleza, mão de gelo, pinheiros, troncos, arbustos, rochas, poços de gelo e cristais L3. O portal de retorno usa `idle_strip9.png`; o Gigante de Gelo, o Lobo Invernal e os encontros da ilha permanecem associados à Ilha 4. Os cinco poços são elementos de chão sem colisão.
 - `island-05` (Masmorra Glacial) usa `public/assets/world/islands/island-05/terrain.webp`, o mesmo blob WebP alfa de 800 × 465 anteriormente registrado como `dungeon_glacial.webp` na Ilha 4. O arquivo foi movido sem recompressão ou alteração. O mundo mede 5574 × 3240 (escala 1,5×), preservando a proporção visual do asset; o carregamento e a máscara caminhável são independentes. Spawn e portal ficam em posições proporcionais ao novo tamanho; o portal animado usa escala visual 3,375, igual à Ilha 4. A ilha ainda não possui zonas de monstros nem Boss próprios.
 
-Estado atualizado em 28/11/2026:
+## 8. Estado atual da implementação
 
-- `Preload` carrega o oceano em `ocean-pattern`, o terreno em `island-terrain` e as texturas de árvores a partir de `public/assets/world/`.
-- `WorldBootstrap` instancia uma única imagem estática de terreno, `terreno-floresta.webp`, dimensionada para o mundo de 4096 x 4096; os limites do oceano são calculados em `OceanBounds.js` conforme viewport e zoom mínimo.
-- O layout de árvores está em `src/world/map-layout/island-01.js`; os spawns de monstros ficam em `src/world/spawn-layout/island-01.js`.
-- `WorldObjectManager` instancia as árvores; `WorldDepthManager` e `WorldCollisionManager` tratam profundidade e obstáculos.
-- `WorldNavigation` constrói a máscara caminhável a partir do alfa do terreno, pré-calcula a grade e usa cache persistente versionado em IndexedDB quando o hash do terreno pode ser obtido. `CameraController` e `GameSystemsBootstrap` coordenam câmera e sistemas de gameplay fora de `Game`.
-- `scripts/validate-tree-layout.mjs` valida posições no build e gera `island-01.validated.json`, que limita as árvores instanciadas às posições aprovadas.
-- `island-01` (Floresta dos Novatos) e `island-02` (Cordilheira Nefasta) estão cadastradas como destinos disponíveis. O catálogo mantém destinos futuros indisponíveis em cinza.
-- A terceira ilha (`island-03`, Pântano dos Olhos) está cadastrada em `src/world/islands/pantano-dos-olhos/config.js`, com terreno WebP alfa de 3072 × 3072, spawn central, 15 estruturas decorativas e portal de pedra funcional para abrir o seletor de destinos. Os assets são carregados e liberados sob demanda pelo `IslandLoader`; áudio regional próprio e spawns de monstros continuam pendentes.
-- A estátua `cordilheira-wizard-statue` no Cordilheira Nefasta usa a arte já carregada `estatua_hq_1024x1536.webp` e uma área de toque própria. O primeiro toque direciona o jogador ao ponto caminhável configurado; um novo toque dentro do alcance abre a troca. A regra inicial consome 20 cartas quaisquer da coleção e concede uma instância de Hécathria; a gravação é imediata e a confirmação fica bloqueada durante a operação.
-- O Cordilheira Nefasta usa `public/assets/world/islands/island-02/terrain.webp`, 3072 × 3072 com canal alfa, e `portal_pedra_525.webp` como portal final. O portal está configurado em (1672, 2372), escala 1,4784 (redução de 20%); o ponto de aproximação (1672, 2572) mantém o jogador dentro do alcance de interação. O toque no portal usa `tryInteractWithIslandHub` e abre o painel de destinos. O asset é carregado/liberado pelo `IslandLoader`; o desenho provisório por elipses foi removido. O layout final aprovado posiciona montanha rochosa (`montanha_pedras_525.webp`) em (1616, 864), caverna (`caverna_musgo_525.webp`) em (1960, 936), portal demoníaco (`portal_cranio_525.webp`) em (464, 1369), três árvores secas (`arvore_seca_webp_384.webp`) em (669, 1188), (2450, 1550) e (1040, 2130), reutilizando a mesma textura, e estátua de mago (`estatua_hq_1024x1536.webp`, 1024 × 1536, altura-alvo 941) em (1454, 1488), além do portal de pedra funcional (`portal_pedra_525.webp`) em (1672, 2372). O editor temporário foi removido após a gravação das coordenadas finais; colisões da montanha e caverna e a área de interação/aproximação do portal acompanham suas posições definitivas. Moinho, torre do mago, forja e fonte de potes continuam fora da configuração ativa. O portal fica na área amarela da referência Android e a montanha na região superior direita, deslocada para dentro do terreno para que toda a arte permaneça sobre a ilha. O `IslandLoader` carrega/libera somente os assets ativos da ilha e `WorldObjectManager` aplica profundidade Y e obstáculos na base. Vegetação e spawns de monstros próprios ainda pendentes.
-- A oca da Árvore Ancestral abre o painel de seleção. O carregador monta e libera os assets exclusivos da ilha ativa.
-- A infraestrutura de transição e persistência está preparada e há duas configurações reais no catálogo. A troca usa o salvamento da posição, reinício da cena e liberação dos recursos da ilha anterior; validação de ponta a ponta no Android permanece pendente.
-- `WorldTransition` valida o destino, grava a ilha atual, exibe a tela HTML de carregamento e reinicia a cena `Game`. A tela permanece visível enquanto `IslandLoader` carrega os assets e `WorldBootstrap` monta terreno, máscara caminhável, árvores, estruturas e colisões; `GameUI` sinaliza quando a ilha está pronta. A cena anterior libera os recursos exclusivos no shutdown antes do carregamento da próxima ilha. Conexões genéricas de saída/entrada por IDs ainda não foram implementadas.
-- A persistência individual por ilha cobre a posição de retorno; o estado de monstros, baús e objetos coletados ainda não está modelado.
+Estado conferido em 23/12/2026:
 
-A implementação atual usa uma imagem WebP de terreno completo como base visual, objetos ambientais independentes e navegação calculada/cacheada a partir da máscara alfa.
+- O catálogo registra sete ilhas disponíveis. A Base (`island-07`) é o ponto central de seleção e retorno; o ID é preservado para compatibilidade com saves.
+- `IslandCatalog` mantém os metadados e configurações. `IslandLoader` carrega e libera os recursos específicos da ilha ativa.
+- `WorldBootstrap` monta o terreno, a máscara caminhável, obstáculos, objetos, profundidade, colisões e interação do portal.
+- `WorldNavigation` fornece validação de caminhabilidade e rotas. A área caminhável pode combinar o alfa do terreno, polígonos e obstáculos configurados por ilha.
+- `WorldObjectManager`, `WorldDepthManager` e `WorldCollisionManager` instanciam objetos e coordenam profundidade e obstáculos.
+- `WorldTransition` valida o destino, persiste o estado necessário, mostra a tela de carregamento e reinicia a cena para montar a ilha seguinte. A implementação atual não representa ainda um grafo genérico de conexões entre saídas e entradas.
+- O fundo externo às ilhas é a textura repetida de nuvens aplicada por CSS em `html`, `body` e `#game`. O canvas Phaser é transparente para deixar esse fundo visível.
+- A textura visual do oceano foi removida do preload e não é renderizada. Apesar disso, o código ainda usa os nomes legados `OceanBounds`, `oceanBounds` e `updateOceanBounds` para os limites usados pela câmera. Esses limites continuam ativos para restringir o deslocamento da câmera; não representam uma camada visual de oceano.
+- A validação de assets das ilhas é executada pelo script `scripts/validate-island-assets.mjs`, integrado ao fluxo de build. O fundo de nuvens também é conferido por esse validador.
+- A troca de ilha e o ciclo de vida dos recursos têm cobertura automatizada no repositório. A execução dos testes unitários e E2E no workflow está atualmente desativada; não considerar essa cobertura como execução confirmada.
+- A validação visual, tátil e de memória em dispositivo Android real continua pendente.
+
+A implementação atual usa imagens WebP de terreno, objetos ambientais independentes e navegação calculada a partir do canal alfa e dos dados de cada ilha. Somente uma ilha é montada como mundo jogável por vez.
 
 ## 9. Plano incremental
 
