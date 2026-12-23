@@ -1,3 +1,9 @@
+## 2.41.210 — organizar documentação e arquivos locais
+
+- Reduzido `docs/ESTADO_DO_PROJETO.md` a um resumo do estado atual; histórico e marcos permanecem em `docs/CHANGELOG.md`.
+- Atualizado o inventário de arquitetura, sistemas, ilhas e verificações sem tratar testes desativados como executados.
+- Ampliado `.gitignore` para dependências, builds, relatórios de teste, logs e arquivos locais de sistema/IDE.
+
 ## 2.41.209 — posicionar spawn dentro da área caminhável (23/12/2026)
 
 - O ponto de aproximação do portal passa a ser validado pela navegação real da ilha.
