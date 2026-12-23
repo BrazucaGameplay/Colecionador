@@ -112,6 +112,16 @@ export default class IslandLoader {
     if (this.released) return false;
     const scene = this.scene;
     if (scene) {
+      // Animações globais guardam referências aos Frames das texturas originais.
+      // Remova-as antes das texturas para que uma reentrada registre Frames novos.
+      const animationKeys = new Set();
+      for (const textureKey of this.textureKeys) {
+        if (!scene.textures.exists(textureKey)) continue;
+        for (const animationKey of scene.anims.getAnimsFromTexture(textureKey)) {
+          animationKeys.add(animationKey);
+        }
+      }
+      for (const animationKey of animationKeys) scene.anims.remove(animationKey);
       for (const key of this.textureKeys) scene.textures.remove(key);
       for (const key of this.audioKeys) scene.cache?.audio?.remove?.(key);
       scene.registry?.set('treeTextureProfiles', null);

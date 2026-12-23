@@ -1,3 +1,8 @@
+## 2.41.198 — liberar animações junto com os assets da ilha
+
+- O encerramento de uma ilha agora remove as animações globais do Phaser que referenciam suas texturas antes de remover as próprias texturas.
+- Corrige a reentrada em mapas: animações antigas não permanecem registradas apontando para quadros de texturas já destruídas, e os novos assets podem registrar seus quadros novamente.
+
 ## 2.41.197 — detalhar as etapas da inicialização do jogador
 
 - A etapa ampla de criação do jogador foi dividida em pontos específicos: estado do jogador, efeitos consumíveis, renderer, gerenciador de skins, habilidades/restauração das skins, gerenciadores de monstros e chefes.
