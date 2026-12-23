@@ -12,9 +12,10 @@ export default class ShopPanel {
     this.header = element('header', 'html-game-ui__shop-header');
     this.title = element('h1', 'html-game-ui__shop-title', 'LOJA');
     this.balance = element('div', 'html-game-ui__shop-balance');
-    this.balanceLabel = element('span', 'html-game-ui__shop-balance-label', 'GOLD');
+    this.balanceCoin = element('span', 'html-game-ui__shop-balance-coin', 'G');
+    this.balanceCoin.setAttribute('aria-hidden', 'true');
     this.balanceValue = element('strong', 'html-game-ui__shop-balance-value', '0');
-    this.balance.append(this.balanceLabel, this.balanceValue);
+    this.balance.append(this.balanceCoin, this.balanceValue);
     this.header.append(this.title, this.balance);
 
     this.body = element('main', 'html-game-ui__shop-body');

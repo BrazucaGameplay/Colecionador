@@ -1,3 +1,7 @@
+## 2.41.165 — padronizar o saldo de Gold na Loja
+
+- Cabeçalho da Loja usa símbolo de moeda e valor numérico, sem rótulo textual ou cápsula decorativa, em alinhamento visual com o Baú.
+
 ## 2.41.164 — ajustar o saldo de Gold do Baú
 
 - Cabeçalho usa símbolo de moeda e valor numérico, sem rótulo textual ou cápsula decorativa.

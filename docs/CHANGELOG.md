@@ -1,3 +1,8 @@
+## 2.41.165 — simplificar a exibição de Gold na Loja
+
+- Removidos o rótulo textual e a cápsula do saldo no cabeçalho.
+- Saldo apresentado com o mesmo símbolo de moeda e valor numérico adotados no Baú.
+
 ## 2.41.164 — simplificar a exibição de Gold no Baú
 
 - Removido o rótulo textual e o fundo em cápsula do saldo.
