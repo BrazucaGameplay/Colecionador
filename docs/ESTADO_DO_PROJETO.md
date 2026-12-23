@@ -1,3 +1,9 @@
+## 2.41.179 — refazer a composição visual do Bestiário
+
+- Removida a moldura vertical ornamental anterior e eliminada a dependência dos botões gráficos antigos neste painel.
+- Criado painel temático leve, com fundo escuro, contorno fino, cabeçalho próprio e controles discretos.
+- Reorganizadas as três categorias em cartões horizontais de proporção uniforme, mantendo as ilustrações existentes e a navegação atual.
+
 ## 2.41.178 — corrigir a moldura e as ilustrações do Bestiário
 
 - Aplicada ao painel do Bestiário a moldura ornamental vertical existente, removendo o acabamento de grades metálicas usado na Jaula.

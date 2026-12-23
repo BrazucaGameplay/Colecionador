@@ -1,3 +1,9 @@
+## 2.41.179 — refazer a composição visual do Bestiário
+
+- Substituída a moldura pesada por uma composição escura e compacta, com contorno dourado discreto.
+- Removidos do Bestiário os botões ornamentais antigos; voltar e fechar agora usam controles simples integrados ao novo painel.
+- Mantidas as imagens e ações das categorias, com layout vertical consistente e responsivo.
+
 ## 2.41.178 — corrigir a moldura e as ilustrações do Bestiário
 
 - Substituída a caixa metálica do Bestiário pela moldura ornamental vermelha e dourada já existente no projeto.
