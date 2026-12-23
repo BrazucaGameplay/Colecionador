@@ -1,3 +1,9 @@
+## 2.41.157 — substituir a sobreposição geométrica por fogo negro procedural
+
+- O sacrifício usa um SVG com turbulência fractal animada e deslocamento de textura para deformar organicamente as labaredas negras, com núcleo violeta escuro e fumaça.
+- A chama cobre a arte em cerca de 1,2 segundo; a carta só é ocultada depois de ficar totalmente encoberta. Removida a animação independente de desaparecimento da carta.
+- Mantida a transação do altar e o mecanismo de segurança da conclusão visual.
+
 ## 2.41.156 — dar movimento às chamas do sacrifício
 
 - A queima das cartas recebe línguas de fogo em camadas, variação rápida de largura/inclinação e brilho oscilante para evitar a aparência de uma sobreposição estática.

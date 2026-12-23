@@ -1,3 +1,8 @@
+## 2.41.157 — fogo negro procedural no Altar Demoníaco
+
+- Substituída a camada geométrica por labaredas SVG com ruído fractal animado e deslocamento orgânico; o fogo negro sobe e cobre a carta em aproximadamente 1,2 segundo.
+- A carta é ocultada somente após a cobertura completa; não há animação separada de desaparecimento.
+
 ## 2.41.156 — aprimorar o fogo do Altar Demoníaco
 
 - O efeito visual usa múltiplas línguas de chama com oscilação contínua de forma e luminosidade durante a queima, preservando a duração e o processamento do sacrifício.

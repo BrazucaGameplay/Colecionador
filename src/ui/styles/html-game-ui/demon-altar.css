@@ -191,70 +191,46 @@
 }
 
 
-/* Sacrifício: as chamas sobem pela arte antes de a instância ser consumida. */
+/* Sacrifício: fogo negro procedural cobre a carta antes de removê-la. */
 .html-game-ui__demon-altar-gallery .html-game-ui__card-tile.is-burning{
   position:relative;
   z-index:4;
   pointer-events:none;
-  transform-origin:50% 100%;
-  animation:altar-card-consumed 2600ms cubic-bezier(.35,.02,.7,.42) both;
 }
 .html-game-ui__demon-altar-gallery .html-game-ui__card-tile.is-burning .html-game-ui__waifu-card-art{
   isolation:isolate;
 }
-.html-game-ui__demon-altar-gallery .html-game-ui__card-tile.is-burning .html-game-ui__waifu-card-art::after{
-  content:"";
+.html-game-ui__demon-altar-gallery .altar-flame-overlay{
   position:absolute;
-  z-index:5;
-  inset:-2% -3%;
+  z-index:8;
+  inset:-4% -5%;
+  display:block;
+  width:110%;
+  height:108%;
+  overflow:visible;
   pointer-events:none;
-  background:
-    radial-gradient(ellipse 8% 42% at 12% 100%,rgba(255,246,174,.98) 0 18%,rgba(255,153,42,.96) 38%,rgba(216,48,15,.7) 58%,transparent 76%),
-    radial-gradient(ellipse 10% 57% at 29% 100%,rgba(255,245,165,.98) 0 15%,rgba(255,119,24,.96) 35%,rgba(190,30,13,.72) 59%,transparent 76%),
-    radial-gradient(ellipse 8% 48% at 48% 100%,rgba(255,252,194,.98) 0 17%,rgba(255,155,35,.96) 39%,rgba(211,42,14,.72) 60%,transparent 78%),
-    radial-gradient(ellipse 11% 60% at 69% 100%,rgba(255,241,157,.98) 0 15%,rgba(255,105,20,.96) 36%,rgba(188,26,12,.72) 60%,transparent 78%),
-    radial-gradient(ellipse 8% 45% at 88% 100%,rgba(255,247,177,.98) 0 18%,rgba(255,143,28,.94) 39%,rgba(210,42,14,.7) 60%,transparent 78%),
-    radial-gradient(ellipse at 50% 100%,rgba(255,235,143,.95),rgba(255,104,20,.85) 24%,rgba(184,27,13,.48) 48%,transparent 76%),
-    linear-gradient(0deg,rgba(255,246,184,.98) 0%,rgba(255,135,27,.92) 11%,rgba(194,34,15,.72) 30%,rgba(78,18,17,.08) 60%,transparent 78%);
-  background-repeat:no-repeat;
-  background-size:100% 100%;
-  mix-blend-mode:screen;
-  clip-path:inset(100% -4% -4% -4%);
-  transform-origin:50% 100%;
-  animation:altar-flame-rise 2600ms ease-in both,altar-flame-flicker 190ms ease-in-out infinite alternate;
-}
-.html-game-ui__demon-altar-gallery .html-game-ui__card-tile.is-burning .html-game-ui__waifu-card-art::before{
-  content:"";
-  position:absolute;
-  z-index:6;
-  inset:0;
-  pointer-events:none;
-  background:
-    radial-gradient(circle at 18% 82%,#ffe9a1 0 1px,transparent 2px),
-    radial-gradient(circle at 76% 71%,#ffb34c 0 1px,transparent 2px),
-    radial-gradient(circle at 43% 91%,#fff0bd 0 1px,transparent 2px),
-    radial-gradient(circle at 86% 88%,#ff7c32 0 1px,transparent 2px);
   opacity:0;
-  animation:altar-embers 2600ms ease-out both;
+  transform:translateY(18%) scaleY(.78);
+  transform-origin:50% 100%;
+  clip-path:inset(100% 0 0 0);
+  animation:altar-flame-cover 1180ms cubic-bezier(.18,.72,.25,1) both;
 }
-@keyframes altar-flame-rise{
-  0%{clip-path:inset(100% -4% -4% -4%);opacity:.2;filter:blur(2px)}
-  18%{opacity:1;filter:blur(0)}
-  72%{clip-path:inset(-4% -4% -4% -4%);opacity:.95;filter:blur(1px)}
-  100%{clip-path:inset(-4% -4% -4% -4%);opacity:0;filter:blur(5px)}
+.html-game-ui__demon-altar-gallery .altar-flame-overlay__smoke{
+  fill:#030207;
+  opacity:.96;
+  filter:blur(3px);
 }
-@keyframes altar-flame-flicker{
-  0%{transform:translateX(-1.2%) scaleX(.94) skewX(-2deg);filter:blur(.2px) brightness(1)}
-  45%{transform:translateX(1%) scaleX(1.04) skewX(1.5deg);filter:blur(.7px) brightness(1.18)}
-  100%{transform:translateX(-.4%) scaleX(.98) skewX(-1deg);filter:blur(.15px) brightness(1.08)}
+.html-game-ui__demon-altar-gallery .altar-flame-overlay__core{
+  fill:#170c20;
+  opacity:.92;
 }
-@keyframes altar-embers{
-  0%,35%{opacity:0;transform:translateY(8px) scale(.7)}
-  62%{opacity:1;transform:translateY(-5px) scale(1)}
-  100%{opacity:0;transform:translateY(-22px) scale(.35)}
+.html-game-ui__demon-altar-gallery .html-game-ui__card-tile.is-consumed .html-game-ui__waifu-card-art{
+  visibility:hidden;
 }
-@keyframes altar-card-consumed{
-  0%,58%{opacity:1;transform:translateY(0) scale(1);filter:brightness(1)}
-  76%{opacity:.88;transform:translateY(-3px) scale(.985);filter:brightness(1.8) saturate(1.5)}
-  100%{opacity:0;transform:translateY(-10px) scale(.94);filter:brightness(2.2) blur(2px)}
+@keyframes altar-flame-cover{
+  0%{opacity:.2;transform:translateY(18%) scaleY(.78);clip-path:inset(82% 0 0 0)}
+  24%{opacity:1;transform:translateY(8%) scaleY(.92);clip-path:inset(48% 0 0 0)}
+  56%{opacity:1;transform:translateY(0) scaleY(1.08);clip-path:inset(12% 0 0 0)}
+  82%{opacity:1;transform:translateY(-2%) scaleY(1.12);clip-path:inset(0)}
+  100%{opacity:1;transform:translateY(-3%) scaleY(1.14);clip-path:inset(0)}
 }

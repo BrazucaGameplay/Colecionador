@@ -248,7 +248,6 @@ export default class CardGallery {
   }
 
   async burnSelectedCards(instanceIds) {
-    // IDs podem chegar do save e da seleção com tipos diferentes; normalize antes do cruzamento.
     const selected = new Set((Array.isArray(instanceIds) ? instanceIds : []).map(id => String(id)));
     if (!selected.size) return true;
 
@@ -258,37 +257,120 @@ export default class CardGallery {
         const entry = entries.get(tile.dataset.cardId);
         return entry?.instanceIds?.some(id => selected.has(String(id)));
       });
-
-    // A falta de um tile visual nunca pode bloquear a transação do altar.
     if (!tiles.length) return true;
+
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const makeSvgNode = (name, attributes = {}) => {
+      const node = document.createElementNS(svgNS, name);
+      for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, String(value));
+      return node;
+    };
+    const createBlackFlame = tile => {
+      const suffix = String(tile.dataset.cardId || 'card').replace(/[^a-zA-Z0-9_-]/g, '_');
+      const filterId = 'altar-black-flame-distortion-' + suffix;
+      const gradientId = 'altar-black-flame-core-' + suffix;
+      const svg = makeSvgNode('svg', {
+        class: 'altar-flame-overlay',
+        viewBox: '0 0 100 150',
+        preserveAspectRatio: 'none',
+        'aria-hidden': 'true',
+        focusable: 'false'
+      });
+      const defs = makeSvgNode('defs');
+      const filter = makeSvgNode('filter', {
+        id: filterId,
+        x: '-35%', y: '-25%', width: '170%', height: '160%',
+        colorInterpolationFilters: 'sRGB'
+      });
+      const turbulence = makeSvgNode('feTurbulence', {
+        type: 'fractalNoise',
+        baseFrequency: '.018 .046',
+        numOctaves: '3',
+        seed: '9',
+        result: 'flameNoise'
+      });
+      turbulence.append(makeSvgNode('animate', {
+        attributeName: 'baseFrequency',
+        values: '.014 .035;.028 .072;.017 .052',
+        dur: '.24s',
+        repeatCount: 'indefinite'
+      }));
+      filter.append(
+        turbulence,
+        makeSvgNode('feDisplacementMap', {
+          in: 'SourceGraphic',
+          in2: 'flameNoise',
+          scale: '29',
+          xChannelSelector: 'R',
+          yChannelSelector: 'G'
+        })
+      );
+      const core = makeSvgNode('linearGradient', {
+        id: gradientId, x1: '0', y1: '1', x2: '0', y2: '0'
+      });
+      core.append(
+        makeSvgNode('stop', { offset: '0', 'stop-color': '#09050d', 'stop-opacity': '1' }),
+        makeSvgNode('stop', { offset: '.48', 'stop-color': '#21102a', 'stop-opacity': '.98' }),
+        makeSvgNode('stop', { offset: '.78', 'stop-color': '#08050d', 'stop-opacity': '.9' }),
+        makeSvgNode('stop', { offset: '1', 'stop-color': '#030207', 'stop-opacity': '.15' })
+      );
+      defs.append(filter, core);
+      svg.append(defs);
+
+      const body = makeSvgNode('g', { class: 'altar-flame-overlay__body', filter: 'url(#' + filterId + ')' });
+      body.append(
+        makeSvgNode('path', {
+          class: 'altar-flame-overlay__smoke',
+          d: 'M0 150 C4 128 0 112 12 94 C17 85 16 70 24 57 C27 75 33 84 35 100 C38 76 34 57 45 34 C48 53 54 67 55 87 C62 65 64 43 75 22 C76 49 84 65 83 88 C91 77 94 61 100 54 L100 150 Z'
+        }),
+        makeSvgNode('path', {
+          class: 'altar-flame-overlay__core',
+          d: 'M0 150 C8 128 12 113 18 98 C20 116 26 127 30 139 C34 113 40 93 47 74 C50 100 56 117 59 135 C66 110 70 91 78 78 C80 105 89 126 100 150 Z'
+        }),
+        makeSvgNode('path', {
+          fill: '#020106',
+          opacity: '.92',
+          d: 'M0 150 C8 133 8 112 16 103 C19 120 23 129 27 139 C33 111 35 88 44 71 C47 96 52 117 55 133 C63 108 68 88 76 70 C80 96 86 119 100 150 Z'
+        })
+      );
+      svg.append(body);
+      return svg;
+    };
 
     const results = await Promise.all(tiles.map(tile => new Promise(resolve => {
       let settled = false;
       let timeout = null;
+      const art = tile.querySelector('.html-game-ui__waifu-card-art');
+      if (!art) {
+        resolve(true);
+        return;
+      }
+      const overlay = createBlackFlame(tile);
       const finish = () => {
         if (settled) return;
         settled = true;
         if (timeout !== null) globalThis.clearTimeout(timeout);
-        tile.removeEventListener('animationend', onAnimationEnd);
-        tile.removeEventListener('animationcancel', onAnimationCancel);
+        overlay.removeEventListener('animationend', onAnimationEnd);
+        overlay.removeEventListener('animationcancel', onAnimationCancel);
+        overlay.remove();
+        tile.classList.add('is-consumed');
         this.pendingBurnResolvers.delete(cancel);
         resolve(true);
       };
       const onAnimationEnd = event => {
-        if (event.target === tile && event.animationName === 'altar-card-consumed') finish();
+        if (event.target === overlay && event.animationName === 'altar-flame-cover') finish();
       };
       const onAnimationCancel = event => {
-        if (event.target === tile && event.animationName === 'altar-card-consumed') finish();
+        if (event.target === overlay && event.animationName === 'altar-flame-cover') finish();
       };
       const cancel = () => finish();
       this.pendingBurnResolvers.add(cancel);
-      tile.addEventListener('animationend', onAnimationEnd);
-      tile.addEventListener('animationcancel', onAnimationCancel);
+      overlay.addEventListener('animationend', onAnimationEnd);
+      overlay.addEventListener('animationcancel', onAnimationCancel);
       tile.classList.add('is-burning');
-      // Confirma o estilo e inicia a animação antes de aguardar seu término.
-      void tile.offsetWidth;
-      // Fallback maior que a duração visual para não reconstruir a galeria antes da queima.
-      timeout = globalThis.setTimeout(finish, 3200);
+      art.append(overlay);
+      void overlay.getBoundingClientRect();
+      timeout = globalThis.setTimeout(finish, 1800);
     })));
     return results.every(Boolean);
   }
