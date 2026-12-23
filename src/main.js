@@ -18,7 +18,7 @@ const config = {
   parent: 'game',
   width: GAME_WIDTH,
   height: GAME_HEIGHT,
-  backgroundColor: '#0b0f1a',
+  transparent: true,
   // Arte ilustrada (não pixel art): manter interpolação linear e subpixel.
   render: {
     antialias: true,

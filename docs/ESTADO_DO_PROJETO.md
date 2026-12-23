@@ -1,3 +1,8 @@
+## 2.41.202 — substituir o fundo escuro por nuvens em CSS
+
+- O canvas do Phaser passa a permitir transparência; o fundo HTML de `#game` exibe camadas estáticas de gradientes radiais e lineares em tons de azul, criando profundidade de nuvens sem imagem externa, animação ou processamento JavaScript por frame.
+- A renderização do mundo e do oceano permanece no canvas, acima do fundo CSS. Câmera, movimentação, zoom, colisões e mecânicas do oceano não foram alterados.
+
 ## 2.41.201 — fixar o oceano ao viewport
 
 - O oceano deixa de ser um retângulo finito centrado na ilha e passa a ser uma camada de fundo com deslocamento de câmera independente (`scrollFactor 0`).
