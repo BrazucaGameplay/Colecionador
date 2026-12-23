@@ -1,0 +1,12 @@
+name = "colecionador-api"
+main = "src/index.js"
+compatibility_date = "2026-12-23"
+
+[vars]
+FIREBASE_PROJECT_ID = "colecionador-1dfdb"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "colecionador-saves"
+database_id = "PREENCHER_COM_O_ID_DO_D1"
+migrations_dir = "migrations"
