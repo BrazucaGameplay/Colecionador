@@ -1,3 +1,9 @@
+## 2.41.163 — reorganizar visualmente o painel do Baú
+
+- Painel com dimensões limitadas e centralizadas, reduzindo a área vazia em telas altas sem limitar a rolagem do inventário.
+- Cabeçalho, saldo de Gold, grade de itens, estados selecionados e detalhes receberam hierarquia visual mais consistente.
+- Mantidos catálogo, quantidades, seleção e uso de consumíveis.
+
 ## 2.41.162 — alinhar a área clicável da loja ao asset
 
 - A área de interação da loja agora cobre o quadrado visual de 620 × 620 unidades, ancorado pelo centro inferior da estrutura.

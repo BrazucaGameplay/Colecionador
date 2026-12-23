@@ -1,3 +1,9 @@
+## 2.41.163 — renovar a apresentação do Baú
+
+- Painel limitado a uma área compacta e centralizada, com fundo em camadas, borda dourada discreta e cabeçalho reforçado.
+- Grade de itens reorganizada em cinco colunas em telas maiores e quatro no celular, com cartões e quantidades mais legíveis.
+- A rolagem continua disponível para inventários extensos; detalhes e uso permanecem na área inferior quando um item é selecionado.
+
 ## 2.41.162 — corrigir a área clicável da loja
 
 - A interação cobre a extensão visual completa do asset de 620 × 620 unidades, respeitando a origem inferior central usada pela estrutura.
