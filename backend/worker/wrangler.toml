@@ -8,5 +8,5 @@ FIREBASE_PROJECT_ID = "colecionador-1dfdb"
 [[d1_databases]]
 binding = "DB"
 database_name = "colecionador-saves"
-database_id = "PREENCHER_COM_O_ID_DO_D1"
+database_id = "33b4a545-bfc8-4b72-8868-5a1f508065eb"
 migrations_dir = "migrations"
