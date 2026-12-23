@@ -1,3 +1,8 @@
+## 2.41.208 — restaurar inicialização dos limites do mundo
+
+- Os limites usados pela câmera voltam a ser calculados durante a inicialização do mundo, sem recriar a camada visual do oceano.
+- Corrigida a falha de inicialização que impedia a câmera de iniciar após a remoção da textura marítima.
+
 ## 2.41.207 — remover textura do oceano
 
 - Removida a camada visual do oceano e sua textura do preload; a ilha permanece sobre o fundo de nuvens CSS.

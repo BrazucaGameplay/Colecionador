@@ -25,6 +25,7 @@ export default class WorldBootstrap {
     scene.worldWidth = config.world.width || ISLAND_DIAMETER;
     scene.worldHeight = config.world.height || ISLAND_DIAMETER;
     scene.navigation = new WorldNavigation(scene.worldWidth, scene.worldHeight);
+    updateOceanBounds(scene, scene.scale.width, scene.scale.height, config);
 
     onProgress?.(0.71, 'Montando o terreno da ilha...');
     createGround(scene, config);
