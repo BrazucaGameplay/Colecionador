@@ -3,7 +3,7 @@ export const ISLAND_07_CONFIG = Object.freeze({
   id: 'island-07', name: 'Base',
   world: Object.freeze({ width: 4096, height: 3072 }),
   shape: Object.freeze({ centerX: 2048, centerY: 1536, coreRadius: 1260, baseRadius: 1900, inset: 32 }),
-  oceanBounds: Object.freeze({ margin: 240, panBufferFactor: 1.3, minZoom: 0.18 }),
+  worldBounds: Object.freeze({ margin: 240, panBufferFactor: 1.3, minZoom: 0.18 }),
   terrainPlacement: Object.freeze({ x: 0, y: 0, width: 4096, height: 3072 }),
   walkableArea: Object.freeze([
     [270, 318], [342, 275], [430, 232], [520, 190], [594, 161], [650, 153], [690, 166], [724, 206], [760, 254], [810, 227],

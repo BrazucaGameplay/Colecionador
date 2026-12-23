@@ -5,7 +5,7 @@ export const ISLAND_06_CONFIG = Object.freeze({
   name: 'Bosque do Guardião',
   world: Object.freeze({ width: 4096, height: 3598 }),
   shape: Object.freeze({ centerX: 2048, centerY: 1799, coreRadius: 1450, baseRadius: 1980, inset: 32 }),
-  oceanBounds: Object.freeze({ margin: 240, panBufferFactor: 1.3, minZoom: 0.18 }),
+  worldBounds: Object.freeze({ margin: 240, panBufferFactor: 1.3, minZoom: 0.18 }),
   terrainPlacement: Object.freeze({ x: 0, y: 0, width: 4096, height: 3598 }),
   // Polígono da superfície superior (coordenadas do WebP original 1200 × 1054).
   // A máscara alfa também inclui as faces verticais do penhasco; por isso ela não

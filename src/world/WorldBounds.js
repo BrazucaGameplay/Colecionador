@@ -1,11 +1,11 @@
 import { ISLAND_SHAPE } from './IslandShape.js';
 
-const OCEAN_MARGIN = 256;
-const OCEAN_PAN_BUFFER_FACTOR = 1.3;
+const WORLD_MARGIN = 256;
+const WORLD_PAN_BUFFER_FACTOR = 1.3;
 const MIN_CAMERA_ZOOM = 0.18;
 
-/** Returns centered ocean bounds that preserve the coast margin and viewport pan buffer. */
-export function calculateOceanBounds(viewWidth, viewHeight, shape = ISLAND_SHAPE, world = null, options = null) {
+/** Returns centered world bounds that preserve the island margin and viewport pan buffer. */
+export function calculateWorldBounds(viewWidth, viewHeight, shape = ISLAND_SHAPE, world = null, options = null) {
   const widthInView = Math.max(1, Number(viewWidth) || 1);
   const heightInView = Math.max(1, Number(viewHeight) || 1);
   if (world && options) {
@@ -22,15 +22,15 @@ export function calculateOceanBounds(viewWidth, viewHeight, shape = ISLAND_SHAPE
     });
   }
   // A geometria vem da ilha ativa; não reutilize o centro/raio da ilha inicial.
-  const baseDiameter = (Math.max(1, Number(shape.baseRadius) || 1) + OCEAN_MARGIN) * 2;
+  const baseDiameter = (Math.max(1, Number(shape.baseRadius) || 1) + WORLD_MARGIN) * 2;
   const aspect = Math.max(0.1, widthInView / heightInView);
   const width = Math.max(
-    baseDiameter * Math.max(1, aspect) * OCEAN_PAN_BUFFER_FACTOR,
-    widthInView / MIN_CAMERA_ZOOM * OCEAN_PAN_BUFFER_FACTOR
+    baseDiameter * Math.max(1, aspect) * WORLD_PAN_BUFFER_FACTOR,
+    widthInView / MIN_CAMERA_ZOOM * WORLD_PAN_BUFFER_FACTOR
   );
   const height = Math.max(
-    baseDiameter * Math.max(1, 1 / aspect) * OCEAN_PAN_BUFFER_FACTOR,
-    heightInView / MIN_CAMERA_ZOOM * OCEAN_PAN_BUFFER_FACTOR
+    baseDiameter * Math.max(1, 1 / aspect) * WORLD_PAN_BUFFER_FACTOR,
+    heightInView / MIN_CAMERA_ZOOM * WORLD_PAN_BUFFER_FACTOR
   );
   return Object.freeze({
     x: shape.centerX - width / 2,

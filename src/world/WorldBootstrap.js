@@ -3,7 +3,7 @@ import WorldDepthManager from './WorldDepthManager.js';
 import WorldCollisionManager from './WorldCollisionManager.js';
 import WorldObjectManager from './WorldObjectManager.js';
 import { ISLAND_SHAPE } from './IslandShape.js';
-import { calculateOceanBounds } from './OceanBounds.js';
+import { calculateWorldBounds } from './WorldBounds.js';
 import { createIslandPortal } from './IslandPortal.js';
 const ISLAND_DIAMETER = 4096;
 
@@ -25,7 +25,7 @@ export default class WorldBootstrap {
     scene.worldWidth = config.world.width || ISLAND_DIAMETER;
     scene.worldHeight = config.world.height || ISLAND_DIAMETER;
     scene.navigation = new WorldNavigation(scene.worldWidth, scene.worldHeight);
-    updateOceanBounds(scene, scene.scale.width, scene.scale.height, config);
+    updateWorldBounds(scene, scene.scale.width, scene.scale.height, config);
 
     onProgress?.(0.71, 'Montando o terreno da ilha...');
     createGround(scene, config);
@@ -201,8 +201,8 @@ export default class WorldBootstrap {
     return spawn;
   }
 
-  updateOceanBounds(viewWidth, viewHeight) {
-    updateOceanBounds(this.scene, viewWidth, viewHeight, this.islandConfig);
+  updateWorldBounds(viewWidth, viewHeight) {
+    updateWorldBounds(this.scene, viewWidth, viewHeight, this.islandConfig);
   }
 
   destroy() {
@@ -283,9 +283,9 @@ async function createIslandWalkableMask(scene, config) {
     } finally { canvas.width = 0; canvas.height = 0; }
   }
 
-function updateOceanBounds(scene, viewWidth, viewHeight, config = {}) {
+function updateWorldBounds(scene, viewWidth, viewHeight, config = {}) {
     const shape = config.shape || ISLAND_SHAPE;
-    scene.oceanBounds = calculateOceanBounds(viewWidth, viewHeight, shape, config.oceanBounds ? config.world : null, config.oceanBounds || null);
+    scene.worldBounds = calculateWorldBounds(viewWidth, viewHeight, shape, config.worldBounds ? config.world : null, config.worldBounds || null);
   }
 
 

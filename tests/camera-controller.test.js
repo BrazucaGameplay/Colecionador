@@ -30,9 +30,9 @@ function createScene() {
     cameras: { main: mainCamera, add: () => hudCamera, remove: camera => removed.push(camera) },
     scale: { width: 400, height: 300 },
     children: { list: ['world', 'hud', 'monitor'] },
-    oceanBounds: { x: -1000, y: -1000, width: 3000, height: 3000 },
-    worldBootstrap: { updateOceanBounds(width, height) {
-      scene.oceanBounds = { x: -width, y: -height, width: width * 3, height: height * 3 };
+    worldBounds: { x: -1000, y: -1000, width: 3000, height: 3000 },
+    worldBootstrap: { updateWorldBounds(width, height) {
+      scene.worldBounds = { x: -width, y: -height, width: width * 3, height: height * 3 };
     } }
   };
   return { scene, mainCamera, hudCamera, listeners, removed };
@@ -54,7 +54,7 @@ test('inicializa zoom lógico 0.18x e segue o sprite visual', () => {
   assert.equal(f.listeners.has('canvasresolutionchange'), false);
 });
 
-test('limita scroll dentro dos limites do oceano e centraliza quando viewport excede o mundo', () => {
+test('limita scroll dentro dos limites do mundo e centraliza quando viewport excede o mundo', () => {
   const f = createScene();
   const controller = new CameraController(f.scene);
   controller.camera = f.mainCamera;

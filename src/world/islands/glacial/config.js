@@ -5,7 +5,7 @@ export const ISLAND_04_CONFIG = Object.freeze({
   name: 'Tundra Boreal',
   world: Object.freeze({ width: 6000, height: 10800 }),
   shape: Object.freeze({ centerX: 3000, centerY: 5400, coreRadius: 2051, baseRadius: 2889, inset: 47 }),
-  oceanBounds: Object.freeze({ margin: 240, panBufferFactor: 1.3, minZoom: 0.18 }),
+  worldBounds: Object.freeze({ margin: 240, panBufferFactor: 1.3, minZoom: 0.18 }),
   terrainPlacement: Object.freeze({ x: 0, y: 2400, width: 6000, height: 6000 }),
   assetVersion: '20261216-island-04-v23-centered-ocean',
   assets: Object.freeze({

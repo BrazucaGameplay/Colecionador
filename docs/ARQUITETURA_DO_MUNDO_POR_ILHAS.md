@@ -126,7 +126,7 @@ Estado conferido em 23/12/2026:
 - `WorldObjectManager`, `WorldDepthManager` e `WorldCollisionManager` instanciam objetos e coordenam profundidade e obstáculos.
 - `WorldTransition` valida o destino, persiste o estado necessário, mostra a tela de carregamento e reinicia a cena para montar a ilha seguinte. A implementação atual não representa ainda um grafo genérico de conexões entre saídas e entradas.
 - O fundo externo às ilhas é a textura repetida de nuvens aplicada por CSS em `html`, `body` e `#game`. O canvas Phaser é transparente para deixar esse fundo visível.
-- A textura visual do oceano foi removida do preload e não é renderizada. Apesar disso, o código ainda usa os nomes legados `OceanBounds`, `oceanBounds` e `updateOceanBounds` para os limites usados pela câmera. Esses limites continuam ativos para restringir o deslocamento da câmera; não representam uma camada visual de oceano.
+- A textura visual do oceano foi removida do preload e não é renderizada. Apesar disso, o código ainda usa os nomes legados `WorldBounds`, `worldBounds` e `updateWorldBounds` para os limites usados pela câmera. Esses limites continuam ativos para restringir o deslocamento da câmera; não representam uma camada visual de oceano.
 - A validação de assets das ilhas é executada pelo script `scripts/validate-island-assets.mjs`, integrado ao fluxo de build. O fundo de nuvens também é conferido por esse validador.
 - A troca de ilha e o ciclo de vida dos recursos têm cobertura automatizada no repositório. A execução dos testes unitários e E2E no workflow está atualmente desativada; não considerar essa cobertura como execução confirmada.
 - A validação visual, tátil e de memória em dispositivo Android real continua pendente.

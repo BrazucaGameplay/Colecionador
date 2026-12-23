@@ -23,13 +23,13 @@ export default class CameraController {
     if (this.camera) throw new Error('CameraController já foi inicializado.');
     if (!target) throw new TypeError('CameraController precisa do sprite seguido.');
     const scene = this.scene;
-    if (!scene.oceanBounds) throw new Error('Os limites do oceano precisam existir antes da câmera.');
+    if (!scene.worldBounds) throw new Error('Os limites do oceano precisam existir antes da câmera.');
     this.target = target;
     this.pixelRatio = getRenderPixelRatio();
     this.camera = scene.cameras.main;
     const logicalSize = getCanvasLogicalSize(scene.game);
     this.applyRenderViewport(this.camera, logicalSize.width, logicalSize.height);
-    scene.worldBootstrap?.updateOceanBounds(logicalSize.width, logicalSize.height);
+    scene.worldBootstrap?.updateWorldBounds(logicalSize.width, logicalSize.height);
     this.camera.roundPixels = false;
     this.camera.setZoom(CAMERA_ZOOM.default * this.pixelRatio);
     this.followPlayer();
@@ -110,7 +110,7 @@ export default class CameraController {
   }
 
   clampToWorld() {
-    const bounds = this.scene?.oceanBounds;
+    const bounds = this.scene?.worldBounds;
     if (!this.camera || !bounds) return;
     const visibleWidth = this.inputCamera.width / this.inputCamera.zoom;
     const visibleHeight = this.inputCamera.height / this.inputCamera.zoom;
@@ -159,7 +159,7 @@ export default class CameraController {
       this.applyRenderViewport(this.uiCamera, nextWidth, nextHeight);
       this.uiCamera.setOrigin(0, 0).setZoom(nextRatio).setScroll(0, 0);
     }
-    scene.worldBootstrap?.updateOceanBounds(nextWidth, nextHeight);
+    scene.worldBootstrap?.updateWorldBounds(nextWidth, nextHeight);
     this.clampToWorld();
   }
 

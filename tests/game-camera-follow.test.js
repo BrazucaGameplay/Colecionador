@@ -27,7 +27,7 @@ test('retorno após arraste interpola até o sprite sem salto de câmera', () =>
         if (current?.callback === callback && current?.context === context) resizeHandlers.delete(event);
       }
     },
-    oceanBounds: { x: -1000, y: -1000, width: 4000, height: 4000 }
+    worldBounds: { x: -1000, y: -1000, width: 4000, height: 4000 }
   };
   const target = { x: 100, y: 120 };
   const controller = new CameraController(scene);
