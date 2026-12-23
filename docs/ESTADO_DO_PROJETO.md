@@ -1,3 +1,8 @@
+## 2.41.203 — estender o fundo de nuvens à página
+
+- A textura CSS de nuvens passa a ser aplicada também ao `html` e ao `body`, além do container `#game`, cobrindo as áreas externas ao canvas/container sem deixar a cor sólida original aparente.
+- Mantida a composição estática por gradientes, sem imagens, animações ou processamento JavaScript por frame.
+
 ## 2.41.202 — substituir o fundo escuro por nuvens em CSS
 
 - O canvas do Phaser passa a permitir transparência; o fundo HTML de `#game` exibe camadas estáticas de gradientes radiais e lineares em tons de azul, criando profundidade de nuvens sem imagem externa, animação ou processamento JavaScript por frame.
