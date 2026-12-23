@@ -1,4 +1,4 @@
-import { ITEM_CATALOG, isUsableItem } from '../../data/items/catalog.js';
+import { ITEM_CATALOG, getItemEffects, isUsableItem } from '../../data/items/catalog.js';
 import { createElement as element, getAssetUrl as asset } from '../dom.js';
 
 /** Painel oficial do baú, conectado ao inventário persistente do jogo. */
@@ -89,6 +89,26 @@ export default class InventoryPanel {
         this.inventoryDetails.replaceChildren(description);
         this.inventoryUseButton = null;
         this.inventoryUseStatus = null;
+        const supportsQuickPotion = getItemEffects(selectedEntry.item).some(effect => effect?.type === 'restore-resource');
+        if (supportsQuickPotion) {
+          const slots = this.game?.getQuickPotionSlots?.() || [null, null];
+          this.inventoryEquipButtons = [0, 1].map(index => {
+            const button = element('button', 'html-game-ui__inventory-use', slots[index] === selectedEntry.item.id ? 'ESPAÇO ' + (index + 1) + ' EQUIPADO' : 'EQUIPAR NO ESPAÇO ' + (index + 1));
+            button.type = 'button';
+            button.disabled = slots[index] === selectedEntry.item.id;
+            button.addEventListener('click', () => {
+              const result = this.game?.setQuickPotionSlot?.(index, selectedEntry.item.id);
+              if (result?.changed) {
+                this.inventoryEquipButtons.forEach((node, slot) => {
+                  node.textContent = slot === index ? 'ESPAÇO ' + (slot + 1) + ' EQUIPADO' : 'EQUIPAR NO ESPAÇO ' + (slot + 1);
+                  node.disabled = slot === index;
+                });
+              }
+            });
+            return button;
+          });
+          this.inventoryDetails.append(...this.inventoryEquipButtons);
+        }
         if (isUsableItem(selectedEntry.item)) {
           this.inventoryUseButton = element('button', 'html-game-ui__inventory-use', 'USAR');
           this.inventoryUseButton.type = 'button';
@@ -117,6 +137,7 @@ export default class InventoryPanel {
       this.inventoryDetailItemId = null;
       this.inventoryUseButton = null;
       this.inventoryUseStatus = null;
+      this.inventoryEquipButtons = null;
     }
   }
 

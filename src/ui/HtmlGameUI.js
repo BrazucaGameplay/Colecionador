@@ -126,12 +126,14 @@ export default class HtmlGameUI {
         this.refreshCombatControls();
       });
       container.append(button, autoToggle);
-      button.setAttribute('aria-label', 'Escolher poção para o espaço ' + (index + 1));
+      button.setAttribute('aria-label', 'Usar manualmente a poção do espaço ' + (index + 1));
       button.addEventListener('pointerdown', event => event.stopPropagation());
       button.addEventListener('click', event => {
         event.preventDefault();
         event.stopPropagation();
-        this.openPotionPicker(index);
+        if (!entry.itemId) return;
+        const result = this.gameScene?.useItem?.(entry.itemId);
+        if (result?.changed) this.refreshCombatControls();
       });
       this.potionSlots.push(entry);
       this.potionRow.append(container);
@@ -257,9 +259,9 @@ export default class HtmlGameUI {
         : 'Uso automático indisponível');
       entry.autoToggle.title = entry.itemId ? 'Uso automático: ' + (entry.autoEnabled ? 'ligado' : 'desligado') : '';
       entry.button.setAttribute('aria-label', entry.itemId
-        ? item.name + '. Toque para selecionar ou trocar a poção deste espaço.'
-        : 'Toque para escolher uma poção para uso automático.');
-      entry.button.title = entry.itemId ? item.name + ' — tocar para trocar' : 'Escolher poção';
+        ? item.name + '. Toque para usar manualmente.'
+        : 'Espaço de poção vazio. Equipe pelo inventário.');
+      entry.button.title = entry.itemId ? item.name + ' — usar' : 'Equipe pelo inventário';
     });
     const cooldown = game.combatResolver?.getPlayerAttackCooldown?.(now) || { remainingMs: 0, durationMs: 0, progress: 1, ready: true };
     const remaining = cooldown.remainingMs || 0;

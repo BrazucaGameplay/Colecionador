@@ -1,3 +1,9 @@
+## 2.41.189 — separar uso manual e equipamento de poções
+
+- Toque no ícone de poção equipada consome uma unidade manualmente; o botão A continua controlando somente o uso automático.
+- Poções de restauração selecionadas no Inventário podem ser equipadas diretamente no espaço rápido 1 ou 2, sem seletor sobre a HUD.
+- O inventário identifica o espaço já equipado e impede repetir a mesma seleção.
+
 ## 2.41.188 — simplificar a seleção de poções automáticas
 
 - Restaurada a apresentação original dos espaços de poção, removendo os botões laterais EQUIPAR/TROCAR.
