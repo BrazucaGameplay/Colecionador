@@ -1189,11 +1189,43 @@
   text-shadow: 0 2px 8px rgba(0,0,0,.5);
 }
 .html-game-ui__panel--inventory .html-game-ui__inventory-gold {
-  padding: 8px 11px;
-  border: 1px solid rgba(204, 174, 119, .34);
-  border-radius: 999px;
-  background: rgba(7, 12, 19, .62);
+  display: inline-flex;
+  align-items: center;
+  justify-self: end;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 4px 0 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   white-space: nowrap;
+}
+.html-game-ui__inventory-gold-coin {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 29px;
+  height: 29px;
+  flex: 0 0 29px;
+  border: 2px solid #f0d58d;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff0b0 0 9%, #d9a83e 28%, #8c5a19 72%, #4d3214 100%);
+  box-shadow: 0 1px 4px rgba(0,0,0,.55), inset 0 0 0 2px rgba(91,57,16,.7), 0 0 8px rgba(222,177,82,.16);
+  color: #684316;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: 0 1px rgba(255,238,177,.55);
+}
+.html-game-ui__inventory-gold-value {
+  color: #f1d18a;
+  font-family: "Almendra", Georgia, serif;
+  font-size: clamp(15px, 3.8vw, 19px);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .025em;
+  text-shadow: 0 1px 3px rgba(0,0,0,.8);
 }
 .html-game-ui__panel--inventory .html-game-ui__inventory-items {
   flex: 0 1 auto;

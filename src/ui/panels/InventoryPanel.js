@@ -10,6 +10,10 @@ export default class InventoryPanel {
     this.inventoryHeader = element('header', 'html-game-ui__inventory-header');
     this.inventoryTitle = element('h2', 'html-game-ui__inventory-title', 'BAÚ');
     this.inventoryGold = element('div', 'html-game-ui__inventory-gold');
+    this.inventoryGoldCoin = element('span', 'html-game-ui__inventory-gold-coin', 'G');
+    this.inventoryGoldCoin.setAttribute('aria-hidden', 'true');
+    this.inventoryGoldValue = element('span', 'html-game-ui__inventory-gold-value');
+    this.inventoryGold.append(this.inventoryGoldCoin, this.inventoryGoldValue);
     this.inventoryGold.setAttribute('aria-label', 'Saldo de Gold');
     this.inventoryEmpty = element('div', 'html-game-ui__inventory-empty', 'Seu inventário está vazio.');
     this.inventoryItems = element('div', 'html-game-ui__inventory-items');
@@ -27,9 +31,9 @@ export default class InventoryPanel {
   renderInventory() {
     if (!this.inventoryList) return;
     const gold = Math.max(0, Number(this.game?.itemInventory?.getGold?.()) || 0);
-    const goldText = 'GOLD ' + gold.toLocaleString('pt-BR');
-    if (this.inventoryGold.textContent !== goldText) this.inventoryGold.textContent = goldText;
-    this.inventoryGold.setAttribute('aria-label', 'Gold: ' + gold.toLocaleString('pt-BR'));
+    const goldText = gold.toLocaleString('pt-BR');
+    if (this.inventoryGoldValue.textContent !== goldText) this.inventoryGoldValue.textContent = goldText;
+    this.inventoryGold.setAttribute('aria-label', 'Gold: ' + goldText);
     const ownedItems = Object.values(ITEM_CATALOG)
       .map(item => ({ item, quantity: this.game?.itemInventory?.getQuantity(item.id) || 0 }))
       .filter(entry => entry.quantity > 0);

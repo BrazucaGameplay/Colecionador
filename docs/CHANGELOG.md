@@ -1,3 +1,8 @@
+## 2.41.164 — simplificar a exibição de Gold no Baú
+
+- Removido o rótulo textual e o fundo em cápsula do saldo.
+- Saldo apresentado com um símbolo de moeda discreto e valor numérico destacado.
+
 ## 2.41.163 — reorganizar visualmente o painel do Baú
 
 - Painel com dimensões limitadas e centralizadas, reduzindo a área vazia em telas altas sem limitar a rolagem do inventário.

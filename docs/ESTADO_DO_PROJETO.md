@@ -1,3 +1,7 @@
+## 2.41.164 — ajustar o saldo de Gold do Baú
+
+- Cabeçalho usa símbolo de moeda e valor numérico, sem rótulo textual ou cápsula decorativa.
+
 ## 2.41.163 — renovar a apresentação do Baú
 
 - Painel limitado a uma área compacta e centralizada, com fundo em camadas, borda dourada discreta e cabeçalho reforçado.
