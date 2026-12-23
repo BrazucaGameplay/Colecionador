@@ -1,3 +1,9 @@
+## 2.41.209 — posicionar spawn dentro da área caminhável
+
+- O ponto de aproximação do portal passa a ser validado pela navegação real da ilha.
+- Se estiver fora da área caminhável, o jogador nasce na célula livre mais próxima, mantendo a proximidade do portal.
+- A inicialização falha com mensagem explícita apenas se não houver área caminhável dentro do raio de busca.
+
 ## 2.41.208 — restaurar inicialização dos limites do mundo
 
 - Os limites usados pela câmera voltam a ser calculados durante a inicialização do mundo, sem recriar a camada visual do oceano.

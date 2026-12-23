@@ -181,10 +181,21 @@ export default class WorldBootstrap {
         entryPoint.x > scene.worldWidth || entryPoint.y > scene.worldHeight) {
       throw new Error('Ponto de entrada inválido na configuração da ilha: ' + config.id);
     }
-    // O ponto de aproximação do portal é o spawn oficial da ilha. Não procurar
-    // outro ponto pela grade de navegação: a busca podia falhar em reentradas
-    // apesar de o ponto de entrada configurado continuar sendo o mesmo.
-    const spawn = { x: entryPoint.x, y: entryPoint.y };
+    // O ponto configurado é a referência de aproximação do portal. Corrigir
+    // qualquer posição fora da máscara caminhável para a célula livre mais próxima.
+    const spawnCell = scene.navigation.nearestWalkable(
+      Math.floor(entryPoint.x / 24),
+      Math.floor(entryPoint.y / 24),
+      18,
+      40
+    );
+    if (!spawnCell) {
+      throw new Error('Não existe área caminhável próxima ao ponto de entrada da ilha: ' + config.id);
+    }
+    const spawn = {
+      x: spawnCell.col * 24 + 12,
+      y: spawnCell.row * 24 + 12
+    };
 
     this.initialized = true;
     return spawn;
