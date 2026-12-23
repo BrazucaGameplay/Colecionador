@@ -20,9 +20,10 @@ test('catálogo coloca a Base em primeiro lugar e mantém os sete destinos dispo
   assert.equal(new Set(entries.map(entry => entry.id)).size, entries.length);
 });
 
-test('Base usa o centro do mundo como ponto de nascimento', async () => {
+test('Base mantém o centro do mundo como fallback e define entrada em frente ao portal', async () => {
   const { ISLAND_07_CONFIG } = await import('../src/world/islands/base/config.js');
   assert.deepEqual(ISLAND_07_CONFIG.spawn, { x: 2048, y: 1536 });
+  assert.deepEqual(ISLAND_07_CONFIG.interactions.islandHub.approach, { x: 2450, y: 850 });
 });
 test('somente ilhas disponíveis possuem configuração carregável', () => {
   assert.equal(getIslandDefinition('island-01').id, 'island-01');

@@ -1,3 +1,8 @@
+## 2.41.186 — fixar o nascimento em frente ao portal
+
+- Toda entrada de mapa usa o ponto caminhável `interactions.islandHub.approach` como spawn, inclusive na Base; `config.spawn` permanece como fallback.
+- Posições antigas de `islandPositions` deixam de influenciar o nascimento. O jogador sempre reaparece em frente ao portal, independentemente de onde saiu anteriormente.
+
 ## 2.41.185 — resetar mapas ao retornar à Base
 
 - Ao sair de uma ilha externa para a Base por teletransporte, a posição anterior dessa ilha é removida do save; ao retornar, o mapa inicia no spawn padrão.

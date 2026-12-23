@@ -182,9 +182,10 @@ export default class WorldBootstrap {
     onProgress?.(0.96, 'Finalizando colisões e navegação...');
 
     onProgress?.(0.99, 'Preparando ponto de entrada...');
+    const entryPoint = config.interactions?.islandHub?.approach || config.spawn;
     const spawn = scene.navigation.findNearestWalkablePoint(
-      config.spawn?.x ?? scene.worldWidth / 2,
-      config.spawn?.y ?? scene.worldHeight / 2
+      entryPoint?.x ?? scene.worldWidth / 2,
+      entryPoint?.y ?? scene.worldHeight / 2
     );
     if (!spawn) throw new Error('Não foi encontrado um ponto caminhável para iniciar o jogador.');
 

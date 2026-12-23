@@ -199,10 +199,8 @@ export default class Game extends Phaser.Scene {
       return;
     }
     if (this._shutdownRequested) return;
-    const savedPosition = this.activeIslandId === 'island-07' ? null : this.savedProgress.islandPositions?.[this.activeIslandId];
-    const playerSpawn = savedPosition && Number.isFinite(savedPosition.x) && Number.isFinite(savedPosition.y)
-      ? (this.navigation.findNearestWalkablePoint(savedPosition.x, savedPosition.y) || defaultSpawn)
-      : defaultSpawn;
+    // Toda entrada começa no ponto de aproximação do portal; posições anteriores nunca definem o spawn.
+    const playerSpawn = defaultSpawn;
 
     // Logical player state remains independent of its visual renderer.
     this.player = new Player({ x: playerSpawn.x, y: playerSpawn.y, speed: 440, saveData: this.savedProgress.player });
