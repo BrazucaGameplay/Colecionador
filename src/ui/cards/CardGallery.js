@@ -248,14 +248,15 @@ export default class CardGallery {
   }
 
   async burnSelectedCards(instanceIds) {
-    const selected = new Set(Array.isArray(instanceIds) ? instanceIds : []);
+    // IDs podem chegar do save e da seleção com tipos diferentes; normalize antes do cruzamento.
+    const selected = new Set((Array.isArray(instanceIds) ? instanceIds : []).map(id => String(id)));
     if (!selected.size) return true;
 
     const entries = new Map(this.getEntries().map(entry => [String(entry.id), entry]));
     const tiles = [...(this.gallery?.querySelectorAll('.html-game-ui__card-tile') || [])]
       .filter(tile => {
         const entry = entries.get(tile.dataset.cardId);
-        return entry?.instanceIds?.some(id => selected.has(id));
+        return entry?.instanceIds?.some(id => selected.has(String(id)));
       });
 
     // A falta de um tile visual nunca pode bloquear a transação do altar.

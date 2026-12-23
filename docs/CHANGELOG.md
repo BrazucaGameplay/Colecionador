@@ -1,3 +1,9 @@
+## 2.41.154 — normalizar IDs das cartas animadas no altar
+
+- Corrigido o cruzamento entre instâncias selecionadas e pilhas visuais: os IDs são normalizados como texto antes da busca dos tiles.
+- Evita que diferenças de tipo entre IDs impeçam a localização das cartas e façam o altar ignorar a etapa visual.
+- Versão PATCH: 2.41.153 → 2.41.154.
+
 ## 2.41.153 — prolongar e iniciar explicitamente a queima das cartas
 
 - A sequência de chamas, brasas e desaparecimento passa de 1.180 ms para 2.600 ms, tornando a queima perceptível antes da conversão.

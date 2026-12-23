@@ -1,3 +1,7 @@
+## 2.41.154 — normalizar IDs das cartas animadas no altar
+
+- A busca das cartas selecionadas na galeria normaliza os IDs das instâncias, garantindo que a etapa de animação localize as pilhas correspondentes.
+
 ## 2.41.153 — prolongar e iniciar explicitamente a queima das cartas
 
 - A animação visual do sacrifício dura 2.600 ms; a galeria confirma o início do estilo antes de aguardar o fim do efeito.
