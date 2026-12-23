@@ -65,11 +65,9 @@ const definitions = {
   },
   'waifu-card-details': {
     label: 'Detalhes da carta',
-    className: 'html-game-ui__panel--vertical html-game-ui__panel--waifus',
-    frameAsset: asset('assets/ui/panels/Painel_1440x2160.webp'),
+    className: 'html-game-ui__panel--fullscreen html-game-ui__panel--waifus html-game-ui__panel--cage html-game-ui__panel--cage-details',
     closeable: true,
-    backable: true,
-    contentInsets: '15% 10% 16%'
+    backable: true
   },
   'demon-altar': { label: 'Altar Demoníaco', className: 'html-game-ui__panel--fullscreen html-game-ui__panel--demon-altar', closeable: false },
   'statue-exchange': {

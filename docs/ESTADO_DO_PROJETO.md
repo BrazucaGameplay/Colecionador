@@ -1,3 +1,8 @@
+## 2.41.167 — atualizar o painel de detalhes da Jaula
+
+- Detalhes da carta usam a identidade visual de metal escuro e estrutura da Jaula, sem moldura ornamental antiga.
+- Carta destacada e informações organizadas em área rolável; conteúdo de habilidades e valores mantidos.
+
 ## 2.41.166 — atualizar o visual da Jaula
 
 - Painel de tela cheia sem a moldura ornamental antiga, com fundo de metal escuro, barras verticais e reforços que remetem à estrutura de uma jaula.

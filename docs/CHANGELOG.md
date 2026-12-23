@@ -1,3 +1,9 @@
+## 2.41.167 — renovar os detalhes da carta na Jaula
+
+- Painel aberto ao selecionar uma carta passa a usar o mesmo visual de jaula, sem a moldura vertical antiga.
+- Arte da carta em destaque e dados organizados em área própria com rolagem; identidade, qualidade, intimidade, habilidade ativa e passivas preservadas.
+- Layout adaptado para retrato e paisagem.
+
 ## 2.41.166 — renovar o painel da Jaula
 
 - Removida a moldura ornamental antiga; a Jaula passa a usar painel independente de tela cheia.
