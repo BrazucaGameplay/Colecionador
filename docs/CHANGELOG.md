@@ -1,3 +1,10 @@
+## 2.41.152 — restaurar a animação do sacrifício
+
+- Removida a regra de movimento reduzido que reduzia as chamas e o desaparecimento das cartas a 1 ms, tornando o efeito invisível em dispositivos com essa preferência ativa.
+- Mantida a sequência visual de fogo de 1.180 ms antes da transação do altar.
+
+- Versão PATCH: 2.41.151 → 2.41.152.
+
 ## 2.41.151 — tornar o sacrifício independente da animação
 
 - A transação não fica mais bloqueada aguardando indefinidamente os eventos de animação; há conclusão por evento ou tempo-limite.

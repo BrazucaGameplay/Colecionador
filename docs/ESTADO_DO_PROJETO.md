@@ -1,3 +1,7 @@
+## 2.41.152 — restaurar a animação do sacrifício
+
+- A animação de chamas mantém duração visível mesmo quando o sistema operacional solicita movimento reduzido; o altar não elimina o efeito visual.
+
 ## 2.41.151 — proteger o processamento do Altar Demoníaco
 
 - O sacrifício não depende exclusivamente dos eventos da animação: existe tempo-limite e o processamento continua mesmo sem tile visual correspondente ou com animação cancelada.

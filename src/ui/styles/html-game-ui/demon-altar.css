@@ -247,12 +247,3 @@
   76%{opacity:.88;transform:translateY(-3px) scale(.985);filter:brightness(1.8) saturate(1.5)}
   100%{opacity:0;transform:translateY(-10px) scale(.94);filter:brightness(2.2) blur(2px)}
 }
-@media(prefers-reduced-motion:reduce){
-  .html-game-ui__demon-altar-gallery .html-game-ui__card-tile.is-burning{
-    animation-duration:1ms;
-  }
-  .html-game-ui__demon-altar-gallery .html-game-ui__card-tile.is-burning .html-game-ui__waifu-card-art::after,
-  .html-game-ui__demon-altar-gallery .html-game-ui__card-tile.is-burning .html-game-ui__waifu-card-art::before{
-    animation-duration:1ms;
-  }
-}
