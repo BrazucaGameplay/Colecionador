@@ -1,3 +1,8 @@
+## 2.41.183 — conceder saldo inicial ao novo jogador
+
+- Novos saves recebem 1.000 Gold uma única vez, no primeiro carregamento; saves existentes mantêm o saldo atual.
+- O saldo inicial é persistido antes da inicialização do inventário, sem alterar saves corrompidos ou incompatíveis.
+
 ## 2.41.182 — ajustar a velocidade de movimento do jogador
 
 - Velocidade-base duplicada (220 → 440); unidade de exibição ajustada (75 → 150) para preservar o valor numérico mostrado.

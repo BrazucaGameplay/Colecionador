@@ -60,6 +60,17 @@ export default class Game extends Phaser.Scene {
     document.addEventListener('pause', this._flushOnNativePause);
     this.game.events.on(Phaser.Core.Events.PAUSE, this._flushOnNativePause);
     this.savedProgress = this.saveManager.load();
+    if (this.saveManager.isNewSave) {
+      if (!this.saveManager.save({ inventoryGold: 1000 })) {
+        this.handleInitializationFailure(
+          new Error('Não foi possível gravar o saldo inicial.'),
+          'Falha ao inicializar o inventário do novo jogador.',
+          'Não foi possível criar o progresso inicial. Verifique o armazenamento do dispositivo e recarregue o jogo.'
+        );
+        return;
+      }
+      this.savedProgress = { ...this.saveManager.data };
+    }
     this.guaranteedCardQualityUntil = Math.max(0, Number(this.savedProgress.guaranteedCardQualityUntil) || 0);
     this.islandCoordinateVersions = { ...(this.savedProgress.islandCoordinateVersions || {}) };
     if ((Number(this.islandCoordinateVersions['island-03']) || 0) < 2) {

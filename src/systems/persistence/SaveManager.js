@@ -13,6 +13,7 @@ export default class SaveManager {
     this.corrupted = false;
     this.incompatible = false;
     this.corruptKey = null;
+    this.isNewSave = false;
   }
 
   getStorage() { return this.storage ?? globalThis.localStorage; }
@@ -47,10 +48,14 @@ export default class SaveManager {
   load() {
     const storage = this.getStorage();
     try {
-      if (this.applyGlobalReset(storage)) return { ...this.data };
+      if (this.applyGlobalReset(storage)) {
+        this.isNewSave = true;
+        return { ...this.data };
+      }
 
       const raw = storage.getItem(this.key);
       if (raw === null) {
+        this.isNewSave = true;
         this.data = {};
         this.corrupted = false;
         this.incompatible = false;
