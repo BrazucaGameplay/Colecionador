@@ -89,7 +89,7 @@ export default class InventoryPanel {
         this.inventoryDetails.replaceChildren(description);
         this.inventoryUseButton = null;
         this.inventoryUseStatus = null;
-        const supportsQuickPotion = getItemEffects(selectedEntry.item).some(effect => effect?.type === 'restore-resource');
+        const supportsQuickPotion = isUsableItem(selectedEntry.item);
         if (supportsQuickPotion) {
           const slots = this.game?.getQuickPotionSlots?.() || [null, null];
           this.inventoryEquipButtons = [0, 1].map(index => {

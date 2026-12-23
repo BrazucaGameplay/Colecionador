@@ -1,3 +1,8 @@
+## 2.41.190 — permitir equipar a poção de qualidade
+
+- O Inventário agora oferece os espaços rápidos para qualquer consumível utilizável, incluindo a Poção de Qualidade Máxima.
+- O uso manual continua pelo toque no espaço equipado; o botão de uso automático permanece disponível somente para consumíveis de restauração de vida ou energia.
+
 ## 2.41.189 — separar uso manual e equipamento de poções
 
 - Toque no ícone de poção equipada consome uma unidade manualmente; o botão A continua controlando somente o uso automático.
