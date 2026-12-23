@@ -1,3 +1,9 @@
+## 2.41.196 — inicializar o personagem com a skin carregada
+
+- O preload agora carrega a skin padrão e a skin selecionada antes de iniciar a cena Game.
+- O renderer cria o sprite diretamente com a skin selecionada, em vez de tentar criar primeiro a skin padrão, que podia não estar carregada. A textura inicial é validada antes da criação do sprite.
+- O preload interrompe a inicialização com mensagem explícita se os metadados/animações da skin selecionada não forem registrados.
+
 ## 2.41.195 — expor a causa real das falhas de inicialização
 
 - A inicialização da cena Game registra a etapa em execução. Exceções não tratadas passam a exibir a etapa e a mensagem técnica original na tela de carregamento, em vez de uma mensagem genérica.

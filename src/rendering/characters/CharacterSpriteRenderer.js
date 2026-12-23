@@ -26,19 +26,24 @@ export default class CharacterSpriteRenderer {
     this.pendingSkinId = null;
     this.baseScale = scale;
     this.destroyed = false;
-    this.skinId = DEFAULT_CHARACTER_SKIN;
-    this.animations = scene.characterAnimationsBySkin?.get(DEFAULT_CHARACTER_SKIN) || CHARACTER_ANIMATIONS;
+    const loadedSkins = scene.characterAnimationsBySkin;
+    const initialSkinId = loadedSkins?.has(skinId) ? skinId : DEFAULT_CHARACTER_SKIN;
+    this.skinId = initialSkinId;
+    this.animations = loadedSkins?.get(initialSkinId) || CHARACTER_ANIMATIONS;
     const scaleRatio = scale / 0.62;
     this.shadow = scene.add.ellipse(x, y - 2, 22 * scaleRatio, 9 * scaleRatio, 0x101522, 0.3);
     this.depthManager.apply(this.shadow, y, 'shadow');
     const idle = this.animations[DEFAULT_IDLE_ANIMATION];
+    const texture = scene.textures.get(idle.key);
+    if (!texture?.getSourceImage?.()) {
+      throw new Error('Textura inicial do personagem indisponível: ' + idle.key);
+    }
     const initialPivot = scene.playerAtlasPivots?.get(idle.key) ?? 0.9375;
     this.sprite = scene.add.sprite(x, y, idle.key)
       .setOrigin(0.5, initialPivot)
       .setScale(scale);
     this.depthManager.apply(this.sprite, y, 'actor');
     this.playLocomotion(true);
-    if (skinId !== DEFAULT_CHARACTER_SKIN) this.setSkin(skinId);
   }
 
   isSkinLoaded(id) { return Boolean(this.scene.characterAnimationsBySkin?.has(id)); }

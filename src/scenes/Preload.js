@@ -41,7 +41,7 @@ export default class Preload extends Phaser.Scene{
    notifyLoading(progress*.2,'Carregando a skin do personagem...');
   });
   this.load.on('loaderror',this.handleAssetLoadError);
-  queuePlayerSpriteAssets(this.load,[this.initialSkinId]);
+  queuePlayerSpriteAssets(this.load,[DEFAULT_CHARACTER_SKIN,this.initialSkinId]);
  }
  async create(){
   const started=performance.now();
@@ -115,7 +115,12 @@ export default class Preload extends Phaser.Scene{
    return;
   }
   const graphics=this.make.graphics({add:false});graphics.fillStyle(0xffffff,0);graphics.fillRect(0,0,2,2);graphics.generateTexture('player',2,2);graphics.destroy();
-  registerPlayerSpriteAnimations(this,[this.initialSkinId]);
+  registerPlayerSpriteAnimations(this,[DEFAULT_CHARACTER_SKIN,this.initialSkinId]);
+  if(!this.characterAnimationsBySkin?.has(this.initialSkinId)){
+   this.load.off('loaderror',this.handleAssetLoadError);
+   window.dispatchEvent(new CustomEvent('colecionador:loading-error',{detail:{message:'As animações da skin selecionada não foram registradas: '+this.initialSkinId+'. Recarregue o jogo.'}}));
+   return;
+  }
   this.load.off('loaderror',this.handleAssetLoadError);
   this.scene.start('Game');
  }
