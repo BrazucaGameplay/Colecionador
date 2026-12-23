@@ -1,3 +1,8 @@
+## 2.41.169 — reposicionar indicador de intimidade
+
+- O nível de intimidade agora ocupa o canto superior direito da carta, liberando a inscrição inferior para o nome.
+- Indicador ampliado e com brilho progressivo conforme o nível de intimidade aumenta.
+
 ## 2.41.168 — identificar intimidade diretamente na carta
 
 - Adicionado um marcador compacto de coração e nível na inscrição inferior já integrada à arte da carta, sem cobrir a ilustração nem criar moldura ou placa externa.

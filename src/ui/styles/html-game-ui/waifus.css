@@ -488,7 +488,7 @@
 @media (max-height: 700px) {
   .html-game-ui__waifu-equip-details { inset-block: 19% 13%; }
 }
-/* Cartas waifu: moldura incorporada; qualidade no canto e intimidade na inscrição inferior. */
+/* Cartas waifu: qualidade no canto superior esquerdo e intimidade no superior direito. */
 .html-game-ui__waifu-card-art {
   position: relative; isolation: isolate; display: block; flex: 0 0 auto;
   width: 100%; height: auto; min-width: 0; min-height: 0;
@@ -515,9 +515,35 @@
   width: 100%; height: auto; max-height: none; aspect-ratio: 2 / 3; flex: 0 0 auto;
 }
 .html-game-ui__waifu-card-quality-symbol {
-  position: absolute; z-index: 1; top: 2cqw; left: 2cqw;
+  position: absolute; z-index: 2; top: 2cqw; left: 2cqw;
   width: 24cqw; height: auto; max-height: none; object-fit: contain;
   pointer-events: none; user-select: none;
+}
+.html-game-ui__waifu-card-inscription-level {
+  position: absolute;
+  z-index: 2;
+  top: 3cqw;
+  right: 3cqw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5cqw;
+  min-width: 29cqw;
+  min-height: 16cqw;
+  box-sizing: border-box;
+  padding: 0 3cqw;
+  border: 1px solid rgba(255, 225, 157, .96);
+  border-radius: 999px;
+  background: linear-gradient(145deg, rgba(91, 15, 29, .97), rgba(36, 7, 18, .96));
+  color: #fff0d8;
+  font-family: Georgia, serif;
+  font-size: clamp(7px, 7cqw, 14px);
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 2px #2a080d;
+  pointer-events: none;
+  user-select: none;
 }
 
 

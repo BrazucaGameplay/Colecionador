@@ -1,3 +1,8 @@
+## 2.41.169 — reposicionar indicador de intimidade
+
+- Indicador de intimidade movido para o canto superior direito da carta, em oposição ao símbolo de qualidade; o nome permanece sozinho na inscrição inferior.
+- Aumentados a presença visual e o brilho do indicador, com intensidade progressiva conforme o nível da instância.
+
 ## 2.41.168 — exibir intimidade na carta
 
 - Cartas de waifu adquiridas exibem coração e nível de intimidade na faixa de inscrição inferior já existente, preservando a área ilustrada e o símbolo de qualidade.

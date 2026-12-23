@@ -30,15 +30,20 @@ export function createWaifuCardArt({ card, imageClass = 'html-game-ui__card-imag
   name.className = 'html-game-ui__waifu-card-inscription-name';
   name.textContent = cardLabel;
   inscription.append(name);
+  wrapper.append(inscription);
+
   if (!encyclopedia) {
     const intimacyLevel = Math.max(1, Math.floor(Number(card?.intimacyLevel) || 1));
     const intimacy = document.createElement('span');
     intimacy.className = 'html-game-ui__waifu-card-inscription-level';
     intimacy.textContent = '♥ ' + intimacyLevel;
     intimacy.setAttribute('aria-label', 'Intimidade nível ' + intimacyLevel);
-    inscription.append(intimacy);
+    intimacy.setAttribute('data-intimacy-level', String(intimacyLevel));
+    const glow = Math.min(15, 3 + (intimacyLevel - 1) * 0.28);
+    intimacy.style.boxShadow = `0 0 ${glow}px rgba(255, 91, 143, .92), 0 0 ${glow * 1.8}px rgba(255, 177, 76, .58)`;
+    intimacy.style.textShadow = `0 0 ${Math.max(3, glow * .55)}px rgba(255, 126, 165, .95), 0 1px 2px #2a080d`;
+    wrapper.append(intimacy);
   }
-  wrapper.append(inscription);
 
   let symbol = null;
   if (!encyclopedia && quality?.symbolAsset) {

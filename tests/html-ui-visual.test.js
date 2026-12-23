@@ -205,7 +205,8 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
     assert.equal(ui.activePanel.key, 'profile');
     assert.equal(ui.activePanel.page, 2, 'a seleção retorna à terceira página do Perfil');
     const equippedIntimacy = findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-card-inscription-level');
-    assert.equal(equippedIntimacy.textContent, '♥ 1', 'nível de intimidade aparece discretamente na inscrição da carta equipada');
+    assert.equal(equippedIntimacy.textContent, '♥ 1', 'nível de intimidade aparece no canto superior direito da carta equipada');
+    assert.equal(equippedIntimacy.parentNode.className, 'html-game-ui__waifu-card-art', 'o indicador fica fora da faixa reservada ao nome');
     intimacyProgress = { ...intimacyProgress, level: 17, experience: 2 };
     ui.activePanel.refresh();
     assert.equal(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-card-inscription-level').textContent, '♥ 17',
@@ -289,7 +290,9 @@ test('painel Jaula exibe apenas cartas adquiridas sem nomes ou retângulos exter
     assert.ok(findByClass(panel.cardGallery.gallery, 'html-game-ui__waifu-card-quality-symbol'), 'selo da qualidade D é aplicado');
     const tile = findByClass(panel.cardGallery.gallery, 'html-game-ui__card-tile');
     assert.equal(findByClass(tile, 'html-game-ui__waifu-card-inscription-name').textContent, 'Plebeia Slime');
-    assert.equal(findByClass(tile, 'html-game-ui__waifu-card-inscription-level').textContent, '♥ 1', 'nível de intimidade aparece na faixa inferior da carta');
+    const intimacyBadge = findByClass(tile, 'html-game-ui__waifu-card-inscription-level');
+    assert.equal(intimacyBadge.textContent, '♥ 1', 'nível de intimidade aparece no canto superior direito da carta');
+    assert.equal(intimacyBadge.parentNode.className, 'html-game-ui__waifu-card-art', 'o indicador não ocupa a inscrição inferior');
     assert.equal(findByClass(tile, 'html-game-ui__waifu-card-inscription-rarity'), null, 'raridade não aparece na inscrição');
     assert.equal(tile.getAttribute('aria-label'), 'Carta de Slime', 'o nome sem prefixo continua acessível por leitor de tela');
     assert.equal(findByClass(panel.cardGallery.gallery, 'html-game-ui__card-empty'), null);

@@ -99,7 +99,7 @@ test('Slime usa a arte WebP oficial presente no bundle', () => {
 
 
 
-test('a arte waifu recebe nome e nível na inscrição da própria carta', () => {
+test('a arte waifu mantém o nome na inscrição e posiciona intimidade no canto superior direito', () => {
   const source = readFileSync(new URL('../src/rendering/cards/WaifuCardLayers.js', import.meta.url), 'utf8');
   const css = readHtmlGameUICss();
   const slime = WAIFU_CATALOG.find(item => item.id === 'slime-maiden');
@@ -114,6 +114,11 @@ test('a arte waifu recebe nome e nível na inscrição da própria carta', () =>
   assert.equal(Object.hasOwn(slime, 'showInBestiary'), false);
   assert.ok(css.includes('.html-game-ui__waifu-card-inscription {'));
   assert.ok(css.includes('position: absolute; z-index: 2; left: 8%; right: 8%; bottom: 2.2%; height: 13.2%;'));
+  assert.match(source, /wrapper\.append\(intimacy\)/);
+  assert.match(source, /intimacy\.style\.boxShadow/);
+  assert.ok(css.includes('top: 3cqw;'));
+  assert.ok(css.includes('right: 3cqw;'));
+  assert.ok(css.includes('min-width: 29cqw;'));
 });
 
 
