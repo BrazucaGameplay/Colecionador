@@ -209,13 +209,19 @@
   inset:-2% -3%;
   pointer-events:none;
   background:
-    radial-gradient(ellipse at 16% 94%,rgba(255,246,174,.98) 0 2%,rgba(255,126,28,.9) 5%,transparent 17%),
-    radial-gradient(ellipse at 42% 100%,rgba(255,238,156,.96) 0 3%,rgba(255,95,22,.9) 8%,transparent 23%),
-    radial-gradient(ellipse at 73% 96%,rgba(255,226,128,.96) 0 3%,rgba(224,49,16,.88) 9%,transparent 22%),
-    linear-gradient(0deg,rgba(255,245,177,.98) 0%,rgba(255,137,32,.94) 12%,rgba(197,35,17,.78) 29%,rgba(78,18,17,.12) 56%,transparent 76%);
+    radial-gradient(ellipse 8% 42% at 12% 100%,rgba(255,246,174,.98) 0 18%,rgba(255,153,42,.96) 38%,rgba(216,48,15,.7) 58%,transparent 76%),
+    radial-gradient(ellipse 10% 57% at 29% 100%,rgba(255,245,165,.98) 0 15%,rgba(255,119,24,.96) 35%,rgba(190,30,13,.72) 59%,transparent 76%),
+    radial-gradient(ellipse 8% 48% at 48% 100%,rgba(255,252,194,.98) 0 17%,rgba(255,155,35,.96) 39%,rgba(211,42,14,.72) 60%,transparent 78%),
+    radial-gradient(ellipse 11% 60% at 69% 100%,rgba(255,241,157,.98) 0 15%,rgba(255,105,20,.96) 36%,rgba(188,26,12,.72) 60%,transparent 78%),
+    radial-gradient(ellipse 8% 45% at 88% 100%,rgba(255,247,177,.98) 0 18%,rgba(255,143,28,.94) 39%,rgba(210,42,14,.7) 60%,transparent 78%),
+    radial-gradient(ellipse at 50% 100%,rgba(255,235,143,.95),rgba(255,104,20,.85) 24%,rgba(184,27,13,.48) 48%,transparent 76%),
+    linear-gradient(0deg,rgba(255,246,184,.98) 0%,rgba(255,135,27,.92) 11%,rgba(194,34,15,.72) 30%,rgba(78,18,17,.08) 60%,transparent 78%);
+  background-repeat:no-repeat;
+  background-size:100% 100%;
   mix-blend-mode:screen;
   clip-path:inset(100% -4% -4% -4%);
-  animation:altar-flame-rise 2600ms ease-in both;
+  transform-origin:50% 100%;
+  animation:altar-flame-rise 2600ms ease-in both,altar-flame-flicker 190ms ease-in-out infinite alternate;
 }
 .html-game-ui__demon-altar-gallery .html-game-ui__card-tile.is-burning .html-game-ui__waifu-card-art::before{
   content:"";
@@ -236,6 +242,11 @@
   18%{opacity:1;filter:blur(0)}
   72%{clip-path:inset(-4% -4% -4% -4%);opacity:.95;filter:blur(1px)}
   100%{clip-path:inset(-4% -4% -4% -4%);opacity:0;filter:blur(5px)}
+}
+@keyframes altar-flame-flicker{
+  0%{transform:translateX(-1.2%) scaleX(.94) skewX(-2deg);filter:blur(.2px) brightness(1)}
+  45%{transform:translateX(1%) scaleX(1.04) skewX(1.5deg);filter:blur(.7px) brightness(1.18)}
+  100%{transform:translateX(-.4%) scaleX(.98) skewX(-1deg);filter:blur(.15px) brightness(1.08)}
 }
 @keyframes altar-embers{
   0%,35%{opacity:0;transform:translateY(8px) scale(.7)}

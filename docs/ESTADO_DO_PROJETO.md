@@ -1,3 +1,7 @@
+## 2.41.156 — aprimorar o fogo do Altar Demoníaco
+
+- O efeito visual usa múltiplas línguas de chama com oscilação contínua de forma e luminosidade durante a queima, preservando a duração e o processamento do sacrifício.
+
 ## 2.41.155 — preservar a animação do Altar Demoníaco
 
 - `DemonAltarPanel.refresh()` compara a assinatura da coleção e só reconstrói a galeria quando as pilhas/instâncias mudam. Atualizações de saldo e resumo não destroem os tiles em animação nem reiniciam a rolagem.

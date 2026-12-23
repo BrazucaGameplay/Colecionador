@@ -1,3 +1,8 @@
+## 2.41.156 — dar movimento às chamas do sacrifício
+
+- A queima das cartas recebe línguas de fogo em camadas, variação rápida de largura/inclinação e brilho oscilante para evitar a aparência de uma sobreposição estática.
+- Mantidos o tempo total, a sequência de consumo e a estrutura da transação.
+
 ## 2.41.155 — preservar a animação do Altar Demoníaco
 
 - A galeria deixa de ser reconstruída a cada atualização da HUD; só é recriada quando a coleção muda, preservando a animação de queima e a posição de rolagem.
