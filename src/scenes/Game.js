@@ -194,7 +194,7 @@ export default class Game extends Phaser.Scene {
       : defaultSpawn;
 
     // Logical player state remains independent of its visual renderer.
-    this.player = new Player({ x: playerSpawn.x, y: playerSpawn.y, speed: 220, saveData: this.savedProgress.player });
+    this.player = new Player({ x: playerSpawn.x, y: playerSpawn.y, speed: 440, saveData: this.savedProgress.player });
     this.consumableEffects = new ConsumableEffectManager({ player: this.player, activeEffects: this.savedProgress.activeConsumableEffects, onChange: () => this.persistProgress() });
     const initialCharacterSkinId = this.registry.get('initialCharacterSkinId') || 'skin_01';
     this.characterRenderer = new CharacterSpriteRenderer(this, {

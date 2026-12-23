@@ -12,7 +12,7 @@ export const PLAYER_ATTRIBUTES = Object.freeze({
   agility: Object.freeze({
     label: 'Agilidade',
     description: 'Aumenta Ataque, Velocidade de ataque e Velocidade de movimento.',
-    effects: Object.freeze({ attack: 2, attackSpeed: 0.015, movementSpeed: 0.02 })
+    effects: Object.freeze({ attack: 2, attackSpeed: 0.015, movementSpeed: 0.01 })
   }),
   innerPower: Object.freeze({
     label: 'Poder Interno',

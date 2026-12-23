@@ -1,3 +1,9 @@
+## 2.41.182 — ajustar a velocidade de movimento do jogador
+
+- Velocidade-base do jogador duplicada de 220 para 440 unidades por segundo.
+- Conversão de exibição ajustada de 75 para 150 unidades por metro, mantendo o valor mostrado em m/s equivalente ao anterior.
+- Bônus de velocidade de movimento por ponto de Agilidade reduzido de 0,02 para 0,01.
+
 ## 2.41.181 — aumentar o ataque inicial do jogador
 
 - Ataque-base padrão do jogador aumentado de 100 para 150. O valor é aplicado pelo cálculo de atributos-base e não altera os bônus por atributo, waifus ou modificadores temporários.

@@ -18,7 +18,7 @@ const normalizeAttributes = source => Object.fromEntries(ATTRIBUTE_KEYS.map(key 
 ]));
 
 export default class Player {
-  constructor({ x = 0, y = 0, speed = 220, saveData = null } = {}) {
+  constructor({ x = 0, y = 0, speed = 440, saveData = null } = {}) {
     const initial = saveData && typeof saveData === 'object' ? saveData : {};
     this.x = Number(x) || 0;
     this.y = Number(y) || 0;

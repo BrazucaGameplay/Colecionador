@@ -1,3 +1,8 @@
+## 2.41.182 — ajustar a velocidade de movimento do jogador
+
+- Velocidade-base duplicada (220 → 440); unidade de exibição ajustada (75 → 150) para preservar o valor numérico mostrado.
+- Bônus de movimento por ponto de Agilidade reduzido pela metade (0,02 → 0,01).
+
 ## 2.41.181 — aumentar o ataque inicial do jogador
 
 - Ataque-base padrão aumentado de 100 para 150; demais atributos e regras de progressão preservados.

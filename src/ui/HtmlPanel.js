@@ -1549,7 +1549,7 @@ export default class HtmlPanel {
         : key === 'attackSpeed'
           ? value.toFixed(2).replace('.', ',') + ' ataques/s'
           : key === 'movementSpeed'
-            ? (player.speed / 75).toFixed(2).replace('.', ',') + ' m/s'
+            ? (player.speed / 150).toFixed(2).replace('.', ',') + ' m/s'
             : Number.isInteger(value) ? String(value) : value.toFixed(1);
       if (node.textContent !== valueText) node.textContent = valueText;
     }
