@@ -1,3 +1,8 @@
+## 2.41.194 — capturar falhas tardias de inicialização
+
+- A criação assíncrona da cena Game agora possui um limite de erro global. Exceções em etapas posteriores à preparação do ponto de entrada são encaminhadas ao fluxo de falha existente, encerrando o carregamento com mensagem de erro em vez de deixar a tela presa em 99%.
+- O erro original permanece no console para diagnóstico; não é convertido em sucesso nem ignorado.
+
 ## 2.41.193 — usar o ponto de entrada configurado
 
 - A inicialização deixa de executar uma busca variável na grade caminhável para decidir o nascimento. O jogador passa a nascer diretamente no ponto `approach` definido para o portal da ilha, com validação dos limites do mapa.

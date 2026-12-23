@@ -38,7 +38,18 @@ export default class Game extends Phaser.Scene {
     super('Game');
   }
 
-  async create() {
+  create() {
+    this.initialize().catch(error => {
+      if (this._shutdownRequested || this._initializationFailed) return;
+      this.handleInitializationFailure(
+        error,
+        'Falha não tratada durante a inicialização da cena Game.',
+        'Falha ao concluir o carregamento do mapa. Recarregue o jogo.'
+      );
+    });
+  }
+
+  async initialize() {
     this.initialized = false;
     this._deathFlowStarted = false;
     this._shutdownRequested = false;
