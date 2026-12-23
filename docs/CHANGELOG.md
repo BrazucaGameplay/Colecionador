@@ -1,3 +1,8 @@
+## 2.41.204 — reforçar a textura de nuvens
+
+- Refeita a composição CSS com massas de nuvens em diferentes escalas, luz difusa e sombras azuis mais contrastadas; a textura fica claramente perceptível nas faixas externas ao canvas.
+- Mantida a renderização estática por gradientes, sem imagens, animações ou JavaScript por frame.
+
 ## 2.41.203 — estender o fundo de nuvens à página
 
 - A textura CSS de nuvens passa a ser aplicada também ao `html` e ao `body`, além do container `#game`, cobrindo as áreas externas ao canvas/container sem deixar a cor sólida original aparente.
