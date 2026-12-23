@@ -1,3 +1,8 @@
+## 2.41.170 — separar seleção do Altar e intimidade
+
+- Movido o seletor de cartas do Altar Demoníaco para a faixa inferior, ao lado da quantidade da pilha.
+- Evitada a colisão com o indicador de intimidade no canto superior direito.
+
 ## 2.41.169 — reposicionar indicador de intimidade
 
 - O nível de intimidade agora ocupa o canto superior direito da carta, liberando a inscrição inferior para o nome.

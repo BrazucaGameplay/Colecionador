@@ -1,3 +1,8 @@
+## 2.41.170 — separar seleção do Altar e intimidade
+
+- No Altar Demoníaco, o marcador de seleção foi movido para a área abaixo da carta, ao lado do contador da pilha.
+- O canto superior direito fica livre para o indicador de intimidade compartilhado pelas cartas.
+
 ## 2.41.169 — reposicionar indicador de intimidade
 
 - Indicador de intimidade movido para o canto superior direito da carta, em oposição ao símbolo de qualidade; o nome permanece sozinho na inscrição inferior.

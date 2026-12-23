@@ -218,3 +218,22 @@
   0%{transform:translateX(-1.8%) scaleX(.96) skewX(-1.5deg)}
   100%{transform:translateX(1.8%) scaleX(1.04) skewX(1.5deg)}
 }
+
+
+/* A seleção fica abaixo da arte, ao lado da quantidade da pilha, sem disputar o canto da intimidade. */
+.html-game-ui__demon-altar-gallery .html-game-ui__card-tile{
+  box-sizing:border-box;
+  padding-bottom:30px;
+}
+.html-game-ui__demon-altar-gallery .html-game-ui__card-quantity{
+  position:absolute;
+  left:50%;
+  bottom:3px;
+  margin:0;
+  transform:translateX(-50%);
+}
+.html-game-ui__demon-altar-gallery .html-game-ui__card-selection-mark{
+  top:auto;
+  right:5px;
+  bottom:0;
+}
