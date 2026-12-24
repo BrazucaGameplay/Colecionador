@@ -1,6 +1,6 @@
 # Arquitetura de monstros, Boss e bestiário
 
-**Projeto:** Conquistador de Waifu's  
+**Projeto:** Harem Paradise  
 **Branch:** main · **Versão-base:** 2.35.102  
 **Status:** cinco espécies comuns cadastradas; quatro definições de Boss; simulação compartilhada de IA, movimento, combate e renderização implementada. Validação visual e de desempenho em Android permanece pendente.
 
