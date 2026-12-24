@@ -1,6 +1,6 @@
 # Agente.md — regras do Colecionador
 
-**Projeto:** Conquistador de Waifu's  
+**Projeto:** Harem Paradise  
 **Repositório:** BrazucaGameplay/Colecionador  
 **Branch de trabalho e publicação:** `main`
 
