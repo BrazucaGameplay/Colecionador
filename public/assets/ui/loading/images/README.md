@@ -7,7 +7,7 @@ A tela usa quatro ilustrações coletivas em formato retrato 9:16:
 - `loading-waifus-04.webp`
 
 O catálogo fica em `src/core/lifecycle/loading-images.js`. A tela exibe uma
-arte por vez, alternando a cada 7 segundos com transição suave. A ilustração
+arte por vez, alternando a cada 1,5 segundo com transição suave. A ilustração
 usa `object-fit: contain` para preservar toda a composição em celulares; o
 fundo desfocado preenche as áreas laterais ou verticais que sobrarem.
 

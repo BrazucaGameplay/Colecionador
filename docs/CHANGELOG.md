@@ -1,3 +1,11 @@
+## 2.41.233 — limpar arquivos inválidos e alinhar documentação (24/12/2026)
+
+- Removidos cinco arquivos residuais de 1 byte, sem referências no código, catálogos ou validadores.
+- Corrigida a documentação da tela de carregamento para refletir a alternância real de 1,5 segundo.
+- Corrigida a descrição de segurança da persistência para refletir a allowlist de `POST /v1/state` e os comandos protegidos de `POST /v1/commands`.
+- Nenhum módulo de gameplay, asset válido ou infraestrutura remota foi removido.
+- Versão PATCH: 2.41.232 → 2.41.233.
+
 ## 2.41.232 — acelerar a alternância das artes de carregamento (24/12/2026)
 
 - Reduzido o intervalo entre as quatro artes da tela de carregamento de 3,5 para 1,5 segundo.
