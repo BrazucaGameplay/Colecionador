@@ -1,3 +1,10 @@
+## 2.41.235 — adicionar o vestiário ao menu (24/12/2026)
+
+- Adicionada a entrada Vestiário ao menu principal.
+- Criado painel próprio com retratos das skins disponíveis, indicação da skin equipada e seleção integrada ao SkinManager.
+- A troca carrega os atlas sob demanda e impede conflito com transformação de skin concedida por waifu ativa.
+- Versão PATCH: 2.41.234 → 2.41.235.
+
 ## 2.41.234 — remover módulos de interface sem consumidores (24/12/2026)
 
 - Removidos seis painéis antigos do sistema Phaser que não possuem importadores nem referências de execução ou testes.

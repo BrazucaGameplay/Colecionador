@@ -15,6 +15,13 @@ const definitions = {
     frameAsset: asset('assets/ui/panels/painel_3x2_600x400.webp'),
     closeable: true
   },
+  wardrobe: {
+    label: 'Vestiário',
+    className: 'html-game-ui__panel--vertical html-game-ui__panel--wardrobe',
+    frameAsset: asset('assets/ui/panels/Painel_1440x2160.webp'),
+    closeable: true,
+    backable: true
+  },
   bestiary: {
     label: 'Bestiário',
     className: 'html-game-ui__panel--bestiary',

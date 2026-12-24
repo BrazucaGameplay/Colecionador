@@ -29,6 +29,10 @@ O catálogo registra sete ilhas disponíveis: Base, Floresta dos Novatos, Cordil
 
 Uma ilha jogável é montada por vez. `IslandLoader` carrega e libera assets específicos; `WorldBootstrap` prepara terreno, máscara caminhável, objetos e colisões. `WorldNavigation` fornece a validação de movimento e rotas. O fundo de nuvens é aplicado no CSS atrás do canvas Phaser; a antiga textura visual do oceano não é carregada nem renderizada.
 
+## Interface
+
+O menu principal oferece acesso ao Vestiário. O painel lista as skins prontas no catálogo, mostra o retrato da skin equipada e permite trocar a aparência pelo `SkinManager`, carregando os atlas sob demanda. A seleção manual fica bloqueada enquanto uma transformação de skin concedida por waifu estiver ativa.
+
 ## Sistemas de jogo
 
 O código contém sistemas de jogador, câmera e entrada touch, movimento por destino, combate, monstros e Bosses, habilidades, equipamentos, consumíveis, progressão, waifus, interface e persistência. O mundo e a simulação de combate permanecem no Phaser.

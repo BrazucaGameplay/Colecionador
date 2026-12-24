@@ -18,6 +18,7 @@ import IntimacyProgressionInfoPanel from './panels/IntimacyProgressionInfoPanel.
 import WaifuCardDetailsPanel from './panels/WaifuCardDetailsPanel.js';
 import InventoryPanel from './panels/InventoryPanel.js';
 import ShopPanel from './panels/ShopPanel.js';
+import WardrobePanel from './panels/WardrobePanel.js';
 
 const WAIFU_CARD_ASSETS = Object.freeze(Object.fromEntries(WAIFU_CATALOG.map(card => [card.id, card.cardAsset])));
 const UI = Object.freeze({
@@ -86,6 +87,7 @@ export default class HtmlPanel {
     this.content = frame.content;
     if (key === 'profile') this.buildProfile(skin);
     else if (key === 'audio-settings') this.buildAudioSettings();
+    else if (key === 'wardrobe') this.wardrobePanel = new WardrobePanel(this.game, this.content);
     else if (key === 'menu') this.buildMenu();
     else if (key === 'islands') this.buildIslandSelection();
     else if (key === 'house') this.buildHouse();
@@ -117,6 +119,7 @@ export default class HtmlPanel {
     });
     monitor.setAttribute('aria-pressed', String(Boolean(target?.enabled)));
     grid.append(monitor);
+    grid.append(imageButton('VESTIÁRIO', UI.button400, () => this.owner.openPanel('wardrobe')));
     this.content.append(grid);
   }
 
@@ -1374,6 +1377,7 @@ export default class HtmlPanel {
   }
 
   handleBack() {
+    if (this.key === 'wardrobe') { this.wardrobePanel?.refresh(); return; }
     if (this.key === 'statue-exchange') {
       if (this.statueExchangePanel && !this.statueExchangePanel.jailView.hidden) {
         this.statueExchangePanel.closeJail();
@@ -1622,6 +1626,8 @@ export default class HtmlPanel {
 
   destroy() {
     this.stopHouseGiftPress();
+    this.wardrobePanel?.destroy();
+    this.wardrobePanel = null;
     this.islandSelectionPanel?.destroy();
     this.islandSelectionPanel = null;
     this.statueExchangePanel?.destroy();

@@ -162,8 +162,8 @@
   height: 50%;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-rows: minmax(44px, 1fr);
-  gap: 0 6%;
+  grid-template-rows: repeat(2, minmax(44px, 1fr));
+  gap: 5% 6%;
 }
 .html-game-ui__panel--menu .html-game-ui__menu-grid .html-game-ui__button {
   font-size: clamp(11px, 3.4vw, 17px);
