@@ -8,7 +8,6 @@ const FIREBASE_CONFIG = {
 };
 
 const API_BASE_URL = "https://colecionador-api.tec-luan-lisboa.workers.dev";
-const AUTH_READY_TIMEOUT_MS = 1800;
 
 export default class CloudAccount {
   constructor() {
@@ -18,13 +17,10 @@ export default class CloudAccount {
     this.auth = null;
     this.user = null;
     this.account = null;
-    this.pendingState = null;
-    this.saveTimer = null;
-    this.syncing = false;
-    this.activeSync = null;
     this.signingOut = false;
     this.conflicted = false;
-    this.suspendQueue = false;
+    this.writeQueue = Promise.resolve(true);
+    this.sessionBlocked = false;
     this.resolveReady = null;
     this.ready = new Promise(resolve => { this.resolveReady = resolve; });
     globalThis.colecionadorCloudSync = this;
@@ -163,35 +159,17 @@ export default class CloudAccount {
   async signOut() {
     if (!this.auth || this.signingOut) return false;
     this.signingOut = true;
-    if (this.saveTimer !== null) globalThis.clearTimeout(this.saveTimer);
-    this.saveTimer = null;
-
     try {
-      if (this.syncing && this.activeSync) {
-        const activeSave = await this.activeSync;
-        if (!activeSave && !this.conflicted) {
-          throw new Error("A gravação pendente não foi confirmada.");
-        }
-      }
-
-      if (this.pendingState && !this.conflicted) {
-        const saved = await this.flushPendingSave();
-        if (!saved) throw new Error("A gravação pendente não foi confirmada.");
-      }
-
-      const hadConflict = this.conflicted && Boolean(this.pendingState);
+      const saved = await this.writeQueue;
+      if (saved === false || this.sessionBlocked) throw new Error("Há uma gravação não confirmada na nuvem.");
       await this.auth.signOut();
-      this.cancelPendingSave();
       this.conflicted = false;
       this.signingOut = false;
-      if (hadConflict) {
-        this.setStatus("Sessão encerrada · progresso local preservado para sincronização posterior");
-      }
       return true;
     } catch (error) {
-      console.error("[CloudAccount] Logout interrompido para proteger o progresso:", error);
+      console.error("[CloudAccount] Logout interrompido:", error);
       this.signingOut = false;
-      this.setStatus("Logout cancelado · não foi possível salvar na nuvem");
+      this.setStatus("Logout bloqueado · sincronização não confirmada");
       return false;
     }
   }
@@ -219,117 +197,43 @@ export default class CloudAccount {
     this.setStatus(user.email ? user.email + " · conta conectada" : "Google · conta conectada");
   }
 
-  hasProgress(state) {
-    return Boolean(state && typeof state === "object" &&
-      Object.keys(state).some(key => key !== "schemaVersion" && key !== "at"));
-  }
-
-  async reconcileLocalSave(saveManager, { waitMs = AUTH_READY_TIMEOUT_MS } = {}) {
-    if (waitMs > 0) {
-      await Promise.race([
-        this.ready,
-        new Promise(resolve => globalThis.setTimeout(resolve, waitMs))
-      ]);
-    }
-    if (!this.user || !this.account || !saveManager) return { synced: false, reason: "account-unavailable" };
-    if (saveManager.incompatible) return { synced: false, reason: "local-schema-incompatible" };
-
-    const localState = saveManager.data || {};
-    const cloudState = this.account.state || {};
-    const hasLocal = this.hasProgress(localState) && !saveManager.corrupted;
-    const hasCloud = this.hasProgress(cloudState);
-
-    if (!hasCloud) {
-      if (hasLocal) {
-        const saved = await this.writeCloudState(localState);
-        return { synced: saved, uploaded: saved };
-      }
-      return { synced: true, empty: true };
-    }
-
-    if (!hasLocal || saveManager.isNewSave || saveManager.corrupted) {
-      this.cancelPendingSave();
-      const restored = saveManager.restoreCloudState(cloudState);
-      if (restored) this.setStatus((this.user.email || "Google") + " · progresso restaurado");
-      return { synced: restored, restored };
-    }
-
-    if (JSON.stringify(localState) === JSON.stringify(cloudState)) {
-      return { synced: true, unchanged: true };
-    }
-
-    if (Number(localState.at) >= Number(this.account.updatedAt)) {
-      const saved = await this.writeCloudState(localState);
-      return { synced: saved, uploaded: saved };
-    }
-
-    this.cancelPendingSave();
-    const restored = saveManager.restoreCloudState(cloudState);
-    if (restored) this.setStatus((this.user.email || "Google") + " · progresso da nuvem restaurado");
-    return { synced: restored, restored };
-  }
-
   cancelPendingSave() {
-    if (this.saveTimer !== null) globalThis.clearTimeout(this.saveTimer);
-    this.saveTimer = null;
-    this.pendingState = null;
-  }
-
-  queueSave(state) {
-    if (!this.user || !this.account || this.conflicted || this.suspendQueue || this.signingOut || !state) return false;
-    try {
-      this.pendingState = JSON.parse(JSON.stringify(state));
-    } catch (error) {
-      console.error("[CloudAccount] Não foi possível preparar o save para a nuvem:", error);
-      return false;
-    }
-    if (this.saveTimer !== null) globalThis.clearTimeout(this.saveTimer);
-    this.saveTimer = globalThis.setTimeout(() => {
-      this.saveTimer = null;
-      this.flushPendingSave();
-    }, 1500);
     return true;
   }
 
-  async flushPendingSave({ keepalive = false } = {}) {
-    if (this.saveTimer !== null) globalThis.clearTimeout(this.saveTimer);
-    this.saveTimer = null;
-
-    if (this.syncing) {
-      if (!this.activeSync) return false;
-      const activeSave = await this.activeSync;
-      if (!activeSave) return false;
-      return this.pendingState ? this.flushPendingSave({ keepalive }) : true;
+  queueSave(state) {
+    if (!this.user || !this.account || this.sessionBlocked || this.signingOut || !state) return false;
+    let snapshot;
+    try {
+      snapshot = JSON.parse(JSON.stringify(state));
+    } catch (error) {
+      this.blockSession(error);
+      return false;
     }
-    if (!this.pendingState || !this.user || !this.account || this.conflicted) return false;
-
-    const state = this.pendingState;
-    this.pendingState = null;
-    this.syncing = true;
-    const operation = (async () => {
-      try {
-        return await this.writeCloudState(state, { keepalive });
-      } catch (error) {
-        console.error("[CloudAccount] Falha ao sincronizar save:", error);
-        this.setStatus((this.user?.email || "Google") + " · falha ao salvar na nuvem");
-        if (!this.pendingState) this.pendingState = state;
-        return false;
-      } finally {
-        this.syncing = false;
-        if (this.activeSync === operation) this.activeSync = null;
-        if (this.pendingState && !this.conflicted && this.user && !this.signingOut) {
-          this.saveTimer = globalThis.setTimeout(() => {
-            this.saveTimer = null;
-            this.flushPendingSave();
-          }, 1200);
-        }
-      }
-    })();
-    this.activeSync = operation;
-    return operation;
+    this.writeQueue = this.writeQueue.then(async previous => {
+      if (previous === false || this.sessionBlocked) return false;
+      return this.writeCloudState(snapshot);
+    }).catch(error => {
+      this.blockSession(error);
+      return false;
+    });
+    return true;
   }
 
-  async writeCloudState(state, { keepalive = false, retry = true } = {}) {
+  flushPendingSave() {
+    return this.writeQueue;
+  }
+
+  blockSession(error) {
+    if (this.sessionBlocked) return;
+    this.sessionBlocked = true;
+    console.error("[CloudAccount] Sessão bloqueada: progresso não confirmado na nuvem.", error);
+    const message = "Conexão com o servidor perdida. O jogo foi bloqueado para proteger o progresso.";
+    this.setStatus("Sessão bloqueada · conexão com a nuvem perdida");
+    globalThis.dispatchEvent(new CustomEvent("colecionador:cloud-session-blocked", { detail: { message } }));
+  }
+
+  async writeCloudState(state) {
     if (!this.user || !this.account) return false;
     const token = await this.user.getIdToken();
     const response = await fetch(API_BASE_URL + "/v1/state", {
@@ -339,20 +243,14 @@ export default class CloudAccount {
         "content-type": "application/json"
       },
       body: JSON.stringify({ expectedRevision: this.account.revision, state }),
-      cache: "no-store",
-      keepalive
+      cache: "no-store"
     });
     const result = await response.json();
 
     if (response.status === 409 && result.account) {
       this.account = result.account;
       this.dispatchAccountChange(false);
-      if (retry && Number(state.at) > Number(result.account.updatedAt)) {
-        return this.writeCloudState(state, { keepalive, retry: false });
-      }
-      this.conflicted = true;
-      this.setStatus("Conflito de sincronização · progresso local preservado");
-      return false;
+      throw new Error("Conflito de revisão: o progresso mudou em outro dispositivo. Recarregue o jogo para carregar a versão atual da nuvem.");
     }
 
     if (!response.ok || result.ok !== true || !result.account) {

@@ -10,7 +10,7 @@ import Game from './scenes/Game.js';
 import GameUI from './scenes/GameUI.js';
 
 initErrorMonitoring();
-new CloudAccount().start();
+const cloudAccount = new CloudAccount();
 
 // A camada HTML é exibida antes da criação do canvas Phaser.
 new LoadingScreen();
@@ -41,7 +41,13 @@ const config = {
   scene: [Boot, Preload, Game, GameUI]
 };
 
-const game = new Phaser.Game(config);
-game.events.once(Phaser.Core.Events.READY, () => {
-  game.canvasResolutionController = new CanvasResolutionController(game).start();
-});
+let game = null;
+const startGame = () => {
+  if (game || !globalThis.colecionadorCloudAccount?.uid || !globalThis.colecionadorCloudAccount?.state) return;
+  game = new Phaser.Game(config);
+  game.events.once(Phaser.Core.Events.READY, () => {
+    game.canvasResolutionController = new CanvasResolutionController(game).start();
+  });
+};
+window.addEventListener('colecionador:cloud-account', startGame);
+cloudAccount.start().then(startGame);

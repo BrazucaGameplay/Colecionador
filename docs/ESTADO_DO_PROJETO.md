@@ -45,3 +45,9 @@ Os dados de conteúdo ficam em catálogos compartilhados. Novos conteúdos devem
 - O histórico de alterações pertence a `docs/CHANGELOG.md`.
 - Contratos técnicos e decisões permanentes ficam nos documentos de arquitetura específicos.
 - Não remover módulos, assets ou testes sem rastrear consumidores e verificar os fluxos afetados.
+
+## Persistência e conta
+
+- O progresso é carregado exclusivamente da API autenticada e mantido em memória durante a sessão; o SaveManager não usa armazenamento local.
+- Cada chamada de persistência envia imediatamente um snapshot atualizado à nuvem, sem debounce ou fila offline. Falhas de gravação bloqueiam a sessão.
+- A API ainda recebe snapshots completos; comandos de domínio atômicos com validação de cada ação permanecem como etapa de migração.

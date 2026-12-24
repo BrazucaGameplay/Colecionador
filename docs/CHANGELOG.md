@@ -1,3 +1,10 @@
+## 2.41.219 — tornar o progresso dependente da nuvem (24/12/2026)
+
+- O progresso do jogador deixa de ser carregado ou gravado em armazenamento local; o SaveManager passa a manter somente estado transitório em memória.
+- A inicialização do jogo exige autenticação Google e carregamento confirmado do estado da conta na API.
+- Cada chamada de persistência envia imediatamente um snapshot atualizado à nuvem, sem debounce ou fila offline; falhas de gravação bloqueiam a sessão.
+- O preload da skin consulta somente os dados recebidos da nuvem.
+
 ## 2.41.218 — proteger o progresso ao sair da conta
 
 - O logout agora aguarda uma sincronização em andamento e tenta enviar o snapshot pendente antes de encerrar a sessão.

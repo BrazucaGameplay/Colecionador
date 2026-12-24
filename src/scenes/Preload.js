@@ -1,8 +1,6 @@
 import * as Phaser from 'phaser';
 import { queuePlayerSpriteAssets, registerPlayerSpriteAnimations } from '../rendering/characters/CharacterSpriteRenderer.js';
 import { preloadHtmlUiAssets } from '../core/lifecycle/HtmlUiAssetPreloader.js';
-import SaveManager from '../systems/persistence/SaveManager.js';
-import { SAVE_KEY } from '../core/config/index.js';
 import { getWaifuDefinition } from '../data/waifus/catalog.js';
 import { DEFAULT_CHARACTER_SKIN } from '../data/characters/CharacterSkinCatalog.js';
 import { BOSS_DEFINITIONS } from '../data/bosses/index.js';
@@ -14,17 +12,15 @@ const WORLD_ASSETS=[
 ];
 function notifyLoading(progress,message){window.dispatchEvent(new CustomEvent('colecionador:loading-progress',{detail:{progress,message}}));}
 function getSavedSkinId(){
- try{
-  const saved=new SaveManager({key:SAVE_KEY}).load();
-  const owned=new Map((saved.waifus||[]).map(card=>[card.instanceId,card]));
-  const equipped=new Set(saved.equippedWaifuIds||[]);
-  for(const activeId of saved.activeWaifuSkinIds||[]){
-   for(const instanceId of equipped){
-    const skin=getWaifuDefinition(owned.get(instanceId)?.waifuId)?.skin;
-    if(skin?.id===activeId&&skin.skinId)return skin.skinId;
-   }
+ const saved=globalThis.colecionadorCloudAccount?.state||{};
+ const owned=new Map((saved.waifus||[]).map(card=>[card.instanceId,card]));
+ const equipped=new Set(saved.equippedWaifuIds||[]);
+ for(const activeId of saved.activeWaifuSkinIds||[]){
+  for(const instanceId of equipped){
+   const skin=getWaifuDefinition(owned.get(instanceId)?.waifuId)?.skin;
+   if(skin?.id===activeId&&skin.skinId)return skin.skinId;
   }
- }catch(error){console.warn('[Preload] Não foi possível identificar a skin salva; usando a padrão.',error);}
+ }
  return DEFAULT_CHARACTER_SKIN;
 }
 export default class Preload extends Phaser.Scene{

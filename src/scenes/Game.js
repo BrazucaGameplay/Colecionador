@@ -15,7 +15,6 @@ import { SAVE_KEY } from '../core/config/index.js';
 import WorldBootstrap from '../world/WorldBootstrap.js';
 import CameraController from '../systems/camera/CameraController.js';
 import SaveManager from '../systems/persistence/SaveManager.js';
-import DebouncedSaveScheduler from '../systems/persistence/DebouncedSaveScheduler.js';
 import GameSystemsBootstrap from '../core/lifecycle/GameSystemsBootstrap.js';
 import WaifuEquipmentManager from '../systems/waifus/WaifuEquipmentManager.js';
 import WaifuAbilitySystem from '../systems/waifus/WaifuAbilitySystem.js';
@@ -59,37 +58,27 @@ export default class Game extends Phaser.Scene {
     this._initializationFailed = false;
     this._islandTransitionPending = false;
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, this.shutdown, this);
-    this._onCloudAccount = event => {
-      if (event.detail?.account && this.initialized && !globalThis.colecionadorCloudSync?.syncing) {
-        this.syncCloudAccount({ restartOnRestore: true });
+    this._onCloudSessionBlocked = event => {
+      const message = event.detail?.message || 'Conexão com a nuvem perdida. O jogo foi bloqueado.';
+      this.handleInitializationFailure(new Error(message), 'Sessão online interrompida.', message);
+      this.scene.pause('GameUI');
+    };
+    this._onCloudAccountChange = event => {
+      if (!event.detail?.account) {
+        globalThis.colecionadorCloudSync?.blockSession(new Error('A conta Google foi desconectada.'));
       }
     };
-    window.addEventListener('colecionador:cloud-account', this._onCloudAccount);
-    // Preload e Game são cenas distintas. Reanexar os dados registrados ao contexto desta cena.
+    window.addEventListener('colecionador:cloud-account', this._onCloudAccountChange);
+    window.addEventListener('colecionador:cloud-session-blocked', this._onCloudSessionBlocked);
     attachPlayerSpriteRegistry(this);
+    const cloudAccount = globalThis.colecionadorCloudSync;
+    if (!cloudAccount?.user || !cloudAccount?.account || cloudAccount.sessionBlocked) {
+      throw new Error('É necessário entrar com Google e carregar o progresso da nuvem para jogar.');
+    }
     this.saveManager = new SaveManager({ key: SAVE_KEY });
-    this.saveScheduler = new DebouncedSaveScheduler(() => this.writeProgress(), { delay: 1000 });
-    this._flushOnPageHide = () => this.flushProgress();
-    this._flushOnVisibilityChange = () => {
-      if (document.visibilityState === 'hidden') this.flushProgress();
-    };
-    this._flushOnNativePause = () => this.flushProgress();
-    window.addEventListener('pagehide', this._flushOnPageHide);
-    document.addEventListener('visibilitychange', this._flushOnVisibilityChange);
-    document.addEventListener('pause', this._flushOnNativePause);
-    this.game.events.on(Phaser.Core.Events.PAUSE, this._flushOnNativePause);
-    this.savedProgress = this.saveManager.load();
-    const initialCloudSync = await globalThis.colecionadorCloudSync?.reconcileLocalSave(this.saveManager);
-    if (initialCloudSync?.restored) this.savedProgress = { ...this.saveManager.data };
+    this.savedProgress = this.saveManager.load(cloudAccount.account.state);
     if (this.saveManager.isNewSave) {
-      if (!this.saveManager.save({ inventoryGold: 1000 })) {
-        this.handleInitializationFailure(
-          new Error('Não foi possível gravar o saldo inicial.'),
-          'Falha ao inicializar o inventário do novo jogador.',
-          'Não foi possível criar o progresso inicial. Verifique o armazenamento do dispositivo e recarregue o jogo.'
-        );
-        return;
-      }
+      this.saveManager.save({ inventoryGold: 1000 });
       this.savedProgress = { ...this.saveManager.data };
     }
     this.guaranteedCardQualityUntil = Math.max(0, Number(this.savedProgress.guaranteedCardQualityUntil) || 0);
@@ -639,7 +628,7 @@ export default class Game extends Phaser.Scene {
     const state = this.getStatueExchangeState();
     if (this.activeIslandId !== 'island-02' || !this.player?.alive) return { changed: false, reason: 'unavailable' };
     if (this._statueExchangePending) return { changed: false, reason: 'pending' };
-    if (!this.itemInventory || !Array.isArray(this.waifuCollection) || !this.saveManager || !this.saveScheduler) {
+    if (!this.itemInventory || !Array.isArray(this.waifuCollection) || !this.saveManager) {
       return { changed: false, reason: 'save-unavailable' };
     }
     if (state.balance < state.price) return { changed: false, reason: 'insufficient-demon-coins' };
@@ -835,9 +824,8 @@ export default class Game extends Phaser.Scene {
   }
 
   persistProgress() {
-    if (!this.player || !this.saveManager || !this.saveScheduler) return false;
-    this.saveScheduler.schedule();
-    return true;
+    if (!this.player || !this.saveManager) return false;
+    return this.writeProgress();
   }
 
   writeProgress(overrides = {}) {
@@ -859,43 +847,15 @@ export default class Game extends Phaser.Scene {
       islandCoordinateVersions: this.islandCoordinateVersions || {},
       ...overrides
     });
-    if (saved) globalThis.colecionadorCloudSync?.queueSave(this.saveManager.data);
-    return saved;
+    if (!saved) return false;
+    return Boolean(globalThis.colecionadorCloudSync?.queueSave(this.saveManager.data));
   }
 
   flushProgress() {
-    if (!this.saveScheduler) return false;
-    const saved = this.saveScheduler.flush();
-    if (saved) globalThis.colecionadorCloudSync?.flushPendingSave({ keepalive: true });
-    return saved;
-  }
-
-  async syncCloudAccount({ restartOnRestore = false } = {}) {
-    const cloudSync = globalThis.colecionadorCloudSync;
-    if (!cloudSync || !this.saveManager || this._cloudSyncInProgress) return;
-    this._cloudSyncInProgress = true;
-    try {
-      const previousSuspend = cloudSync.suspendQueue;
-      cloudSync.suspendQueue = true;
-      try {
-        if (this.initialized) this.saveScheduler?.flush();
-      } finally {
-        cloudSync.suspendQueue = previousSuspend;
-      }
-      const result = await cloudSync.reconcileLocalSave(this.saveManager, { waitMs: 0 });
-      if (result?.restored) {
-        this.savedProgress = { ...this.saveManager.data };
-        if (restartOnRestore && this.initialized) {
-          this._islandTransitionPending = true;
-          this.registry.set('activeIslandId', this.activeIslandId || 'island-07');
-          this.scene.restart();
-        }
-      }
-    } catch (error) {
-      console.error('Falha ao sincronizar o progresso da conta Google.', error);
-    } finally {
-      this._cloudSyncInProgress = false;
-    }
+    const cloud = globalThis.colecionadorCloudSync;
+    if (!cloud || cloud.sessionBlocked) return false;
+    cloud.flushPendingSave();
+    return true;
   }
 
   update(time, delta = 16.67) {
@@ -1035,13 +995,6 @@ export default class Game extends Phaser.Scene {
     if (!this._islandTransitionPending && !this._initializationFailed) this.flushProgress();
     this.audioManager?.destroy();
     this.audioManager = null;
-    this.saveScheduler?.destroy();
-    this.saveScheduler = null;
-    window.removeEventListener('pagehide', this._flushOnPageHide);
-    window.removeEventListener('colecionador:cloud-account', this._onCloudAccount);
-    document.removeEventListener('visibilitychange', this._flushOnVisibilityChange);
-    document.removeEventListener('pause', this._flushOnNativePause);
-    this.game.events.off(Phaser.Core.Events.PAUSE, this._flushOnNativePause);
 
     if (this.scene.isActive('GameUI')) this.scene.stop('GameUI');
     this.layoutEditor?.destroy();
@@ -1061,6 +1014,8 @@ export default class Game extends Phaser.Scene {
     this.itemInventory?.destroy(); this.itemInventory = null;
     this.gameSystemsBootstrap = null;
     this.saveManager = null;
+    window.removeEventListener('colecionador:cloud-account', this._onCloudAccountChange);
+    window.removeEventListener('colecionador:cloud-session-blocked', this._onCloudSessionBlocked);
     this.skinManager?.destroy();
     this.skinManager = null;
     this.savedProgress = null;
