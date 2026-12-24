@@ -1,3 +1,11 @@
+## 2.41.230 — atualizar a identidade do jogo para Harem Paradise (24/12/2026)
+
+- Atualizado o nome visível no carregamento, na tela inicial e no título da página para Harem Paradise.
+- Atualizado o nome de exibição do aplicativo Android no Capacitor, mantendo o identificador de pacote existente para preservar a identidade técnica da instalação.
+- Atualizados README, agente e documentos de arquitetura/estado para refletir o nome oficial.
+- O nome do repositório GitHub permanece `Colecionador`; a integração disponível não oferece operação de renomeação do repositório.
+- Versão PATCH: 2.41.229 → 2.41.230.
+
 ## 2.41.229 — integrar as quatro artes coletivas à tela de carregamento (24/12/2026)
 
 - Substituídas as três artes individuais antigas pelas quatro ilustrações coletivas enviadas para a tela de carregamento.
