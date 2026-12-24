@@ -80,17 +80,15 @@
   margin-top: 7px;
   color: #fff2dc;
   font-family: Almendra,Georgia,serif;
-  font-size: clamp(27px,7vw,43px);
+  font-size: clamp(26px,8vw,40px);
   font-weight: 700;
   line-height: .98;
-  letter-spacing: .075em;
+  letter-spacing: .035em;
 }
 #loading-screen .loading-subtitle {
   margin-top: 7px;
   color: #d8ad70;
   font-family: Almendra,Georgia,serif;
-  font-size: clamp(13px,3vw,19px);
-  letter-spacing: .46em;
 }
 #loading-screen .loading-progress {
   position: absolute;
@@ -172,10 +170,7 @@
     text-align: left;
   }
   #loading-screen .loading-title {
-    font-size: clamp(30px,4.8vw,54px);
-  }
-  #loading-screen .loading-subtitle {
-    padding-left: 4px;
+    font-size: clamp(28px,4.1vw,46px);
   }
   #loading-screen .loading-progress {
     left: max(42px,calc(env(safe-area-inset-left) + 34px));
@@ -196,10 +191,6 @@
   }
   #loading-screen .loading-title {
     font-size: clamp(25px,4vw,38px);
-  }
-  #loading-screen .loading-subtitle {
-    margin-top: 3px;
-    font-size: 12px;
   }
   #loading-screen .loading-progress {
     bottom: max(18px,calc(env(safe-area-inset-bottom) + 10px));
