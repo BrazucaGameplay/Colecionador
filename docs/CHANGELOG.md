@@ -1,3 +1,9 @@
+## 2.41.227 — entrar diretamente com sessão Google ativa (24/12/2026)
+
+- A restauração de uma conta Google já cadastrada inicia o jogo diretamente, sem exibir novamente a tela de cadastro e login.
+- A entrada apresenta uma saudação breve com o primeiro nome da conta.
+- A tela de acesso foi compactada, teve informações redundantes removidas e só aparece quando é necessária uma ação de conta.
+
 ## 2.41.226 — criar tela inicial com cadastro e acesso Google (24/12/2026)
 
 - Criada uma tela inicial separada do carregamento do mundo, com ações distintas para criar uma conta e entrar em uma conta existente.

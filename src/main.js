@@ -58,4 +58,4 @@ const startScreen = new StartScreen({
   onContinue: startGame
 });
 
-cloudAccount.start().then(() => startScreen.refresh());
+cloudAccount.start().then(() => startScreen.onAuthReady());

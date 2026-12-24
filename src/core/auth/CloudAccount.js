@@ -14,7 +14,6 @@ export default class CloudAccount {
     this.status = document.getElementById("start-screen-status");
     this.createButton = document.getElementById("start-create-account");
     this.loginButton = document.getElementById("start-login-account");
-    this.continueButton = document.getElementById("start-continue");
     this.switchButton = document.getElementById("start-switch-account");
     this.auth = null;
     this.user = null;
@@ -144,7 +143,6 @@ export default class CloudAccount {
     const available = Boolean(this.auth) && !this.signingOut;
     if (this.createButton) this.createButton.disabled = !available;
     if (this.loginButton) this.loginButton.disabled = !available;
-    if (this.continueButton) this.continueButton.hidden = !(this.user && this.account?.state);
     if (this.switchButton) this.switchButton.hidden = !this.user;
   }
 
