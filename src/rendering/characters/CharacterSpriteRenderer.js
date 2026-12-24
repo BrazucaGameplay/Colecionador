@@ -5,6 +5,7 @@ import {
   DEFAULT_IDLE_ANIMATION,
   DEFAULT_MOVEMENT_ANIMATION
 } from '../../data/characters/CharacterAnimationCatalog.js';
+
 import { DEFAULT_CHARACTER_SKIN } from '../../data/characters/CharacterSkinCatalog.js';
 
 import { queuePlayerSpriteAssets, registerPlayerSpriteAnimations } from './CharacterSpriteAssetLoader.js';
@@ -78,7 +79,7 @@ export default class CharacterSpriteRenderer {
 
   getAnimationScale(animationId = this.currentAnimation) {
     if (this.skinId === 'skin_novato') {
-      const scaleByAnimation = { idle: 0.85, running: 0.75, combat: 1, dying: 1 };
+      const scaleByAnimation = { idle: 0.765, running: 0.675, combat: 1, dying: 1 };
       return this.baseScale * (scaleByAnimation[animationId] ?? 1);
     }
     if (this.skinId === 'skin_01') {
