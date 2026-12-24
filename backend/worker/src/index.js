@@ -136,11 +136,48 @@ async function handleRequest(request, env) {
   }
 
   if (url.pathname === "/v1/state" && request.method === "POST") {
-    return json({
-      ok: false,
-      code: "CLIENT_SNAPSHOT_WRITE_DISABLED",
-      error: "O envio de saves completos pelo cliente está bloqueado. As operações de jogo serão liberadas por comandos validados no servidor."
-    }, 403);
+    const user = await verifyFirebaseToken(request, env);
+    const rawBody = await request.text();
+    if (new TextEncoder().encode(rawBody).byteLength > 1024 * 1024) {
+      return json({ ok: false, code: "SAVE_TOO_LARGE", error: "O save excede o limite permitido de 1 MiB." }, 413);
+    }
+
+    let payload;
+    try {
+      payload = JSON.parse(rawBody);
+    } catch {
+      return json({ ok: false, code: "INVALID_JSON", error: "O conteúdo do save não é um JSON válido." }, 400);
+    }
+
+    const state = payload?.state;
+    const expectedRevision = payload?.expectedRevision;
+    if (!Number.isInteger(expectedRevision) || expectedRevision < 0 ||
+        !state || typeof state !== "object" || Array.isArray(state) ||
+        state.schemaVersion !== 6 || !Number.isFinite(state.at)) {
+      return json({ ok: false, code: "INVALID_SAVE", error: "A estrutura ou a versão do save é inválida." }, 400);
+    }
+
+    const serializedState = JSON.stringify(state);
+    if (new TextEncoder().encode(serializedState).byteLength > 1024 * 1024) {
+      return json({ ok: false, code: "SAVE_TOO_LARGE", error: "O save excede o limite permitido de 1 MiB." }, 413);
+    }
+
+    await loadAccount(env, user);
+    const updatedAt = Date.now();
+    const update = await env.DB.prepare(
+      "UPDATE player_saves SET state_json = ?, revision = revision + 1, updated_at = ? WHERE uid = ? AND revision = ?"
+    ).bind(serializedState, updatedAt, user.uid, expectedRevision).run();
+
+    if (Number(update.meta?.changes || 0) !== 1) {
+      return json({
+        ok: false,
+        code: "REVISION_CONFLICT",
+        error: "O save da nuvem foi alterado em outro dispositivo.",
+        account: await loadAccount(env, user)
+      }, 409);
+    }
+
+    return json({ ok: true, account: await loadAccount(env, user) });
   }
 
   if (url.pathname === "/v1/commands" && request.method === "POST") {

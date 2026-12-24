@@ -59,6 +59,12 @@ export default class Game extends Phaser.Scene {
     this._initializationFailed = false;
     this._islandTransitionPending = false;
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, this.shutdown, this);
+    this._onCloudAccount = event => {
+      if (event.detail?.account && this.initialized && !globalThis.colecionadorCloudSync?.syncing) {
+        this.syncCloudAccount({ restartOnRestore: true });
+      }
+    };
+    window.addEventListener('colecionador:cloud-account', this._onCloudAccount);
     // Preload e Game são cenas distintas. Reanexar os dados registrados ao contexto desta cena.
     attachPlayerSpriteRegistry(this);
     this.saveManager = new SaveManager({ key: SAVE_KEY });
@@ -73,6 +79,8 @@ export default class Game extends Phaser.Scene {
     document.addEventListener('pause', this._flushOnNativePause);
     this.game.events.on(Phaser.Core.Events.PAUSE, this._flushOnNativePause);
     this.savedProgress = this.saveManager.load();
+    const initialCloudSync = await globalThis.colecionadorCloudSync?.reconcileLocalSave(this.saveManager);
+    if (initialCloudSync?.restored) this.savedProgress = { ...this.saveManager.data };
     if (this.saveManager.isNewSave) {
       if (!this.saveManager.save({ inventoryGold: 1000 })) {
         this.handleInitializationFailure(
@@ -410,6 +418,8 @@ export default class Game extends Phaser.Scene {
 
     this._cooldown = 0;
     this.initialized = true;
+    this.persistProgress();
+    this.flushProgress();
     if (import.meta.env.DEV && new URLSearchParams(window.location.search).has('e2e')) {
       const scene = this;
       const trackedCombatEntries = new Map();
@@ -834,7 +844,7 @@ export default class Game extends Phaser.Scene {
     if (!this.player || !this.saveManager) return false;
     const islandPositions = { ...(this.saveManager.data?.islandPositions || {}) };
     islandPositions[this.activeIslandId || 'island-01'] = { x: this.player.x, y: this.player.y };
-    return this.saveManager.save({
+    const saved = this.saveManager.save({
       score: this.score, player: this.player.toSaveData(), waifus: this.waifuCollection || [],
       equippedWaifuIds: this.waifuEquipment?.toSaveData() || [],
       waifuHouseSlots: this.waifuHouse?.toSaveData() || Array(12).fill(null),
@@ -849,11 +859,43 @@ export default class Game extends Phaser.Scene {
       islandCoordinateVersions: this.islandCoordinateVersions || {},
       ...overrides
     });
+    if (saved) globalThis.colecionadorCloudSync?.queueSave(this.saveManager.data);
+    return saved;
   }
 
   flushProgress() {
     if (!this.saveScheduler) return false;
-    return this.saveScheduler.flush();
+    const saved = this.saveScheduler.flush();
+    if (saved) globalThis.colecionadorCloudSync?.flushPendingSave({ keepalive: true });
+    return saved;
+  }
+
+  async syncCloudAccount({ restartOnRestore = false } = {}) {
+    const cloudSync = globalThis.colecionadorCloudSync;
+    if (!cloudSync || !this.saveManager || this._cloudSyncInProgress) return;
+    this._cloudSyncInProgress = true;
+    try {
+      const previousSuspend = cloudSync.suspendQueue;
+      cloudSync.suspendQueue = true;
+      try {
+        if (this.initialized) this.saveScheduler?.flush();
+      } finally {
+        cloudSync.suspendQueue = previousSuspend;
+      }
+      const result = await cloudSync.reconcileLocalSave(this.saveManager, { waitMs: 0 });
+      if (result?.restored) {
+        this.savedProgress = { ...this.saveManager.data };
+        if (restartOnRestore && this.initialized) {
+          this._islandTransitionPending = true;
+          this.registry.set('activeIslandId', this.activeIslandId || 'island-07');
+          this.scene.restart();
+        }
+      }
+    } catch (error) {
+      console.error('Falha ao sincronizar o progresso da conta Google.', error);
+    } finally {
+      this._cloudSyncInProgress = false;
+    }
   }
 
   update(time, delta = 16.67) {
@@ -996,6 +1038,7 @@ export default class Game extends Phaser.Scene {
     this.saveScheduler?.destroy();
     this.saveScheduler = null;
     window.removeEventListener('pagehide', this._flushOnPageHide);
+    window.removeEventListener('colecionador:cloud-account', this._onCloudAccount);
     document.removeEventListener('visibilitychange', this._flushOnVisibilityChange);
     document.removeEventListener('pause', this._flushOnNativePause);
     this.game.events.off(Phaser.Core.Events.PAUSE, this._flushOnNativePause);

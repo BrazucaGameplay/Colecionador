@@ -119,6 +119,38 @@ export default class SaveManager {
     }
   }
 
+  restoreCloudState(state) {
+    let migration;
+    try {
+      migration = migrateSaveData(state);
+    } catch (error) {
+      this.logger?.warn?.('Save da nuvem inválido; restauração cancelada.', error);
+      return false;
+    }
+    if (!migration.supported || !migration.data || migration.data.schemaVersion !== CURRENT_SAVE_SCHEMA_VERSION) {
+      this.logger?.warn?.('Save da nuvem usa schema não suportado; restauração cancelada.', migration.version);
+      return false;
+    }
+
+    const storage = this.getStorage();
+    try {
+      const currentRaw = storage.getItem(this.key);
+      if (currentRaw !== null) {
+        storage.setItem(this.key + '.pre-cloud-' + this.now(), currentRaw);
+      }
+      storage.setItem(this.key, JSON.stringify(migration.data));
+      this.data = migration.data;
+      this.corrupted = false;
+      this.incompatible = false;
+      this.corruptKey = null;
+      this.isNewSave = false;
+      return true;
+    } catch (error) {
+      this.logger?.warn?.('Não foi possível restaurar o save da nuvem; o progresso local foi preservado.', error);
+      return false;
+    }
+  }
+
   save(patch = {}) {
     if (this.corrupted || this.incompatible) {
       this.logger?.warn?.('Gravação bloqueada: save corrompido ou com schema não suportado.');

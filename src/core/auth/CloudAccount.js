@@ -8,6 +8,7 @@ const FIREBASE_CONFIG = {
 };
 
 const API_BASE_URL = "https://colecionador-api.tec-luan-lisboa.workers.dev";
+const AUTH_READY_TIMEOUT_MS = 1800;
 
 export default class CloudAccount {
   constructor() {
@@ -17,6 +18,14 @@ export default class CloudAccount {
     this.auth = null;
     this.user = null;
     this.account = null;
+    this.pendingState = null;
+    this.saveTimer = null;
+    this.syncing = false;
+    this.conflicted = false;
+    this.suspendQueue = false;
+    this.resolveReady = null;
+    this.ready = new Promise(resolve => { this.resolveReady = resolve; });
+    globalThis.colecionadorCloudSync = this;
     this.signInButton?.addEventListener("click", () => this.signIn());
     this.signOutButton?.addEventListener("click", () => this.signOut());
   }
@@ -25,10 +34,33 @@ export default class CloudAccount {
     if (this.status) this.status.textContent = message;
   }
 
+  resolveInitialState() {
+    if (!this.resolveReady) return;
+    this.resolveReady();
+    this.resolveReady = null;
+  }
+
+  dispatchAccountChange(notify = true) {
+    const account = this.user && this.account ? {
+      uid: this.user.uid,
+      email: this.user.email || null,
+      state: this.account.state,
+      revision: this.account.revision,
+      updatedAt: this.account.updatedAt
+    } : null;
+    globalThis.colecionadorCloudAccount = account;
+    if (notify) {
+      globalThis.dispatchEvent(new CustomEvent("colecionador:cloud-account", {
+        detail: { user: this.user, account }
+      }));
+    }
+  }
+
   async start() {
     if (!globalThis.firebase?.auth || !globalThis.firebase?.initializeApp) {
       this.setStatus("Login Google indisponível");
-      return;
+      this.resolveInitialState();
+      return this.ready;
     }
 
     try {
@@ -36,24 +68,35 @@ export default class CloudAccount {
       this.auth = app.auth();
       this.auth.useDeviceLanguage();
       await this.auth.getRedirectResult();
-      this.auth.onAuthStateChanged(user => {
+      this.auth.onAuthStateChanged(async user => {
         this.user = user;
         this.updateControls();
-        if (user) this.loadCloudAccount(user).catch(error => {
-          console.error("[CloudAccount] Falha ao carregar conta:", error);
-          this.setStatus("Google conectado · nuvem indisponível");
-        });
-        else {
+        if (!user) {
           this.account = null;
-          globalThis.colecionadorCloudAccount = null;
+          this.conflicted = false;
           this.setStatus("Conta não conectada");
-          globalThis.dispatchEvent(new CustomEvent("colecionador:cloud-account", { detail: { user: null, account: null } }));
+          this.dispatchAccountChange();
+          this.resolveInitialState();
+          return;
+        }
+
+        try {
+          await this.loadCloudAccount(user);
+        } catch (error) {
+          console.error("[CloudAccount] Falha ao carregar conta:", error);
+          this.account = null;
+          this.setStatus("Google conectado · nuvem indisponível");
+          this.dispatchAccountChange();
+        } finally {
+          this.resolveInitialState();
         }
       });
     } catch (error) {
       console.error("[CloudAccount] Falha ao iniciar Firebase:", error);
       this.setStatus("Falha na autenticação");
+      this.resolveInitialState();
     }
+    return this.ready;
   }
 
   updateControls() {
@@ -66,7 +109,7 @@ export default class CloudAccount {
 
   async signIn() {
     if (!this.auth) return;
-    this.signInButton.disabled = true;
+    if (this.signInButton) this.signInButton.disabled = true;
     this.setStatus("Abrindo Google...");
     try {
       const provider = new firebase.auth.GoogleAuthProvider();
@@ -75,12 +118,14 @@ export default class CloudAccount {
     } catch (error) {
       console.error("[CloudAccount] Falha no login Google:", error);
       this.setStatus("Não foi possível entrar com Google");
-      this.signInButton.disabled = false;
+      if (this.signInButton) this.signInButton.disabled = false;
     }
   }
 
   async signOut() {
     if (!this.auth) return;
+    this.cancelPendingSave();
+    this.conflicted = false;
     try {
       await this.auth.signOut();
     } catch (error) {
@@ -89,29 +134,159 @@ export default class CloudAccount {
     }
   }
 
-  async loadCloudAccount(user) {
-    this.setStatus("Conectando à nuvem...");
+  async requestAccount(user = this.user) {
+    if (!user) throw new Error("Conta Google não conectada.");
     const token = await user.getIdToken();
     const response = await fetch(API_BASE_URL + "/v1/state", {
       method: "GET",
-      headers: { authorization: "Bearer " + token }
+      headers: { authorization: "Bearer " + token },
+      cache: "no-store"
     });
     const result = await response.json();
     if (!response.ok || result.ok !== true || !result.account) {
       throw new Error(result.error || "A API não retornou o estado da conta.");
     }
+    this.account = result.account;
+    this.dispatchAccountChange();
+    return this.account;
+  }
+
+  async loadCloudAccount(user) {
+    this.setStatus("Conectando à nuvem...");
+    await this.requestAccount(user);
+    this.setStatus(user.email ? user.email + " · conta conectada" : "Google · conta conectada");
+  }
+
+  hasProgress(state) {
+    return Boolean(state && typeof state === "object" &&
+      Object.keys(state).some(key => key !== "schemaVersion" && key !== "at"));
+  }
+
+  async reconcileLocalSave(saveManager, { waitMs = AUTH_READY_TIMEOUT_MS } = {}) {
+    if (waitMs > 0) {
+      await Promise.race([
+        this.ready,
+        new Promise(resolve => globalThis.setTimeout(resolve, waitMs))
+      ]);
+    }
+    if (!this.user || !this.account || !saveManager) return { synced: false, reason: "account-unavailable" };
+    if (saveManager.incompatible) return { synced: false, reason: "local-schema-incompatible" };
+
+    const localState = saveManager.data || {};
+    const cloudState = this.account.state || {};
+    const hasLocal = this.hasProgress(localState) && !saveManager.corrupted;
+    const hasCloud = this.hasProgress(cloudState);
+
+    if (!hasCloud) {
+      if (hasLocal) {
+        const saved = await this.writeCloudState(localState);
+        return { synced: saved, uploaded: saved };
+      }
+      return { synced: true, empty: true };
+    }
+
+    if (!hasLocal || saveManager.isNewSave || saveManager.corrupted) {
+      this.cancelPendingSave();
+      const restored = saveManager.restoreCloudState(cloudState);
+      if (restored) this.setStatus((this.user.email || "Google") + " · progresso restaurado");
+      return { synced: restored, restored };
+    }
+
+    if (JSON.stringify(localState) === JSON.stringify(cloudState)) {
+      return { synced: true, unchanged: true };
+    }
+
+    if (Number(localState.at) >= Number(this.account.updatedAt)) {
+      const saved = await this.writeCloudState(localState);
+      return { synced: saved, uploaded: saved };
+    }
+
+    this.cancelPendingSave();
+    const restored = saveManager.restoreCloudState(cloudState);
+    if (restored) this.setStatus((this.user.email || "Google") + " · progresso da nuvem restaurado");
+    return { synced: restored, restored };
+  }
+
+  cancelPendingSave() {
+    if (this.saveTimer !== null) globalThis.clearTimeout(this.saveTimer);
+    this.saveTimer = null;
+    this.pendingState = null;
+  }
+
+  queueSave(state) {
+    if (!this.user || !this.account || this.conflicted || this.suspendQueue || !state) return false;
+    try {
+      this.pendingState = JSON.parse(JSON.stringify(state));
+    } catch (error) {
+      console.error("[CloudAccount] Não foi possível preparar o save para a nuvem:", error);
+      return false;
+    }
+    if (this.saveTimer !== null) globalThis.clearTimeout(this.saveTimer);
+    this.saveTimer = globalThis.setTimeout(() => {
+      this.saveTimer = null;
+      this.flushPendingSave();
+    }, 1500);
+    return true;
+  }
+
+  async flushPendingSave({ keepalive = false } = {}) {
+    if (!this.pendingState || !this.user || !this.account || this.conflicted) return false;
+    if (this.syncing) return false;
+    const state = this.pendingState;
+    this.pendingState = null;
+    this.syncing = true;
+    try {
+      return await this.writeCloudState(state, { keepalive });
+    } catch (error) {
+      console.error("[CloudAccount] Falha ao sincronizar save:", error);
+      this.setStatus((this.user?.email || "Google") + " · falha ao salvar na nuvem");
+      if (!this.pendingState) this.pendingState = state;
+      return false;
+    } finally {
+      this.syncing = false;
+      if (this.pendingState && !this.conflicted && this.user) {
+        if (this.saveTimer !== null) globalThis.clearTimeout(this.saveTimer);
+        this.saveTimer = globalThis.setTimeout(() => {
+          this.saveTimer = null;
+          this.flushPendingSave();
+        }, 1200);
+      }
+    }
+  }
+
+  async writeCloudState(state, { keepalive = false, retry = true } = {}) {
+    if (!this.user || !this.account) return false;
+    const token = await this.user.getIdToken();
+    const response = await fetch(API_BASE_URL + "/v1/state", {
+      method: "POST",
+      headers: {
+        authorization: "Bearer " + token,
+        "content-type": "application/json"
+      },
+      body: JSON.stringify({ expectedRevision: this.account.revision, state }),
+      cache: "no-store",
+      keepalive
+    });
+    const result = await response.json();
+
+    if (response.status === 409 && result.account) {
+      this.account = result.account;
+      this.dispatchAccountChange(false);
+      if (retry && Number(state.at) > Number(result.account.updatedAt)) {
+        return this.writeCloudState(state, { keepalive, retry: false });
+      }
+      this.conflicted = true;
+      this.setStatus("Conflito de sincronização · progresso local preservado");
+      return false;
+    }
+
+    if (!response.ok || result.ok !== true || !result.account) {
+      throw new Error(result.error || "Não foi possível salvar o progresso na nuvem.");
+    }
 
     this.account = result.account;
-    globalThis.colecionadorCloudAccount = {
-      uid: user.uid,
-      email: user.email || null,
-      state: result.account.state,
-      revision: result.account.revision,
-      updatedAt: result.account.updatedAt
-    };
-    this.setStatus(user.email ? user.email + " · nuvem conectada" : "Google · nuvem conectada");
-    globalThis.dispatchEvent(new CustomEvent("colecionador:cloud-account", {
-      detail: { user, account: globalThis.colecionadorCloudAccount }
-    }));
+    this.dispatchAccountChange(false);
+    this.setStatus((this.user.email || "Google") + " · progresso salvo na nuvem");
+    return true;
   }
 }

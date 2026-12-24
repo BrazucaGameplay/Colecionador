@@ -1,3 +1,9 @@
+## 2.41.216 — sincronizar progresso com a conta Google
+
+- Liberado o salvamento autenticado do progresso no D1, com controle de revisão para impedir sobrescrita concorrente.
+- Integrada a sincronização entre o SaveManager local e a conta Google, preservando uma cópia local antes de restaurar dados da nuvem.
+- O progresso local continua disponível sem login; a sincronização é ativada quando a conta Google está conectada.
+
 ## 2.41.210 — organizar documentação e arquivos locais
 
 - Reduzido `docs/ESTADO_DO_PROJETO.md` a um resumo do estado atual; histórico e marcos permanecem em `docs/CHANGELOG.md`.
