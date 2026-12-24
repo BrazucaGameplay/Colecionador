@@ -34,17 +34,6 @@
     #loading-screen .loading-fill { width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg,#b66a35,#f3c47a); transition: width .22s ease; }
     #loading-screen .loading-meta { display:flex; justify-content:space-between; gap:12px; margin-top:10px; color:#fff; font-size:12px; text-shadow:0 2px 5px #000; }
     #loading-screen.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .55s ease, visibility .55s ease; }
-    #cloud-account {
-      position: fixed; z-index: 21000; top: max(10px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right));
-      display: flex; align-items: center; gap: 8px; max-width: min(94vw, 360px);
-      padding: 7px 9px; border: 1px solid rgba(220,190,140,.32); border-radius: 12px;
-      background: rgba(8,15,28,.88); color: #f2e8d5; font: 12px/1.3 system-ui,sans-serif;
-      box-shadow: 0 4px 18px rgba(0,0,0,.28); pointer-events: auto;
-    }
-    #cloud-account-status { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 150px; }
-    #cloud-account button { min-height: 36px; padding: 7px 10px; border: 1px solid rgba(225,190,130,.6); border-radius: 8px; background: #49351f; color: #fff4df; font: 600 12px system-ui,sans-serif; }
-    #cloud-account button:disabled { opacity: .55; }
-    #cloud-account-signout { display: none; }
   </style>
   <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-auth-compat.js"></script>
@@ -68,11 +57,24 @@
     </div>
   </main>
   <div id="game"></div>
-  <aside id="cloud-account" aria-label="Conta e salvamento na nuvem">
-    <span id="cloud-account-status" role="status" aria-live="polite">Conta não conectada</span>
-    <button id="cloud-account-signin" type="button">Entrar com Google</button>
-    <button id="cloud-account-signout" type="button">Sair</button>
-  </aside>
+  <section id="start-screen" class="start-screen" aria-label="Início do jogo">
+    <div class="start-screen-panel">
+      <div class="start-screen-kicker">UM MUNDO DE AVENTURAS</div>
+      <h1>CONQUISTADOR</h1>
+      <div class="start-screen-subtitle">DE WAIFU'S</div>
+      <div class="start-screen-divider"><span></span><i>✦</i><span></span></div>
+      <p class="start-screen-intro">Entre para continuar sua jornada ou crie uma nova conta.</p>
+      <p id="start-screen-account" class="start-screen-account" aria-live="polite"></p>
+      <div class="start-screen-actions">
+        <button id="start-continue" class="start-button start-button-primary" type="button" hidden>CONTINUAR JOGO</button>
+        <button id="start-create-account" class="start-button start-button-primary" type="button">CRIAR NOVA CONTA</button>
+        <button id="start-login-account" class="start-button start-button-secondary" type="button">ENTRAR EM CONTA EXISTENTE</button>
+        <button id="start-switch-account" class="start-button start-button-tertiary" type="button" hidden>USAR OUTRA CONTA GOOGLE</button>
+      </div>
+      <p id="start-screen-status" class="start-screen-status" role="status" aria-live="polite">Verificando acesso...</p>
+      <p class="start-screen-note">O acesso e o progresso são vinculados à sua conta Google.</p>
+    </div>
+  </section>
   <div id="build-version" style="position:fixed;right:max(2px,env(safe-area-inset-right,0px));bottom:max(2px,env(safe-area-inset-bottom,0px));z-index:10000;padding:3px 5px;border:1px solid rgba(255,255,255,.22);border-radius:5px;background:rgba(11,15,26,.78);color:rgba(255,255,255,.82);font:600 10px/1.2 system-ui,sans-serif;letter-spacing:.04em;pointer-events:none;user-select:none">v__APP_VERSION__</div>
   <script type="module" src="/src/main.js"></script>
 </body>

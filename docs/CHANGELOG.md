@@ -1,3 +1,9 @@
+## 2.41.226 — criar tela inicial com cadastro e acesso Google (24/12/2026)
+
+- Criada uma tela inicial separada do carregamento do mundo, com ações distintas para criar uma conta e entrar em uma conta existente.
+- O cadastro e o acesso usam exclusivamente Google; a API verifica a existência do registro antes de permitir o login ou criar o progresso inicial.
+- O jogo só inicia após autenticação e carregamento confirmado do estado da conta na nuvem.
+
 ## 2.41.225 — liberar autenticação antes de iniciar o jogo (24/12/2026)
 
 - O painel de conta Google passa a ficar acima da tela de carregamento, permitindo que novos jogadores autentiquem antes da criação do Phaser.

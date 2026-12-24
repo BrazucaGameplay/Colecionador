@@ -208,6 +208,14 @@ async function handleRequest(request, env) {
     return session.fetch(new Request(internalUrl, request));
   }
 
+  if (url.pathname === "/v1/account/exists" && request.method === "GET") {
+    const user = await verifyFirebaseToken(request, env);
+    const row = await env.DB.prepare(
+      "SELECT 1 AS found FROM player_saves WHERE uid = ? LIMIT 1"
+    ).bind(user.uid).first();
+    return json({ ok: true, exists: Boolean(row) });
+  }
+
   if (url.pathname === "/v1/state" && request.method === "GET") {
     const user = await verifyFirebaseToken(request, env);
     return json({ ok: true, account: await loadAccount(env, user) });

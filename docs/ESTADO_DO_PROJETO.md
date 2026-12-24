@@ -31,7 +31,7 @@ Uma ilha jogável é montada por vez. `IslandLoader` carrega e libera assets esp
 
 O código contém sistemas de jogador, câmera e entrada touch, movimento por destino, combate, monstros e Bosses, habilidades, equipamentos, consumíveis, progressão, waifus, interface e persistência. O mundo e a simulação de combate permanecem no Phaser.
 
-A conta Google autentica pelo Firebase. O Worker valida o token e lê/grava o agregado da conta no D1 com controle de revisão. O cliente ainda envia snapshots completos em `POST /v1/state`; essa escrita não protege os campos de inventário, Gold, coleção, qualidade, intimidade e alocação da Casa contra adulteração do cliente.
+A tela inicial oferece criação de conta e acesso a uma conta existente exclusivamente pelo Google/Firebase. O Worker valida o token; a rota `GET /v1/account/exists` verifica o cadastro sem criar progresso, e o agregado da conta só é carregado/criado após a escolha correspondente. O jogo inicia somente depois da autenticação e da leitura do estado no D1 com controle de revisão. O cliente ainda envia snapshots completos em `POST /v1/state`; essa escrita não protege os campos de inventário, Gold, coleção, qualidade, intimidade e alocação da Casa contra adulteração do cliente.
 
 ## Autoridade de progressão
 

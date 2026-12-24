@@ -11,9 +11,11 @@ const API_BASE_URL = "https://colecionador-api.tec-luan-lisboa.workers.dev";
 
 export default class CloudAccount {
   constructor() {
-    this.status = document.getElementById("cloud-account-status");
-    this.signInButton = document.getElementById("cloud-account-signin");
-    this.signOutButton = document.getElementById("cloud-account-signout");
+    this.status = document.getElementById("start-screen-status");
+    this.createButton = document.getElementById("start-create-account");
+    this.loginButton = document.getElementById("start-login-account");
+    this.continueButton = document.getElementById("start-continue");
+    this.switchButton = document.getElementById("start-switch-account");
     this.auth = null;
     this.user = null;
     this.account = null;
@@ -22,10 +24,10 @@ export default class CloudAccount {
     this.writeQueue = Promise.resolve(true);
     this.sessionBlocked = false;
     this.resolveReady = null;
+    this.authStateUid = undefined;
+    this.authStateTask = null;
     this.ready = new Promise(resolve => { this.resolveReady = resolve; });
     globalThis.colecionadorCloudSync = this;
-    this.signInButton?.addEventListener("click", () => this.signIn());
-    this.signOutButton?.addEventListener("click", () => this.signOut());
   }
 
   setStatus(message) {
@@ -67,7 +69,11 @@ export default class CloudAccount {
       this.auth.useDeviceLanguage();
       await this.auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
       this.auth.onAuthStateChanged(
-        user => this.handleAuthState(user),
+        user => this.handleAuthState(user).catch(error => {
+          console.error("[CloudAccount] Falha ao restaurar autenticação:", error);
+          this.setStatus("Não foi possível verificar a conta Google.");
+          this.resolveInitialState();
+        }),
         error => {
           console.error("[CloudAccount] Falha ao observar autenticação:", error);
           this.setStatus("Falha na autenticação (" + (error.code || "erro") + ")");
@@ -77,7 +83,14 @@ export default class CloudAccount {
 
       try {
         const redirectResult = await this.auth.getRedirectResult();
-        if (redirectResult?.user) await this.handleAuthState(redirectResult.user);
+        if (redirectResult?.user) {
+          let mode = "login";
+          try {
+            mode = sessionStorage.getItem("colecionador-auth-intent") || "login";
+            sessionStorage.removeItem("colecionador-auth-intent");
+          } catch {}
+          await this.finishSignIn(redirectResult.user, mode);
+        }
       } catch (error) {
         console.error("[CloudAccount] Falha ao concluir redirecionamento Google:", error);
         this.setStatus("Falha no retorno Google (" + (error.code || "erro") + ")");
@@ -92,84 +105,148 @@ export default class CloudAccount {
 
   async handleAuthState(user) {
     const uid = user?.uid || null;
-    if (this.authStateUid === uid && (uid === null || this.account || this.authStateLoading)) return;
+    if (this.authStateUid === uid && this.authStateTask) return this.authStateTask;
     this.authStateUid = uid;
     this.user = user;
+    this.account = null;
     this.updateControls();
 
-    if (!user) {
-      this.account = null;
-      this.conflicted = false;
-      this.setStatus("Conta não conectada");
-      this.dispatchAccountChange();
-      this.resolveInitialState();
-      return;
-    }
+    this.authStateTask = (async () => {
+      try {
+        if (!user) {
+          this.conflicted = false;
+          this.setStatus("Entre com sua conta Google para começar.");
+          this.dispatchAccountChange();
+          return;
+        }
 
-    this.authStateLoading = true;
-    try {
-      await this.loadCloudAccount(user);
-    } catch (error) {
-      console.error("[CloudAccount] Falha ao carregar conta:", error);
-      this.account = null;
-      this.setStatus("Google conectado · nuvem indisponível (" + (error.code || error.message || "erro") + ")");
-      this.dispatchAccountChange();
-    } finally {
-      this.authStateLoading = false;
-      this.resolveInitialState();
-    }
+        const exists = await this.accountExists(user);
+        if (exists) {
+          await this.loadCloudAccount(user);
+        } else {
+          this.setStatus("Conta Google reconhecida. Crie uma nova conta de jogo ou use outra conta.");
+          this.dispatchAccountChange();
+        }
+      } catch (error) {
+        console.error("[CloudAccount] Falha ao verificar conta:", error);
+        this.account = null;
+        this.setStatus("Não foi possível verificar a conta na nuvem (" + (error.code || error.message || "erro") + ").");
+        this.dispatchAccountChange();
+      } finally {
+        this.updateControls();
+        this.resolveInitialState();
+      }
+    })();
+    return this.authStateTask;
   }
 
   updateControls() {
-    if (this.signInButton) {
-      this.signInButton.hidden = Boolean(this.user);
-      this.signInButton.disabled = !this.auth;
-    }
-    if (this.signOutButton) this.signOutButton.style.display = this.user ? "inline-block" : "none";
+    const available = Boolean(this.auth) && !this.signingOut;
+    if (this.createButton) this.createButton.disabled = !available;
+    if (this.loginButton) this.loginButton.disabled = !available;
+    if (this.continueButton) this.continueButton.hidden = !(this.user && this.account?.state);
+    if (this.switchButton) this.switchButton.hidden = !this.user;
   }
 
-  async signIn() {
-    if (!this.auth) return;
-    if (this.signInButton) this.signInButton.disabled = true;
-    this.setStatus("Abrindo Google...");
+  async accountExists(user = this.user) {
+    if (!user) return false;
+    const token = await user.getIdToken();
+    const response = await fetch(API_BASE_URL + "/v1/account/exists", {
+      method: "GET",
+      headers: { authorization: "Bearer " + token },
+      cache: "no-store"
+    });
+    const result = await response.json();
+    if (!response.ok || result.ok !== true || typeof result.exists !== "boolean") {
+      throw new Error(result.error || "Não foi possível verificar o cadastro.");
+    }
+    return result.exists;
+  }
+
+  async finishSignIn(user, mode = "login") {
+    await this.handleAuthState(user);
+    const exists = await this.accountExists(user);
+
+    if (mode === "login" && !exists) {
+      await this.auth.signOut();
+      await this.handleAuthState(null);
+      this.setStatus("Não encontramos uma conta de jogo para esse Google. Escolha Criar nova conta.");
+      return false;
+    }
+
+    if (mode === "create" && exists) {
+      if (!this.account) await this.loadCloudAccount(user);
+      this.setStatus("Essa conta Google já possui cadastro. Use Entrar em conta existente.");
+      this.updateControls();
+      return false;
+    }
+
+    if (!this.account) await this.loadCloudAccount(user);
+    this.setStatus(user.email ? user.email + " · conta conectada" : "Google · conta conectada");
+    this.updateControls();
+    return true;
+  }
+
+  async signIn(mode = "login") {
+    if (!this.auth || !["create", "login"].includes(mode)) {
+      this.setStatus("Login Google indisponível.");
+      return false;
+    }
+
+    if (mode === "login" && this.user && this.account?.state) return true;
+
     try {
+      if (this.user) {
+        await this.auth.signOut();
+        await this.handleAuthState(null);
+      }
+
+      this.setStatus(mode === "create" ? "Preparando nova conta..." : "Verificando conta existente...");
       const provider = new firebase.auth.GoogleAuthProvider();
       provider.addScope("email");
-      const result = await this.auth.signInWithPopup(provider);
-      if (result?.user) await this.handleAuthState(result.user);
-    } catch (error) {
-      console.error("[CloudAccount] Falha no login Google:", error);
-      if (error.code === "auth/popup-blocked" || error.code === "auth/operation-not-supported-in-this-environment") {
-        try {
+      provider.setCustomParameters({ prompt: "select_account" });
+
+      try {
+        const result = await this.auth.signInWithPopup(provider);
+        if (!result?.user) throw new Error("O Google não retornou uma conta.");
+        return await this.finishSignIn(result.user, mode);
+      } catch (error) {
+        if (error.code === "auth/popup-blocked" || error.code === "auth/operation-not-supported-in-this-environment") {
+          try {
+            sessionStorage.setItem("colecionador-auth-intent", mode);
+          } catch {}
           this.setStatus("Abrindo Google...");
-          const provider = new firebase.auth.GoogleAuthProvider();
-          provider.addScope("email");
           await this.auth.signInWithRedirect(provider);
-          return;
-        } catch (redirectError) {
-          console.error("[CloudAccount] Falha no redirecionamento Google:", redirectError);
-          error = redirectError;
+          return false;
         }
+        throw error;
       }
-      this.setStatus("Falha no Google (" + (error.code || error.message || "erro") + ")");
-      if (this.signInButton) this.signInButton.disabled = false;
+    } catch (error) {
+      console.error("[CloudAccount] Falha no acesso Google:", error);
+      this.setStatus("Falha no Google (" + (error.code || error.message || "erro") + ").");
+      this.updateControls();
+      return false;
     }
   }
 
   async signOut() {
     if (!this.auth || this.signingOut) return false;
     this.signingOut = true;
+    this.updateControls();
     try {
       const saved = await this.writeQueue;
       if (saved === false || this.sessionBlocked) throw new Error("Há uma gravação não confirmada na nuvem.");
       await this.auth.signOut();
+      await this.handleAuthState(null);
       this.conflicted = false;
       this.signingOut = false;
+      this.updateControls();
       return true;
     } catch (error) {
       console.error("[CloudAccount] Logout interrompido:", error);
       this.signingOut = false;
-      this.setStatus("Logout bloqueado · sincronização não confirmada");
+      this.setStatus("Não foi possível sair · sincronização não confirmada");
+      this.updateControls();
       return false;
     }
   }
