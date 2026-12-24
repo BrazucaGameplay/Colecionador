@@ -3,12 +3,14 @@ import { initErrorMonitoring } from './monitoring/posthog.js';
 import { GAME_WIDTH, GAME_HEIGHT } from './core/config/index.js';
 import LoadingScreen from './core/lifecycle/LoadingScreen.js';
 import CanvasResolutionController from './core/rendering/CanvasResolutionController.js';
+import CloudAccount from './core/auth/CloudAccount.js';
 import Boot from './scenes/Boot.js';
 import Preload from './scenes/Preload.js';
 import Game from './scenes/Game.js';
 import GameUI from './scenes/GameUI.js';
 
 initErrorMonitoring();
+new CloudAccount().start();
 
 // A camada HTML é exibida antes da criação do canvas Phaser.
 new LoadingScreen();

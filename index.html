@@ -18,16 +18,13 @@
       overflow: hidden; overscroll-behavior: none;
       background-color: #061426;
       background-image: url("./assets/world/terrain/textura_nuvens_seamless_512.webp");
-      background-repeat: repeat;
-      background-size: 512px 512px;
+      background-repeat: repeat; background-size: 512px 512px;
     }
     #game {
       position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh;
-      overflow: hidden; touch-action: none;
-      background-color: #061426;
+      overflow: hidden; touch-action: none; background-color: #061426;
       background-image: url("./assets/world/terrain/textura_nuvens_seamless_512.webp");
-      background-repeat: repeat;
-      background-size: 512px 512px;
+      background-repeat: repeat; background-size: 512px 512px;
     }
     #game canvas { display: block; width: 100% !important; height: 100% !important; background: transparent; touch-action: none; }
     #loading-screen { position: fixed; inset: 0; z-index: 20000; overflow: hidden; display: grid; place-items: center; background: #0b0f1a; color: #fff; font-family: system-ui, sans-serif; }
@@ -37,7 +34,20 @@
     #loading-screen .loading-fill { width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg,#b66a35,#f3c47a); transition: width .22s ease; }
     #loading-screen .loading-meta { display:flex; justify-content:space-between; gap:12px; margin-top:10px; color:#fff; font-size:12px; text-shadow:0 2px 5px #000; }
     #loading-screen.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .55s ease, visibility .55s ease; }
+    #cloud-account {
+      position: fixed; z-index: 15000; top: max(10px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right));
+      display: flex; align-items: center; gap: 8px; max-width: min(94vw, 360px);
+      padding: 7px 9px; border: 1px solid rgba(220,190,140,.32); border-radius: 12px;
+      background: rgba(8,15,28,.88); color: #f2e8d5; font: 12px/1.3 system-ui,sans-serif;
+      box-shadow: 0 4px 18px rgba(0,0,0,.28); pointer-events: auto;
+    }
+    #cloud-account-status { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 150px; }
+    #cloud-account button { min-height: 36px; padding: 7px 10px; border: 1px solid rgba(225,190,130,.6); border-radius: 8px; background: #49351f; color: #fff4df; font: 600 12px system-ui,sans-serif; }
+    #cloud-account button:disabled { opacity: .55; }
+    #cloud-account-signout { display: none; }
   </style>
+  <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-auth-compat.js"></script>
 </head>
 <body>
   <main id="loading-screen" role="status" aria-live="polite" aria-label="Carregando o jogo">
@@ -58,6 +68,11 @@
     </div>
   </main>
   <div id="game"></div>
+  <aside id="cloud-account" aria-label="Conta e salvamento na nuvem">
+    <span id="cloud-account-status" role="status" aria-live="polite">Conta não conectada</span>
+    <button id="cloud-account-signin" type="button">Entrar com Google</button>
+    <button id="cloud-account-signout" type="button">Sair</button>
+  </aside>
   <div id="build-version" style="position:fixed;right:max(2px,env(safe-area-inset-right,0px));bottom:max(2px,env(safe-area-inset-bottom,0px));z-index:10000;padding:3px 5px;border:1px solid rgba(255,255,255,.22);border-radius:5px;background:rgba(11,15,26,.78);color:rgba(255,255,255,.82);font:600 10px/1.2 system-ui,sans-serif;letter-spacing:.04em;pointer-events:none;user-select:none">v__APP_VERSION__</div>
   <script type="module" src="/src/main.js"></script>
 </body>
