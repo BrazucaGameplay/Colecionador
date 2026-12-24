@@ -1,17 +1,14 @@
 # Artes da tela de carregamento
 
-As três artes finais já estão armazenadas nesta pasta e registradas em
-`src/loading/loading-images.js`.
+A tela usa quatro ilustrações coletivas em formato retrato 9:16:
+- `loading-waifus-01.webp`
+- `loading-waifus-02.webp`
+- `loading-waifus-03.webp`
+- `loading-waifus-04.webp`
 
-Arquivos ativos:
-- `ogra.webp`
-- `ciclopesa.webp`
-- `lamia.webp`
+O catálogo fica em `src/core/lifecycle/loading-images.js`. A tela exibe uma
+arte por vez, alternando a cada 7 segundos com transição suave. A ilustração
+usa `object-fit: contain` para preservar toda a composição em celulares; o
+fundo desfocado preenche as áreas laterais ou verticais que sobrarem.
 
-As imagens originais foram mantidas sem redimensionamento ou recompressão.
-A tela HTML exibe uma arte por vez, alternando a cada 7 segundos durante o
-carregamento. A ilustração usa `object-fit: contain` para preservar toda a
-composição; em telas horizontais, a mesma arte desfocada preenche as laterais.
-
-Para adicionar novas artes, envie o arquivo WebP para esta pasta e inclua seu
-caminho relativo a `public/` no array `LOADING_IMAGES`.
+As artes antigas individuais foram removidas do diretório e do catálogo.

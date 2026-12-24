@@ -1,3 +1,11 @@
+## 2.41.229 — integrar as quatro artes coletivas à tela de carregamento (24/12/2026)
+
+- Substituídas as três artes individuais antigas pelas quatro ilustrações coletivas enviadas para a tela de carregamento.
+- Ajustada a composição para preservar a imagem vertical inteira, com fundo desfocado preenchendo o espaço restante em diferentes proporções de tela.
+- A rotação agora alterna as quatro artes a cada 7 segundos, com transição suave.
+- Removidos os arquivos antigos não utilizados.
+- Versão PATCH: 2.41.228 → 2.41.229.
+
 ## 2.41.227 — entrar diretamente com sessão Google ativa (24/12/2026)
 
 - A restauração de uma conta Google já cadastrada inicia o jogo diretamente, sem exibir novamente a tela de cadastro e login.
