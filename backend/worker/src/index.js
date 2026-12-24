@@ -1,4 +1,5 @@
 export { GameSession } from "./game-session.js";
+import { initializeProtectedState, mergeClientState, executeProgressionCommand } from "./progression.js";
 
 const FIREBASE_JWKS_URL = "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com";
 const FIREBASE_ISSUER = projectId => `https://securetoken.google.com/${projectId}`;
@@ -102,16 +103,23 @@ async function loadAccount(env, user) {
     "INSERT OR IGNORE INTO player_saves (uid, state_json, revision, updated_at) VALUES (?, '{}', 0, ?)"
   ).bind(user.uid, Date.now()).run();
 
-  const row = await env.DB.prepare(
-    "SELECT state_json, revision, updated_at FROM player_saves WHERE uid = ?"
-  ).bind(user.uid).first();
-
-  if (!row) throw new Error("Não foi possível carregar a conta.");
-  return {
-    state: JSON.parse(row.state_json),
-    revision: row.revision,
-    updatedAt: row.updated_at
-  };
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    const row = await env.DB.prepare(
+      "SELECT state_json, revision, updated_at FROM player_saves WHERE uid = ?"
+    ).bind(user.uid).first();
+    if (!row) throw new Error("Não foi possível carregar a conta.");
+    const state = initializeProtectedState(JSON.parse(row.state_json));
+    const serialized = JSON.stringify(state);
+    if (serialized !== row.state_json) {
+      const update = await env.DB.prepare(
+        "UPDATE player_saves SET state_json = ?, revision = revision + 1, updated_at = ? WHERE uid = ? AND revision = ?"
+      ).bind(serialized, Date.now(), user.uid, row.revision).run();
+      if (Number(update.meta?.changes || 0) !== 1) continue;
+      continue;
+    }
+    return { state, revision: row.revision, updatedAt: row.updated_at };
+  }
+  throw Object.assign(new Error("A conta mudou durante a inicialização do progresso."), { status: 409, code: "REVISION_CONFLICT" });
 }
 
 async function handleRequest(request, env) {
@@ -211,52 +219,47 @@ async function handleRequest(request, env) {
     if (new TextEncoder().encode(rawBody).byteLength > 1024 * 1024) {
       return json({ ok: false, code: "SAVE_TOO_LARGE", error: "O save excede o limite permitido de 1 MiB." }, 413);
     }
-
     let payload;
-    try {
-      payload = JSON.parse(rawBody);
-    } catch {
-      return json({ ok: false, code: "INVALID_JSON", error: "O conteúdo do save não é um JSON válido." }, 400);
-    }
-
-    const state = payload?.state;
+    try { payload = JSON.parse(rawBody); }
+    catch { return json({ ok: false, code: "INVALID_JSON", error: "O conteúdo do save não é um JSON válido." }, 400); }
+    const incoming = payload?.state;
     const expectedRevision = payload?.expectedRevision;
     if (!Number.isInteger(expectedRevision) || expectedRevision < 0 ||
-        !state || typeof state !== "object" || Array.isArray(state) ||
-        state.schemaVersion !== 6 || !Number.isFinite(state.at)) {
+        !incoming || typeof incoming !== "object" || Array.isArray(incoming) ||
+        incoming.schemaVersion !== 6 || !Number.isFinite(incoming.at)) {
       return json({ ok: false, code: "INVALID_SAVE", error: "A estrutura ou a versão do save é inválida." }, 400);
     }
-
-    const serializedState = JSON.stringify(state);
+    const current = await loadAccount(env, user);
+    if (current.revision !== expectedRevision) {
+      return json({ ok: false, code: "REVISION_CONFLICT", error: "O progresso mudou em outro dispositivo.", account: current }, 409);
+    }
+    const merged = mergeClientState(current.state, incoming, Date.now());
+    const serializedState = JSON.stringify(merged);
     if (new TextEncoder().encode(serializedState).byteLength > 1024 * 1024) {
       return json({ ok: false, code: "SAVE_TOO_LARGE", error: "O save excede o limite permitido de 1 MiB." }, 413);
     }
-
-    await loadAccount(env, user);
     const updatedAt = Date.now();
     const update = await env.DB.prepare(
       "UPDATE player_saves SET state_json = ?, revision = revision + 1, updated_at = ? WHERE uid = ? AND revision = ?"
     ).bind(serializedState, updatedAt, user.uid, expectedRevision).run();
-
     if (Number(update.meta?.changes || 0) !== 1) {
-      return json({
-        ok: false,
-        code: "REVISION_CONFLICT",
-        error: "O save da nuvem foi alterado em outro dispositivo.",
-        account: await loadAccount(env, user)
-      }, 409);
+      return json({ ok: false, code: "REVISION_CONFLICT", error: "O progresso mudou em outro dispositivo.", account: await loadAccount(env, user) }, 409);
     }
-
     return json({ ok: true, account: await loadAccount(env, user) });
   }
 
   if (url.pathname === "/v1/commands" && request.method === "POST") {
-    await verifyFirebaseToken(request, env);
-    return json({
-      ok: false,
-      code: "COMMANDS_NOT_READY",
-      error: "Nenhuma mutação de progresso está habilitada nesta versão do backend."
-    }, 501);
+    const user = await verifyFirebaseToken(request, env);
+    const rawBody = await request.text();
+    if (new TextEncoder().encode(rawBody).byteLength > 16 * 1024) {
+      return json({ ok: false, code: "COMMAND_TOO_LARGE", error: "O comando excede o limite permitido." }, 413);
+    }
+    let envelope;
+    try { envelope = JSON.parse(rawBody); }
+    catch { return json({ ok: false, code: "INVALID_JSON", error: "O comando não contém JSON válido." }, 400); }
+    const account = await loadAccount(env, user);
+    const response = await executeProgressionCommand(env, user.uid, envelope, account);
+    return json(response);
   }
 
   return json({ ok: false, code: "NOT_FOUND", error: "Rota não encontrada." }, 404);
@@ -272,7 +275,8 @@ export default {
       return json({
         ok: false,
         code: error?.code || "INTERNAL_ERROR",
-        error: status >= 500 ? "Erro interno do servidor." : error.message
+        error: status >= 500 ? "Erro interno do servidor." : error.message,
+        ...(error?.account ? { account: error.account } : {})
       }, status);
     }
   }

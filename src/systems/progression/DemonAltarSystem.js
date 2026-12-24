@@ -1,4 +1,5 @@
 import { getWaifuDefinition } from '../../data/waifus/catalog.js';
+import { getDemonAltarReward } from '../../data/economy/demon-altar.js';
 
 const RARITY_VALUE = Object.freeze({ Comum: 0, Incomum: 1, Raro: 2, Épico: 3, Lendário: 4 });
 const QUALITY_VALUE = Object.freeze({
@@ -29,13 +30,7 @@ export default class DemonAltarSystem {
 
   getBalance() { return this.inventory?.getQuantity?.('demon-coin') || 0; }
 
-  getRewardForCard(card) {
-    const definition = getWaifuDefinition(card?.waifuId);
-    if (!definition?.cardAsset) return 0;
-    const rarity = RARITY_VALUE[definition.rarity] ?? 0;
-    const quality = QUALITY_VALUE[card.quality || 'D'] ?? 0;
-    return 1 + rarity + quality;
-  }
+  getRewardForCard(card) { return getDemonAltarReward(card); }
 
   getState() {
     const availableCards = this.getAvailableCards().length;

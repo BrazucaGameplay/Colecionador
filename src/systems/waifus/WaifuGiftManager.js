@@ -1,35 +1,14 @@
-import { getItemDefinition } from '../../data/items/catalog.js';
-
-/** Coordena a entrega de presentes e a concessão de EXP de intimidade. */
+/** Coordena presentes por uma operação atômica confirmada pelo servidor. */
 export default class WaifuGiftManager {
-  constructor({ inventory, intimacy, onItemUsed = () => {} } = {}) {
-    this.inventory = inventory || null;
-    this.intimacy = intimacy || null;
+  constructor({ command = null, onItemUsed = () => {} } = {}) {
+    this.command = command;
     this.onItemUsed = onItemUsed;
   }
-
-  giveGift(instanceId, itemId) {
-    const item = getItemDefinition(itemId);
-    if (!Number.isFinite(item?.giftExperience) || item.giftExperience <= 0) return { changed: false, reason: 'not-a-gift' };
-    if (!this.intimacy?.getProgress(instanceId)) return { changed: false, reason: 'not-owned' };
-    if (!this.inventory) return { changed: false, reason: 'inventory-unavailable' };
-
-    const consumed = this.inventory.consume(itemId);
-    if (!consumed?.changed) return consumed;
-
-    const result = this.intimacy.addIntimacy(instanceId, item.giftExperience);
-    if (!result.changed) {
-      this.inventory.add(itemId);
-      return result;
-    }
-
-    this.onItemUsed?.({ itemId, instanceId, experience: item.giftExperience });
+  async giveGift(instanceId, itemId) {
+    if (typeof this.command !== "function") return { changed: false, reason: "server-unavailable" };
+    const result = await this.command("waifu.gift", { instanceId, itemId });
+    if (result?.changed) this.onItemUsed?.({ itemId, instanceId });
     return result;
   }
-
-  destroy() {
-    this.inventory = null;
-    this.intimacy = null;
-    this.onItemUsed = null;
-  }
+  destroy() { this.command = null; this.onItemUsed = null; }
 }

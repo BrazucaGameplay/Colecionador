@@ -489,9 +489,11 @@ export default class HtmlPanel {
         this.renderHouse();
         this.updateBackButton();
       }, 'html-game-ui__house-action html-game-ui__house-action--primary'),
-      imageButton('RETIRAR', null, () => {
-        const result = this.game.waifuHouse.remove(slot.slotId);
-        if (!result?.changed) return;
+      imageButton('RETIRAR', null, async event => {
+        const button = event?.currentTarget;
+        if (button) button.disabled = true;
+        const result = await this.game.waifuHouse.remove(slot.slotId);
+        if (!result?.changed) { if (button) button.disabled = false; return; }
         this.houseMode = 'slots';
         this.houseActionSlot = null;
         this.renderHouse();
@@ -511,8 +513,8 @@ export default class HtmlPanel {
     if (refresh && this.houseMode === 'intimacy' && this.houseHost?.isConnected) this.renderHouse();
   }
 
-  useHouseGift(instanceId, itemId) {
-    const result = this.game?.giveGiftToWaifu?.(instanceId, itemId);
+  async useHouseGift(instanceId, itemId) {
+    const result = await this.game?.giveGiftToWaifu?.(instanceId, itemId);
     if (!result?.changed) return false;
     this.selectedHouseGiftId = itemId;
     this.owner?.refresh();
@@ -534,7 +536,7 @@ export default class HtmlPanel {
     return true;
   }
 
-  startHouseGiftPress(event, card, item, gift) {
+  async startHouseGiftPress(event, card, item, gift) {
     if (event.button !== undefined && event.button !== 0) return;
     event.preventDefault();
     event.stopPropagation();
@@ -547,27 +549,28 @@ export default class HtmlPanel {
       option.setAttribute('aria-pressed', String(selected));
     }
 
-    const press = { button: gift, pointerId: event.pointerId, delayId: null, repeatId: null };
+    const press = { button: gift, pointerId: event.pointerId, delayId: null, repeatId: null, busy: false };
     this.activeHouseGiftPress = press;
     try { gift.setPointerCapture(event.pointerId); } catch {}
 
-    if (!this.useHouseGift(card.instanceId, item.id)) {
+    const first = await this.useHouseGift(card.instanceId, item.id);
+    if (!first || this.activeHouseGiftPress !== press) {
       this.stopHouseGiftPress();
       return;
     }
 
     press.delayId = setTimeout(() => {
       if (this.activeHouseGiftPress !== press) return;
-      press.repeatId = setInterval(() => {
+      press.repeatId = setInterval(async () => {
+        if (press.busy) return;
         if (!gift.isConnected || (this.game?.itemInventory?.getQuantity(item.id) || 0) < 1) {
           this.stopHouseGiftPress({ refresh: true });
           return;
         }
-        if (!this.useHouseGift(card.instanceId, item.id)) {
-          this.stopHouseGiftPress({ refresh: true });
-          return;
-        }
-        if ((this.game?.itemInventory?.getQuantity(item.id) || 0) < 1) {
+        press.busy = true;
+        const success = await this.useHouseGift(card.instanceId, item.id);
+        press.busy = false;
+        if (!success || (this.game?.itemInventory?.getQuantity(item.id) || 0) < 1) {
           this.stopHouseGiftPress({ refresh: true });
         }
       }, 180);
@@ -781,9 +784,11 @@ export default class HtmlPanel {
       details.append(element('strong', '', stack.name),
         element('span', '', 'Intimidade Nv. ' + stack.intimacyLevel));
       tile.append(details);
-      tile.addEventListener('click', () => {
+      tile.addEventListener('click', async () => {
         // Uma unidade da pilha é colocada por toque; as cópias restantes continuam agrupadas.
-        if (!this.game.waifuHouse.place(representative.instanceId, slot).changed) return;
+        tile.disabled = true;
+        const result = await this.game.waifuHouse.place(representative.instanceId, slot);
+        if (!result?.changed) { tile.disabled = false; return; }
         this.houseMode = 'slots'; this.houseSelectionSlot = null; this.renderHouse(); this.updateBackButton();
       });
       grid.append(tile);

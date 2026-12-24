@@ -114,8 +114,9 @@ export default class InventoryPanel {
           this.inventoryUseButton.type = 'button';
           this.inventoryUseStatus = element('p', 'html-game-ui__inventory-use-status');
           this.inventoryUseStatus.setAttribute('aria-live', 'polite');
-          this.inventoryUseButton.addEventListener('click', () => {
-            const result = this.game?.useItem?.(selectedEntry.item.id);
+          this.inventoryUseButton.addEventListener('click', async () => {
+            this.inventoryUseButton.disabled = true;
+            const result = await this.game?.useItem?.(selectedEntry.item.id);
             if (result?.changed) this.inventoryUseStatus.textContent = result.restoredTotal > 0
               ? 'Recursos restaurados: +' + result.restoredTotal + (result.activeEffects ? '. Bônus temporário ativado.' : '.')
               : 'Consumível utilizado. Bônus temporário ativado.';

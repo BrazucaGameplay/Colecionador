@@ -233,6 +233,76 @@ export default class CloudAccount {
     globalThis.dispatchEvent(new CustomEvent("colecionador:cloud-session-blocked", { detail: { message } }));
   }
 
+  async executeCommand(type, payload = {}) {
+    if (!this.user || !this.account || this.sessionBlocked || this.signingOut) {
+      throw new Error("A conta não está disponível para operações protegidas.");
+    }
+    const previous = this.writeQueue;
+    let release;
+    const gate = new Promise(resolve => { release = resolve; });
+    this.writeQueue = previous.then(ok => ok === false ? false : gate).catch(() => false);
+    try {
+      const previousResult = await previous;
+      if (previousResult === false || this.sessionBlocked) throw new Error("Há uma gravação anterior não confirmada.");
+      const commandId = crypto.randomUUID();
+      for (let attempt = 0; attempt < 3; attempt += 1) {
+        const token = await this.user.getIdToken();
+        let response;
+        let result;
+        try {
+          response = await fetch(API_BASE_URL + "/v1/commands", {
+            method: "POST",
+            headers: {
+              authorization: "Bearer " + token,
+              "content-type": "application/json"
+            },
+            body: JSON.stringify({
+              commandId,
+              type,
+              expectedRevision: this.account.revision,
+              payload
+            }),
+            cache: "no-store"
+          });
+          result = await response.json();
+        } catch (error) {
+          if (attempt < 2) continue;
+          throw error;
+        }
+        if (response.status >= 500 && attempt < 2) continue;
+        if (response.status === 409 && result.code === "REVISION_CONFLICT" && result.account) {
+          this.account = result.account;
+          this.dispatchAccountChange(false);
+          if (attempt < 2) continue;
+        } else if (response.status === 409) {
+          if (result.account) {
+            this.account = result.account;
+            this.dispatchAccountChange(false);
+          } else {
+            await this.requestAccount(this.user);
+          }
+        }
+        if (!response.ok || result.ok !== true || !result.account) {
+          const error = new Error(result.error || "O servidor recusou a operação.");
+          error.code = result.code || "COMMAND_REJECTED";
+          error.status = response.status;
+          throw error;
+        }
+        this.account = result.account;
+        this.dispatchAccountChange(false);
+        this.setStatus((this.user.email || "Google") + " · progresso confirmado na nuvem");
+        return result.result;
+      }
+      throw Object.assign(new Error("O progresso mudou repetidamente em outro dispositivo."), { code: "REVISION_CONFLICT", status: 409 });
+
+    } catch (error) {
+      if (!Number.isInteger(error?.status)) this.blockSession(error);
+      throw error;
+    } finally {
+      release?.(true);
+    }
+  }
+
   async writeCloudState(state) {
     if (!this.user || !this.account) return false;
     const token = await this.user.getIdToken();

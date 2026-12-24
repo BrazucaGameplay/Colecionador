@@ -1,0 +1,327 @@
+import { getItemDefinition, getItemEffects, isUsableItem } from "../../../src/data/items/catalog.js";
+import { MONSTER_DROP_TABLES } from "../../../src/data/monsters/drop-tables.js";
+import { MONSTER_GOLD_REWARDS, BOSS_GOLD_REWARDS } from "../../../src/data/economy/gold-rewards.js";
+import { getWaifuDefinition } from "../../../src/data/waifus/catalog.js";
+import { getDemonAltarReward } from "../../../src/data/economy/demon-altar.js";
+import { getWaifuExchange } from "../../../src/data/economy/waifu-exchanges.js";
+import { rollMonsterDrops } from "../../../src/systems/monsters/MonsterDropResolver.js";
+import { rollBossDrops } from "../../../src/systems/bosses/BossDropResolver.js";
+import { rollHecathriaQuality } from "../../../src/systems/progression/HecathriaQualityRoll.js";
+
+const AUTHORITY_VERSION = 1;
+const DEFAULT_PROTECTED_STATE = Object.freeze({
+  inventoryGold: 1000,
+  inventoryItems: {},
+  waifus: [],
+  waifuIntimacy: {},
+  waifuHouseSlots: Array(12).fill(null),
+  guaranteedCardQualityUntil: 0,
+  lastProgressionCommandId: null
+});
+const CLIENT_FIELDS = new Set([
+  "score", "player", "equippedWaifuIds", "quickPotionSlots",
+  "quickPotionAutoEnabled", "activeConsumableEffects", "activeWaifuSkinIds",
+  "currentIslandId", "islandPositions", "islandCoordinateVersions"
+]);
+
+function jsonClone(value) { return JSON.parse(JSON.stringify(value)); }
+function canonical(value) {
+  if (Array.isArray(value)) return "[" + value.map(canonical).join(",") + "]";
+  if (value && typeof value === "object") {
+    return "{" + Object.keys(value).sort().map(key => JSON.stringify(key) + ":" + canonical(value[key])).join(",") + "}";
+  }
+  return JSON.stringify(value);
+}
+async function hash(value) {
+  const bytes = new TextEncoder().encode(canonical(value));
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  return [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, "0")).join("");
+}
+function fail(code, message, status = 400) {
+  throw Object.assign(new Error(message), { code, status });
+}
+function normalizeCard(card) {
+  const definition = getWaifuDefinition(card?.waifuId);
+  if (!definition?.cardAsset) fail("INVALID_CARD", "A carta não existe no catálogo do jogo.");
+  return {
+    instanceId: "waifu-" + crypto.randomUUID(),
+    waifuId: definition.id,
+    name: definition.name,
+    quality: card.quality,
+    obtainedAt: Date.now(),
+    ...(card.sourceSpeciesId ? { sourceSpeciesId: card.sourceSpeciesId } : {}),
+    ...(card.sourceBossId ? { sourceBossId: card.sourceBossId } : {}),
+    ...(card.sourceInteractionId ? { sourceInteractionId: card.sourceInteractionId } : {}),
+    intimacy: { level: 1, experience: 0, experienceToNextLevel: 100 }
+  };
+}
+function addItem(state, itemId, quantity = 1) {
+  if (!getItemDefinition(itemId) || !Number.isSafeInteger(quantity) || quantity < 1) fail("INVALID_ITEM", "Item ou quantidade inválida.");
+  const next = (Number(state.inventoryItems[itemId]) || 0) + quantity;
+  if (!Number.isSafeInteger(next)) fail("QUANTITY_OVERFLOW", "A quantidade excede o limite permitido.");
+  state.inventoryItems[itemId] = next;
+}
+function addGold(state, amount) {
+  if (!Number.isSafeInteger(amount) || amount < 1 || !Number.isSafeInteger(state.inventoryGold + amount)) fail("QUANTITY_OVERFLOW", "Saldo de Gold inválido.");
+  state.inventoryGold += amount;
+}
+function consumeItem(state, itemId, quantity = 1) {
+  if (!getItemDefinition(itemId) || !Number.isSafeInteger(quantity) || quantity < 1) fail("INVALID_ITEM", "Item ou quantidade inválida.");
+  const current = Number(state.inventoryItems[itemId]) || 0;
+  if (current < quantity) fail("INSUFFICIENT_ITEMS", "Quantidade insuficiente no inventário.", 409);
+  if (current === quantity) delete state.inventoryItems[itemId];
+  else state.inventoryItems[itemId] = current - quantity;
+  return getItemDefinition(itemId);
+}
+function addCard(state, card, now) {
+  const result = { ...card };
+  if (state.guaranteedCardQualityUntil > now) {
+    result.quality = "S";
+    state.guaranteedCardQualityUntil = 0;
+  }
+  state.waifus.push(result);
+  state.waifuIntimacy[result.instanceId] = { ...result.intimacy };
+  return result;
+}
+function updateIntimacy(state, instanceId, experience) {
+  const card = state.waifus.find(entry => entry.instanceId === instanceId);
+  if (!card) fail("CARD_NOT_OWNED", "A carta não pertence à conta.", 409);
+  const progress = { level: 1, experience: 0, experienceToNextLevel: 100, ...(card.intimacy || state.waifuIntimacy[instanceId] || {}) };
+  progress.experience += experience;
+  while (progress.experience >= progress.experienceToNextLevel) {
+    progress.experience -= progress.experienceToNextLevel;
+    progress.level += 1;
+  }
+  card.intimacy = progress;
+  state.waifuIntimacy[instanceId] = { ...progress };
+  return progress;
+}
+
+function applyDrops(state, drops, sourceType, sourceId, now) {
+  const granted = [];
+  for (const drop of drops) {
+    if (drop.kind === "item") {
+      addItem(state, drop.itemId);
+      granted.push({ kind: "item", itemId: drop.itemId, quantity: 1 });
+    } else if (drop.kind === "gold") {
+      addGold(state, drop.amount);
+      granted.push({ kind: "gold", amount: drop.amount });
+    } else if (drop.kind === "waifu-card") {
+      const card = normalizeCard({
+        waifuId: drop.waifuId, quality: drop.quality,
+        ...(sourceType === "monster" ? { sourceSpeciesId: sourceId } : { sourceBossId: sourceId })
+      });
+      const acquired = addCard(state, card, now);
+      granted.push({ kind: "waifu-card", instanceId: acquired.instanceId, waifuId: acquired.waifuId, quality: acquired.quality });
+    }
+  }
+  return granted;
+}
+export function initializeProtectedState(source = {}) {
+  const state = source && typeof source === "object" && !Array.isArray(source) ? source : {};
+  if (state.progressionAuthorityVersion !== AUTHORITY_VERSION) {
+    for (const [key, value] of Object.entries(DEFAULT_PROTECTED_STATE)) state[key] = jsonClone(value);
+    state.progressionAuthorityVersion = AUTHORITY_VERSION;
+  } else {
+    for (const [key, value] of Object.entries(DEFAULT_PROTECTED_STATE)) {
+      if (state[key] === undefined) state[key] = jsonClone(value);
+    }
+  }
+  return state;
+}
+export function mergeClientState(current, incoming, now = Date.now()) {
+  const next = jsonClone(current);
+  for (const key of CLIENT_FIELDS) {
+    if (Object.prototype.hasOwnProperty.call(incoming, key)) next[key] = incoming[key];
+  }
+  next.schemaVersion = 6;
+  next.at = now;
+
+  const owned = new Map((Array.isArray(next.waifus) ? next.waifus : []).map(card => [card.instanceId, card]));
+  const housed = new Set((Array.isArray(next.waifuHouseSlots) ? next.waifuHouseSlots : []).filter(Boolean));
+  const equipped = [];
+  const species = new Set();
+  for (const id of Array.isArray(next.equippedWaifuIds) ? next.equippedWaifuIds : []) {
+    const card = owned.get(id);
+    if (!card || !housed.has(id) || species.has(card.waifuId) || equipped.includes(id) || equipped.length >= 3) continue;
+    equipped.push(id);
+    species.add(card.waifuId);
+  }
+  next.equippedWaifuIds = equipped;
+
+  const slots = Array.isArray(next.quickPotionSlots) ? next.quickPotionSlots : [];
+  next.quickPotionSlots = Array.from({ length: 2 }, (_, index) => {
+    const id = slots[index];
+    return isUsableItem(getItemDefinition(id)) && (Number(next.inventoryItems[id]) || 0) > 0 ? id : null;
+  });
+  next.quickPotionAutoEnabled = Array.from({ length: 2 }, (_, index) =>
+    Array.isArray(next.quickPotionAutoEnabled) ? next.quickPotionAutoEnabled[index] !== false : true
+  );
+  next.activeWaifuSkinIds = Array.isArray(next.activeWaifuSkinIds)
+    ? [...new Set(next.activeWaifuSkinIds.filter(id => typeof id === "string").slice(0, 3))]
+    : [];
+  return next;
+}
+
+export async function executeProgressionCommand(env, uid, envelope, currentAccount) {
+  if (!envelope || typeof envelope !== "object" || Array.isArray(envelope) ||
+      Object.keys(envelope).some(key => !["commandId", "type", "expectedRevision", "payload"].includes(key))) {
+    fail("INVALID_COMMAND", "Envelope de comando inválido.");
+  }
+  const { commandId, type, expectedRevision, payload } = envelope;
+  if (typeof commandId !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(commandId) ||
+      typeof type !== "string" || !Number.isInteger(expectedRevision) || expectedRevision < 0 ||
+      !payload || typeof payload !== "object" || Array.isArray(payload)) {
+    fail("INVALID_COMMAND", "Campos obrigatórios do comando inválidos.");
+  }
+  const allowed = {
+    "inventory.purchase": ["itemId", "quantity"],
+    "inventory.consume": ["itemId", "quantity"],
+    "waifu.gift": ["instanceId", "itemId"],
+    "waifu.sacrifice": ["instanceIds"],
+    "waifu.house.place": ["instanceId", "slot"],
+    "waifu.house.remove": ["slot"],
+    "reward.claim": ["eventId", "sourceType", "sourceId"],
+    "waifu.exchange": ["exchangeId"]
+  };
+  if (!allowed[type] || Object.keys(payload).some(key => !allowed[type].includes(key))) fail("COMMAND_NOT_ALLOWED", "Tipo ou campos de comando não permitidos.");
+  const normalized = { type, payload };
+  const requestHash = await hash(normalized);
+  const existing = await env.DB.prepare(
+    "SELECT request_hash, response_json FROM player_command_receipts WHERE uid = ? AND command_id = ?"
+  ).bind(uid, commandId).first();
+  if (existing) {
+    if (existing.request_hash !== requestHash) fail("COMMAND_ID_REUSED", "O ID do comando já foi usado com outro conteúdo.", 409);
+    return { ...JSON.parse(existing.response_json), account: currentAccount };
+  }
+
+  const state = jsonClone(currentAccount.state);
+  if (currentAccount.revision !== expectedRevision) {
+    const error = new Error("O progresso mudou em outro dispositivo.");
+    error.code = "REVISION_CONFLICT"; error.status = 409; error.account = currentAccount;
+    throw error;
+  }
+  const now = Date.now();
+  let result;
+
+  if (type === "inventory.purchase") {
+    const { itemId, quantity } = payload;
+    const item = getItemDefinition(itemId);
+    if (!item || !Number.isSafeInteger(quantity) || quantity < 1 || quantity > 99 ||
+        !Number.isSafeInteger(item.shopPrice) || item.shopPrice < 1) fail("INVALID_PURCHASE", "Compra inválida.");
+    const cost = item.shopPrice * quantity;
+    if (!Number.isSafeInteger(cost) || state.inventoryGold < cost) fail("INSUFFICIENT_GOLD", "Gold insuficiente.", 409);
+    state.inventoryGold -= cost;
+    addItem(state, itemId, quantity);
+    result = { changed: true, itemId, quantity: state.inventoryItems[itemId], totalCost: cost, gold: state.inventoryGold };
+  } else if (type === "inventory.consume") {
+    const { itemId, quantity = 1 } = payload;
+    const item = consumeItem(state, itemId, quantity);
+    for (const effect of getItemEffects(item)) {
+      if (effect?.type === "guarantee-next-card-quality" && effect.quality === "S" &&
+          Number.isFinite(effect.durationMs) && effect.durationMs > 0) {
+        state.guaranteedCardQualityUntil = now + effect.durationMs;
+      }
+    }
+    result = { changed: true, itemId, quantity: state.inventoryItems[itemId] || 0, guaranteedCardQualityUntil: state.guaranteedCardQualityUntil };
+  } else if (type === "waifu.gift") {
+    const card = state.waifus.find(entry => entry.instanceId === payload.instanceId);
+    const item = getItemDefinition(payload.itemId);
+    if (!card) fail("CARD_NOT_OWNED", "A carta não pertence à conta.", 409);
+    if (!Number.isFinite(item?.giftExperience) || item.giftExperience <= 0) fail("NOT_A_GIFT", "O item não é um presente válido.");
+    consumeItem(state, payload.itemId, 1);
+    const progress = updateIntimacy(state, payload.instanceId, item.giftExperience);
+    result = { changed: true, instanceId: payload.instanceId, itemId: payload.itemId, progress };
+  } else if (type === "waifu.sacrifice") {
+    const ids = payload.instanceIds;
+    if (!Array.isArray(ids) || !ids.length || ids.length > 100 ||
+        ids.some(id => typeof id !== "string" || !id) || new Set(ids).size !== ids.length) fail("INVALID_SELECTION", "Seleção de sacrifício inválida.");
+    const housed = new Set(state.waifuHouseSlots.filter(Boolean));
+    const selected = ids.map(id => state.waifus.find(card => card.instanceId === id));
+    if (selected.some(card => !card) || ids.some(id => housed.has(id))) fail("CARD_UNAVAILABLE", "Uma carta não pertence à Jaula ou está alocada na Casa.", 409);
+    const reward = selected.reduce((sum, card) => sum + getDemonAltarReward(card), 0);
+    state.waifus = state.waifus.filter(card => !ids.includes(card.instanceId));
+    for (const id of ids) delete state.waifuIntimacy[id];
+    addItem(state, "demon-coin", reward);
+    result = { changed: true, consumedCount: ids.length, reward, balance: state.inventoryItems["demon-coin"] || 0 };
+  } else if (type === "waifu.house.place") {
+    const { instanceId, slot } = payload;
+    if (typeof instanceId !== "string" || !Number.isInteger(slot) || slot < 0 || slot >= 12) fail("INVALID_HOUSE_SLOT", "Posição da Casa inválida.");
+    if (!state.waifus.some(card => card.instanceId === instanceId)) fail("CARD_NOT_OWNED", "A carta não pertence à conta.", 409);
+    if (state.waifuHouseSlots.some((id, index) => index !== slot && id === instanceId)) fail("CARD_ALREADY_HOUSED", "A carta já está alocada na Casa.", 409);
+    const replacedInstanceId = state.waifuHouseSlots[slot];
+    state.waifuHouseSlots[slot] = instanceId;
+    result = { changed: true, slot, instanceId, replacedInstanceId };
+  } else if (type === "waifu.house.remove") {
+    const { slot } = payload;
+    if (!Number.isInteger(slot) || slot < 0 || slot >= 12 || !state.waifuHouseSlots[slot]) fail("INVALID_HOUSE_SLOT", "Posição vazia ou inválida.");
+    const instanceId = state.waifuHouseSlots[slot];
+    state.waifuHouseSlots[slot] = null;
+    result = { changed: true, slot, instanceId };
+  } else if (type === "reward.claim") {
+    const { eventId, sourceType, sourceId } = payload;
+    if (typeof eventId !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(eventId)) fail("INVALID_EVENT", "Evento de recompensa inválido.");
+    let drops;
+    if (sourceType === "monster" && (Object.hasOwn(MONSTER_DROP_TABLES, sourceId) || Object.hasOwn(MONSTER_GOLD_REWARDS, sourceId))) {
+      drops = rollMonsterDrops(sourceId);
+    } else if (sourceType === "boss" && Object.hasOwn(BOSS_GOLD_REWARDS, sourceId)) {
+      drops = rollBossDrops(sourceId);
+    } else {
+      fail("INVALID_REWARD_SOURCE", "Origem de recompensa não permitida.");
+    }
+    result = { changed: true, eventId, sourceType, sourceId, drops: applyDrops(state, drops, sourceType, sourceId, now) };
+  } else if (type === "waifu.exchange") {
+    const exchange = getWaifuExchange(payload.exchangeId);
+    if (!exchange) fail("INVALID_EXCHANGE", "Troca não permitida.");
+    const balance = Number(state.inventoryItems[exchange.currencyItemId]) || 0;
+    if (balance < exchange.price) fail("INSUFFICIENT_ITEMS", "Moedas Demoníacas insuficientes.", 409);
+    consumeItem(state, exchange.currencyItemId, exchange.price);
+    const card = normalizeCard({
+      waifuId: exchange.waifuId, quality: rollHecathriaQuality(),
+      sourceInteractionId: exchange.id
+    });
+    const acquired = addCard(state, card, now);
+    result = { changed: true, acquisition: acquired, balance: state.inventoryItems[exchange.currencyItemId] || 0 };
+  }
+
+  state.lastProgressionCommandId = commandId;
+  const revision = currentAccount.revision + 1;
+  const account = { state, revision, updatedAt: now };
+  const response = { ok: true, result, account };
+  const responseJson = JSON.stringify(response);
+  const statements = [
+    env.DB.prepare("UPDATE player_saves SET state_json = ?, revision = ?, updated_at = ? WHERE uid = ? AND revision = ?")
+      .bind(JSON.stringify(state), revision, now, uid, expectedRevision),
+    env.DB.prepare("INSERT INTO player_command_receipts (uid, command_id, command_type, request_hash, response_json, resulting_revision, created_at) SELECT ?, ?, ?, ?, ?, ?, ? WHERE EXISTS (SELECT 1 FROM player_saves WHERE uid = ? AND revision = ? AND json_extract(state_json, '$.lastProgressionCommandId') = ?) AND NOT EXISTS (SELECT 1 FROM player_command_receipts WHERE uid = ? AND command_id = ?)")
+      .bind(uid, commandId, type, requestHash, responseJson, revision, now, uid, revision, commandId, uid, commandId)
+  ];
+  if (type === "reward.claim") {
+    const eventKey = "reward:" + payload.eventId;
+    const priorEvent = await env.DB.prepare("SELECT request_hash, response_json FROM player_command_receipts WHERE uid = ? AND command_id = ?").bind(uid, eventKey).first();
+    const eventHash = await hash({ eventId: payload.eventId, sourceType: payload.sourceType, sourceId: payload.sourceId });
+    if (priorEvent) {
+      if (priorEvent.request_hash !== eventHash) fail("EVENT_ID_REUSED", "O evento já foi utilizado com outra origem.", 409);
+      return { ...JSON.parse(priorEvent.response_json), account: currentAccount };
+    }
+    statements.push(env.DB.prepare("INSERT INTO player_command_receipts (uid, command_id, command_type, request_hash, response_json, resulting_revision, created_at) SELECT ?, ?, ?, ?, ?, ?, ? WHERE EXISTS (SELECT 1 FROM player_saves WHERE uid = ? AND revision = ? AND json_extract(state_json, '$.lastProgressionCommandId') = ?) AND NOT EXISTS (SELECT 1 FROM player_command_receipts WHERE uid = ? AND command_id = ?)")
+      .bind(uid, eventKey, "reward.event", eventHash, responseJson, revision, now, uid, revision, commandId, uid, eventKey));
+  }
+  const batch = await env.DB.batch(statements);
+  if (Number(batch[0]?.meta?.changes || 0) !== 1 || Number(batch[1]?.meta?.changes || 0) !== 1) {
+    const duplicate = await env.DB.prepare(
+      "SELECT request_hash, response_json FROM player_command_receipts WHERE uid = ? AND command_id = ?"
+    ).bind(uid, commandId).first();
+    if (duplicate) {
+      if (duplicate.request_hash !== requestHash) fail("COMMAND_ID_REUSED", "O ID do comando já foi usado com outro conteúdo.", 409);
+      const latestRow = await env.DB.prepare("SELECT state_json, revision, updated_at FROM player_saves WHERE uid = ?").bind(uid).first();
+      const latestAccount = latestRow ? { state: JSON.parse(latestRow.state_json), revision: latestRow.revision, updatedAt: latestRow.updated_at } : currentAccount;
+      return { ...JSON.parse(duplicate.response_json), account: latestAccount };
+    }
+    const latestRow = await env.DB.prepare("SELECT state_json, revision, updated_at FROM player_saves WHERE uid = ?").bind(uid).first();
+    const latestAccount = latestRow ? { state: JSON.parse(latestRow.state_json), revision: latestRow.revision, updatedAt: latestRow.updated_at } : currentAccount;
+    const error = new Error("O progresso mudou durante a operação.");
+    error.code = "REVISION_CONFLICT"; error.status = 409; error.account = latestAccount;
+    throw error;
+  }
+  return response;
+}

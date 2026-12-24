@@ -51,10 +51,12 @@ export default class ShopPanel {
       action.type = 'button';
       const status = element('p', 'html-game-ui__shop-product-status');
       status.setAttribute('aria-live', 'polite');
-      action.addEventListener('click', () => {
-        const result = this.game?.purchaseShopItem?.(item.id, 1);
+      action.addEventListener('click', async () => {
+        action.disabled = true;
+        status.textContent = 'Processando...';
+        const result = await this.game?.purchaseShopItem?.(item.id, 1);
         if (result?.changed) status.textContent = 'Compra realizada.';
-        else if (result?.reason === 'insufficient-gold') status.textContent = 'Gold insuficiente.';
+        else if (result?.reason === 'INSUFFICIENT_GOLD' || result?.reason === 'insufficient-gold') status.textContent = 'Gold insuficiente.';
         else status.textContent = 'Não foi possível concluir a compra.';
         this.refresh();
       });

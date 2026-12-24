@@ -1,3 +1,12 @@
+## 2.41.224 — proteger a progressão no servidor (24/12/2026)
+
+- `POST /v1/state` passou a aceitar somente uma allowlist de campos do cliente e preserva no D1 inventário, Gold, coleção, intimidade, Casa e garantia de qualidade.
+- Ativado `POST /v1/commands` com hash, revisão esperada, recibos idempotentes e transações D1 para compras, consumo, presentes, sacrifício, Casa, troca da estátua e recompensas.
+- Compras, consumo, presentes/intimidade, sacrifício e alocação da Casa atualizam o cliente somente após confirmação do servidor.
+- Drops de monstros e Bosses, Gold, itens, criação das cartas e qualidade passam a ser calculados no Worker usando os catálogos e resolvers existentes.
+- Contas sem marca de autoridade recebem defaults protegidos no servidor; nenhum valor antigo desses campos é importado.
+- Limite mantido: o Phaser ainda declara a morte; o servidor controla a recompensa, mas não comprova que o combate ocorreu legitimamente.
+
 ## 2.41.223 — corrigir a arquitetura de autoridade da progressão (24/12/2026)
 
 - Definido que o Phaser permanece responsável pelo mundo e por toda a simulação de combate; o backend fica restrito a operações persistentes protegidas via HTTP e D1.

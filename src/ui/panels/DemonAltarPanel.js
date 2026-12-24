@@ -142,7 +142,7 @@ export default class DemonAltarPanel {
 
       let result;
       try {
-        result = this.altarSystem?.sacrifice?.(instanceIds);
+        result = await this.altarSystem?.sacrifice?.(instanceIds);
       } catch (error) {
         console.warn('Falha inesperada ao confirmar o sacrifício.', error);
         result = { changed: false, reason: 'processing-failed' };

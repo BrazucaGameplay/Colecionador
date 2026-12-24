@@ -1,20 +1,20 @@
 # Arquitetura de comandos de progressão
 
-**Estado:** tabela de recibos preparada; endpoint de comandos desabilitado; snapshots completos ainda aceitos.  
-**Escopo:** inventário, Gold, aquisição e qualidade de cartas, sacrifício e intimidade. O combate continua no Phaser.
+**Estado:** snapshots filtrados por allowlist; comandos de progressão transacionais ativos; recibos idempotentes no D1.  
+**Escopo:** inventário, Gold, aquisição e qualidade de cartas, sacrifício, intimidade e alocação na Casa. O combate continua no Phaser.
 
 ## Fonte canônica
 
 A conta permanece em `player_saves.state_json`, associada ao UID validado pelo Firebase. O Worker e o D1 são autoridade somente para os campos protegidos. Não criar tabelas paralelas de inventário ou coleção: os domínios compartilham o mesmo agregado e precisam ser atualizados na mesma transação.
 
-Campos protegidos previstos:
+Campos protegidos:
 - `inventoryGold`, `inventoryItems`;
 - `waifus` (propriedade, `instanceId`, espécie, qualidade, origem e aquisição);
 - `waifuIntimacy`;
 - `waifuHouseSlots` (a alocação afeta a elegibilidade para sacrifício);
 - `guaranteedCardQualityUntil`.
 
-A lista definitiva deve ser conferida contra todos os campos gravados pelo cliente antes da implementação do filtro de snapshots. Referências como cartas equipadas devem ser validadas contra a coleção confirmada.
+`POST /v1/state` permite ao cliente alterar somente `score`, `player`, `equippedWaifuIds`, `quickPotionSlots`, `quickPotionAutoEnabled`, `activeConsumableEffects`, `activeWaifuSkinIds`, `currentIslandId`, `islandPositions` e `islandCoordinateVersions`. Referências equipadas são filtradas contra cartas confirmadas e alocadas na Casa.
 
 ## Envelope
 
@@ -54,37 +54,32 @@ Não expirar recibos automaticamente: removê-los permitiria reaplicar comandos 
 | Comando | Payload | Regra do servidor |
 |---|---|---|
 | `inventory.purchase` | `itemId`, `quantity` | preço do catálogo, saldo e concessão dos itens |
-| `inventory.consume` | `itemId`, `quantity` | propriedade, elegibilidade e consumo |
+| `inventory.consume` | `itemId`, `quantity` | propriedade e consumo; ativa a garantia de qualidade quando aplicável |
 | `waifu.gift` | `instanceId`, `itemId` | propriedade da carta, item presente, consumo e EXP |
-| `waifu.sacrifice` | lista de `instanceId` | disponibilidade na coleção/Casa, fórmula atual do Altar, remoção e crédito |
-| `reward.claim` | identificador único do evento e origem permitida | tabela de drop, rolagem, qualidade, criação da carta, itens e Gold |
+| `waifu.sacrifice` | lista de `instanceId` | disponibilidade na Jaula, fórmula atual do Altar, remoção e crédito |
+| `waifu.house.place` | `instanceId`, `slot` | propriedade, unicidade e alocação na Casa |
+| `waifu.house.remove` | `slot` | retirada da alocação confirmada |
+| `waifu.exchange` | `exchangeId` | preço, consumo de Moedas Demoníacas, aquisição e qualidade |
+| `reward.claim` | `eventId`, `sourceType`, `sourceId` | tabela de drop, rolagem, qualidade, criação da carta, itens e Gold |
 
-Não expor `card.acquire` como comando livre. O servidor gera `instanceId`, qualidade e `obtainedAt`; a qualidade usa os pesos da tabela correspondente, sem aceitar sorteio do cliente. A poção de qualidade máxima e sua validade ficam no estado protegido do servidor e são consumidas na próxima aquisição elegível.
+Não expor `card.acquire` como comando livre. O servidor gera `instanceId`, qualidade e `obtainedAt`; a qualidade usa os pesos dos resolvers existentes, sem aceitar sorteio do cliente. A poção de qualidade máxima e sua validade ficam no estado protegido do servidor e são consumidas na próxima aquisição elegível.
 
 ## Limite de confiança da recompensa
 
-O Phaser continua detectando mortes. Portanto, uma chamada `reward.claim` originada após um callback local não prova que o monstro foi realmente derrotado. O Worker consegue impedir que o cliente escolha a recompensa ou a qualidade e consegue impedir repetição do mesmo evento, mas não consegue distinguir uma morte real de uma morte inventada sem validar dano/morte no servidor.
+O Phaser continua detectando mortes. Portanto, uma chamada `reward.claim` originada após um callback local não prova que o monstro foi realmente derrotado. O Worker impede que o cliente escolha o conteúdo ou a qualidade da recompensa e impede o replay do mesmo comando/evento, mas não consegue distinguir uma morte real de uma morte inventada sem validar dano/morte no servidor.
 
-A implementação mínima pode aceitar a declaração de morte, usar IDs únicos, recibos e limites de frequência e deixar essa limitação explícita. Isso protege a integridade do conteúdo concedido, mas não é prova antifraude do combate. Se a prova de morte for obrigatória, adicionar somente um validador restrito de sequência de dano/vida/morte para as entidades recompensáveis; não mover mapa, navegação, IA, câmera ou renderização para o servidor.
+A implementação aceita a declaração de morte do cliente. IDs únicos e recibos impedem replay do mesmo evento, mas um cliente modificado ainda pode criar novos eventos falsos. Isso protege o conteúdo e a persistência concedidos, mas não é prova antifraude do combate. Se a prova de morte for obrigatória, adicionar somente um validador restrito de sequência de dano/vida/morte para entidades recompensáveis; não mover mapa, navegação, IA, câmera ou renderização para o servidor.
 
 ## Snapshots e campos protegidos
 
-Hoje `POST /v1/state` aceita um snapshot completo. Antes de ativar comandos, a rota deve preservar os campos protegidos do banco e aplicar somente um merge de campos explicitamente permitidos ao cliente. A revisão continua condicional. Nenhum snapshot pode substituir inventário, Gold, coleção, qualidade, intimidade, slots da Casa ou garantia de qualidade.
+`POST /v1/state` aplica merge por allowlist. O cliente pode alterar somente `score`, `player`, `equippedWaifuIds`, `quickPotionSlots`, `quickPotionAutoEnabled`, `activeConsumableEffects`, `activeWaifuSkinIds`, `currentIslandId`, `islandPositions` e `islandCoordinateVersions`. Referências equipadas são filtradas contra cartas confirmadas e alocadas na Casa.
 
-Não ativar um comando enquanto o snapshot ainda puder sobrescrever seu resultado. Depois que cada domínio receber confirmação do servidor, remover as mutações locais correspondentes.
+Inventário, Gold, coleção, intimidade, slots da Casa, garantia de qualidade e metadados de autoridade são preservados a partir do D1. A revisão continua condicional; nenhum snapshot pode substituir esses campos.
 
-## Ordem
+## Inicialização
 
-1. Auditar todos os campos persistidos e definir allowlist de campos do cliente.
-2. Bloquear sobrescrita de campos protegidos em `POST /v1/state`.
-3. Implementar o executor transacional e os recibos.
-4. Migrar inventário, compras, consumo e sacrifício.
-5. Migrar presentes e intimidade.
-6. Migrar rolagem de drops, qualidade, aquisição de cartas, itens e Gold.
-7. Remover mutações locais desses domínios e sincronizar a interface pelas respostas confirmadas.
-
-Não migrar valores de saves antigos para o novo domínio protegido. Os defaults e a inicialização serão definidos pelo servidor.
+Na primeira leitura de uma conta sem a marca `progressionAuthorityVersion`, o Worker inicializa os campos protegidos com defaults definidos pelo servidor e incrementa a revisão. Não importa valores legados de inventário, Gold, coleção, Casa, intimidade ou garantia de qualidade.
 
 ## Estado desta arquitetura
 
-A infraestrutura Durable Object/WebSocket existente não é necessária para esses comandos HTTP e não deve ser ampliada. O endpoint `POST /v1/commands` permanece desabilitado até que o filtro de snapshots, os comandos e as transações estejam implementados.
+O filtro de snapshots e os comandos de progressão estão ativos. A atualização do agregado e os recibos de comando são executados em lote transacional no D1. A infraestrutura Durable Object/WebSocket existente não é necessária para esses comandos HTTP e não deve ser ampliada. Movimento, navegação, colisões, IA, ataques, habilidades, vida de combate, câmera e renderização continuam no Phaser.

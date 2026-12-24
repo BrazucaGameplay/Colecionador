@@ -35,11 +35,13 @@ A conta Google autentica pelo Firebase. O Worker valida o token e lê/grava o ag
 
 ## Autoridade de progressão
 
-A arquitetura definida em `docs/ARQUITETURA_PROGRESSAO_AUTORITATIVA.md` mantém o Phaser responsável pelo combate e reserva Worker HTTP + D1 para operações protegidas: inventário/Gold, compras/consumo, presentes/intimidade, sacrifício e rolagem/concessão de drops e qualidade.
+A arquitetura definida em `docs/ARQUITETURA_PROGRESSAO_AUTORITATIVA.md` mantém o Phaser responsável pelo mundo e pelo combate. Worker HTTP + D1 protegem inventário/Gold, compras/consumo, presentes/intimidade, sacrifício, alocação na Casa, troca da estátua e drops/qualidade.
 
-A migração `0002_create_player_command_receipts.sql` já prepara recibos idempotentes. `POST /v1/commands` continua desabilitado; comandos ainda não foram migrados e snapshots completos ainda são aceitos. A declaração de morte continuará vindo do Phaser na arquitetura mínima; o servidor poderá controlar a recompensa e a qualidade, mas não provar a morte sem uma validação restrita de dano/vida/morte.
+`POST /v1/state` aplica allowlist e preserva os campos protegidos. `POST /v1/commands` executa operações com revisão, hash e recibos idempotentes em transações D1. Os resolvers, catálogos e fórmulas atuais são reutilizados para calcular recompensas e qualidade no servidor.
 
-A infraestrutura Durable Object SQLite `GameSession`, tickets e WebSocket da versão 2.41.222 foi publicada, mas não é usada pelo cliente e não é necessária para os comandos HTTP planejados. Não expandir essa infraestrutura; sua retirada requer uma limpeza técnica separada da migração de progressão.
+Limite conhecido: o Phaser ainda declara a morte. O servidor impede que o cliente escolha os itens, cartas ou qualidade concedidos e impede replay do mesmo evento, mas não prova que uma morte real ocorreu. A arquitetura não oferece antifraude completa do combate.
+
+A infraestrutura Durable Object SQLite `GameSession`, tickets e WebSocket da versão 2.41.222 foi publicada, mas não é usada pelo cliente e não é necessária para os comandos HTTP. Não expandir essa infraestrutura; sua retirada requer limpeza técnica separada.
 
 ## Verificações e publicação
 
@@ -58,6 +60,7 @@ A infraestrutura Durable Object SQLite `GameSession`, tickets e WebSocket da ver
 ## Persistência e conta
 
 - O progresso é carregado exclusivamente da API autenticada e mantido em memória durante a sessão; o SaveManager não usa armazenamento local.
-- `POST /v1/state` ainda aceita snapshots completos e exige revisão, mas não filtra os campos protegidos; não considerar esse mecanismo seguro contra adulteração.
-- `player_saves.state_json` permanece o agregado canônico. A migração 0002 cria `player_command_receipts` para hash, idempotência, resposta confirmada e revisão resultante.
-- Intimidade, sacrifício, inventário, drops e qualidade ainda não são validados no servidor.
+- `POST /v1/state` aplica allowlist para campos do cliente e preserva no D1 inventário, Gold, coleção, intimidade, Casa e garantia de qualidade.
+- `POST /v1/commands` protege compras, consumo, presentes/intimidade, sacrifício, Casa, troca da estátua e recompensas; atualização do agregado e recibos são transacionais.
+- `player_saves.state_json` permanece o agregado canônico. A migração 0002 fornece recibos por conta/comando e IDs de eventos de recompensa.
+- Drops, itens, Gold, cartas e qualidade são calculados no Worker com os catálogos, fórmulas e resolvers existentes. A declaração de morte continua no cliente, portanto a origem do evento não é antifraude.

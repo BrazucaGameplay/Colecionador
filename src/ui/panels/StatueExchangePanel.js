@@ -50,14 +50,14 @@ export default class StatueExchangePanel {
     this.refresh();
   }
 
-  purchase() {
+  async purchase() {
     if (this.pending || this.purchaseButton.disabled) return;
     this.pending = true;
     this.refresh();
-    const result = this.game?.purchaseHecathriaFromStatue?.();
+    const result = await this.game?.purchaseHecathriaFromStatue?.();
     this.pending = false;
     if (result?.changed) this.status.textContent = 'CARTA ADQUIRIDA';
-    else if (result?.reason === 'insufficient-demon-coins') this.status.textContent = 'MOEDAS DEMONÍACAS INSUFICIENTES';
+    else if (result?.reason === 'INSUFFICIENT_ITEMS' || result?.reason === 'insufficient-demon-coins') this.status.textContent = 'MOEDAS DEMONÍACAS INSUFICIENTES';
     else if (result?.reason === 'save-failed' || result?.reason === 'rollback-failed') this.status.textContent = 'FALHA AO SALVAR · COMPRA NÃO CONFIRMADA';
     else this.status.textContent = 'COMPRA INDISPONÍVEL';
     this.refresh();
