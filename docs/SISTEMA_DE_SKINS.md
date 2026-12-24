@@ -22,7 +22,7 @@ Os metadados mantêm um pivô único por atlas. Não há escala, pivô ou normal
 - `Game.js`: conecta coleção independente, seleção, renderer e persistência.
 - `HtmlGameUI.js`: exibe retratos e páginas do perfil.
 - `ShopPanel.js`: oferece Skin Original e Skin 02 por 10 Gold cada, com compra validada no Worker.
-- `WardrobePanel.js`: inventário das cartas possuídas, com arte da carta na grade e retrato na prévia.
+- `WardrobePanel.js`: inventário composto somente pelas cartas de skin possuídas; retratos de perfil são exibidos exclusivamente no acesso ao Perfil.
 
 ## Estrutura de assets
 
@@ -59,7 +59,7 @@ A skin só pode ser selecionada quando a carta pertence à coleção independent
 - **Novato:** skin inicial pronta e selecionável; usa quatro estados, com carta e retrato WebP em `public/assets/cards/skin/`.
 - **Skin 01:** pronta e selecionável; mantém seus quatro atlas anteriores e é vendida por 10 Gold.
 - **Skin 02:** quatro atlas Grab3D integrados ao contrato de runtime; é vendida por 10 Gold. As quatro animações foram validadas e aprovadas pelo usuário em teste físico no Android em 28/11/2026. Correções finalizadas, sem pendência de calibração.
-- Retratos da Skin Original e Skin 02: WebP (`perfilSkin1.webp` em cada pasta), validados por assinatura RIFF/WEBP. Novato usa `novato_perfil.webp` e `novato_carta.webp`, ambos em `public/assets/cards/skin/`.
+- Retratos da Skin Original e Skin 02: WebP (`perfilSkin1.webp` em cada pasta), validados por assinatura RIFF/WEBP. Novato usa `novato_perfil.webp` e `novato_carta.webp`, ambos em `public/assets/cards/skin/`. O Vestiário só exibe entradas com `cardAsset` próprio; não reutiliza retratos como cartas.
 
 ## Decisões finais da Skin 02
 

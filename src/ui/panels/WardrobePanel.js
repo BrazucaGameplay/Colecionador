@@ -9,14 +9,9 @@ export default class WardrobePanel {
     this.busy = false;
     this.root = element('section', 'html-game-ui__wardrobe');
     this.heading = element('h2', 'html-game-ui__wardrobe-heading', 'VESTIÁRIO');
-    this.preview = element('div', 'html-game-ui__wardrobe-preview');
-    this.previewImage = element('img', 'html-game-ui__wardrobe-preview-image');
-    this.previewImage.alt = 'Skin equipada';
-    this.previewName = element('div', 'html-game-ui__wardrobe-preview-name');
-    this.preview.append(this.previewImage, this.previewName);
     this.notice = element('p', 'html-game-ui__wardrobe-notice');
     this.gallery = element('div', 'html-game-ui__wardrobe-gallery');
-    this.root.append(this.heading, this.preview, this.notice, this.gallery);
+    this.root.append(this.heading, this.notice, this.gallery);
     host.append(this.root);
     this.refresh();
   }
@@ -29,14 +24,13 @@ export default class WardrobePanel {
     if (!this.root) return;
     const manager = this.manager;
     if (!manager) return;
-    const selected = manager.getSelectedDefinition();
-    this.previewImage.src = selected?.portrait ? asset(selected.portrait) : '';
-    this.previewName.textContent = selected?.name || 'Skin Original';
     const ownedSkinIds = new Set(this.game?.saveManager?.data?.skinCards || [DEFAULT_CHARACTER_SKIN]);
-    this.notice.textContent = 'Cartas: ' + ownedSkinIds.size + ' / ' + manager.getCatalog().length;
+    const ownedCards = manager.getCatalog().filter(skin =>
+      skin.status === 'ready' && ownedSkinIds.has(skin.id) && Boolean(skin.cardAsset)
+    );
+    this.notice.textContent = 'Cartas: ' + ownedCards.length + ' / ' + ownedSkinIds.size;
     this.gallery.replaceChildren();
-    for (const skin of manager.getCatalog()) {
-      if (skin.status !== 'ready' || !ownedSkinIds.has(skin.id)) continue;
+    for (const skin of ownedCards) {
       const equipped = skin.id === manager.getSelectedSkin();
       const button = element('button', 'html-game-ui__wardrobe-option' + (equipped ? ' is-equipped' : ''));
       button.type = 'button';
@@ -44,7 +38,7 @@ export default class WardrobePanel {
       button.setAttribute('aria-pressed', String(equipped));
       button.setAttribute('aria-label', skin.name + (equipped ? ', equipada' : ', equipar'));
       const image = element('img', 'html-game-ui__wardrobe-option-image');
-      image.src = asset(skin.cardAsset || skin.portrait);
+      image.src = asset(skin.cardAsset);
       image.alt = skin.name;
       image.draggable = false;
       const name = element('span', 'html-game-ui__wardrobe-option-name', skin.name);

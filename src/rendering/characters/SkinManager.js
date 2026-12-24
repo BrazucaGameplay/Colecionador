@@ -41,7 +41,7 @@ export default class SkinManager {
       selectable: this.isSelectable(skin.id),
       selected: skin.id === this.selectedSkin,
       portrait: skin.portrait,
-      cardAsset: skin.cardAsset || skin.portrait,
+      cardAsset: skin.cardAsset || null,
       shopPrice: skin.shopPrice || null,
       portraitKey: skin.portraitKey
     }));

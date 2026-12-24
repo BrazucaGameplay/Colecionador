@@ -46,10 +46,17 @@ export default class HtmlGameUI {
     this.portraitImage.addEventListener('error', () => { this.portraitFallback.hidden = false; });
     this.portraitButton.append(this.portraitFallback, this.portraitImage);
     this.portraitButton.addEventListener('pointerdown', event => event.stopPropagation());
-    this.portraitButton.addEventListener('click', event => {
+    this.portraitButton.addEventListener('pointerup', event => {
+      if (!event.isPrimary || event.button !== 0) return;
       event.preventDefault();
       event.stopPropagation();
       this.openProfile();
+    });
+    this.portraitButton.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopPropagation();
+      // Mantém a ativação por teclado sem abrir duas vezes após pointerup.
+      if (event.detail === 0) this.openProfile();
     });
     this.root.append(this.portraitButton);
 
