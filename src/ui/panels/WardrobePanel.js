@@ -8,10 +8,8 @@ export default class WardrobePanel {
     this.host = host;
     this.busy = false;
     this.root = element('section', 'html-game-ui__wardrobe');
-    this.heading = element('h2', 'html-game-ui__wardrobe-heading', 'VESTIÁRIO');
-    this.notice = element('p', 'html-game-ui__wardrobe-notice');
     this.gallery = element('div', 'html-game-ui__wardrobe-gallery');
-    this.root.append(this.heading, this.notice, this.gallery);
+    this.root.append(this.gallery);
     host.append(this.root);
     this.refresh();
   }
@@ -28,7 +26,6 @@ export default class WardrobePanel {
     const ownedCards = manager.getCatalog().filter(skin =>
       skin.status === 'ready' && ownedSkinIds.has(skin.id) && Boolean(skin.cardAsset)
     );
-    this.notice.textContent = 'Cartas: ' + ownedCards.length + ' / ' + ownedSkinIds.size;
     this.gallery.replaceChildren();
     for (const skin of ownedCards) {
       const equipped = skin.id === manager.getSelectedSkin();
@@ -41,9 +38,7 @@ export default class WardrobePanel {
       image.src = asset(skin.cardAsset);
       image.alt = skin.name;
       image.draggable = false;
-      const name = element('span', 'html-game-ui__wardrobe-option-name', skin.name);
-      const status = element('span', 'html-game-ui__wardrobe-option-status', equipped ? 'EQUIPADA' : 'EQUIPAR');
-      button.append(image, name, status);
+      button.append(image);
       button.addEventListener('click', () => this.equip(skin.id));
       this.gallery.append(button);
     }
@@ -64,7 +59,7 @@ export default class WardrobePanel {
       this.game.writeProgress?.({ selectedSkinId: skinId });
       this.game.uiScene?.htmlUI?.refresh?.();
     } catch (error) {
-      this.notice.textContent = error?.message || 'Falha ao trocar a skin.';
+      this.gallery.setAttribute('aria-label', error?.message || 'Falha ao trocar a skin.');
     } finally {
       this.busy = false;
       this.refresh();
