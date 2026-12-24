@@ -1,3 +1,9 @@
+## 2.41.218 — proteger o progresso ao sair da conta
+
+- O logout agora aguarda uma sincronização em andamento e tenta enviar o snapshot pendente antes de encerrar a sessão.
+- Se a nuvem estiver indisponível, o logout é cancelado e a gravação pendente permanece em memória e no save local; conflitos continuam permitindo sair sem descartar o progresso local.
+- A fila de sincronização não agenda novas gravações durante o encerramento da sessão.
+
 ## 2.41.217 — corrigir retorno da autenticação Google
 
 - A autenticação prioriza popup para evitar falhas de persistência do fluxo redirect em navegadores móveis; usa redirect como fallback quando o popup é bloqueado ou não suportado.

@@ -28,7 +28,7 @@ Uma ilha jogável é montada por vez. `IslandLoader` carrega e libera assets esp
 
 ## Sistemas de jogo
 
-O código contém sistemas de jogador, câmera e entrada touch, movimento por destino, combate, monstros e Bosses, habilidades, equipamentos, consumíveis, progressão, waifus, interface e persistência. A persistência utiliza SaveManager, migrações e agendamento de gravação. A conta Google autentica pelo Firebase com persistência local e fluxo popup (redirect como fallback); o progresso sincroniza com o D1, com controle de revisão e cópia local preservada durante restaurações.
+O código contém sistemas de jogador, câmera e entrada touch, movimento por destino, combate, monstros e Bosses, habilidades, equipamentos, consumíveis, progressão, waifus, interface e persistência. A persistência utiliza SaveManager, migrações e agendamento de gravação. A conta Google autentica pelo Firebase com persistência local e fluxo popup (redirect como fallback); o progresso sincroniza com o D1, com controle de revisão e cópia local preservada durante restaurações. O logout descarrega gravações pendentes antes de encerrar a sessão; se a nuvem estiver indisponível, mantém a sessão ativa e preserva o progresso local.
 
 Os dados de conteúdo ficam em catálogos compartilhados. Novos conteúdos devem reutilizar esses fluxos, assets finais e validações existentes.
 

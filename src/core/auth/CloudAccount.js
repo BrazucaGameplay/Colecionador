@@ -21,6 +21,8 @@ export default class CloudAccount {
     this.pendingState = null;
     this.saveTimer = null;
     this.syncing = false;
+    this.activeSync = null;
+    this.signingOut = false;
     this.conflicted = false;
     this.suspendQueue = false;
     this.resolveReady = null;
@@ -159,14 +161,38 @@ export default class CloudAccount {
   }
 
   async signOut() {
-    if (!this.auth) return;
-    this.cancelPendingSave();
-    this.conflicted = false;
+    if (!this.auth || this.signingOut) return false;
+    this.signingOut = true;
+    if (this.saveTimer !== null) globalThis.clearTimeout(this.saveTimer);
+    this.saveTimer = null;
+
     try {
+      if (this.syncing && this.activeSync) {
+        const activeSave = await this.activeSync;
+        if (!activeSave && !this.conflicted) {
+          throw new Error("A gravação pendente não foi confirmada.");
+        }
+      }
+
+      if (this.pendingState && !this.conflicted) {
+        const saved = await this.flushPendingSave();
+        if (!saved) throw new Error("A gravação pendente não foi confirmada.");
+      }
+
+      const hadConflict = this.conflicted && Boolean(this.pendingState);
       await this.auth.signOut();
+      this.cancelPendingSave();
+      this.conflicted = false;
+      this.signingOut = false;
+      if (hadConflict) {
+        this.setStatus("Sessão encerrada · progresso local preservado para sincronização posterior");
+      }
+      return true;
     } catch (error) {
-      console.error("[CloudAccount] Falha ao sair:", error);
-      this.setStatus("Não foi possível sair da conta");
+      console.error("[CloudAccount] Logout interrompido para proteger o progresso:", error);
+      this.signingOut = false;
+      this.setStatus("Logout cancelado · não foi possível salvar na nuvem");
+      return false;
     }
   }
 
@@ -250,7 +276,7 @@ export default class CloudAccount {
   }
 
   queueSave(state) {
-    if (!this.user || !this.account || this.conflicted || this.suspendQueue || !state) return false;
+    if (!this.user || !this.account || this.conflicted || this.suspendQueue || this.signingOut || !state) return false;
     try {
       this.pendingState = JSON.parse(JSON.stringify(state));
     } catch (error) {
@@ -266,28 +292,41 @@ export default class CloudAccount {
   }
 
   async flushPendingSave({ keepalive = false } = {}) {
+    if (this.saveTimer !== null) globalThis.clearTimeout(this.saveTimer);
+    this.saveTimer = null;
+
+    if (this.syncing) {
+      if (!this.activeSync) return false;
+      const activeSave = await this.activeSync;
+      if (!activeSave) return false;
+      return this.pendingState ? this.flushPendingSave({ keepalive }) : true;
+    }
     if (!this.pendingState || !this.user || !this.account || this.conflicted) return false;
-    if (this.syncing) return false;
+
     const state = this.pendingState;
     this.pendingState = null;
     this.syncing = true;
-    try {
-      return await this.writeCloudState(state, { keepalive });
-    } catch (error) {
-      console.error("[CloudAccount] Falha ao sincronizar save:", error);
-      this.setStatus((this.user?.email || "Google") + " · falha ao salvar na nuvem");
-      if (!this.pendingState) this.pendingState = state;
-      return false;
-    } finally {
-      this.syncing = false;
-      if (this.pendingState && !this.conflicted && this.user) {
-        if (this.saveTimer !== null) globalThis.clearTimeout(this.saveTimer);
-        this.saveTimer = globalThis.setTimeout(() => {
-          this.saveTimer = null;
-          this.flushPendingSave();
-        }, 1200);
+    const operation = (async () => {
+      try {
+        return await this.writeCloudState(state, { keepalive });
+      } catch (error) {
+        console.error("[CloudAccount] Falha ao sincronizar save:", error);
+        this.setStatus((this.user?.email || "Google") + " · falha ao salvar na nuvem");
+        if (!this.pendingState) this.pendingState = state;
+        return false;
+      } finally {
+        this.syncing = false;
+        if (this.activeSync === operation) this.activeSync = null;
+        if (this.pendingState && !this.conflicted && this.user && !this.signingOut) {
+          this.saveTimer = globalThis.setTimeout(() => {
+            this.saveTimer = null;
+            this.flushPendingSave();
+          }, 1200);
+        }
       }
-    }
+    })();
+    this.activeSync = operation;
+    return operation;
   }
 
   async writeCloudState(state, { keepalive = false, retry = true } = {}) {
