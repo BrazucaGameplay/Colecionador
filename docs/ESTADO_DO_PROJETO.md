@@ -19,6 +19,7 @@ RPG 2D de ação com estética anime. O runtime usa Phaser 4, JavaScript ES modu
 - `src/rendering/`: renderizadores e pipelines visuais.
 - `src/ui/`: interface HTML, painéis, componentes e estilos.
 - `public/assets/`: artes, terrenos, sprites, áudio e demais recursos.
+- `backend/worker/`: API autenticada, persistência D1 e migrações SQL.
 
 ## Mundo
 
@@ -28,7 +29,7 @@ Uma ilha jogável é montada por vez. `IslandLoader` carrega e libera assets esp
 
 ## Sistemas de jogo
 
-O código contém sistemas de jogador, câmera e entrada touch, movimento por destino, combate, monstros e Bosses, habilidades, equipamentos, consumíveis, progressão, waifus, interface e persistência. A persistência utiliza SaveManager, migrações e agendamento de gravação. A conta Google autentica pelo Firebase com persistência local e fluxo popup (redirect como fallback); o progresso sincroniza com o D1, com controle de revisão e cópia local preservada durante restaurações. O logout descarrega gravações pendentes antes de encerrar a sessão; se a nuvem estiver indisponível, mantém a sessão ativa e preserva o progresso local.
+O código contém sistemas de jogador, câmera e entrada touch, movimento por destino, combate, monstros e Bosses, habilidades, equipamentos, consumíveis, progressão, waifus, interface e persistência. A persistência utiliza SaveManager, migrações e agendamento de gravação. A conta Google autentica pelo Firebase com persistência local e fluxo popup (redirect como fallback); o progresso sincroniza com o D1, com controle de revisão. O logout descarrega gravações pendentes antes de encerrar a sessão; se a nuvem estiver indisponível, mantém a sessão ativa.
 
 Os dados de conteúdo ficam em catálogos compartilhados. Novos conteúdos devem reutilizar esses fluxos, assets finais e validações existentes.
 
@@ -49,5 +50,7 @@ Os dados de conteúdo ficam em catálogos compartilhados. Novos conteúdos devem
 ## Persistência e conta
 
 - O progresso é carregado exclusivamente da API autenticada e mantido em memória durante a sessão; o SaveManager não usa armazenamento local.
-- Cada chamada de persistência envia imediatamente um snapshot atualizado à nuvem, sem debounce ou fila offline. Falhas de gravação bloqueiam a sessão.
-- A API ainda recebe snapshots completos; comandos de domínio atômicos com validação de cada ação permanecem como etapa de migração.
+- A API ainda aceita temporariamente snapshots completos em `POST /v1/state`; essa rota permanece um mecanismo legado e não valida operações de domínio.
+- A migração `0002` prepara `player_command_receipts` no D1 para idempotência por conta/comando, hash do pedido, resposta confirmada e revisão resultante.
+- A arquitetura de comandos mantém `player_saves.state_json` como agregado canônico e exige atualização condicional + recibo na mesma transação D1.
+- `POST /v1/commands` continua desabilitado. Intimidade, sacrifício, inventário e drops/qualidade ainda não foram migrados para validação no servidor.

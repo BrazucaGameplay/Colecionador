@@ -1,3 +1,10 @@
+## 2.41.220 — preparar banco para comandos de progressão (24/12/2026)
+
+- Criada a migração D1 `0002` com recibos de comandos por conta, chave de idempotência, hash do pedido, resposta confirmada e revisão resultante.
+- Documentado o contrato de comandos e o fluxo transacional para impedir reaplicação e concorrência perdida.
+- Mantido `player_saves.state_json` como agregado canônico; nenhuma tabela paralela de inventário ou coleção foi criada.
+- Interface, sistemas de gameplay e endpoint de comandos permanecem sem migração nesta etapa.
+
 ## 2.41.219 — tornar o progresso dependente da nuvem (24/12/2026)
 
 - O progresso do jogador deixa de ser carregado ou gravado em armazenamento local; o SaveManager passa a manter somente estado transitório em memória.
