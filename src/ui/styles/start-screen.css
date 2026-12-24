@@ -43,15 +43,9 @@
 #start-screen h1 {
   margin: 9px 0 0;
   color: #fff0d5;
-  font: 800 clamp(24px, 7vw, 32px)/1.08 Georgia, serif;
-  letter-spacing: .065em;
+  font: 800 clamp(24px, 7vw, 31px)/1.08 Georgia, serif;
+  letter-spacing: .035em;
   text-shadow: 0 3px 12px #000;
-}
-#start-screen .start-screen-subtitle {
-  margin-top: 5px;
-  color: #d9b47d;
-  font: 600 12px/1.4 Georgia, serif;
-  letter-spacing: .38em;
 }
 #start-screen .start-screen-divider {
   display: flex;
