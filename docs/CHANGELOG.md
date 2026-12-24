@@ -1,3 +1,11 @@
+## 2.41.231 — aprimorar a marca e a alternância das artes de carregamento (24/12/2026)
+
+- Removido o texto promocional genérico da tela de carregamento e da tela inicial.
+- Refeito o tratamento tipográfico de Harem Paradise com acabamento dourado, contorno e profundidade, ajustado para telas móveis.
+- Reduzido o intervalo de alternância das quatro artes de carregamento de 7 para 3,5 segundos; mantido o efeito de transição.
+- Confirmada a presença dos quatro arquivos WebP referenciados pelo catálogo de carregamento.
+- Versão PATCH: 2.41.230 → 2.41.231.
+
 ## 2.41.230 — atualizar a identidade do jogo para Harem Paradise (24/12/2026)
 
 - Atualizado o nome visível no carregamento, na tela inicial e no título da página para Harem Paradise.

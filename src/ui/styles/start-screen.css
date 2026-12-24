@@ -28,24 +28,24 @@
 }
 #start-screen .start-screen-panel {
   width: min(100%, 390px);
-  padding: clamp(22px, 5vw, 30px) clamp(20px, 5vw, 28px) 22px;
+  padding: clamp(26px, 6vw, 34px) clamp(20px, 5vw, 28px) 22px;
   border: 1px solid rgba(220, 180, 116, .58);
   border-radius: 18px;
   background: linear-gradient(155deg, rgba(25, 32, 45, .98), rgba(9, 16, 28, .99) 76%);
   box-shadow: 0 18px 52px rgba(0, 0, 0, .48), inset 0 1px rgba(255,255,255,.08);
   text-align: center;
 }
-#start-screen .start-screen-kicker {
-  color: #cfae7b;
-  font: 700 9px/1.5 system-ui, sans-serif;
-  letter-spacing: .25em;
-}
 #start-screen h1 {
-  margin: 9px 0 0;
-  color: #fff0d5;
-  font: 800 clamp(24px, 7vw, 31px)/1.08 Georgia, serif;
-  letter-spacing: .035em;
-  text-shadow: 0 3px 12px #000;
+  margin: 0;
+  color: #f4d28c;
+  background: linear-gradient(180deg,#fff8dd 0%,#f0d18e 32%,#c58a3e 64%,#fff0c4 82%,#9a602d 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: .55px rgba(54,27,12,.8);
+  font: 800 clamp(25px, 7vw, 33px)/1.15 Almendra,Georgia,serif;
+  letter-spacing: .025em;
+  filter: drop-shadow(0 3px 0 rgba(45,25,12,.8)) drop-shadow(0 5px 10px #000);
 }
 #start-screen .start-screen-divider {
   display: flex;

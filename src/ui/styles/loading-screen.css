@@ -62,33 +62,30 @@
 #loading-screen .loading-brand {
   position: absolute;
   z-index: 2;
-  top: max(30px,calc(env(safe-area-inset-top) + 18px));
+  top: max(34px,calc(env(safe-area-inset-top) + 22px));
   left: 18px;
   right: 18px;
   text-align: center;
-  text-shadow: 0 3px 16px #000,0 1px 3px #000;
+  text-shadow: 0 3px 18px #000,0 1px 4px #000;
   pointer-events: none;
 }
-#loading-screen .loading-kicker {
-  color: #d9bd8d;
-  font-family: "Cormorant Garamond",Georgia,serif;
-  font-size: clamp(10px,2.3vw,13px);
-  font-weight: 700;
-  letter-spacing: .34em;
-}
 #loading-screen .loading-title {
-  margin-top: 7px;
-  color: #fff2dc;
+  display: inline-block;
+  margin: 0;
+  padding: 8px 20px 12px;
+  color: #fff0c9;
+  background: linear-gradient(180deg,#fff9df 0%,#f3d99b 27%,#d9a94f 58%,#fff0c4 76%,#a96b2d 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: .7px rgba(54,27,12,.8);
   font-family: Almendra,Georgia,serif;
-  font-size: clamp(26px,8vw,40px);
+  font-size: clamp(29px,8.2vw,44px);
   font-weight: 700;
-  line-height: .98;
-  letter-spacing: .035em;
-}
-#loading-screen .loading-subtitle {
-  margin-top: 7px;
-  color: #d8ad70;
-  font-family: Almendra,Georgia,serif;
+  line-height: 1.08;
+  letter-spacing: .025em;
+  text-shadow: 0 3px 0 rgba(55,28,13,.7),0 5px 15px rgba(0,0,0,.95),0 0 24px rgba(238,190,105,.34);
+  filter: drop-shadow(0 1px 1px rgba(255,238,190,.32));
 }
 #loading-screen .loading-progress {
   position: absolute;
@@ -185,9 +182,6 @@
 @media (max-height:520px) and (orientation: landscape) {
   #loading-screen .loading-brand {
     top: 12%;
-  }
-  #loading-screen .loading-kicker {
-    font-size: 9px;
   }
   #loading-screen .loading-title {
     font-size: clamp(25px,4vw,38px);
