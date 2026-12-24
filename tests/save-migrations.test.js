@@ -27,7 +27,21 @@ test('migração é idempotente e preserva IDs já existentes', () => {
   assert.equal(second.changed, false);
   assert.deepEqual(second.data, first.data);
   assert.equal(second.data.waifus[0].instanceId, 'owned-1');
-  assert.deepEqual(second.data.activeWaifuSkinIds, ['skin-b']);
+  assert.equal(second.data.activeWaifuSkinIds, undefined);
+  assert.equal(second.data.selectedSkinId, 'skin_01');
+});
+
+test('migração remove transformação antiga e mantém Skin 2 selecionada', () => {
+  const result = migrateSaveData({ schemaVersion: 6, activeWaifuSkinIds: ['slime-skin-transformation'] });
+  assert.equal(result.data.schemaVersion, 7);
+  assert.equal('activeWaifuSkinIds' in result.data, false);
+  assert.equal(result.data.selectedSkinId, 'skin_2');
+});
+
+test('migração sem transformação antiga seleciona Skin 1', () => {
+  const result = migrateSaveData({ schemaVersion: 6, activeWaifuSkinIds: [] });
+  assert.equal(result.data.selectedSkinId, 'skin_01');
+  assert.equal('activeWaifuSkinIds' in result.data, false);
 });
 
 test('save já no schema atual não sofre alterações', () => {

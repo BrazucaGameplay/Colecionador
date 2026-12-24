@@ -1,7 +1,7 @@
 import EffectRegistry from '../../systems/abilities/EffectRegistry.js';
 import { buildActiveAbilityDescription } from './DescriptionBuilder.js';
 
-/** Catálogo único de cartas. Cada carta concede no máximo uma habilidade automática, cinco passivas e uma skin. */
+/** Catálogo único de cartas. Cada carta concede no máximo uma habilidade automática e cinco passivas. */
 function createActiveAbility(definition) {
   return Object.freeze({ ...definition, description: buildActiveAbilityDescription(definition) });
 }
@@ -112,7 +112,6 @@ export const WAIFU_CATALOG = Object.freeze([
       Object.freeze({ id: 'slime-vitality', name: 'Vitalidade Gelatinosa', effect: Object.freeze({ stat: 'maxHealth', mode: 'flat', value: 250 }) }),
       Object.freeze({ id: 'slime-natural-defense', name: 'Defesa Natural', effect: Object.freeze({ stat: 'defense', mode: 'flat', value: 5 }) })
     ]),
-    skin: Object.freeze({ id: 'slime-skin-transformation', name: 'Transformação Slime', skinId: 'skin_2' })
   }),
   Object.freeze({
     id: 'globina', name: 'Globina', displaySpeciesName: 'Globina', rarity: 'Comum',
@@ -378,7 +377,6 @@ export function validateWaifuDefinition(definition) {
     }
     ids.add(passive.id);
   }
-  if (definition.skin && (!definition.skin.id || !definition.skin.skinId)) return false;
   return true;
 }
 export function getWaifuDefinition(id) { return WAIFU_CATALOG.find(entry => entry.id === id) || null; }

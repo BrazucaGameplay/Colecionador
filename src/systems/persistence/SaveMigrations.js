@@ -1,6 +1,6 @@
 import { convertLegacyExperience, convertPlayerExperienceForGrowthChange } from '../progression/ExperienceCurve.js';
 
-export const CURRENT_SAVE_SCHEMA_VERSION = 6;
+export const CURRENT_SAVE_SCHEMA_VERSION = 7;
 
 const migrations = {
   0(data) {
@@ -48,6 +48,13 @@ const migrations = {
       player.experience = convertPlayerExperienceForGrowthChange(player.experience, level, 1.03, 1.04);
     }
     data.schemaVersion = 6;
+    return { data, changed: true };
+  },
+  6(data) {
+    const hadActiveSkin = Array.isArray(data.activeWaifuSkinIds) && data.activeWaifuSkinIds.includes('slime-skin-transformation');
+    delete data.activeWaifuSkinIds;
+    data.selectedSkinId = hadActiveSkin ? 'skin_2' : (data.selectedSkinId || 'skin_01');
+    data.schemaVersion = 7;
     return { data, changed: true };
   }
 };

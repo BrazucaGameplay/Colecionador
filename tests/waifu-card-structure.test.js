@@ -16,7 +16,7 @@ test('todas as cartas do catálogo cumprem o contrato de passivas de atributo ou
   for (const definition of WAIFU_CATALOG) assert.equal(validateWaifuDefinition(definition), true, definition.id);
 });
 
-test('Slime segue o contrato de uma habilidade, até cinco passivas e uma skin', () => {
+test('Slime segue o contrato de uma habilidade e até cinco passivas', () => {
   const slime = WAIFU_CATALOG.find(item => item.id === 'slime-maiden');
   assert.equal(validateWaifuDefinition(slime), true);
   assert.equal(slime.passiveAbilities.length, 2);
@@ -27,7 +27,6 @@ test('Slime segue o contrato de uma habilidade, até cinco passivas e uma skin',
   assert.equal(slime.activeAbility.intimacyDamagePerLevel, 1);
   assert.equal(slime.passiveAbilities[0].effect.intimacyPerLevel, 5);
   assert.equal(slime.passiveAbilities[1].effect.intimacyPerLevel, 0.5);
-  assert.equal(slime.skin.id, 'slime-skin-transformation');
   const six = Array.from({length:6},(_,i)=>({id:String(i),name:'P',effect:{stat:'attack',mode:'flat',value:1}}));
   assert.equal(validateWaifuDefinition({id:'invalid',passiveAbilities:six}), false);
   assert.equal(validateWaifuDefinition({id:'invalid',passiveAbilities:[{id:'x',name:'P',effect:{stat:'unknown',mode:'flat',value:1}}]}), false);

@@ -234,7 +234,7 @@ async function handleRequest(request, env) {
     const expectedRevision = payload?.expectedRevision;
     if (!Number.isInteger(expectedRevision) || expectedRevision < 0 ||
         !incoming || typeof incoming !== "object" || Array.isArray(incoming) ||
-        incoming.schemaVersion !== 6 || !Number.isFinite(incoming.at)) {
+        incoming.schemaVersion !== 7 || !Number.isFinite(incoming.at)) {
       return json({ ok: false, code: "INVALID_SAVE", error: "A estrutura ou a versão do save é inválida." }, 400);
     }
     const current = await loadAccount(env, user);

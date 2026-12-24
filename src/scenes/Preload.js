@@ -1,7 +1,6 @@
 import * as Phaser from 'phaser';
 import { queuePlayerSpriteAssets, registerPlayerSpriteAnimations } from '../rendering/characters/CharacterSpriteRenderer.js';
 import { preloadHtmlUiAssets } from '../core/lifecycle/HtmlUiAssetPreloader.js';
-import { getWaifuDefinition } from '../data/waifus/catalog.js';
 import { DEFAULT_CHARACTER_SKIN } from '../data/characters/CharacterSkinCatalog.js';
 import { BOSS_DEFINITIONS } from '../data/bosses/index.js';
 
@@ -13,15 +12,8 @@ const WORLD_ASSETS=[
 function notifyLoading(progress,message){window.dispatchEvent(new CustomEvent('colecionador:loading-progress',{detail:{progress,message}}));}
 function getSavedSkinId(){
  const saved=globalThis.colecionadorCloudAccount?.state||{};
- const owned=new Map((saved.waifus||[]).map(card=>[card.instanceId,card]));
- const equipped=new Set(saved.equippedWaifuIds||[]);
- for(const activeId of saved.activeWaifuSkinIds||[]){
-  for(const instanceId of equipped){
-   const skin=getWaifuDefinition(owned.get(instanceId)?.waifuId)?.skin;
-   if(skin?.id===activeId&&skin.skinId)return skin.skinId;
-  }
- }
- return DEFAULT_CHARACTER_SKIN;
+ const owned=Array.isArray(saved.skinCards)?saved.skinCards:[DEFAULT_CHARACTER_SKIN];
+ return owned.includes(saved.selectedSkinId)?saved.selectedSkinId:DEFAULT_CHARACTER_SKIN;
 }
 export default class Preload extends Phaser.Scene{
  constructor(){super('Preload');this.assetLoadFailures=[];this.handleAssetLoadError=file=>{this.assetLoadFailures.push(file);console.error('Falha ao carregar asset obrigatório:',file.key,file.src);};}

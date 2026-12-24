@@ -31,17 +31,15 @@ export default class WardrobePanel {
     const selected = manager.getSelectedDefinition();
     this.previewImage.src = selected?.portrait ? asset(selected.portrait) : '';
     this.previewName.textContent = selected?.name || 'Skin Original';
-    const transformed = (this.game?.waifuAbilities?.getActiveSkinIds?.() || []).length > 0;
-    this.notice.textContent = transformed
-      ? 'Desative a transformação ativa para trocar a skin.'
-      : 'Selecione uma aparência.';
+    const ownedSkinIds = new Set(this.game?.saveManager?.data?.skinCards || ['skin_01']);
+    this.notice.textContent = 'Cartas: ' + ownedSkinIds.size + ' / ' + manager.getCatalog().length;
     this.gallery.replaceChildren();
     for (const skin of manager.getCatalog()) {
-      if (skin.status !== 'ready') continue;
+      if (skin.status !== 'ready' || !ownedSkinIds.has(skin.id)) continue;
       const equipped = skin.id === manager.getSelectedSkin();
       const button = element('button', 'html-game-ui__wardrobe-option' + (equipped ? ' is-equipped' : ''));
       button.type = 'button';
-      button.disabled = this.busy || transformed || equipped;
+      button.disabled = this.busy || equipped;
       button.setAttribute('aria-pressed', String(equipped));
       button.setAttribute('aria-label', skin.name + (equipped ? ', equipada' : ', equipar'));
       const image = element('img', 'html-game-ui__wardrobe-option-image');
@@ -58,10 +56,6 @@ export default class WardrobePanel {
 
   async equip(skinId) {
     if (this.busy || !this.manager) return;
-    if ((this.game?.waifuAbilities?.getActiveSkinIds?.() || []).length > 0) {
-      this.refresh();
-      return;
-    }
     this.busy = true;
     this.refresh();
     try {
@@ -72,6 +66,8 @@ export default class WardrobePanel {
         throw new Error('Não foi possível equipar esta skin.');
       }
       this.game.registry?.set('initialCharacterSkinId', skinId);
+      this.game.writeProgress?.({ selectedSkinId: skinId });
+      this.game.uiScene?.htmlUI?.refresh?.();
     } catch (error) {
       this.notice.textContent = error?.message || 'Falha ao trocar a skin.';
     } finally {

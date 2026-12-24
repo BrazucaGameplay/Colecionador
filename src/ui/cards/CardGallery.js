@@ -489,11 +489,6 @@ export default class CardGallery {
         }
         back.append(passives);
       }
-      if (entry.skin) {
-        const skin = node('div', 'html-game-ui__card-back-item');
-        skin.append(node('strong', '', 'SKIN: ' + entry.skin.name));
-        back.append(skin);
-      }
       if (entry.quantity > 1) back.append(node('span', 'html-game-ui__card-back-quantity', 'Quantidade na coleção: ' + entry.quantity));
     } else {
       if (entry.category === 'monster') {

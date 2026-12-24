@@ -2,6 +2,7 @@ import { getItemDefinition, getItemEffects, isUsableItem } from "../../../src/da
 import { MONSTER_DROP_TABLES } from "../../../src/data/monsters/drop-tables.js";
 import { MONSTER_GOLD_REWARDS, BOSS_GOLD_REWARDS } from "../../../src/data/economy/gold-rewards.js";
 import { getWaifuDefinition } from "../../../src/data/waifus/catalog.js";
+import { CHARACTER_SKINS, DEFAULT_CHARACTER_SKIN } from "../../../src/data/characters/CharacterSkinCatalog.js";
 import { getDemonAltarReward } from "../../../src/data/economy/demon-altar.js";
 import { getWaifuExchange } from "../../../src/data/economy/waifu-exchanges.js";
 import { rollMonsterDrops } from "../../../src/systems/monsters/MonsterDropResolver.js";
@@ -15,12 +16,13 @@ const DEFAULT_PROTECTED_STATE = Object.freeze({
   waifus: [],
   waifuIntimacy: {},
   waifuHouseSlots: Array(12).fill(null),
+  skinCards: [DEFAULT_CHARACTER_SKIN],
   guaranteedCardQualityUntil: 0,
   lastProgressionCommandId: null
 });
 const CLIENT_FIELDS = new Set([
   "score", "player", "equippedWaifuIds", "quickPotionSlots",
-  "quickPotionAutoEnabled", "activeConsumableEffects", "activeWaifuSkinIds",
+  "quickPotionAutoEnabled", "activeConsumableEffects", "selectedSkinId",
   "currentIslandId", "islandPositions", "islandCoordinateVersions"
 ]);
 
@@ -113,12 +115,20 @@ function applyDrops(state, drops, sourceType, sourceId, now) {
       });
       const acquired = addCard(state, card, now);
       granted.push({ kind: "waifu-card", instanceId: acquired.instanceId, waifuId: acquired.waifuId, quality: acquired.quality });
+    } else if (drop.kind === "skin-card") {
+      const skin = CHARACTER_SKINS[drop.skinId];
+      if (!skin?.selectable || skin.status !== "ready") fail("INVALID_SKIN_CARD", "A carta de skin não existe no catálogo.");
+      const alreadyOwned = state.skinCards.includes(drop.skinId);
+      if (!alreadyOwned) state.skinCards.push(drop.skinId);
+      granted.push({ kind: "skin-card", skinId: drop.skinId, added: !alreadyOwned });
     }
   }
   return granted;
 }
 export function initializeProtectedState(source = {}) {
   const state = source && typeof source === "object" && !Array.isArray(source) ? source : {};
+  const legacySkinUnlocked = Array.isArray(state.activeWaifuSkinIds) &&
+    state.activeWaifuSkinIds.includes("slime-skin-transformation");
   if (state.progressionAuthorityVersion !== AUTHORITY_VERSION) {
     for (const [key, value] of Object.entries(DEFAULT_PROTECTED_STATE)) state[key] = jsonClone(value);
     state.progressionAuthorityVersion = AUTHORITY_VERSION;
@@ -127,6 +137,15 @@ export function initializeProtectedState(source = {}) {
       if (state[key] === undefined) state[key] = jsonClone(value);
     }
   }
+  state.skinCards = Array.isArray(state.skinCards)
+    ? [...new Set(state.skinCards.filter(id => CHARACTER_SKINS[id]?.selectable && CHARACTER_SKINS[id]?.status === "ready"))]
+    : [DEFAULT_CHARACTER_SKIN];
+  if (!state.skinCards.includes(DEFAULT_CHARACTER_SKIN)) state.skinCards.unshift(DEFAULT_CHARACTER_SKIN);
+  if (legacySkinUnlocked && !state.skinCards.includes("skin_2")) state.skinCards.push("skin_2");
+  if (!state.selectedSkinId || !state.skinCards.includes(state.selectedSkinId)) {
+    state.selectedSkinId = legacySkinUnlocked ? "skin_2" : DEFAULT_CHARACTER_SKIN;
+  }
+  delete state.activeWaifuSkinIds;
   return state;
 }
 export function mergeClientState(current, incoming, now = Date.now()) {
@@ -134,7 +153,7 @@ export function mergeClientState(current, incoming, now = Date.now()) {
   for (const key of CLIENT_FIELDS) {
     if (Object.prototype.hasOwnProperty.call(incoming, key)) next[key] = incoming[key];
   }
-  next.schemaVersion = 6;
+  next.schemaVersion = 7;
   next.at = now;
 
   const owned = new Map((Array.isArray(next.waifus) ? next.waifus : []).map(card => [card.instanceId, card]));
@@ -157,9 +176,9 @@ export function mergeClientState(current, incoming, now = Date.now()) {
   next.quickPotionAutoEnabled = Array.from({ length: 2 }, (_, index) =>
     Array.isArray(next.quickPotionAutoEnabled) ? next.quickPotionAutoEnabled[index] !== false : true
   );
-  next.activeWaifuSkinIds = Array.isArray(next.activeWaifuSkinIds)
-    ? [...new Set(next.activeWaifuSkinIds.filter(id => typeof id === "string").slice(0, 3))]
-    : [];
+  next.selectedSkinId = next.skinCards.includes(next.selectedSkinId)
+    ? next.selectedSkinId
+    : DEFAULT_CHARACTER_SKIN;
   return next;
 }
 

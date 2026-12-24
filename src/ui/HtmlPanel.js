@@ -955,7 +955,6 @@ export default class HtmlPanel {
       return;
     }
     this.waifuEquipSignature = signature;
-    this.waifuSkinButtons = [];
     this.waifuEquipDetails.hidden = false;
     this.waifuEquipDetails.replaceChildren();
     this.waifuEquipSlots.hidden = false;
@@ -986,22 +985,6 @@ export default class HtmlPanel {
         slot.append(frame);
         slot.append(imageButton('REMOVER', UI.button200, () => this.unequipWaifu(index), 'html-game-ui__waifu-equip-equip'));
         slot.append(imageButton('DETALHES', UI.button200, () => this.openWaifuCardDetails(card), 'html-game-ui__waifu-equip-equip html-game-ui__waifu-equip-details-button'));
-        for (const skin of (definition?.skin ? [definition.skin] : [])) {
-          const skinSystem = this.game?.waifuAbilities;
-          const active = skinSystem?.isSkinActive?.(skin.id) || false;
-          const skinButton = imageButton(
-            active ? 'LIGADO' : 'DESLIGADO',
-            UI.button300,
-            () => this.toggleWaifuSkin(skin.id),
-            'html-game-ui__waifu-skin-toggle'
-          );
-          skinButton.skinId = skin.id;
-          this.waifuSkinButtons.push(skinButton);
-          skinButton.setAttribute('aria-pressed', String(active));
-          skinButton.disabled = !(skinSystem?.canToggleSkin?.(skin.id) ??
-            (skinSystem?.canActivateSkin?.(skin.id) === true && this.game?.player?.alive !== false));
-          slot.append(skinButton);
-        }
       } else {
         slot.append(element('span', 'html-game-ui__waifu-equip-slot-label', 'CARTA ' + (index + 1)));
         slot.append(imageButton('EQUIPAR', UI.button200, () => this.owner.openPanel('waifus', { waifuSlot: index }), 'html-game-ui__waifu-equip-equip'));
@@ -1211,37 +1194,11 @@ export default class HtmlPanel {
       role: definition.role,
       activeAbility: definition.activeAbility,
       passiveAbilities: definition.passiveAbilities || [],
-      skin: definition.skin,
       quality: sourceCard.quality || card.quality || 'D',
       intimacyLevel: intimacy?.level || card.intimacyLevel || 1
     };
     this.owner.openPanel('waifu-card-details', { waifuCard: entry });
     return true;
-  }
-
-  refreshWaifuSkinButtons() {
-    const skinSystem = this.game?.waifuAbilities;
-    for (const button of this.waifuSkinButtons || []) {
-      const skinId = button.skinId;
-      const active = skinSystem?.isSkinActive?.(skinId) === true;
-      const definition = WAIFU_CATALOG.find(item => item.skin?.id === skinId);
-      const skin = definition?.skin;
-      if (!skin) continue;
-      const caption = active ? 'LIGADO' : 'DESLIGADO';
-      const ariaLabel = skin.name + ': ' + (active ? 'Ligado' : 'Desligado');
-      const pressed = String(active);
-      const disabled = !(skinSystem?.canToggleSkin?.(skinId) ??
-        (skinSystem?.canActivateSkin?.(skinId) === true && this.game?.player?.alive !== false));
-      const labelNode = button.querySelector('span');
-      if (labelNode.textContent !== caption) labelNode.textContent = caption;
-      if (button.getAttribute('aria-label') !== ariaLabel) button.setAttribute('aria-label', ariaLabel);
-      if (button.getAttribute('aria-pressed') !== pressed) button.setAttribute('aria-pressed', pressed);
-      if (button.disabled !== disabled) button.disabled = disabled;
-    }
-  }
-
-  toggleWaifuSkin(abilityId) {
-    return this.owner.toggleWaifuSkin(abilityId);
   }
 
   buildWaifuSelection() {

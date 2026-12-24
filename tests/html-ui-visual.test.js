@@ -8,8 +8,6 @@ import { getPanelDefinition } from '../src/ui/core/PanelRegistry.js';
 
 import { installFakeDom, findByClass, findAllByClass } from './helpers/fake-dom.js';
 import WaifuEquipmentManager from '../src/systems/waifus/WaifuEquipmentManager.js';
-import WaifuAbilitySystem from '../src/systems/waifus/WaifuAbilitySystem.js';
-import SkinManager from '../src/rendering/characters/SkinManager.js';
 
 test('HUD mostra três habilidades equipadas e autoataque apenas como indicador', () => {
   const dom = installFakeDom();
@@ -99,10 +97,6 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
       isEligible: instanceId => instanceId === ownedCard.instanceId,
       onChange: () => game?.persistProgress()
     });
-    const renderer = {
-      selectedSkin: 'skin_01',
-      setSkin(skinId) { this.selectedSkin = skinId; return { changed: true, skinId }; }
-    };
     let intimacyProgress = { level: 16, experience: 25, experienceToNextLevel: 100, interactions: 150 };
     game = {
       player,
@@ -112,16 +106,6 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
       waifuHouse: { getSlots: () => [{ slotId: 0, instanceId: ownedCard.instanceId, card: ownedCard }] },
       waifuIntimacy: { getProgress: instanceId => instanceId === ownedCard.instanceId ? { ...intimacyProgress } : null }
     };
-    game.skinManager = new SkinManager({
-      assetValidator: () => true,
-      onChange: ({ selectedSkin }) => renderer.setSkin(selectedSkin)
-    });
-    game.waifuAbilities = new WaifuAbilitySystem({
-      equipment,
-      canToggle: () => player.alive,
-      onSkinChange: ({ skinId }) => game.skinManager.selectSkin(skinId),
-      onStateChange: () => game.persistProgress()
-    });
     const scene = {
       scale: { width: 960, height: 540 },
       scene: { get: name => name === 'Game' ? game : null }
@@ -216,31 +200,9 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
     assert.equal(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-card-frame'), null);
     assert.equal(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-equip-ability-descriptions'), null,
       'as habilidades detalhadas são exibidas no painel próprio da Casa, não dentro da carta equipada');
-    const skinToggle = findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-skin-toggle');
-    assert.ok(skinToggle, 'a Donzela Slime equipada expõe a habilidade de Skin 02');
-    assert.equal(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-skin-ability-name'), null);
-    assert.equal(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-skin-ability-description'), null);
-    assert.equal(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-skin-ability-bonus'), null);
-    assert.equal(skinToggle.children[skinToggle.children.length - 1].textContent, 'DESLIGADO');
-    assert.equal(skinToggle.getAttribute('aria-label'), 'Transformação Slime: Desligado');
-    const originalButton = skinToggle;
-    for (let i = 0; i < 5; i++) ui.refresh();
-    assert.equal(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-skin-toggle'), originalButton,
-      'atualizações periódicas preservam o mesmo botão e seu listener');
-    originalButton.click();
-    assert.equal(game.skinManager.getSelectedSkin(), 'skin_2', 'toque no botão do painel ativa a Skin 2');
-    assert.equal(saves, 3, 'equipamento e ativação persistem uma vez cada');
-    assert.equal(originalButton.getAttribute('aria-pressed'), 'true');
-    assert.equal(originalButton.children[originalButton.children.length - 1].textContent, 'LIGADO');
-    assert.equal(originalButton.getAttribute('aria-label'), 'Transformação Slime: Ligado');
-    for (let i = 0; i < 5; i++) ui.refresh();
-    assert.equal(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-skin-toggle'), originalButton,
-      'o botão permanece montado após a ativação');
-    originalButton.click();
-    assert.equal(game.skinManager.getSelectedSkin(), 'skin_01', 'o mesmo botão do painel desativa e restaura a Skin 1');
-    assert.equal(originalButton.getAttribute('aria-pressed'), 'false');
-    assert.equal(originalButton.children[originalButton.children.length - 1].textContent, 'DESLIGADO');
-    assert.equal(originalButton.getAttribute('aria-label'), 'Transformação Slime: Desligado');
+    assert.equal(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-skin-toggle'), null,
+      'skins não são concedidas nem ativadas pelas cartas de waifu');
+    assert.equal(saves, 2, 'o equipamento da waifu é persistido uma vez');
     assert.equal(findByClass(ui.root, 'html-game-ui__hud-ability'), null, 'não existe botão de transformação na HUD');
     const returnedProfile = ui.activePanel;
     assert.equal(findByClass(returnedProfile.node, 'html-game-ui__panel-back'), null, 'o Perfil não possui botão Voltar');
@@ -385,7 +347,6 @@ test('layout do equipamento usa frame 2:3 independente dos botões e das ações
   const frame = css.match(/\.html-game-ui__waifu-equip-card-frame\s*\{([^}]*)\}/s)?.[1] || '';
   const image = css.match(/\.html-game-ui__waifu-equip-card-frame \.html-game-ui__waifu-equip-card-image\s*\{([^}]*)\}/s)?.[1] || '';
   const action = css.match(/\.html-game-ui__waifu-equip-slot > \.html-game-ui__waifu-equip-equip\s*\{([^}]*)\}/s)?.[1] || '';
-  const skin = css.match(/\.html-game-ui__waifu-skin-toggle\s*\{([^}]*)\}/s)?.[1] || '';
   assert.match(grid, /grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/);
   assert.match(slot, /display:\s*flex/);
   assert.match(slot, /flex-direction:\s*column/);
@@ -400,11 +361,9 @@ test('layout do equipamento usa frame 2:3 independente dos botões e das ações
   assert.match(image, /object-fit:\s*cover/);
   assert.match(frame, /overflow:\s*hidden/);
   assert.match(action, /position:\s*relative/);
-  assert.match(skin, /position:\s*relative/);
-  assert.match(skin, /flex:\s*0 0 auto/);
 });
 
-test('carta equipada mantém a hierarquia frame > imagem/remover e Skin 2 abaixo do frame', () => {
+test('carta equipada mantém somente as ações de remover e detalhes', () => {
   const dom = installFakeDom();
   try {
     const game = {
@@ -412,11 +371,7 @@ test('carta equipada mantém a hierarquia frame > imagem/remover e Skin 2 abaixo
       waifuEquipment: new WaifuEquipmentManager({
         collection: [{ instanceId: 'slime-structure', waifuId: 'slime-maiden', name: 'Donzela Slime', quality: 'D' }],
         equippedIds: ['slime-structure']
-      }),
-      skinManager: {
-        getSelectedSkin: () => 'skin_01',
-        isSelectable: id => id === 'skin_2'
-      }
+      })
     };
     const scene = { scale: { width: 960, height: 540 }, scene: { get: name => name === 'Game' ? game : null } };
     const ui = new HtmlGameUI(scene);
@@ -429,16 +384,10 @@ test('carta equipada mantém a hierarquia frame > imagem/remover e Skin 2 abaixo
     const remove = findByClass(slot, 'html-game-ui__waifu-equip-equip');
     assert.ok(remove, 'REMOVER continua disponível');
     assert.equal(remove.parentNode, slot, 'REMOVER fica fora da moldura');
-    const skin = findByClass(slot, 'html-game-ui__waifu-skin-toggle');
-    assert.ok(skin);
+    assert.equal(findByClass(slot, 'html-game-ui__waifu-skin-toggle'), null);
     assert.equal(frame.parentNode, slot);
-    assert.equal(skin.parentNode, slot);
-    assert.ok(Array.from(slot.children).indexOf(frame) < Array.from(slot.children).indexOf(skin), 'a transformação aparece abaixo da carta equipada');
-    assert.equal(findByClass(ui.root, 'html-game-ui__hud-ability'), null, 'a HUD não contém atalho de transformação');
     ui.destroy();
-  } finally {
-    dom.restore();
-  }
+  } finally { dom.restore(); }
 });
 
 test('detalhes das waifus são abertos por botão e usam a largura completa do perfil', () => {
@@ -459,7 +408,6 @@ test('botão DETALHES abre as habilidades da waifu em área ampla e permite volt
     const game = {
       waifuCollection: [card],
       waifuEquipment: new WaifuEquipmentManager({ collection: [card], equippedIds: [card.instanceId] }),
-      skinManager: { getSelectedSkin: () => 'skin_01', isSelectable: id => id === 'skin_2' }
     };
     const scene = { scale: { width: 390, height: 844 }, scene: { get: name => name === 'Game' ? game : null } };
     const ui = new HtmlGameUI(scene);

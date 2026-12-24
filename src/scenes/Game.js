@@ -15,7 +15,6 @@ import CameraController from '../systems/camera/CameraController.js';
 import SaveManager from '../systems/persistence/SaveManager.js';
 import GameSystemsBootstrap from '../core/lifecycle/GameSystemsBootstrap.js';
 import WaifuEquipmentManager from '../systems/waifus/WaifuEquipmentManager.js';
-import WaifuAbilitySystem from '../systems/waifus/WaifuAbilitySystem.js';
 import WaifuHouseManager from '../systems/waifus/WaifuHouseManager.js';
 import WaifuIntimacyManager from '../systems/waifus/WaifuIntimacyManager.js';
 import WaifuCollectionStore from '../systems/waifus/WaifuCollectionStore.js';
@@ -155,13 +154,8 @@ export default class Game extends Phaser.Scene {
       equippedIds: this.savedProgress.equippedWaifuIds,
       isEligible: instanceId => this.waifuHouse?.getSlots().some(slot => slot.instanceId === instanceId) === true,
       onChange: () => {
-        // Reconcile the skill against the new equipment before persisting either state.
-        // If reconciliation changes the skill, onStateChange performs the single save.
-        const reconciliation = this.waifuAbilities?.reconcileEquipment();
         this.abilityRuntime?.reconcileEquipment();
-        // O equipamento já foi alterado pelo manager. Mesmo se a aparência
-        // não sincronizar, persista os IDs equipados; o retry corrigirá a skin depois.
-        if (reconciliation?.synchronized === false || !reconciliation?.changed) this.persistProgress();
+        this.persistProgress();
       }
     });
 
@@ -220,7 +214,7 @@ export default class Game extends Phaser.Scene {
     this._initializationStage = 'inicialização dos efeitos consumíveis';
     this.consumableEffects = new ConsumableEffectManager({ player: this.player, activeEffects: this.savedProgress.activeConsumableEffects, onChange: () => this.persistProgress() });
     this._initializationStage = 'criação do renderer do personagem';
-    const initialCharacterSkinId = this.registry.get('initialCharacterSkinId') || 'skin_01';
+    const initialCharacterSkinId = this.registry.get('initialCharacterSkinId') || this.savedProgress.selectedSkinId || 'skin_01';
     this.characterRenderer = new CharacterSpriteRenderer(this, {
       x: playerSpawn.x,
       y: playerSpawn.y,
@@ -236,24 +230,10 @@ export default class Game extends Phaser.Scene {
       onChange: ({ selectedSkin }) => {
         const result = this.characterRenderer?.setSkin(selectedSkin);
         if (!result?.changed) return result || { changed: false, reason: 'renderer-unavailable' };
-        // UI refresh belongs to WaifuAbilitySystem.onStateChange, after the
-        // ability state has committed; do not expose an intermediate state.
+        this.uiScene?.htmlUI?.refresh?.();
         return result;
       }
     });
-    this._initializationStage = 'configuração das habilidades das waifus';
-    this.waifuAbilities = new WaifuAbilitySystem({
-      equipment: this.waifuEquipment,
-      activeSkinIds: this.savedProgress.activeWaifuSkinIds,
-      onSkinChange: ({ skinId }) => this.skinManager.selectSkin(skinId),
-      canToggle: () => this.player?.alive === true,
-      onStateChange: () => {
-        this.persistProgress();
-      }
-    });
-    this._initializationStage = 'restauração das skins equipadas';
-    this.waifuAbilities.restoreSkins();
-
     this._initializationStage = 'criação do gerenciador de monstros';
     this.monsterManager = new MonsterManager(this, {
       navigation: this.navigation,
@@ -761,7 +741,9 @@ export default class Game extends Phaser.Scene {
       waifus: cards,
       waifuIntimacy: { ...(state.waifuIntimacy || {}) },
       waifuHouseSlots: this.waifuHouse?.toSaveData?.() || Array(12).fill(null),
-      guaranteedCardQualityUntil: this.guaranteedCardQualityUntil
+      guaranteedCardQualityUntil: this.guaranteedCardQualityUntil,
+      skinCards: Array.isArray(state.skinCards) ? [...state.skinCards] : ['skin_01'],
+      selectedSkinId: state.selectedSkinId || 'skin_01'
     });
     if (this.waifuEquipment) {
       this.waifuEquipment.collection = this.waifuCollection;
@@ -818,7 +800,7 @@ export default class Game extends Phaser.Scene {
       quickPotionAutoEnabled: this.getQuickPotionAutoEnabled(),
       activeConsumableEffects: this.consumableEffects?.toSaveData() || [],
       guaranteedCardQualityUntil: this.guaranteedCardQualityUntil || 0,
-      activeWaifuSkinIds: this.waifuAbilities?.getActiveSkinIds() || [],
+      selectedSkinId: this.skinManager?.getSelectedSkin() || 'skin_01',
       currentIslandId: this.activeIslandId || 'island-01', islandPositions,
       islandCoordinateVersions: this.islandCoordinateVersions || {},
       ...overrides
@@ -837,7 +819,6 @@ export default class Game extends Phaser.Scene {
   update(time, delta = 16.67) {
     if (!this.initialized) return;
     this.consumableEffects?.update(Date.now());
-    this.waifuAbilities?.retryPendingAppearanceSync(time);
     const updateStartedAt = performance.now();
     if (!this.player?.alive) {
       this.beginPlayerDefeat();
@@ -980,7 +961,6 @@ export default class Game extends Phaser.Scene {
     this.camera = null;
     this.gameSystemsBootstrap?.destroy();
     this.demonAltarSystem?.destroy(); this.demonAltarSystem = null;
-    this.waifuAbilities?.destroy(); this.waifuAbilities = null;
     this.waifuEquipment?.destroy(); this.waifuEquipment = null;
     this.waifuHouse?.destroy(); this.waifuHouse = null;
     this.waifuGifts?.destroy(); this.waifuGifts = null;

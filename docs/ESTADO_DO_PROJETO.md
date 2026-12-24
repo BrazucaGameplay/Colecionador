@@ -31,7 +31,7 @@ Uma ilha jogável é montada por vez. `IslandLoader` carrega e libera assets esp
 
 ## Interface
 
-O menu principal oferece acesso ao Vestiário. O painel lista as skins prontas no catálogo, mostra o retrato da skin equipada e permite trocar a aparência pelo `SkinManager`, carregando os atlas sob demanda. A seleção manual fica bloqueada enquanto uma transformação de skin concedida por waifu estiver ativa.
+O menu principal oferece acesso ao Vestiário. O painel mostra a carta equipada e as cartas de skin pertencentes à coleção independente. A seleção é persistida em `selectedSkinId`; a propriedade única é protegida no servidor em `skinCards`. Os atlas são carregados sob demanda. Waifus não concedem nem controlam skins.
 
 ## Sistemas de jogo
 

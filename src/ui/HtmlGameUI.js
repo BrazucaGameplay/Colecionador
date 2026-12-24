@@ -327,13 +327,6 @@ export default class HtmlGameUI {
     this.potionPicker.replaceChildren();
   }
 
-  toggleWaifuSkin(abilityId) {
-    const result = this.gameScene?.waifuAbilities?.toggleSkin?.(abilityId);
-    if (!result?.changed) return false;
-    this.refresh();
-    return true;
-  }
-
   layout() {
     if (!this.root || !this.scene) return;
     const width = this.scene.scale.width;

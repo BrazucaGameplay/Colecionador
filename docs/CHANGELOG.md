@@ -1,3 +1,12 @@
+## 2.41.236 — separar cartas de skin da coleção de waifus (24/12/2026)
+
+- Removida a transformação concedida por waifu e os controles de ativação no Perfil.
+- Criada propriedade única de cartas de skin em coleção própria, protegida pelo servidor e independente do equipamento de waifus.
+- O Vestiário lista somente cartas possuídas; a seleção é salva em `selectedSkinId`.
+- Recompensas autorizadas passam a aceitar cartas de skin únicas (`skin-card`); nenhuma fonte de drop foi inventada.
+- Saves antigos preservam a Skin 2 quando a transformação estava ativa na migração.
+- Versão PATCH: 2.41.235 → 2.41.236.
+
 ## 2.41.235 — adicionar o vestiário ao menu (24/12/2026)
 
 - Adicionada a entrada Vestiário ao menu principal.

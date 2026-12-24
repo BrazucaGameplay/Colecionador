@@ -37,8 +37,7 @@ O runtime valida alvo, energia e recarga; falhas restauram a energia e não inic
 Os efeitos visuais têm um único proprietário por habilidade: efeitos temporizados/periódicos reproduzem e encerram seu próprio VFX; o runtime só cria o VFX genérico quando nenhum executor de efeito já o administra. Isso evita duplicação e efeitos órfãos ancorados em inimigos mortos.
 
 ## Skin
-`skin` é um vínculo de aparência separado da habilidade de combate. O sistema valida que a carta que concede a skin continua equipada, aplica via `SkinManager` e só confirma/persiste a alternância depois do sucesso do renderer. Ao desequipar a carta, a aparência padrão é restaurada. O estado é salvo exclusivamente em `activeWaifuSkinIds`.
-A Donzela Slime mantém Skin 2 no campo `skin`, com ID `slime-skin-transformation`. Gosma Azul permanece independente. Suas passivas atuais são +150 de vida máxima e +15 de defesa. Azrathia concede Ruptura Sísmica e as três passivas derivadas do Sentinela Caído; o ícone WebP é validado no prebuild.
+As skins são cartas únicas de uma coleção independente das waifus. A propriedade é controlada pelo servidor em `skinCards`; a aparência equipada é persistida em `selectedSkinId` e aplicada pelo `SkinManager`. Equipar ou remover uma waifu não altera a coleção nem a skin selecionada. Recompensas autorizadas podem conceder cartas de skin pelo tipo `skin-card`, sem duplicar IDs já possuídos.
 
 ## Aplicação das passivas
 `PassiveModifierAggregator` agrega os modificadores de atributos declarados nas cartas equipadas; `AbilityRuntime` aplica o resultado por `Player.setWaifuPassiveModifiers()` e executa os efeitos condicionais. `Player.baseStats` mantém os atributos permanentes do save; `Player.stats` contém valores efetivos usados por combate, movimento e regeneração. Equipar/desequipar recalcula os modificadores sem contaminar a progressão permanente.
@@ -58,7 +57,7 @@ A Donzela Slime mantém Skin 2 no campo `skin`, com ID `slime-skin-transformatio
 - Waifus são obtidas exclusivamente por drops de monstros.
 - Cada aquisição é uma instância persistida com `instanceId`, `waifuId`, qualidade sorteada, nível, data e espécie de origem. A raridade não é um dado do runtime: já está representada na moldura incorporada à arte final da personagem.
 - Cópias são instâncias distintas; `WaifuEquipmentManager` mantém até três instâncias, valida propriedade e impede equipar a mesma espécie duas vezes.
-- Os três espaços do Perfil representam cartas; cada carta pode conceder habilidade, passivas e skin.
+- Os três espaços do Perfil representam cartas; cada carta concede habilidade e passivas. Skins pertencem a uma coleção independente.
 
 ## Qualidade individual da carta
 
@@ -81,7 +80,7 @@ Na interface, **Jaula** é o nome do painel de coleção; **Casa** é o painel s
 - `src/data/waifus/catalog.js`: contrato e dados das cartas.
 - `src/systems/waifus/WaifuEquipmentManager.js`: equipamento e persistência.
 - `src/systems/waifus/WaifuHouseManager.js`: doze posições de armazenamento e validação de instâncias.
-- `src/systems/waifus/WaifuAbilitySystem.js`: habilidades ativas manuais, agregação passiva e controle da skin.
+- `src/systems/abilities/AbilityRuntime.js`: habilidades ativas manuais e ciclo de combate; as skins são gerenciadas separadamente pelo `SkinManager`.
 - `src/entities/Player.js`: atributos-base e efetivos.
 - `src/ui/HtmlGameUI.js` e `src/ui/cards/CardGallery.js`: coleção de cartas adquiridas e detalhe frente/verso compartilhado com o Bestiário.
 - `src/scenes/Game.js`: integração, persistência e aplicação de modificadores.
@@ -104,7 +103,7 @@ Os bônus percentuais de movimento e velocidade de ataque foram recalibrados par
 
 ## Apresentação das habilidades no equipamento do Perfil
 
-Na página Perfil → Cartas Equipadas, os três espaços são posicionados na parte superior da área útil, sem o título redundante “CARTAS EQUIPADAS”. Cada carta equipada possui uma área própria logo abaixo da arte, preenchida somente com o nome e a descrição da habilidade automática e das passivas declaradas no catálogo. A descrição geral da personagem e a descrição da skin não são repetidas nesse espaço. O botão de transformação permanece abaixo da área de habilidades; as ações de equipar/remover e os efeitos de gameplay não são alterados.
+Na página Perfil → Cartas Equipadas, os três espaços são posicionados na parte superior da área útil, sem o título redundante “CARTAS EQUIPADAS”. Cada carta equipada possui uma área própria logo abaixo da arte, preenchida somente com o nome e a descrição da habilidade automática e das passivas declaradas no catálogo. A descrição geral da personagem e a descrição da skin não são repetidas nesse espaço. A área de habilidades não contém controles de skin; a troca de aparência ocorre exclusivamente no Vestiário.
 
 
 ## Intimidade por instância (estrutura 2.20.0)

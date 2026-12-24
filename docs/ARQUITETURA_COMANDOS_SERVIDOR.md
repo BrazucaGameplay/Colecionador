@@ -12,9 +12,10 @@ Campos protegidos:
 - `waifus` (propriedade, `instanceId`, espécie, qualidade, origem e aquisição);
 - `waifuIntimacy`;
 - `waifuHouseSlots` (a alocação afeta a elegibilidade para sacrifício);
+- `skinCards` (coleção única e protegida de cartas de skin);
 - `guaranteedCardQualityUntil`.
 
-`POST /v1/state` permite ao cliente alterar somente `score`, `player`, `equippedWaifuIds`, `quickPotionSlots`, `quickPotionAutoEnabled`, `activeConsumableEffects`, `activeWaifuSkinIds`, `currentIslandId`, `islandPositions` e `islandCoordinateVersions`. Referências equipadas são filtradas contra cartas confirmadas e alocadas na Casa.
+`POST /v1/state` permite ao cliente alterar somente `score`, `player`, `equippedWaifuIds`, `quickPotionSlots`, `quickPotionAutoEnabled`, `activeConsumableEffects`, `selectedSkinId`, `currentIslandId`, `islandPositions` e `islandCoordinateVersions`. A skin selecionada é validada contra `skinCards`, que permanece protegida no servidor.
 
 ## Envelope
 
@@ -60,7 +61,7 @@ Não expirar recibos automaticamente: removê-los permitiria reaplicar comandos 
 | `waifu.house.place` | `instanceId`, `slot` | propriedade, unicidade e alocação na Casa |
 | `waifu.house.remove` | `slot` | retirada da alocação confirmada |
 | `waifu.exchange` | `exchangeId` | preço, consumo de Moedas Demoníacas, aquisição e qualidade |
-| `reward.claim` | `eventId`, `sourceType`, `sourceId` | tabela de drop, rolagem, qualidade, criação da carta, itens e Gold |
+| `reward.claim` | `eventId`, `sourceType`, `sourceId` | tabela de drop, rolagem, qualidade, cartas de waifu/skin, itens e Gold |
 
 Não expor `card.acquire` como comando livre. O servidor gera `instanceId`, qualidade e `obtainedAt`; a qualidade usa os pesos dos resolvers existentes, sem aceitar sorteio do cliente. A poção de qualidade máxima e sua validade ficam no estado protegido do servidor e são consumidas na próxima aquisição elegível.
 
@@ -72,9 +73,9 @@ A implementação aceita a declaração de morte do cliente. IDs únicos e recib
 
 ## Snapshots e campos protegidos
 
-`POST /v1/state` aplica merge por allowlist. O cliente pode alterar somente `score`, `player`, `equippedWaifuIds`, `quickPotionSlots`, `quickPotionAutoEnabled`, `activeConsumableEffects`, `activeWaifuSkinIds`, `currentIslandId`, `islandPositions` e `islandCoordinateVersions`. Referências equipadas são filtradas contra cartas confirmadas e alocadas na Casa.
+`POST /v1/state` aplica merge por allowlist. O cliente pode alterar somente `score`, `player`, `equippedWaifuIds`, `quickPotionSlots`, `quickPotionAutoEnabled`, `activeConsumableEffects`, `selectedSkinId`, `currentIslandId`, `islandPositions` e `islandCoordinateVersions`. A skin selecionada é validada contra a coleção protegida `skinCards`.
 
-Inventário, Gold, coleção, intimidade, slots da Casa, garantia de qualidade e metadados de autoridade são preservados a partir do D1. A revisão continua condicional; nenhum snapshot pode substituir esses campos.
+Inventário, Gold, coleção de waifus e de skins, intimidade, slots da Casa, garantia de qualidade e metadados de autoridade são preservados a partir do D1. A revisão continua condicional; nenhum snapshot pode substituir esses campos.
 
 ## Inicialização
 

@@ -16,10 +16,10 @@ Os metadados mantêm um pivô único por atlas. Não há escala, pivô ou normal
 
 - `src/data/characters/CharacterSkinCatalog.js`: catálogo, retrato e quatro arquivos por skin.
 - `src/data/characters/CharacterAnimationCatalog.js`: comportamento dos quatro estados.
-- `SkinManager.js`: valida os assets e aplica a skin solicitada pelo sistema de habilidades; não concede nem controla a habilidade.
+- `SkinManager.js`: valida os assets e aplica a skin selecionada no Vestiário.
 - `CharacterSpriteAssetLoader.js`: carrega sob demanda somente os PNGs/JSONs da skin selecionada e registra o contrato de atlas correspondente: formato legado da Skin 01 (dimensões de quadro/atlas declaradas no JSON, atualmente quadros de 128 × 128) e formato Grab3D da Skin 02 (quadros de 384 × 384). Cria oito animações direcionais por estado.
 - `CharacterSpriteRenderer.js`: apresenta a animação atual com escala base única e pivô definido pelo atlas.
-- `Game.js`: conecta seleção, renderer e persistência.
+- `Game.js`: conecta coleção independente, seleção, renderer e persistência.
 - `HtmlGameUI.js`: exibe retratos e páginas do perfil.
 
 ## Estrutura de assets
@@ -44,7 +44,7 @@ Os nomes dos atlas são definidos no catálogo e correspondem aos arquivos prese
 
 ## Seleção e persistência
 
-A skin só pode ser selecionada quando o catálogo a marca como pronta, os quatro estados estão definidos e o runtime confirma que os assets foram carregados. A troca é recusada durante ação protegida. O ID selecionado é salvo no registro existente; saves antigos sem `selectedSkin` usam Skin 01.
+A skin só pode ser selecionada quando a carta pertence à coleção independente, o catálogo a marca como pronta, os quatro estados estão definidos e o runtime confirma que os assets foram carregados. `skinCards` guarda IDs únicos de propriedade no estado protegido do servidor; `selectedSkinId` guarda a carta equipada. Saves antigos são migrados sem perder a Skin 2 quando a transformação antiga estava ativa.
 
 ## Estado atual
 
@@ -73,18 +73,11 @@ A skin só pode ser selecionada quando o catálogo a marca como pronta, os quatr
 **Regra para futuras alterações:** não reintroduzir normalização por quadro, exceções por frame ou compensações de escala sem um defeito reproduzível que exija isso. Primeiro verificar o atlas e seu JSON, corrigir o mapeamento/seleção do frame e fazer o menor ajuste de escala necessário. Qualquer nova calibração deve ser validada no Android antes de ser considerada concluída.
 
 
-## Integração da Skin 2 como habilidade de forma da Donzela Slime
+## Coleção independente de cartas de skin
 
-- O catálogo `src/data/waifus/catalog.js` declara a Skin 2 no campo exclusivo `skin` da Donzela Slime, com ID `slime-skin-transformation` e `skinId: 'skin_2'`. Skin não ocupa o slot da habilidade ativa nem das passivas.
-- `DEFAULT_CHARACTER_SKIN`, em `src/data/characters/CharacterSkinCatalog.js`, é a única fonte da aparência básica. `CharacterSpriteRenderer`, `SkinManager` e `WaifuAbilitySystem` usam essa constante.
-- `WaifuAbilitySystem.getDesiredSkin()` deriva a aparência das skins ativas que continuam concedidas por cartas equipadas. `toggleSkin`, `reconcileEquipment` e `restoreSkins` passam pelo mesmo ponto de aplicação: `syncAppearance()`.
-- A transição é confirmada em duas fases: o sistema calcula a aparência pretendida, solicita a aplicação ao `SkinManager`/renderer e só então confirma o conjunto de skins e notifica a persistência. Recusa ou exceção não altera o estado confirmado.
-- Se um atlas ainda não estiver disponível durante a restauração, os IDs salvos permanecem em memória e não são sobrescritos. O sistema mantém uma sincronização pendente e tenta novamente após o carregamento; a carta ausente do equipamento só é removida do estado persistido depois que a Skin 1 for aplicada.
-- O botão é bloqueado quando o protagonista está morto. O renderer preserva a ação lógica ativa, inclusive `dying`, ao trocar o atlas; o bloqueio impede que o jogador inicie uma transformação durante a morte.
-- O único controle de ativação fica abaixo da carta que concede a habilidade de forma em Perfil → Cartas Equipadas e usa o nome declarado em `ability.name`. Não existe atalho de transformação na HUD.
-- Não há cooldown para a transformação: ela permanece ativa até o jogador desativá-la manualmente ou a carta deixar de estar equipada.
-- A habilidade automática Gosma Azul permanece independente, com projétil, dano e cooldown próprios. A UI não seleciona skins diretamente.
-
-## Correção de troca durante ações contínuas — 2.13.57
-
-A troca de skin não fica mais enfileirada enquanto o protagonista executa uma ação. Isso era incorreto para animações em loop, como Combate: sem evento de conclusão, a skin pendente podia permanecer indefinidamente. O renderer agora troca o atlas e reinicia a mesma ação na skin de destino, preservando o estado lógico da ação e seu token. Ao alternar manualmente, o retorno à Skin 1 não depende de interromper ou terminar o combate.
+- `CharacterSkinCatalog.js` define as cartas disponíveis e seus retratos.
+- `skinCards` é a coleção única, protegida pelo Worker e separada de `waifus`.
+- `selectedSkinId` identifica a carta equipada; trocar ou remover uma waifu não altera essa seleção.
+- O Worker aceita o tipo de recompensa `skin-card` e concede cada `skinId` uma única vez.
+- A Skin 01 é a carta inicial. A Skin 2 é preservada na migração de contas que tinham a transformação antiga ativa.
+- Não foi associado um drop específico à Skin 2; a fonte de aquisição deverá ser definida em uma tabela de recompensas autorizada.

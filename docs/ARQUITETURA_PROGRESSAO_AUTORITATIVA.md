@@ -25,6 +25,7 @@ Não criar Durable Object por jogador, tick remoto ou WebSocket para os comandos
 - coleção `waifus`, incluindo propriedade, `instanceId`, espécie, qualidade, origem e data de aquisição;
 - intimidade por instância, persistida em `waifuIntimacy`;
 - `waifuHouseSlots`, porque a alocação na Casa interfere na elegibilidade para sacrifício;
+- coleção única e protegida de cartas de skin (`skinCards`);
 - estado da garantia de qualidade da próxima carta, incluindo expiração;
 - resultados de compra, consumo, presentes, sacrifício e recompensas.
 
@@ -57,7 +58,7 @@ O endpoint `POST /v1/commands` aceita uma lista fechada de operações:
 | `waifu.house.place` | `instanceId`, `slot` | propriedade, unicidade e alocação na Casa |
 | `waifu.house.remove` | `slot` | retirada da alocação confirmada |
 | `waifu.exchange` | `exchangeId` | preço compartilhado, consumo de moedas, aquisição e qualidade |
-| `reward.claim` | `eventId`, `sourceType`, `sourceId` | tabela autorizada, sorteio, qualidade, itens, Gold e criação de cartas |
+| `reward.claim` | `eventId`, `sourceType`, `sourceId` | tabela autorizada, sorteio, qualidade, cartas de waifu/skin, itens e Gold |
 
 `reward.claim` não aceita `itemId`, `waifuId`, quantidade, Gold, qualidade, chance ou recompensa definidos pelo cliente. Não existe comando público `card.acquire`: a carta é criada internamente pelo processamento de uma recompensa autorizada.
 
@@ -73,9 +74,9 @@ A resposta contém o resultado confirmado e o estado/revisão canônicos. O clie
 
 ## 7. Bloqueio dos snapshots
 
-`POST /v1/state` aplica somente o merge da allowlist pertencente ao cliente: `score`, `player`, `equippedWaifuIds`, `quickPotionSlots`, `quickPotionAutoEnabled`, `activeConsumableEffects`, `activeWaifuSkinIds`, `currentIslandId`, `islandPositions` e `islandCoordinateVersions`.
+`POST /v1/state` aplica somente o merge da allowlist pertencente ao cliente: `score`, `player`, `equippedWaifuIds`, `quickPotionSlots`, `quickPotionAutoEnabled`, `activeConsumableEffects`, `selectedSkinId`, `currentIslandId`, `islandPositions` e `islandCoordinateVersions`. `skinCards` permanece protegida e só cresce por recompensas autorizadas.
 
-O servidor preserva `inventoryGold`, `inventoryItems`, `waifus`, `waifuIntimacy`, `waifuHouseSlots`, `guaranteedCardQualityUntil` e os metadados de autoridade. Referências equipadas são filtradas contra a coleção confirmada e os slots da Casa. O controle de revisão continua condicional.
+O servidor preserva `inventoryGold`, `inventoryItems`, `waifus`, `waifuIntimacy`, `waifuHouseSlots`, `skinCards`, `guaranteedCardQualityUntil` e os metadados de autoridade. Referências equipadas são filtradas contra a coleção confirmada e os slots da Casa. O controle de revisão continua condicional.
 
 ## 8. Implementação publicada
 

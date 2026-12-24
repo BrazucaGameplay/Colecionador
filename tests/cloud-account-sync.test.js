@@ -10,7 +10,7 @@ function createAccount() {
     async getIdToken() { return 'firebase-token'; }
   };
   account.account = { revision: 4, state: {}, updatedAt: 100 };
-  account.pendingState = { schemaVersion: 6, at: 200, score: 25 };
+  account.pendingState = { schemaVersion: 7, at: 200, score: 25 };
   return account;
 }
 
@@ -71,7 +71,7 @@ test('logout é cancelado se a nuvem falhar e mantém o snapshot pendente', asyn
 
     assert.equal(await account.signOut(), false);
     assert.equal(account.logoutCalled, undefined);
-    assert.deepEqual(account.pendingState, { schemaVersion: 6, at: 200, score: 25 });
+    assert.deepEqual(account.pendingState, { schemaVersion: 7, at: 200, score: 25 });
     assert.equal(account.user.email, 'player@example.com');
     assert.equal(account.signingOut, false);
   });
