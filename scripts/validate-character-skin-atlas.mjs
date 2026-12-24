@@ -51,9 +51,9 @@ const novatoAssets = {
   combat: { basename: 'novato_combate_8x8_256_nitidez', image: 'novato_combate_8x8_256_nitidez.png', format: 'grab3d' },
   dying: { basename: 'morte_8x8_256', image: 'morte_8x8_256.png', format: 'grid' }
 };
-const card = await readFile(path.join(novatoCardDirectory, 'novato_carta.webp'));
-const portrait = await readFile(path.join(novatoCardDirectory, 'novato_perfil.webp'));
-for (const [name, bytes] of [['carta', card], ['retrato', portrait]]) {
+const novatoCardBytes = await readFile(path.join(novatoCardDirectory, 'novato_carta.webp'));
+const novatoPortraitBytes = await readFile(path.join(novatoCardDirectory, 'novato_perfil.webp'));
+for (const [name, bytes] of [['carta', novatoCardBytes], ['retrato', novatoPortraitBytes]]) {
   if (bytes.toString('ascii', 0, 4) !== 'RIFF' || bytes.toString('ascii', 8, 12) !== 'WEBP') throw new Error('Asset WebP inválido da skin Novato: ' + name);
 }
 function jpegDimensions(bytes) {

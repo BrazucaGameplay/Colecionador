@@ -1,3 +1,8 @@
+## 2.41.238 — corrigir validação dos assets da skin Novato (24/12/2026)
+
+- Corrigidos os identificadores locais do validador para evitar colisão com as variáveis já usadas na validação da Skin 02.
+- Versão PATCH: 2.41.237 → 2.41.238.
+
 ## 2.41.237 — integrar a skin Novato e vender as outras cartas (24/12/2026)
 
 - Integrada Novato como skin inicial: novas contas recebem sua carta e começam com ela equipada.
