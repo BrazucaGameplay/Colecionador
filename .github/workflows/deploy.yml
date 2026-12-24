@@ -213,8 +213,10 @@ jobs:
               }
             }
             for (const script of scripts) {
-              const normalized = script.replace(/^\/+/, '').replace(/^Colecionador\//, '');
-              if (!manifestPaths.has(normalized)) throw new Error(`Published script is absent from integrity manifest: ${script}`);
+              const isExternal = /^[a-z][a-z0-9+.-]*:/i.test(script) || script.startsWith('//');
+              if (isExternal) continue;
+              const normalized = script.split(/[?#]/, 1)[0].replace(/^\/+/, '').replace(/^Colecionador\//, '');
+              if (!manifestPaths.has(normalized)) throw new Error(`Published local script is absent from integrity manifest: ${script}`);
             }
             console.log(`Published version ${expectedVersion} verified; ${manifest.files.length} HTML/JS/CSS files match the exact build.`);
           } catch (error) {
