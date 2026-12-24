@@ -1,3 +1,10 @@
+## 2.41.234 — remover módulos de interface sem consumidores (24/12/2026)
+
+- Removidos seis painéis antigos do sistema Phaser que não possuem importadores nem referências de execução ou testes.
+- Removida a moldura Phaser exclusiva desses painéis; os painéis HTML ativos continuam usando `src/ui/frames/PanelFrame.js`.
+- Preservados `MenuButton.js` e os painéis HTML atuais, que possuem consumidores ativos.
+- Versão PATCH: 2.41.233 → 2.41.234.
+
 ## 2.41.233 — limpar arquivos inválidos e alinhar documentação (24/12/2026)
 
 - Removidos cinco arquivos residuais de 1 byte, sem referências no código, catálogos ou validadores.
