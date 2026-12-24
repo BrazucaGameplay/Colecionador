@@ -1,3 +1,9 @@
+## 2.41.217 — corrigir retorno da autenticação Google
+
+- A autenticação prioriza popup para evitar falhas de persistência do fluxo redirect em navegadores móveis; usa redirect como fallback quando o popup é bloqueado ou não suportado.
+- O observador de estado é registrado antes da leitura do resultado redirect, e a sessão local do Firebase é definida explicitamente.
+- Erros de autenticação e carregamento da conta passam a exibir o código técnico para diagnóstico.
+
 ## 2.41.216 — sincronizar progresso com a conta Google
 
 - Liberado o salvamento autenticado do progresso no D1, com controle de revisão para impedir sobrescrita concorrente.

@@ -67,36 +67,59 @@ export default class CloudAccount {
       const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(FIREBASE_CONFIG);
       this.auth = app.auth();
       this.auth.useDeviceLanguage();
-      await this.auth.getRedirectResult();
-      this.auth.onAuthStateChanged(async user => {
-        this.user = user;
-        this.updateControls();
-        if (!user) {
-          this.account = null;
-          this.conflicted = false;
-          this.setStatus("Conta não conectada");
-          this.dispatchAccountChange();
+      await this.auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+      this.auth.onAuthStateChanged(
+        user => this.handleAuthState(user),
+        error => {
+          console.error("[CloudAccount] Falha ao observar autenticação:", error);
+          this.setStatus("Falha na autenticação (" + (error.code || "erro") + ")");
           this.resolveInitialState();
-          return;
         }
+      );
 
-        try {
-          await this.loadCloudAccount(user);
-        } catch (error) {
-          console.error("[CloudAccount] Falha ao carregar conta:", error);
-          this.account = null;
-          this.setStatus("Google conectado · nuvem indisponível");
-          this.dispatchAccountChange();
-        } finally {
-          this.resolveInitialState();
-        }
-      });
+      try {
+        const redirectResult = await this.auth.getRedirectResult();
+        if (redirectResult?.user) await this.handleAuthState(redirectResult.user);
+      } catch (error) {
+        console.error("[CloudAccount] Falha ao concluir redirecionamento Google:", error);
+        this.setStatus("Falha no retorno Google (" + (error.code || "erro") + ")");
+      }
     } catch (error) {
       console.error("[CloudAccount] Falha ao iniciar Firebase:", error);
       this.setStatus("Falha na autenticação");
       this.resolveInitialState();
     }
     return this.ready;
+  }
+
+  async handleAuthState(user) {
+    const uid = user?.uid || null;
+    if (this.authStateUid === uid && (uid === null || this.account || this.authStateLoading)) return;
+    this.authStateUid = uid;
+    this.user = user;
+    this.updateControls();
+
+    if (!user) {
+      this.account = null;
+      this.conflicted = false;
+      this.setStatus("Conta não conectada");
+      this.dispatchAccountChange();
+      this.resolveInitialState();
+      return;
+    }
+
+    this.authStateLoading = true;
+    try {
+      await this.loadCloudAccount(user);
+    } catch (error) {
+      console.error("[CloudAccount] Falha ao carregar conta:", error);
+      this.account = null;
+      this.setStatus("Google conectado · nuvem indisponível (" + (error.code || error.message || "erro") + ")");
+      this.dispatchAccountChange();
+    } finally {
+      this.authStateLoading = false;
+      this.resolveInitialState();
+    }
   }
 
   updateControls() {
@@ -114,10 +137,23 @@ export default class CloudAccount {
     try {
       const provider = new firebase.auth.GoogleAuthProvider();
       provider.addScope("email");
-      await this.auth.signInWithRedirect(provider);
+      const result = await this.auth.signInWithPopup(provider);
+      if (result?.user) await this.handleAuthState(result.user);
     } catch (error) {
       console.error("[CloudAccount] Falha no login Google:", error);
-      this.setStatus("Não foi possível entrar com Google");
+      if (error.code === "auth/popup-blocked" || error.code === "auth/operation-not-supported-in-this-environment") {
+        try {
+          this.setStatus("Abrindo Google...");
+          const provider = new firebase.auth.GoogleAuthProvider();
+          provider.addScope("email");
+          await this.auth.signInWithRedirect(provider);
+          return;
+        } catch (redirectError) {
+          console.error("[CloudAccount] Falha no redirecionamento Google:", redirectError);
+          error = redirectError;
+        }
+      }
+      this.setStatus("Falha no Google (" + (error.code || error.message || "erro") + ")");
       if (this.signInButton) this.signInButton.disabled = false;
     }
   }
