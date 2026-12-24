@@ -1,4 +1,4 @@
-# Conquistador de Waifu's
+# Harem Paradise
 
 RPG 2D de ação com estética anime, desenvolvido com Phaser 4, JavaScript ES modules e Vite. O projeto prioriza Android e mantém distribuição web/PWA.
 
