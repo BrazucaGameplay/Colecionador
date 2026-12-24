@@ -1,3 +1,11 @@
+## 2.41.221 — definir arquitetura de combate autoritativo (24/12/2026)
+
+- Documentada a separação entre simulação autoritativa no servidor e apresentação no Phaser.
+- Definida a necessidade de sessão por jogador com Durable Object/WebSocket; a configuração atual do Worker possui somente binding D1.
+- Especificados os contratos de movimento, ataque, habilidades, spawn, dano, morte, recompensas e idempotência.
+- Definida a migração de inventário, sacrifício e intimidade, incluindo bloqueio de snapshots que tentem sobrescrever campos protegidos.
+- Nenhum comando foi habilitado e nenhuma mutação de gameplay foi migrada nesta etapa.
+
 ## 2.41.220 — preparar banco para comandos de progressão (24/12/2026)
 
 - Criada a migração D1 `0002` com recibos de comandos por conta, chave de idempotência, hash do pedido, resposta confirmada e revisão resultante.
