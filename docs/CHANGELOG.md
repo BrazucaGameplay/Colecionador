@@ -1,3 +1,11 @@
+## 2.41.223 — corrigir a arquitetura de autoridade da progressão (24/12/2026)
+
+- Definido que o Phaser permanece responsável pelo mundo e por toda a simulação de combate; o backend fica restrito a operações persistentes protegidas via HTTP e D1.
+- Removida da arquitetura-alvo a exigência de Durable Object, WebSocket, tick, navegação, IA e combate no servidor. A infraestrutura de sessão da versão anterior permanece publicada, mas sem integração no cliente e sem novas funcionalidades planejadas.
+- Especificados os campos protegidos, comandos transacionais, recibos idempotentes e bloqueio obrigatório de sobrescrita por snapshots.
+- Registrado o limite de confiança dos drops: o servidor pode controlar tabela, recompensa e qualidade, mas não provar uma morte detectada somente no cliente.
+- Nenhuma operação de progressão foi migrada nesta atualização; `POST /v1/commands` continua desabilitado e `POST /v1/state` ainda aceita snapshots completos.
+
 ## 2.41.222 — implementar infraestrutura de sessão autoritativa (24/12/2026)
 
 - Adicionado o Durable Object SQLite `GameSession` e o binding `GAME_SESSIONS` no Worker.

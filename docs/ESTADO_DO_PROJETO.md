@@ -29,9 +29,17 @@ Uma ilha jogável é montada por vez. `IslandLoader` carrega e libera assets esp
 
 ## Sistemas de jogo
 
-O código contém sistemas de jogador, câmera e entrada touch, movimento por destino, combate, monstros e Bosses, habilidades, equipamentos, consumíveis, progressão, waifus, interface e persistência. A persistência utiliza SaveManager, migrações e agendamento de gravação. A conta Google autentica pelo Firebase com persistência local e fluxo popup (redirect como fallback); o progresso sincroniza com o D1, com controle de revisão. O logout descarrega gravações pendentes antes de encerrar a sessão; se a nuvem estiver indisponível, mantém a sessão ativa.
+O código contém sistemas de jogador, câmera e entrada touch, movimento por destino, combate, monstros e Bosses, habilidades, equipamentos, consumíveis, progressão, waifus, interface e persistência. O mundo e a simulação de combate permanecem no Phaser.
 
-Os dados de conteúdo ficam em catálogos compartilhados. Novos conteúdos devem reutilizar esses fluxos, assets finais e validações existentes.
+A conta Google autentica pelo Firebase. O Worker valida o token e lê/grava o agregado da conta no D1 com controle de revisão. O cliente ainda envia snapshots completos em `POST /v1/state`; essa escrita não protege os campos de inventário, Gold, coleção, qualidade, intimidade e alocação da Casa contra adulteração do cliente.
+
+## Autoridade de progressão
+
+A arquitetura definida em `docs/ARQUITETURA_PROGRESSAO_AUTORITATIVA.md` mantém o Phaser responsável pelo combate e reserva Worker HTTP + D1 para operações protegidas: inventário/Gold, compras/consumo, presentes/intimidade, sacrifício e rolagem/concessão de drops e qualidade.
+
+A migração `0002_create_player_command_receipts.sql` já prepara recibos idempotentes. `POST /v1/commands` continua desabilitado; comandos ainda não foram migrados e snapshots completos ainda são aceitos. A declaração de morte continuará vindo do Phaser na arquitetura mínima; o servidor poderá controlar a recompensa e a qualidade, mas não provar a morte sem uma validação restrita de dano/vida/morte.
+
+A infraestrutura Durable Object SQLite `GameSession`, tickets e WebSocket da versão 2.41.222 foi publicada, mas não é usada pelo cliente e não é necessária para os comandos HTTP planejados. Não expandir essa infraestrutura; sua retirada requer uma limpeza técnica separada da migração de progressão.
 
 ## Verificações e publicação
 
@@ -50,8 +58,6 @@ Os dados de conteúdo ficam em catálogos compartilhados. Novos conteúdos devem
 ## Persistência e conta
 
 - O progresso é carregado exclusivamente da API autenticada e mantido em memória durante a sessão; o SaveManager não usa armazenamento local.
-- A API ainda aceita temporariamente snapshots completos em `POST /v1/state`; essa rota permanece um mecanismo legado e não valida operações de domínio.
-- A migração `0002` prepara `player_command_receipts` no D1 para idempotência por conta/comando, hash do pedido, resposta confirmada e revisão resultante.
-- A arquitetura de comandos mantém `player_saves.state_json` como agregado canônico e exige atualização condicional + recibo na mesma transação D1.
-- `POST /v1/commands` continua desabilitado. Intimidade, sacrifício, inventário e drops/qualidade ainda não foram migrados para validação no servidor.
-- A infraestrutura da Fase A está configurada no Worker: Durable Object SQLite `GameSession`, emissão autenticada de tickets de uso único e curta duração, WebSocket hibernável, snapshot de transporte, sequenciamento e renovação de ticket para reconexão. O protocolo rejeita intenções de gameplay com `SIMULATION_NOT_READY`; simulação, recompensas e intimidade continuam sem autoridade server-side.
+- `POST /v1/state` ainda aceita snapshots completos e exige revisão, mas não filtra os campos protegidos; não considerar esse mecanismo seguro contra adulteração.
+- `player_saves.state_json` permanece o agregado canônico. A migração 0002 cria `player_command_receipts` para hash, idempotência, resposta confirmada e revisão resultante.
+- Intimidade, sacrifício, inventário, drops e qualidade ainda não são validados no servidor.
