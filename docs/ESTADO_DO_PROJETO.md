@@ -1,10 +1,12 @@
-# Estado atual do projeto
+# Harem Paradise — estado atual do projeto
 
 **Atualizado em:** 24/12/2026  
 **Repositório:** `BrazucaGameplay/Colecionador`  
 **Branch:** `main`
 
 ## Produto e tecnologia
+
+**Nome do jogo:** Harem Paradise.
 
 RPG 2D de ação com estética anime. O runtime usa Phaser 4, JavaScript ES modules e Vite. A distribuição web usa GitHub Pages/PWA; Capacitor está configurado para Android.
 
