@@ -1,3 +1,9 @@
+## 2.41.232 — acelerar a alternância das artes de carregamento (24/12/2026)
+
+- Reduzido o intervalo entre as quatro artes da tela de carregamento de 3,5 para 1,5 segundo.
+- Mantida a transição gradual entre as imagens.
+- Versão PATCH: 2.41.231 → 2.41.232.
+
 ## 2.41.231 — aprimorar a marca e a alternância das artes de carregamento (24/12/2026)
 
 - Removido o texto promocional genérico da tela de carregamento e da tela inicial.

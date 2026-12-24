@@ -2,7 +2,7 @@ import '../../ui/styles/loading-screen.css';
 import { LOADING_IMAGES } from './loading-images.js';
 
 const BASE_URL = import.meta.env.BASE_URL;
-const ROTATION_INTERVAL = 3500;
+const ROTATION_INTERVAL = 1500;
 const IMAGE_FADE_DURATION = 320;
 
 export default class LoadingScreen {
