@@ -1,3 +1,8 @@
+## 2.41.225 — liberar autenticação antes de iniciar o jogo (24/12/2026)
+
+- O painel de conta Google passa a ficar acima da tela de carregamento, permitindo que novos jogadores autentiquem antes da criação do Phaser.
+- Mantida a inicialização do jogo somente após autenticação e carregamento confirmado do estado da conta na nuvem.
+
 ## 2.41.224 — proteger a progressão no servidor (24/12/2026)
 
 - `POST /v1/state` passou a aceitar somente uma allowlist de campos do cliente e preserva no D1 inventário, Gold, coleção, intimidade, Casa e garantia de qualidade.
