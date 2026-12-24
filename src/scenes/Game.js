@@ -23,6 +23,7 @@ import ItemInventoryManager from '../systems/items/ItemInventoryManager.js';
 import ConsumableEffectManager from '../systems/items/ConsumableEffectManager.js';
 import { getItemDefinition, getItemEffects, isUsableItem } from '../data/items/catalog.js';
 import { getWaifuExchange } from '../data/economy/waifu-exchanges.js';
+import { CHARACTER_SKINS, DEFAULT_CHARACTER_SKIN } from '../data/characters/CharacterSkinCatalog.js';
 import AudioManager from '../systems/audio/AudioManager.js';
 import DemonAltarSystem from '../systems/progression/DemonAltarSystem.js';
 
@@ -214,7 +215,7 @@ export default class Game extends Phaser.Scene {
     this._initializationStage = 'inicialização dos efeitos consumíveis';
     this.consumableEffects = new ConsumableEffectManager({ player: this.player, activeEffects: this.savedProgress.activeConsumableEffects, onChange: () => this.persistProgress() });
     this._initializationStage = 'criação do renderer do personagem';
-    const initialCharacterSkinId = this.registry.get('initialCharacterSkinId') || this.savedProgress.selectedSkinId || 'skin_01';
+    const initialCharacterSkinId = this.registry.get('initialCharacterSkinId') || this.savedProgress.selectedSkinId || DEFAULT_CHARACTER_SKIN;
     this.characterRenderer = new CharacterSpriteRenderer(this, {
       x: playerSpawn.x,
       y: playerSpawn.y,
@@ -578,6 +579,14 @@ export default class Game extends Phaser.Scene {
     return this.executeProgressionCommand("inventory.purchase", { itemId, quantity: Number(quantity) });
   }
 
+  async purchaseShopSkin(skinId) {
+    const skin = CHARACTER_SKINS[skinId];
+    if (!skin?.selectable || skin.status !== 'ready' || !Number.isSafeInteger(skin.shopPrice) || skin.shopPrice < 1) {
+      return { changed: false, reason: 'invalid-purchase' };
+    }
+    return this.executeProgressionCommand('skin.purchase', { skinId });
+  }
+
   getQuickPotionSlots() {
     return [...(this.quickPotionSlots || [null, null])];
   }
@@ -742,8 +751,8 @@ export default class Game extends Phaser.Scene {
       waifuIntimacy: { ...(state.waifuIntimacy || {}) },
       waifuHouseSlots: this.waifuHouse?.toSaveData?.() || Array(12).fill(null),
       guaranteedCardQualityUntil: this.guaranteedCardQualityUntil,
-      skinCards: Array.isArray(state.skinCards) ? [...state.skinCards] : ['skin_01'],
-      selectedSkinId: state.selectedSkinId || 'skin_01'
+      skinCards: Array.isArray(state.skinCards) ? [...state.skinCards] : [DEFAULT_CHARACTER_SKIN],
+      selectedSkinId: state.selectedSkinId || DEFAULT_CHARACTER_SKIN
     });
     if (this.waifuEquipment) {
       this.waifuEquipment.collection = this.waifuCollection;
@@ -800,7 +809,7 @@ export default class Game extends Phaser.Scene {
       quickPotionAutoEnabled: this.getQuickPotionAutoEnabled(),
       activeConsumableEffects: this.consumableEffects?.toSaveData() || [],
       guaranteedCardQualityUntil: this.guaranteedCardQualityUntil || 0,
-      selectedSkinId: this.skinManager?.getSelectedSkin() || 'skin_01',
+      selectedSkinId: this.skinManager?.getSelectedSkin() || DEFAULT_CHARACTER_SKIN,
       currentIslandId: this.activeIslandId || 'island-01', islandPositions,
       islandCoordinateVersions: this.islandCoordinateVersions || {},
       ...overrides

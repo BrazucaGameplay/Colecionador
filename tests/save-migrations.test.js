@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { CURRENT_SAVE_SCHEMA_VERSION, migrateSaveData } from '../src/systems/persistence/SaveMigrations.js';
 import SaveManager from '../src/systems/persistence/SaveManager.js';
+import { DEFAULT_CHARACTER_SKIN } from '../src/data/characters/CharacterSkinCatalog.js';
 
 const storage = (initial = {}) => {
   const values = new Map(Object.entries(initial));
@@ -28,7 +29,7 @@ test('migração é idempotente e preserva IDs já existentes', () => {
   assert.deepEqual(second.data, first.data);
   assert.equal(second.data.waifus[0].instanceId, 'owned-1');
   assert.equal(second.data.activeWaifuSkinIds, undefined);
-  assert.equal(second.data.selectedSkinId, 'skin_01');
+  assert.equal(second.data.selectedSkinId, DEFAULT_CHARACTER_SKIN);
 });
 
 test('migração remove transformação antiga e mantém Skin 2 selecionada', () => {
@@ -38,9 +39,9 @@ test('migração remove transformação antiga e mantém Skin 2 selecionada', ()
   assert.equal(result.data.selectedSkinId, 'skin_2');
 });
 
-test('migração sem transformação antiga seleciona Skin 1', () => {
+test('migração sem transformação antiga seleciona Novato', () => {
   const result = migrateSaveData({ schemaVersion: 6, activeWaifuSkinIds: [] });
-  assert.equal(result.data.selectedSkinId, 'skin_01');
+  assert.equal(result.data.selectedSkinId, DEFAULT_CHARACTER_SKIN);
   assert.equal('activeWaifuSkinIds' in result.data, false);
 });
 

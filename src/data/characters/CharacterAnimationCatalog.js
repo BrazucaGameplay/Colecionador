@@ -32,7 +32,9 @@ export function getCharacterAnimationsForSkin(skin) {
       ...base,
       key: skin.id === 'skin_01' ? base.key : 'character-animation-' + skin.id + '-' + id,
       file: basename,
-      path: skin.directory + basename
+      path: skin.directory + basename,
+      imagePath: skin.directory + (skin.animationImages?.[id] || basename + '.png'),
+      contactSheet: skin.contactSheets?.includes(id) === true
     });
   }
   return Object.freeze(result);

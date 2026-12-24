@@ -1,7 +1,7 @@
 # Arquitetura de comandos de progressão
 
 **Estado:** snapshots filtrados por allowlist; comandos de progressão transacionais ativos; recibos idempotentes no D1.  
-**Escopo:** inventário, Gold, aquisição e qualidade de cartas, sacrifício, intimidade e alocação na Casa. O combate continua no Phaser.
+**Escopo:** inventário, Gold, compras de skins, aquisição e qualidade de cartas, sacrifício, intimidade e alocação na Casa. O combate continua no Phaser.
 
 ## Fonte canônica
 
@@ -55,6 +55,7 @@ Não expirar recibos automaticamente: removê-los permitiria reaplicar comandos 
 | Comando | Payload | Regra do servidor |
 |---|---|---|
 | `inventory.purchase` | `itemId`, `quantity` | preço do catálogo, saldo e concessão dos itens |
+| `skin.purchase` | `skinId` | preço do catálogo, saldo, propriedade única e concessão da carta de skin |
 | `inventory.consume` | `itemId`, `quantity` | propriedade e consumo; ativa a garantia de qualidade quando aplicável |
 | `waifu.gift` | `instanceId`, `itemId` | propriedade da carta, item presente, consumo e EXP |
 | `waifu.sacrifice` | lista de `instanceId` | disponibilidade na Jaula, fórmula atual do Altar, remoção e crédito |

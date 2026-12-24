@@ -2,7 +2,7 @@
 
 ## Contrato de animação
 
-As duas skins selecionáveis fornecem quatro estados: parado (`idle`), correndo (`running`), combate (`combat`) e morte (`dying`). Cada estado usa um atlas PNG e seu JSON correspondente.
+As três skins selecionáveis fornecem quatro estados: parado (`idle`), correndo (`running`), combate (`combat`) e morte (`dying`). Cada estado possui metadados JSON e uma imagem de origem; Novato usa um contact sheet JPEG no estado parado, preparado em memória pelo carregador.
 
 A Skin 02 usa os quatro atlas exportados pelo Grab3D Sprite Sheet Generator. Cada atlas mede 4608 × 3072 px, contém células de 384 × 384 px, oito direções e 12 quadros por direção. O FPS é definido pelo próprio export:
 - Parado: 12 FPS.
@@ -17,15 +17,22 @@ Os metadados mantêm um pivô único por atlas. Não há escala, pivô ou normal
 - `src/data/characters/CharacterSkinCatalog.js`: catálogo, retrato e quatro arquivos por skin.
 - `src/data/characters/CharacterAnimationCatalog.js`: comportamento dos quatro estados.
 - `SkinManager.js`: valida os assets e aplica a skin selecionada no Vestiário.
-- `CharacterSpriteAssetLoader.js`: carrega sob demanda somente os PNGs/JSONs da skin selecionada e registra o contrato de atlas correspondente: formato legado da Skin 01 (dimensões de quadro/atlas declaradas no JSON, atualmente quadros de 128 × 128) e formato Grab3D da Skin 02 (quadros de 384 × 384). Cria oito animações direcionais por estado.
+- `CharacterSpriteAssetLoader.js`: carrega sob demanda os assets da skin selecionada e registra os contratos existentes: formato legado da Skin Original (quadros de 128 × 128), Grab3D da Skin 02 (quadros de 384 × 384) e Novato (atlas Grab3D/grade com quadros de 256 × 256). O contact sheet de parado do Novato é separado e tem o fundo removido em memória; o arquivo original permanece intacto. Cria oito animações direcionais por estado.
 - `CharacterSpriteRenderer.js`: apresenta a animação atual com escala base única e pivô definido pelo atlas.
 - `Game.js`: conecta coleção independente, seleção, renderer e persistência.
 - `HtmlGameUI.js`: exibe retratos e páginas do perfil.
+- `ShopPanel.js`: oferece Skin Original e Skin 02 por 10 Gold cada, com compra validada no Worker.
+- `WardrobePanel.js`: inventário das cartas possuídas, com arte da carta na grade e retrato na prévia.
 
 ## Estrutura de assets
 
 ```text
 public/assets/characters/sprites/
+  skin-novato/
+    parado_8x8_256.json + parado_8x8_contact.jpg
+    corrida_8x8_256.png / .json
+    novato_combate_8x8_256_nitidez.png / .json
+    morte_8x8_256.png / .json
   skin_01/
     perfilSkin1.webp
     skin-basicas-idle.png / .json
@@ -44,14 +51,15 @@ Os nomes dos atlas são definidos no catálogo e correspondem aos arquivos prese
 
 ## Seleção e persistência
 
-A skin só pode ser selecionada quando a carta pertence à coleção independente, o catálogo a marca como pronta, os quatro estados estão definidos e o runtime confirma que os assets foram carregados. `skinCards` guarda IDs únicos de propriedade no estado protegido do servidor; `selectedSkinId` guarda a carta equipada. Saves antigos são migrados sem perder a Skin 2 quando a transformação antiga estava ativa.
+A skin só pode ser selecionada quando a carta pertence à coleção independente, o catálogo a marca como pronta, os quatro estados estão definidos e o runtime confirma que os assets foram carregados. `skinCards` guarda IDs únicos de propriedade no estado protegido do servidor; `selectedSkinId` guarda a carta equipada. Novas contas recebem Novato liberado e equipado. Skin Original e Skin 02 são vendidas na Loja por 10 Gold cada, com compra única validada pelo Worker. Saves antigos preservam a Skin 2 quando a transformação antiga estava ativa.
 
 ## Estado atual
 
-- **Carregamento:** na inicialização, somente os quatro atlas (PNG + JSON) da skin efetivamente selecionada são baixados. A skin alternativa é carregada sob demanda quando ativada e permanece em cache após a primeira carga.
-- **Skin 01:** pronta e selecionável; mantém seus quatro atlas anteriores.
-- **Skin 02:** quatro atlas Grab3D integrados ao contrato de runtime; as quatro animações foram validadas e aprovadas pelo usuário em teste físico no Android em 28/11/2026. Correções finalizadas, sem pendência de calibração.
-- Retratos das duas skins: WebP (`perfilSkin1.webp` em cada pasta), validados por assinatura RIFF/WEBP.
+- **Carregamento:** na inicialização, somente os quatro pacotes da skin selecionada são carregados. A skin alternativa é carregada sob demanda quando ativada e permanece em cache após a primeira carga. Para Novato, o estado parado usa o contact sheet JPEG existente, separado em quadros e com fundo removido em memória.
+- **Novato:** skin inicial pronta e selecionável; usa quatro estados, com carta e retrato WebP em `public/assets/cards/skin/`.
+- **Skin 01:** pronta e selecionável; mantém seus quatro atlas anteriores e é vendida por 10 Gold.
+- **Skin 02:** quatro atlas Grab3D integrados ao contrato de runtime; é vendida por 10 Gold. As quatro animações foram validadas e aprovadas pelo usuário em teste físico no Android em 28/11/2026. Correções finalizadas, sem pendência de calibração.
+- Retratos da Skin Original e Skin 02: WebP (`perfilSkin1.webp` em cada pasta), validados por assinatura RIFF/WEBP. Novato usa `novato_perfil.webp` e `novato_carta.webp`, ambos em `public/assets/cards/skin/`.
 
 ## Decisões finais da Skin 02
 
@@ -79,5 +87,5 @@ A skin só pode ser selecionada quando a carta pertence à coleção independent
 - `skinCards` é a coleção única, protegida pelo Worker e separada de `waifus`.
 - `selectedSkinId` identifica a carta equipada; trocar ou remover uma waifu não altera essa seleção.
 - O Worker aceita o tipo de recompensa `skin-card` e concede cada `skinId` uma única vez.
-- A Skin 01 é a carta inicial. A Skin 2 é preservada na migração de contas que tinham a transformação antiga ativa.
-- Não foi associado um drop específico à Skin 2; a fonte de aquisição deverá ser definida em uma tabela de recompensas autorizada.
+- Novato é a carta inicial. Skin Original e Skin 02 custam 10 Gold cada na Loja; o comando `skin.purchase` debita o saldo no Worker e não permite duplicatas. A Skin 2 é preservada na migração de contas que tinham a transformação antiga ativa.
+- Não foi associado um drop específico à Skin 2; a aquisição inicial ocorre pela Loja por 10 Gold. Qualquer drop futuro deverá ser definido em uma tabela de recompensas autorizada.

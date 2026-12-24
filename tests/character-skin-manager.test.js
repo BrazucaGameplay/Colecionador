@@ -5,13 +5,13 @@ import {CHARACTER_SKINS,DEFAULT_CHARACTER_SKIN,REQUIRED_SKIN_ANIMATIONS} from '.
 import {getCharacterAnimationsForSkin} from '../src/data/characters/CharacterAnimationCatalog.js';
 
 const testCatalog={...CHARACTER_SKINS,skin_test:{...CHARACTER_SKINS.skin_01,id:'skin_test',name:'Skin de teste'}};
-test('skin original é padrão e pronta',()=>{
- const manager=new SkinManager({assetValidator:id=>id==='skin_01'});
+test('Novato é a skin padrão e pronta',()=>{
+ const manager=new SkinManager({assetValidator:id=>id===DEFAULT_CHARACTER_SKIN});
  assert.equal(manager.getSelectedSkin(),DEFAULT_CHARACTER_SKIN);
  assert.equal(manager.getSelectedDefinition().status,'ready');
 });
 test('skin 2 possui quatro atlas e fica selecionável após validação',()=>{
- const manager=new SkinManager({selectedSkin:'skin_2',assetValidator:id=>id==='skin_01'});
+ const manager=new SkinManager({selectedSkin:'skin_2',assetValidator:id=>id===DEFAULT_CHARACTER_SKIN});
  assert.equal(manager.getSelectedSkin(),DEFAULT_CHARACTER_SKIN);
  assert.equal(manager.isSelectable('skin_2'),false);
  assert.equal(CHARACTER_SKINS.skin_2.status,'ready');
@@ -23,7 +23,7 @@ test('contrato exige exatamente quatro animações por skin',()=>{
  for(const skin of Object.values(CHARACTER_SKINS))assert.deepEqual(Object.keys(skin.animations),REQUIRED_SKIN_ANIMATIONS);
 });
 test('seleção exige assets validados',()=>{
- const manager=new SkinManager({assetValidator:id=>id==='skin_01'});
+ const manager=new SkinManager({assetValidator:id=>id===DEFAULT_CHARACTER_SKIN});
  assert.equal(manager.selectSkin('skin_2').reason,'skin-loading');
  assert.equal(manager.getSelectedSkin(),DEFAULT_CHARACTER_SKIN);
 });
@@ -50,7 +50,7 @@ test('seleção muda apenas após confirmação do renderer',()=>{
  assert.equal(manager.getSelectedSkin(),'skin_test');
 });
 
-test('fábrica de animações cria somente quatro pacotes por skin',()=>{
+test('fábrica de animações cria quatro pacotes e aponta o idle Novato para o contact sheet',()=>{
  const animations=getCharacterAnimationsForSkin(CHARACTER_SKINS.skin_01);
  assert.deepEqual(Object.keys(animations),['idle','running','combat','dying']);
  assert.equal(new Set(Object.values(animations).map(item=>item.key)).size,4);
@@ -58,6 +58,10 @@ test('fábrica de animações cria somente quatro pacotes por skin',()=>{
  assert.ok(animations.running.path.endsWith('/skin_01/skin-basicas-running'));
  assert.ok(animations.combat.path.endsWith('/skin_01/skin-batalha-combate_dd'));
  assert.ok(animations.dying.path.endsWith('/skin_01/skin-basicas-dead'));
+ const novato=getCharacterAnimationsForSkin(CHARACTER_SKINS.skin_novato);
+ assert.equal(novato.idle.contactSheet,true);
+ assert.ok(novato.idle.imagePath.endsWith('/skin-novato/parado_8x8_contact.jpg'));
+ assert.ok(novato.combat.imagePath.endsWith('/skin-novato/novato_combate_8x8_256_nitidez.png'));
 });
 
 test('falha lançada pelo renderer é devolvida como resultado controlado', () => {

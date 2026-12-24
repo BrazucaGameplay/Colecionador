@@ -1,4 +1,5 @@
 import { convertLegacyExperience, convertPlayerExperienceForGrowthChange } from '../progression/ExperienceCurve.js';
+import { DEFAULT_CHARACTER_SKIN } from '../../data/characters/CharacterSkinCatalog.js';
 
 export const CURRENT_SAVE_SCHEMA_VERSION = 7;
 
@@ -53,7 +54,7 @@ const migrations = {
   6(data) {
     const hadActiveSkin = Array.isArray(data.activeWaifuSkinIds) && data.activeWaifuSkinIds.includes('slime-skin-transformation');
     delete data.activeWaifuSkinIds;
-    data.selectedSkinId = hadActiveSkin ? 'skin_2' : (data.selectedSkinId || 'skin_01');
+    data.selectedSkinId = hadActiveSkin ? 'skin_2' : (data.selectedSkinId || DEFAULT_CHARACTER_SKIN);
     data.schemaVersion = 7;
     return { data, changed: true };
   }

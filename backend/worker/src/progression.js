@@ -195,6 +195,7 @@ export async function executeProgressionCommand(env, uid, envelope, currentAccou
   }
   const allowed = {
     "inventory.purchase": ["itemId", "quantity"],
+    "skin.purchase": ["skinId"],
     "inventory.consume": ["itemId", "quantity"],
     "waifu.gift": ["instanceId", "itemId"],
     "waifu.sacrifice": ["instanceIds"],
@@ -233,6 +234,19 @@ export async function executeProgressionCommand(env, uid, envelope, currentAccou
     state.inventoryGold -= cost;
     addItem(state, itemId, quantity);
     result = { changed: true, itemId, quantity: state.inventoryItems[itemId], totalCost: cost, gold: state.inventoryGold };
+  } else if (type === "skin.purchase") {
+    const skin = CHARACTER_SKINS[payload.skinId];
+    if (!skin?.selectable || skin.status !== "ready" ||
+        !Number.isSafeInteger(skin.shopPrice) || skin.shopPrice < 1) {
+      fail("INVALID_SKIN_PURCHASE", "Esta carta de skin não está à venda.");
+    }
+    if (state.skinCards.includes(payload.skinId)) {
+      fail("SKIN_ALREADY_OWNED", "Esta carta já pertence à conta.", 409);
+    }
+    if (state.inventoryGold < skin.shopPrice) fail("INSUFFICIENT_GOLD", "Gold insuficiente.", 409);
+    state.inventoryGold -= skin.shopPrice;
+    state.skinCards.push(payload.skinId);
+    result = { changed: true, skinId: payload.skinId, totalCost: skin.shopPrice, gold: state.inventoryGold };
   } else if (type === "inventory.consume") {
     const { itemId, quantity = 1 } = payload;
     const item = consumeItem(state, itemId, quantity);

@@ -41,3 +41,62 @@ for (const file of expected) {
   if (pivots.size !== 1 || !Number.isFinite([...pivots][0])) throw new Error('Pivô deve ser único por atlas: ' + file);
 }
 console.log('Skin 02 validada: quatro atlas Grab3D, 8 direções e 12 quadros por direção, sem normalização por quadro.');
+
+
+const novatoDirectory = 'public/assets/characters/sprites/skin-novato';
+const novatoCardDirectory = 'public/assets/cards/skin';
+const novatoAssets = {
+  idle: { basename: 'parado_8x8_256', image: 'parado_8x8_contact.jpg', format: 'grab3d' },
+  running: { basename: 'corrida_8x8_256', image: 'corrida_8x8_256.png', format: 'grid' },
+  combat: { basename: 'novato_combate_8x8_256_nitidez', image: 'novato_combate_8x8_256_nitidez.png', format: 'grab3d' },
+  dying: { basename: 'morte_8x8_256', image: 'morte_8x8_256.png', format: 'grid' }
+};
+const card = await readFile(path.join(novatoCardDirectory, 'novato_carta.webp'));
+const portrait = await readFile(path.join(novatoCardDirectory, 'novato_perfil.webp'));
+for (const [name, bytes] of [['carta', card], ['retrato', portrait]]) {
+  if (bytes.toString('ascii', 0, 4) !== 'RIFF' || bytes.toString('ascii', 8, 12) !== 'WEBP') throw new Error('Asset WebP inválido da skin Novato: ' + name);
+}
+function jpegDimensions(bytes) {
+  let offset = 2;
+  while (offset + 9 < bytes.length) {
+    if (bytes[offset] !== 0xff) { offset += 1; continue; }
+    const marker = bytes[offset + 1]; offset += 2;
+    if (marker === 0xd8 || marker === 0xd9 || (marker >= 0xd0 && marker <= 0xd7)) continue;
+    if (offset + 2 > bytes.length) break;
+    const length = bytes.readUInt16BE(offset);
+    if ([0xc0,0xc1,0xc2,0xc3,0xc5,0xc6,0xc7,0xc9,0xca,0xcb,0xcd,0xce,0xcf].includes(marker)) return { height: bytes.readUInt16BE(offset + 3), width: bytes.readUInt16BE(offset + 5) };
+    if (length < 2) break;
+    offset += length;
+  }
+  throw new Error('Não foi possível ler as dimensões do contact sheet Novato.');
+}
+for (const [animation, definition] of Object.entries(novatoAssets)) {
+  const metadata = JSON.parse(await readFile(path.join(novatoDirectory, definition.basename + '.json'), 'utf8'));
+  const image = await readFile(path.join(novatoDirectory, definition.image));
+  if (definition.image.endsWith('.jpg')) {
+    if (image[0] !== 0xff || image[1] !== 0xd8) throw new Error('Contact sheet JPEG inválido: ' + definition.image);
+    const size = jpegDimensions(image);
+    if (size.width !== 2048 || size.height !== 2080) throw new Error('Dimensões inesperadas do contact sheet Novato.');
+  } else if (image.toString('hex', 0, 8) !== '89504e470d0a1a0a' || image.readUInt32BE(16) !== 2048 || image.readUInt32BE(20) !== 2048) {
+    throw new Error('Atlas PNG inválido ou com dimensões inesperadas: ' + definition.image);
+  }
+  if (definition.format === 'grab3d') {
+    const grab = metadata.meta?.grab3d, clip = grab?.clips?.[0], directions = grab?.directions?.map(entry => entry.name) || [];
+    if (!grab || grab.frameSize !== 256 || clip?.frames !== 8 || !Number.isFinite(clip.fps) || directions.length !== 8 || Object.keys(metadata.frames || {}).length !== 64) throw new Error('Metadados Grab3D inválidos da skin Novato: ' + animation);
+    for (const direction of directions) {
+      const frames = metadata.animations?.[clip.name + '_' + direction];
+      if (!Array.isArray(frames) || frames.length !== 8) throw new Error('Sequência direcional incompleta: ' + animation + '/' + direction);
+      for (const name of frames) {
+        const rect = metadata.frames[name]?.frame;
+        if (!rect || rect.w !== 256 || rect.h !== 256 || rect.x < 0 || rect.y < 0 || rect.x + rect.w > 2048 || rect.y + rect.h > 2048) throw new Error('Quadro Grab3D inválido: ' + animation + '/' + name);
+      }
+    }
+  } else {
+    if (metadata.grid?.rows !== 8 || metadata.grid?.cols !== 8 || metadata.grid?.cell_w !== 256 || metadata.grid?.cell_h !== 256 || metadata.frames?.length !== 64 || metadata.directions?.length !== 8) throw new Error('Metadados de grade inválidos da skin Novato: ' + animation);
+    for (const record of metadata.frames) {
+      const rect = record.rect;
+      if (!rect || rect.w !== 256 || rect.h !== 256 || rect.x < 0 || rect.y < 0 || rect.x + rect.w > 2048 || rect.y + rect.h > 2048 || !Number.isFinite(record.pivot?.y)) throw new Error('Quadro de grade inválido: ' + animation);
+    }
+  }
+}
+console.log('Skin Novato validada: carta, retrato e quatro animações direcionais.');

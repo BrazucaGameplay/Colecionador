@@ -31,7 +31,7 @@ Uma ilha jogável é montada por vez. `IslandLoader` carrega e libera assets esp
 
 ## Interface
 
-O menu principal oferece acesso ao Vestiário. O painel mostra a carta equipada e as cartas de skin pertencentes à coleção independente. A seleção é persistida em `selectedSkinId`; a propriedade única é protegida no servidor em `skinCards`. Os atlas são carregados sob demanda. Waifus não concedem nem controlam skins.
+O menu principal oferece acesso à Loja e ao Vestiário. Contas novas começam com Novato liberado e equipado; Skin Original e Skin 02 são vendidas por 10 Gold cada. O Vestiário é o inventário de todas as cartas de skin possuídas, com seleção persistida em `selectedSkinId`; a propriedade única é protegida no servidor em `skinCards`. Os atlas são carregados sob demanda. Waifus não concedem nem controlam skins.
 
 ## Sistemas de jogo
 

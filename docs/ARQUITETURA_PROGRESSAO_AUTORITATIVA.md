@@ -52,6 +52,7 @@ O endpoint `POST /v1/commands` aceita uma lista fechada de operações:
 | Comando | Entrada do cliente | Decisão exclusiva do servidor |
 |---|---|---|
 | `inventory.purchase` | `itemId`, `quantity` | preço do catálogo, saldo e concessão |
+| `skin.purchase` | `skinId` | preço do catálogo, saldo, propriedade única e concessão da carta de skin |
 | `inventory.consume` | `itemId`, `quantity` | propriedade, consumo e ativação da garantia de qualidade |
 | `waifu.gift` | `instanceId`, `itemId` | propriedade, item presente, consumo e EXP de intimidade |
 | `waifu.sacrifice` | lista de `instanceId` | elegibilidade, fórmula compartilhada do Altar, remoção e crédito |
@@ -74,14 +75,14 @@ A resposta contém o resultado confirmado e o estado/revisão canônicos. O clie
 
 ## 7. Bloqueio dos snapshots
 
-`POST /v1/state` aplica somente o merge da allowlist pertencente ao cliente: `score`, `player`, `equippedWaifuIds`, `quickPotionSlots`, `quickPotionAutoEnabled`, `activeConsumableEffects`, `selectedSkinId`, `currentIslandId`, `islandPositions` e `islandCoordinateVersions`. `skinCards` permanece protegida e só cresce por recompensas autorizadas.
+`POST /v1/state` aplica somente o merge da allowlist pertencente ao cliente: `score`, `player`, `equippedWaifuIds`, `quickPotionSlots`, `quickPotionAutoEnabled`, `activeConsumableEffects`, `selectedSkinId`, `currentIslandId`, `islandPositions` e `islandCoordinateVersions`. `skinCards` permanece protegida e só cresce por compras ou recompensas autorizadas.
 
 O servidor preserva `inventoryGold`, `inventoryItems`, `waifus`, `waifuIntimacy`, `waifuHouseSlots`, `skinCards`, `guaranteedCardQualityUntil` e os metadados de autoridade. Referências equipadas são filtradas contra a coleção confirmada e os slots da Casa. O controle de revisão continua condicional.
 
 ## 8. Implementação publicada
 
 - O Worker inicializa os campos protegidos com defaults server-side quando a conta ainda não possui `progressionAuthorityVersion`; valores legados desses campos não são importados.
-- Compras, consumo, presentes/intimidade, sacrifício, alocação na Casa e troca da estátua usam comandos protegidos.
+- Compras de itens e skins, consumo, presentes/intimidade, sacrifício, alocação na Casa e troca da estátua usam comandos protegidos.
 - Recompensas de monstros e Bosses são sorteadas no Worker com os resolvers existentes; itens, Gold, instâncias e qualidade são concedidos no mesmo agregado.
 - A interface aguarda a confirmação do servidor e atualiza os managers com o estado canônico.
 - O Phaser continua responsável por movimento, navegação, colisões, IA, ataques, habilidades, vida temporária, câmera e renderização.

@@ -71,3 +71,37 @@ test('interação da loja está vinculada à estrutura da Base e usa aproximaç�
   assert.deepEqual(interaction.hitArea, { width: 620, height: 620, offsetY: -310 });
   assert.ok(Number.isFinite(interaction.approach.x) && Number.isFinite(interaction.approach.y));
 });
+
+test('loja vende as duas skins por 10 Gold e não vende Novato', async () => {
+  const dom = installFakeDom();
+  try {
+    const host = dom.document.createElement('div');
+    const saveManager = { data: { skinCards: ['skin_novato'] } };
+    let gold = 25;
+    const game = {
+      saveManager,
+      itemInventory: { getGold: () => gold, getQuantity: () => 0 },
+      purchaseShopSkin: async skinId => {
+        if (saveManager.data.skinCards.includes(skinId)) return { changed: false, reason: 'SKIN_ALREADY_OWNED' };
+        if (gold < 10) return { changed: false, reason: 'INSUFFICIENT_GOLD' };
+        gold -= 10;
+        saveManager.data.skinCards.push(skinId);
+        return { changed: true, skinId, totalCost: 10, gold };
+      }
+    };
+    const panel = new ShopPanel(game, host);
+    assert.equal(panel.skinNodes.size, 2);
+    assert.equal(panel.skinNodes.has('skin_01'), true);
+    assert.equal(panel.skinNodes.has('skin_2'), true);
+    assert.equal(panel.skinNodes.has('skin_novato'), false);
+    assert.equal(panel.skinNodes.get('skin_01').quantity.textContent, 'Não adquirida');
+    panel.skinNodes.get('skin_01').action.click();
+    await new Promise(resolve => setTimeout(resolve, 0));
+    assert.equal(gold, 15);
+    assert.equal(panel.skinNodes.get('skin_01').quantity.textContent, 'Adquirida');
+    assert.equal(panel.skinNodes.get('skin_01').action.disabled, true);
+    panel.destroy();
+  } finally {
+    dom.restore();
+  }
+});

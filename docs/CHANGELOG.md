@@ -1,3 +1,13 @@
+## 2.41.237 — integrar a skin Novato e vender as outras cartas (24/12/2026)
+
+- Integrada Novato como skin inicial: novas contas recebem sua carta e começam com ela equipada.
+- Ligadas as animações de parado, corrida, combate e morte aos arquivos existentes; o contact sheet de parado é preparado em memória, sem alterar o original.
+- Integradas a carta e a imagem de perfil WebP de Novato.
+- Loja vende Skin Original e Skin 02 por 10 Gold cada; o Worker valida saldo, preço e propriedade única.
+- Vestiário apresenta todas as cartas possuídas, usando a arte da carta e a prévia de perfil.
+- Incluída validação dos assets de Novato e Skin 02 no prebuild.
+- Versão PATCH: 2.41.236 → 2.41.237.
+
 ## 2.41.236 — separar cartas de skin da coleção de waifus (24/12/2026)
 
 - Removida a transformação concedida por waifu e os controles de ativação no Perfil.

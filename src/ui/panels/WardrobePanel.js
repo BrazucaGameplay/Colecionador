@@ -1,4 +1,5 @@
 import { createElement as element, getAssetUrl as asset } from '../dom.js';
+import { DEFAULT_CHARACTER_SKIN } from '../../data/characters/CharacterSkinCatalog.js';
 import { loadPlayerSpriteSkin } from '../../rendering/characters/CharacterSpriteAssetLoader.js';
 
 export default class WardrobePanel {
@@ -31,7 +32,7 @@ export default class WardrobePanel {
     const selected = manager.getSelectedDefinition();
     this.previewImage.src = selected?.portrait ? asset(selected.portrait) : '';
     this.previewName.textContent = selected?.name || 'Skin Original';
-    const ownedSkinIds = new Set(this.game?.saveManager?.data?.skinCards || ['skin_01']);
+    const ownedSkinIds = new Set(this.game?.saveManager?.data?.skinCards || [DEFAULT_CHARACTER_SKIN]);
     this.notice.textContent = 'Cartas: ' + ownedSkinIds.size + ' / ' + manager.getCatalog().length;
     this.gallery.replaceChildren();
     for (const skin of manager.getCatalog()) {
@@ -43,8 +44,8 @@ export default class WardrobePanel {
       button.setAttribute('aria-pressed', String(equipped));
       button.setAttribute('aria-label', skin.name + (equipped ? ', equipada' : ', equipar'));
       const image = element('img', 'html-game-ui__wardrobe-option-image');
-      image.src = asset(skin.portrait);
-      image.alt = '';
+      image.src = asset(skin.cardAsset || skin.portrait);
+      image.alt = skin.name;
       image.draggable = false;
       const name = element('span', 'html-game-ui__wardrobe-option-name', skin.name);
       const status = element('span', 'html-game-ui__wardrobe-option-status', equipped ? 'EQUIPADA' : 'EQUIPAR');
