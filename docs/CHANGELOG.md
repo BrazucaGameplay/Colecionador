@@ -1,3 +1,10 @@
+## 2.41.222 — implementar infraestrutura de sessão autoritativa (24/12/2026)
+
+- Adicionado o Durable Object SQLite `GameSession` e o binding `GAME_SESSIONS` no Worker.
+- Criado o fluxo autenticado de emissão/renovação de ticket vinculado ao UID Firebase; tickets aleatórios são armazenados como hash, expiram em 30 segundos e só podem ser consumidos uma vez.
+- Implementado WebSocket hibernável com snapshot de transporte, sequência monotônica e reconexão por novo ticket.
+- Intenções de movimento, alvo, ataque e habilidade permanecem bloqueadas com `SIMULATION_NOT_READY`; nenhuma simulação, recompensa ou mutação de progresso foi habilitada.
+
 ## 2.41.221 — definir arquitetura de combate autoritativo (24/12/2026)
 
 - Documentada a separação entre simulação autoritativa no servidor e apresentação no Phaser.

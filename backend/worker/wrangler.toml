@@ -10,3 +10,11 @@ binding = "DB"
 database_name = "colecionador-saves"
 database_id = "33b4a545-bfc8-4b72-8868-5a1f508065eb"
 migrations_dir = "migrations"
+
+[[durable_objects.bindings]]
+name = "GAME_SESSIONS"
+class_name = "GameSession"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["GameSession"]

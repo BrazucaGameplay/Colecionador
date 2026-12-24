@@ -1,6 +1,6 @@
 # Arquitetura de combate autoritativo
 
-**Estado:** desenho técnico definido; runtime autoritativo ainda não implementado.  
+**Estado:** Fase A (infraestrutura de sessão) implementada; simulação autoritativa e migração dos domínios de jogo ainda não implementadas.  
 **Escopo:** tornar verificáveis as mortes, recompensas, drops, aquisição e qualidade de cartas que alimentam inventário, sacrifício e intimidade.
 
 ## 1. Problema atual
@@ -20,7 +20,7 @@ Separar autoridade de gameplay da apresentação:
 - **Cloudflare Durable Object por sessão de jogo:** mantém estado vivo e ordenado da simulação, executa ticks autoritativos, recebe intenções por WebSocket e publica snapshots/eventos confirmados. O estado da sessão é isolado por UID e ilha/encontro.
 - **D1:** permanece a fonte persistente do agregado da conta e dos recibos idempotentes. Recompensas confirmadas são aplicadas ao agregado em transação; o Durable Object não substitui o registro persistente da conta.
 
-O arquivo `backend/worker/wrangler.toml` atualmente declara somente o Worker e o binding D1. Não há namespace ou binding de Durable Objects configurado. A implantação da autoridade em tempo real depende de adicionar essa infraestrutura e suas migrações de binding antes de ativar o novo fluxo.
+A Fase A adiciona o binding `GAME_SESSIONS` e a classe SQLite `GameSession` ao Worker. O endpoint autenticado `POST /v1/session/ticket` cria uma sessão ou emite novo ticket para reconexão, sempre vinculando a sessão ao UID extraído do Firebase. O ticket é aleatório, armazenado somente como hash, expira em 30 segundos e é consumido uma única vez no upgrade WebSocket. O Durable Object persiste a sequência de mensagens, envia snapshot de transporte e permite reconexão com novo ticket. Esta infraestrutura ainda não executa gameplay: comandos de movimento/ataque/habilidade são explicitamente rejeitados com `SIMULATION_NOT_READY`, e nenhum estado de combate ou recompensa é aceito do cliente.
 
 ## 3. Contrato da sessão
 
@@ -104,7 +104,7 @@ Não será criada uma migração de compatibilidade para saves antigos. A implem
 
 ## 10. Ordem de implementação
 
-- **Fase A — Infraestrutura de sessão:** Durable Object, autenticação, WebSocket, sequenciamento, snapshot e reconexão.
+- **Fase A — Infraestrutura de sessão (implementada):** Durable Object SQLite, autenticação Firebase no Worker, tickets de uso único com expiração, WebSocket hibernável, sequenciamento, snapshot de transporte e emissão de novo ticket para reconexão. O protocolo ainda rejeita intenções de gameplay até a Fase B.
 - **Fase B — Núcleo determinístico:** estado lógico de jogador/inimigos, relógio fixo, navegação, movimento, IA, dano e morte.
 - **Fase C — Conteúdo de combate:** ataques, habilidades, projéteis, efeitos, passivas e Bosses.
 - **Fase D — Recompensas:** XP, Gold, drops, cartas e qualidade gerados no servidor.

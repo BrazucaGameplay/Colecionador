@@ -1,3 +1,5 @@
+export { GameSession } from "./game-session.js";
+
 const FIREBASE_JWKS_URL = "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com";
 const FIREBASE_ISSUER = projectId => `https://securetoken.google.com/${projectId}`;
 let jwksCache = { keys: null, expiresAt: 0 };
@@ -128,6 +130,74 @@ async function handleRequest(request, env) {
 
   if (url.pathname === "/health" && request.method === "GET") {
     return json({ ok: true, service: "colecionador-api", storage: "d1" });
+  }
+
+  if (url.pathname === "/v1/session/ticket" && request.method === "POST") {
+    const user = await verifyFirebaseToken(request, env);
+    const rawBody = await request.text();
+    if (new TextEncoder().encode(rawBody).byteLength > 2048) {
+      return json({ ok: false, code: "INVALID_SESSION_REQUEST", error: "A solicitação de sessão excede o limite permitido." }, 413);
+    }
+
+    let payload = {};
+    if (rawBody) {
+      try {
+        payload = JSON.parse(rawBody);
+      } catch {
+        return json({ ok: false, code: "INVALID_JSON", error: "A solicitação de sessão não contém JSON válido." }, 400);
+      }
+    }
+    if (!payload || typeof payload !== "object" || Array.isArray(payload) ||
+        Object.keys(payload).some(key => key !== "sessionId")) {
+      return json({ ok: false, code: "INVALID_SESSION_REQUEST", error: "A solicitação de sessão contém campos inválidos." }, 400);
+    }
+
+    const isNewSession = payload.sessionId === undefined;
+    const sessionId = isNewSession ? crypto.randomUUID() : payload.sessionId;
+    if (typeof sessionId !== "string" ||
+        !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(sessionId)) {
+      return json({ ok: false, code: "INVALID_SESSION_ID", error: "O identificador da sessão é inválido." }, 400);
+    }
+
+    const session = env.GAME_SESSIONS.get(env.GAME_SESSIONS.idFromName(sessionId));
+    const issueResponse = await session.fetch("https://session.internal/internal/issue-ticket", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ uid: user.uid, sessionId, create: isNewSession })
+    });
+    const issued = await issueResponse.json();
+    if (!issueResponse.ok) return json(issued, issueResponse.status);
+
+    const webSocketUrl = new URL("/v1/session/connect", url);
+    webSocketUrl.protocol = url.protocol === "https:" ? "wss:" : "ws:";
+    webSocketUrl.searchParams.set("sessionId", sessionId);
+    webSocketUrl.searchParams.set("ticket", issued.ticket);
+    return json({
+      ok: true,
+      sessionId,
+      ticket: issued.ticket,
+      expiresAt: issued.expiresAt,
+      webSocketUrl: webSocketUrl.toString(),
+      simulation: { status: "not-ready" }
+    });
+  }
+
+  if (url.pathname === "/v1/session/connect" && request.method === "GET") {
+    if ((request.headers.get("upgrade") || "").toLowerCase() !== "websocket") {
+      return json({ ok: false, code: "WEBSOCKET_REQUIRED", error: "Esta rota exige uma conexão WebSocket." }, 426);
+    }
+    const sessionId = url.searchParams.get("sessionId") || "";
+    const ticket = url.searchParams.get("ticket") || "";
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(sessionId) ||
+        !/^[A-Za-z0-9_-]{43}$/.test(ticket)) {
+      return json({ ok: false, code: "INVALID_SESSION_TICKET", error: "O ticket ou identificador da sessão é inválido." }, 401);
+    }
+    const session = env.GAME_SESSIONS.get(env.GAME_SESSIONS.idFromName(sessionId));
+    const internalUrl = new URL(request.url);
+    internalUrl.hostname = "session.internal";
+    internalUrl.pathname = "/connect";
+    internalUrl.search = "?ticket=" + encodeURIComponent(ticket);
+    return session.fetch(new Request(internalUrl, request));
   }
 
   if (url.pathname === "/v1/state" && request.method === "GET") {
