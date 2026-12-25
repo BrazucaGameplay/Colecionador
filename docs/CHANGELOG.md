@@ -1,3 +1,8 @@
+## 2.41.264 — reorganizar destinos no painel de ilhas (25/12/2026)
+
+- Movido o Bosque do Guardião para logo após a Floresta dos Novatos e antes da Cordilheira Nefasta.
+- Atualizada a ordem do catálogo, que é a fonte usada pelo painel de escolha; nenhum requisito de acesso foi alterado.
+
 ## 2.41.263 — tornar estruturas inteiras tocáveis (25/12/2026)
 
 - Substituída a detecção por máscara de pixels por uma área retangular baseada nos limites visuais completos do sprite, com tolerância adicional para toque.
