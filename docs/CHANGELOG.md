@@ -1,3 +1,10 @@
+## 2.41.251 — reorganizar o Vestiário e incluir desarme de skin (25/12/2026)
+
+- Migrado o Vestiário para o painel de tela cheia usado nas interfaces recentes, com grade rolável e ações explícitas por carta.
+- Identificação visível da skin equipada; ação `DESEQUIPAR` retorna ao Novato e persiste `selectedSkinId`.
+- Removidos textos descritivos do painel.
+- Versão PATCH: 2.41.250 → 2.41.251.
+
 ## 2.41.250 — integrar as cartas Skin Flamejante e Skin Slime (25/12/2026)
 
 - Associadas as cartas WebP enviadas aos IDs de skin já existentes: Skin Flamejante (`skin_01`) e Skin Slime (`skin_2`).

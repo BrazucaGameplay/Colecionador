@@ -17,10 +17,8 @@ const definitions = {
   },
   wardrobe: {
     label: 'Vestiário',
-    className: 'html-game-ui__panel--vertical html-game-ui__panel--wardrobe',
-    frameAsset: asset('assets/ui/panels/Painel_1440x2160.webp'),
-    closeable: true,
-    backable: true
+    className: 'html-game-ui__panel--fullscreen html-game-ui__panel--wardrobe',
+    closeable: true
   },
   bestiary: {
     label: 'Bestiário',

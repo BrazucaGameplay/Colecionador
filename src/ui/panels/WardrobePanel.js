@@ -8,8 +8,18 @@ export default class WardrobePanel {
     this.host = host;
     this.busy = false;
     this.root = element('section', 'html-game-ui__wardrobe');
+    this.root.setAttribute('aria-label', 'Vestiário');
+
+    this.header = element('header', 'html-game-ui__wardrobe-header');
+    this.title = element('h1', 'html-game-ui__wardrobe-title', 'VESTIÁRIO');
+    this.equippedName = element('span', 'html-game-ui__wardrobe-current');
+    this.header.append(this.title, this.equippedName);
+
     this.gallery = element('div', 'html-game-ui__wardrobe-gallery');
-    this.root.append(this.gallery);
+    this.status = element('div', 'html-game-ui__wardrobe-status');
+    this.status.setAttribute('role', 'status');
+    this.status.setAttribute('aria-live', 'polite');
+    this.root.append(this.header, this.gallery, this.status);
     host.append(this.root);
     this.refresh();
   }
@@ -19,47 +29,64 @@ export default class WardrobePanel {
   }
 
   refresh() {
-    if (!this.root) return;
-    const manager = this.manager;
-    if (!manager) return;
+    if (!this.root || !this.manager) return;
+    const selectedSkinId = this.manager.getSelectedSkin();
+    const selectedSkin = this.manager.getCatalog().find(skin => skin.id === selectedSkinId);
+    this.equippedName.textContent = selectedSkin ? 'EQUIPADA: ' + selectedSkin.name.toUpperCase() : '';
+
     const ownedSkinIds = new Set(this.game?.saveManager?.data?.skinCards || [DEFAULT_CHARACTER_SKIN]);
-    const ownedCards = manager.getCatalog().filter(skin =>
+    const ownedCards = this.manager.getCatalog().filter(skin =>
       skin.status === 'ready' && ownedSkinIds.has(skin.id) && Boolean(skin.cardAsset)
     );
     this.gallery.replaceChildren();
+
     for (const skin of ownedCards) {
-      const equipped = skin.id === manager.getSelectedSkin();
-      const button = element('button', 'html-game-ui__wardrobe-option' + (equipped ? ' is-equipped' : ''));
-      button.type = 'button';
-      button.disabled = this.busy || equipped;
-      button.setAttribute('aria-pressed', String(equipped));
-      button.setAttribute('aria-label', skin.name + (equipped ? ', equipada' : ', equipar'));
+      const equipped = skin.id === selectedSkinId;
+      const isDefault = skin.id === DEFAULT_CHARACTER_SKIN;
+      const card = element('article', 'html-game-ui__wardrobe-card' + (equipped ? ' is-equipped' : ''));
       const image = element('img', 'html-game-ui__wardrobe-option-image');
       image.src = asset(skin.cardAsset);
       image.alt = skin.name;
       image.draggable = false;
-      button.append(image);
-      button.addEventListener('click', () => this.equip(skin.id));
-      this.gallery.append(button);
+
+      const name = element('h2', 'html-game-ui__wardrobe-card-name', skin.name);
+      const state = element('span', 'html-game-ui__wardrobe-card-state', equipped ? 'EQUIPADA' : '');
+      const action = element('button', 'html-game-ui__wardrobe-action' + (equipped ? ' is-equipped' : ''));
+      action.type = 'button';
+      action.textContent = equipped
+        ? (isDefault ? 'EM USO' : 'DESEQUIPAR')
+        : 'EQUIPAR';
+      action.disabled = this.busy || (equipped && isDefault);
+      action.setAttribute('aria-label', equipped && !isDefault
+        ? 'Desequipar ' + skin.name + ' e voltar para Novato'
+        : equipped ? 'Novato equipado' : 'Equipar ' + skin.name);
+      action.addEventListener('click', () => this.equip(equipped ? DEFAULT_CHARACTER_SKIN : skin.id));
+
+      card.append(image, name, state, action);
+      this.gallery.append(card);
     }
   }
 
   async equip(skinId) {
     if (this.busy || !this.manager) return;
+    const ownedSkinIds = new Set(this.game?.saveManager?.data?.skinCards || [DEFAULT_CHARACTER_SKIN]);
+    if (!ownedSkinIds.has(skinId)) return;
+
     this.busy = true;
+    this.status.textContent = '';
     this.refresh();
     try {
-      const loaded = await loadPlayerSpriteSkin(this.game, skinId);
-      if (!loaded) throw new Error('Não foi possível carregar esta skin.');
-      const result = this.manager.selectSkin(skinId);
-      if (!result.changed && result.reason !== 'already-selected') {
-        throw new Error('Não foi possível equipar esta skin.');
+      if (skinId !== DEFAULT_CHARACTER_SKIN) {
+        const loaded = await loadPlayerSpriteSkin(this.game, skinId);
+        if (!loaded) throw new Error('load-failed');
       }
+      const result = this.manager.selectSkin(skinId);
+      if (!result.changed && result.reason !== 'already-selected') throw new Error('select-failed');
       this.game.registry?.set('initialCharacterSkinId', skinId);
       this.game.writeProgress?.({ selectedSkinId: skinId });
       this.game.uiScene?.htmlUI?.refresh?.();
-    } catch (error) {
-      this.gallery.setAttribute('aria-label', error?.message || 'Falha ao trocar a skin.');
+    } catch {
+      this.status.textContent = 'NÃO FOI POSSÍVEL ALTERAR A SKIN';
     } finally {
       this.busy = false;
       this.refresh();
