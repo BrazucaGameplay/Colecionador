@@ -2,7 +2,7 @@
 
 ## Contrato de animação
 
-As três skins selecionáveis fornecem quatro estados: parado (`idle`), correndo (`running`), combate (`combat`) e morte (`dying`). Cada estado possui metadados JSON e uma imagem de origem; Novato usa um contact sheet JPEG no estado parado, preparado em memória pelo carregador.
+As quatro skins selecionáveis fornecem quatro estados: parado (`idle`), correndo (`running`), combate (`combat`) e morte (`dying`). Cada estado possui metadados JSON e uma imagem de origem; Novato usa um contact sheet JPEG no estado parado, preparado em memória pelo carregador.
 
 A Skin 02 usa os quatro atlas exportados pelo Grab3D Sprite Sheet Generator. Cada atlas mede 4608 × 3072 px, contém células de 384 × 384 px, oito direções e 12 quadros por direção. O FPS é definido pelo próprio export:
 - Parado: 12 FPS.
@@ -17,7 +17,7 @@ Os metadados mantêm um pivô único por atlas. Não há escala, pivô ou normal
 - `src/data/characters/CharacterSkinCatalog.js`: catálogo, retrato e quatro arquivos por skin.
 - `src/data/characters/CharacterAnimationCatalog.js`: comportamento dos quatro estados.
 - `SkinManager.js`: valida os assets e aplica a skin selecionada no Vestiário.
-- `CharacterSpriteAssetLoader.js`: carrega sob demanda os assets da skin selecionada e registra os contratos existentes: formato legado da Skin Original (quadros de 128 × 128), Grab3D da Skin 02 (quadros de 384 × 384) e Novato (atlas Grab3D/grade com quadros de 256 × 256). O contact sheet de parado do Novato é separado e tem o fundo removido em memória; o arquivo original permanece intacto. Cria oito animações direcionais por estado.
+- `CharacterSpriteAssetLoader.js`: carrega sob demanda os assets da skin selecionada e registra os contratos existentes: formato legado da Skin Original (quadros de 128 × 128), Grab3D da Skin 02 (quadros de 384 × 384), Novato (atlas Grab3D/grade com quadros de 256 × 256) e atlas nomeados do Lobo Invernal (quadros em objeto, grupos direcionais explícitos ou derivados dos nomes `dir_<direção>_frame_<índice>`). O contact sheet de parado do Novato é separado e tem o fundo removido em memória; o arquivo original permanece intacto. Cria oito animações direcionais por estado.
 - `CharacterSpriteRenderer.js`: apresenta a animação atual com escala base única e pivô definido pelo atlas.
 - `Game.js`: conecta coleção independente, seleção, renderer e persistência.
 - `HtmlGameUI.js`: exibe retratos e páginas do perfil.
@@ -58,7 +58,7 @@ A skin só pode ser selecionada quando a carta pertence à coleção independent
 - **Carregamento:** na inicialização, somente os quatro pacotes da skin selecionada são carregados. A skin alternativa é carregada sob demanda quando ativada e permanece em cache após a primeira carga. Para Novato, o estado parado usa o contact sheet JPEG existente, separado em quadros e com fundo removido em memória.
 - **Novato:** skin inicial pronta e selecionável; usa quatro estados, com carta e retrato WebP em `public/assets/cards/skin/`.
 - **Skin 01:** pronta e selecionável; mantém seus quatro atlas anteriores e é vendida por 10 Gold.
-- **Skin 02:** quatro atlas Grab3D integrados ao contrato de runtime; é vendida por 10 Gold. As quatro animações foram validadas e aprovadas pelo usuário em teste físico no Android em 28/11/2026. Correções finalizadas, sem pendência de calibração.
+- **Skin 02:** quatro atlas Grab3D integrados ao contrato de runtime; é vendida por 10 Gold. As quatro animações foram validadas e aprovadas pelo usuário em teste físico no Android em 28/11/2026. Correções finalizadas, sem pendência de calibração.\n- **Lobo Invernal:** carta `lobo-512x768.webp` e retrato `lobo-perfil-1200x1575.webp`; quatro atlas direcionais 8 × 8. Corrida usa 5 FPS e morte 8 FPS, conforme os metadados; parado e combate usam o fallback de 12 FPS porque os respectivos JSON não declaram FPS. O pivô de 0,8379 vem do atlas de corrida e é usado como fallback somente nos atlas sem pivô declarado. Venda por 10 Gold. A conferência visual e funcional no Android ainda é necessária.
 - Retratos da Skin Original e Skin 02: WebP (`perfilSkin1.webp` em cada pasta), validados por assinatura RIFF/WEBP. Novato usa `novato_perfil.webp` e `novato_carta.webp`, ambos em `public/assets/cards/skin/`. O Vestiário só exibe entradas com `cardAsset` próprio; não reutiliza retratos como cartas.
 
 ## Decisões finais da Skin 02

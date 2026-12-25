@@ -1,3 +1,11 @@
+## 2.41.245 — integrar a skin Lobo Invernal (25/12/2026)
+
+- Cadastrada a carta Lobo Invernal com arte 2:3 e retrato próprios.
+- Integrados os atlas enviados para parado, corrida, combate e morte, com sequências direcionais e FPS definidos pelos metadados disponíveis.
+- Ampliado o carregador para reconhecer atlas nomeados com frames em objeto e animações direcionais explícitas.
+- Lobo Invernal disponível na Loja por 10 Gold e no Vestiário após a aquisição.
+- Versão PATCH: 2.41.244 → 2.41.245.
+
 ## 2.41.238 — corrigir validação dos assets da skin Novato (24/12/2026)
 
 - Corrigidos os identificadores locais do validador para evitar colisão com as variáveis já usadas na validação da Skin 02.

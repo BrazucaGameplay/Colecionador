@@ -52,6 +52,26 @@ export const CHARACTER_SKINS = Object.freeze({
       combat: 'combate',
       dying: 'morte'
     })
+  }),
+  skin_lobo: Object.freeze({
+    id: 'skin_lobo',
+    name: 'Lobo Invernal',
+    shopPrice: 10,
+    status: 'ready',
+    selectable: true,
+    directory: 'assets/characters/sprites/skin-lobo/',
+    portrait: 'assets/cards/skin/lobo-perfil-1200x1575.webp',
+    cardAsset: 'assets/cards/skin/lobo-512x768.webp',
+    portraitKey: 'skin-portrait-skin_lobo',
+    directionOrder: Object.freeze(['S', 'SW', 'W', 'NW', 'N', 'NE', 'E', 'SE']),
+    pivotY: 0.8379,
+    animationImages: Object.freeze({ combat: 'lobo-combate-8x8-256.webp' }),
+    animations: Object.freeze({
+      idle: 'lobo-parado-8x8-256',
+      running: 'runfast-8x8-256-nitidez',
+      combat: 'lobo-combate-8x8-256',
+      dying: 'lobo-morte-8x8'
+    })
   })
 });
 
