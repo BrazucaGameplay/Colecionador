@@ -1,3 +1,12 @@
+## 2.41.259 — unificar o acompanhamento da câmera (25/12/2026)
+
+- Centralizado o movimento da câmera em um único interpolador controlado por delta, removendo a alternância entre `startFollow` do Phaser e retorno manual.
+- Formalizados os modos FOLLOW, MANUAL e RETURN; o arraste suspende o acompanhamento, e a ordem de movimento retorna à posição do jogador antes de retomar FOLLOW.
+- Aumentada a resposta do acompanhamento e acelerada a retomada após arraste, com convergência explícita para eliminar deslocamento residual.
+- Preservados zoom, pinça, arraste, limites do mundo, viewport lógico e câmera HUD.
+- Incluída cobertura dos estados e da convergência nos testes de câmera.
+- Versão PATCH: 2.41.258 → 2.41.259.
+
 ## 2.41.258 — unificar o toque das estruturas e portais (25/12/2026)
 
 - As interações passam a validar o pixel opaco do asset renderizado, usando os limites reais do objeto e uma tolerância curta para toque.

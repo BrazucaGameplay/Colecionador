@@ -5,15 +5,12 @@ import CameraController from '../src/systems/camera/CameraController.js';
 function makeCamera() {
   return {
     width: 400, height: 300, zoom: 0.4, scrollX: 0, scrollY: 0,
-    setBounds(x, y, width, height) { this.bounds = { x, y, width, height }; return this; },
     setZoom(value) { this.zoom = value; return this; },
-    startFollow(target, roundPixels, lerpX, lerpY) { this.follow = { target, roundPixels, lerpX, lerpY }; },
-    stopFollow() { this.follow = null; },
     setViewport(_x, _y, width, height) { this.width = width; this.height = height; }
   };
 }
 
-test('retorno após arraste interpola até o sprite sem salto de câmera', () => {
+test('retorno após arraste converge rapidamente sem salto e mantém acompanhamento contínuo', () => {
   const camera = makeCamera();
   const resizeHandlers = new Map();
   const scene = {
@@ -33,8 +30,8 @@ test('retorno após arraste interpola até o sprite sem salto de câmera', () =>
   const controller = new CameraController(scene);
   controller.initialize(target);
   controller.inputCamera.setZoom(0.4);
-  assert.equal(camera.follow.target, target);
 
+  assert.equal(controller.mode, 'follow');
   controller.handleManualPan();
   controller.inputCamera.scrollX = 80;
   controller.inputCamera.scrollY = 60;
@@ -42,15 +39,24 @@ test('retorno após arraste interpola até o sprite sem salto de câmera', () =>
   target.y = 650;
   controller.followPlayer({ smoothReturn: true });
 
-  assert.equal(camera.follow, null);
-  assert.equal(controller.manualFollow, true);
+  assert.equal(controller.mode, 'return');
   controller.update(16.67);
   assert.ok(controller.inputCamera.scrollX > 80 && controller.inputCamera.scrollX < 500);
-  assert.ok(controller.inputCamera.scrollY > 60 && controller.inputCamera.scrollY < 450);
+  assert.ok(controller.inputCamera.scrollY > 60 && controller.inputCamera.scrollY < 500);
 
   for (let i = 0; i < 240; i++) controller.update(16.67);
-  assert.ok(Math.abs(controller.inputCamera.scrollX - 500) < 1);
-  assert.ok(Math.abs(controller.inputCamera.scrollY - 500) < 1);
+  assert.equal(controller.mode, 'follow');
+  assert.ok(Math.abs(controller.inputCamera.scrollX - 500) < 0.5);
+  assert.ok(Math.abs(controller.inputCamera.scrollY - 500) < 0.5);
+
+  target.x = 900;
+  target.y = 850;
+  const beforeX = controller.inputCamera.scrollX;
+  const beforeY = controller.inputCamera.scrollY;
+  controller.update(16.67);
+  assert.ok(controller.inputCamera.scrollX > beforeX);
+  assert.ok(controller.inputCamera.scrollY > beforeY);
+
   controller.destroy();
   assert.equal(resizeHandlers.size, 0);
 });

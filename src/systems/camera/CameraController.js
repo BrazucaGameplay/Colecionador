@@ -1,8 +1,10 @@
 import { getCanvasLogicalSize, getRenderPixelRatio, toRenderPixels } from '../../core/rendering/CanvasResolutionController.js';
 
 const CAMERA_ZOOM = Object.freeze({ min: 0.18, max: 0.6, default: 0.18 });
-const CAMERA_FOLLOW_LERP = 0.06;
-const CAMERA_RETURN_SPEED = 2.0;
+const CAMERA_MODE = Object.freeze({ FOLLOW: 'follow', MANUAL: 'manual', RETURN: 'return' });
+const CAMERA_FOLLOW_SPEED = 8;
+const CAMERA_RETURN_SPEED = 12;
+const CAMERA_SETTLE_DISTANCE = 0.5;
 
 /** Exposes logical CSS-pixel camera coordinates over Phaser's physical render viewport. */
 export default class CameraController {
@@ -12,8 +14,7 @@ export default class CameraController {
     this.camera = null;
     this.uiCamera = null;
     this.target = null;
-    this.followActive = false;
-    this.manualFollow = false;
+    this.mode = CAMERA_MODE.MANUAL;
     this.pixelRatio = getRenderPixelRatio();
     this.inputCamera = this.createLogicalCameraAdapter();
     this.handleCanvasResolutionChange = this.resize.bind(this);
@@ -59,7 +60,7 @@ export default class CameraController {
           : { x: 0, y: 0 };
       },
       stopFollow() {
-        owner.camera?.stopFollow();
+        owner.handleManualPan();
         return this;
       }
     };
@@ -80,33 +81,37 @@ export default class CameraController {
   getMaximumZoom() { return CAMERA_ZOOM.max; }
 
   followPlayer({ smoothReturn = false } = {}) {
-    if (!this.camera || !this.target || this.followActive) return;
-    if (smoothReturn) {
-      this.camera.stopFollow();
-      this.manualFollow = true;
-      this.followActive = true;
-      return;
-    }
-    this.manualFollow = false;
-    this.camera.startFollow(this.target, false, CAMERA_FOLLOW_LERP, CAMERA_FOLLOW_LERP);
-    this.followActive = true;
+    if (!this.camera || !this.target) return;
+    this.mode = smoothReturn ? CAMERA_MODE.RETURN : CAMERA_MODE.FOLLOW;
   }
 
   update(delta = 16.67) {
-    if (!this.manualFollow || !this.camera || !this.target) return;
+    if (!this.camera || !this.target || this.mode === CAMERA_MODE.MANUAL) return;
     const elapsed = Math.max(0, Number(delta) || 0);
     if (elapsed === 0) return;
-    const alpha = 1 - Math.exp(-CAMERA_RETURN_SPEED * elapsed / 1000);
+
     const desiredX = this.target.x - this.inputCamera.width / 2;
     const desiredY = this.target.y - this.inputCamera.height / 2;
-    this.inputCamera.scrollX += (desiredX - this.inputCamera.scrollX) * alpha;
-    this.inputCamera.scrollY += (desiredY - this.inputCamera.scrollY) * alpha;
+    const deltaX = desiredX - this.inputCamera.scrollX;
+    const deltaY = desiredY - this.inputCamera.scrollY;
+    const distance = Math.hypot(deltaX, deltaY);
+
+    if (this.mode === CAMERA_MODE.RETURN && distance <= CAMERA_SETTLE_DISTANCE) {
+      this.inputCamera.scrollX = desiredX;
+      this.inputCamera.scrollY = desiredY;
+      this.mode = CAMERA_MODE.FOLLOW;
+    } else {
+      const speed = this.mode === CAMERA_MODE.RETURN ? CAMERA_RETURN_SPEED : CAMERA_FOLLOW_SPEED;
+      const alpha = 1 - Math.exp(-speed * elapsed / 1000);
+      this.inputCamera.scrollX += deltaX * alpha;
+      this.inputCamera.scrollY += deltaY * alpha;
+    }
+
     this.clampToWorld();
   }
 
   handleManualPan() {
-    this.followActive = false;
-    this.manualFollow = false;
+    if (this.camera) this.mode = CAMERA_MODE.MANUAL;
   }
 
   clampToWorld() {
@@ -170,8 +175,7 @@ export default class CameraController {
     this.uiCamera = null;
     this.camera = null;
     this.target = null;
-    this.followActive = false;
-    this.manualFollow = false;
+    this.mode = CAMERA_MODE.MANUAL;
     this.inputCamera = null;
     this.scene = null;
   }
