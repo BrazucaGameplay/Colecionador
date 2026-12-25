@@ -46,7 +46,7 @@ test('inicializa zoom lógico 0.18x e segue o sprite visual pelo controlador', (
   assert.equal(f.mainCamera.follow, undefined);
   assert.deepEqual(f.mainCamera.viewport, { x: 0, y: 0, width: 400, height: 300 });
   assert.equal(f.mainCamera.roundPixels, false);
-  assert.equal(controller.getMinimumZoom(), 0.18);
+  assert.equal(controller.getMinimumZoom(), 0.12);
   assert.equal(controller.getMaximumZoom(), 0.6);
   assert.ok(f.listeners.has('canvasresolutionchange'));
   controller.destroy();

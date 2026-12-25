@@ -1,6 +1,6 @@
 import { getCanvasLogicalSize, getRenderPixelRatio, toRenderPixels } from '../../core/rendering/CanvasResolutionController.js';
 
-const CAMERA_ZOOM = Object.freeze({ min: 0.18, max: 0.6, default: 0.18 });
+const CAMERA_ZOOM = Object.freeze({ min: 0.12, max: 0.6, default: 0.18 });
 const CAMERA_MODE = Object.freeze({ FOLLOW: 'follow', MANUAL: 'manual', RETURN: 'return' });
 const CAMERA_FOLLOW_SPEED = 8;
 const CAMERA_RETURN_SPEED = 12;

@@ -1,3 +1,9 @@
+## 2.41.260 — ampliar o limite de afastamento da câmera (25/12/2026)
+
+- Reduzido o zoom mínimo de 0,18× para 0,12×, permitindo afastar mais a câmera pela pinça.
+- Mantido o zoom inicial em 0,18× e o limite de aproximação em 0,6×.
+- Versão PATCH: 2.41.259 → 2.41.260.
+
 ## 2.41.259 — unificar o acompanhamento da câmera (25/12/2026)
 
 - Centralizado o movimento da câmera em um único interpolador controlado por delta, removendo a alternância entre `startFollow` do Phaser e retorno manual.
