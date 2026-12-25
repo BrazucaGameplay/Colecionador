@@ -1,3 +1,9 @@
+## 2.41.268 — padronizar indicadores de portal em todos os mapas (25/12/2026)
+
+- Unificada a escala visual dos indicadores, independente do mapa e do zoom da câmera.
+- Corrigido o posicionamento: o afastamento configurado agora é aplicado no mundo antes da compensação de escala, evitando que rótulos sejam deslocados para fora da tela.
+- Removida a ampliação específica que fazia o indicador da Base destoar dos demais.
+
 ## 2.41.267 — manter indicador legível no zoom mínimo (25/12/2026)
 
 - O marcador de retorno compensa dinamicamente o zoom lógico da câmera, mantendo tamanho legível à distância sem ampliar ou cobrir a ponte.

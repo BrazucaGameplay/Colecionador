@@ -57,20 +57,22 @@ export function createIslandPortal(scene, config) {
   const isReturnPortal = config?.id !== 'island-07';
   const title = isReturnPortal ? 'RETORNO' : 'PORTAL';
   const markerY = -labelOffset;
-  const markerBaseScale = Number(definition.portalMarkerScale) > 0 ? Number(definition.portalMarkerScale) : 0.82;
-  const marker = scene.add.container(Number(definition.discoveryLabelOffsetX) || 0, 0)
-    .setScale(markerBaseScale);
-  // Compensa o zoom lógico para manter o indicador legível sem ampliar a ponte.
+  // O marcador usa uma escala única em pixels de tela. Sua posição no mundo
+  // fica fora do container escalado para que offsets grandes não o afastem da câmera.
+  const marker = scene.add.container(
+    Number(definition.discoveryLabelOffsetX) || 0,
+    markerY
+  );
   const updateMarkerScale = () => {
     const zoom = scene.cameraController?.inputCamera?.zoom || 0.12;
-    marker.setScale(markerBaseScale / Math.max(0.12, zoom));
+    marker.setScale(1 / Math.max(0.12, zoom));
   };
   updateMarkerScale();
   scene.events.on('update', updateMarkerScale);
   scene.events.once('shutdown', () => scene.events.off('update', updateMarkerScale));
-  const glow = scene.add.circle(0, markerY - 44, 22, 0xf4c76a, 0.2)
+  const glow = scene.add.circle(0, -44, 22, 0xf4c76a, 0.2)
     .setStrokeStyle(4, 0xffe0a0, 0.95);
-  const titleText = scene.add.text(0, markerY, title, {
+  const titleText = scene.add.text(0, 0, title, {
     fontFamily: 'Almendra, Georgia, serif',
     fontSize: '25px',
     fontStyle: 'bold',
@@ -81,7 +83,7 @@ export function createIslandPortal(scene, config) {
     padding: { x: 12, y: 6 },
     align: 'center'
   }).setOrigin(0.5);
-  const actionText = scene.add.text(0, markerY + 48, (isReturnPortal ? 'TOQUE PARA VOLTAR' : 'TOQUE PARA VIAJAR'), {
+  const actionText = scene.add.text(0, 48, (isReturnPortal ? 'TOQUE PARA VOLTAR' : 'TOQUE PARA VIAJAR'), {
     fontFamily: 'Cormorant Garamond, Georgia, serif',
     fontSize: '16px',
     fontStyle: 'bold',
