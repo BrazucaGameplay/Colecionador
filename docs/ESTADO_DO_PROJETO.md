@@ -1,6 +1,6 @@
 # Harem Paradise — estado atual do projeto
 
-**Atualizado em:** 24/12/2026  
+**Atualizado em:** 25/12/2026  
 **Repositório:** `BrazucaGameplay/Colecionador`  
 **Branch:** `main`
 

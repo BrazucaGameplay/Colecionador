@@ -30,11 +30,13 @@ export function getCharacterAnimationsForSkin(skin) {
     if (!basename) return null;
     result[id] = Object.freeze({
       ...base,
+      ...(skin.animationSettings?.[id] || {}),
       key: skin.id === 'skin_01' ? base.key : 'character-animation-' + skin.id + '-' + id,
       file: basename,
       path: skin.directory + basename,
       imagePath: skin.directory + (skin.animationImages?.[id] || basename + '.png'),
-      contactSheet: skin.contactSheets?.includes(id) === true
+      contactSheet: skin.contactSheets?.includes(id) === true,
+      directionOrder: skin.directionOrder || null
     });
   }
   return Object.freeze(result);

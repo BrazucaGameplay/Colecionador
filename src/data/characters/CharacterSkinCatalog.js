@@ -65,6 +65,12 @@ export const CHARACTER_SKINS = Object.freeze({
     portraitKey: 'skin-portrait-skin_lobo',
     directionOrder: Object.freeze(['S', 'SW', 'W', 'NW', 'N', 'NE', 'E', 'SE']),
     pivotY: 0.8379,
+    animationSettings: Object.freeze({
+      idle: Object.freeze({ fps: 6 }),
+      running: Object.freeze({ fps: 5 }),
+      combat: Object.freeze({ fps: 8 }),
+      dying: Object.freeze({ fps: 8 })
+    }),
     animationImages: Object.freeze({ combat: 'lobo-combate-8x8-256.webp' }),
     animations: Object.freeze({
       idle: 'lobo-parado-8x8-256',

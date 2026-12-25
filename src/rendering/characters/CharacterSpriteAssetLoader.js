@@ -298,7 +298,7 @@ function registerNamedAtlas(scene, skin, item, metadata, texture) {
     throw new Error('Atlas nomeado incompleto: ' + skin.id + '/' + item.file);
   }
 
-  const fps = Number(metadata.meta?.fps ?? metadata.meta?.animation?.fps ?? metadata.fps ?? 12);
+  const fps = Number(item.fps ?? metadata.meta?.fps ?? metadata.meta?.animation?.fps ?? metadata.fps ?? 12);
   if (!Number.isFinite(fps) || fps <= 0) throw new Error('FPS inválido: ' + item.file);
   const pivotValues = new Set();
   for (let directionIndex = 0; directionIndex < directions.length; directionIndex++) {
@@ -327,7 +327,7 @@ function registerNamedAtlas(scene, skin, item, metadata, texture) {
           rect.x + rect.w > atlasWidth || rect.y + rect.h > atlasHeight) {
         throw new Error('Quadro fora do atlas: ' + item.file + '/' + name);
       }
-      const pivotY = Number(record.pivot?.y ?? skin.pivotY);
+      const pivotY = Number(record.pivot?.y ?? item.pivotY ?? skin.pivotY);
       if (!Number.isFinite(pivotY) || pivotY <= 0 || pivotY > 1) throw new Error('Pivô inválido: ' + item.file);
       pivotValues.add(pivotY);
       if (!texture.has(name)) texture.add(name, 0, rect.x, rect.y, rect.w, rect.h);

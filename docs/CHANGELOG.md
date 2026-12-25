@@ -1,3 +1,10 @@
+## 2.41.246 — ajustar animações e validar os atlas do Lobo Invernal (25/12/2026)
+
+- Definidos FPS-base específicos para parado (6), corrida (5), combate (8) e morte (8), respeitando o multiplicador global do runtime.
+- Incluída validação da carta, retrato, dimensões, oito direções e oito quadros por estado nos quatro atlas do Lobo Invernal.
+- Corrigida a documentação da estrutura e removido o arquivo residual inválido `8.png`, sem referências no código.
+- Versão PATCH: 2.41.245 → 2.41.246.
+
 ## 2.41.245 — integrar a skin Lobo Invernal (25/12/2026)
 
 - Cadastrada a carta Lobo Invernal com arte 2:3 e retrato próprios.

@@ -100,3 +100,76 @@ for (const [animation, definition] of Object.entries(novatoAssets)) {
   }
 }
 console.log('Skin Novato validada: carta, retrato e quatro animações direcionais.');
+
+
+const loboSpriteDirectory = 'public/assets/characters/sprites/skin-lobo';
+const loboCardDirectory = 'public/assets/cards/skin';
+for (const file of ['lobo-512x768.webp', 'lobo-perfil-1200x1575.webp']) {
+  const bytes = await readFile(path.join(loboCardDirectory, file));
+  if (bytes.toString('ascii', 0, 4) !== 'RIFF' || bytes.toString('ascii', 8, 12) !== 'WEBP') {
+    throw new Error('Asset WebP inválido da skin Lobo Invernal: ' + file);
+  }
+}
+const loboAtlasDefinitions = [
+  { id: 'idle', json: 'lobo-parado-8x8-256.json', image: 'lobo-parado-8x8-256.png', width: 2048, height: 2048, frameHeight: 256 },
+  { id: 'running', json: 'runfast-8x8-256-nitidez.json', image: 'runfast-8x8-256-nitidez.png', width: 2048, height: 2048, frameHeight: 256 },
+  { id: 'combat', json: 'lobo-combate-8x8-256.json', image: 'lobo-combate-8x8-256.webp', width: 2048, height: 2048, frameHeight: 256 },
+  { id: 'dying', json: 'lobo-morte-8x8.json', image: 'lobo-morte-8x8.png', width: 2048, height: 2040, frameHeight: 255 }
+];
+for (const definition of loboAtlasDefinitions) {
+  const metadata = JSON.parse(await readFile(path.join(loboSpriteDirectory, definition.json), 'utf8'));
+  const image = await readFile(path.join(loboSpriteDirectory, definition.image));
+  if (definition.image.endsWith('.png')) {
+    if (image.toString('hex', 0, 8) !== '89504e470d0a1a0a' ||
+        image.readUInt32BE(16) !== definition.width ||
+        image.readUInt32BE(20) !== definition.height) {
+      throw new Error('Atlas PNG inválido da skin Lobo Invernal: ' + definition.image);
+    }
+  } else if (image.toString('ascii', 0, 4) !== 'RIFF' || image.toString('ascii', 8, 12) !== 'WEBP') {
+    throw new Error('Atlas WebP inválido da skin Lobo Invernal: ' + definition.image);
+  }
+  if (metadata.meta?.size?.w !== definition.width ||
+      metadata.meta?.size?.h !== definition.height ||
+      !metadata.frames || Array.isArray(metadata.frames) ||
+      Object.keys(metadata.frames).length !== 64) {
+    throw new Error('Metadados/dimensões inválidos da skin Lobo Invernal: ' + definition.json);
+  }
+  const groups = new Map();
+  if (definition.id === 'idle') {
+    for (const [name, record] of Object.entries(metadata.frames)) {
+      const match = /^dir_(\d+)_frame_(\d+)$/.exec(name);
+      if (!match) throw new Error('Nome de quadro parado inválido: ' + name);
+      const direction = Number(match[1]);
+      if (direction < 0 || direction > 7) throw new Error('Direção parada inválida: ' + name);
+      if (!groups.has(direction)) groups.set(direction, []);
+      groups.get(direction).push({ index: Number(match[2]), record });
+    }
+  } else {
+    const directionOrder = ['S', 'SW', 'W', 'NW', 'N', 'NE', 'E', 'SE'];
+    const animations = Object.entries(metadata.animations || {});
+    if (animations.length !== 8) throw new Error('O atlas deve declarar oito sequências: ' + definition.id);
+    for (const [groupName, names] of animations) {
+      const directionName = groupName.match(/_(S|SW|W|NW|N|NE|E|SE)$/)?.[1];
+      const direction = directionOrder.indexOf(directionName);
+      if (direction < 0 || groups.has(direction) || !Array.isArray(names)) {
+        throw new Error('Grupo direcional inválido: ' + groupName);
+      }
+      groups.set(direction, names.map((name, index) => ({ index, record: metadata.frames[name] })));
+    }
+  }
+  if (groups.size !== 8) throw new Error('A skin Lobo Invernal precisa de oito direções: ' + definition.id);
+  for (const [direction, frames] of groups) {
+    if (frames.length !== 8 || new Set(frames.map(frame => frame.index)).size !== 8) {
+      throw new Error('A sequência deve ter oito quadros: ' + definition.id + '/d' + direction);
+    }
+    for (const { record } of frames) {
+      const rect = record?.frame || record?.rect;
+      if (!rect || rect.w !== 256 || rect.h !== definition.frameHeight ||
+          rect.x < 0 || rect.y < 0 ||
+          rect.x + rect.w > definition.width || rect.y + rect.h > definition.height) {
+        throw new Error('Quadro fora do atlas da skin Lobo Invernal: ' + definition.id);
+      }
+    }
+  }
+}
+console.log('Skin Lobo Invernal validada: carta, retrato e quatro atlas com oito direções.');
