@@ -1,3 +1,9 @@
+## 2.41.265 — melhorar indicador e confirmação de retorno dos portais (25/12/2026)
+
+- Reduzido o tamanho do indicador do portal e de seus textos; reposicionado acima da estrutura para não cobrir a ponte.
+- Portais de ilhas passam a indicar “RETORNO / TOQUE PARA VOLTAR”.
+- O toque no portal em qualquer ilha fora da Base abre o painel “RETORNO À BASE” em vez de viajar imediatamente. A saída exige selecionar a Base no painel.
+
 ## 2.41.264 — reorganizar destinos no painel de ilhas (25/12/2026)
 
 - Movido o Bosque do Guardião para logo após a Floresta dos Novatos e antes da Cordilheira Nefasta.

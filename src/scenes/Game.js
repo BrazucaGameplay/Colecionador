@@ -448,10 +448,8 @@ export default class Game extends Phaser.Scene {
       if (approach) this.gameplayCommands?.enqueue({ type: 'move-player', x: approach.x, y: approach.y });
       return true;
     }
-    if (this.activeIslandId !== 'island-07') {
-      void this.worldTransition?.travelTo('island-07');
-      return true;
-    }
+    // A saída sempre passa pelo painel de destinos, inclusive em mapas com acesso pago.
+    // A confirmação explícita evita retorno acidental e mantém a mesma navegação da Base.
     this.uiScene?.openPanel('islands');
     return true;
   }

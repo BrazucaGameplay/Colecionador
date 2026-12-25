@@ -54,32 +54,33 @@ export function createIslandPortal(scene, config) {
     ? (Number(definition.discoveryLabelOffsetY) || 0)
     : (Number(definition.discoveryLabelOffsetY) || (hasPortalAsset ? portalImageHeight + 70 : 590));
 
-  const title = 'PORTAL';
+  const isReturnPortal = config?.id !== 'island-07';
+  const title = isReturnPortal ? 'RETORNO' : 'PORTAL';
   const markerY = -labelOffset;
   const marker = scene.add.container(Number(definition.discoveryLabelOffsetX) || 0, 0)
-    .setScale(Number(definition.portalMarkerScale) > 0 ? Number(definition.portalMarkerScale) : 1);
-  const glow = scene.add.circle(0, markerY - 58, 28, 0xf4c76a, 0.2)
+    .setScale(Number(definition.portalMarkerScale) > 0 ? Number(definition.portalMarkerScale) : 0.82);
+  const glow = scene.add.circle(0, markerY - 44, 22, 0xf4c76a, 0.2)
     .setStrokeStyle(4, 0xffe0a0, 0.95);
   const titleText = scene.add.text(0, markerY, title, {
     fontFamily: 'Almendra, Georgia, serif',
-    fontSize: '32px',
+    fontSize: '25px',
     fontStyle: 'bold',
     color: '#ffe8a6',
     stroke: '#281307',
-    strokeThickness: 7,
+    strokeThickness: 5,
     backgroundColor: 'rgba(20, 12, 28, 0.9)',
-    padding: { x: 16, y: 8 },
+    padding: { x: 12, y: 6 },
     align: 'center'
   }).setOrigin(0.5);
-  const actionText = scene.add.text(0, markerY + 48, 'TOQUE PARA VIAJAR', {
+  const actionText = scene.add.text(0, markerY + 48, (isReturnPortal ? 'TOQUE PARA VOLTAR' : 'TOQUE PARA VIAJAR'), {
     fontFamily: 'Cormorant Garamond, Georgia, serif',
-    fontSize: '21px',
+    fontSize: '16px',
     fontStyle: 'bold',
     color: '#ffffff',
     stroke: '#21150d',
-    strokeThickness: 6,
+    strokeThickness: 4,
     backgroundColor: 'rgba(38, 24, 12, 0.92)',
-    padding: { x: 14, y: 7 },
+    padding: { x: 10, y: 5 },
     align: 'center'
   }).setOrigin(0.5);
 
