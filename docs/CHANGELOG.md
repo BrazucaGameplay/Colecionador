@@ -1,3 +1,8 @@
+## 2.41.266 — ampliar indicador e área de toque da ponte (25/12/2026)
+
+- Aumentada a escala do indicador de retorno e afastado mais para cima da ponte.
+- Ampliada a área de interação para abranger a ponte e o próprio indicador, facilitando o toque em telas pequenas.
+
 ## 2.41.265 — melhorar indicador e confirmação de retorno dos portais (25/12/2026)
 
 - Reduzido o tamanho do indicador do portal e de seus textos; reposicionado acima da estrutura para não cobrir a ponte.
