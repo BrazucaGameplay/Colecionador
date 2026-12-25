@@ -69,12 +69,19 @@ export default class CharacterSpriteRenderer {
     const pivot=this.scene.playerAtlasPivots?.get(animation.key) ?? 0.9375;
     this.sprite.setOrigin(0.5,pivot).setScale(this.getAnimationScale(animationId));
     this.currentAnimation=animationId;
+    this.sprite.setPosition(this.x, this.y + this.getAnimationOffsetY(animationId));
     this.sprite.play(key, true);
     if (this.actionState.activeAction && !animation.loop) {
       this.sprite.once(ANIMATION_COMPLETE_EVENT, this.onActionComplete, this);
     }
     this.depthManager.apply(this.sprite,this.y,'actor');
     return {changed:true,skinId:id};
+  }
+
+  getAnimationOffsetY(animationId = this.currentAnimation) {
+    return this.skinId === 'skin_lobo' && animationId === 'idle'
+      ? 24 * this.baseScale
+      : 0;
   }
 
   getAnimationScale(animationId = this.currentAnimation) {
@@ -121,6 +128,7 @@ export default class CharacterSpriteRenderer {
     }
     if (!force && this.currentAnimation === id) return;
     this.currentAnimation = id;
+    this.sprite.setPosition(this.x, this.y + this.getAnimationOffsetY(id));
     this.sprite.setScale(this.getAnimationScale(id));
     this.sprite.play(key, true);
   }
@@ -166,6 +174,7 @@ export default class CharacterSpriteRenderer {
     this.sprite.off(ANIMATION_COMPLETE_EVENT, this.onActionComplete, this);
     this.actionToken = started.action.token;
     this.currentAnimation = actionId;
+    this.sprite.setPosition(this.x, this.y + this.getAnimationOffsetY(actionId));
     this.sprite.setScale(this.getAnimationScale(actionId));
     const playConfig = {
       key,
@@ -214,7 +223,7 @@ export default class CharacterSpriteRenderer {
   setTransform(x, y) {
     this.x = x;
     this.y = y;
-    this.sprite.setPosition(x, y);
+    this.sprite.setPosition(x, y + this.getAnimationOffsetY());
     this.shadow.setPosition(x, y - 2);
     this.depthManager.apply(this.shadow, y, 'shadow');
     this.depthManager.apply(this.sprite, y, 'actor');

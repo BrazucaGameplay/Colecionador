@@ -1,3 +1,9 @@
+## 2.41.249 — ajustar contato do Lobo Invernal com o chão (25/12/2026)
+
+- Deslocado somente o sprite da animação parado 24 unidades de mundo para baixo, proporcional à escala.
+- Mantidas a pose original e a posição da sombra; corrida, combate e morte não foram alterados.
+- Versão PATCH: 2.41.248 → 2.41.249.
+
 ## 2.41.248 — reduzir a escala visual do personagem (25/12/2026)
 
 - Reduzida em 20% a escala-base do personagem, de 1,35 para 1,08.
