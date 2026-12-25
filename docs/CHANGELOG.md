@@ -1,3 +1,9 @@
+## 2.41.253 — orientar corrida pela rota, não pela separação (25/12/2026)
+
+- A direção visual do jogador passa a seguir o próximo segmento da rota de navegação.
+- O desvio lateral usado para evitar sobreposição entre atores deixa de alimentar a orientação da animação, eliminando oscilações artificiais do vetor de movimento.
+- Versão PATCH: 2.41.252 → 2.41.253.
+
 ## 2.41.252 — estabilizar a direção da animação de corrida (25/12/2026)
 
 - Adicionada margem angular de histerese na seleção das oito direções do personagem.

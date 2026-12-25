@@ -104,15 +104,6 @@ export default class CharacterSpriteRenderer {
     if (Math.hypot(x, y) < 0.0001 || this.actionState.activeAction) return;
     const sector = Math.PI / 4;
     const angle = Math.atan2(x, y);
-    const currentCenter = this.direction * sector;
-    const angularDifference = Math.atan2(
-      Math.sin(angle - currentCenter),
-      Math.cos(angle - currentCenter)
-    );
-    // Mantém a direção atual até ultrapassar a fronteira com margem,
-    // evitando alternância de atlas quando o vetor oscila entre setores.
-    const hysteresis = Math.PI / 18;
-    if (Math.abs(angularDifference) <= sector / 2 + hysteresis) return;
     const nextDirection = ((Math.round(angle / sector) % 8) + 8) % 8;
     if (nextDirection === this.direction) return;
     this.direction = nextDirection;

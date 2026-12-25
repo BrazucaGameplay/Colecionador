@@ -236,8 +236,8 @@ export default class MovementEngine {
       }
 
       let remaining = (Number(actor.speed) || 0) * elapsed / 1000;
-      let movedX = 0;
-      let movedY = 0;
+      let facingX = 0;
+      let facingY = 0;
 
       while (remaining > 0 && state.route.length) {
         const point = state.route[0];
@@ -250,6 +250,10 @@ export default class MovementEngine {
         }
 
         const step = Math.min(distance, remaining);
+        // A orientação visual segue o segmento da rota, não o deslocamento
+        // corrigido pela separação de atores, que pode oscilar lateralmente.
+        facingX = dx;
+        facingY = dy;
         const nx = dx / distance;
         const ny = dy / distance;
         const separation = this.getSeparationVector(record);
@@ -302,8 +306,6 @@ export default class MovementEngine {
           break;
         }
         actor.setPosition(nextX, nextY);
-        movedX = actualX;
-        movedY = actualY;
         remaining = Math.max(0, remaining - actualDistance);
 
         if (!validDestination || actualDistance + 0.0001 < step || step < distance) break;
@@ -314,7 +316,7 @@ export default class MovementEngine {
         actor.setMoving(false);
         continue;
       }
-      if (Math.hypot(movedX, movedY) > 0.0001) actor.setFacing(movedX, movedY);
+      if (Math.hypot(facingX, facingY) > 0.0001) actor.setFacing(facingX, facingY);
 
       if (!state.route.length) {
         actor.setMoving(false);
