@@ -951,7 +951,6 @@ export default class HtmlPanel {
         intimacy?.experience || 0, intimacy?.experienceToNextLevel || 100].join(':');
     }).join('|');
     if (signature === this.waifuEquipSignature && this.waifuEquipSlots.children.length === 3) {
-      this.refreshWaifuSkinButtons();
       return;
     }
     this.waifuEquipSignature = signature;
@@ -996,7 +995,6 @@ export default class HtmlPanel {
       ? equipped.findIndex(card => card?.instanceId === this.waifuEquipSelectedInstanceId)
       : -1;
     this.renderWaifuPassiveSummary(equipped, selectedIndex >= 0 ? selectedIndex : null);
-    this.refreshWaifuSkinButtons();
   }
 
   renderWaifuPassiveSummary(equipped, selectedIndex = null) {
