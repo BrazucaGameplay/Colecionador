@@ -1,3 +1,9 @@
+## 2.41.262 — corrigir a área de toque do portal da Floresta dos Novatos (25/12/2026)
+
+- Criada uma área de toque explícita sobre o indicador visual “PORTAL / TOQUE PARA VIAJAR” da Árvore Ancestral.
+- A área do indicador é verificada antes da máscara alfa da árvore, que antes interceptava a interação e deixava o texto sem alvo tocável.
+- Mantido o toque na arte da árvore, o alcance de aproximação e o destino da interação.
+
 ## 2.41.261 — iniciar no zoom mínimo (25/12/2026)
 
 - Alterado o zoom inicial da câmera de 0,18× para 0,12×, igualando-o ao mínimo permitido.

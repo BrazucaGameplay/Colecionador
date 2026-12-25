@@ -407,6 +407,13 @@ export default class Game extends Phaser.Scene {
 
   isInteractionHit(interaction, worldX, worldY, objectId = interaction?.targetObjectId || interaction?.id) {
     if (!interaction || !Number.isFinite(worldX) || !Number.isFinite(worldY)) return false;
+    const touchArea = interaction.touchArea;
+    if (touchArea && Number(touchArea.width) > 0 && Number(touchArea.height) > 0) {
+      const touchX = worldX - interaction.x - (Number(touchArea.offsetX) || 0);
+      const touchY = worldY - interaction.y - (Number(touchArea.offsetY) || 0);
+      if (Math.abs(touchX) <= touchArea.width / 2 && Math.abs(touchY) <= touchArea.height / 2) return true;
+    }
+
     let target = this.worldObjects?.find(object => object.getData?.('worldObjectId') === objectId) || null;
     if (!target && interaction === this.islandConfig?.interactions?.islandHub) {
       target = this.islandPortal?.getData?.('portalHitTarget') || null;
