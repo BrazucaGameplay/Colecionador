@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import WorldDepthManager from '../src/world/WorldDepthManager.js';
 import WorldCollisionManager from '../src/world/WorldCollisionManager.js';
 import { ISLAND_01_LAYOUT, TREE_SPACING } from '../src/world/map-layout/island-01.js';
+import { ISLAND_07_LAYOUT } from '../src/world/map-layout/island-07.js';
 
 test('layout da floresta usa dois tipos de árvores, coordenadas fixas e uma ancestral', () => {
   const ids = new Set();
@@ -144,4 +145,18 @@ test('cada um dos quatro pacotes possui PNG e JSON correspondentes', async () =>
 test('a escala visual padrão do protagonista foi aumentada sem alterar os quadros', () => {
   assert.equal(DEFAULT_CHARACTER_SCALE, 1.35);
   assert.ok(DEFAULT_CHARACTER_SCALE > 0.95);
+});
+
+
+test('todas as estruturas da Base possuem colisão proporcional à sua largura visual', () => {
+  assert.equal(ISLAND_07_LAYOUT.length, 8);
+  for (const item of ISLAND_07_LAYOUT) {
+    const shapes = item.collision?.shapes;
+    assert.ok(Array.isArray(shapes) && shapes.length > 0, 'Colisão ausente: ' + item.id);
+    const shape = shapes[0];
+    assert.equal(shape.type, 'ellipse', 'Forma de colisão inesperada: ' + item.id);
+    assert.ok(shape.radiusX >= item.targetHeight * 0.34,
+      'Colisão horizontal estreita para a estrutura: ' + item.id);
+    assert.ok(shape.radiusY > 0, 'Colisão vertical inválida: ' + item.id);
+  }
 });

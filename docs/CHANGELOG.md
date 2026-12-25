@@ -1,3 +1,10 @@
+## 2.41.255 — ampliar as colisões das estruturas da Base (25/12/2026)
+
+- Ajustadas as áreas de bloqueio das oito estruturas da Base para acompanhar melhor a largura de suas fundações visuais.
+- Mantida a colisão elíptica e a posição de ancoragem; o jogador continua podendo contornar as estruturas.
+- Incluído teste para impedir colisões ausentes ou estreitas demais no layout da Base.
+- Versão PATCH: 2.41.254 → 2.41.255.
+
 ## 2.41.254 — suavizar trajetórias do personagem (25/12/2026)
 
 - Simplificada a rota calculada em grade por meio de atalhos com linha de visão livre e validação contínua de área caminhável.
