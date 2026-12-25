@@ -36,12 +36,12 @@ function createScene() {
   return { scene, mainCamera, hudCamera, listeners, removed };
 }
 
-test('inicializa zoom lógico 0.18x e segue o sprite visual pelo controlador', () => {
+test('inicializa no zoom mínimo 0.12x e segue o sprite visual pelo controlador', () => {
   const f = createScene();
   const controller = new CameraController(f.scene);
   const sprite = { id: 'rendered-player', x: 600, y: 500 };
   assert.equal(controller.initialize(sprite), f.mainCamera);
-  assert.equal(controller.inputCamera.zoom, 0.18);
+  assert.equal(controller.inputCamera.zoom, 0.12);
   assert.equal(controller.mode, 'follow');
   assert.equal(f.mainCamera.follow, undefined);
   assert.deepEqual(f.mainCamera.viewport, { x: 0, y: 0, width: 400, height: 300 });

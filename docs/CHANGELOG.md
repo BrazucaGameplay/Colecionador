@@ -1,3 +1,9 @@
+## 2.41.261 — iniciar no zoom mínimo (25/12/2026)
+
+- Alterado o zoom inicial da câmera de 0,18× para 0,12×, igualando-o ao mínimo permitido.
+- Mantido o intervalo de zoom de 0,12× a 0,6× e o comportamento da pinça.
+- Versão PATCH: 2.41.260 → 2.41.261.
+
 ## 2.41.260 — ampliar o limite de afastamento da câmera (25/12/2026)
 
 - Reduzido o zoom mínimo de 0,18× para 0,12×, permitindo afastar mais a câmera pela pinça.
