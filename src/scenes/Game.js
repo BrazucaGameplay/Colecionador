@@ -413,9 +413,17 @@ export default class Game extends Phaser.Scene {
         ? this.islandPortal?.getData?.('portalHitTarget') || null
         : null);
 
-    // Estruturas interativas usam toda a área visual retangular do sprite.
-    // Não exigir que o toque coincida com pixels opacos: copas, vãos e detalhes
-    // transparentes deixam de criar pequenos pontos difíceis de acertar no celular.
+    // Áreas explícitas prevalecem sobre os limites visuais estreitos do sprite.
+    const hitArea = interaction.hitArea || {};
+    const hitOffsetX = Number(hitArea.offsetX) || 0;
+    const hitOffsetY = Number(hitArea.offsetY) || 0;
+    if (Number(hitArea.width) > 0 && Number(hitArea.height) > 0) {
+      const dx = worldX - interaction.x - hitOffsetX;
+      const dy = worldY - interaction.y - hitOffsetY;
+      return Math.abs(dx) <= hitArea.width / 2 && Math.abs(dy) <= hitArea.height / 2;
+    }
+
+    // Sem área explícita, estruturas usam os limites visuais do sprite.
     if (target?.getBounds) {
       const bounds = target.getBounds();
       if (bounds.width > 0 && bounds.height > 0) {
@@ -427,12 +435,8 @@ export default class Game extends Phaser.Scene {
       }
     }
 
-    const hitArea = interaction.hitArea || {};
-    const dx = worldX - interaction.x - (Number(hitArea.offsetX) || 0);
-    const dy = worldY - interaction.y - (Number(hitArea.offsetY) || 0);
-    if (Number(hitArea.width) > 0 && Number(hitArea.height) > 0) {
-      return Math.abs(dx) <= hitArea.width / 2 && Math.abs(dy) <= hitArea.height / 2;
-    }
+    const dx = worldX - interaction.x - hitOffsetX;
+    const dy = worldY - interaction.y - hitOffsetY;
     const radiusX = Number(hitArea.radiusX ?? interaction.radiusX) || 0;
     const radiusY = Number(hitArea.radiusY ?? interaction.radiusY) || radiusX;
     if (radiusX > 0 && radiusY > 0) return (dx * dx) / (radiusX * radiusX) + (dy * dy) / (radiusY * radiusY) <= 1;

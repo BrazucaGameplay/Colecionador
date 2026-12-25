@@ -1,3 +1,8 @@
+## 2.41.267 — manter indicador legível no zoom mínimo (25/12/2026)
+
+- O marcador de retorno compensa dinamicamente o zoom lógico da câmera, mantendo tamanho legível à distância sem ampliar ou cobrir a ponte.
+- Ampliada a área de toque; áreas explícitas passam a ter prioridade sobre os limites estreitos do sprite.
+
 ## 2.41.266 — ampliar indicador e área de toque da ponte (25/12/2026)
 
 - Aumentada a escala do indicador de retorno e afastado mais para cima da ponte.
