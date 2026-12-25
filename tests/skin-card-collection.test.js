@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { executeProgressionCommand, initializeProtectedState, mergeClientState } from '../backend/worker/src/progression.js';
 import { DEFAULT_CHARACTER_SKIN } from '../src/data/characters/CharacterSkinCatalog.js';
+import { getDemonAltarReward } from '../src/data/economy/demon-altar.js';
 
 function createCommandDatabase() {
   return {
@@ -100,4 +101,67 @@ test('servidor rejeita compra duplicada ou sem Gold suficiente', async () => {
     }, { state: poor, revision: 0 }),
     error => error.code === 'INSUFFICIENT_GOLD'
   );
+});
+
+
+test('sacrifício remove cartas e credita Moedas Demoníacas na transação protegida', async () => {
+  const definition = (await import('../src/data/waifus/catalog.js')).WAIFU_CATALOG[0];
+  const card = {
+    instanceId: 'waifu-sacrifice-test',
+    waifuId: definition.id,
+    quality: 'D',
+    intimacy: { level: 1, experience: 0, experienceToNextLevel: 100 }
+  };
+  const state = initializeProtectedState({
+    progressionAuthorityVersion: 1,
+    waifus: [card],
+    waifuIntimacy: { [card.instanceId]: card.intimacy },
+    waifuHouseSlots: Array(12).fill(null),
+    inventoryItems: { 'demon-coin': 5 }
+  });
+  const reward = getDemonAltarReward(card);
+  const response = await executeProgressionCommand(
+    { DB: createCommandDatabase() },
+    'uid-sacrifice-test',
+    {
+      commandId: 'b0f2b02c-0ed2-4c0b-a3b4-5ed48c5d4b21',
+      type: 'waifu.sacrifice',
+      expectedRevision: 0,
+      payload: { instanceIds: [card.instanceId] }
+    },
+    { state, revision: 0 }
+  );
+  assert.equal(response.result.changed, true);
+  assert.equal(response.result.consumedCount, 1);
+  assert.equal(response.result.reward, reward);
+  assert.equal(response.account.state.waifus.length, 0);
+  assert.equal(response.account.state.inventoryItems['demon-coin'], 5 + reward);
+  assert.equal(response.account.state.waifuIntimacy[card.instanceId], undefined);
+});
+
+test('servidor rejeita sacrifício de carta alocada na Casa sem alterar a conta', async () => {
+  const definition = (await import('../src/data/waifus/catalog.js')).WAIFU_CATALOG[0];
+  const card = { instanceId: 'waifu-housed-test', waifuId: definition.id, quality: 'D' };
+  const state = initializeProtectedState({
+    progressionAuthorityVersion: 1,
+    waifus: [card],
+    waifuHouseSlots: [card.instanceId, ...Array(11).fill(null)],
+    inventoryItems: { 'demon-coin': 5 }
+  });
+  await assert.rejects(
+    executeProgressionCommand(
+      { DB: createCommandDatabase() },
+      'uid-sacrifice-test',
+      {
+        commandId: 'b0f2b02c-0ed2-4c0b-a3b4-5ed48c5d4b22',
+        type: 'waifu.sacrifice',
+        expectedRevision: 0,
+        payload: { instanceIds: [card.instanceId] }
+      },
+      { state, revision: 0 }
+    ),
+    error => error.code === 'CARD_UNAVAILABLE'
+  );
+  assert.equal(state.waifus.length, 1);
+  assert.equal(state.inventoryItems['demon-coin'], 5);
 });

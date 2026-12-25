@@ -163,6 +163,8 @@ export default class DemonAltarPanel {
           'unavailable': 'O altar não está disponível neste momento.',
           'pending': 'Já existe um sacrifício em processamento.',
           'invalid-selection': 'Seleção inválida. Escolha somente cartas livres da Jaula.',
+          'CARD_UNAVAILABLE': 'Uma das cartas não está mais disponível na Jaula.',
+          'command-unavailable': 'O serviço de sacrifício não está disponível. Nenhuma carta foi consumida.',
           'not-owned': 'Uma das cartas não está mais disponível na Jaula.',
           'collection-changed': 'A coleção mudou durante a confirmação. Revise a seleção e tente novamente.'
         };

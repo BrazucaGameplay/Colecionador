@@ -1,3 +1,10 @@
+## 2.41.256 — persistir sacrifícios pelo comando protegido (25/12/2026)
+
+- O Altar Demoníaco passa a executar `waifu.sacrifice` no servidor, que remove as cartas e credita as Moedas Demoníacas na mesma transação.
+- Removida a mutação local seguida de snapshot assíncrono, que podia exibir o resultado sem confirmação durável e restaurar cartas após recarregar.
+- Incluídos testes do comando autoritativo e da rejeição de cartas alocadas na Casa.
+- Versão PATCH: 2.41.255 → 2.41.256.
+
 ## 2.41.255 — ampliar as colisões das estruturas da Base (25/12/2026)
 
 - Ajustadas as áreas de bloqueio das oito estruturas da Base para acompanhar melhor a largura de suas fundações visuais.

@@ -168,11 +168,6 @@ export default class Game extends Phaser.Scene {
       inventory: this.itemInventory,
       command: (type, payload) => this.executeProgressionCommand(type, payload),
       canUse: () => this.activeIslandId === 'island-07' && this.player?.alive === true,
-      save: () => {
-        if (this.saveManager?.corrupted) return { saved: false, reason: 'save-corrupted' };
-        if (this.saveManager?.incompatible) return { saved: false, reason: 'save-incompatible' };
-        return { saved: this.persistProgress() && this.flushProgress() };
-      }
     });
     this.quickPotionSlots = Array.isArray(this.savedProgress.quickPotionSlots)
       ? Array.from({ length: 2 }, (_, index) => {
