@@ -42,6 +42,6 @@ export function getCharacterAnimationsForSkin(skin) {
   return Object.freeze(result);
 }
 
-export const DEFAULT_CHARACTER_SCALE = 1.35;
+export const DEFAULT_CHARACTER_SCALE = 1.08;
 export const DEFAULT_IDLE_ANIMATION = 'idle';
 export const DEFAULT_MOVEMENT_ANIMATION = 'running';

@@ -1,3 +1,10 @@
+## 2.41.248 — reduzir a escala visual do personagem (25/12/2026)
+
+- Reduzida em 20% a escala-base do personagem, de 1,35 para 1,08.
+- A redução é compartilhada por todas as animações e skins; proporções relativas entre estados são preservadas.
+- A sombra acompanha a escala-base pelo cálculo existente.
+- Versão PATCH: 2.41.247 → 2.41.248.
+
 ## 2.41.247 — aplicar a nova corrida do Lobo Invernal (25/12/2026)
 
 - Ligado o JSON atualizado ao PNG enviado `lobo-corrida-8x8-2048.png`.
