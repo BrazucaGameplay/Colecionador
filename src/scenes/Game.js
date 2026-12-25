@@ -405,12 +405,42 @@ export default class Game extends Phaser.Scene {
     window.dispatchEvent(new CustomEvent('colecionador:loading-progress', { detail: { progress, message } }));
   }
 
+  isInteractionHit(interaction, worldX, worldY, objectId = interaction?.targetObjectId || interaction?.id) {
+    if (!interaction || !Number.isFinite(worldX) || !Number.isFinite(worldY)) return false;
+    let target = this.worldObjects?.find(object => object.getData?.('worldObjectId') === objectId) || null;
+    if (!target && interaction === this.islandConfig?.interactions?.islandHub) {
+      target = this.islandPortal?.getData?.('portalHitTarget') || null;
+    }
+    if (target?.getBounds && target.frame && target.texture && this.textures?.getPixelAlpha) {
+      const bounds = target.getBounds();
+      const frame = target.frame;
+      if (!(bounds.width > 0) || !(bounds.height > 0) || !(frame.width > 0) || !(frame.height > 0)) return false;
+      const padding = Math.max(0, Math.min(0.2, Number(interaction.touchPadding) || 0.08));
+      const u = (worldX - bounds.x) / bounds.width;
+      const v = (worldY - bounds.y) / bounds.height;
+      if (u < -padding || u > 1 + padding || v < -padding || v > 1 + padding) return false;
+      const pixelX = Math.min(frame.width - 1, Math.max(0, Math.floor(Math.min(1, Math.max(0, u)) * frame.width)));
+      const pixelY = Math.min(frame.height - 1, Math.max(0, Math.floor(Math.min(1, Math.max(0, v)) * frame.height)));
+      const alpha = this.textures.getPixelAlpha(pixelX, pixelY, target.texture.key, frame.name);
+      return alpha !== null && alpha >= (Number(interaction.alphaThreshold) || 16);
+    }
+
+    const hitArea = interaction.hitArea || {};
+    const dx = worldX - interaction.x - (Number(hitArea.offsetX) || 0);
+    const dy = worldY - interaction.y - (Number(hitArea.offsetY) || 0);
+    if (Number(hitArea.width) > 0 && Number(hitArea.height) > 0) {
+      return Math.abs(dx) <= hitArea.width / 2 && Math.abs(dy) <= hitArea.height / 2;
+    }
+    const radiusX = Number(hitArea.radiusX ?? interaction.radiusX) || 0;
+    const radiusY = Number(hitArea.radiusY ?? interaction.radiusY) || radiusX;
+    if (radiusX > 0 && radiusY > 0) return (dx * dx) / (radiusX * radiusX) + (dy * dy) / (radiusY * radiusY) <= 1;
+    return false;
+  }
+
   tryInteractWithIslandHub(worldX, worldY) {
     const interaction = this.islandConfig?.interactions?.islandHub;
     if (!interaction || !this.player?.alive || !Number.isFinite(worldX) || !Number.isFinite(worldY)) return false;
-    const dx = worldX - interaction.x;
-    const dy = worldY - interaction.y;
-    if ((dx * dx) / (interaction.radiusX ** 2) + (dy * dy) / (interaction.radiusY ** 2) > 1) return false;
+    if (!this.isInteractionHit(interaction, worldX, worldY)) return false;
     if (Math.hypot(this.player.x - interaction.x, this.player.y - interaction.y) > interaction.activationRange) {
       const approach = this.navigation?.findNearestWalkablePoint(interaction.approach.x, interaction.approach.y, 32);
       if (approach) this.gameplayCommands?.enqueue({ type: 'move-player', x: approach.x, y: approach.y });
@@ -426,12 +456,7 @@ export default class Game extends Phaser.Scene {
   tryInteractWithStatueExchange(worldX, worldY) {
     const interaction = this.activeIslandId === 'island-02' ? this.islandConfig?.interactions?.statueExchange : null;
     if (!interaction || !this.player?.alive || !Number.isFinite(worldX) || !Number.isFinite(worldY)) return false;
-    const hitX = interaction.x + (Number(interaction.hitArea?.offsetX) || 0);
-    const hitY = interaction.y + (Number(interaction.hitArea?.offsetY) || 0);
-    const dx = worldX - hitX, dy = worldY - hitY;
-    const radiusX = Number(interaction.hitArea?.radiusX) || 0;
-    const radiusY = Number(interaction.hitArea?.radiusY) || radiusX;
-    if (!(radiusX > 0) || !(radiusY > 0) || (dx * dx) / (radiusX ** 2) + (dy * dy) / (radiusY ** 2) > 1) return false;
+    if (!this.isInteractionHit(interaction, worldX, worldY)) return false;
     if (Math.hypot(this.player.x - interaction.x, this.player.y - interaction.y) > interaction.activationRange) {
       const approach = this.navigation?.findNearestWalkablePoint(interaction.approach.x, interaction.approach.y, 32);
       if (approach) this.gameplayCommands?.enqueue({ type: 'move-player', x: approach.x, y: approach.y });
@@ -444,10 +469,7 @@ export default class Game extends Phaser.Scene {
   tryInteractWithDemonAltar(worldX, worldY) {
     const interaction = this.activeIslandId === 'island-07' ? this.islandConfig?.interactions?.demonAltar : null;
     if (!interaction || !this.player?.alive || !Number.isFinite(worldX) || !Number.isFinite(worldY)) return false;
-    const dx = worldX - interaction.x, dy = worldY - interaction.y;
-    const width = Number(interaction.hitArea?.width) || 0;
-    const height = Number(interaction.hitArea?.height) || 0;
-    if (!(width > 0) || !(height > 0) || Math.abs(dx) > width / 2 || Math.abs(dy) > height / 2) return false;
+    if (!this.isInteractionHit(interaction, worldX, worldY)) return false;
     if (Math.hypot(this.player.x - interaction.x, this.player.y - interaction.y) > interaction.activationRange) {
       const point = this.navigation?.findNearestWalkablePoint(interaction.approach.x, interaction.approach.y, 32);
       if (point) this.gameplayCommands?.enqueue({ type: 'move-player', x: point.x, y: point.y });
@@ -460,10 +482,7 @@ export default class Game extends Phaser.Scene {
   tryInteractWithHouse(worldX, worldY) {
     const interaction = this.activeIslandId === 'island-07' ? this.islandConfig?.interactions?.house : null;
     if (!interaction || !this.player?.alive || !Number.isFinite(worldX) || !Number.isFinite(worldY)) return false;
-    const dx = worldX - interaction.x, dy = worldY - interaction.y;
-    const radiusX = Number(interaction.hitArea?.radiusX) || 0;
-    const radiusY = Number(interaction.hitArea?.radiusY) || radiusX;
-    if (!(radiusX > 0) || !(radiusY > 0) || (dx * dx) / (radiusX ** 2) + (dy * dy) / (radiusY ** 2) > 1) return false;
+    if (!this.isInteractionHit(interaction, worldX, worldY)) return false;
     if (Math.hypot(this.player.x - interaction.x, this.player.y - interaction.y) > interaction.activationRange) {
       const approach = this.navigation?.findNearestWalkablePoint(interaction.approach.x, interaction.approach.y, 32);
       if (approach) this.gameplayCommands?.enqueue({ type: 'move-player', x: approach.x, y: approach.y });
@@ -476,9 +495,7 @@ export default class Game extends Phaser.Scene {
   tryInteractWithCage(worldX, worldY) {
     const interaction = this.activeIslandId === 'island-07' ? this.islandConfig?.interactions?.cage : null;
     if (!interaction || !this.player?.alive || !Number.isFinite(worldX) || !Number.isFinite(worldY)) return false;
-    const dx = worldX - interaction.x, dy = worldY - interaction.y;
-    const radiusX = Number(interaction.hitArea?.radiusX) || 0, radiusY = Number(interaction.hitArea?.radiusY) || radiusX;
-    if (!(radiusX > 0) || !(radiusY > 0) || (dx * dx) / (radiusX ** 2) + (dy * dy) / (radiusY ** 2) > 1) return false;
+    if (!this.isInteractionHit(interaction, worldX, worldY)) return false;
     if (Math.hypot(this.player.x - interaction.x, this.player.y - interaction.y) > interaction.activationRange) {
       const approach = this.navigation?.findNearestWalkablePoint(interaction.approach.x, interaction.approach.y, 32);
       if (approach) this.gameplayCommands?.enqueue({ type: 'move-player', x: approach.x, y: approach.y });
@@ -491,9 +508,7 @@ export default class Game extends Phaser.Scene {
   tryInteractWithBestiary(worldX, worldY) {
     const interaction = this.activeIslandId === 'island-07' ? this.islandConfig?.interactions?.bestiary : null;
     if (!interaction || !this.player?.alive || !Number.isFinite(worldX) || !Number.isFinite(worldY)) return false;
-    const dx = worldX - interaction.x, dy = worldY - interaction.y;
-    const radiusX = Number(interaction.hitArea?.radiusX) || 0, radiusY = Number(interaction.hitArea?.radiusY) || radiusX;
-    if (!(radiusX > 0) || !(radiusY > 0) || (dx * dx) / (radiusX ** 2) + (dy * dy) / (radiusY ** 2) > 1) return false;
+    if (!this.isInteractionHit(interaction, worldX, worldY)) return false;
     if (Math.hypot(this.player.x - interaction.x, this.player.y - interaction.y) > interaction.activationRange) {
       const approach = this.navigation?.findNearestWalkablePoint(interaction.approach.x, interaction.approach.y, 32);
       if (approach) this.gameplayCommands?.enqueue({ type: 'move-player', x: approach.x, y: approach.y });
@@ -506,11 +521,7 @@ export default class Game extends Phaser.Scene {
   tryInteractWithShop(worldX, worldY) {
     const interaction = this.activeIslandId === 'island-07' ? this.islandConfig?.interactions?.shop : null;
     if (!interaction || !this.player?.alive || !Number.isFinite(worldX) || !Number.isFinite(worldY)) return false;
-    const dx = worldX - interaction.x;
-    const hitWidth = Number(interaction.hitArea?.width) || 0;
-    const hitHeight = Number(interaction.hitArea?.height) || 0;
-    const hitCenterY = interaction.y + (Number(interaction.hitArea?.offsetY) || 0) + hitHeight / 2;
-    if (!(hitWidth > 0) || !(hitHeight > 0) || Math.abs(dx) > hitWidth / 2 || Math.abs(worldY - hitCenterY) > hitHeight / 2) return false;
+    if (!this.isInteractionHit(interaction, worldX, worldY)) return false;
     if (Math.hypot(this.player.x - interaction.x, this.player.y - interaction.y) > interaction.activationRange) {
       const approach = this.navigation?.findNearestWalkablePoint(interaction.approach.x, interaction.approach.y, 32);
       if (approach) this.gameplayCommands?.enqueue({ type: 'move-player', x: approach.x, y: approach.y });
@@ -523,10 +534,7 @@ export default class Game extends Phaser.Scene {
   tryInteractWithInventoryChest(worldX, worldY) {
     const interaction = this.activeIslandId === 'island-07' ? this.islandConfig?.interactions?.inventoryChest : null;
     if (!interaction || !this.player?.alive || !Number.isFinite(worldX) || !Number.isFinite(worldY)) return false;
-    const dx = worldX - interaction.x, dy = worldY - interaction.y;
-    const radiusX = Number(interaction.hitArea?.radiusX) || 0;
-    const radiusY = Number(interaction.hitArea?.radiusY) || radiusX;
-    if (!(radiusX > 0) || !(radiusY > 0) || (dx * dx) / (radiusX ** 2) + (dy * dy) / (radiusY ** 2) > 1) return false;
+    if (!this.isInteractionHit(interaction, worldX, worldY)) return false;
     if (Math.hypot(this.player.x - interaction.x, this.player.y - interaction.y) > interaction.activationRange) {
       const approach = this.navigation?.findNearestWalkablePoint(interaction.approach.x, interaction.approach.y, 32);
       if (approach) this.gameplayCommands?.enqueue({ type: 'move-player', x: approach.x, y: approach.y });

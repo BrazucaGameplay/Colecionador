@@ -44,6 +44,7 @@ export function createIslandPortal(scene, config) {
         .setScale(Number(definition.visualScale) || 0.55);
     }
     portalImageHeight = portalImage.displayHeight;
+    container.setData('portalHitTarget', portalImage);
     container.add(portalImage);
   }
 

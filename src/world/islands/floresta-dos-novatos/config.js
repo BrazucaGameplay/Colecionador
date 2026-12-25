@@ -31,7 +31,7 @@ export const ISLAND_01_CONFIG = Object.freeze({
   audioRegionId: 'island-01',
   interactions: Object.freeze({
     islandHub: Object.freeze({
-      id: 'ancestral-tree-hollow', x: 2048, y: 620, radiusX: 125, radiusY: 105,
+      id: 'ancestral-tree-hollow', targetObjectId: 'tree-ancestral-north', x: 2048, y: 620, radiusX: 125, radiusY: 105,
       activationRange: 300, approach: Object.freeze({ x: 2048, y: 840 })
     })
   })

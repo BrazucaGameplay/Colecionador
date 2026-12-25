@@ -1,3 +1,11 @@
+## 2.41.258 — unificar o toque das estruturas e portais (25/12/2026)
+
+- As interações passam a validar o pixel opaco do asset renderizado, usando os limites reais do objeto e uma tolerância curta para toque.
+- Removidas as áreas manuais como referência principal, incluindo o retângulo excessivo da loja.
+- Portais com arte e a árvore ancestral usam o próprio objeto visual como alvo; estruturas sem asset interativo mantêm fallback geométrico.
+- Preservados os limites de aproximação e as ações de cada interação.
+- Versão PATCH: 2.41.257 → 2.41.258.
+
 ## 2.41.257 — reposicionar o portal da Tundra Boreal (25/12/2026)
 
 - Movido o portal da região Glacial para norte, de Y=7998 para Y=7700, afastando-o da borda inferior da ilha.
