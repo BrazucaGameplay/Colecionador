@@ -23,7 +23,8 @@ export const CHARACTER_SKINS = Object.freeze({
   }),
   skin_01: Object.freeze({
     id: 'skin_01',
-    name: 'Skin Original',
+    name: 'Skin Flamejante',
+    cardAsset: 'assets/cards/skin/skin-flamejante-690x1035-q90.webp',
     shopPrice: 10,
     status: 'ready',
     selectable: true,
@@ -39,7 +40,8 @@ export const CHARACTER_SKINS = Object.freeze({
   }),
   skin_2: Object.freeze({
     id: 'skin_2',
-    name: 'Skin 02',
+    name: 'Skin Slime',
+    cardAsset: 'assets/cards/skin/skin-slime-690x1035-q90.webp',
     shopPrice: 10,
     status: 'ready',
     selectable: true,

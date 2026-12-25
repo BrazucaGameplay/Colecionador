@@ -1,3 +1,11 @@
+## 2.41.250 — integrar as cartas Skin Flamejante e Skin Slime (25/12/2026)
+
+- Associadas as cartas WebP enviadas aos IDs de skin já existentes: Skin Flamejante (`skin_01`) e Skin Slime (`skin_2`).
+- Atualizados os nomes exibidos na Loja e no Vestiário; os atlas de quatro animações já existentes continuam sendo usados.
+- As cartas passam a aparecer no Vestiário para contas que já as possuem e podem ser equipadas; a compra única por 10 Gold permanece validada pelo Worker.
+- Incluída validação das duas cartas WebP e atualizado o teste da Loja para incluir Lobo Invernal.
+- Versão PATCH: 2.41.249 → 2.41.250.
+
 ## 2.41.249 — ajustar contato do Lobo Invernal com o chão (25/12/2026)
 
 - Deslocado somente o sprite da animação parado 24 unidades de mundo para baixo, proporcional à escala.

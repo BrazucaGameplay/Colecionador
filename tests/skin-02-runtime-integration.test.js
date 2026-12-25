@@ -291,3 +291,21 @@ test('update aplica escala de combate dobrada na Skin 1 e calibração da Skin 2
   assert.equal(skin2.applied.length, 1);
   assert.ok(Math.abs(skin2.applied[0] - 1.0125) < 1e-12);
 });
+
+
+test('Skin Flamejante e Skin Slime usam suas cartas finais no Vestiário e na Loja', async () => {
+  const expected = [
+    ['skin_01', 'Skin Flamejante', 'skin-flamejante-690x1035-q90.webp'],
+    ['skin_2', 'Skin Slime', 'skin-slime-690x1035-q90.webp']
+  ];
+  for (const [id, name, file] of expected) {
+    const skin = CHARACTER_SKINS[id];
+    assert.equal(skin.name, name);
+    assert.equal(skin.cardAsset, 'assets/cards/skin/' + file);
+    assert.equal(skin.shopPrice, 10);
+    const bytes = await readFile(path.join(root, 'public/assets/cards/skin', file));
+    assert.equal(bytes.toString('ascii', 0, 4), 'RIFF');
+    assert.equal(bytes.toString('ascii', 8, 12), 'WEBP');
+    assert.ok(bytes.length > 1024);
+  }
+});

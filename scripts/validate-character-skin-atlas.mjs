@@ -173,3 +173,14 @@ for (const definition of loboAtlasDefinitions) {
   }
 }
 console.log('Skin Lobo Invernal validada: carta, retrato e quatro atlas com oito direções.');
+
+
+// Cartas finais das skins já animadas Skin 01 e Skin 02.
+const skinCardAssets = ['skin-flamejante-690x1035-q90.webp', 'skin-slime-690x1035-q90.webp'];
+for (const file of skinCardAssets) {
+  const bytes = await readFile(path.join('public/assets/cards/skin', file));
+  if (bytes.length < 1024 || bytes.toString('ascii', 0, 4) !== 'RIFF' || bytes.toString('ascii', 8, 12) !== 'WEBP') {
+    throw new Error('Carta de skin WebP inválida ou ausente: ' + file);
+  }
+}
+console.log('Cartas Skin Flamejante e Skin Slime validadas.');

@@ -90,9 +90,10 @@ test('loja vende as duas skins por 10 Gold e não vende Novato', async () => {
       }
     };
     const panel = new ShopPanel(game, host);
-    assert.equal(panel.skinNodes.size, 2);
+    assert.equal(panel.skinNodes.size, 3);
     assert.equal(panel.skinNodes.has('skin_01'), true);
     assert.equal(panel.skinNodes.has('skin_2'), true);
+    assert.equal(panel.skinNodes.has('skin_lobo'), true);
     assert.equal(panel.skinNodes.has('skin_novato'), false);
     assert.equal(panel.skinNodes.get('skin_01').quantity.textContent, 'Não adquirida');
     panel.skinNodes.get('skin_01').action.click();
