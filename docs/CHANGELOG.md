@@ -1,3 +1,7 @@
+## 2.41.270 — reduzir discretamente os indicadores de portal (25/12/2026)
+
+- Reduzida em aproximadamente 13% a escala compartilhada dos indicadores, preservando a leitura e o posicionamento atual em todos os mapas.
+
 ## 2.41.269 — ajustar escala e posição dos indicadores de portal (25/12/2026)
 
 - Reduzida a escala visual compartilhada dos indicadores em 45%, mantendo legibilidade no zoom mínimo sem competir com o cenário.

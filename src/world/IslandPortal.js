@@ -65,7 +65,7 @@ export function createIslandPortal(scene, config) {
   );
   const updateMarkerScale = () => {
     const zoom = scene.cameraController?.inputCamera?.zoom || 0.12;
-    marker.setScale(0.55 / Math.max(0.12, zoom));
+    marker.setScale(0.48 / Math.max(0.12, zoom));
   };
   updateMarkerScale();
   scene.events.on('update', updateMarkerScale);
