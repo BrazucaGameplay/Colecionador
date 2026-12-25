@@ -1,3 +1,9 @@
+## 2.41.257 — reposicionar o portal da Tundra Boreal (25/12/2026)
+
+- Movido o portal da região Glacial para norte, de Y=7998 para Y=7700, afastando-o da borda inferior da ilha.
+- Preservados o ponto de aproximação, o alcance de interação, a escala e a arte do portal.
+- Versão PATCH: 2.41.256 → 2.41.257.
+
 ## 2.41.256 — persistir sacrifícios pelo comando protegido (25/12/2026)
 
 - O Altar Demoníaco passa a executar `waifu.sacrifice` no servidor, que remove as cartas e credita as Moedas Demoníacas na mesma transação.
