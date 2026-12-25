@@ -98,6 +98,44 @@ export default class MovementEngine {
   }
   get route() { return this.states.get(this.playerId)?.route || []; }
 
+  smoothRoute(path, startX, startY, radius) {
+    if (path.length < 2) return path;
+    const result = [];
+    let anchorX = startX;
+    let anchorY = startY;
+    let index = 0;
+
+    while (index < path.length) {
+      let furthest = index;
+      for (let candidate = path.length - 1; candidate > index; candidate--) {
+        const target = path[candidate];
+        const distance = Math.hypot(target.x - anchorX, target.y - anchorY);
+        const samples = Math.ceil(distance / 8);
+        let clear = true;
+        for (let sample = 1; sample < samples; sample++) {
+          const progress = sample / samples;
+          const x = anchorX + (target.x - anchorX) * progress;
+          const y = anchorY + (target.y - anchorY) * progress;
+          if (!this.navigation.isWalkable(x, y, radius)) {
+            clear = false;
+            break;
+          }
+        }
+        if (clear) {
+          furthest = candidate;
+          break;
+        }
+      }
+
+      const point = path[furthest];
+      result.push(point);
+      anchorX = point.x;
+      anchorY = point.y;
+      index = furthest + 1;
+    }
+    return result;
+  }
+
   setPaused(value) {
     this.paused = Boolean(value);
     if (this.paused) this.clearManualDestination();
@@ -231,7 +269,7 @@ export default class MovementEngine {
           if (id === this.playerId && intent.kind === 'manual') this.clearManualDestination();
           continue;
         }
-        state.route = path;
+        state.route = this.smoothRoute(path, actor.x, actor.y, radius);
         if (id === this.playerId && state.manual) state.destinationActive = true;
       }
 

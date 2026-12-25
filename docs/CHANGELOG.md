@@ -1,3 +1,9 @@
+## 2.41.254 — suavizar trajetórias do personagem (25/12/2026)
+
+- Simplificada a rota calculada em grade por meio de atalhos com linha de visão livre e validação contínua de área caminhável.
+- Reduzidas as mudanças frequentes de direção em segmentos curtos, preservando desvios necessários para contornar obstáculos.
+- Versão PATCH: 2.41.253 → 2.41.254.
+
 ## 2.41.253 — orientar corrida pela rota, não pela separação (25/12/2026)
 
 - A direção visual do jogador passa a seguir o próximo segmento da rota de navegação.
