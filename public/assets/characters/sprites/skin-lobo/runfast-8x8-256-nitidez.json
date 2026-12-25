@@ -1686,7 +1686,7 @@
   "meta": {
     "app": "Colecionador Sprite Atlas",
     "version": "1.0",
-    "image": "runfast-8x8-256-nitidez.png",
+    "image": "lobo-corrida-8x8-2048.png",
     "format": "RGBA8888",
     "size": {
       "w": 2048,

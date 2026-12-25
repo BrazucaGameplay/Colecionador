@@ -41,7 +41,7 @@ public/assets/characters/sprites/
     skin-basicas-dead.png / .json
   skin-lobo/
     lobo-parado-8x8-256.png / .json
-    runfast-8x8-256-nitidez.png / .json
+    lobo-corrida-8x8-2048.png + runfast-8x8-256-nitidez.json
     lobo-combate-8x8-256.webp / .json
     lobo-morte-8x8.png / .json
   skin_2/
@@ -59,7 +59,7 @@ Os nomes dos atlas são definidos no catálogo e correspondem aos arquivos prese
 
 - Parado, corrida e combate usam atlas 2048 × 2048 com quadros de 256 × 256. Morte usa atlas 2048 × 2040 com quadros de 256 × 255.
 - Cada estado contém oito direções e oito quadros por direção. Combate, corrida e morte usam as sequências declaradas nos JSONs. Parado não declara grupos; o carregador deriva as sequências dos nomes `dir_<direção>_frame_<índice>` conforme a ordem direcional do catálogo.
-- FPS-base: parado 6, corrida 5, combate 8 e morte 8. O multiplicador global `ANIMATION_SPEED_MULTIPLIER` permanece aplicado.
+- FPS-base: parado 6, corrida 12, combate 8 e morte 8. O multiplicador global `ANIMATION_SPEED_MULTIPLIER` permanece aplicado.
 - Parado e corrida repetem; combate e morte executam uma vez. O estado de combate retorna à locomoção e a morte mantém o último quadro.
 - Os pivôs declarados nos atlas de combate e corrida são preservados. Parado e morte usam o fallback definido no catálogo, sem normalização por quadro.
 - A carta e o retrato WebP são assets separados; a carta aparece na Loja e no Vestiário, e o retrato no Perfil.
@@ -74,7 +74,7 @@ A skin só pode ser selecionada quando a carta pertence à coleção independent
 - **Novato:** skin inicial pronta e selecionável; usa quatro estados, com carta e retrato WebP em `public/assets/cards/skin/`.
 - **Skin 01:** pronta e selecionável; mantém seus quatro atlas anteriores e é vendida por 10 Gold.
 - **Skin 02:** quatro atlas Grab3D integrados ao contrato de runtime; é vendida por 10 Gold. As quatro animações foram validadas e aprovadas pelo usuário em teste físico no Android em 28/11/2026. Correções finalizadas, sem pendência de calibração.
-- **Lobo Invernal:** carta `lobo-512x768.webp` e retrato `lobo-perfil-1200x1575.webp`; quatro atlas direcionais 8 × 8. FPS-base por estado: parado 6, corrida 5, combate 8 e morte 8; corrida e morte preservam os valores de origem, enquanto parado e combate têm valores explícitos no catálogo. Parado e corrida repetem; combate e morte executam uma vez. O pivô de 0,8379 é usado como fallback apenas quando o atlas não declara pivô; combate e corrida preservam seus pivôs próprios. Venda por 10 Gold. A conferência visual e funcional no Android ainda é necessária.
+- **Lobo Invernal:** carta `lobo-512x768.webp` e retrato `lobo-perfil-1200x1575.webp`; quatro atlas direcionais 8 × 8. FPS-base por estado: parado 6, corrida 12, combate 8 e morte 8; a corrida usa o PNG `lobo-corrida-8x8-2048.png`, o pivô 0,8652 e o FPS declarado no JSON. Parado e corrida repetem; combate e morte executam uma vez. O pivô de 0,8379 é usado como fallback apenas quando o atlas não declara pivô; combate e corrida preservam seus pivôs próprios. Venda por 10 Gold. A conferência visual e funcional no Android ainda é necessária.
 - Retratos da Skin Original e Skin 02: WebP (`perfilSkin1.webp` em cada pasta), validados por assinatura RIFF/WEBP. Novato usa `novato_perfil.webp` e `novato_carta.webp`, ambos em `public/assets/cards/skin/`. O Vestiário só exibe entradas com `cardAsset` próprio; não reutiliza retratos como cartas.
 
 ## Decisões finais da Skin 02

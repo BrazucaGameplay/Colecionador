@@ -1,3 +1,11 @@
+## 2.41.247 — aplicar a nova corrida do Lobo Invernal (25/12/2026)
+
+- Ligado o JSON atualizado ao PNG enviado `lobo-corrida-8x8-2048.png`.
+- A corrida usa o pivô declarado no novo atlas (0,8652) e 12 FPS, conforme os metadados.
+- O validador passa a conferir o arquivo PNG efetivamente utilizado pelo runtime.
+- Mantidas as outras três animações, sem alterações.
+- Versão PATCH: 2.41.246 → 2.41.247.
+
 ## 2.41.246 — ajustar animações e validar os atlas do Lobo Invernal (25/12/2026)
 
 - Definidos FPS-base específicos para parado (6), corrida (5), combate (8) e morte (8), respeitando o multiplicador global do runtime.

@@ -112,7 +112,7 @@ for (const file of ['lobo-512x768.webp', 'lobo-perfil-1200x1575.webp']) {
 }
 const loboAtlasDefinitions = [
   { id: 'idle', json: 'lobo-parado-8x8-256.json', image: 'lobo-parado-8x8-256.png', width: 2048, height: 2048, frameHeight: 256 },
-  { id: 'running', json: 'runfast-8x8-256-nitidez.json', image: 'runfast-8x8-256-nitidez.png', width: 2048, height: 2048, frameHeight: 256 },
+  { id: 'running', json: 'runfast-8x8-256-nitidez.json', image: 'lobo-corrida-8x8-2048.png', width: 2048, height: 2048, frameHeight: 256 },
   { id: 'combat', json: 'lobo-combate-8x8-256.json', image: 'lobo-combate-8x8-256.webp', width: 2048, height: 2048, frameHeight: 256 },
   { id: 'dying', json: 'lobo-morte-8x8.json', image: 'lobo-morte-8x8.png', width: 2048, height: 2040, frameHeight: 255 }
 ];

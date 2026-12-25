@@ -67,11 +67,11 @@ export const CHARACTER_SKINS = Object.freeze({
     pivotY: 0.8379,
     animationSettings: Object.freeze({
       idle: Object.freeze({ fps: 6 }),
-      running: Object.freeze({ fps: 5 }),
+      running: Object.freeze({ fps: 12 }),
       combat: Object.freeze({ fps: 8 }),
       dying: Object.freeze({ fps: 8 })
     }),
-    animationImages: Object.freeze({ combat: 'lobo-combate-8x8-256.webp' }),
+    animationImages: Object.freeze({ running: 'lobo-corrida-8x8-2048.png', combat: 'lobo-combate-8x8-256.webp' }),
     animations: Object.freeze({
       idle: 'lobo-parado-8x8-256',
       running: 'runfast-8x8-256-nitidez',
