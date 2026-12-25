@@ -32,7 +32,6 @@ export const ISLAND_01_CONFIG = Object.freeze({
   interactions: Object.freeze({
     islandHub: Object.freeze({
       id: 'ancestral-tree-hollow', targetObjectId: 'tree-ancestral-north', x: 2048, y: 620, radiusX: 125, radiusY: 105,
-      touchArea: Object.freeze({ offsetY: -590, width: 520, height: 170 }),
       activationRange: 300, approach: Object.freeze({ x: 2048, y: 840 })
     })
   })

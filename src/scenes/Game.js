@@ -407,29 +407,24 @@ export default class Game extends Phaser.Scene {
 
   isInteractionHit(interaction, worldX, worldY, objectId = interaction?.targetObjectId || interaction?.id) {
     if (!interaction || !Number.isFinite(worldX) || !Number.isFinite(worldY)) return false;
-    const touchArea = interaction.touchArea;
-    if (touchArea && Number(touchArea.width) > 0 && Number(touchArea.height) > 0) {
-      const touchX = worldX - interaction.x - (Number(touchArea.offsetX) || 0);
-      const touchY = worldY - interaction.y - (Number(touchArea.offsetY) || 0);
-      if (Math.abs(touchX) <= touchArea.width / 2 && Math.abs(touchY) <= touchArea.height / 2) return true;
-    }
 
-    let target = this.worldObjects?.find(object => object.getData?.('worldObjectId') === objectId) || null;
-    if (!target && interaction === this.islandConfig?.interactions?.islandHub) {
-      target = this.islandPortal?.getData?.('portalHitTarget') || null;
-    }
-    if (target?.getBounds && target.frame && target.texture && this.textures?.getPixelAlpha) {
+    const target = this.worldObjects?.find(object => object.getData?.('worldObjectId') === objectId) ||
+      (interaction === this.islandConfig?.interactions?.islandHub
+        ? this.islandPortal?.getData?.('portalHitTarget') || null
+        : null);
+
+    // Estruturas interativas usam toda a área visual retangular do sprite.
+    // Não exigir que o toque coincida com pixels opacos: copas, vãos e detalhes
+    // transparentes deixam de criar pequenos pontos difíceis de acertar no celular.
+    if (target?.getBounds) {
       const bounds = target.getBounds();
-      const frame = target.frame;
-      if (!(bounds.width > 0) || !(bounds.height > 0) || !(frame.width > 0) || !(frame.height > 0)) return false;
-      const padding = Math.max(0, Math.min(0.2, Number(interaction.touchPadding) || 0.08));
-      const u = (worldX - bounds.x) / bounds.width;
-      const v = (worldY - bounds.y) / bounds.height;
-      if (u < -padding || u > 1 + padding || v < -padding || v > 1 + padding) return false;
-      const pixelX = Math.min(frame.width - 1, Math.max(0, Math.floor(Math.min(1, Math.max(0, u)) * frame.width)));
-      const pixelY = Math.min(frame.height - 1, Math.max(0, Math.floor(Math.min(1, Math.max(0, v)) * frame.height)));
-      const alpha = this.textures.getPixelAlpha(pixelX, pixelY, target.texture.key, frame.name);
-      return alpha !== null && alpha >= (Number(interaction.alphaThreshold) || 16);
+      if (bounds.width > 0 && bounds.height > 0) {
+        const padding = Math.max(0, Math.min(0.35, Number(interaction.touchPadding) || 0.12));
+        return worldX >= bounds.x - bounds.width * padding &&
+          worldX <= bounds.right + bounds.width * padding &&
+          worldY >= bounds.y - bounds.height * padding &&
+          worldY <= bounds.bottom + bounds.height * padding;
+      }
     }
 
     const hitArea = interaction.hitArea || {};

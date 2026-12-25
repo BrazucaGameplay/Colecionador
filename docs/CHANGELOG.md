@@ -1,3 +1,9 @@
+## 2.41.263 — tornar estruturas inteiras tocáveis (25/12/2026)
+
+- Substituída a detecção por máscara de pixels por uma área retangular baseada nos limites visuais completos do sprite, com tolerância adicional para toque.
+- A árvore ancestral pode ser ativada tocando em qualquer ponto de sua estrutura, sem procurar o texto ou uma abertura específica.
+- Removida a área artificial isolada do indicador do portal; o mesmo padrão beneficia portais e demais estruturas interativas com sprite.
+
 ## 2.41.262 — corrigir a área de toque do portal da Floresta dos Novatos (25/12/2026)
 
 - Criada uma área de toque explícita sobre o indicador visual “PORTAL / TOQUE PARA VIAJAR” da Árvore Ancestral.
