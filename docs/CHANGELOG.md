@@ -1,3 +1,9 @@
+## 2.41.252 — estabilizar a direção da animação de corrida (25/12/2026)
+
+- Adicionada margem angular de histerese na seleção das oito direções do personagem.
+- Evita alternância rápida entre animações direcionais quando o vetor de movimento oscila próximo à fronteira entre dois sentidos; correção compartilhada por todas as skins.
+- Versão PATCH: 2.41.251 → 2.41.252.
+
 ## 2.41.251 — reorganizar o Vestiário e incluir desarme de skin (25/12/2026)
 
 - Migrado o Vestiário para o painel de tela cheia usado nas interfaces recentes, com grade rolável e ações explícitas por carta.
