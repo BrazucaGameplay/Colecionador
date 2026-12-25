@@ -1,3 +1,9 @@
+## 2.41.269 — ajustar escala e posição dos indicadores de portal (25/12/2026)
+
+- Reduzida a escala visual compartilhada dos indicadores em 45%, mantendo legibilidade no zoom mínimo sem competir com o cenário.
+- Afastado o indicador da Base das construções; os demais mapas mantêm seus pontos de referência próprios.
+- Removida a escala especial do Bosque para manter um único padrão entre mapas.
+
 ## 2.41.268 — padronizar indicadores de portal em todos os mapas (25/12/2026)
 
 - Unificada a escala visual dos indicadores, independente do mapa e do zoom da câmera.
