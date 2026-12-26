@@ -1,3 +1,7 @@
+## 2.41.273 — restaurar seleção de destinos no portal da Base (26/12/2026)
+
+- O portal da Base volta a abrir o painel de destinos; ilhas sem chave continuam retornando diretamente, e ilhas com chave mantêm a confirmação pelo painel.
+
 ## 2.41.272 — limitar confirmação de retorno aos mapas com entrada paga (26/12/2026)
 
 - O painel “Retorno à Base” agora aparece somente no Bosque do Guardião e na Masmorra Glacial, que exigem chave de acesso.

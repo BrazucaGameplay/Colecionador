@@ -1,6 +1,6 @@
 # Harem Paradise — estado atual do projeto
 
-**Atualizado em:** 25/12/2026  
+**Atualizado em:** 26/12/2026  
 **Repositório:** `BrazucaGameplay/Colecionador`  
 **Branch:** `main`
 
@@ -25,7 +25,7 @@ RPG 2D de ação com estética anime. O runtime usa Phaser 4, JavaScript ES modu
 
 ## Mundo
 
-O catálogo registra sete ilhas disponíveis: Base, Floresta dos Novatos, Cordilheira Nefasta, Pântano dos Olhos, Tundra Boreal, Masmorra Glacial e Bosque do Guardião. A Base é o ponto central de seleção e retorno.
+O catálogo registra sete ilhas disponíveis: Base, Floresta dos Novatos, Cordilheira Nefasta, Pântano dos Olhos, Tundra Boreal, Masmorra Glacial e Bosque do Guardião. A Base é o ponto central de seleção e retorno: seu portal abre o painel de destinos, mapas sem chave retornam diretamente e mapas com chave mantêm a confirmação pelo painel.
 
 Uma ilha jogável é montada por vez. `IslandLoader` carrega e libera assets específicos; `WorldBootstrap` prepara terreno, máscara caminhável, objetos e colisões. `WorldNavigation` fornece a validação de movimento e rotas. O fundo de nuvens é aplicado no CSS atrás do canvas Phaser; a antiga textura visual do oceano não é carregada nem renderizada.
 

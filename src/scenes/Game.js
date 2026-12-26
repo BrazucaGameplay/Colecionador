@@ -452,9 +452,9 @@ export default class Game extends Phaser.Scene {
       if (approach) this.gameplayCommands?.enqueue({ type: 'move-player', x: approach.x, y: approach.y });
       return true;
     }
-    // Somente mapas com entrada por chave exigem confirmação no painel antes de sair.
-    // Nos mapas gratuitos, o portal retorna diretamente à Base.
-    if (islandRequiresAccessKey(this.activeIslandId)) {
+    // A Base abre a seleção de destinos; somente ilhas com entrada por chave
+    // exigem confirmação no painel antes de retornar.
+    if (this.activeIslandId === 'island-07' || islandRequiresAccessKey(this.activeIslandId)) {
       this.uiScene?.openPanel('islands');
     } else {
       this.worldTransition?.travelTo('island-07');
