@@ -3,6 +3,10 @@ import { isIslandAvailable } from '../islands/IslandCatalog.js';
 const KEY_ACCESS_ISLAND_IDS = new Set(['island-05', 'island-06']);
 const ACCESS_KEY_ITEM_ID = 'key';
 
+export function islandRequiresAccessKey(islandId) {
+  return KEY_ACCESS_ISLAND_IDS.has(islandId);
+}
+
 export default class WorldTransition {
   constructor(gameScene) {
     if (!gameScene?.scene?.restart || !gameScene?.saveManager) throw new TypeError('WorldTransition precisa da cena Game e de persistência.');
@@ -15,7 +19,7 @@ export default class WorldTransition {
     if (game.activeIslandId !== 'island-07' && islandId !== 'island-07') return false;
     if (!game.player?.alive) return false;
 
-    const requiresKey = KEY_ACCESS_ISLAND_IDS.has(islandId);
+    const requiresKey = islandRequiresAccessKey(islandId);
     if (requiresKey && (game.itemInventory?.getQuantity(ACCESS_KEY_ITEM_ID) || 0) < 1) return false;
 
     this.transitioning = true;

@@ -1,3 +1,8 @@
+## 2.41.272 — limitar confirmação de retorno aos mapas com entrada paga (26/12/2026)
+
+- O painel “Retorno à Base” agora aparece somente no Bosque do Guardião e na Masmorra Glacial, que exigem chave de acesso.
+- Nos demais mapas, o portal retorna diretamente à Base.
+
 ## 2.41.271 — reduzir novamente os indicadores de portal (26/12/2026)
 
 - Reduzida em aproximadamente 17% a escala visual compartilhada dos indicadores, mantendo posição e área de interação.

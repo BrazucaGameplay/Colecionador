@@ -8,7 +8,7 @@ import BossManager from '../systems/bosses/BossManager.js';
 import NorthernGothicWarChieftainEncounter from '../world/boss-encounters/NorthernGothicWarChieftainEncounter.js';
 import IslandLoader from '../world/islands/IslandLoader.js';
 import { getIslandDefinition } from '../world/islands/IslandCatalog.js';
-import WorldTransition from '../world/transitions/WorldTransition.js';
+import WorldTransition, { islandRequiresAccessKey } from '../world/transitions/WorldTransition.js';
 import { SAVE_KEY } from '../core/config/index.js';
 import WorldBootstrap from '../world/WorldBootstrap.js';
 import CameraController from '../systems/camera/CameraController.js';
@@ -452,9 +452,13 @@ export default class Game extends Phaser.Scene {
       if (approach) this.gameplayCommands?.enqueue({ type: 'move-player', x: approach.x, y: approach.y });
       return true;
     }
-    // A saída sempre passa pelo painel de destinos, inclusive em mapas com acesso pago.
-    // A confirmação explícita evita retorno acidental e mantém a mesma navegação da Base.
-    this.uiScene?.openPanel('islands');
+    // Somente mapas com entrada por chave exigem confirmação no painel antes de sair.
+    // Nos mapas gratuitos, o portal retorna diretamente à Base.
+    if (islandRequiresAccessKey(this.activeIslandId)) {
+      this.uiScene?.openPanel('islands');
+    } else {
+      this.worldTransition?.travelTo('island-07');
+    }
     return true;
   }
   tryInteractWithStatueExchange(worldX, worldY) {
