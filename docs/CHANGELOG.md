@@ -1,3 +1,8 @@
+## 2.41.275 — preparar publicação independente no domínio oficial (26/12/2026)
+
+- Separada a configuração de caminhos entre GitHub Pages e hospedagem de produção.
+- Adicionado fluxo manual para publicar no Cloudflare Pages somente um commit aprovado da main.
+
 ## 2.41.274 — aumentar a vida base do Sentinela Caído (26/12/2026)
 
 - Aumentada a vida base do Sentinela Caído de 2.200 para 5.000.

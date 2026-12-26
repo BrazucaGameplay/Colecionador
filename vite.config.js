@@ -1,9 +1,11 @@
 import { defineConfig } from 'vite';
 import { GAME_VERSION } from './src/core/config/game-version.js';
 
+const isProduction = process.env.VITE_DEPLOY_TARGET === 'production';
+
 export default defineConfig({
-  // GitHub Pages publica este projeto no subcaminho /Colecionador/.
-  base: '/Colecionador/',
+  // GitHub Pages usa subcaminho; o domínio oficial usa a raiz.
+  base: isProduction ? '/' : '/Colecionador/',
   plugins: [
     {
       name: 'inject-game-version',
