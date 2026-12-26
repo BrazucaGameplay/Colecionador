@@ -1,7 +1,8 @@
 ## 2.41.275 — preparar publicação independente no domínio oficial (26/12/2026)
 
-- Separada a configuração de caminhos entre GitHub Pages e hospedagem de produção.
-- Adicionado fluxo manual para publicar no Cloudflare Pages somente um commit aprovado da main.
+- Mantido o GitHub Pages como publicação de desenvolvimento e teste a cada atualização da `main`.
+- Preparado o Cloudflare Pages como publicação oficial para jogadores, acionada manualmente para um commit aprovado da `main` e destinada ao domínio `haremparadise.com.br`, após a ativação da zona DNS.
+- Preservado o Worker + D1 como serviço independente de conta e salvamento de progresso.
 
 ## 2.41.274 — aumentar a vida base do Sentinela Caído (26/12/2026)
 

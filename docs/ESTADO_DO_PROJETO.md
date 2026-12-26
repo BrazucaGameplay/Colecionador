@@ -8,7 +8,7 @@
 
 **Nome do jogo:** Harem Paradise.
 
-RPG 2D de ação com estética anime. O runtime usa Phaser 4, JavaScript ES modules e Vite. A distribuição web usa GitHub Pages/PWA; Capacitor está configurado para Android.
+RPG 2D de ação com estética anime. O runtime usa Phaser 4, JavaScript ES modules e Vite. GitHub Pages/PWA permanece como publicação de desenvolvimento e teste, atualizada pela `main`. Cloudflare Pages será a publicação oficial para jogadores no domínio `haremparadise.com.br`, por meio do fluxo manual de commit aprovado; a zona DNS ainda aguarda ativação. O Worker + D1 continua sendo o serviço de conta e salvamento de progresso, independente do host do jogo. Capacitor está configurado para Android.
 
 ## Estrutura principal
 
