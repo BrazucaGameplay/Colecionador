@@ -1,3 +1,7 @@
+## 2.41.274 — aumentar a vida base do Sentinela Caído (26/12/2026)
+
+- Aumentada a vida base do Sentinela Caído de 2.200 para 5.000.
+
 ## 2.41.273 — restaurar seleção de destinos no portal da Base (26/12/2026)
 
 - O portal da Base volta a abrir o painel de destinos; ilhas sem chave continuam retornando diretamente, e ilhas com chave mantêm a confirmação pelo painel.
