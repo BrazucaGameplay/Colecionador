@@ -86,7 +86,7 @@ export default class CharacterSpriteRenderer {
 
   getAnimationScale(animationId = this.currentAnimation) {
     if (this.skinId === 'skin_novato') {
-      const scaleByAnimation = { idle: 0.765, running: 0.675, combat: 1, dying: 1 };
+      const scaleByAnimation = { idle: 0.765, running: 0.675, combat: 0.765, dying: 0.765 };
       return this.baseScale * (scaleByAnimation[animationId] ?? 1);
     }
     if (this.skinId === 'skin_01') {
