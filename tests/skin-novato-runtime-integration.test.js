@@ -26,7 +26,7 @@ test('quatro animações Novato usam os metadados e atlas correspondentes', asyn
   const animations = getCharacterAnimationsForSkin(CHARACTER_SKINS.skin_novato);
   assert.deepEqual(Object.keys(animations), ['idle', 'running', 'combat', 'dying']);
   const definitions = [
-    ['idle', 'parado_8x8_256', 'parado_8x8_contact.jpg', 'grab3d'],
+    ['idle', 'parado_8x8_256', 'parado_8x8_256.png', 'grab3d'],
     ['running', 'corrida_8x8_256', 'corrida_8x8_256.png', 'grid'],
     ['combat', 'novato_combate_8x8_256_nitidez', 'novato_combate_8x8_256_nitidez.png', 'grab3d'],
     ['dying', 'morte_8x8_256', 'morte_8x8_256.png', 'grid']
@@ -42,6 +42,7 @@ test('quatro animações Novato usam os metadados e atlas correspondentes', asyn
       assert.equal(bytes.toString('hex', 0, 8), '89504e470d0a1a0a');
       assert.equal(bytes.readUInt32BE(16), 2048);
       assert.equal(bytes.readUInt32BE(20), 2048);
+      assert.equal(animations[id].contactSheet, false);
     }
     if (format === 'grab3d') {
       const grab = metadata.meta.grab3d;

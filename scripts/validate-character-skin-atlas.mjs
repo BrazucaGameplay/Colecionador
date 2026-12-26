@@ -46,7 +46,7 @@ console.log('Skin 02 validada: quatro atlas Grab3D, 8 direções e 12 quadros po
 const novatoDirectory = 'public/assets/characters/sprites/skin-novato';
 const novatoCardDirectory = 'public/assets/cards/skin';
 const novatoAssets = {
-  idle: { basename: 'parado_8x8_256', image: 'parado_8x8_contact.jpg', format: 'grab3d' },
+  idle: { basename: 'parado_8x8_256', image: 'parado_8x8_256.png', format: 'grab3d' },
   running: { basename: 'corrida_8x8_256', image: 'corrida_8x8_256.png', format: 'grid' },
   combat: { basename: 'novato_combate_8x8_256_nitidez', image: 'novato_combate_8x8_256_nitidez.png', format: 'grab3d' },
   dying: { basename: 'morte_8x8_256', image: 'morte_8x8_256.png', format: 'grid' }

@@ -12,8 +12,8 @@ export const CHARACTER_SKINS = Object.freeze({
     portrait: 'assets/cards/skin/novato_perfil.webp',
     cardAsset: 'assets/cards/skin/novato_carta.webp',
     portraitKey: 'player-portrait-novato',
-    contactSheets: Object.freeze(['idle']),
-    animationImages: Object.freeze({ idle: 'parado_8x8_contact.jpg' }),
+    contactSheets: Object.freeze([]),
+    animationImages: Object.freeze({ idle: 'parado_8x8_256.png' }),
     animations: Object.freeze({
       idle: 'parado_8x8_256',
       running: 'corrida_8x8_256',
