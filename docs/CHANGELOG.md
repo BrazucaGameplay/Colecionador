@@ -1,3 +1,9 @@
+## 2.41.318 — corrigir a grade de atributos em celulares (27/12/2026)
+
+- A grade de atributos do Perfil passa a usar uma coluna em viewports de até 480 px, mantendo duas colunas em telas maiores.
+- Os cartões ganham largura suficiente para exibir nome, valor e controles de ajuste sem sobreposição em celulares.
+- Versão PATCH: 2.41.317 → 2.41.318.
+
 ## 2.41.317 — corrigir espaçamento e simplificar os círculos da HUD (27/12/2026)
 
 - Corrigido o deslocamento vertical: removido um slot extra dos cálculos, mantendo 10 px entre ataque, habilidades e poções.

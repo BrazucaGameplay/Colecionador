@@ -358,7 +358,7 @@
   font-size: clamp(10px, 2.4vw, 12px);
   line-height: 1.35;
 }
-@media (max-width: 390px) {
+@media (max-width: 480px) {
   .html-game-ui__attributes-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-height: 700px) {
