@@ -644,3 +644,67 @@
   width: calc(100% - 12px);
   height: calc(100% - 12px);
 }
+
+/* Retrato em brasão: a arte ocupa o campo interno, sem cartão retangular. */
+.html-game-ui__hud-portrait {
+  position: absolute;
+  left: max(8px, env(safe-area-inset-left, 0px));
+  top: max(8px, env(safe-area-inset-top, 0px));
+  bottom: auto;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: clamp(64px, 18vw, 78px);
+  height: clamp(84px, 24vw, 102px);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  isolation: isolate;
+  background: transparent;
+  pointer-events: auto;
+  touch-action: manipulation;
+  filter: drop-shadow(0 4px 5px rgba(0, 0, 0, .72));
+}
+.html-game-ui__hud-portrait::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: linear-gradient(135deg, #fff0b7 0%, #a86c28 17%, #f4d38c 34%, #634018 56%, #d7a34f 78%, #fff0b7 100%);
+  clip-path: polygon(50% 0, 88% 10%, 100% 29%, 94% 70%, 50% 100%, 6% 70%, 0 29%, 12% 10%);
+}
+.html-game-ui__hud-portrait::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 3px;
+  background:
+    radial-gradient(ellipse at 50% 34%, rgba(67, 120, 112, .62), transparent 62%),
+    linear-gradient(160deg, #1a3943, #091722 68%, #172c35);
+  clip-path: polygon(50% 1%, 87% 11%, 97% 30%, 91% 69%, 50% 96%, 9% 69%, 3% 30%, 13% 11%);
+}
+.html-game-ui__portrait-fallback {
+  position: absolute;
+  z-index: 2;
+  inset: 10px 8px 8px;
+  display: block;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(242, 214, 162, .48) 0 18%, transparent 19%),
+    radial-gradient(ellipse at 50% 94%, rgba(242, 214, 162, .32) 0 42%, transparent 43%);
+  clip-path: polygon(50% 0, 88% 11%, 100% 30%, 90% 74%, 50% 100%, 10% 74%, 0 30%, 12% 11%);
+}
+.html-game-ui__portrait-fallback[hidden] { display: none !important; }
+.html-game-ui__hud-portrait .html-game-ui__portrait-image {
+  position: relative;
+  z-index: 3;
+  display: block;
+  width: calc(100% - 16px);
+  height: calc(100% - 16px);
+  object-fit: contain;
+  object-position: center bottom;
+  background: transparent;
+  clip-path: polygon(50% 0, 88% 11%, 100% 30%, 90% 74%, 50% 100%, 10% 74%, 0 30%, 12% 11%);
+  pointer-events: none;
+}

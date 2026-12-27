@@ -37,7 +37,7 @@ A página de atributos do Perfil usa duas colunas em telas acima de 480 px e uma
 
 O menu principal oferece acesso à Loja e ao Vestiário. Contas novas começam com Novato liberado e equipado; Skin Flamejante (`skin_01`), Skin Slime (`skin_2`) e Lobo Invernal são vendidas por 10 Gold cada. As duas cartas finais estão associadas aos atlas já integrados e aparecem no Vestiário para contas que as possuem. O Vestiário é o inventário de todas as cartas de skin possuídas, com seleção persistida em `selectedSkinId`; a propriedade única é protegida no servidor em `skinCards`. Os atlas são carregados sob demanda. Waifus não concedem nem controlam skins.
 
-A HUD superior mantém retrato clicável, barras HP/EN e botão MENU nas posições atuais. O retrato recebe moldura metálica em camadas; as barras usam relevo e realces; o MENU tem contorno ornamental. Os slots de ataque, habilidades e poções preservam o layout original anterior à versão 2.41.340. Posições, áreas de toque, arraste, indicadores automáticos, cooldowns e interações permanecem inalterados. Valores, cálculos, regeneração e consumo não são modificados. As barras do Perfil mantêm a mesma paleta visual.
+A HUD superior usa um retrato clicável em brasão vertical, com a arte integrada ao campo interno, e barras HP/EN redesenhadas como lâminas facetadas metálicas com preenchimentos vermelho e azul. A leitura dos valores, o clique para abrir o Perfil e a atualização das barras continuam ligados aos mesmos dados do jogador. O layout de ataque, habilidades e poções permanece intocado.
 
 ## Sistemas de jogo
 

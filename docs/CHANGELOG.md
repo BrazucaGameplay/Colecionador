@@ -1,3 +1,10 @@
+## 2.41.343 — redesenhar perfil e barras de status (27/12/2026)
+
+- Substituído o cartão retangular do retrato por um brasão vertical integrado à arte do personagem.
+- Substituídas as barras HP/EN arredondadas e seu painel por lâminas facetadas metálicas com preenchimentos vermelho e azul.
+- Mantidos valores, proporções, atualização, clique para abrir o Perfil e demais interações; habilidades e controles de combate não foram alterados.
+- Versão PATCH: 2.41.342 → 2.41.343.
+
 ## 2.41.342 — restaurar o layout original das habilidades (27/12/2026)
 
 - Restaurado integralmente o CSS dos controles de combate para a versão existente em 2.41.339, anterior às alterações visuais dos slots.
