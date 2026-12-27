@@ -1,3 +1,9 @@
+## 2.41.320 — corrigir escala e centralização das artes de habilidade (27/12/2026)
+
+- Os ícones das habilidades agora são posicionados absolutamente no centro do slot e ampliados em 1,6×, recortando as margens transparentes pelo limite circular.
+- A alteração afeta somente os ícones das habilidades; posições, dimensões e espaçamento dos slots, poções e ataque permanecem inalterados.
+- Versão PATCH: 2.41.319 → 2.41.320.
+
 ## 2.41.319 — ajustar o enquadramento dos ícones de habilidade (27/12/2026)
 
 - Ampliados e centralizados os ícones das três habilidades dentro dos slots, usando 120% da área interna para compensar margens transparentes das artes.
