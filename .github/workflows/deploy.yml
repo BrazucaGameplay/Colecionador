@@ -269,23 +269,34 @@ jobs:
           console.log(`Versão Cloudflare preparada: ${GAME_VERSION}`);
           NODE
       - name: Publicar na Cloudflare Pages
+        id: cloudflare-deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: "49980a09d4f2f21f3cea69375bd06298"
         run: |
+          set -o pipefail
           npx --yes wrangler@4 pages deploy dist \
             --project-name=harem-paradise \
             --branch=main \
             --commit-hash="${GITHUB_SHA}" \
-            --commit-message="Publicar Harem Paradise"
+            --commit-message="Publicar Harem Paradise" 2>&1 | tee /tmp/cloudflare-pages-deploy.log
+          DEPLOYMENT_URL="$(sed -nE 's/.*Take a peek over at (https:\/\/[^[:space:]]+).*/\1/p' /tmp/cloudflare-pages-deploy.log | tail -n 1)"
+          if [ -z "${DEPLOYMENT_URL}" ]; then
+            echo "O Wrangler não informou a URL exclusiva do deploy."
+            exit 1
+          fi
+          echo "deployment_url=${DEPLOYMENT_URL}" >> "${GITHUB_OUTPUT}"
       - name: Conferir publicação Cloudflare
         env:
+          DEPLOYMENT_URL: ${{ steps.cloudflare-deploy.outputs.deployment_url }}
           GITHUB_SHA: ${{ github.sha }}
         run: |
           APP_VERSION="$(node --input-type=module -e "import { GAME_VERSION } from './src/core/config/game-version.js'; console.log(GAME_VERSION)")"
-          APP_VERSION="${APP_VERSION}" GITHUB_SHA="${GITHUB_SHA}" node --input-type=module <<'NODE'
+          echo "Conferindo ${DEPLOYMENT_URL} para a versão ${APP_VERSION}"
+          for attempt in $(seq 1 12); do
+            if APP_VERSION="${APP_VERSION}" DEPLOYMENT_URL="${DEPLOYMENT_URL}" GITHUB_SHA="${GITHUB_SHA}" node --input-type=module <<'NODE'
           const expected = `v${process.env.APP_VERSION}`;
-          const url = new URL('https://harem-paradise.pages.dev/');
+          const url = new URL('/', process.env.DEPLOYMENT_URL);
           url.searchParams.set('verify', process.env.GITHUB_SHA);
           const response = await fetch(url, { cache: 'no-store' });
           if (!response.ok) throw new Error(`Cloudflare Pages respondeu HTTP ${response.status}`);
@@ -293,5 +304,13 @@ jobs:
           if (!html.includes(expected) || html.includes('__APP_VERSION__')) {
             throw new Error(`Versão ${expected} não encontrada na publicação Cloudflare.`);
           }
-          console.log(`Cloudflare Pages confirmou ${expected} em harem-paradise.pages.dev`);
+          console.log(`Cloudflare Pages confirmou ${expected} em ${url.origin}`);
           NODE
+            then
+              exit 0
+            fi
+            echo "A URL exclusiva ainda não respondeu com a versão esperada (tentativa ${attempt}/12)."
+            sleep 5
+          done
+          echo "A publicação Cloudflare não passou pela conferência da versão."
+          exit 1

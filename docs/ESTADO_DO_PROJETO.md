@@ -54,7 +54,7 @@ A infraestrutura Durable Object SQLite `GameSession`, tickets e WebSocket da ver
 - Há 68 arquivos de teste, incluindo testes unitários, integração e E2E.
 - O workflow executa instalação, auditoria de dependências, build e validações de assets; publica no GitHub Pages e, em build separado com base `/`, na Cloudflare Pages.
 - O deploy Cloudflare usa o segredo `CLOUDFLARE_API_TOKEN` já utilizado pelo workflow do Worker e publica o projeto `harem-paradise` na branch `main`.
-- A verificação automática da Cloudflare confere a versão em `harem-paradise.pages.dev`; a emissão/ativação do certificado do domínio personalizado é acompanhada separadamente.
+- A verificação automática da Cloudflare confere a versão na URL exclusiva retornada pelo deploy; o domínio personalizado `haremparadise.com.br` está associado ao projeto e seu status é acompanhado pela Cloudflare.
 - As etapas de testes unitários e E2E no workflow estão desativadas; não considerar a suíte automaticamente executada.
 - A validação visual e funcional em dispositivo Android real continua sendo uma conferência separada da publicação web.
 

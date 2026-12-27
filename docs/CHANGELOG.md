@@ -1,3 +1,9 @@
+## 2.41.288 — corrigir conferência do deploy Cloudflare (27/12/2026)
+
+- A publicação Cloudflare passou a validar a URL exclusiva retornada pelo Wrangler, em vez do hostname genérico que ainda pode responder com erro durante a propagação.
+- A conferência aguarda a disponibilidade do deploy e confirma a versão exibida.
+- Versão PATCH: 2.41.287 → 2.41.288.
+
 ## 2.41.287 — integrar publicação automática na Cloudflare Pages (26/12/2026)
 
 - Criado o projeto Cloudflare Pages `harem-paradise` e associado o domínio `haremparadise.com.br`.
