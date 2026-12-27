@@ -1,3 +1,10 @@
+## 2.41.335 — reduzir e aproximar os controles da HUD (27/12/2026)
+
+- Reduzido o diâmetro dos slots de poções, habilidades e ataque de 46 px para 44 px.
+- Reduzido o espaçamento vertical entre os controles de 10 px para 6 px.
+- Mantidos os alvos de toque mínimos de 44 px e o botão automático integrado ao slot.
+- Versão PATCH: 2.41.334 → 2.41.335.
+
 ## 2.41.334 — permitir desequipar poções pelo baú (27/12/2026)
 
 - Ao selecionar uma poção no BAÚ, cada espaço que contém essa mesma poção oferece a ação de desequipar.
