@@ -100,7 +100,7 @@ export default class HtmlGameUI {
     this.potionSlots = [];
     this.potionRow = element('div', 'html-game-ui__potion-row');
     this.potionRow.setAttribute('aria-label', 'Poções rápidas');
-    for (let index = 0; index < 2; index += 1) {
+    for (let index = 0; index < 3; index += 1) {
       const container = element('div', 'html-game-ui__skill-entry');
       const button = element('button', 'html-game-ui__skill-button html-game-ui__skill-button--empty html-game-ui__skill-button--potion');
       button.type = 'button';
@@ -145,10 +145,10 @@ export default class HtmlGameUI {
     this.potionPicker = element('div', 'html-game-ui__potion-picker');
     this.potionPicker.hidden = true;
     this.potionPicker.setAttribute('aria-label', 'Escolher poção');
-    this.autoAttackStatus = element('div', 'html-game-ui__auto-attack');
-    this.autoAttackStatus.setAttribute('role', 'img');
+    this.autoAttackStatus = element('button', 'html-game-ui__skill-button html-game-ui__auto-attack');
+    this.autoAttackStatus.type = 'button';
     this.autoAttackStatus.setAttribute('aria-label', 'Autoataque pronto');
-    this.autoAttackGlyph = element('img', 'html-game-ui__auto-attack-glyph');
+    this.autoAttackGlyph = element('img', 'html-game-ui__auto-attack-glyph html-game-ui__skill-icon');
     this.autoAttackGlyph.src = asset('assets/ui/abilities/auto-attack-final.png');
     this.autoAttackGlyph.alt = '';
     this.autoAttackGlyph.draggable = false;
@@ -250,8 +250,8 @@ export default class HtmlGameUI {
         : 'Espaço de habilidade ' + (index + 1) + ' vazio');
       button.title = slot ? slot.name : 'Espaço vazio';
     });
-    const quickSlots = game.getQuickPotionSlots?.() || [null, null];
-    const quickAutoEnabled = game.getQuickPotionAutoEnabled?.() || [true, true];
+    const quickSlots = game.getQuickPotionSlots?.() || [null, null, null];
+    const quickAutoEnabled = game.getQuickPotionAutoEnabled?.() || [true, true, true];
     const potionCooldown = game.getQuickPotionCooldown?.(now) || { remainingMs: 0, cooldownMs: 5000, progress: 1, ready: true };
     this.potionSlots.forEach((entry, index) => {
       const itemId = quickSlots[index] || null;

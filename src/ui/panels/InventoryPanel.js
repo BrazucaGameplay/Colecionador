@@ -92,7 +92,7 @@ export default class InventoryPanel {
         const supportsQuickPotion = isUsableItem(selectedEntry.item);
         if (supportsQuickPotion) {
           const slots = this.game?.getQuickPotionSlots?.() || [null, null];
-          this.inventoryEquipButtons = [0, 1].map(index => {
+          this.inventoryEquipButtons = [0, 1, 2].map(index => {
             const button = element('button', 'html-game-ui__inventory-use', slots[index] === selectedEntry.item.id ? 'ESPAÇO ' + (index + 1) + ' EQUIPADO' : 'EQUIPAR NO ESPAÇO ' + (index + 1));
             button.type = 'button';
             button.disabled = slots[index] === selectedEntry.item.id;

@@ -170,15 +170,15 @@ export default class Game extends Phaser.Scene {
       canUse: () => this.activeIslandId === 'island-07' && this.player?.alive === true,
     });
     this.quickPotionSlots = Array.isArray(this.savedProgress.quickPotionSlots)
-      ? Array.from({ length: 2 }, (_, index) => {
+      ? Array.from({ length: 3 }, (_, index) => {
         const itemId = this.savedProgress.quickPotionSlots[index];
         const item = getItemDefinition(itemId);
         return isUsableItem(item) ? itemId : null;
       })
-      : [null, null];
+      : [null, null, null];
     this.quickPotionAutoEnabled = Array.isArray(this.savedProgress.quickPotionAutoEnabled)
-      ? Array.from({ length: 2 }, (_, index) => this.savedProgress.quickPotionAutoEnabled[index] !== false)
-      : [true, true];
+      ? Array.from({ length: 3 }, (_, index) => this.savedProgress.quickPotionAutoEnabled[index] !== false)
+      : [true, true, true];
     this.nextPotionUseAt = 0;
     this.waifuGifts = new WaifuGiftManager({
       command: (type, payload) => this.executeProgressionCommand(type, payload),
@@ -599,16 +599,16 @@ export default class Game extends Phaser.Scene {
   }
 
   getQuickPotionSlots() {
-    return [...(this.quickPotionSlots || [null, null])];
+    return [...(this.quickPotionSlots || [null, null, null])];
   }
 
   getQuickPotionAutoEnabled() {
-    return [...(this.quickPotionAutoEnabled || [true, true])];
+    return [...(this.quickPotionAutoEnabled || [true, true, true])];
   }
 
   setQuickPotionAutoEnabled(index, enabled) {
-    if (!Number.isInteger(index) || index < 0 || index > 1) return { changed: false, reason: 'invalid-slot' };
-    if (!Array.isArray(this.quickPotionAutoEnabled)) this.quickPotionAutoEnabled = [true, true];
+    if (!Number.isInteger(index) || index < 0 || index > 2) return { changed: false, reason: 'invalid-slot' };
+    if (!Array.isArray(this.quickPotionAutoEnabled)) this.quickPotionAutoEnabled = [true, true, true];
     const value = enabled === true;
     if (this.quickPotionAutoEnabled[index] === value) return { changed: false, reason: 'unchanged' };
     this.quickPotionAutoEnabled[index] = value;
@@ -664,7 +664,7 @@ export default class Game extends Phaser.Scene {
     if (itemId && (this.itemInventory?.getQuantity(itemId) || 0) < 1) {
       return { changed: false, reason: 'insufficient-items' };
     }
-    if (!Array.isArray(this.quickPotionSlots)) this.quickPotionSlots = [null, null];
+    if (!Array.isArray(this.quickPotionSlots)) this.quickPotionSlots = [null, null, null];
     if (this.quickPotionSlots[index] === (itemId || null)) return { changed: false, reason: 'unchanged' };
     this.quickPotionSlots[index] = itemId || null;
     this.persistProgress();

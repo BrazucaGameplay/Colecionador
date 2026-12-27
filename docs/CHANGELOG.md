@@ -1,3 +1,11 @@
+## 2.41.314 — uniformizar ataque e expandir HUD para três poções (27/12/2026)
+
+- Botão de ataque convertido para o mesmo componente circular e tamanho dos slots de habilidade, com a mesma mecânica de toque longo, arraste e salvamento.
+- Restaurados os slots individuais de poção no mesmo padrão visual e mecânico das habilidades; agora são três.
+- Expandidos para três os slots de poções e seus estados automático/manual no jogo, inventário e normalização de progresso no servidor.
+- Mantido o reposicionamento direto por toque longo, sem menu de configuração.
+- Versão PATCH: 2.41.313 → 2.41.314.
+
 ## 2.41.313 — permitir personalização e salvamento da posição dos controles HUD (27/12/2026)
 
 - Ataque, três habilidades e duas poções podem ser movidos individualmente com toque longo e arraste.

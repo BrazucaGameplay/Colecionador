@@ -169,11 +169,11 @@ export function mergeClientState(current, incoming, now = Date.now()) {
   next.equippedWaifuIds = equipped;
 
   const slots = Array.isArray(next.quickPotionSlots) ? next.quickPotionSlots : [];
-  next.quickPotionSlots = Array.from({ length: 2 }, (_, index) => {
+  next.quickPotionSlots = Array.from({ length: 3 }, (_, index) => {
     const id = slots[index];
     return isUsableItem(getItemDefinition(id)) && (Number(next.inventoryItems[id]) || 0) > 0 ? id : null;
   });
-  next.quickPotionAutoEnabled = Array.from({ length: 2 }, (_, index) =>
+  next.quickPotionAutoEnabled = Array.from({ length: 3 }, (_, index) =>
     Array.isArray(next.quickPotionAutoEnabled) ? next.quickPotionAutoEnabled[index] !== false : true
   );
   next.selectedSkinId = next.skinCards.includes(next.selectedSkinId)
