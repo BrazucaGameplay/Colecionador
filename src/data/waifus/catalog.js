@@ -235,7 +235,7 @@ export const WAIFU_CATALOG = Object.freeze([
         id: 'thea-resistencia-glacial', name: 'Resistência Glacial',
         trigger: 'always',
         modifiers: Object.freeze([Object.freeze({
-          type: 'damage-modifier', mode: 'flat', value: -10, direction: 'incoming', minimumDamage: 1,
+          type: 'damage-modifier', mode: 'flat', value: -30, direction: 'incoming', minimumDamage: 1,
           condition: Object.freeze({ sourceSpeciesIds: Object.freeze(['lobo-invernal', 'ice-golem', 'gigante-de-gelo-anciao']) })
         })])
       }),

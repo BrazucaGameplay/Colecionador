@@ -1,3 +1,9 @@
+## 2.41.291 — aumentar a Resistência Glacial de Thea (27/12/2026)
+
+- Aumentado de 10 para 30 o dano plano reduzido pela passiva Resistência Glacial contra Lobo Invernal, Golem de Gelo e Gigante de Gelo Ancião.
+- Mantido o dano mínimo recebido em 1; demais passivas e habilidades de Thea permanecem inalteradas.
+- Versão PATCH: 2.41.290 → 2.41.291.
+
 ## 2.41.290 — reduzir a escala do Lobo Invernal (27/12/2026)
 
 - Reduzida em 15% a escala visual do Lobo Invernal nas quatro animações: parado, corrida, combate e morte.

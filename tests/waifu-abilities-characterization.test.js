@@ -38,7 +38,10 @@ test('as oito cartas mantêm os parâmetros atuais das habilidades ativas', () =
   assert.equal(diana.damage, 20);
   assert.equal(diana.effects[0].value, 20);
 
-  const thea = getWaifuDefinition('thea').activeAbility;
+  const theaDefinition = getWaifuDefinition('thea');
+  const thea = theaDefinition.activeAbility;
+  assert.equal(theaDefinition.passiveAbilities[0].modifiers[0].value, -30);
+  assert.deepEqual(theaDefinition.passiveAbilities[0].modifiers[0].condition.sourceSpeciesIds, ['lobo-invernal', 'ice-golem', 'gigante-de-gelo-anciao']);
   assert.equal(thea.damage, 24);
   assert.equal(thea.castMs, 800);
   assert.equal(thea.effects[0].type, 'thea-ice-pillar');
