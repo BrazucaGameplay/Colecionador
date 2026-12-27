@@ -363,7 +363,7 @@ export default class HtmlGameUI {
 
   loadHudPositions() {
     try {
-      const saved = JSON.parse(localStorage.getItem('harem-paradise-hud-layout-v1') || '{}');
+      const saved = JSON.parse(localStorage.getItem('harem-paradise-hud-layout-v2') || '{}');
       if (!saved || typeof saved !== 'object' || Array.isArray(saved)) return {};
       return Object.fromEntries(Object.entries(saved).filter(([, point]) =>
         point && Number.isFinite(point.x) && Number.isFinite(point.y) &&
@@ -376,7 +376,7 @@ export default class HtmlGameUI {
 
   saveHudPositions() {
     try {
-      localStorage.setItem('harem-paradise-hud-layout-v1', JSON.stringify(this.hudPositions));
+      localStorage.setItem('harem-paradise-hud-layout-v2', JSON.stringify(this.hudPositions));
     } catch {
       // O HUD continua utilizável mesmo quando o armazenamento do navegador está indisponível.
     }
@@ -389,6 +389,7 @@ export default class HtmlGameUI {
     this.hudPositions = {};
     let persisted = true;
     try {
+      localStorage.removeItem('harem-paradise-hud-layout-v2');
       localStorage.removeItem('harem-paradise-hud-layout-v1');
     } catch {
       persisted = false;

@@ -5,6 +5,7 @@
   --hud-attack-size: 46px;
   --hud-slot-size: 46px;
   --hud-gap: 10px;
+  --hud-step: calc(var(--hud-slot-size) + var(--hud-gap));
   position: absolute;
   inset: 0;
   width: 100%;
@@ -32,27 +33,27 @@
    Cada passo vertical soma o tamanho do slot e o intervalo de 10 px. */
 .html-game-ui__skill-column > .html-game-ui__skill-entry:nth-child(1) {
   left: var(--hud-left);
-  bottom: calc(var(--hud-bottom) + var(--hud-attack-size) + 3 * (var(--hud-slot-size) + var(--hud-gap)));
+  bottom: calc(var(--hud-bottom) + var(--hud-attack-size) + var(--hud-gap) + 2 * var(--hud-step));
 }
 .html-game-ui__skill-column > .html-game-ui__skill-entry:nth-child(2) {
   left: var(--hud-left);
-  bottom: calc(var(--hud-bottom) + var(--hud-attack-size) + 2 * (var(--hud-slot-size) + var(--hud-gap)));
+  bottom: calc(var(--hud-bottom) + var(--hud-attack-size) + var(--hud-gap) + var(--hud-step));
 }
 .html-game-ui__skill-column > .html-game-ui__skill-entry:nth-child(3) {
   left: var(--hud-left);
-  bottom: calc(var(--hud-bottom) + var(--hud-attack-size) + var(--hud-slot-size) + var(--hud-gap));
+  bottom: calc(var(--hud-bottom) + var(--hud-attack-size) + var(--hud-gap));
 }
 .html-game-ui__potion-row > .html-game-ui__skill-entry:nth-child(1) {
   left: var(--hud-left);
-  bottom: calc(var(--hud-bottom) + var(--hud-attack-size) + 6 * (var(--hud-slot-size) + var(--hud-gap)));
+  bottom: calc(var(--hud-bottom) + var(--hud-attack-size) + var(--hud-gap) + 5 * var(--hud-step));
 }
 .html-game-ui__potion-row > .html-game-ui__skill-entry:nth-child(2) {
   left: var(--hud-left);
-  bottom: calc(var(--hud-bottom) + var(--hud-attack-size) + 5 * (var(--hud-slot-size) + var(--hud-gap)));
+  bottom: calc(var(--hud-bottom) + var(--hud-attack-size) + var(--hud-gap) + 4 * var(--hud-step));
 }
 .html-game-ui__potion-row > .html-game-ui__skill-entry:nth-child(3) {
   left: var(--hud-left);
-  bottom: calc(var(--hud-bottom) + var(--hud-attack-size) + 4 * (var(--hud-slot-size) + var(--hud-gap)));
+  bottom: calc(var(--hud-bottom) + var(--hud-attack-size) + var(--hud-gap) + 3 * var(--hud-step));
 }
 .html-game-ui__skill-entry.html-game-ui__hud-control--dragging {
   z-index: 10;
@@ -89,31 +90,16 @@
   min-height: 44px;
   padding: 3px;
   overflow: hidden;
-  border: 3px solid #d6a747;
+  border: 2px solid rgba(226, 184, 94, .92);
   border-radius: 50%;
-  background:
-    radial-gradient(circle at 32% 23%, rgba(255,255,255,.22), transparent 35%),
-    radial-gradient(circle at 50% 48%, #243b53 0%, #101d2d 68%, #070e18 100%);
-  box-shadow:
-    0 0 0 2px #4d351b,
-    0 0 0 3px rgba(239,193,91,.82),
-    inset 0 2px 4px rgba(255,255,255,.24),
-    inset 0 -4px 7px rgba(0,0,0,.72),
-    0 4px 8px rgba(0,0,0,.68);
+  background: transparent;
+  box-shadow: 0 2px 5px rgba(0,0,0,.42);
   pointer-events: auto;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
 
-.html-game-ui__skill-button::before {
-  content: "";
-  position: absolute;
-  inset: 3px;
-  border: 1px solid rgba(255,225,158,.72);
-  border-radius: 50%;
-  box-shadow: inset 0 0 5px rgba(255,216,130,.18);
-  pointer-events: none;
-}
+.html-game-ui__skill-button::before { content: none; }
 
 .html-game-ui__skill-button:active:not(:disabled) {
   transform: scale(.93);
@@ -125,10 +111,9 @@
 .html-game-ui__skill-button--empty {
   border-style: dashed;
   border-color: #c99a42;
-  background: radial-gradient(circle at 35% 25%, #293c50, #0a1421 76%);
+  background: transparent;
 }
 
-.html-game-ui__skill-button--empty::before { border-style: dashed; }
 
 .html-game-ui__skill-icon {
   position: relative;

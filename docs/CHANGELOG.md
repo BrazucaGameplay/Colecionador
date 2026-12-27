@@ -1,3 +1,10 @@
+## 2.41.317 — corrigir espaçamento e simplificar os círculos da HUD (27/12/2026)
+
+- Corrigido o deslocamento vertical: removido um slot extra dos cálculos, mantendo 10 px entre ataque, habilidades e poções.
+- Substituída a moldura dupla preenchida por um único contorno circular com fundo transparente em todos os sete controles.
+- Versionada a chave de armazenamento do layout para não reaplicar posições antigas sobre a disposição inicial corrigida.
+- Versão PATCH: 2.41.316 → 2.41.317.
+
 ## 2.41.316 — adicionar restauração do layout inicial da HUD (27/12/2026)
 
 - Adicionada a opção CONFIGURAÇÕES DE HUD ao menu principal.
