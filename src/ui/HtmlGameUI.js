@@ -332,8 +332,10 @@ export default class HtmlGameUI {
 
   isUiPointer(x, y) {
     if (this.activePanel) return true;
-    if (this.combatControls && this.scene) {
-      const height = this.scene.scale.height;
+    if (!this.scene) return false;
+    const width = this.scene.scale.width;
+    const height = this.scene.scale.height;
+    if (this.combatControls) {
       const skillSize = Math.max(44, Math.min(52, this.scene.scale.width * 0.12));
       const autoAttackSize = height <= 620 ? 48 : 56;
       const gap = height <= 620 ? 4 : 6;
@@ -342,8 +344,6 @@ export default class HtmlGameUI {
       if (x >= width - skillSize - 20 && x <= width - 8 && y >= top - 4 && y <= height - 12) return true;
     }
     if (!this.portraitButton || this.portraitButton.hidden || !this.scene) return false;
-    const width = this.scene.scale.width;
-    const height = this.scene.scale.height;
     const containerRect = this.root?.getBoundingClientRect?.();
     const portraitRect = this.portraitButton.getBoundingClientRect?.();
     if (containerRect?.width > 0 && containerRect?.height > 0 && portraitRect?.width > 0 && portraitRect?.height > 0) {

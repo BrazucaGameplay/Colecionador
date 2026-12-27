@@ -15,6 +15,24 @@ class NativePointerTarget {
   emit(name, p) { this.listeners.get(name)?.callback({ pointerId: p.id, clientX: p.x, clientY: p.y, target: p.target, preventDefault() {} }); }
 }
 
+
+test('hit-testing da HUD não interrompe toques no mundo e reconhece controles nas novas laterais', () => {
+  const dom = installFakeDom();
+  try {
+    const game = { skinManager: { getSelectedDefinition: () => ({
+      portrait: 'assets/characters/sprites/skin_01/perfilSkin1.webp'
+    }) } };
+    const scene = { scale: { width: 960, height: 540 }, scene: { get: () => game } };
+    const ui = new HtmlGameUI(scene);
+    assert.equal(ui.isUiPointer(480, 270), false, 'o centro do mundo permanece interativo');
+    assert.equal(ui.isUiPointer(920, 500), true, 'a coluna de combate à direita é reconhecida');
+    assert.equal(ui.isUiPointer(44, 500), true, 'o retrato do perfil à esquerda é reconhecido');
+    ui.destroy();
+  } finally {
+    dom.restore();
+  }
+});
+
 test('retrato HUD é clicável, atualiza fallback e bloqueia apenas sua região', () => {
   const dom = installFakeDom();
   try {

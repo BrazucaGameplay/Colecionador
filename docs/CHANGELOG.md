@@ -1,3 +1,9 @@
+## 2.41.295 — corrigir bloqueio de toques na HUD (27/12/2026)
+
+- Corrigida referência à largura do viewport no hit-testing da HUD, que lançava `ReferenceError` durante o primeiro toque e interrompia a entrada de todos os gestos.
+- Adicionada caracterização para garantir que o centro do mundo continue interativo e que os controles reposicionados sejam reconhecidos nas laterais corretas.
+- Versão PATCH: 2.41.294 → 2.41.295.
+
 ## 2.41.294 — redistribuir os controles da HUD (27/12/2026)
 
 - Transferidos habilidades e ataque automático para a lateral direita, com poções rápidas agrupadas à esquerda dos controles de combate.
