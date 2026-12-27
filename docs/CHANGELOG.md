@@ -1,3 +1,10 @@
+## 2.41.327 — integrar o indicador A ao slot da HUD (27/12/2026)
+
+- Reposicionado o alvo de toque do indicador A para que seu medalhão fique ancorado no canto superior direito da habilidade ou poção.
+- O indicador acompanha o slot durante o arraste e não possui posição independente; o centro da arte permanece livre.
+- Preservado o alvo de toque de 44 px e a alternância automática.
+- Versão PATCH: 2.41.326 → 2.41.327.
+
 ## 2.41.326 — restaurar o acabamento original da HUD (27/12/2026)
 
 - Recuperado o acabamento visual anterior à primeira reorganização da HUD: botões circulares azul-marinho com moldura dourada dupla, aro de recarga e ícone de autoataque bronze/dourado animado.

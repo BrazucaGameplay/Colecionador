@@ -175,8 +175,10 @@
 .html-game-ui__skill-auto-toggle {
   position: absolute;
   z-index: 4;
-  top: -2px;
-  right: -2px;
+  /* O alvo de toque de 44 px fica ancorado pelo centro no canto do slot.
+     O medalhão visível permanece compacto, sem cobrir o centro da arte. */
+  top: -22px;
+  right: -22px;
   display: grid;
   place-items: center;
   box-sizing: border-box;
