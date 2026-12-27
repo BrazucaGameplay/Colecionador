@@ -38,21 +38,28 @@ export default class StatusBars {
 
   drawBar(track, fill, x, y, width, height, ratio, color) {
     track.clear();
-    track.fillStyle(0x050d18, 0.98);
+    track.fillStyle(0x020711, 0.98);
     track.fillRoundedRect(x, y, width, height, height / 2);
-    track.lineStyle(1, 0xb9955c, 0.92);
+    track.fillStyle(0x17283a, 0.88);
+    track.fillRoundedRect(x + 1, y + 1, Math.max(0, width - 2), Math.max(0, height - 2), Math.max(1, (height - 2) / 2));
+    track.lineStyle(1.15, 0xd1ae70, 0.96);
     track.strokeRoundedRect(x, y, width, height, height / 2);
-    track.lineStyle(1, 0x72879b, 0.45);
+    track.lineStyle(1, 0x7890a4, 0.58);
     track.strokeRoundedRect(x + 2, y + 2, Math.max(0, width - 4), Math.max(0, height - 4), Math.max(1, (height - 4) / 2));
 
     fill.clear();
     const innerWidth = Math.max(0, (width - 4) * ratio);
     if (innerWidth > 0) {
+      const radius = Math.max(1, (height - 4) / 2);
+      fill.fillStyle(color, 0.2);
+      fill.fillRoundedRect(x + 1, y + 1, Math.min(width - 2, innerWidth + 3), height - 2, radius + 1);
       fill.fillStyle(color, 1);
-      fill.fillRoundedRect(x + 2, y + 2, innerWidth, height - 4, Math.max(1, (height - 4) / 2));
-      fill.fillStyle(0xffffff, 0.22);
+      fill.fillRoundedRect(x + 2, y + 2, innerWidth, height - 4, radius);
+      fill.fillStyle(0xffffff, 0.3);
       fill.fillRoundedRect(x + 3, y + 3, Math.max(0, innerWidth - 2), Math.max(1, (height - 6) / 2), 2);
-      fill.lineStyle(1, 0xffffff, 0.12);
+      fill.fillStyle(0x07101c, 0.16);
+      fill.fillRoundedRect(x + 3, y + Math.max(4, height - 4), Math.max(0, innerWidth - 2), 1, 1);
+      fill.lineStyle(1, 0xffffff, 0.18);
       fill.lineBetween(x + 4, y + 3, x + 4 + Math.max(0, innerWidth - 6), y + 3);
     }
   }
@@ -82,9 +89,20 @@ export default class StatusBars {
     this.panel.strokeRoundedRect(this.left + 3, this.top + 3, this.displayWidth - 6, this.displayHeight - 6, 7);
     this.panel.lineStyle(1, 0xf7dfaa, 0.14);
     this.panel.lineBetween(this.left + 10, this.top + 28, this.left + this.displayWidth - 10, this.top + 28);
-    this.panel.lineStyle(1, 0xe6c17d, 0.7);
-    this.panel.lineBetween(this.left + 8, this.top + 5, this.left + 23, this.top + 5);
-    this.panel.lineBetween(this.left + this.displayWidth - 23, this.top + 5, this.left + this.displayWidth - 8, this.top + 5);
+    this.panel.lineStyle(1, 0xe6c17d, 0.78);
+    this.panel.lineBetween(this.left + 8, this.top + 5, this.left + 25, this.top + 5);
+    this.panel.lineBetween(this.left + this.displayWidth - 25, this.top + 5, this.left + this.displayWidth - 8, this.top + 5);
+    this.panel.lineStyle(1, 0x9a7848, 0.72);
+    this.panel.lineBetween(this.left + 6, this.top + 10, this.left + 6, this.top + 18);
+    this.panel.lineBetween(this.left + this.displayWidth - 6, this.top + 10, this.left + this.displayWidth - 6, this.top + 18);
+    const jewelX = this.left + this.displayWidth / 2;
+    const jewelY = this.top + 28;
+    this.panel.fillStyle(0xf0d18f, 0.9);
+    this.panel.fillTriangle(jewelX, jewelY - 3, jewelX + 3, jewelY, jewelX, jewelY + 3);
+    this.panel.fillTriangle(jewelX, jewelY - 3, jewelX - 3, jewelY, jewelX, jewelY + 3);
+    this.panel.lineStyle(1, 0x60472b, 0.85);
+    this.panel.strokeTriangle(jewelX, jewelY - 3, jewelX + 3, jewelY, jewelX, jewelY + 3);
+    this.panel.strokeTriangle(jewelX, jewelY - 3, jewelX - 3, jewelY, jewelX, jewelY + 3);
 
     this.hpLabel.setPosition(this.left + 9, this.hpY - 1);
     this.energyLabel.setPosition(this.left + 9, this.energyY - 1);

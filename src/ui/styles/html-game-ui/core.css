@@ -606,3 +606,41 @@
   height: calc(100% - 8px);
   object-fit: contain;
 }
+
+
+/* Retrato: moldura de personagem com acabamento de metal trabalhado. */
+.html-game-ui__hud-portrait {
+  overflow: visible;
+  border: 1px solid rgba(239, 207, 145, .98);
+  border-radius: 9px;
+  background: linear-gradient(145deg, #31475a 0%, #0d1c2c 42%, #050b15 100%);
+  box-shadow:
+    0 0 0 2px rgba(73, 48, 23, .96),
+    0 0 0 3px rgba(208, 169, 103, .82),
+    0 4px 12px rgba(0, 0, 0, .82),
+    inset 0 1px 0 rgba(255, 246, 213, .62),
+    inset 0 0 0 2px rgba(104, 78, 43, .9);
+}
+.html-game-ui__hud-portrait::before {
+  inset: 4px;
+  border: 1px solid rgba(248, 220, 164, .72);
+  border-radius: 5px;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, .52);
+}
+.html-game-ui__hud-portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  background:
+    radial-gradient(circle at 6px 6px, #fff0c5 0 1px, rgba(179, 130, 66, .85) 1.5px, transparent 2.5px),
+    radial-gradient(circle at calc(100% - 6px) 6px, #fff0c5 0 1px, rgba(179, 130, 66, .85) 1.5px, transparent 2.5px),
+    radial-gradient(circle at 6px calc(100% - 6px), #fff0c5 0 1px, rgba(179, 130, 66, .85) 1.5px, transparent 2.5px),
+    radial-gradient(circle at calc(100% - 6px) calc(100% - 6px), #fff0c5 0 1px, rgba(179, 130, 66, .85) 1.5px, transparent 2.5px);
+  pointer-events: none;
+}
+.html-game-ui__hud-portrait .html-game-ui__portrait-image {
+  width: calc(100% - 12px);
+  height: calc(100% - 12px);
+}

@@ -1,3 +1,11 @@
+## 2.41.340 — refinar acabamento visual da HUD (27/12/2026)
+
+- Retrato recebe moldura metálica em camadas e detalhes de canto, sem alterar arte, dimensões ou interação.
+- Slots de habilidades, poções e ataque recebem acabamento de metal e brilho interno mais elaborado, preservando tamanho, posição, arraste, cooldowns e indicadores automáticos.
+- Botão MENU recebe moldura ornamental e tipografia serifada, mantendo sua área de toque e ação.
+- Barras HP/EN recebem relevo interno, realce de preenchimento e detalhe central no divisor, sem alterar valores ou proporções.
+- Versão PATCH: 2.41.339 → 2.41.340.
+
 ## 2.41.339 — aprimorar visual da HUD e das barras do Perfil (27/12/2026)
 
 - Atualizado o acabamento da moldura superior de HP e energia, com fundo azul-marinho, contorno metálico e preenchimentos mais definidos.

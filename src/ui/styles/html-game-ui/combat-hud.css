@@ -351,3 +351,68 @@
   font: 700 10px/1 Arial, sans-serif;
   touch-action: manipulation;
 }
+
+
+/* Acabamento fantasy premium dos slots: a geometria e os alvos de toque não mudam. */
+.html-game-ui__skill-button {
+  border: 2px solid #f8dfa0;
+  background:
+    radial-gradient(circle at 32% 22%, rgba(104, 143, 169, .55), transparent 38%),
+    radial-gradient(circle at 50% 42%, #203a52 0%, #101d2e 57%, #060c17 100%);
+  box-shadow:
+    0 0 0 1px rgba(43, 30, 17, .98),
+    0 0 0 3px rgba(125, 88, 38, .92),
+    0 0 0 4px rgba(225, 190, 120, .48),
+    inset 0 1px 0 rgba(255, 246, 213, .48),
+    inset 0 0 0 2px rgba(255, 226, 164, .2),
+    inset 0 -6px 11px rgba(0, 0, 0, .82),
+    0 4px 10px rgba(0, 0, 0, .82);
+}
+.html-game-ui__skill-button::before {
+  inset: 4px;
+  border: 1px solid rgba(255, 231, 179, .74);
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, .72), 0 0 4px rgba(255, 213, 133, .16);
+}
+.html-game-ui__skill-button::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border: 1px solid rgba(255, 248, 220, .16);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 0%, rgba(255, 245, 211, .12), transparent 48%);
+  pointer-events: none;
+}
+.html-game-ui__skill-column .html-game-ui__skill-button {
+  background:
+    radial-gradient(circle at 32% 22%, rgba(104, 143, 169, .55), transparent 38%),
+    radial-gradient(circle at 50% 42%, #203a52 0%, #101d2e 57%, #060c17 100%);
+  box-shadow:
+    0 0 0 1px rgba(43, 30, 17, .98),
+    0 0 0 3px rgba(125, 88, 38, .92),
+    0 0 0 4px rgba(225, 190, 120, .48),
+    inset 0 1px 0 rgba(255, 246, 213, .48),
+    inset 0 0 0 2px rgba(255, 226, 164, .2),
+    inset 0 -6px 11px rgba(0, 0, 0, .82),
+    0 4px 10px rgba(0, 0, 0, .82);
+}
+.html-game-ui__skill-button--empty {
+  border-color: rgba(219, 189, 128, .72);
+  background: radial-gradient(circle at 35% 24%, rgba(83, 79, 64, .92), rgba(10, 15, 24, .98) 76%);
+  box-shadow: 0 0 0 2px rgba(71, 51, 29, .9), inset 0 0 12px rgba(0, 0, 0, .76), 0 3px 8px rgba(0, 0, 0, .66);
+}
+.html-game-ui__combat-cluster > .html-game-ui__auto-attack {
+  border-color: #ffdfa0;
+  background:
+    conic-gradient(#f5d27c calc(var(--cooldown-progress, 1) * 1turn), rgba(17, 23, 32, .98) 0);
+  box-shadow:
+    0 0 0 2px rgba(70, 44, 17, .96),
+    0 0 0 4px rgba(205, 157, 76, .74),
+    inset 0 1px 0 rgba(255, 249, 218, .5),
+    inset 0 0 0 2px rgba(255, 228, 171, .22),
+    0 4px 12px rgba(0, 0, 0, .84);
+}
+.html-game-ui__skill-auto-toggle::before {
+  border-color: rgba(255, 241, 198, .98);
+  background: radial-gradient(circle at 32% 24%, #fff1bb, #d5a34d 42%, #704313 100%);
+  box-shadow: 0 0 0 1px rgba(53, 35, 15, .98), 0 1px 5px rgba(0, 0, 0, .8), 0 0 8px rgba(255, 210, 111, .58);
+}
