@@ -5,6 +5,7 @@ import LoadingScreen from './core/lifecycle/LoadingScreen.js';
 import StartScreen from './ui/StartScreen.js';
 import CanvasResolutionController from './core/rendering/CanvasResolutionController.js';
 import CloudAccount from './core/auth/CloudAccount.js';
+import UpdateManager from './core/lifecycle/UpdateManager.js';
 import Boot from './scenes/Boot.js';
 import Preload from './scenes/Preload.js';
 import Game from './scenes/Game.js';
@@ -41,6 +42,7 @@ const config = {
 };
 
 let game = null;
+const updateManager = new UpdateManager({ getGame: () => game }).start();
 const startGame = () => {
   const account = globalThis.colecionadorCloudAccount;
   if (game || !account?.uid || !account?.state) return;

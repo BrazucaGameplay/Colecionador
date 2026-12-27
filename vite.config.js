@@ -11,6 +11,16 @@ export default defineConfig({
       name: 'inject-game-version',
       transformIndexHtml(html) {
         return html.replaceAll('__APP_VERSION__', GAME_VERSION);
+      },
+      generateBundle() {
+        this.emitFile({
+          type: 'asset',
+          fileName: 'app-version.json',
+          source: JSON.stringify({
+            version: GAME_VERSION,
+            commit: process.env.VITE_COMMIT_SHA || null
+          }) + '\n'
+        });
       }
     }
   ],

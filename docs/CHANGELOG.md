@@ -1,3 +1,12 @@
+## 2.41.336 — publicar atualização oficial e exigir atualização dos clientes (27/12/2026)
+
+- Gerado `app-version.json` no build com a versão visível e o SHA do commit publicado.
+- Clientes ativos consultam a versão oficial periodicamente e ao retornar à aba do jogo.
+- Quando uma versão nova é detectada, a interface bloqueia a interação, grava o estado atual e aguarda a confirmação da sincronização na nuvem antes de reiniciar.
+- Se o salvamento não for confirmado, o cliente permanece bloqueado e oferece nova tentativa, sem descartar o progresso.
+- O workflow de publicação oficial passa a conferir a versão e o SHA efetivamente servidos pelo domínio após o deploy.
+- Versão PATCH: 2.41.335 → 2.41.336.
+
 ## 2.41.335 — reduzir e aproximar os controles da HUD (27/12/2026)
 
 - Reduzido o diâmetro dos slots de poções, habilidades e ataque de 46 px para 44 px.

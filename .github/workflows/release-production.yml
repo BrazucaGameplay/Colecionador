@@ -57,6 +57,12 @@ jobs:
       - name: Instalar dependências
         run: npm ci
 
+      - name: Obter versão do jogo
+        id: version
+        run: |
+          VERSION="$(node --input-type=module -e "import { GAME_VERSION } from './src/core/config/game-version.js'; console.log(GAME_VERSION)")"
+          echo "value=${VERSION}" >> "$GITHUB_OUTPUT"
+
       - name: Gerar build para o domínio oficial
         env:
           VITE_DEPLOY_TARGET: production
@@ -78,3 +84,33 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: "49980a09d4f2f21f3cea69375bd06298"
         run: |
           npx --yes wrangler@4 pages deploy dist --project-name harem-paradise --branch main
+
+      - name: Confirmar versão no domínio oficial
+        env:
+          APP_VERSION: ${{ steps.version.outputs.value }}
+          TARGET_SHA: ${{ inputs.commit_sha }}
+        run: |
+          for attempt in $(seq 1 18); do
+            if APP_VERSION="${APP_VERSION}" TARGET_SHA="${TARGET_SHA}" node --input-type=module <<'NODE'
+          const base = 'https://haremparadise.com.br/';
+          const query = '?verify=' + encodeURIComponent(process.env.TARGET_SHA);
+          const response = await fetch(base + 'app-version.json' + query, { cache: 'no-store' });
+          if (!response.ok) throw new Error('app-version.json respondeu HTTP ' + response.status);
+          const deployed = await response.json();
+          if (deployed.version !== process.env.APP_VERSION || deployed.commit !== process.env.TARGET_SHA) {
+            throw new Error('A versão/SHA publicados não correspondem ao commit aprovado.');
+          }
+          const htmlResponse = await fetch(base + query.slice(1), { cache: 'no-store' });
+          if (!htmlResponse.ok) throw new Error('index.html respondeu HTTP ' + htmlResponse.status);
+          const html = await htmlResponse.text();
+          if (!html.includes('v' + process.env.APP_VERSION)) throw new Error('A versão visível não foi encontrada no HTML oficial.');
+          console.log('Domínio oficial confirmado: versão ' + deployed.version + ', commit ' + deployed.commit);
+          NODE
+            then
+              exit 0
+            fi
+            echo "A publicação oficial ainda não propagou (tentativa ${attempt}/18)."
+            sleep 10
+          done
+          echo "A versão oficial não passou pela conferência."
+          exit 1
