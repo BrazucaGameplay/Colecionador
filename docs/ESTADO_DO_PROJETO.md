@@ -31,7 +31,7 @@ Uma ilha jogável é montada por vez. `IslandLoader` carrega e libera assets esp
 
 ## Interface
 
-A HUD de combate permite reposicionar individualmente o botão de ataque, três habilidades e três poções com toque longo de 380 ms seguido de arraste. Os seis slots usam o mesmo botão circular e tamanho. Cada posição é salva automaticamente no armazenamento local do navegador em coordenadas proporcionais ao espaço disponível e reaplicada ao redimensionar ou reabrir o jogo; os controles permanecem limitados à tela. Não há menu de configuração da HUD.
+A HUD de combate permite reposicionar individualmente o botão de ataque, três habilidades e três poções com toque longo de 380 ms seguido de arraste. Os sete controles usam o mesmo botão circular e tamanho. Cada posição é salva automaticamente no armazenamento local do navegador em coordenadas proporcionais ao espaço disponível e reaplicada ao redimensionar ou reabrir o jogo; os controles permanecem limitados à tela. O menu principal inclui Configurações de HUD, com a ação Restaurar layout inicial. O reset remove somente as posições personalizadas da HUD e reaplica a disposição padrão da versão publicada.
 
 A HUD de combate HTML posiciona ataque, três habilidades e três poções em uma única coluna vertical à esquerda. Os sete controles circulares têm 46 px e distância uniforme de 10 px entre bordas; a coluna respeita as margens seguras do dispositivo. Cada posição continua podendo ser ajustada por toque longo e arraste, com salvamento proporcional automático. Os controles automáticos permanecem acessíveis por alvos de toque de 44 px.
 

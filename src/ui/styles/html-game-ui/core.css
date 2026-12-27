@@ -493,6 +493,35 @@
 }
 .html-game-ui__audio-value { color: #ffe0a0; font-variant-numeric: tabular-nums; }
 .html-game-ui__audio-range { grid-column: 1 / -1; width: 100%; accent-color: #e9b95f; touch-action: pan-x; }
+.html-game-ui__panel--hud-settings .html-game-ui__hud-settings {
+  position: absolute;
+  inset: 22% 15% 20%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: clamp(14px, 3vh, 22px);
+}
+.html-game-ui__hud-settings-title {
+  color: #ffe0a0;
+  text-align: center;
+  font-size: clamp(13px, 3.6vw, 18px);
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-shadow: 0 2px 4px #35100b;
+}
+.html-game-ui__hud-settings-reset {
+  width: 100%;
+  min-height: 52px;
+  font-size: clamp(10px, 2.8vw, 13px);
+}
+.html-game-ui__hud-settings-status {
+  min-height: 1.4em;
+  color: #f3dfc2;
+  text-align: center;
+  font-size: clamp(9px, 2.3vw, 11px);
+  letter-spacing: .04em;
+}
 .html-game-ui__audio-mute {
   min-height: 42px; border: 1px solid rgba(255,224,160,.82); border-radius: 9px;
   background: linear-gradient(180deg, #7b2919, #3b0b0b); color: #ffe5a8;

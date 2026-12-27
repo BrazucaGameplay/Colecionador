@@ -1,3 +1,10 @@
+## 2.41.316 — adicionar restauração do layout inicial da HUD (27/12/2026)
+
+- Adicionada a opção CONFIGURAÇÕES DE HUD ao menu principal.
+- Criado painel próprio com a ação RESTAURAR LAYOUT INICIAL.
+- O reset remove as posições personalizadas salvas no navegador e reaplica os posicionamentos padrão definidos pela HUD; não altera habilidades, poções ou demais dados do jogador.
+- Versão PATCH: 2.41.315 → 2.41.316.
+
 ## 2.41.315 — alinhar os controles da HUD em coluna (27/12/2026)
 
 - Ataque, três habilidades e três poções passam a ocupar uma única coluna vertical à esquerda, seguindo a referência visual aprovada.

@@ -89,6 +89,7 @@ export default class HtmlPanel {
     else if (key === 'audio-settings') this.buildAudioSettings();
     else if (key === 'wardrobe') this.wardrobePanel = new WardrobePanel(this.game, this.content);
     else if (key === 'menu') this.buildMenu();
+    else if (key === 'hud-settings') this.buildHudSettings();
     else if (key === 'islands') this.buildIslandSelection();
     else if (key === 'house') this.buildHouse();
     else if (key === 'inventory') this.inventoryPanel = new InventoryPanel(this.game, this.content);
@@ -120,7 +121,20 @@ export default class HtmlPanel {
     monitor.setAttribute('aria-pressed', String(Boolean(target?.enabled)));
     grid.append(monitor);
     grid.append(imageButton('VESTIÁRIO', UI.button400, () => this.owner.openPanel('wardrobe')));
+    grid.append(imageButton('CONFIGURAÇÕES DE HUD', UI.button400, () => this.owner.openPanel('hud-settings')));
     this.content.append(grid);
+  }
+
+  buildHudSettings() {
+    const settings = element('div', 'html-game-ui__hud-settings');
+    settings.append(element('div', 'html-game-ui__hud-settings-title', 'CONFIGURAÇÕES DE HUD'));
+    const status = element('div', 'html-game-ui__hud-settings-status', 'POSIÇÕES PERSONALIZADAS ATIVAS');
+    const reset = imageButton('RESTAURAR LAYOUT INICIAL', UI.button400, () => {
+      const persisted = this.owner.resetHudPositions();
+      status.textContent = persisted ? 'LAYOUT INICIAL RESTAURADO' : 'RESTAURADO NESTA SESSÃO';
+    }, 'html-game-ui__hud-settings-reset');
+    settings.append(reset, status);
+    this.content.append(settings);
   }
 
 

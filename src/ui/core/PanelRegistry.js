@@ -51,6 +51,13 @@ const definitions = {
     frameAsset: asset('assets/ui/panels/Painel_1440x2160.webp'),
     closeable: true
   },
+  'hud-settings': {
+    label: 'Configurações de HUD',
+    className: 'html-game-ui__panel--square html-game-ui__panel--hud-settings',
+    frameAsset: asset('assets/ui/panels/painel_1200x1200.webp'),
+    closeable: true,
+    backable: true
+  },
   'audio-settings': {
     label: 'Configurações de áudio',
     className: 'html-game-ui__panel--square html-game-ui__panel--audio-settings',

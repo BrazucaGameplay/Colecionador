@@ -382,6 +382,27 @@ export default class HtmlGameUI {
     }
   }
 
+  resetHudPositions() {
+    if (this.hudDragState?.timer) clearTimeout(this.hudDragState.timer);
+    this.hudDragState?.node?.classList.remove('html-game-ui__hud-control--dragging');
+    this.hudDragState = null;
+    this.hudPositions = {};
+    let persisted = true;
+    try {
+      localStorage.removeItem('harem-paradise-hud-layout-v1');
+    } catch {
+      persisted = false;
+    }
+    this.combatControls?.querySelectorAll('[data-hud-control]').forEach(node => {
+      node.style.removeProperty('left');
+      node.style.removeProperty('top');
+      node.style.removeProperty('right');
+      node.style.removeProperty('bottom');
+    });
+    this.layout();
+    return persisted;
+  }
+
   beginHudControlDrag(event) {
     const node = event.target?.closest?.('[data-hud-control]');
     if (!node || this.activePanel || event.button > 0) return;
