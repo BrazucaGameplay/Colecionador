@@ -1,3 +1,10 @@
+## 2.41.328 — recuperar o indicador A compacto (27/12/2026)
+
+- Restaurado o medalhão visual de 19 × 19 px e o posicionamento histórico no canto superior direito de cada slot.
+- Preservado o alvo de toque de 44 × 44 px sem ampliar visualmente o indicador.
+- Mantidos layout, dimensões, posições, arraste, habilidades, poções e lógica de ativação automática.
+- Versão PATCH: 2.41.327 → 2.41.328.
+
 ## 2.41.327 — integrar o indicador A ao slot da HUD (27/12/2026)
 
 - Reposicionado o alvo de toque do indicador A para que seu medalhão fique ancorado no canto superior direito da habilidade ou poção.

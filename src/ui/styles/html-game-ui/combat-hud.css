@@ -175,10 +175,10 @@
 .html-game-ui__skill-auto-toggle {
   position: absolute;
   z-index: 4;
-  /* O alvo de toque de 44 px fica ancorado pelo centro no canto do slot.
-     O medalhão visível permanece compacto, sem cobrir o centro da arte. */
-  top: -22px;
-  right: -22px;
+  /* Medalhão visual de 19 px; o botão mantém alvo de toque de 44 px.
+     O centro do medalhão fica no mesmo ponto do indicador histórico. */
+  top: -14px;
+  right: -14px;
   display: grid;
   place-items: center;
   box-sizing: border-box;
@@ -189,19 +189,37 @@
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: radial-gradient(circle at 50% 50%, #f5d77e 0 9px, #8b5415 10px 11px, transparent 12px);
+  background: transparent;
   color: #fff2cf;
   font: 900 10px/1 Arial, sans-serif;
   text-shadow: 0 1px 2px #000;
-  box-shadow: 0 1px 4px rgba(0,0,0,.8);
+  box-shadow: none;
   pointer-events: auto;
   touch-action: manipulation;
 }
 
+.html-game-ui__skill-auto-toggle::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: 19px;
+  height: 19px;
+  box-sizing: border-box;
+  border: 1px solid rgba(255,231,177,.9);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 25%, #f5d77e, #8b5415 75%);
+  box-shadow: 0 0 0 1px rgba(76,43,10,.9), 0 0 7px rgba(255,205,94,.7);
+  transform: translate(-50%, -50%);
+}
+
 .html-game-ui__skill-auto-toggle[hidden] { display: none; }
 
-.html-game-ui__skill-auto-toggle--disabled {
-  background: radial-gradient(circle at 50% 50%, #66717c 0 9px, #202936 10px 11px, transparent 12px);
+.html-game-ui__skill-auto-toggle--disabled::before {
+  background: radial-gradient(circle at 35% 25%, #66717c, #202936 75%);
+  border-color: rgba(170,183,195,.8);
+  box-shadow: 0 1px 4px rgba(0,0,0,.8);
   filter: grayscale(.8);
 }
 
