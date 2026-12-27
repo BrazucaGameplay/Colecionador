@@ -326,7 +326,7 @@ export default class HtmlGameUI {
       });
       this.potionPicker.append(option);
     }
-    if (!available.length) this.potionPicker.append(element('p', 'html-game-ui__potion-picker-empty', 'Nenhum consumível disponível no inventário.'));
+    if (!available.length) this.potionPicker.append(element('p', 'html-game-ui__potion-picker-empty', 'Nenhuma unidade disponível para equipar neste espaço.'));
     const clear = element('button', 'html-game-ui__potion-clear', 'REMOVER DO ESPAÇO');
     clear.type = 'button';
     clear.addEventListener('pointerdown', event => event.stopPropagation());

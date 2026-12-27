@@ -1,3 +1,11 @@
+## 2.41.331 — reservar unidades de poções por espaço (27/12/2026)
+
+- Cada espaço rápido agora reserva uma unidade disponível do consumível equipado.
+- Impedida a duplicação do mesmo item entre espaços quando o inventário não possui unidades suficientes.
+- Slots antigos com reservas acima do estoque são reconciliados, preservando os primeiros espaços válidos.
+- Seletor de poções e botões do inventário mostram somente unidades ainda disponíveis para equipar.
+- Versão PATCH: 2.41.330 → 2.41.331.
+
 ## 2.41.330 — liberar o terceiro espaço de poção (27/12/2026)
 
 - Corrigida a validação de índice do equipamento rápido: os três espaços agora aceitam os índices 0, 1 e 2.

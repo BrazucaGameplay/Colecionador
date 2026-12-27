@@ -91,22 +91,26 @@ export default class InventoryPanel {
         this.inventoryUseStatus = null;
         const supportsQuickPotion = isUsableItem(selectedEntry.item);
         if (supportsQuickPotion) {
-          const slots = this.game?.getQuickPotionSlots?.() || [null, null];
+          const refreshEquipButtons = () => {
+            const currentSlots = this.game?.getQuickPotionSlots?.() || [null, null, null];
+            this.inventoryEquipButtons.forEach((node, index) => {
+              const equipped = currentSlots[index] === selectedEntry.item.id;
+              const available = (this.game?.getQuickPotionAvailableQuantity?.(selectedEntry.item.id, index) || 0) > 0;
+              node.textContent = equipped ? 'ESPAÇO ' + (index + 1) + ' EQUIPADO'
+                : available ? 'EQUIPAR NO ESPAÇO ' + (index + 1) : 'SEM UNIDADE DISPONÍVEL';
+              node.disabled = equipped || !available;
+            });
+          };
           this.inventoryEquipButtons = [0, 1, 2].map(index => {
-            const button = element('button', 'html-game-ui__inventory-use', slots[index] === selectedEntry.item.id ? 'ESPAÇO ' + (index + 1) + ' EQUIPADO' : 'EQUIPAR NO ESPAÇO ' + (index + 1));
+            const button = element('button', 'html-game-ui__inventory-use');
             button.type = 'button';
-            button.disabled = slots[index] === selectedEntry.item.id;
             button.addEventListener('click', () => {
               const result = this.game?.setQuickPotionSlot?.(index, selectedEntry.item.id);
-              if (result?.changed) {
-                this.inventoryEquipButtons.forEach((node, slot) => {
-                  node.textContent = slot === index ? 'ESPAÇO ' + (slot + 1) + ' EQUIPADO' : 'EQUIPAR NO ESPAÇO ' + (slot + 1);
-                  node.disabled = slot === index;
-                });
-              }
+              if (result?.changed) refreshEquipButtons();
             });
             return button;
           });
+          refreshEquipButtons();
           this.inventoryDetails.append(...this.inventoryEquipButtons);
         }
         if (isUsableItem(selectedEntry.item)) {

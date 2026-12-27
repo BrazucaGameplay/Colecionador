@@ -599,7 +599,30 @@ export default class Game extends Phaser.Scene {
   }
 
   getQuickPotionSlots() {
-    return [...(this.quickPotionSlots || [null, null, null])];
+    const source = Array.from({ length: 3 }, (_, index) => this.quickPotionSlots?.[index] || null);
+    const reserved = new Map();
+    let changed = false;
+    const slots = source.map(itemId => {
+      if (!itemId) return null;
+      const quantity = this.itemInventory?.getQuantity(itemId) || 0;
+      const used = reserved.get(itemId) || 0;
+      if (used >= quantity) {
+        changed = true;
+        return null;
+      }
+      reserved.set(itemId, used + 1);
+      return itemId;
+    });
+    if (changed) this.quickPotionSlots = slots;
+    return [...slots];
+  }
+
+  getQuickPotionAvailableQuantity(itemId, slotIndex = -1) {
+    if (!itemId) return 0;
+    const quantity = this.itemInventory?.getQuantity(itemId) || 0;
+    const reserved = this.getQuickPotionSlots().reduce((count, equippedId, index) =>
+      index !== slotIndex && equippedId === itemId ? count + 1 : count, 0);
+    return Math.max(0, quantity - reserved);
   }
 
   getQuickPotionAutoEnabled() {
@@ -661,11 +684,11 @@ export default class Game extends Phaser.Scene {
     if (itemId && !isUsableItem(item)) {
       return { changed: false, reason: 'item-not-usable' };
     }
-    if (itemId && (this.itemInventory?.getQuantity(itemId) || 0) < 1) {
-      return { changed: false, reason: 'insufficient-items' };
-    }
     if (!Array.isArray(this.quickPotionSlots)) this.quickPotionSlots = [null, null, null];
     if (this.quickPotionSlots[index] === (itemId || null)) return { changed: false, reason: 'unchanged' };
+    if (itemId && this.getQuickPotionAvailableQuantity(itemId, index) < 1) {
+      return { changed: false, reason: 'insufficient-items' };
+    }
     this.quickPotionSlots[index] = itemId || null;
     this.persistProgress();
     this.uiScene?.htmlUI?.refresh?.();
