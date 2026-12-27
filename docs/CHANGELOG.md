@@ -1,3 +1,9 @@
+## 2.41.325 — restaurar o indicador compacto de automático (27/12/2026)
+
+- Restaurado o desenho do botão A da versão 2.41.323: disco dourado compacto, letra serifada de 12 px e exterior transparente.
+- Preservados o alvo de toque de 44 px, a posição, a alternância automática e os estados ligado/desligado.
+- Versão PATCH: 2.41.324 → 2.41.325.
+
 ## 2.41.324 — restaurar o medalhão do controle automático (27/12/2026)
 
 - O botão "A" de ativação/desativação automática das habilidades e do uso automático das poções recebe o medalhão dourado com centro escuro, anéis metálicos e letra serifada, seguindo a referência visual antiga enviada.
