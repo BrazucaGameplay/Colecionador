@@ -172,8 +172,8 @@ export const WAIFU_CATALOG = Object.freeze([
         animationKey: 'yuki-bite-freeze',
         frameKey: 'yuki-bite-freeze-sheet',
         frameIndex: 0,
-        width: 180,
-        height: 180,
+        width: 240,
+        height: 240,
         originX: 0.5,
         originY: 0.5,
         followTarget: true

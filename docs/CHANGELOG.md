@@ -1,3 +1,10 @@
+## 2.41.337 — ampliar e prolongar a animação da Mordida Congelante da Yuki (27/12/2026)
+
+- Aumentada a área visual da animação de 180 × 180 para 240 × 240.
+- Reduzida a velocidade de reprodução de 12 para 6 quadros por segundo efetivos, prolongando os oito quadros de aproximadamente 0,67 s para 1,33 s.
+- Mantidos os oito quadros originais, a transparência, o acompanhamento do alvo e os efeitos mecânicos da habilidade.
+- Versão PATCH: 2.41.336 → 2.41.337.
+
 ## 2.41.336 — publicar atualização oficial e exigir atualização dos clientes (27/12/2026)
 
 - Gerado `app-version.json` no build com a versão visível e o SHA do commit publicado.
