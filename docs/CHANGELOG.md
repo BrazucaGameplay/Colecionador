@@ -1,3 +1,10 @@
+## 2.41.334 — permitir desequipar poções pelo baú (27/12/2026)
+
+- Ao selecionar uma poção no BAÚ, cada espaço que contém essa mesma poção oferece a ação de desequipar.
+- A ação limpa somente o espaço correspondente; a quantidade no inventário não é consumida.
+- Os demais espaços continuam oferecendo equipar quando houver unidade disponível.
+- Versão PATCH: 2.41.333 → 2.41.334.
+
 ## 2.41.333 — corrigir toque nos slots vazios de poção (27/12/2026)
 
 - O toque simples em um slot vazio de poção abre o painel BAÚ no encerramento do gesto.

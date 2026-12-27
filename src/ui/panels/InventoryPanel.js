@@ -96,16 +96,21 @@ export default class InventoryPanel {
             this.inventoryEquipButtons.forEach((node, index) => {
               const equipped = currentSlots[index] === selectedEntry.item.id;
               const available = (this.game?.getQuickPotionAvailableQuantity?.(selectedEntry.item.id, index) || 0) > 0;
-              node.textContent = equipped ? 'ESPAÇO ' + (index + 1) + ' EQUIPADO'
+              node.textContent = equipped ? 'DESEQUIPAR DO ESPAÇO ' + (index + 1)
                 : available ? 'EQUIPAR NO ESPAÇO ' + (index + 1) : 'SEM UNIDADE DISPONÍVEL';
-              node.disabled = equipped || !available;
+              node.disabled = !equipped && !available;
+              node.setAttribute('aria-label', equipped
+                ? 'Desequipar ' + selectedEntry.item.name + ' do espaço ' + (index + 1)
+                : 'Equipar ' + selectedEntry.item.name + ' no espaço ' + (index + 1));
             });
           };
           this.inventoryEquipButtons = [0, 1, 2].map(index => {
             const button = element('button', 'html-game-ui__inventory-use');
             button.type = 'button';
             button.addEventListener('click', () => {
-              const result = this.game?.setQuickPotionSlot?.(index, selectedEntry.item.id);
+              const currentSlots = this.game?.getQuickPotionSlots?.() || [null, null, null];
+              const equipped = currentSlots[index] === selectedEntry.item.id;
+              const result = this.game?.setQuickPotionSlot?.(index, equipped ? null : selectedEntry.item.id);
               if (result?.changed) refreshEquipButtons();
             });
             return button;
