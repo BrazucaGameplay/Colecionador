@@ -1,3 +1,9 @@
+## 2.41.324 — restaurar o medalhão do controle automático (27/12/2026)
+
+- O botão "A" de ativação/desativação automática das habilidades e do uso automático das poções recebe o medalhão dourado com centro escuro, anéis metálicos e letra serifada, seguindo a referência visual antiga enviada.
+- Mantidos o comportamento de alternância, o alvo de toque de 44 px, a posição e os estados ligado/desligado.
+- Versão PATCH: 2.41.323 → 2.41.324.
+
 ## 2.41.323 — preencher os slots com os ícones de habilidade (27/12/2026)
 
 - Os ícones das três habilidades passam a ocupar 100% da área interna dos slots, removendo o recuo de 3 px e a redução anterior para 76%.

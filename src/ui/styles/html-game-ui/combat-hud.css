@@ -177,10 +177,12 @@
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: radial-gradient(circle, #f2d47d 0 9px, #9b641d 10px 11px, transparent 12px);
-  color: #fff4d9;
-  font: 700 12px/1 Georgia, serif;
-  text-shadow: 0 1px 2px #3b1d08;
+  background:
+    radial-gradient(circle at 34% 27%, rgba(255,245,210,.7) 0 1px, transparent 2px),
+    radial-gradient(circle, #70421f 0 13px, #f6dfa0 13.5px 14.5px, #8b5a25 15px 16px, #f1d18a 16.5px 18px, #593419 18.5px 19.5px, transparent 20px);
+  color: #fff0c2;
+  font: 400 22px/1 Georgia, serif;
+  text-shadow: 0 1px 2px #4a2b12, 0 -1px 1px rgba(255,239,190,.55);
   filter: drop-shadow(0 1px 2px rgba(0,0,0,.75));
   pointer-events: auto;
   touch-action: manipulation;
