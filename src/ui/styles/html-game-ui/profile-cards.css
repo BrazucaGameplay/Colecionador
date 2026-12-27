@@ -660,3 +660,36 @@
   box-shadow: inset 0 1px 2px rgba(255,255,255,.4), 0 0 6px rgba(255,190,75,.55);
   transition: width .25s ease;
 }
+
+
+/* Barras de vida e energia do Perfil: mesma linguagem metálica da HUD. */
+.html-game-ui__profile-vitals {
+  gap: 8px;
+  padding: 8px 9px 9px;
+  border: 1px solid rgba(190, 151, 88, .58);
+  border-radius: 8px;
+  background: linear-gradient(145deg, rgba(12, 29, 44, .94), rgba(5, 14, 25, .9));
+  box-shadow: inset 0 1px 0 rgba(255, 235, 190, .08), 0 2px 7px rgba(0, 0, 0, .24);
+}
+.html-game-ui__vital-icon {
+  border-color: rgba(226, 190, 119, .82);
+  background: radial-gradient(circle at 32% 24%, rgba(255,255,255,.25), rgba(13,29,43,.96) 72%);
+  box-shadow: inset 0 0 7px rgba(255, 220, 160, .16), 0 1px 5px rgba(0,0,0,.7);
+}
+.html-game-ui__vital-track {
+  height: 12px;
+  padding: 2px;
+  border-color: rgba(198, 164, 106, .84);
+  border-radius: 8px;
+  background: linear-gradient(180deg, #050d18, #15263a);
+  box-shadow: inset 0 1px 4px rgba(0,0,0,.92), 0 1px 3px rgba(0,0,0,.58);
+}
+.html-game-ui__vital-fill { border-radius: 5px; }
+.html-game-ui__vital-row--health .html-game-ui__vital-fill {
+  background: linear-gradient(180deg, #ff8880 0%, #d92c3b 48%, #850e1b 100%);
+  color: #e73545;
+}
+.html-game-ui__vital-row--energy .html-game-ui__vital-fill {
+  background: linear-gradient(180deg, #a8efff 0%, #278ed8 48%, #124a89 100%);
+  color: #3aa9ed;
+}

@@ -1,3 +1,11 @@
+## 2.41.339 — aprimorar visual da HUD e das barras do Perfil (27/12/2026)
+
+- Atualizado o acabamento da moldura superior de HP e energia, com fundo azul-marinho, contorno metálico e preenchimentos mais definidos.
+- Aplicada moldura discreta ao retrato, preservando a arte, o enquadramento e o toque para abrir o Perfil.
+- Harmonizadas as barras de vida e energia do Perfil com a identidade visual da HUD.
+- Preservados valores, proporções, cálculos, regeneração, consumo e interações.
+- Versão PATCH: 2.41.338 → 2.41.339.
+
 ## 2.41.338 — recuperar a sincronização na tentativa de atualização (27/12/2026)
 
 - Corrigida a tentativa de atualização após uma falha de gravação na nuvem: a fila bloqueada não impede mais uma nova tentativa.

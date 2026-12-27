@@ -21,13 +21,14 @@ export default class StatusBars {
     this.hpFill = this.scene.add.graphics().setScrollFactor(0).setDepth(3001);
     this.energyFill = this.scene.add.graphics().setScrollFactor(0).setDepth(3001);
     const labelStyle = {
-      fontFamily: 'Arial, sans-serif', fontSize: '9px', fontStyle: 'bold',
-      color: '#dce8f4', stroke: '#07111d', strokeThickness: 2
+      fontFamily: 'Georgia, serif', fontSize: '9px', fontStyle: 'bold',
+      color: '#f2d69a', stroke: '#07111d', strokeThickness: 2,
+      letterSpacing: 1, shadow: { offsetX: 0, offsetY: 1, color: '#000000', blur: 3, fill: true }
     };
     const valueStyle = {
-      fontFamily: 'Arial, sans-serif', fontSize: '9px', fontStyle: 'bold',
-      color: '#fff4df', stroke: '#07111d', strokeThickness: 2,
-      align: 'right'
+      fontFamily: 'Georgia, serif', fontSize: '9px', fontStyle: 'bold',
+      color: '#fff2d7', stroke: '#07111d', strokeThickness: 2,
+      align: 'right', shadow: { offsetX: 0, offsetY: 1, color: '#000000', blur: 3, fill: true }
     };
     this.hpLabel = this.scene.add.text(0, 0, 'HP', labelStyle).setScrollFactor(0).setDepth(3002);
     this.energyLabel = this.scene.add.text(0, 0, 'EN', labelStyle).setScrollFactor(0).setDepth(3002);
@@ -37,16 +38,22 @@ export default class StatusBars {
 
   drawBar(track, fill, x, y, width, height, ratio, color) {
     track.clear();
-    track.fillStyle(0x07111d, 0.92);
+    track.fillStyle(0x050d18, 0.98);
     track.fillRoundedRect(x, y, width, height, height / 2);
-    track.lineStyle(1, 0x8fa6b9, 0.55);
+    track.lineStyle(1, 0xb9955c, 0.92);
     track.strokeRoundedRect(x, y, width, height, height / 2);
+    track.lineStyle(1, 0x72879b, 0.45);
+    track.strokeRoundedRect(x + 2, y + 2, Math.max(0, width - 4), Math.max(0, height - 4), Math.max(1, (height - 4) / 2));
+
     fill.clear();
-    if (ratio > 0) {
+    const innerWidth = Math.max(0, (width - 4) * ratio);
+    if (innerWidth > 0) {
       fill.fillStyle(color, 1);
-      fill.fillRoundedRect(x + 1, y + 1, Math.max(0, (width - 2) * ratio), height - 2, (height - 2) / 2);
-      fill.fillStyle(0xffffff, 0.13);
-      fill.fillRoundedRect(x + 2, y + 2, Math.max(0, (width - 4) * ratio), Math.max(1, (height - 4) / 2), 2);
+      fill.fillRoundedRect(x + 2, y + 2, innerWidth, height - 4, Math.max(1, (height - 4) / 2));
+      fill.fillStyle(0xffffff, 0.22);
+      fill.fillRoundedRect(x + 3, y + 3, Math.max(0, innerWidth - 2), Math.max(1, (height - 6) / 2), 2);
+      fill.lineStyle(1, 0xffffff, 0.12);
+      fill.lineBetween(x + 4, y + 3, x + 4 + Math.max(0, innerWidth - 6), y + 3);
     }
   }
 
@@ -56,22 +63,31 @@ export default class StatusBars {
     this.left = 82;
     this.top = 9;
     this.displayWidth = Math.min(204, Math.max(150, width - this.left - 112));
-    this.displayHeight = 52;
-    this.barX = this.left + 25;
-    this.barWidth = Math.max(64, this.displayWidth - 83);
+    this.displayHeight = 56;
+    this.barX = this.left + 27;
+    this.barWidth = Math.max(60, this.displayWidth - 89);
     this.hpY = this.top + 8;
-    this.energyY = this.top + 32;
-    this.barHeight = 9;
+    this.energyY = this.top + 33;
+    this.barHeight = 11;
     this.valueX = this.left + this.displayWidth - 7;
+
     this.panel.clear();
-    this.panel.fillStyle(0x071421, 0.82);
-    this.panel.fillRoundedRect(this.left, this.top, this.displayWidth, this.displayHeight, 11);
-    this.panel.lineStyle(1, 0x9fb6c9, 0.48);
-    this.panel.strokeRoundedRect(this.left, this.top, this.displayWidth, this.displayHeight, 11);
-    this.panel.lineStyle(1, 0xffffff, 0.08);
-    this.panel.lineBetween(this.left + 9, this.top + 25, this.left + this.displayWidth - 9, this.top + 25);
-    this.hpLabel.setPosition(this.left + 8, this.hpY - 1);
-    this.energyLabel.setPosition(this.left + 8, this.energyY - 1);
+    this.panel.fillStyle(0x020812, 0.48);
+    this.panel.fillRoundedRect(this.left + 2, this.top + 3, this.displayWidth, this.displayHeight, 10);
+    this.panel.fillStyle(0x0a1a2b, 0.96);
+    this.panel.fillRoundedRect(this.left, this.top, this.displayWidth, this.displayHeight, 10);
+    this.panel.lineStyle(1.5, 0xc6a36b, 0.92);
+    this.panel.strokeRoundedRect(this.left, this.top, this.displayWidth, this.displayHeight, 10);
+    this.panel.lineStyle(1, 0x718ba1, 0.62);
+    this.panel.strokeRoundedRect(this.left + 3, this.top + 3, this.displayWidth - 6, this.displayHeight - 6, 7);
+    this.panel.lineStyle(1, 0xf7dfaa, 0.14);
+    this.panel.lineBetween(this.left + 10, this.top + 28, this.left + this.displayWidth - 10, this.top + 28);
+    this.panel.lineStyle(1, 0xe6c17d, 0.7);
+    this.panel.lineBetween(this.left + 8, this.top + 5, this.left + 23, this.top + 5);
+    this.panel.lineBetween(this.left + this.displayWidth - 23, this.top + 5, this.left + this.displayWidth - 8, this.top + 5);
+
+    this.hpLabel.setPosition(this.left + 9, this.hpY - 1);
+    this.energyLabel.setPosition(this.left + 9, this.energyY - 1);
     this.hpValue.setPosition(this.valueX, this.hpY - 1);
     this.energyValueText.setPosition(this.valueX, this.energyY - 1);
     this.setValues(this.healthValue, this.maxHealthValue, this.energyCurrent, this.maxEnergyValue);
@@ -87,8 +103,8 @@ export default class StatusBars {
     if (!this.hpTrack || !Number.isFinite(this.barWidth)) return;
     this.hpValue.setText(Math.round(this.healthValue) + '/' + Math.round(this.maxHealthValue));
     this.energyValueText.setText(Math.round(this.energyCurrent) + '/' + Math.round(this.maxEnergyValue));
-    this.drawBar(this.hpTrack, this.hpFill, this.barX, this.hpY, this.barWidth, this.barHeight, this.healthRatio, 0xe34e59);
-    this.drawBar(this.energyTrack, this.energyFill, this.barX, this.energyY, this.barWidth, this.barHeight, this.energyRatio, 0x43a7ed);
+    this.drawBar(this.hpTrack, this.hpFill, this.barX, this.hpY, this.barWidth, this.barHeight, this.healthRatio, 0xc52e40);
+    this.drawBar(this.energyTrack, this.energyFill, this.barX, this.energyY, this.barWidth, this.barHeight, this.energyRatio, 0x258bc9);
   }
 
   containsScreenPoint(x, y) {

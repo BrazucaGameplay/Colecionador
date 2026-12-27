@@ -576,3 +576,33 @@
   }
   .html-game-ui__panel { max-height: 100%; }
 }
+
+
+/* Moldura do retrato: acabamento metálico discreto sem recortar a arte. */
+.html-game-ui__hud-portrait {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  overflow: visible;
+  border: 1px solid rgba(226, 190, 119, .92);
+  border-radius: 8px;
+  background: linear-gradient(145deg, rgba(27, 47, 64, .96), rgba(5, 13, 23, .98));
+  box-shadow: 0 2px 7px rgba(0, 0, 0, .72), inset 0 1px 0 rgba(255, 238, 192, .42), inset 0 0 0 2px rgba(90, 64, 35, .78);
+}
+.html-game-ui__hud-portrait::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  z-index: 2;
+  border: 1px solid rgba(242, 211, 151, .58);
+  border-radius: 5px;
+  box-shadow: inset 0 0 7px rgba(0, 0, 0, .34);
+  pointer-events: none;
+}
+.html-game-ui__hud-portrait img {
+  position: relative;
+  z-index: 1;
+  width: calc(100% - 8px);
+  height: calc(100% - 8px);
+  object-fit: contain;
+}
