@@ -1,3 +1,9 @@
+## 2.41.319 — ajustar o enquadramento dos ícones de habilidade (27/12/2026)
+
+- Ampliados e centralizados os ícones das três habilidades dentro dos slots, usando 120% da área interna para compensar margens transparentes das artes.
+- Preservados posição, tamanho, contorno e espaçamento dos slots, além dos indicadores de ativação automática, poções e ataque.
+- Versão PATCH: 2.41.318 → 2.41.319.
+
 ## 2.41.318 — corrigir a grade de atributos em celulares (27/12/2026)
 
 - A grade de atributos do Perfil passa a usar uma coluna em viewports de até 480 px, mantendo duas colunas em telas maiores.

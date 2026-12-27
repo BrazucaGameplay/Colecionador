@@ -115,6 +115,11 @@
 }
 
 
+.html-game-ui__skill-column .html-game-ui__skill-icon {
+  width: 120%;
+  height: 120%;
+}
+
 .html-game-ui__skill-icon {
   position: relative;
   z-index: 1;
