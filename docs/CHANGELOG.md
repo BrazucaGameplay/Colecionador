@@ -1,3 +1,9 @@
+## 2.41.298 — acelerar a progressão inicial até o nível 10 (27/12/2026)
+
+- Reduzida gradualmente a experiência necessária nos níveis 1 a 9, começando em 50% do requisito anterior e chegando ao valor normal no nível 10.
+- Preservada a curva exponencial de crescimento de 4% por nível e mantidos integralmente os requisitos originais a partir do nível 10.
+- Versão PATCH: 2.41.297 → 2.41.298.
+
 ## 2.41.297 — ajustar proporções e agrupamento dos controles da HUD (27/12/2026)
 
 - Aumentadas a espessura e a legibilidade das barras HP/EN, limitando sua largura para não invadir a área do botão MENU.
