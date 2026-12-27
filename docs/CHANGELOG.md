@@ -1,3 +1,10 @@
+## 2.41.326 — restaurar o acabamento original da HUD (27/12/2026)
+
+- Recuperado o acabamento visual anterior à primeira reorganização da HUD: botões circulares azul-marinho com moldura dourada dupla, aro de recarga e ícone de autoataque bronze/dourado animado.
+- Restaurado o indicador automático pequeno no canto superior direito, preservando a área de toque mínima de 44 px.
+- Mantidos o layout vertical atual, os slots de poção, o reposicionamento por toque e arraste e a lógica de combate.
+- Versão PATCH: 2.41.325 → 2.41.326.
+
 ## 2.41.325 — restaurar o indicador compacto de automático (27/12/2026)
 
 - Restaurado o desenho do botão A da versão 2.41.323: disco dourado compacto, letra serifada de 12 px e exterior transparente.
