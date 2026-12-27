@@ -8,7 +8,7 @@ export default class StatusBars {
     this.energyRatio = 1;
     this.healthValue = 0;
     this.maxHealthValue = 0;
-    this.energyValue = 0;
+    this.energyCurrent = 0;
     this.maxEnergyValue = 0;
     this.create();
     this.layout();
@@ -32,7 +32,7 @@ export default class StatusBars {
     this.hpLabel = this.scene.add.text(0, 0, 'HP', labelStyle).setScrollFactor(0).setDepth(3002);
     this.energyLabel = this.scene.add.text(0, 0, 'EN', labelStyle).setScrollFactor(0).setDepth(3002);
     this.hpValue = this.scene.add.text(0, 0, '', valueStyle).setOrigin(1, 0).setScrollFactor(0).setDepth(3002);
-    this.energyValue = this.scene.add.text(0, 0, '', valueStyle).setOrigin(1, 0).setScrollFactor(0).setDepth(3002);
+    this.energyValueText = this.scene.add.text(0, 0, '', valueStyle).setOrigin(1, 0).setScrollFactor(0).setDepth(3002);
   }
 
   drawBar(track, fill, x, y, width, height, ratio, color) {
@@ -73,20 +73,20 @@ export default class StatusBars {
     this.hpLabel.setPosition(this.left + 8, this.hpY - 1);
     this.energyLabel.setPosition(this.left + 8, this.energyY - 1);
     this.hpValue.setPosition(this.valueX, this.hpY - 1);
-    this.energyValue.setPosition(this.valueX, this.energyY - 1);
+    this.energyValueText.setPosition(this.valueX, this.energyY - 1);
     this.setValues(this.healthValue, this.maxHealthValue, this.energyValue, this.maxEnergyValue);
   }
 
   setValues(health, maxHealth, energy, maxEnergy) {
     this.healthValue = Math.max(0, Number(health) || 0);
     this.maxHealthValue = Math.max(0, Number(maxHealth) || 0);
-    this.energyValue = Math.max(0, Number(energy) || 0);
+    this.energyCurrent = Math.max(0, Number(energy) || 0);
     this.maxEnergyValue = Math.max(0, Number(maxEnergy) || 0);
     this.healthRatio = this.maxHealthValue > 0 ? Math.max(0, Math.min(1, this.healthValue / this.maxHealthValue)) : 0;
-    this.energyRatio = this.maxEnergyValue > 0 ? Math.max(0, Math.min(1, this.energyValue / this.maxEnergyValue)) : 0;
+    this.energyRatio = this.maxEnergyValue > 0 ? Math.max(0, Math.min(1, this.energyCurrent / this.maxEnergyValue)) : 0;
     if (!this.hpTrack || !Number.isFinite(this.barWidth)) return;
     this.hpValue.setText(Math.round(this.healthValue) + '/' + Math.round(this.maxHealthValue));
-    this.energyValue.setText(Math.round(this.energyValue) + '/' + Math.round(this.maxEnergyValue));
+    this.energyValueText.setText(Math.round(this.energyCurrent) + '/' + Math.round(this.maxEnergyValue));
     this.drawBar(this.hpTrack, this.hpFill, this.barX, this.hpY, this.barWidth, this.barHeight, this.healthRatio, 0xe34e59);
     this.drawBar(this.energyTrack, this.energyFill, this.barX, this.energyY, this.barWidth, this.barHeight, this.energyRatio, 0x43a7ed);
   }
@@ -105,9 +105,9 @@ export default class StatusBars {
     this.hpLabel?.destroy();
     this.energyLabel?.destroy();
     this.hpValue?.destroy();
-    this.energyValue?.destroy();
+    this.energyValueText?.destroy();
     this.panel = this.hpTrack = this.energyTrack = this.hpFill = this.energyFill = null;
-    this.hpLabel = this.energyLabel = this.hpValue = this.energyValue = null;
+    this.hpLabel = this.energyLabel = this.hpValue = this.energyValueText = null;
     this.scene = null;
   }
 }
