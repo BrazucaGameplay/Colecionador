@@ -1,3 +1,11 @@
+## 2.41.313 — permitir personalização e salvamento da posição dos controles HUD (27/12/2026)
+
+- Ataque, três habilidades e duas poções podem ser movidos individualmente com toque longo e arraste.
+- Posições salvas automaticamente por navegador e reaplicadas proporcionalmente em diferentes resoluções e orientações.
+- Indicadores de ativação automática acompanham o respectivo slot; o seletor de poções abre junto ao slot selecionado.
+- Listeners e temporizadores do arraste são liberados no encerramento da interface.
+- Versão PATCH: 2.41.312 → 2.41.313.
+
 ## 2.41.312 — reorganizar HUD em meia-lua e normalizar slots de poção (27/12/2026)
 
 - Reestruturada a grade para posicionar o ataque de 72 px na base esquerda e as três habilidades de 46 px em meia-lua compacta à direita.

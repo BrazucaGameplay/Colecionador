@@ -74,6 +74,7 @@ export default class HtmlGameUI {
       autoToggle.textContent = 'A';
       autoToggle.hidden = true;
       autoToggle.setAttribute('aria-label', 'Alternar ativação automática da habilidade');
+      container.dataset.hudControl = 'skill-' + (index + 1);
       const entry = { container, button, image, cooldown, autoToggle, instanceId: null, icon: '', autoEnabled: true };
       button.addEventListener('pointerdown', event => event.stopPropagation());
       button.addEventListener('click', event => {
@@ -115,6 +116,7 @@ export default class HtmlGameUI {
       autoToggle.textContent = 'A';
       autoToggle.hidden = true;
       autoToggle.setAttribute('aria-label', 'Alternar uso automático da poção');
+      container.dataset.hudControl = 'potion-' + (index + 1);
       const entry = { container, button, image, quantity, cooldown, autoToggle, itemId: null, autoEnabled: true };
       autoToggle.addEventListener('pointerdown', event => event.stopPropagation());
       autoToggle.addEventListener('click', event => {
@@ -151,9 +153,27 @@ export default class HtmlGameUI {
     this.autoAttackGlyph.alt = '';
     this.autoAttackGlyph.draggable = false;
     this.autoAttackStatus.append(this.autoAttackGlyph);
+    this.autoAttackStatus.dataset.hudControl = 'attack';
     this.combatCluster.append(this.autoAttackStatus, this.skillColumn);
     this.combatControls.append(this.potionRow, this.combatCluster, this.potionPicker);
     this.root.append(this.combatControls);
+
+    this.hudPositions = this.loadHudPositions();
+    this.hudDragState = null;
+    this.suppressHudClickUntil = 0;
+    this.handleHudPointerDown = event => this.beginHudControlDrag(event);
+    this.handleHudPointerMove = event => this.moveHudControlDrag(event);
+    this.handleHudPointerUp = event => this.endHudControlDrag(event);
+    this.handleHudClickCapture = event => {
+      if (Date.now() >= this.suppressHudClickUntil || !event.target?.closest?.('[data-hud-control]')) return;
+      event.preventDefault();
+      event.stopPropagation();
+    };
+    this.combatControls.addEventListener('pointerdown', this.handleHudPointerDown, true);
+    this.combatControls.addEventListener('click', this.handleHudClickCapture, true);
+    document.addEventListener('pointermove', this.handleHudPointerMove, { passive: false });
+    document.addEventListener('pointerup', this.handleHudPointerUp);
+    document.addEventListener('pointercancel', this.handleHudPointerUp);
 
     this.handleViewportResize = () => {
       this.layout();
@@ -318,6 +338,20 @@ export default class HtmlGameUI {
       this.refreshCombatControls();
     });
     this.potionPicker.append(clear);
+    const rootRect = this.combatControls.getBoundingClientRect();
+    const slotRect = this.potionSlots[slotIndex]?.container.getBoundingClientRect();
+    if (rootRect.width > 0 && rootRect.height > 0 && slotRect?.width > 0) {
+      const pickerWidth = Math.min(220, rootRect.width - 24);
+      const right = slotRect.right - rootRect.left + 10;
+      const left = right + pickerWidth <= rootRect.width - 8
+        ? right
+        : Math.max(8, slotRect.left - rootRect.left - pickerWidth - 10);
+      const top = Math.min(Math.max(8, slotRect.top - rootRect.top), Math.max(8, rootRect.height - 300));
+      this.potionPicker.style.left = left + 'px';
+      this.potionPicker.style.top = top + 'px';
+      this.potionPicker.style.bottom = 'auto';
+      this.potionPicker.style.width = pickerWidth + 'px';
+    }
     this.potionPicker.hidden = false;
   }
 
@@ -327,10 +361,111 @@ export default class HtmlGameUI {
     this.potionPicker.replaceChildren();
   }
 
+  loadHudPositions() {
+    try {
+      const saved = JSON.parse(localStorage.getItem('harem-paradise-hud-layout-v1') || '{}');
+      if (!saved || typeof saved !== 'object' || Array.isArray(saved)) return {};
+      return Object.fromEntries(Object.entries(saved).filter(([, point]) =>
+        point && Number.isFinite(point.x) && Number.isFinite(point.y) &&
+        point.x >= 0 && point.x <= 1 && point.y >= 0 && point.y <= 1
+      ));
+    } catch {
+      return {};
+    }
+  }
+
+  saveHudPositions() {
+    try {
+      localStorage.setItem('harem-paradise-hud-layout-v1', JSON.stringify(this.hudPositions));
+    } catch {
+      // O HUD continua utilizável mesmo quando o armazenamento do navegador está indisponível.
+    }
+  }
+
+  beginHudControlDrag(event) {
+    const node = event.target?.closest?.('[data-hud-control]');
+    if (!node || this.activePanel || event.button > 0) return;
+    const rootRect = this.combatControls.getBoundingClientRect();
+    const rect = node.getBoundingClientRect();
+    if (!rootRect.width || !rootRect.height || !rect.width || !rect.height) return;
+    if (this.hudDragState?.timer) clearTimeout(this.hudDragState.timer);
+    const state = {
+      node, pointerId: event.pointerId, startX: event.clientX, startY: event.clientY,
+      offsetX: event.clientX - rect.left, offsetY: event.clientY - rect.top,
+      width: rect.width, height: rect.height, dragging: false, timer: null
+    };
+    state.timer = setTimeout(() => {
+      if (this.hudDragState !== state) return;
+      state.dragging = true;
+      state.node.classList.add('html-game-ui__hud-control--dragging');
+      this.moveHudControlTo(state, state.startX, state.startY);
+    }, 380);
+    this.hudDragState = state;
+  }
+
+  moveHudControlTo(state, clientX, clientY) {
+    const rootRect = this.combatControls.getBoundingClientRect();
+    const maxLeft = Math.max(0, rootRect.width - state.width);
+    const maxTop = Math.max(0, rootRect.height - state.height);
+    const left = Math.min(maxLeft, Math.max(0, clientX - rootRect.left - state.offsetX));
+    const top = Math.min(maxTop, Math.max(0, clientY - rootRect.top - state.offsetY));
+    state.node.style.left = left + 'px';
+    state.node.style.top = top + 'px';
+    state.node.style.right = 'auto';
+    state.node.style.bottom = 'auto';
+  }
+
+  moveHudControlDrag(event) {
+    const state = this.hudDragState;
+    if (!state || event.pointerId !== state.pointerId) return;
+    const distance = Math.hypot(event.clientX - state.startX, event.clientY - state.startY);
+    if (!state.dragging && distance > 9) {
+      clearTimeout(state.timer);
+      this.hudDragState = null;
+      return;
+    }
+    if (!state.dragging) return;
+    event.preventDefault();
+    this.moveHudControlTo(state, event.clientX, event.clientY);
+  }
+
+  endHudControlDrag(event) {
+    const state = this.hudDragState;
+    if (!state || event.pointerId !== state.pointerId) return;
+    clearTimeout(state.timer);
+    if (state.dragging) {
+      const rootRect = this.combatControls.getBoundingClientRect();
+      const rect = state.node.getBoundingClientRect();
+      const maxLeft = Math.max(1, rootRect.width - rect.width);
+      const maxTop = Math.max(1, rootRect.height - rect.height);
+      this.hudPositions[state.node.dataset.hudControl] = {
+        x: Math.min(1, Math.max(0, rect.left - rootRect.left) / maxLeft),
+        y: Math.min(1, Math.max(0, rect.top - rootRect.top) / maxTop)
+      };
+      state.node.classList.remove('html-game-ui__hud-control--dragging');
+      this.saveHudPositions();
+      this.suppressHudClickUntil = Date.now() + 500;
+    }
+    this.hudDragState = null;
+  }
+
   layout() {
     if (!this.root || !this.scene) return;
     this.portraitButton.style.top = 'max(8px, env(safe-area-inset-top))';
     this.portraitButton.style.bottom = 'auto';
+    const rootRect = this.combatControls.getBoundingClientRect();
+    if (!rootRect.width || !rootRect.height) return;
+    this.combatControls.querySelectorAll('[data-hud-control]').forEach(node => {
+      const saved = this.hudPositions[node.dataset.hudControl];
+      if (!saved) return;
+      const rect = node.getBoundingClientRect();
+      const width = rect.width || 46;
+      const height = rect.height || 46;
+      node.style.left = Math.round(saved.x * Math.max(0, rootRect.width - width)) + 'px';
+      node.style.top = Math.round(saved.y * Math.max(0, rootRect.height - height)) + 'px';
+      node.style.right = 'auto';
+      node.style.bottom = 'auto';
+    });
   }
 
   isUiPointer(x, y) {
@@ -416,6 +551,12 @@ export default class HtmlGameUI {
   destroy() {
     if (!this.root) return;
     this.scene?.scale?.off('resize', this.handleViewportResize);
+    if (this.hudDragState?.timer) clearTimeout(this.hudDragState.timer);
+    document.removeEventListener('pointermove', this.handleHudPointerMove);
+    document.removeEventListener('pointerup', this.handleHudPointerUp);
+    document.removeEventListener('pointercancel', this.handleHudPointerUp);
+    this.combatControls?.removeEventListener('pointerdown', this.handleHudPointerDown, true);
+    this.combatControls?.removeEventListener('click', this.handleHudClickCapture, true);
     this.closePanel();
     this.portraitButton?.remove();
     this.combatControls?.remove();
