@@ -8,7 +8,7 @@
 
 **Nome do jogo:** Harem Paradise.
 
-RPG 2D de ação com estética anime. O runtime usa Phaser 4, JavaScript ES modules e Vite. GitHub Pages/PWA permanece como publicação de desenvolvimento e teste, atualizada pela `main`. Cloudflare Pages será a publicação oficial para jogadores no domínio `haremparadise.com.br`, por meio do fluxo manual de commit aprovado; a zona DNS ainda aguarda ativação. O Worker + D1 continua sendo o serviço de conta e salvamento de progresso, independente do host do jogo. Capacitor está configurado para Android.
+RPG 2D de ação com estética anime. O runtime usa Phaser 4, JavaScript ES modules e Vite. GitHub Pages/PWA permanece como publicação de desenvolvimento e teste, atualizada pela `main`. Cloudflare Pages é a publicação oficial para jogadores no domínio `haremparadise.com.br`, com deploy automático pelo workflow da `main`; o projeto `harem-paradise` também disponibiliza `harem-paradise.pages.dev`. O domínio raiz está associado ao projeto e usa CNAME proxied na zona Cloudflare. Worker + D1 continua sendo o serviço de conta e salvamento de progresso, independente do host do jogo. Capacitor está configurado para Android.
 
 ## Estrutura principal
 
@@ -52,7 +52,9 @@ A infraestrutura Durable Object SQLite `GameSession`, tickets e WebSocket da ver
 ## Verificações e publicação
 
 - Há 68 arquivos de teste, incluindo testes unitários, integração e E2E.
-- O workflow executa instalação, auditoria de dependências, build, validações de assets e verificação de integridade da publicação.
+- O workflow executa instalação, auditoria de dependências, build e validações de assets; publica no GitHub Pages e, em build separado com base `/`, na Cloudflare Pages.
+- O deploy Cloudflare usa o segredo `CLOUDFLARE_API_TOKEN` já utilizado pelo workflow do Worker e publica o projeto `harem-paradise` na branch `main`.
+- A verificação automática da Cloudflare confere a versão em `harem-paradise.pages.dev`; a emissão/ativação do certificado do domínio personalizado é acompanhada separadamente.
 - As etapas de testes unitários e E2E no workflow estão desativadas; não considerar a suíte automaticamente executada.
 - A validação visual e funcional em dispositivo Android real continua sendo uma conferência separada da publicação web.
 

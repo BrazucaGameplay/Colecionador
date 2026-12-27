@@ -1,3 +1,10 @@
+## 2.41.287 — integrar publicação automática na Cloudflare Pages (26/12/2026)
+
+- Criado o projeto Cloudflare Pages `harem-paradise` e associado o domínio `haremparadise.com.br`.
+- O workflow da `main` gera um build independente com base na raiz do domínio e publica na Cloudflare Pages usando o segredo `CLOUDFLARE_API_TOKEN`.
+- Mantida a publicação GitHub Pages para desenvolvimento; o Worker + D1 permanece independente.
+- Versão PATCH: 2.41.286 → 2.41.287.
+
 ## 2.41.275 — preparar publicação independente no domínio oficial (26/12/2026)
 
 - Mantido o GitHub Pages como publicação de desenvolvimento e teste a cada atualização da `main`.

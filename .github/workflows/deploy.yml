@@ -232,3 +232,66 @@ jobs:
           done
           echo "Published application failed version or code-integrity verification."
           exit 1
+
+  deploy-cloudflare:
+    needs: build
+    if: github.event_name == 'push' && github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+      - name: Configurar Node.js
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Instalar dependências
+        run: npm ci
+      - name: Gerar build para o domínio oficial
+        env:
+          VITE_DEPLOY_TARGET: production
+          VITE_COMMIT_SHA: ${{ github.sha }}
+        run: npm run build
+      - name: Conferir versão do build
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs';
+          import { GAME_VERSION } from './src/core/config/game-version.js';
+          const html = readFileSync('dist/index.html', 'utf8');
+          if (!html.includes(`v${GAME_VERSION}`) || html.includes('__APP_VERSION__')) {
+            throw new Error('A versão do build Cloudflare não corresponde à versão do jogo.');
+          }
+          console.log(`Versão Cloudflare preparada: ${GAME_VERSION}`);
+          NODE
+      - name: Publicar na Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: "49980a09d4f2f21f3cea69375bd06298"
+        run: |
+          npx --yes wrangler@4 pages deploy dist \
+            --project-name=harem-paradise \
+            --branch=main \
+            --commit-hash="${GITHUB_SHA}" \
+            --commit-message="Publicar Harem Paradise"
+      - name: Conferir publicação Cloudflare
+        env:
+          GITHUB_SHA: ${{ github.sha }}
+        run: |
+          APP_VERSION="$(node --input-type=module -e "import { GAME_VERSION } from './src/core/config/game-version.js'; console.log(GAME_VERSION)")"
+          APP_VERSION="${APP_VERSION}" GITHUB_SHA="${GITHUB_SHA}" node --input-type=module <<'NODE'
+          const expected = `v${process.env.APP_VERSION}`;
+          const url = new URL('https://harem-paradise.pages.dev/');
+          url.searchParams.set('verify', process.env.GITHUB_SHA);
+          const response = await fetch(url, { cache: 'no-store' });
+          if (!response.ok) throw new Error(`Cloudflare Pages respondeu HTTP ${response.status}`);
+          const html = await response.text();
+          if (!html.includes(expected) || html.includes('__APP_VERSION__')) {
+            throw new Error(`Versão ${expected} não encontrada na publicação Cloudflare.`);
+          }
+          console.log(`Cloudflare Pages confirmou ${expected} em harem-paradise.pages.dev`);
+          NODE
