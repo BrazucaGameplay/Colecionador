@@ -133,7 +133,7 @@ export default class HtmlGameUI {
         event.preventDefault();
         event.stopPropagation();
         if (!entry.itemId) {
-          this.openPotionPicker(index);
+          this.openPanel('inventory');
           return;
         }
         const result = this.gameScene?.useItem?.(entry.itemId);

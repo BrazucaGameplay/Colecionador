@@ -1,3 +1,9 @@
+## 2.41.332 — abrir o baú pelo slot vazio de poção (27/12/2026)
+
+- Ao tocar em um dos espaços vazios de poção na HUD, o jogo abre diretamente o painel BAÚ.
+- Mantido o comportamento dos espaços preenchidos: o toque continua usando a poção equipada.
+- Versão PATCH: 2.41.331 → 2.41.332.
+
 ## 2.41.331 — reservar unidades de poções por espaço (27/12/2026)
 
 - Cada espaço rápido agora reserva uma unidade disponível do consumível equipado.
