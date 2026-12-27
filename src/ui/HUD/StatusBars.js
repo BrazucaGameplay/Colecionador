@@ -1,6 +1,6 @@
 import { getCanvasLogicalSize } from '../../core/rendering/CanvasResolutionController.js';
 
-/** Painel compacto de recursos, sem molduras ornamentais ou pontas decorativas. */
+/** Barras dinâmicas desenhadas sobre a moldura ilustrada da HUD. */
 export default class StatusBars {
   constructor(scene) {
     this.scene = scene;
@@ -15,83 +15,61 @@ export default class StatusBars {
   }
 
   create() {
-    this.panel = this.scene.add.graphics().setScrollFactor(0).setDepth(3000);
-    this.hpTrack = this.scene.add.graphics().setScrollFactor(0).setDepth(3001);
-    this.energyTrack = this.scene.add.graphics().setScrollFactor(0).setDepth(3001);
-    this.hpFill = this.scene.add.graphics().setScrollFactor(0).setDepth(3002);
-    this.energyFill = this.scene.add.graphics().setScrollFactor(0).setDepth(3002);
+    this.frame = this.scene.add.image(0, 0, 'ui-hud-status')
+      .setOrigin(0, 0).setScrollFactor(0).setDepth(3000);
+    this.hpFill = this.scene.add.graphics().setScrollFactor(0).setDepth(3001);
+    this.energyFill = this.scene.add.graphics().setScrollFactor(0).setDepth(3001);
 
-    const labelStyle = {
-      fontFamily: 'Arial, sans-serif',
-      fontSize: '9px',
-      fontStyle: 'bold',
-      color: '#f3b5b5',
-      stroke: '#08111b',
-      strokeThickness: 2,
-      letterSpacing: 0.6
-    };
     const valueStyle = {
-      fontFamily: 'Arial, sans-serif',
+      fontFamily: 'Georgia, "Times New Roman", serif',
       fontSize: '9px',
       fontStyle: 'bold',
-      color: '#f5f7fb',
-      stroke: '#08111b',
+      color: '#fff5d9',
+      stroke: '#35120b',
       strokeThickness: 2,
+      shadow: { offsetX: 0, offsetY: 1, color: '#160805', blur: 2, fill: true },
       align: 'right'
     };
-    this.hpLabel = this.scene.add.text(0, 0, 'HP', labelStyle)
-      .setScrollFactor(0).setDepth(3003);
-    this.energyLabel = this.scene.add.text(0, 0, 'EN', {
-      ...labelStyle, color: '#a9d9f4'
-    }).setScrollFactor(0).setDepth(3003);
     this.hpValue = this.scene.add.text(0, 0, '', valueStyle)
-      .setOrigin(1, 0).setScrollFactor(0).setDepth(3003);
+      .setOrigin(1, 0.5).setScrollFactor(0).setDepth(3002);
     this.energyValueText = this.scene.add.text(0, 0, '', valueStyle)
-      .setOrigin(1, 0).setScrollFactor(0).setDepth(3003);
+      .setOrigin(1, 0.5).setScrollFactor(0).setDepth(3002);
   }
 
-  drawTrack(graphics, x, y, width, height) {
-    graphics.clear();
-    graphics.fillStyle(0x172433, 0.98);
-    graphics.fillRoundedRect(x, y, width, height, 4);
-    graphics.lineStyle(1, 0x607184, 0.72);
-    graphics.strokeRoundedRect(x, y, width, height, 4);
-  }
-
-  drawFill(graphics, x, y, width, height, ratio, color, highlight) {
+  drawFill(graphics, x, y, width, height, ratio, colors) {
     graphics.clear();
     const filled = Math.max(0, Math.min(width, width * ratio));
     if (filled < 1) return;
-    graphics.fillStyle(color, 1);
-    graphics.fillRoundedRect(x, y, filled, height, 3);
-    graphics.fillStyle(highlight, 0.32);
-    graphics.fillRoundedRect(x + 1, y + 1, Math.max(0, filled - 2), Math.max(1, height * 0.32), 2);
+
+    graphics.fillGradientStyle(colors[0], colors[1], colors[2], colors[3], 1);
+    graphics.fillRoundedRect(x, y, filled, height, Math.min(4, height / 3));
+    graphics.fillStyle(0xffffff, 0.28);
+    graphics.fillRoundedRect(x + 2, y + 1, Math.max(0, filled - 4), Math.max(1, height * 0.22), 2);
+    graphics.lineStyle(0.7, colors[4], 0.9);
+    graphics.strokeRoundedRect(x, y, filled, height, Math.min(4, height / 3));
   }
 
   layout(viewport = null) {
     if (!this.scene) return;
     const { width } = viewport || getCanvasLogicalSize(this.scene.game);
     this.left = 80;
-    this.top = 10;
-    this.displayWidth = Math.min(236, Math.max(164, width - this.left - 100));
-    this.displayHeight = 60;
-    this.barX = this.left + 8;
-    this.barWidth = this.displayWidth - 16;
-    this.barHeight = 8;
-    this.hpLabel.setPosition(this.barX, this.top + 4);
-    this.energyLabel.setPosition(this.barX, this.top + 32);
-    this.hpValue.setPosition(this.left + this.displayWidth - 8, this.top + 4);
-    this.energyValueText.setPosition(this.left + this.displayWidth - 8, this.top + 32);
+    this.top = 8;
+    this.displayWidth = Math.min(236, Math.max(140, width - this.left - 100));
+    this.displayHeight = this.displayWidth / 3;
+    this.frame.setPosition(this.left, this.top).setDisplaySize(this.displayWidth, this.displayHeight);
 
-    this.panel.clear();
-    this.panel.fillStyle(0x071321, 0.78);
-    this.panel.fillRoundedRect(this.left, this.top, this.displayWidth, this.displayHeight, 8);
-    this.panel.lineStyle(1, 0xb89a68, 0.48);
-    this.panel.strokeRoundedRect(this.left, this.top, this.displayWidth, this.displayHeight, 8);
-    this.panel.lineStyle(1, 0xffffff, 0.08);
-    this.panel.lineBetween(this.left + 8, this.top + 1, this.left + this.displayWidth - 8, this.top + 1);
-    this.drawTrack(this.hpTrack, this.barX, this.top + 17, this.barWidth, this.barHeight);
-    this.drawTrack(this.energyTrack, this.barX, this.top + 45, this.barWidth, this.barHeight);
+    // Coordenadas proporcionais às áreas internas da moldura ilustrada 600 × 200.
+    this.barX = this.left + this.displayWidth * 0.229;
+    this.barWidth = this.displayWidth * 0.625;
+    this.barHeight = this.displayHeight * 0.145;
+    this.hpY = this.top + this.displayHeight * 0.305;
+    this.energyY = this.top + this.displayHeight * 0.565;
+
+    this.hpValue.setPosition(this.barX + this.barWidth - 5, this.hpY + this.barHeight / 2);
+    this.energyValueText.setPosition(this.barX + this.barWidth - 5, this.energyY + this.barHeight / 2);
+    this.hpValue.setFontSize(Math.max(7, this.displayWidth * 0.039));
+    this.energyValueText.setFontSize(Math.max(7, this.displayWidth * 0.039));
+
     this.setValues(this.healthValue, this.maxHealthValue, this.energyCurrent, this.maxEnergyValue);
   }
 
@@ -104,14 +82,31 @@ export default class StatusBars {
       ? Math.max(0, Math.min(1, this.healthValue / this.maxHealthValue)) : 0;
     this.energyRatio = this.maxEnergyValue > 0
       ? Math.max(0, Math.min(1, this.energyCurrent / this.maxEnergyValue)) : 0;
-    if (!this.hpTrack || !Number.isFinite(this.barWidth)) return;
+    if (!this.hpFill || !Number.isFinite(this.barWidth)) return;
 
     this.hpValue.setText(Math.round(this.healthValue) + '/' + Math.round(this.maxHealthValue));
     this.energyValueText.setText(Math.round(this.energyCurrent) + '/' + Math.round(this.maxEnergyValue));
-    this.drawFill(this.hpFill, this.barX + 1, this.top + 18, this.barWidth - 2, this.barHeight - 2,
-      this.healthRatio, 0xd83b4c, 0xffa0a8);
-    this.drawFill(this.energyFill, this.barX + 1, this.top + 46, this.barWidth - 2, this.barHeight - 2,
-      this.energyRatio, 0x258bd0, 0xa4e4ff);
+
+    const insetX = this.displayWidth * 0.006;
+    const insetY = this.displayHeight * 0.018;
+    this.drawFill(
+      this.hpFill,
+      this.barX + insetX,
+      this.hpY + insetY,
+      this.barWidth - insetX * 2,
+      this.barHeight - insetY * 2,
+      this.healthRatio,
+      [0xffa47d, 0xff6b43, 0xd52a30, 0x8e111d, 0xffd1a0]
+    );
+    this.drawFill(
+      this.energyFill,
+      this.barX + insetX,
+      this.energyY + insetY,
+      this.barWidth - insetX * 2,
+      this.barHeight - insetY * 2,
+      this.energyRatio,
+      [0xb9f5ff, 0x55caff, 0x168be0, 0x07518e, 0xc4f6ff]
+    );
   }
 
   containsScreenPoint(x, y) {
@@ -120,17 +115,13 @@ export default class StatusBars {
   }
 
   destroy() {
-    this.panel?.destroy();
-    this.hpTrack?.destroy();
-    this.energyTrack?.destroy();
+    this.frame?.destroy();
     this.hpFill?.destroy();
     this.energyFill?.destroy();
-    this.hpLabel?.destroy();
-    this.energyLabel?.destroy();
     this.hpValue?.destroy();
     this.energyValueText?.destroy();
-    this.panel = this.hpTrack = this.energyTrack = this.hpFill = this.energyFill = null;
-    this.hpLabel = this.energyLabel = this.hpValue = this.energyValueText = null;
+    this.frame = this.hpFill = this.energyFill = null;
+    this.hpValue = this.energyValueText = null;
     this.scene = null;
   }
 }

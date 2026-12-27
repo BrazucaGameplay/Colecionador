@@ -1,3 +1,10 @@
+## 2.41.345 — redesenhar o perfil e as barras de status (27/12/2026)
+
+- Aplicada a moldura ilustrada dourada já existente para HP e energia; preenchimentos dinâmicos vermelho e azul permanecem ligados aos valores do jogador.
+- Retrato redesenhado como janela arqueada de metal envelhecido, com fundo azul profundo e arte preservada sem recorte.
+- Preservados clique para abrir o Perfil, cálculos e atualização dos recursos; habilidades, poções e ataque não foram alterados.
+- Versão PATCH: 2.41.344 → 2.41.345.
+
 ## 2.41.344 — simplificar o retrato e as barras de status (27/12/2026)
 
 - Removido o formato de brasão e o recorte poligonal do retrato da HUD; aplicada moldura única compacta, preservando a arte inteira.
