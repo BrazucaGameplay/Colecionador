@@ -1,3 +1,10 @@
+## 2.41.333 — corrigir toque nos slots vazios de poção (27/12/2026)
+
+- O toque simples em um slot vazio de poção abre o painel BAÚ no encerramento do gesto.
+- A abertura é tratada junto ao ciclo de ponteiro da HUD para não ser cancelada pelo detector de arraste/pressionamento longo.
+- Mantidos o arraste dos controles, o uso de poções equipadas e os demais slots.
+- Versão PATCH: 2.41.332 → 2.41.333.
+
 ## 2.41.332 — abrir o baú pelo slot vazio de poção (27/12/2026)
 
 - Ao tocar em um dos espaços vazios de poção na HUD, o jogo abre diretamente o painel BAÚ.

@@ -467,6 +467,15 @@ export default class HtmlGameUI {
       state.node.classList.remove('html-game-ui__hud-control--dragging');
       this.saveHudPositions();
       this.suppressHudClickUntil = Date.now() + 500;
+    } else if (state.node.dataset.hudControl?.startsWith('potion-')) {
+      const releasedNode = document.elementFromPoint?.(event.clientX, event.clientY);
+      const releasedOnSameControl = releasedNode?.closest?.('[data-hud-control]') === state.node;
+      const index = Number(state.node.dataset.hudControl.slice('potion-'.length)) - 1;
+      const entry = this.potionSlots?.[index];
+      if (releasedOnSameControl && entry && !entry.itemId) {
+        this.suppressHudClickUntil = Date.now() + 500;
+        this.openPanel('inventory');
+      }
     }
     this.hudDragState = null;
   }
