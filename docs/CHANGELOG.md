@@ -1,3 +1,10 @@
+## 2.41.297 — ajustar proporções e agrupamento dos controles da HUD (27/12/2026)
+
+- Aumentadas a espessura e a legibilidade das barras HP/EN, limitando sua largura para não invadir a área do botão MENU.
+- Agrupadas as três habilidades em uma linha inferior e as duas poções em uma linha superior, ambas alinhadas à direita e separadas do ataque básico.
+- Aumentados os alvos de toque em telas estreitas para melhorar o uso no celular.
+- Versão PATCH: 2.41.296 → 2.41.297.
+
 ## 2.41.296 — reorganizar HUD conforme layout de referência (27/12/2026)
 
 - Movido o retrato de perfil para o topo esquerdo e reposicionadas as barras HP/EN ao lado, sem sobreposição.

@@ -16,7 +16,7 @@ class NativePointerTarget {
 }
 
 
-test('hit-testing da HUD não interrompe toques no mundo e reconhece controles nas novas laterais', () => {
+test('hit-testing da HUD mantém controles nas áreas reservadas sem bloquear o mundo', () => {
   const dom = installFakeDom();
   try {
     const game = { skinManager: { getSelectedDefinition: () => ({

@@ -16,7 +16,7 @@ export default class StatusBars {
     this.hpFill = this.scene.add.graphics().setScrollFactor(0).setDepth(3001);
     this.energyFill = this.scene.add.graphics().setScrollFactor(0).setDepth(3001);
     this.hpLabel = this.scene.add.text(0, 0, 'HP', {
-      fontFamily: 'Arial, sans-serif', fontSize: '8px', fontStyle: 'bold',
+      fontFamily: 'Arial, sans-serif', fontSize: '10px', fontStyle: 'bold',
       color: '#fff0e8', stroke: '#171923', strokeThickness: 2
     }).setScrollFactor(0).setDepth(3002);
     this.energyLabel = this.scene.add.text(0, 0, 'EN', {
@@ -42,10 +42,10 @@ export default class StatusBars {
     if (!this.scene) return;
     const { width } = viewport || getCanvasLogicalSize(this.scene.game);
     this.left = 84;
-    this.displayWidth = Math.min(220, Math.max(112, width - this.left - 18));
+    this.displayWidth = Math.min(164, Math.max(112, width - this.left - 190));
     this.hpY = 15;
-    this.energyY = 29;
-    this.barHeight = 7;
+    this.energyY = 36;
+    this.barHeight = 11;
     this.labelX = this.left + 3;
     this.barX = this.left + 19;
     this.barWidth = Math.max(70, this.displayWidth - 19);
