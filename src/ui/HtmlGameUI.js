@@ -339,7 +339,7 @@ export default class HtmlGameUI {
       const gap = height <= 620 ? 4 : 6;
       const controlsHeight = 5 * skillSize + autoAttackSize + 6 * gap;
       const top = height - Math.max(12, 12) - controlsHeight;
-      if (x >= 8 && x <= 8 + skillSize + 12 && y >= top - 4 && y <= height - 12) return true;
+      if (x >= width - skillSize - 20 && x <= width - 8 && y >= top - 4 && y <= height - 12) return true;
     }
     if (!this.portraitButton || this.portraitButton.hidden || !this.scene) return false;
     const width = this.scene.scale.width;
@@ -352,8 +352,9 @@ export default class HtmlGameUI {
       if (clientX >= portraitRect.left && clientX <= portraitRect.right &&
           clientY >= portraitRect.top && clientY <= portraitRect.bottom) return true;
     }
+    const portraitCenterX = 8 + 36;
     const centerY = height - Math.max(4, 48 + 4);
-    if (Math.abs(x - width / 2) <= 40 && Math.abs(y - centerY) <= 52) return true;
+    if (Math.abs(x - portraitCenterX) <= 40 && Math.abs(y - centerY) <= 52) return true;
     return false;
   }
 

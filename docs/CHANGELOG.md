@@ -1,3 +1,10 @@
+## 2.41.294 — redistribuir os controles da HUD (27/12/2026)
+
+- Transferidos habilidades e ataque automático para a lateral direita, com poções rápidas agrupadas à esquerda dos controles de combate.
+- Reposicionado o acesso ao Perfil no canto inferior esquerdo; preservados o menu no topo direito e as barras de status no topo esquerdo.
+- Ajustada a região de captura de toque para acompanhar os controles reposicionados e respeitar o espaço de interação do mundo.
+- Versão PATCH: 2.41.293 → 2.41.294.
+
 ## 2.41.293 — reorganizar a HUD de combate (27/12/2026)
 
 - Movido o botão MENU para o lado direito e reposicionado o retrato do Perfil junto à borda inferior.
