@@ -21,7 +21,7 @@ export default class PlayerHUD {
     if (!this.scene) return;
     const size = viewport || getCanvasLogicalSize(this.scene.game);
     const menuX = Math.max(78, Math.min(88, size.width * 0.14));
-    this.menuButton?.setPosition(menuX, 34);
+    this.menuButton?.setPosition(size.width - menuX, 34);
     this.statusBars?.layout(size);
   }
 

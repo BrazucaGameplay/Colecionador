@@ -5,8 +5,6 @@ import HtmlPanel from './HtmlPanel.js';
 import { createElement as element, getAssetUrl as asset } from './dom.js';
 import { ITEM_CATALOG, getItemEffects, isUsableItem } from '../data/items/catalog.js';
 
-const HUD_PORTRAIT_DROP = 10;
-
 /**
  * Native HTML layer for screen-space panels and player portraits.
  * Gameplay rendering, the menu trigger and status bars remain in Phaser.
@@ -329,10 +327,7 @@ export default class HtmlGameUI {
 
   layout() {
     if (!this.root || !this.scene) return;
-    const width = this.scene.scale.width;
-    const barWidth = Math.min(220, width * 0.58);
-    const barHeight = barWidth * 201 / 600;
-    this.portraitButton.style.bottom = Math.max(0, barHeight + 12 - HUD_PORTRAIT_DROP) + 'px';
+    this.portraitButton.style.bottom = 'max(4px, env(safe-area-inset-bottom))';
   }
 
   isUiPointer(x, y) {
@@ -357,9 +352,7 @@ export default class HtmlGameUI {
       if (clientX >= portraitRect.left && clientX <= portraitRect.right &&
           clientY >= portraitRect.top && clientY <= portraitRect.bottom) return true;
     }
-    const barWidth = Math.min(220, width * 0.58);
-    const barHeight = barWidth * 201 / 600;
-    const centerY = height - barHeight - 6 - 54 + HUD_PORTRAIT_DROP;
+    const centerY = height - Math.max(4, 48 + 4);
     if (Math.abs(x - width / 2) <= 40 && Math.abs(y - centerY) <= 52) return true;
     return false;
   }

@@ -1,3 +1,10 @@
+## 2.41.293 — reorganizar a HUD de combate (27/12/2026)
+
+- Movido o botão MENU para o lado direito e reposicionado o retrato do Perfil junto à borda inferior.
+- Substituída a moldura dupla inferior por barras compactas de HP e energia no topo, com preenchimentos independentes e acabamento minimalista.
+- Preservados os valores e cálculos de vida e energia; removido o modelo visual ornamental anterior da HUD.
+- Versão PATCH: 2.41.292 → 2.41.293.
+
 ## 2.41.292 — incluir Tharion na Resistência Glacial de Thea (27/12/2026)
 
 - Incluído o Boss Tharion (`northern-gothic-war-chieftain`) entre as criaturas afetadas pela redução fixa de 30 pontos da passiva Resistência Glacial.

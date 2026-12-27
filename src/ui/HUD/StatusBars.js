@@ -1,71 +1,85 @@
 import { getCanvasLogicalSize } from '../../core/rendering/CanvasResolutionController.js';
 
-/** Uploaded double-bar frame with live HP and energy overlays. */
+/** Compacta barras de vida e energia no topo, sem moldura ornamental. */
 export default class StatusBars {
   constructor(scene) {
     this.scene = scene;
+    this.healthRatio = 1;
+    this.energyRatio = 1;
     this.create();
     this.layout();
   }
 
   create() {
-    this.frame = this.scene.add.image(0, 0, 'ui-hud-status').setScrollFactor(0).setDepth(3001);
-    // Preenchimentos acima da moldura, avançando sob as bordas douradas.
-    this.hpFill = this.scene.add.rectangle(0, 0, 0, 1, 0xe33b45)
-      .setOrigin(0, 0.5).setScrollFactor(0).setDepth(3000);
-    this.energyFill = this.scene.add.rectangle(0, 0, 0, 1, 0x3288df)
-      .setOrigin(0, 0.5).setScrollFactor(0).setDepth(3000);
-    this.healthRatio = 1;
-    this.energyRatio = 1;
+    this.hpTrack = this.scene.add.graphics().setScrollFactor(0).setDepth(3000);
+    this.energyTrack = this.scene.add.graphics().setScrollFactor(0).setDepth(3000);
+    this.hpFill = this.scene.add.graphics().setScrollFactor(0).setDepth(3001);
+    this.energyFill = this.scene.add.graphics().setScrollFactor(0).setDepth(3001);
+    this.hpLabel = this.scene.add.text(0, 0, 'HP', {
+      fontFamily: 'Arial, sans-serif', fontSize: '8px', fontStyle: 'bold',
+      color: '#fff0e8', stroke: '#171923', strokeThickness: 2
+    }).setScrollFactor(0).setDepth(3002);
+    this.energyLabel = this.scene.add.text(0, 0, 'EN', {
+      fontFamily: 'Arial, sans-serif', fontSize: '8px', fontStyle: 'bold',
+      color: '#e5f2ff', stroke: '#171923', strokeThickness: 2
+    }).setScrollFactor(0).setDepth(3002);
+  }
+
+  drawBar(track, fill, x, y, width, height, ratio, color) {
+    track.clear();
+    track.fillStyle(0x10141d, 0.82);
+    track.fillRoundedRect(x, y, width, height, height / 2);
+    track.lineStyle(1, 0xd5c5a2, 0.72);
+    track.strokeRoundedRect(x, y, width, height, height / 2);
+    fill.clear();
+    if (ratio > 0) {
+      fill.fillStyle(color, 1);
+      fill.fillRoundedRect(x + 1, y + 1, Math.max(0, (width - 2) * ratio), height - 2, (height - 2) / 2);
+    }
   }
 
   layout(viewport = null) {
-    if (!this.scene || !this.frame) return;
-    const { width: screenWidth, height: screenHeight } = viewport || getCanvasLogicalSize(this.scene.game);
-    // Painel deliberadamente compacto: cerca de 58% da largura da tela,
-    // preservando a proporção nativa de 600x201.
-    this.displayWidth = Math.min(220, screenWidth * 0.58);
-    this.displayHeight = this.displayWidth * 201 / 600;
-    this.left = (screenWidth - this.displayWidth) / 2;
-    this.top = screenHeight - this.displayHeight - 6;
-    this.scaleX = this.displayWidth / 600;
-    this.scaleY = this.displayHeight / 201;
-    this.frame.setPosition(screenWidth / 2, this.top + this.displayHeight / 2)
-      .setDisplaySize(this.displayWidth, this.displayHeight);
-
-    // Coordenadas nativas da arte 600x201: sobreposição integral,
-    // com as pontas dos preenchimentos escondidas sob a moldura.
-    this.hpX = this.left + 116 * this.scaleX;
-    this.hpY = this.top + 78 * this.scaleY;
-    this.hpMaxWidth = 420 * this.scaleX;
-    this.hpHeight = 24 * this.scaleY;
-    this.energyX = this.left + 116 * this.scaleX;
-    this.energyY = this.top + 127 * this.scaleY;
-    this.energyMaxWidth = 420 * this.scaleX;
-    this.energyHeight = 26 * this.scaleY;
+    if (!this.scene) return;
+    const { width } = viewport || getCanvasLogicalSize(this.scene.game);
+    this.displayWidth = Math.min(168, Math.max(112, width * 0.46));
+    this.left = 12;
+    this.hpY = 15;
+    this.energyY = 29;
+    this.barHeight = 7;
+    this.labelX = this.left + 3;
+    this.barX = this.left + 19;
+    this.barWidth = Math.max(70, this.displayWidth - 19);
+    this.hpLabel.setPosition(this.left, this.hpY - 1);
+    this.energyLabel.setPosition(this.left, this.energyY - 1);
     this.setValues(this.healthRatio, 1, this.energyRatio, 1);
   }
 
   setValues(health, maxHealth, energy, maxEnergy) {
     this.healthRatio = maxHealth > 0 ? Math.max(0, Math.min(1, health / maxHealth)) : 0;
     this.energyRatio = maxEnergy > 0 ? Math.max(0, Math.min(1, energy / maxEnergy)) : 0;
-    if (!this.hpFill || !this.energyFill || !this.hpMaxWidth) return;
-    this.hpFill.setPosition(this.hpX, this.hpY).setSize(this.hpMaxWidth * this.healthRatio, this.hpHeight);
-    this.energyFill.setPosition(this.energyX, this.energyY).setSize(this.energyMaxWidth * this.energyRatio, this.energyHeight);
+    if (!this.hpTrack || !Number.isFinite(this.barWidth)) return;
+    this.drawBar(this.hpTrack, this.hpFill, this.barX, this.hpY, this.barWidth, this.barHeight, this.healthRatio, 0xe54855);
+    this.drawBar(this.energyTrack, this.energyFill, this.barX, this.energyY, this.barWidth, this.barHeight, this.energyRatio, 0x3998ed);
   }
 
   containsScreenPoint(x, y) {
     return Boolean(this.scene) && x >= this.left && x <= this.left + this.displayWidth &&
-      y >= this.top && y <= this.top + this.displayHeight;
+      y >= this.hpY - 3 && y <= this.energyY + this.barHeight + 3;
   }
 
   destroy() {
-    this.frame?.destroy();
+    this.hpTrack?.destroy();
+    this.energyTrack?.destroy();
     this.hpFill?.destroy();
     this.energyFill?.destroy();
-    this.frame = null;
+    this.hpLabel?.destroy();
+    this.energyLabel?.destroy();
+    this.hpTrack = null;
+    this.energyTrack = null;
     this.hpFill = null;
     this.energyFill = null;
+    this.hpLabel = null;
+    this.energyLabel = null;
     this.scene = null;
   }
 }

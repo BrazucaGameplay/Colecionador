@@ -34,7 +34,7 @@ test('retrato HUD é clicável, atualiza fallback e bloqueia apenas sua região'
     ui.portraitImage.dispatch('load');
     assert.equal(ui.portraitFallback.hidden, true);
 
-    assert.equal(ui.isUiPointer(480, 406), true);
+    assert.equal(ui.isUiPointer(480, 488), true);
     assert.equal(ui.isUiPointer(100, 100), false);
     ui.portraitButton.click();
     assert.equal(opened, 1);

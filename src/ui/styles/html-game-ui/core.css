@@ -16,7 +16,7 @@
 .html-game-ui__hud-portrait {
   position: absolute;
   left: 50%;
-  bottom: 12px;
+  bottom: max(4px, env(safe-area-inset-bottom));
   width: 72px;
   height: 96px;
   transform: translateX(-50%);
