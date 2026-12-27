@@ -1,3 +1,11 @@
+## 2.41.341 — simplificar os slots de habilidades (27/12/2026)
+
+- Slots de habilidades e poções usam uma única borda circular fina, com interior totalmente transparente.
+- Removidos fundos, aros concêntricos, brilhos e pseudo-molduras decorativas dos slots.
+- Slot vazio mantém exatamente a mesma moldura e transparência do slot equipado.
+- Arte da habilidade permanece dentro do slot; recarga e ativação automática continuam funcionais. O indicador automático deixa de usar medalhão circular.
+- Versão PATCH: 2.41.340 → 2.41.341.
+
 ## 2.41.340 — refinar acabamento visual da HUD (27/12/2026)
 
 - Retrato recebe moldura metálica em camadas e detalhes de canto, sem alterar arte, dimensões ou interação.

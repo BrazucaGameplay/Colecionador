@@ -90,46 +90,39 @@
   min-height: 44px;
   padding: 5px;
   overflow: hidden;
-  border: 2px solid #f4d17f;
+  border: 1px solid rgba(230, 199, 139, .92);
   border-radius: 50%;
-  background: radial-gradient(circle at 34% 25%, #29445d 0%, #101b2d 58%, #070d18 100%);
-  box-shadow: 0 0 0 2px rgba(91,55,17,.92), inset 0 0 0 2px rgba(255,239,184,.24), inset 0 -5px 10px rgba(0,0,0,.72), 0 3px 9px rgba(0,0,0,.78);
+  background: transparent;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .58);
   pointer-events: auto;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   transition: transform 120ms ease, filter 120ms ease, box-shadow 120ms ease;
 }
 
-.html-game-ui__skill-button::before {
-  content: "";
-  position: absolute;
-  inset: 4px;
-  border: 1px solid rgba(255,224,151,.58);
-  border-radius: 50%;
-  box-shadow: inset 0 0 12px rgba(0,0,0,.8);
-  pointer-events: none;
-}
+.html-game-ui__skill-button::before { content: none; }
 
 .html-game-ui__skill-button:active:not(:disabled) {
   transform: scale(.92);
   filter: brightness(1.28);
 }
 
-.html-game-ui__skill-button:disabled { opacity: .82; }
+.html-game-ui__skill-button:disabled { opacity: 1; }
 
 .html-game-ui__skill-button--empty {
-  border-style: dashed;
-  border-color: rgba(221,190,125,.58);
-  background: radial-gradient(circle at 35% 25%, rgba(65,57,43,.9), rgba(13,17,25,.94) 75%);
-  box-shadow: inset 0 0 12px rgba(0,0,0,.7), 0 2px 6px rgba(0,0,0,.5);
+  border-style: solid;
+  border-color: rgba(230, 199, 139, .92);
+  background: transparent;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .58);
+  opacity: 1;
 }
 
 
 .html-game-ui__skill-column .html-game-ui__skill-button {
   padding: 5px;
-  border-width: 2px;
-  background: radial-gradient(circle at 34% 25%, #29445d 0%, #101b2d 58%, #070d18 100%);
-  box-shadow: 0 0 0 2px rgba(91,55,17,.92), inset 0 0 0 2px rgba(255,239,184,.24), inset 0 -5px 10px rgba(0,0,0,.72), 0 3px 9px rgba(0,0,0,.78);
+  border-width: 1px;
+  background: transparent;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .58);
 }
 
 .html-game-ui__skill-column .html-game-ui__skill-icon {
@@ -198,20 +191,11 @@
   touch-action: manipulation;
 }
 
-.html-game-ui__skill-auto-toggle::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  left: 50%;
-  top: 50%;
-  width: 19px;
-  height: 19px;
-  box-sizing: border-box;
-  border: 1px solid rgba(255,231,177,.9);
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 25%, #f5d77e, #8b5415 75%);
-  box-shadow: 0 0 0 1px rgba(76,43,10,.9), 0 0 7px rgba(255,205,94,.7);
-  transform: translate(-50%, -50%);
+.html-game-ui__skill-auto-toggle::before { content: none; }
+.html-game-ui__skill-auto-toggle {
+  color: #f3d79c;
+  font: 900 10px/1 Arial, sans-serif;
+  text-shadow: 0 1px 3px #000, 0 0 4px rgba(0, 0, 0, .9);
 }
 
 .html-game-ui__skill-auto-toggle[hidden] { display: none; }
@@ -350,69 +334,4 @@
   color: #d9c7ae;
   font: 700 10px/1 Arial, sans-serif;
   touch-action: manipulation;
-}
-
-
-/* Acabamento fantasy premium dos slots: a geometria e os alvos de toque não mudam. */
-.html-game-ui__skill-button {
-  border: 2px solid #f8dfa0;
-  background:
-    radial-gradient(circle at 32% 22%, rgba(104, 143, 169, .55), transparent 38%),
-    radial-gradient(circle at 50% 42%, #203a52 0%, #101d2e 57%, #060c17 100%);
-  box-shadow:
-    0 0 0 1px rgba(43, 30, 17, .98),
-    0 0 0 3px rgba(125, 88, 38, .92),
-    0 0 0 4px rgba(225, 190, 120, .48),
-    inset 0 1px 0 rgba(255, 246, 213, .48),
-    inset 0 0 0 2px rgba(255, 226, 164, .2),
-    inset 0 -6px 11px rgba(0, 0, 0, .82),
-    0 4px 10px rgba(0, 0, 0, .82);
-}
-.html-game-ui__skill-button::before {
-  inset: 4px;
-  border: 1px solid rgba(255, 231, 179, .74);
-  box-shadow: inset 0 0 10px rgba(0, 0, 0, .72), 0 0 4px rgba(255, 213, 133, .16);
-}
-.html-game-ui__skill-button::after {
-  content: "";
-  position: absolute;
-  inset: 1px;
-  border: 1px solid rgba(255, 248, 220, .16);
-  border-radius: 50%;
-  background: radial-gradient(ellipse at 50% 0%, rgba(255, 245, 211, .12), transparent 48%);
-  pointer-events: none;
-}
-.html-game-ui__skill-column .html-game-ui__skill-button {
-  background:
-    radial-gradient(circle at 32% 22%, rgba(104, 143, 169, .55), transparent 38%),
-    radial-gradient(circle at 50% 42%, #203a52 0%, #101d2e 57%, #060c17 100%);
-  box-shadow:
-    0 0 0 1px rgba(43, 30, 17, .98),
-    0 0 0 3px rgba(125, 88, 38, .92),
-    0 0 0 4px rgba(225, 190, 120, .48),
-    inset 0 1px 0 rgba(255, 246, 213, .48),
-    inset 0 0 0 2px rgba(255, 226, 164, .2),
-    inset 0 -6px 11px rgba(0, 0, 0, .82),
-    0 4px 10px rgba(0, 0, 0, .82);
-}
-.html-game-ui__skill-button--empty {
-  border-color: rgba(219, 189, 128, .72);
-  background: radial-gradient(circle at 35% 24%, rgba(83, 79, 64, .92), rgba(10, 15, 24, .98) 76%);
-  box-shadow: 0 0 0 2px rgba(71, 51, 29, .9), inset 0 0 12px rgba(0, 0, 0, .76), 0 3px 8px rgba(0, 0, 0, .66);
-}
-.html-game-ui__combat-cluster > .html-game-ui__auto-attack {
-  border-color: #ffdfa0;
-  background:
-    conic-gradient(#f5d27c calc(var(--cooldown-progress, 1) * 1turn), rgba(17, 23, 32, .98) 0);
-  box-shadow:
-    0 0 0 2px rgba(70, 44, 17, .96),
-    0 0 0 4px rgba(205, 157, 76, .74),
-    inset 0 1px 0 rgba(255, 249, 218, .5),
-    inset 0 0 0 2px rgba(255, 228, 171, .22),
-    0 4px 12px rgba(0, 0, 0, .84);
-}
-.html-game-ui__skill-auto-toggle::before {
-  border-color: rgba(255, 241, 198, .98);
-  background: radial-gradient(circle at 32% 24%, #fff1bb, #d5a34d 42%, #704313 100%);
-  box-shadow: 0 0 0 1px rgba(53, 35, 15, .98), 0 1px 5px rgba(0, 0, 0, .8), 0 0 8px rgba(255, 210, 111, .58);
 }
