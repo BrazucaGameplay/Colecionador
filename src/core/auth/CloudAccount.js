@@ -299,6 +299,40 @@ export default class CloudAccount {
     return this.writeQueue;
   }
 
+  async retryPendingSave(state) {
+    if (!this.user || !this.account || this.signingOut || !state || typeof state !== "object" || Array.isArray(state)) {
+      return false;
+    }
+
+    let snapshot;
+    try {
+      snapshot = JSON.parse(JSON.stringify(state));
+    } catch (error) {
+      this.blockSession(error);
+      return false;
+    }
+
+    try {
+      try {
+        await this.writeQueue;
+      } catch {}
+
+      if (!this.user || !this.account || this.signingOut) return false;
+
+      const saved = await this.writeCloudState(snapshot);
+      if (saved !== true) return false;
+
+      this.writeQueue = Promise.resolve(true);
+      this.sessionBlocked = false;
+      return true;
+    } catch (error) {
+      this.writeQueue = Promise.resolve(false);
+      this.blockSession(error);
+      console.error("[CloudAccount] Nova tentativa de sincronização não confirmada.", error);
+      return false;
+    }
+  }
+
   blockSession(error) {
     if (this.sessionBlocked) return;
     this.sessionBlocked = true;

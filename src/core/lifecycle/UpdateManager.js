@@ -111,11 +111,17 @@ export default class UpdateManager {
     const hasActiveGame = Boolean(gameScene?.player && gameScene?.saveManager);
     const cloud = globalThis.colecionadorCloudSync;
 
+    const retryingBlockedSave = Boolean(
+      hasActiveGame && cloud?.sessionBlocked && typeof cloud.retryPendingSave === 'function'
+    );
+
     if (hasActiveGame) {
-      const persisted = gameScene.persistProgress?.();
-      if (persisted !== true) {
-        this.showRetry('Não foi possível preparar o salvamento. O jogo continua bloqueado para proteger seu progresso.');
-        return false;
+      if (!retryingBlockedSave) {
+        const persisted = gameScene.persistProgress?.();
+        if (persisted !== true) {
+          this.showRetry('Não foi possível preparar o salvamento. O jogo continua bloqueado para proteger seu progresso.');
+          return false;
+        }
       }
       try {
         game.scene.pause('Game');
@@ -128,7 +134,9 @@ export default class UpdateManager {
     if (cloud) {
       let saved = false;
       try {
-        saved = await cloud.flushPendingSave();
+        saved = retryingBlockedSave
+          ? await cloud.retryPendingSave(gameScene.saveManager.data)
+          : await cloud.flushPendingSave();
       } catch (error) {
         console.error('[UpdateManager] Falha ao sincronizar antes da atualização.', error);
       }

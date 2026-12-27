@@ -1,3 +1,11 @@
+## 2.41.338 — recuperar a sincronização na tentativa de atualização (27/12/2026)
+
+- Corrigida a tentativa de atualização após uma falha de gravação na nuvem: a fila bloqueada não impede mais uma nova tentativa.
+- O botão reutiliza o último estado completo mantido pelo SaveManager e envia uma nova gravação com a revisão atual da conta.
+- A sessão só é desbloqueada após confirmação do servidor; conflitos ou novas falhas mantêm o jogo bloqueado e preservam o estado em memória.
+- Após a confirmação, o fluxo continua para o recarregamento da versão publicada.
+- Versão PATCH: 2.41.337 → 2.41.338.
+
 ## 2.41.337 — ampliar e prolongar a animação da Mordida Congelante da Yuki (27/12/2026)
 
 - Aumentada a área visual da animação de 180 × 180 para 240 × 240.
