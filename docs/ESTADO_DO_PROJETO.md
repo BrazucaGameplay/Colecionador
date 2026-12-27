@@ -31,7 +31,7 @@ Uma ilha jogável é montada por vez. `IslandLoader` carrega e libera assets esp
 
 ## Interface
 
-A HUD de combate HTML usa um único componente CSS Grid ancorado no canto inferior esquerdo: ataque e três habilidades formam um grupo compacto; os dois espaços de poção permanecem em uma cápsula vertical independente acima dele. O posicionamento respeita as áreas seguras do dispositivo e não usa coordenadas absolutas individuais por botão.
+A HUD de combate HTML usa um único componente CSS Grid ancorado no canto inferior esquerdo. O ataque principal ocupa a base; três habilidades circulares de 46 px formam uma meia-lua compacta ao redor dele. Duas poções usam slots circulares individuais com o mesmo acabamento e tamanho das habilidades, em coluna vertical acima do grupo. Os controles automáticos permanecem acessíveis por alvos de toque de 44 px.
 
 O menu principal oferece acesso à Loja e ao Vestiário. Contas novas começam com Novato liberado e equipado; Skin Flamejante (`skin_01`), Skin Slime (`skin_2`) e Lobo Invernal são vendidas por 10 Gold cada. As duas cartas finais estão associadas aos atlas já integrados e aparecem no Vestiário para contas que as possuem. O Vestiário é o inventário de todas as cartas de skin possuídas, com seleção persistida em `selectedSkinId`; a propriedade única é protegida no servidor em `skinCards`. Os atlas são carregados sob demanda. Waifus não concedem nem controlam skins.
 

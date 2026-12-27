@@ -1,123 +1,308 @@
-/* HUD de combate: uma grade, uma âncora e grupos sem posicionamento individual. */
+/* HUD de combate — composição única para toque mobile.
+   Ataque principal na base esquerda; três habilidades em meia-lua à direita;
+   poções individuais, iguais aos slots de habilidade, em coluna acima. */
 .html-game-ui__combat-controls {
   --hud-left: max(10px, env(safe-area-inset-left, 0px));
   --hud-bottom: max(12px, env(safe-area-inset-bottom, 0px));
-  --hud-attack-size: 68px;
-  --hud-skill-size: 48px;
+  --hud-attack-size: 72px;
+  --hud-slot-size: 46px;
   --hud-gap: 8px;
-  --hud-cluster-height: calc(var(--hud-skill-size) * 2 + var(--hud-gap));
-  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
-}
-.html-game-ui__combat-cluster {
-  position: absolute; left: var(--hud-left); bottom: var(--hud-bottom);
-  display: grid;
-  grid-template-columns: var(--hud-attack-size) repeat(2, var(--hud-skill-size));
-  grid-template-rows: repeat(2, var(--hud-skill-size));
-  grid-template-areas: "attack skill-one skill-two" "attack . skill-three";
-  gap: var(--hud-gap); width: max-content; height: var(--hud-cluster-height);
+  --hud-cluster-width: calc(var(--hud-attack-size) + var(--hud-slot-size) + var(--hud-gap));
+  --hud-cluster-height: calc(var(--hud-slot-size) + var(--hud-gap) + var(--hud-attack-size));
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
 }
-.html-game-ui__skill-column { display: contents; }
-.html-game-ui__skill-column > .html-game-ui__skill-entry {
-  position: relative; width: var(--hud-skill-size); height: var(--hud-skill-size); pointer-events: none;
+
+.html-game-ui__combat-cluster {
+  position: absolute;
+  left: var(--hud-left);
+  bottom: var(--hud-bottom);
+  display: grid;
+  grid-template-columns: var(--hud-attack-size) var(--hud-slot-size);
+  grid-template-rows: var(--hud-slot-size) var(--hud-attack-size);
+  grid-template-areas:
+    "skill-one skill-two"
+    "attack skill-three";
+  gap: var(--hud-gap);
+  width: var(--hud-cluster-width);
+  height: var(--hud-cluster-height);
+  pointer-events: none;
 }
+
+.html-game-ui__skill-column { display: contents; }
+
+.html-game-ui__skill-column > .html-game-ui__skill-entry,
+.html-game-ui__potion-row > .html-game-ui__skill-entry {
+  position: relative;
+  width: var(--hud-slot-size);
+  height: var(--hud-slot-size);
+  justify-self: center;
+  align-self: center;
+  pointer-events: none;
+}
+
 .html-game-ui__skill-column > .html-game-ui__skill-entry:nth-child(1) { grid-area: skill-one; }
 .html-game-ui__skill-column > .html-game-ui__skill-entry:nth-child(2) { grid-area: skill-two; }
 .html-game-ui__skill-column > .html-game-ui__skill-entry:nth-child(3) { grid-area: skill-three; }
+
 .html-game-ui__skill-button {
-  position: relative; display: grid; place-items: center; box-sizing: border-box;
-  width: 100%; height: 100%; min-width: 44px; min-height: 44px; padding: 4px; overflow: hidden;
-  border: 3px solid #d6a747; border-radius: 50%;
-  background: radial-gradient(circle at 32% 23%,rgba(255,255,255,.22),transparent 35%),
-    radial-gradient(circle at 50% 48%,#243b53 0%,#101d2d 68%,#070e18 100%);
-  box-shadow: 0 0 0 2px #4d351b,0 0 0 3px rgba(239,193,91,.82),
-    inset 0 2px 4px rgba(255,255,255,.24),inset 0 -4px 7px rgba(0,0,0,.72),0 4px 8px rgba(0,0,0,.68);
-  pointer-events: auto; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 3px;
+  overflow: hidden;
+  border: 3px solid #d6a747;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 23%, rgba(255,255,255,.22), transparent 35%),
+    radial-gradient(circle at 50% 48%, #243b53 0%, #101d2d 68%, #070e18 100%);
+  box-shadow:
+    0 0 0 2px #4d351b,
+    0 0 0 3px rgba(239,193,91,.82),
+    inset 0 2px 4px rgba(255,255,255,.24),
+    inset 0 -4px 7px rgba(0,0,0,.72),
+    0 4px 8px rgba(0,0,0,.68);
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
+
 .html-game-ui__skill-button::before {
-  content: ""; position: absolute; inset: 3px; border: 1px solid rgba(255,225,158,.72);
-  border-radius: 50%; box-shadow: inset 0 0 5px rgba(255,216,130,.18); pointer-events: none;
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(255,225,158,.72);
+  border-radius: 50%;
+  box-shadow: inset 0 0 5px rgba(255,216,130,.18);
+  pointer-events: none;
 }
-.html-game-ui__skill-button:active:not(:disabled) { transform: scale(.93); filter: brightness(1.18); }
+
+.html-game-ui__skill-button:active:not(:disabled) {
+  transform: scale(.93);
+  filter: brightness(1.18);
+}
+
 .html-game-ui__skill-button:disabled { opacity: .82; }
-.html-game-ui__skill-button--empty { border-style: dashed; border-color: #c99a42; background: radial-gradient(circle at 35% 25%,#293c50,#0a1421 76%); }
+
+.html-game-ui__skill-button--empty {
+  border-style: dashed;
+  border-color: #c99a42;
+  background: radial-gradient(circle at 35% 25%, #293c50, #0a1421 76%);
+}
+
 .html-game-ui__skill-button--empty::before { border-style: dashed; }
-.html-game-ui__skill-icon { position: relative; z-index: 1; display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; filter: drop-shadow(0 2px 3px rgba(0,0,0,.8)); }
+
+.html-game-ui__skill-icon {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,.8));
+}
+
 .html-game-ui__skill-button--empty .html-game-ui__skill-icon { display: none; }
+
 .html-game-ui__skill-cooldown {
-  position: absolute; z-index: 2; inset: 2px; border-radius: 50%;
-  background: conic-gradient(#e9b95f calc(var(--cooldown-progress,0) * 100%),rgba(12,17,25,.78) 0);
-  -webkit-mask: radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));
-  mask: radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));
+  position: absolute;
+  z-index: 2;
+  inset: 2px;
+  border-radius: 50%;
+  background: conic-gradient(#e9b95f calc(var(--cooldown-progress, 0) * 100%), rgba(12,17,25,.78) 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
   pointer-events: none;
 }
+
 .html-game-ui__skill-cooldown[hidden] { display: none; }
-.html-game-ui__skill-button--cooldown .html-game-ui__skill-icon { filter: grayscale(.72) brightness(.58); }
+
+.html-game-ui__skill-button--cooldown .html-game-ui__skill-icon {
+  filter: grayscale(.72) brightness(.58);
+}
+
 .html-game-ui__skill-auto-toggle {
-  position: absolute; z-index: 4; top: -22px; right: -22px;
-  display: grid; place-items: center; box-sizing: border-box;
-  width: 44px; height: 44px; min-width: 44px; min-height: 44px; padding: 0;
-  border: 0; border-radius: 50%;
-  background: radial-gradient(circle,#f2d47d 0 9px,#9b641d 10px 11px,transparent 12px);
-  color: #fff4d9; font: 700 12px/1 Georgia,serif; text-shadow: 0 1px 2px #3b1d08;
-  filter: drop-shadow(0 1px 2px rgba(0,0,0,.75)); pointer-events: auto; touch-action: manipulation;
+  position: absolute;
+  z-index: 4;
+  top: -22px;
+  right: -22px;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, #f2d47d 0 9px, #9b641d 10px 11px, transparent 12px);
+  color: #fff4d9;
+  font: 700 12px/1 Georgia, serif;
+  text-shadow: 0 1px 2px #3b1d08;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,.75));
+  pointer-events: auto;
+  touch-action: manipulation;
 }
+
 .html-game-ui__skill-auto-toggle[hidden] { display: none; }
-.html-game-ui__skill-auto-toggle--disabled { filter: grayscale(.8) drop-shadow(0 1px 2px rgba(0,0,0,.75)); }
+
+.html-game-ui__skill-auto-toggle--disabled {
+  filter: grayscale(.8) drop-shadow(0 1px 2px rgba(0,0,0,.75));
+}
+
 .html-game-ui__combat-cluster > .html-game-ui__auto-attack {
-  grid-area: attack; align-self: end; justify-self: start;
-  display: grid; place-items: center; box-sizing: border-box;
-  width: var(--hud-attack-size); height: var(--hud-attack-size); padding: 5px;
-  border: 3px solid #f1d078; border-radius: 50%;
-  background: conic-gradient(#e9b95f calc(var(--cooldown-progress,1) * 1turn),rgba(25,20,19,.96) 0);
-  box-shadow: 0 0 0 2px #6c461b,0 0 0 4px rgba(246,203,105,.88),
-    inset 0 2px 5px rgba(255,255,255,.45),inset 0 -5px 8px rgba(105,54,7,.45),0 4px 10px rgba(0,0,0,.7);
+  grid-area: attack;
+  align-self: center;
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--hud-attack-size);
+  height: var(--hud-attack-size);
+  padding: 5px;
+  border: 3px solid #f1d078;
+  border-radius: 50%;
+  background: conic-gradient(#e9b95f calc(var(--cooldown-progress, 1) * 1turn), rgba(25,20,19,.96) 0);
+  box-shadow:
+    0 0 0 2px #6c461b,
+    0 0 0 4px rgba(246,203,105,.88),
+    inset 0 2px 5px rgba(255,255,255,.45),
+    inset 0 -5px 8px rgba(105,54,7,.45),
+    0 4px 10px rgba(0,0,0,.7);
   pointer-events: none;
 }
-.html-game-ui__auto-attack::before { content: ""; position: absolute; inset: 4px; border: 1px solid rgba(255,249,208,.9); border-radius: 50%; pointer-events: none; }
+
+.html-game-ui__auto-attack::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(255,249,208,.9);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
 .html-game-ui__auto-attack-glyph {
-  position: relative; z-index: 1; display: block; width: 100%; height: 100%; object-fit: contain;
-  pointer-events: none; filter: drop-shadow(0 2px 3px rgba(90,43,0,.72));
-  animation: html-game-ui-auto-attack-pulse 1.35s ease-in-out infinite;
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px rgba(90,43,0,.72));
 }
-@keyframes html-game-ui-auto-attack-pulse {
-  0%,100% { transform: scale(.94) rotate(-3deg); filter: drop-shadow(0 0 3px rgba(255,192,76,.42)); }
-  50% { transform: scale(1.04) rotate(3deg); filter: drop-shadow(0 0 9px rgba(255,208,100,.95)); }
-}
-@media (prefers-reduced-motion: reduce) { .html-game-ui__auto-attack-glyph { animation: none; } }
+
 .html-game-ui__potion-row {
-  position: absolute; left: var(--hud-left);
-  bottom: calc(var(--hud-bottom) + var(--hud-cluster-height) + 14px);
-  display: grid; grid-template-rows: repeat(2,44px); align-content: center; justify-items: center; gap: 8px;
-  box-sizing: border-box; width: 62px; height: 108px; padding: 4px;
-  border: 2px solid rgba(220,180,91,.94); border-radius: 32px;
-  background: linear-gradient(155deg,rgba(26,43,58,.96),rgba(5,13,23,.98));
-  box-shadow: 0 0 0 2px rgba(77,53,27,.94),inset 0 1px 0 rgba(255,255,255,.16),
-    inset 0 -5px 10px rgba(0,0,0,.62),0 4px 10px rgba(0,0,0,.58);
+  position: absolute;
+  left: var(--hud-left);
+  bottom: calc(var(--hud-bottom) + var(--hud-cluster-height) + 12px);
+  display: grid;
+  grid-template-rows: repeat(2, var(--hud-slot-size));
+  gap: var(--hud-gap);
+  box-sizing: border-box;
+  width: var(--hud-slot-size);
+  height: calc(var(--hud-slot-size) * 2 + var(--hud-gap));
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
   pointer-events: none;
 }
-.html-game-ui__potion-row > .html-game-ui__skill-entry { position: relative; width: 44px; height: 44px; pointer-events: none; }
-.html-game-ui__potion-row .html-game-ui__skill-button { padding: 3px; border-width: 2px; pointer-events: auto; }
-.html-game-ui__potion-row .html-game-ui__skill-button::before { inset: 2px; }
-.html-game-ui__potion-row .html-game-ui__skill-icon { position: absolute; top: 50%; left: 50%; width: 76%; height: 76%; transform: translate(-50%,-50%); object-fit: contain; }
+
+.html-game-ui__potion-row .html-game-ui__skill-button {
+  padding: 3px;
+}
+
+.html-game-ui__potion-row .html-game-ui__skill-icon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 .html-game-ui__potion-row .html-game-ui__potion-quantity {
-  position: absolute; z-index: 2; inset: 0; display: grid; place-items: center;
-  color: #f4d58c; font: 700 22px/1 Georgia,serif; text-shadow: 0 1px 3px #000; pointer-events: none;
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #f4d58c;
+  font: 700 22px/1 Georgia, serif;
+  text-shadow: 0 1px 3px #000;
+  pointer-events: none;
 }
+
 .html-game-ui__potion-quantity[hidden] { display: none; }
+
 .html-game-ui__potion-picker {
-  position: absolute; left: calc(var(--hud-left) + 72px);
-  bottom: calc(var(--hud-bottom) + var(--hud-cluster-height) + 14px); z-index: 20;
-  display: flex; flex-direction: column; gap: 5px; box-sizing: border-box;
-  width: min(220px,calc(100vw - 92px)); max-height: min(48vh,300px); overflow-y: auto; padding: 9px;
-  border: 1px solid rgba(235,204,143,.8); border-radius: 10px;
-  background: linear-gradient(155deg,rgba(36,24,24,.98),rgba(9,15,24,.98));
-  box-shadow: 0 5px 18px rgba(0,0,0,.72),inset 0 0 12px rgba(226,181,103,.1);
-  pointer-events: auto; touch-action: pan-y;
+  position: absolute;
+  left: calc(var(--hud-left) + var(--hud-slot-size) + 10px);
+  bottom: calc(var(--hud-bottom) + var(--hud-cluster-height) + 12px);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  box-sizing: border-box;
+  width: min(220px, calc(100vw - 92px));
+  max-height: min(48vh, 300px);
+  overflow-y: auto;
+  padding: 9px;
+  border: 1px solid rgba(235,204,143,.8);
+  border-radius: 10px;
+  background: linear-gradient(155deg, rgba(36,24,24,.98), rgba(9,15,24,.98));
+  box-shadow: 0 5px 18px rgba(0,0,0,.72), inset 0 0 12px rgba(226,181,103,.1);
+  pointer-events: auto;
+  touch-action: pan-y;
 }
-.html-game-ui__potion-picker-title { color: #ffe2a5; font: 800 11px/1.3 Arial,sans-serif; letter-spacing: .1em; text-align: center; }
-.html-game-ui__potion-option { display: grid; grid-template-columns: 30px minmax(0,1fr) auto; align-items: center; gap: 7px; min-height: 44px; padding: 4px 6px; border: 1px solid rgba(226,190,125,.4); border-radius: 7px; background: rgba(95,48,31,.42); color: #fff0d4; text-align: left; font: 700 11px/1.2 Arial,sans-serif; touch-action: manipulation; }
+
+.html-game-ui__potion-picker-title {
+  color: #ffe2a5;
+  font: 800 11px/1.3 Arial, sans-serif;
+  letter-spacing: .1em;
+  text-align: center;
+}
+
+.html-game-ui__potion-option {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 4px 6px;
+  border: 1px solid rgba(226,190,125,.4);
+  border-radius: 7px;
+  background: rgba(95,48,31,.42);
+  color: #fff0d4;
+  text-align: left;
+  font: 700 11px/1.2 Arial, sans-serif;
+  touch-action: manipulation;
+}
+
 .html-game-ui__potion-option-icon { width: 28px; height: 28px; object-fit: contain; }
 .html-game-ui__potion-option-count { color: #f5d28d; font-variant-numeric: tabular-nums; }
-.html-game-ui__potion-picker-empty { margin: 4px 0; color: #e8d7c3; font: 11px/1.4 Arial,sans-serif; text-align: center; }
-.html-game-ui__potion-clear { min-height: 44px; border: 1px solid rgba(190,160,125,.4); border-radius: 7px; background: rgba(25,31,39,.9); color: #d9c7ae; font: 700 10px/1 Arial,sans-serif; touch-action: manipulation; }
+.html-game-ui__potion-picker-empty {
+  margin: 4px 0;
+  color: #e8d7c3;
+  font: 11px/1.4 Arial, sans-serif;
+  text-align: center;
+}
+
+.html-game-ui__potion-clear {
+  min-height: 44px;
+  border: 1px solid rgba(190,160,125,.4);
+  border-radius: 7px;
+  background: rgba(25,31,39,.9);
+  color: #d9c7ae;
+  font: 700 10px/1 Arial, sans-serif;
+  touch-action: manipulation;
+}

@@ -1,3 +1,10 @@
+## 2.41.312 — reorganizar HUD em meia-lua e normalizar slots de poção (27/12/2026)
+
+- Reestruturada a grade para posicionar o ataque de 72 px na base esquerda e as três habilidades de 46 px em meia-lua compacta à direita.
+- Removida a cápsula compartilhada das poções; cada poção voltou a usar um slot circular individual com o mesmo acabamento das habilidades.
+- Mantidos os controles manuais/automáticos e os alvos de toque acessíveis.
+- Versão PATCH: 2.41.311 → 2.41.312.
+
 ## 2.41.311 — reconstruir HUD de combate com grade única (27/12/2026)
 
 - Removidas as camadas antigas e conflitantes de posicionamento dos controles do CSS geral.
