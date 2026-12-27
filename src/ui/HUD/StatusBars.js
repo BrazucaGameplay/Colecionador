@@ -41,8 +41,8 @@ export default class StatusBars {
   layout(viewport = null) {
     if (!this.scene) return;
     const { width } = viewport || getCanvasLogicalSize(this.scene.game);
-    this.displayWidth = Math.min(168, Math.max(112, width * 0.46));
-    this.left = 12;
+    this.left = 84;
+    this.displayWidth = Math.min(220, Math.max(112, width - this.left - 18));
     this.hpY = 15;
     this.energyY = 29;
     this.barHeight = 7;

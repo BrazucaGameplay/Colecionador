@@ -327,7 +327,8 @@ export default class HtmlGameUI {
 
   layout() {
     if (!this.root || !this.scene) return;
-    this.portraitButton.style.bottom = 'max(4px, env(safe-area-inset-bottom))';
+    this.portraitButton.style.top = 'max(8px, env(safe-area-inset-top))';
+    this.portraitButton.style.bottom = 'auto';
   }
 
   isUiPointer(x, y) {
@@ -335,26 +336,24 @@ export default class HtmlGameUI {
     if (!this.scene) return false;
     const width = this.scene.scale.width;
     const height = this.scene.scale.height;
-    if (this.combatControls) {
-      const skillSize = Math.max(44, Math.min(52, this.scene.scale.width * 0.12));
-      const autoAttackSize = height <= 620 ? 48 : 56;
-      const gap = height <= 620 ? 4 : 6;
-      const controlsHeight = 5 * skillSize + autoAttackSize + 6 * gap;
-      const top = height - Math.max(12, 12) - controlsHeight;
-      if (x >= width - skillSize - 20 && x <= width - 8 && y >= top - 4 && y <= height - 12) return true;
-    }
-    if (!this.portraitButton || this.portraitButton.hidden || !this.scene) return false;
     const containerRect = this.root?.getBoundingClientRect?.();
-    const portraitRect = this.portraitButton.getBoundingClientRect?.();
-    if (containerRect?.width > 0 && containerRect?.height > 0 && portraitRect?.width > 0 && portraitRect?.height > 0) {
-      const clientX = containerRect.left + x * containerRect.width / width;
-      const clientY = containerRect.top + y * containerRect.height / height;
-      if (clientX >= portraitRect.left && clientX <= portraitRect.right &&
-          clientY >= portraitRect.top && clientY <= portraitRect.bottom) return true;
+    const toClientPoint = () => ({
+      x: containerRect.left + x * containerRect.width / width,
+      y: containerRect.top + y * containerRect.height / height
+    });
+    const point = containerRect?.width > 0 && containerRect?.height > 0 ? toClientPoint() : null;
+    const inside = node => {
+      if (!node || node.hidden || !point) return false;
+      const rect = node.getBoundingClientRect?.();
+      return Boolean(rect?.width > 0 && rect?.height > 0 &&
+        point.x >= rect.left && point.x <= rect.right &&
+        point.y >= rect.top && point.y <= rect.bottom);
+    };
+    if (inside(this.portraitButton) || inside(this.combatControls)) return true;
+    if (!point && this.portraitButton && !this.portraitButton.hidden) {
+      const centerX = 8 + 34;
+      if (Math.abs(x - centerX) <= 36 && y >= 8 && y <= 100) return true;
     }
-    const portraitCenterX = 8 + 36;
-    const centerY = height - Math.max(4, 48 + 4);
-    if (Math.abs(x - portraitCenterX) <= 40 && Math.abs(y - centerY) <= 52) return true;
     return false;
   }
 

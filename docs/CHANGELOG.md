@@ -1,3 +1,10 @@
+## 2.41.296 — reorganizar HUD conforme layout de referência (27/12/2026)
+
+- Movido o retrato de perfil para o topo esquerdo e reposicionadas as barras HP/EN ao lado, sem sobreposição.
+- Reorganizados poções, habilidades e ataque em uma faixa horizontal na região inferior direita, com dimensões adaptadas a telas estreitas.
+- Ajustado o reconhecimento de toque para considerar as áreas reais dos controles HTML; mantida livre a região inferior esquerda.
+- Versão PATCH: 2.41.295 → 2.41.296.
+
 ## 2.41.295 — corrigir bloqueio de toques na HUD (27/12/2026)
 
 - Corrigida referência à largura do viewport no hit-testing da HUD, que lançava `ReferenceError` durante o primeiro toque e interrompia a entrada de todos os gestos.

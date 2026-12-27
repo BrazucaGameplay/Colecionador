@@ -25,8 +25,9 @@ test('hit-testing da HUD não interrompe toques no mundo e reconhece controles n
     const scene = { scale: { width: 960, height: 540 }, scene: { get: () => game } };
     const ui = new HtmlGameUI(scene);
     assert.equal(ui.isUiPointer(480, 270), false, 'o centro do mundo permanece interativo');
-    assert.equal(ui.isUiPointer(920, 500), true, 'a coluna de combate à direita é reconhecida');
-    assert.equal(ui.isUiPointer(44, 500), true, 'o retrato do perfil à esquerda é reconhecido');
+    assert.equal(ui.isUiPointer(920, 500), true, 'a faixa inferior de combate à direita é reconhecida');
+    assert.equal(ui.isUiPointer(44, 45), true, 'o retrato do perfil no topo esquerdo é reconhecido');
+    assert.equal(ui.isUiPointer(44, 500), false, 'a região inferior esquerda fica livre para o personagem e o mundo');
     ui.destroy();
   } finally {
     dom.restore();
