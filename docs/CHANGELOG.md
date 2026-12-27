@@ -1,3 +1,9 @@
+## 2.41.323 — preencher os slots com os ícones de habilidade (27/12/2026)
+
+- Os ícones das três habilidades passam a ocupar 100% da área interna dos slots, removendo o recuo de 3 px e a redução anterior para 76%.
+- Preservados o diâmetro, o contorno, a posição e o espaçamento dos controles; poções e ataque não são afetados.
+- Versão PATCH: 2.41.322 → 2.41.323.
+
 ## 2.41.322 — integrar novos ícones de habilidade e animação da Yuki (27/12/2026)
 
 - Atualizadas as referências dos dez ícones de habilidade enviados, sem alterar o desenho, a dimensão ou o posicionamento dos slots.
