@@ -1,3 +1,10 @@
+## 2.41.321 — padronizar ícones de habilidade sem molduras internas (27/12/2026)
+
+- Slots de habilidade mantêm fundo transparente e passam a usar um único contorno dourado fino.
+- Ícones exibidos a 76% do diâmetro, centralizados sem ampliação forçada; removidos fundos e molduras circulares de quatro artes por meio de derivados SVG transparentes.
+- Poções, ataque, posição dos controles e indicadores automáticos permanecem inalterados.
+- Versão PATCH: 2.41.320 → 2.41.321.
+
 ## 2.41.320 — corrigir escala e centralização das artes de habilidade (27/12/2026)
 
 - Os ícones das habilidades agora são posicionados absolutamente no centro do slot e ampliados em 1,6×, recortando as margens transparentes pelo limite circular.

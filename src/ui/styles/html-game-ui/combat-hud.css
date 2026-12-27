@@ -115,15 +115,20 @@
 }
 
 
+.html-game-ui__skill-column .html-game-ui__skill-button {
+  border-width: 1.5px;
+  background: transparent;
+  box-shadow: 0 1px 3px rgba(0,0,0,.38);
+}
+
 .html-game-ui__skill-column .html-game-ui__skill-icon {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  position: relative;
+  width: 76%;
+  height: 76%;
   object-fit: contain;
   object-position: center;
-  transform: scale(1.6);
-  transform-origin: center;
+  transform: none;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,.72));
 }
 
 .html-game-ui__skill-icon {

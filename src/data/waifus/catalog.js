@@ -259,7 +259,7 @@ export const WAIFU_CATALOG = Object.freeze([
       id: 'sylvaria-orbe-perseguidor',
       name: 'Projétil Perseguidor',
       kind: 'multi-target-projectile',
-      iconAsset: 'assets/effects/waifus/sylvaria/flecha-perseguidora.svg',
+      iconAsset: 'assets/ui/abilities/sylvaria-orbe-perseguidor.svg',
       cooldownMs: 10000,
       cost: Object.freeze({ energy: 25 }),
       targeting: Object.freeze({ type: 'current-target' }),
