@@ -656,7 +656,7 @@ export default class Game extends Phaser.Scene {
 
 
   setQuickPotionSlot(index, itemId) {
-    if (!Number.isInteger(index) || index < 0 || index > 1) return { changed: false, reason: 'invalid-slot' };
+    if (!Number.isInteger(index) || index < 0 || index > 2) return { changed: false, reason: 'invalid-slot' };
     const item = itemId ? getItemDefinition(itemId) : null;
     if (itemId && !isUsableItem(item)) {
       return { changed: false, reason: 'item-not-usable' };

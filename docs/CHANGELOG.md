@@ -1,3 +1,9 @@
+## 2.41.330 — liberar o terceiro espaço de poção (27/12/2026)
+
+- Corrigida a validação de índice do equipamento rápido: os três espaços agora aceitam os índices 0, 1 e 2.
+- Preservados os fluxos existentes de seleção, remoção, uso e persistência.
+- Versão PATCH: 2.41.329 → 2.41.330.
+
 ## 2.41.329 — centralizar os ícones das poções (27/12/2026)
 
 - Recuperado o enquadramento próprio das poções: arte com 64% da área do slot, posicionada exatamente no centro.
