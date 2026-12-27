@@ -1,3 +1,9 @@
+## 2.41.342 — restaurar o layout original das habilidades (27/12/2026)
+
+- Restaurado integralmente o CSS dos controles de combate para a versão existente em 2.41.339, anterior às alterações visuais dos slots.
+- Preservados os ajustes do Perfil, das barras HP/energia, do retrato e do MENU; nenhuma mecânica de habilidade foi alterada.
+- Versão PATCH: 2.41.341 → 2.41.342.
+
 ## 2.41.341 — simplificar os slots de habilidades (27/12/2026)
 
 - Slots de habilidades e poções usam uma única borda circular fina, com interior totalmente transparente.
