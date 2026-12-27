@@ -1,3 +1,10 @@
+## 2.41.311 — reconstruir HUD de combate com grade única (27/12/2026)
+
+- Removidas as camadas antigas e conflitantes de posicionamento dos controles do CSS geral.
+- Criado um único componente CSS Grid ancorado à esquerda, com ataque maior e três habilidades próximas em arco.
+- Mantidas as poções em cápsula vertical independente acima do grupo de combate, com controles automáticos e alvos de toque preservados.
+- Versão PATCH: 2.41.310 → 2.41.311.
+
 ## 2.41.299 — reduzir a experiência dos níveis iniciais para 200 EXP (27/12/2026)\n\n- Requisito fixo de 200 EXP por nível do 1 ao 9, acelerando fortemente a chegada ao nível 10.\n- A partir do nível 10, a curva original de 4% por nível volta a ser aplicada, sem alteração da progressão de longo prazo.\n- Versão PATCH: 2.41.298 → 2.41.299.\n\n## 2.41.298 — acelerar a progressão inicial até o nível 10 (27/12/2026)
 
 - Reduzida gradualmente a experiência necessária nos níveis 1 a 9, começando em 50% do requisito anterior e chegando ao valor normal no nível 10.

@@ -54,6 +54,8 @@ export default class HtmlGameUI {
     this.combatControls = element('div', 'html-game-ui__combat-controls');
     this.combatControls.setAttribute('aria-label', 'Controles de combate');
     this.skillButtons = [];
+    this.combatCluster = element('div', 'html-game-ui__combat-cluster');
+    this.combatCluster.setAttribute('aria-label', 'Ataque e habilidades');
     this.skillColumn = element('div', 'html-game-ui__skill-column');
     for (let index = 0; index < 3; index++) {
       const container = element('div', 'html-game-ui__skill-entry');
@@ -95,7 +97,6 @@ export default class HtmlGameUI {
       this.skillColumn.append(container);
     }
     this.potionSlots = [];
-    this.combatSkillGroup = element('div', 'html-game-ui__combat-skill-group');
     this.potionRow = element('div', 'html-game-ui__potion-row');
     this.potionRow.setAttribute('aria-label', 'Poções rápidas');
     for (let index = 0; index < 2; index += 1) {
@@ -142,9 +143,6 @@ export default class HtmlGameUI {
     this.potionPicker = element('div', 'html-game-ui__potion-picker');
     this.potionPicker.hidden = true;
     this.potionPicker.setAttribute('aria-label', 'Escolher poção');
-    this.combatSkillGroup.append(this.potionRow, this.skillColumn);
-    this.combatControls.append(this.combatSkillGroup, this.potionPicker);
-
     this.autoAttackStatus = element('div', 'html-game-ui__auto-attack');
     this.autoAttackStatus.setAttribute('role', 'img');
     this.autoAttackStatus.setAttribute('aria-label', 'Autoataque pronto');
@@ -153,7 +151,8 @@ export default class HtmlGameUI {
     this.autoAttackGlyph.alt = '';
     this.autoAttackGlyph.draggable = false;
     this.autoAttackStatus.append(this.autoAttackGlyph);
-    this.combatControls.append(this.autoAttackStatus);
+    this.combatCluster.append(this.autoAttackStatus, this.skillColumn);
+    this.combatControls.append(this.potionRow, this.combatCluster, this.potionPicker);
     this.root.append(this.combatControls);
 
     this.handleViewportResize = () => {
@@ -427,7 +426,7 @@ export default class HtmlGameUI {
     this.combatControls = null;
     this.skillButtons = null;
     this.skillColumn = null;
-    this.combatSkillGroup = null;
+    this.combatCluster = null;
     this.potionSlots = null;
     this.potionPicker = null;
     this.potionRow = null;

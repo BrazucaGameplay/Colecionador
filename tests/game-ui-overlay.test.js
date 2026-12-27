@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readHtmlGameUICss } from './helpers/html-game-ui-source.js';
 import HtmlGameUI from '../src/ui/HtmlGameUI.js';
 import TouchInputController from '../src/systems/input/TouchInputController.js';
 import { installFakeDom, findByClass } from './helpers/fake-dom.js';
@@ -24,10 +25,23 @@ test('hit-testing da HUD mantém controles nas áreas reservadas sem bloquear o 
     }) } };
     const scene = { scale: { width: 960, height: 540 }, scene: { get: () => game } };
     const ui = new HtmlGameUI(scene);
+    ui.root.getBoundingClientRect = () => ({ left: 0, top: 0, width: 960, height: 540 });
+    ui.portraitButton.getBoundingClientRect = () => ({ left: 8, top: 8, width: 68, height: 90 });
+    ui.autoAttackStatus.getBoundingClientRect = () => ({ left: 10, top: 442, width: 68, height: 68 });
+    ui.skillButtons[0].container.getBoundingClientRect = () => ({ left: 86, top: 424, width: 48, height: 48 });
+    ui.skillButtons[1].container.getBoundingClientRect = () => ({ left: 142, top: 424, width: 48, height: 48 });
+    ui.skillButtons[2].container.getBoundingClientRect = () => ({ left: 142, top: 480, width: 48, height: 48 });
+    ui.potionSlots[0].container.getBoundingClientRect = () => ({ left: 19, top: 306, width: 44, height: 44 });
+    ui.potionSlots[1].container.getBoundingClientRect = () => ({ left: 19, top: 358, width: 44, height: 44 });
+    assert.equal(ui.autoAttackStatus.parentElement, ui.combatCluster, 'ataque pertence ao grupo de combate');
+    assert.equal(ui.skillColumn.parentElement, ui.combatCluster, 'habilidades pertencem ao mesmo grupo do ataque');
+    assert.equal(ui.potionRow.parentElement, ui.combatControls, 'poções permanecem em grupo independente');
     assert.equal(ui.isUiPointer(480, 270), false, 'o centro do mundo permanece interativo');
-    assert.equal(ui.isUiPointer(920, 500), true, 'a faixa inferior de combate à direita é reconhecida');
+    assert.equal(ui.isUiPointer(44, 470), true, 'o ataque inferior esquerdo é reconhecido');
+    assert.equal(ui.isUiPointer(110, 445), true, 'as habilidades ao lado do ataque são reconhecidas');
+    assert.equal(ui.isUiPointer(44, 325), true, 'os espaços de poção acima do grupo são reconhecidos');
     assert.equal(ui.isUiPointer(44, 45), true, 'o retrato do perfil no topo esquerdo é reconhecido');
-    assert.equal(ui.isUiPointer(44, 500), false, 'a região inferior esquerda fica livre para o personagem e o mundo');
+    assert.equal(ui.isUiPointer(920, 500), false, 'o lado direito permanece livre de controles');
     ui.destroy();
   } finally {
     dom.restore();
@@ -53,9 +67,12 @@ test('retrato HUD é clicável, atualiza fallback e bloqueia apenas sua região'
     ui.portraitImage.dispatch('load');
     assert.equal(ui.portraitFallback.hidden, true);
 
-    assert.equal(ui.isUiPointer(44, 488), true);
-    assert.equal(ui.isUiPointer(480, 488), false);
-    assert.equal(ui.isUiPointer(900, 488), true);
+    ui.root.getBoundingClientRect = () => ({ left: 0, top: 0, width: 960, height: 540 });
+    ui.portraitButton.getBoundingClientRect = () => ({ left: 8, top: 8, width: 68, height: 90 });
+    ui.autoAttackStatus.getBoundingClientRect = () => ({ left: 10, top: 442, width: 68, height: 68 });
+    assert.equal(ui.isUiPointer(44, 488), true, 'a área de ataque inferior esquerda é bloqueada para o mundo');
+    assert.equal(ui.isUiPointer(480, 488), false, 'o centro inferior permanece livre');
+    assert.equal(ui.isUiPointer(900, 488), false, 'o lado direito permanece livre');
     ui.portraitButton.click();
     assert.equal(opened, 1);
     ui.destroy();
@@ -450,6 +467,20 @@ test('refresh periódico preserva a seleção de waifu e não duplica a classe C
       'a seleção deve preservar a grade e seus listeners quando os dados não mudam');
     assert.equal(host.className.split('html-game-ui__waifu-selection').length - 1, 1,
       'a classe CSS deve existir apenas uma vez');
+    ui.destroy();
+  } finally { dom.restore(); }
+});
+
+test('HUD mantém ataque e habilidades no mesmo grupo Grid, com poções separadas', () => {
+  const dom = installFakeDom();
+  try {
+    const ui = new HtmlGameUI({ scale: { width: 960, height: 540 }, scene: { get: () => null } });
+    const css = readHtmlGameUICss();
+    assert.equal(ui.autoAttackStatus.parentElement, ui.combatCluster);
+    assert.equal(ui.skillColumn.parentElement, ui.combatCluster);
+    assert.equal(ui.potionRow.parentElement, ui.combatControls);
+    assert.match(css, /grid-template-areas:\s*"attack skill-one skill-two"\s*"attack \. skill-three"/);
+    assert.equal((css.match(/\.html-game-ui__combat-controls\s*\{/g) || []).length, 1);
     ui.destroy();
   } finally { dom.restore(); }
 });

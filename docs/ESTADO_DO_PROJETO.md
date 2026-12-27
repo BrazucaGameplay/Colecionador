@@ -1,6 +1,6 @@
 # Harem Paradise — estado atual do projeto
 
-**Atualizado em:** 26/12/2026  
+**Atualizado em:** 27/12/2026  
 **Repositório:** `BrazucaGameplay/Colecionador`  
 **Branch:** `main`
 
@@ -30,6 +30,8 @@ O catálogo registra sete ilhas disponíveis: Base, Floresta dos Novatos, Cordil
 Uma ilha jogável é montada por vez. `IslandLoader` carrega e libera assets específicos; `WorldBootstrap` prepara terreno, máscara caminhável, objetos e colisões. `WorldNavigation` fornece a validação de movimento e rotas. O fundo de nuvens é aplicado no CSS atrás do canvas Phaser; a antiga textura visual do oceano não é carregada nem renderizada.
 
 ## Interface
+
+A HUD de combate HTML usa um único componente CSS Grid ancorado no canto inferior esquerdo: ataque e três habilidades formam um grupo compacto; os dois espaços de poção permanecem em uma cápsula vertical independente acima dele. O posicionamento respeita as áreas seguras do dispositivo e não usa coordenadas absolutas individuais por botão.
 
 O menu principal oferece acesso à Loja e ao Vestiário. Contas novas começam com Novato liberado e equipado; Skin Flamejante (`skin_01`), Skin Slime (`skin_2`) e Lobo Invernal são vendidas por 10 Gold cada. As duas cartas finais estão associadas aos atlas já integrados e aparecem no Vestiário para contas que as possuem. O Vestiário é o inventário de todas as cartas de skin possuídas, com seleção persistida em `selectedSkinId`; a propriedade única é protegida no servidor em `skinCards`. Os atlas são carregados sob demanda. Waifus não concedem nem controlam skins.
 
