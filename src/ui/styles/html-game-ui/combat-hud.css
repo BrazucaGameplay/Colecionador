@@ -1,12 +1,10 @@
-/* HUD de combate — composição única para toque mobile.
-   Ataque principal na base esquerda; três habilidades em meia-lua à direita;
-   poções individuais, iguais aos slots de habilidade, em coluna acima. */
+/* HUD de combate — coluna única à esquerda, com espaçamento uniforme. */
 .html-game-ui__combat-controls {
   --hud-left: max(10px, env(safe-area-inset-left, 0px));
   --hud-bottom: max(12px, env(safe-area-inset-bottom, 0px));
   --hud-attack-size: 46px;
   --hud-slot-size: 46px;
-  --hud-gap: 8px;
+  --hud-gap: 10px;
   position: absolute;
   inset: 0;
   width: 100%;
@@ -30,29 +28,31 @@
   touch-action: none;
   cursor: grab;
 }
+/* Todos os sete controles compartilham o mesmo eixo X.
+   Cada passo vertical soma o tamanho do slot e o intervalo de 10 px. */
 .html-game-ui__skill-column > .html-game-ui__skill-entry:nth-child(1) {
-  left: calc(var(--hud-left) + 4px);
-  bottom: calc(var(--hud-bottom) + var(--hud-attack-size) + var(--hud-gap));
+  left: var(--hud-left);
+  bottom: calc(var(--hud-bottom) + var(--hud-attack-size) + 3 * (var(--hud-slot-size) + var(--hud-gap)));
 }
 .html-game-ui__skill-column > .html-game-ui__skill-entry:nth-child(2) {
-  left: calc(var(--hud-left) + var(--hud-slot-size) + 18px);
-  bottom: calc(var(--hud-bottom) + var(--hud-attack-size) + 18px);
+  left: var(--hud-left);
+  bottom: calc(var(--hud-bottom) + var(--hud-attack-size) + 2 * (var(--hud-slot-size) + var(--hud-gap)));
 }
 .html-game-ui__skill-column > .html-game-ui__skill-entry:nth-child(3) {
-  left: calc(var(--hud-left) + var(--hud-slot-size) + 56px);
-  bottom: calc(var(--hud-bottom) + 8px);
+  left: var(--hud-left);
+  bottom: calc(var(--hud-bottom) + var(--hud-attack-size) + var(--hud-slot-size) + var(--hud-gap));
 }
 .html-game-ui__potion-row > .html-game-ui__skill-entry:nth-child(1) {
   left: var(--hud-left);
-  bottom: calc(var(--hud-bottom) + var(--hud-attack-size) + 3 * var(--hud-slot-size) + 3 * var(--hud-gap) + 12px);
+  bottom: calc(var(--hud-bottom) + var(--hud-attack-size) + 6 * (var(--hud-slot-size) + var(--hud-gap)));
 }
 .html-game-ui__potion-row > .html-game-ui__skill-entry:nth-child(2) {
   left: var(--hud-left);
-  bottom: calc(var(--hud-bottom) + var(--hud-attack-size) + 2 * var(--hud-slot-size) + 2 * var(--hud-gap) + 12px);
+  bottom: calc(var(--hud-bottom) + var(--hud-attack-size) + 5 * (var(--hud-slot-size) + var(--hud-gap)));
 }
 .html-game-ui__potion-row > .html-game-ui__skill-entry:nth-child(3) {
   left: var(--hud-left);
-  bottom: calc(var(--hud-bottom) + var(--hud-attack-size) + var(--hud-slot-size) + var(--hud-gap) + 12px);
+  bottom: calc(var(--hud-bottom) + var(--hud-attack-size) + 4 * (var(--hud-slot-size) + var(--hud-gap)));
 }
 .html-game-ui__skill-entry.html-game-ui__hud-control--dragging {
   z-index: 10;

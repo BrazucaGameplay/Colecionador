@@ -1,3 +1,10 @@
+## 2.41.315 — alinhar os controles da HUD em coluna (27/12/2026)
+
+- Ataque, três habilidades e três poções passam a ocupar uma única coluna vertical à esquerda, seguindo a referência visual aprovada.
+- Aplicado espaçamento uniforme de 10 px entre as bordas dos slots, mantendo o tamanho de 46 px e a margem segura da tela.
+- Preservados o arraste individual e o salvamento automático das posições.
+- Versão PATCH: 2.41.314 → 2.41.315.
+
 ## 2.41.314 — uniformizar ataque e expandir HUD para três poções (27/12/2026)
 
 - Botão de ataque convertido para o mesmo componente circular e tamanho dos slots de habilidade, com a mesma mecânica de toque longo, arraste e salvamento.
