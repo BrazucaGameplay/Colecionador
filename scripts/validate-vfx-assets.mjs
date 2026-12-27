@@ -71,6 +71,20 @@ if (dianaSheetInfo.width !== 768 || dianaSheetInfo.height !== 768 || !dianaSheet
   throw new Error('Spritesheet da Diana deve ser WebP 768 × 768 com canal alfa: ' + dianaSheetPath);
 }
 console.log('Spritesheet do Golpe Esmagador válido (WebP 768 × 768, 16 quadros de 192 × 192 e canal alfa).');
+const yukiSheetPath = 'public/assets/effects/waifus/yuki/yuki_mordida_congelante_spritesheet_8f_512.png';
+const yukiSheet = await readFile(yukiSheetPath);
+if (yukiSheet.length < 33 || !yukiSheet.subarray(0, 8).equals(signature)) {
+  throw new Error('Spritesheet da Yuki precisa ser um PNG válido: ' + yukiSheetPath);
+}
+const yukiWidth = yukiSheet.readUInt32BE(16);
+const yukiHeight = yukiSheet.readUInt32BE(20);
+const yukiBitDepth = yukiSheet[24];
+const yukiColorType = yukiSheet[25];
+if (yukiWidth !== 512 || yukiHeight !== 256 || yukiBitDepth !== 8 || yukiColorType !== 6) {
+  throw new Error('Spritesheet da Yuki deve ser PNG RGBA 512 × 256, com oito quadros de 128 × 128: ' + yukiSheetPath);
+}
+console.log('Spritesheet da Mordida Congelante válida (PNG RGBA 512 × 256, oito quadros de 128 × 128 e canal alfa).');
+
 
 const sylvariaArrowPath = 'public/assets/effects/waifus/sylvaria/flecha-perseguidora.svg';
 const sylvariaArrow = await readFile(sylvariaArrowPath, 'utf8');

@@ -17,7 +17,7 @@ export const WAIFU_CATALOG = Object.freeze([
       id: 'hecathria-decreto-da-ruina',
       name: 'Decreto da Ruína',
       kind: 'area-damage-over-time',
-      iconAsset: 'assets/ui/abilities/hecathria-decree-of-ruin.svg',
+      iconAsset: 'assets/ui/abilities/hecathria_decreto_da_ruina_128.png',
       radius: 450,
       damagePerTick: 45,
       tickIntervalMs: 1000,
@@ -62,7 +62,7 @@ export const WAIFU_CATALOG = Object.freeze([
     activeAbility: createActiveAbility({
       id: 'orca-regeneracao-orca',
       name: 'Regeneração Orca',
-      iconAsset: 'assets/ui/abilities/ogra-regeneration.svg',
+      iconAsset: 'assets/ui/abilities/orca_regeneracao_orca_128.png',
       kind: 'heal-over-time',
       cooldownMs: 15000,
       cost: Object.freeze({ energy: 0 }),
@@ -85,7 +85,7 @@ export const WAIFU_CATALOG = Object.freeze([
       id: 'azrathia-seismic-rupture',
       name: 'Ruptura Sísmica',
       kind: 'area-stun',
-      iconAsset: 'assets/ui/abilities/azrathia-seismic-impact.webp',
+      iconAsset: 'assets/ui/abilities/azrathia_ruptura_sismica_128(3).png',
       cooldownMs: 12000,
       cost: Object.freeze({ energy: 25 }),
       targeting: Object.freeze({ type: 'current-target' }),
@@ -107,7 +107,7 @@ export const WAIFU_CATALOG = Object.freeze([
     displaySpeciesName: 'Slime',
     rarity: 'Comum',
     cardAsset: 'assets/cards/waifus/card_slime.webp',
-    activeAbility: createActiveAbility({ id: 'blue-slime-projectile', name: 'Gosma Azul', kind: 'projectile', iconAsset: 'assets/ui/abilities/blue-slime-skill-final.png', cooldownMs: 10000, cost: Object.freeze({ energy: 10 }), targeting: Object.freeze({ type: 'current-target' }), effects: Object.freeze([Object.freeze({ type: 'projectile', speed: 520, onHit: Object.freeze([Object.freeze({ type: 'damage', target: 'target', value: 300, multiplier: Object.freeze({ stat: 'skillPower' }) })]) })]) }),
+    activeAbility: createActiveAbility({ id: 'blue-slime-projectile', name: 'Gosma Azul', kind: 'projectile', iconAsset: 'assets/ui/abilities/slime_gosma_azul_128.png', cooldownMs: 10000, cost: Object.freeze({ energy: 10 }), targeting: Object.freeze({ type: 'current-target' }), effects: Object.freeze([Object.freeze({ type: 'projectile', speed: 520, onHit: Object.freeze([Object.freeze({ type: 'damage', target: 'target', value: 300, multiplier: Object.freeze({ stat: 'skillPower' }) })]) })]) }),
     passiveAbilities: Object.freeze([
       Object.freeze({ id: 'slime-vitality', name: 'Vitalidade Gelatinosa', effect: Object.freeze({ stat: 'maxHealth', mode: 'flat', value: 250 }) }),
       Object.freeze({ id: 'slime-natural-defense', name: 'Defesa Natural', effect: Object.freeze({ stat: 'defense', mode: 'flat', value: 5 }) })
@@ -118,7 +118,7 @@ export const WAIFU_CATALOG = Object.freeze([
     cardAsset: 'assets/cards/waifus/globina.webp',
     activeAbility: createActiveAbility({
       id: 'globina-adaga-envenenada', name: 'Adaga Envenenada',
-      kind: 'projectile', iconAsset: 'assets/ui/abilities/globina-poison-dagger.svg',
+      kind: 'projectile', iconAsset: 'assets/ui/abilities/globina_adaga_envenenada_128.png',
       cooldownMs: 12000,
       cost: Object.freeze({ energy: 12 }),
       targeting: Object.freeze({ type: 'current-target' }),
@@ -135,7 +135,7 @@ export const WAIFU_CATALOG = Object.freeze([
     cardAsset: 'assets/cards/waifus/globina_xama_630x945_sem_nome.webp',
     activeAbility: createActiveAbility({
       id: 'globina-xama-onda-xamanica', name: 'Onda Xamânica',
-      kind: 'basic-attack-enhancement', iconAsset: 'assets/ui/abilities/globina-xama-onda-xamanica.svg', cooldownMs: 10000,
+      kind: 'basic-attack-enhancement', iconAsset: 'assets/ui/abilities/globina_xama_buff_alcance_128.png', cooldownMs: 10000,
       cost: Object.freeze({ energy: 0 }),
       targeting: Object.freeze({ type: 'self' }),
       basicAttackModifier: Object.freeze({
@@ -165,8 +165,19 @@ export const WAIFU_CATALOG = Object.freeze([
       name: 'Mordida Congelante',
       kind: 'single-target-control',
       cooldownMs: 10000,
+      iconAsset: 'assets/ui/abilities/yuki_mordida_congelante_128.png',
       cost: Object.freeze({ energy: 12 }),
       targeting: Object.freeze({ type: 'current-target' }),
+      vfx: Object.freeze({
+        animationKey: 'yuki-bite-freeze',
+        frameKey: 'yuki-bite-freeze-sheet',
+        frameIndex: 0,
+        width: 180,
+        height: 180,
+        originX: 0.5,
+        originY: 0.5,
+        followTarget: true
+      }),
       effects: Object.freeze([
         Object.freeze({ type: 'damage', target: 'target', value: 260, multiplier: Object.freeze({ stat: 'skillPower' }) }),
         Object.freeze({ type: 'apply-status', target: 'target', status: 'yuki-frost-slow', descriptionLabel: 'Lentidão', durationMs: 2000, control: true, metadata: Object.freeze({ speedMultiplier: 0.75 }) })
@@ -190,7 +201,7 @@ export const WAIFU_CATALOG = Object.freeze([
       name: 'Golpe Esmagador',
       kind: 'single-target-damage',
       cooldownMs: 10000,
-      iconAsset: 'assets/ui/abilities/diana-golpe-esmagador.webp',
+      iconAsset: 'assets/ui/abilities/diana_golpe_esmagador_128.png',
       vfx: Object.freeze({
         animationKey: 'diana-crushing-blow-impact',
         frameKey: 'diana-golpe-esmagador-sheet',
@@ -224,7 +235,7 @@ export const WAIFU_CATALOG = Object.freeze([
     activeAbility: createActiveAbility({
       id: 'thea-pilar-de-gelo', name: 'Pilar de Gelo',
       kind: 'single-target-damage', cooldownMs: 12000,
-      iconAsset: 'assets/ui/abilities/thea-ice-pillar.svg',
+      iconAsset: 'assets/ui/abilities/thea_pilar_de_gelo_128.png',
       cost: Object.freeze({ energy: 18 }),
       targeting: Object.freeze({ type: 'current-target' }),
       vfx: Object.freeze({ animationKey: 'thea-ice-pillar', frameKey: 'thea-ice-pillar-003', width: 330, height: 390, originX: 0.5, originY: 1 }),
@@ -259,7 +270,7 @@ export const WAIFU_CATALOG = Object.freeze([
       id: 'sylvaria-orbe-perseguidor',
       name: 'Projétil Perseguidor',
       kind: 'multi-target-projectile',
-      iconAsset: 'assets/ui/abilities/sylvaria-orbe-perseguidor.svg',
+      iconAsset: 'assets/ui/abilities/sylvaria_projetil_perseguidor_128.png',
       cooldownMs: 10000,
       cost: Object.freeze({ energy: 25 }),
       targeting: Object.freeze({ type: 'current-target' }),

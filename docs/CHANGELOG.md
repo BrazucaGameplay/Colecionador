@@ -1,3 +1,10 @@
+## 2.41.322 — integrar novos ícones de habilidade e animação da Yuki (27/12/2026)
+
+- Atualizadas as referências dos dez ícones de habilidade enviados, sem alterar o desenho, a dimensão ou o posicionamento dos slots.
+- Integrada a spritesheet transparente de oito quadros da Mordida Congelante da Yuki ao carregamento e ao registro de animações; o efeito acompanha o alvo.
+- Incluída validação do PNG da animação (512 × 256, RGBA, oito quadros de 128 × 128).
+- Versão PATCH: 2.41.321 → 2.41.322.
+
 ## 2.41.321 — padronizar ícones de habilidade sem molduras internas (27/12/2026)
 
 - Slots de habilidade mantêm fundo transparente e passam a usar um único contorno dourado fino.

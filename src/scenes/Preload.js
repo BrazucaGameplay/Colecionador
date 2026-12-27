@@ -77,6 +77,11 @@ export default class Preload extends Phaser.Scene{
     import.meta.env.BASE_URL+'assets/effects/waifus/diana/golpe-esmagador/spritesheet.webp?v=2.39.57',
     { frameWidth: 192, frameHeight: 192, endFrame: 15 }
    );
+   this.load.spritesheet(
+    'yuki-bite-freeze-sheet',
+    import.meta.env.BASE_URL+'assets/effects/waifus/yuki/yuki_mordida_congelante_spritesheet_8f_512.png',
+    { frameWidth: 128, frameHeight: 128, endFrame: 7 }
+   );
    this.load.start();
   });
   this.load.off('progress');
