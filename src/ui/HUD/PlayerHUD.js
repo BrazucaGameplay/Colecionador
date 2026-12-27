@@ -6,8 +6,8 @@ export default class PlayerHUD {
   constructor(scene, { onMenu = () => {} } = {}) {
     this.scene = scene;
     this.menuButton = new MenuButton(scene, {
-      x: 78, y: 30, width: 132, height: 33, label: 'MENU',
-      onClick: onMenu, depth: 3000, texture: 'ui-button-menu'
+      x: 0, y: 0, width: 76, height: 34, label: 'MENU',
+      onClick: onMenu, depth: 3000, shape: 'pill'
     });
     this.statusBars = new StatusBars(scene);
     this.layout();
@@ -20,8 +20,7 @@ export default class PlayerHUD {
   layout(viewport = null) {
     if (!this.scene) return;
     const size = viewport || getCanvasLogicalSize(this.scene.game);
-    const menuX = Math.max(78, Math.min(88, size.width * 0.14));
-    this.menuButton?.setPosition(size.width - menuX, 34);
+    this.menuButton?.setPosition(size.width - 48, 28);
     this.statusBars?.layout(size);
   }
 
