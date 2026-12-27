@@ -8,7 +8,7 @@
 
 **Nome do jogo:** Harem Paradise.
 
-RPG 2D de ação com estética anime. O runtime usa Phaser 4, JavaScript ES modules e Vite. GitHub Pages/PWA permanece como publicação de desenvolvimento e teste, atualizada pela `main`. Cloudflare Pages é a publicação oficial para jogadores no domínio `haremparadise.com.br`, com deploy automático pelo workflow da `main`; o projeto `harem-paradise` também disponibiliza `harem-paradise.pages.dev`. O domínio raiz está associado ao projeto e usa CNAME proxied na zona Cloudflare. Worker + D1 continua sendo o serviço de conta e salvamento de progresso, independente do host do jogo. Capacitor está configurado para Android.
+RPG 2D de ação com estética anime. O runtime usa Phaser 4, JavaScript ES modules e Vite. GitHub Pages/PWA permanece como publicação de desenvolvimento e teste, atualizada pela `main`. Cloudflare Pages é a publicação oficial para jogadores no domínio `haremparadise.com.br`, atualizada somente por acionamento manual do workflow após o autor escolher publicar um conjunto acumulado de alterações; o projeto `harem-paradise` também disponibiliza `harem-paradise.pages.dev`. O domínio raiz está associado ao projeto e usa CNAME proxied na zona Cloudflare. Worker + D1 continua sendo o serviço de conta e salvamento de progresso, independente do host do jogo. Capacitor está configurado para Android.
 
 ## Estrutura principal
 
@@ -52,9 +52,9 @@ A infraestrutura Durable Object SQLite `GameSession`, tickets e WebSocket da ver
 ## Verificações e publicação
 
 - Há 68 arquivos de teste, incluindo testes unitários, integração e E2E.
-- O workflow executa instalação, auditoria de dependências, build e validações de assets; publica no GitHub Pages e, em build separado com base `/`, na Cloudflare Pages.
-- O deploy Cloudflare usa o segredo `CLOUDFLARE_API_TOKEN` já utilizado pelo workflow do Worker e publica o projeto `harem-paradise` na branch `main`.
-- A verificação automática da Cloudflare confere a versão na URL exclusiva retornada pelo deploy; o domínio personalizado `haremparadise.com.br` está associado ao projeto e seu status é acompanhado pela Cloudflare.
+- Em cada push na `main`, o workflow executa instalação, auditoria, build e validações de assets e publica somente no GitHub Pages. A Cloudflare Pages não é atualizada automaticamente.
+- A publicação Cloudflare é acionada manualmente em Actions → Deploy → Run workflow, selecionando a branch `main`; ela gera um build novo do HEAD atual e publica o projeto `harem-paradise` com `CLOUDFLARE_API_TOKEN`. Assim, acumula as alterações feitas desde a última publicação Cloudflare.
+- A verificação automática da Cloudflare confere a versão na URL exclusiva retornada pelo deploy manual; o domínio personalizado `haremparadise.com.br` está associado ao projeto.
 - As etapas de testes unitários e E2E no workflow estão desativadas; não considerar a suíte automaticamente executada.
 - A validação visual e funcional em dispositivo Android real continua sendo uma conferência separada da publicação web.
 

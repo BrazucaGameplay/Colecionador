@@ -12,12 +12,12 @@ permissions:
   id-token: write
 
 concurrency:
-  group: ${{ github.event_name == 'pull_request' && format('validate-pr-{0}', github.event.pull_request.number) || github.event_name == 'workflow_dispatch' && format('manual-validation-{0}', github.ref) || 'github-pages-deploy' }}
+  group: ${{ github.event_name == 'pull_request' && format('validate-pr-{0}', github.event.pull_request.number) || github.event_name == 'workflow_dispatch' && format('manual-cloudflare-deploy-{0}', github.ref) || 'github-pages-deploy' }}
   cancel-in-progress: false
 
 jobs:
   validate:
-    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -234,8 +234,7 @@ jobs:
           exit 1
 
   deploy-cloudflare:
-    needs: build
-    if: github.event_name == 'push' && github.actor != 'github-actions[bot]'
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:

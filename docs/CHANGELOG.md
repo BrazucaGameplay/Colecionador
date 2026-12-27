@@ -1,3 +1,10 @@
+## 2.41.289 — separar publicação GitHub e Cloudflare (27/12/2026)
+
+- Cada atualização da `main` continua publicando automaticamente no GitHub Pages.
+- A Cloudflare Pages passa a publicar somente quando o autor aciona manualmente `Actions → Deploy → Run workflow` na branch `main`, sempre usando o código mais recente.
+- Isso permite acumular alterações no GitHub Pages e enviar o conjunto completo à publicação oficial quando desejado.
+- Versão PATCH: 2.41.288 → 2.41.289.
+
 ## 2.41.288 — corrigir conferência do deploy Cloudflare (27/12/2026)
 
 - A publicação Cloudflare passou a validar a URL exclusiva retornada pelo Wrangler, em vez do hostname genérico que ainda pode responder com erro durante a propagação.
