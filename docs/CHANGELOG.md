@@ -1,3 +1,9 @@
+## 2.41.292 — incluir Tharion na Resistência Glacial de Thea (27/12/2026)
+
+- Incluído o Boss Tharion (`northern-gothic-war-chieftain`) entre as criaturas afetadas pela redução fixa de 30 pontos da passiva Resistência Glacial.
+- Mantidos o dano mínimo recebido em 1 e as três espécies anteriormente cobertas.
+- Versão PATCH: 2.41.291 → 2.41.292.
+
 ## 2.41.291 — aumentar a Resistência Glacial de Thea (27/12/2026)
 
 - Aumentado de 10 para 30 o dano plano reduzido pela passiva Resistência Glacial contra Lobo Invernal, Golem de Gelo e Gigante de Gelo Ancião.
