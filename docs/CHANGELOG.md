@@ -1,3 +1,9 @@
+## 2.41.329 — centralizar os ícones das poções (27/12/2026)
+
+- Recuperado o enquadramento próprio das poções: arte com 64% da área do slot, posicionada exatamente no centro.
+- Preservados tamanho, posição, moldura, arraste, indicador A e comportamento dos slots.
+- Versão PATCH: 2.41.328 → 2.41.329.
+
 ## 2.41.328 — recuperar o indicador A compacto (27/12/2026)
 
 - Restaurado o medalhão visual de 19 × 19 px e o posicionamento histórico no canto superior direito de cada slot.
