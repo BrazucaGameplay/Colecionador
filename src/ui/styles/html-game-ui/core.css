@@ -742,3 +742,92 @@
   }
   .html-game-ui__panel { max-height: 100%; }
 }
+
+
+/* HUD de ação: ataque básico no canto, habilidades em leque e poções em coluna. */
+.html-game-ui__combat-controls {
+  width: 190px;
+  height: 190px;
+  max-width: none;
+  display: block;
+  right: max(10px, env(safe-area-inset-right));
+  bottom: max(10px, env(safe-area-inset-bottom));
+}
+.html-game-ui__combat-skill-group {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.html-game-ui__skill-column {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.html-game-ui__skill-column .html-game-ui__skill-entry {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+}
+.html-game-ui__skill-column .html-game-ui__skill-entry:nth-child(1) {
+  right: 62px;
+  bottom: 64px;
+}
+.html-game-ui__skill-column .html-game-ui__skill-entry:nth-child(2) {
+  right: 116px;
+  bottom: 8px;
+}
+.html-game-ui__skill-column .html-game-ui__skill-entry:nth-child(3) {
+  right: 62px;
+  bottom: 116px;
+}
+.html-game-ui__potion-row {
+  position: absolute;
+  right: 5px;
+  bottom: 64px;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 6px;
+}
+.html-game-ui__potion-row .html-game-ui__skill-entry,
+.html-game-ui__potion-row .html-game-ui__skill-button {
+  width: 44px;
+  height: 44px;
+}
+.html-game-ui__auto-attack {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 58px;
+  height: 58px;
+  pointer-events: none;
+}
+.html-game-ui__potion-picker {
+  right: 58px;
+  bottom: 58px;
+  max-height: min(55vh, 320px);
+  overflow-y: auto;
+}
+@media (max-height: 620px) {
+  .html-game-ui__combat-controls {
+    width: 168px;
+    height: 168px;
+    right: max(8px, env(safe-area-inset-right));
+    bottom: max(8px, env(safe-area-inset-bottom));
+  }
+  .html-game-ui__skill-column .html-game-ui__skill-entry,
+  .html-game-ui__skill-column .html-game-ui__skill-button {
+    width: 42px;
+    height: 42px;
+  }
+  .html-game-ui__skill-column .html-game-ui__skill-entry:nth-child(1) { right: 54px; bottom: 58px; }
+  .html-game-ui__skill-column .html-game-ui__skill-entry:nth-child(2) { right: 104px; bottom: 7px; }
+  .html-game-ui__skill-column .html-game-ui__skill-entry:nth-child(3) { right: 54px; bottom: 106px; }
+  .html-game-ui__potion-row { right: 4px; bottom: 60px; gap: 4px; }
+  .html-game-ui__potion-row .html-game-ui__skill-entry,
+  .html-game-ui__potion-row .html-game-ui__skill-button { width: 40px; height: 40px; }
+  .html-game-ui__auto-attack { width: 50px; height: 50px; }
+}
+@media (max-width: 390px) {
+  .html-game-ui__combat-controls { width: 174px; height: 174px; }
+}
