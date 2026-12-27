@@ -129,7 +129,10 @@ export default class HtmlGameUI {
       button.addEventListener('click', event => {
         event.preventDefault();
         event.stopPropagation();
-        if (!entry.itemId) return;
+        if (!entry.itemId) {
+          this.openPotionPicker(index);
+          return;
+        }
         const result = this.gameScene?.useItem?.(entry.itemId);
         if (result?.changed) this.refreshCombatControls();
       });
@@ -349,7 +352,13 @@ export default class HtmlGameUI {
         point.x >= rect.left && point.x <= rect.right &&
         point.y >= rect.top && point.y <= rect.bottom);
     };
-    if (inside(this.portraitButton) || inside(this.combatControls)) return true;
+    const combatTargets = [
+      this.autoAttackStatus,
+      this.potionPicker,
+      ...this.skillButtons.flatMap(entry => [entry.container, entry.button, entry.autoToggle]),
+      ...this.potionSlots.flatMap(entry => [entry.container, entry.button, entry.autoToggle])
+    ];
+    if (inside(this.portraitButton) || combatTargets.some(inside)) return true;
     if (!point && this.portraitButton && !this.portraitButton.hidden) {
       const centerX = 8 + 34;
       if (Math.abs(x - centerX) <= 36 && y >= 8 && y <= 100) return true;
