@@ -74,7 +74,7 @@ export default class StatusBars {
     this.energyLabel.setPosition(this.left + 8, this.energyY - 1);
     this.hpValue.setPosition(this.valueX, this.hpY - 1);
     this.energyValueText.setPosition(this.valueX, this.energyY - 1);
-    this.setValues(this.healthValue, this.maxHealthValue, this.energyValue, this.maxEnergyValue);
+    this.setValues(this.healthValue, this.maxHealthValue, this.energyCurrent, this.maxEnergyValue);
   }
 
   setValues(health, maxHealth, energy, maxEnergy) {
