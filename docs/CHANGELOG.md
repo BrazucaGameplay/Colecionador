@@ -1,3 +1,9 @@
+## 2.41.290 — reduzir a escala do Lobo Invernal (27/12/2026)
+
+- Reduzida em 15% a escala visual do Lobo Invernal nas quatro animações: parado, corrida, combate e morte.
+- Preservados os atlas originais, pivôs, FPS, deslocamentos e demais skins.
+- Versão PATCH: 2.41.289 → 2.41.290.
+
 ## 2.41.289 — separar publicação GitHub e Cloudflare (27/12/2026)
 
 - Cada atualização da `main` continua publicando automaticamente no GitHub Pages.

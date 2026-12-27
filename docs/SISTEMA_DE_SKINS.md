@@ -10,7 +10,7 @@ A Skin 02 usa os quatro atlas exportados pelo Grab3D Sprite Sheet Generator. Cad
 - Combate: 8 FPS.
 - Morte: 8 FPS.
 
-Os metadados mantêm um pivô único por atlas. Não há escala, pivô ou normalização calculados por quadro, compensação de escala de ação ou exceções visuais no runtime. **A calibração de escala por estado pertence exclusivamente à Skin 02**: Parado, Corrida e Morte usam 50% da escala-base; Combate usa 75%. A Skin 01 preserva 100% da escala-base em todos os estados. O renderer seleciona a regra pelo ID da skin e a reaplica nas transições e durante a atualização do sprite.
+Os metadados mantêm um pivô único por atlas. Não há escala, pivô ou normalização calculados por quadro, nem compensação de escala de ação. **A calibração de escala por estado pertence à Skin 02**: Parado, Corrida e Morte usam 50% da escala-base; Combate usa 75%. A Skin 01 preserva 100% da escala-base em todos os estados. O Lobo Invernal usa 85% da escala-base em todas as quatro animações (Parado, Corrida, Combate e Morte). O renderer seleciona a regra pelo ID da skin e a reaplica nas transições e durante a atualização do sprite.
 
 ## Arquitetura
 
@@ -74,7 +74,7 @@ A skin só pode ser selecionada quando a carta pertence à coleção independent
 - **Novato:** skin inicial pronta e selecionável; usa quatro estados, com carta e retrato WebP em `public/assets/cards/skin/`.
 - **Skin 01 — Skin Flamejante:** pronta e selecionável; mantém os quatro atlas legados, usa a carta `skin-flamejante-690x1035-q90.webp` e é vendida por 10 Gold.
 - **Skin 02 — Skin Slime:** quatro atlas Grab3D integrados ao contrato de runtime; usa a carta `skin-slime-690x1035-q90.webp` e é vendida por 10 Gold. As quatro animações foram validadas e aprovadas pelo usuário em teste físico no Android em 28/11/2026. Correções finalizadas, sem pendência de calibração.
-- **Lobo Invernal:** carta `lobo-512x768.webp` e retrato `lobo-perfil-1200x1575.webp`; quatro atlas direcionais 8 × 8. FPS-base por estado: parado 6, corrida 12, combate 8 e morte 8; a corrida usa o PNG `lobo-corrida-8x8-2048.png`, o pivô 0,8652 e o FPS declarado no JSON. Parado e corrida repetem; combate e morte executam uma vez. O pivô de 0,8379 é usado como fallback apenas quando o atlas não declara pivô; combate e corrida preservam seus pivôs próprios. Venda por 10 Gold. A conferência visual e funcional no Android ainda é necessária.
+- **Lobo Invernal:** carta `lobo-512x768.webp` e retrato `lobo-perfil-1200x1575.webp`; quatro atlas direcionais 8 × 8. Todas as animações usam 85% da escala-base. FPS-base por estado: parado 6, corrida 12, combate 8 e morte 8; a corrida usa o PNG `lobo-corrida-8x8-2048.png`, o pivô 0,8652 e o FPS declarado no JSON. Parado e corrida repetem; combate e morte executam uma vez. O pivô de 0,8379 é usado como fallback apenas quando o atlas não declara pivô; combate e corrida preservam seus pivôs próprios. Venda por 10 Gold. A conferência visual e funcional no Android ainda é necessária.
 - Retratos de perfil da Skin Flamejante e Skin Slime: WebP (`perfilSkin1.webp` em cada pasta), validados por assinatura RIFF/WEBP. Novato usa `novato_perfil.webp` e `novato_carta.webp`, ambos em `public/assets/cards/skin/`. O Vestiário só exibe entradas com `cardAsset` próprio; não reutiliza retratos como cartas.
 
 ## Decisões finais da Skin 02
