@@ -1,6 +1,6 @@
 import { getCanvasLogicalSize } from '../../core/rendering/CanvasResolutionController.js';
 
-/** Barras HP/EN em lâminas facetadas; somente a apresentação é desenhada aqui. */
+/** Painel compacto de recursos, sem molduras ornamentais ou pontas decorativas. */
 export default class StatusBars {
   constructor(scene) {
     this.scene = scene;
@@ -15,103 +15,83 @@ export default class StatusBars {
   }
 
   create() {
-    this.hpTrack = this.scene.add.graphics().setScrollFactor(0).setDepth(3000);
-    this.energyTrack = this.scene.add.graphics().setScrollFactor(0).setDepth(3000);
-    this.hpFill = this.scene.add.graphics().setScrollFactor(0).setDepth(3001);
-    this.energyFill = this.scene.add.graphics().setScrollFactor(0).setDepth(3001);
+    this.panel = this.scene.add.graphics().setScrollFactor(0).setDepth(3000);
+    this.hpTrack = this.scene.add.graphics().setScrollFactor(0).setDepth(3001);
+    this.energyTrack = this.scene.add.graphics().setScrollFactor(0).setDepth(3001);
+    this.hpFill = this.scene.add.graphics().setScrollFactor(0).setDepth(3002);
+    this.energyFill = this.scene.add.graphics().setScrollFactor(0).setDepth(3002);
+
     const labelStyle = {
-      fontFamily: 'Georgia, serif', fontSize: '9px', fontStyle: 'bold',
-      color: '#f4d69a', stroke: '#08111b', strokeThickness: 2,
-      letterSpacing: 1,
-      shadow: { offsetX: 0, offsetY: 1, color: '#000000', blur: 3, fill: true }
+      fontFamily: 'Arial, sans-serif',
+      fontSize: '9px',
+      fontStyle: 'bold',
+      color: '#f3b5b5',
+      stroke: '#08111b',
+      strokeThickness: 2,
+      letterSpacing: 0.6
     };
     const valueStyle = {
-      fontFamily: 'Georgia, serif', fontSize: '9px', fontStyle: 'bold',
-      color: '#fff3d9', stroke: '#08111b', strokeThickness: 2,
-      align: 'right',
-      shadow: { offsetX: 0, offsetY: 1, color: '#000000', blur: 3, fill: true }
+      fontFamily: 'Arial, sans-serif',
+      fontSize: '9px',
+      fontStyle: 'bold',
+      color: '#f5f7fb',
+      stroke: '#08111b',
+      strokeThickness: 2,
+      align: 'right'
     };
-    this.hpLabel = this.scene.add.text(0, 0, 'HP', { ...labelStyle, color: '#ff9b91' })
-      .setScrollFactor(0).setDepth(3002);
-    this.energyLabel = this.scene.add.text(0, 0, 'EN', { ...labelStyle, color: '#8edcff' })
-      .setScrollFactor(0).setDepth(3002);
+    this.hpLabel = this.scene.add.text(0, 0, 'HP', labelStyle)
+      .setScrollFactor(0).setDepth(3003);
+    this.energyLabel = this.scene.add.text(0, 0, 'EN', {
+      ...labelStyle, color: '#a9d9f4'
+    }).setScrollFactor(0).setDepth(3003);
     this.hpValue = this.scene.add.text(0, 0, '', valueStyle)
-      .setOrigin(1, 0).setScrollFactor(0).setDepth(3002);
+      .setOrigin(1, 0).setScrollFactor(0).setDepth(3003);
     this.energyValueText = this.scene.add.text(0, 0, '', valueStyle)
-      .setOrigin(1, 0).setScrollFactor(0).setDepth(3002);
+      .setOrigin(1, 0).setScrollFactor(0).setDepth(3003);
   }
 
-  polygon(graphics, points, color, alpha = 1) {
-    graphics.fillStyle(color, alpha);
-    graphics.fillPoints(points.map(([x, y]) => ({ x, y })), true);
+  drawTrack(graphics, x, y, width, height) {
+    graphics.clear();
+    graphics.fillStyle(0x172433, 0.98);
+    graphics.fillRoundedRect(x, y, width, height, 4);
+    graphics.lineStyle(1, 0x607184, 0.72);
+    graphics.strokeRoundedRect(x, y, width, height, 4);
   }
 
-  drawBar(track, fill, x, y, width, height, ratio, color, highlight) {
-    const outer = [
-      [x + 5, y], [x + width - 10, y],
-      [x + width, y + height / 2],
-      [x + width - 10, y + height],
-      [x + 5, y + height], [x, y + height / 2]
-    ];
-    track.clear();
-    this.polygon(track, outer.map(([px, py]) => [px, py + 2]), 0x02060d, 0.82);
-    this.polygon(track, outer, 0x9c7542, 1);
-    const inner = [
-      [x + 5, y + 2], [x + width - 11, y + 2],
-      [x + width - 3, y + height / 2],
-      [x + width - 11, y + height - 2],
-      [x + 5, y + height - 2], [x + 3, y + height / 2]
-    ];
-    this.polygon(track, inner, 0x101d2a, 1);
-    track.lineStyle(1, 0xf5d99c, 0.86);
-    track.strokePoints(outer.map(([px, py]) => ({ x: px, y: py })), true);
-    track.lineStyle(1, 0x405264, 0.95);
-    track.strokePoints(inner.map(([px, py]) => ({ x: px, y: py })), true);
-    track.lineStyle(1, 0xffffff, 0.14);
-    track.lineBetween(x + 9, y + 3, x + width - 15, y + 3);
-
-    fill.clear();
-    const available = Math.max(0, width - 18);
-    const filled = available * Math.max(0, Math.min(1, ratio));
-    if (filled <= 0) return;
-    const tip = Math.min(7, filled * 0.42);
-    const right = x + 8 + filled;
-    const points = [
-      [x + 5, y + 3], [right - tip, y + 3],
-      [right, y + height / 2],
-      [right - tip, y + height - 3], [x + 5, y + height - 3]
-    ];
-    this.polygon(fill, points, color, 1);
-    fill.fillStyle(highlight, 0.48);
-    fill.fillPoints([
-      { x: x + 7, y: y + 4 },
-      { x: Math.max(x + 7, right - tip - 1), y: y + 4 },
-      { x: right - 2, y: y + height / 2 - 1 },
-      { x: right - tip - 1, y: y + height / 2 + 1 },
-      { x: x + 7, y: y + height / 2 + 1 }
-    ], true);
-    fill.lineStyle(1, 0xffffff, 0.2);
-    fill.lineBetween(x + 8, y + 4, Math.max(x + 8, right - 5), y + 4);
+  drawFill(graphics, x, y, width, height, ratio, color, highlight) {
+    graphics.clear();
+    const filled = Math.max(0, Math.min(width, width * ratio));
+    if (filled < 1) return;
+    graphics.fillStyle(color, 1);
+    graphics.fillRoundedRect(x, y, filled, height, 3);
+    graphics.fillStyle(highlight, 0.32);
+    graphics.fillRoundedRect(x + 1, y + 1, Math.max(0, filled - 2), Math.max(1, height * 0.32), 2);
   }
 
   layout(viewport = null) {
     if (!this.scene) return;
     const { width } = viewport || getCanvasLogicalSize(this.scene.game);
-    this.left = 82;
-    this.top = 12;
-    this.displayWidth = Math.min(236, Math.max(174, width - this.left - 102));
-    this.displayHeight = 58;
-    this.barX = this.left + 25;
-    this.barWidth = Math.max(66, this.displayWidth - 88);
-    this.hpY = this.top + 5;
-    this.energyY = this.top + 33;
-    this.barHeight = 13;
-    this.valueX = this.left + this.displayWidth - 3;
+    this.left = 80;
+    this.top = 10;
+    this.displayWidth = Math.min(236, Math.max(164, width - this.left - 100));
+    this.displayHeight = 60;
+    this.barX = this.left + 8;
+    this.barWidth = this.displayWidth - 16;
+    this.barHeight = 8;
+    this.hpLabel.setPosition(this.barX, this.top + 4);
+    this.energyLabel.setPosition(this.barX, this.top + 32);
+    this.hpValue.setPosition(this.left + this.displayWidth - 8, this.top + 4);
+    this.energyValueText.setPosition(this.left + this.displayWidth - 8, this.top + 32);
 
-    this.hpLabel.setPosition(this.left + 1, this.hpY + 1);
-    this.energyLabel.setPosition(this.left + 1, this.energyY + 1);
-    this.hpValue.setPosition(this.valueX, this.hpY + 1);
-    this.energyValueText.setPosition(this.valueX, this.energyY + 1);
+    this.panel.clear();
+    this.panel.fillStyle(0x071321, 0.78);
+    this.panel.fillRoundedRect(this.left, this.top, this.displayWidth, this.displayHeight, 8);
+    this.panel.lineStyle(1, 0xb89a68, 0.48);
+    this.panel.strokeRoundedRect(this.left, this.top, this.displayWidth, this.displayHeight, 8);
+    this.panel.lineStyle(1, 0xffffff, 0.08);
+    this.panel.lineBetween(this.left + 8, this.top + 1, this.left + this.displayWidth - 8, this.top + 1);
+    this.drawTrack(this.hpTrack, this.barX, this.top + 17, this.barWidth, this.barHeight);
+    this.drawTrack(this.energyTrack, this.barX, this.top + 45, this.barWidth, this.barHeight);
     this.setValues(this.healthValue, this.maxHealthValue, this.energyCurrent, this.maxEnergyValue);
   }
 
@@ -125,12 +105,13 @@ export default class StatusBars {
     this.energyRatio = this.maxEnergyValue > 0
       ? Math.max(0, Math.min(1, this.energyCurrent / this.maxEnergyValue)) : 0;
     if (!this.hpTrack || !Number.isFinite(this.barWidth)) return;
+
     this.hpValue.setText(Math.round(this.healthValue) + '/' + Math.round(this.maxHealthValue));
     this.energyValueText.setText(Math.round(this.energyCurrent) + '/' + Math.round(this.maxEnergyValue));
-    this.drawBar(this.hpTrack, this.hpFill, this.barX, this.hpY, this.barWidth, this.barHeight,
-      this.healthRatio, 0xc92e42, 0xff9a83);
-    this.drawBar(this.energyTrack, this.energyFill, this.barX, this.energyY, this.barWidth, this.barHeight,
-      this.energyRatio, 0x168fd1, 0x9deaff);
+    this.drawFill(this.hpFill, this.barX + 1, this.top + 18, this.barWidth - 2, this.barHeight - 2,
+      this.healthRatio, 0xd83b4c, 0xffa0a8);
+    this.drawFill(this.energyFill, this.barX + 1, this.top + 46, this.barWidth - 2, this.barHeight - 2,
+      this.energyRatio, 0x258bd0, 0xa4e4ff);
   }
 
   containsScreenPoint(x, y) {
@@ -139,6 +120,7 @@ export default class StatusBars {
   }
 
   destroy() {
+    this.panel?.destroy();
     this.hpTrack?.destroy();
     this.energyTrack?.destroy();
     this.hpFill?.destroy();
@@ -147,7 +129,7 @@ export default class StatusBars {
     this.energyLabel?.destroy();
     this.hpValue?.destroy();
     this.energyValueText?.destroy();
-    this.hpTrack = this.energyTrack = this.hpFill = this.energyFill = null;
+    this.panel = this.hpTrack = this.energyTrack = this.hpFill = this.energyFill = null;
     this.hpLabel = this.energyLabel = this.hpValue = this.energyValueText = null;
     this.scene = null;
   }

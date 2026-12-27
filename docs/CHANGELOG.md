@@ -1,3 +1,10 @@
+## 2.41.344 — simplificar o retrato e as barras de status (27/12/2026)
+
+- Removido o formato de brasão e o recorte poligonal do retrato da HUD; aplicada moldura única compacta, preservando a arte inteira.
+- Substituídas as barras facetadas por trilhas retas arredondadas em painel escuro translúcido, com rótulos e valores alinhados.
+- Preservados dados, cálculos, atualização, clique para abrir o Perfil e controles de combate.
+- Versão PATCH: 2.41.343 → 2.41.344.
+
 ## 2.41.343 — redesenhar perfil e barras de status (27/12/2026)
 
 - Substituído o cartão retangular do retrato por um brasão vertical integrado à arte do personagem.
