@@ -11,12 +11,12 @@ const card = (waifuId, instanceId = waifuId) => ({ waifuId, instanceId, name: ge
 test('as oito cartas mantêm os parâmetros atuais das habilidades ativas', () => {
   const expected = {
     hecathria: ['area-damage-over-time', 10000, 30],
-    orca: ['heal-over-time', 15000, 0],
+    orca: ['heal-over-time', 15000, 15],
     azrathia: ['area-stun', 12000, 25],
     'slime-maiden': ['projectile', 10000, 10],
     globina: ['projectile', 12000, 12],
     yuki: ['single-target-control', 10000, 12],
-    diana: ['single-target-damage', 10000, 0],
+    diana: ['single-target-damage', 10000, 10],
     thea: ['single-target-damage', 12000, 18]
   };
 

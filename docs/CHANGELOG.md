@@ -1,3 +1,11 @@
+## 2.41.354 — ajustar custos de energia das habilidades de três waifus (27/12/2026)
+
+- Orca: custo da habilidade ativa atualizado para 15 de Energia.
+- Globina Xamã: custo da habilidade ativa atualizado para 20 de Energia.
+- Diana: custo da habilidade ativa atualizado para 10 de Energia.
+- Atualizadas as expectativas do teste de caracterização das habilidades.
+- Versão PATCH: 2.41.353 → 2.41.354.
+
 ## 2.41.353 — corrigir os ganhos de Energia máxima por atributo (27/12/2026)
 
 - Removido o ganho de Energia máxima da Agilidade.

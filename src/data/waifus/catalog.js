@@ -65,7 +65,7 @@ export const WAIFU_CATALOG = Object.freeze([
       iconAsset: 'assets/ui/abilities/orca_regeneracao_orca_128.png',
       kind: 'heal-over-time',
       cooldownMs: 15000,
-      cost: Object.freeze({ energy: 0 }),
+      cost: Object.freeze({ energy: 15 }),
       targeting: Object.freeze({ type: 'self' }),
       vfx: Object.freeze({ animationKey: 'ogra-healing-vfx', frameKey: 'ogra-healing-vfx-000', size: 96, alpha: 0.86, target: 'self', followTarget: false }),
       effects: Object.freeze([Object.freeze({ type: 'heal-over-time', value: 90, intervalMs: 1000, durationMs: 3000 })])
@@ -136,7 +136,7 @@ export const WAIFU_CATALOG = Object.freeze([
     activeAbility: createActiveAbility({
       id: 'globina-xama-onda-xamanica', name: 'Onda Xamânica',
       kind: 'basic-attack-enhancement', iconAsset: 'assets/ui/abilities/globina_xama_buff_alcance_128.png', cooldownMs: 10000,
-      cost: Object.freeze({ energy: 0 }),
+      cost: Object.freeze({ energy: 20 }),
       targeting: Object.freeze({ type: 'self' }),
       basicAttackModifier: Object.freeze({
         statusId: 'globina-xama-onda-ativa', durationMs: 5000,
@@ -212,7 +212,7 @@ export const WAIFU_CATALOG = Object.freeze([
         originY: 0.5,
         followTarget: true
       }),
-      cost: Object.freeze({ energy: 0 }),
+      cost: Object.freeze({ energy: 10 }),
       targeting: Object.freeze({ type: 'current-target' }),
       effects: Object.freeze([Object.freeze({ type: 'damage', target: 'target', value: 380, multiplier: Object.freeze({ stat: 'skillPower' }) })])
     }),
