@@ -207,7 +207,10 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
 
   for (const asset of config.assets?.structures || []) {
     const absolutePath = await requireAsset(asset, entry.id, 'estrutura');
-    const info = readWebpInfo(await readFile(absolutePath), 'public/' + asset.path);
+    const structureBytes = await readFile(absolutePath);
+    const info = asset.path.toLowerCase().endsWith('.png')
+      ? readPngInfo(structureBytes, 'public/' + asset.path)
+      : readWebpInfo(structureBytes, 'public/' + asset.path);
     if (!info.hasAlpha) throw new Error('Estrutura sem canal alfa em ' + entry.id + ': ' + asset.path);
     if (entry.id === 'island-03' && (info.width !== 256 || info.height !== 256)) throw new Error('Os assets decorativos da Pântano dos Olhos devem medir 256 × 256: ' + asset.path);
   }
