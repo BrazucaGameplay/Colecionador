@@ -26,6 +26,14 @@
       background-image: url("./assets/world/terrain/textura_nuvens_seamless_512.webp");
       background-repeat: repeat; background-size: 512px 512px;
     }
+    #playgama-bottom-banner {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 15000;
+      display: flex; justify-content: center; align-items: center;
+      width: 100%; min-height: 50px; max-height: 90px;
+      padding: 0 0 env(safe-area-inset-bottom);
+      overflow: visible; background: rgba(5, 8, 14, .82);
+    }
+    #playgama-bottom-banner[hidden] { display: none !important; }
     #game canvas { display: block; width: 100% !important; height: 100% !important; background: transparent; touch-action: none; }
     #loading-screen { position: fixed; inset: 0; z-index: 20000; overflow: hidden; display: grid; place-items: center; background: #0b0f1a; color: #fff; font-family: system-ui, sans-serif; }
     #loading-screen .loading-content { position: absolute; inset: 0; }
@@ -56,6 +64,7 @@
     </div>
   </main>
   <div id="game"></div>
+  <div id="playgama-bottom-banner" aria-label="Publicidade" hidden></div>
   <section id="start-screen" class="start-screen" aria-label="Início do jogo">
     <div class="start-screen-panel">
       <h1>HAREM PARADISE</h1>

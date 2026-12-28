@@ -3,7 +3,7 @@ const LOG_PREFIX = "[PlaygamaRewardedReviveAd]";
 let initializationPromise = null;
 let activeRequest = null;
 
-async function initializePlaygama() {
+export async function initializePlaygama() {
   if (initializationPromise) return initializationPromise;
   initializationPromise = (async () => {
     if (!window.pgAds?.init) throw new Error("sdk_unavailable");
