@@ -1,3 +1,10 @@
+## 2.41.358 — alinhar validação do Vigia ao novo intervalo do laser (27/12/2026)
+
+- Corrigida a validação do Vigia do Pântano para aceitar o intervalo aprovado de 1,5 segundo (1.500 ms) do laser.
+- Mantidas as verificações de comportamento estacionário, alcance, velocidade do projétil e tempo máximo de voo.
+- Corrigida a causa que bloqueou o build da versão 2.41.357.
+- Versão PATCH: 2.41.357 → 2.41.358.
+
 ## 2.41.357 — ajustar ataques do Sentinela Caído e do Vigia do Pântano (27/12/2026)
 
 - Sentinela Caído: ataque base aumentado de 150 para 165.

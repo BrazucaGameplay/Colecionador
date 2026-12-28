@@ -97,9 +97,9 @@ async function validateStationaryBossAssets(boss, label) {
   }
   const laserAttack = boss.laserAttack;
   if (boss.assets.run || boss.abilities.length || boss.basicAttack !== null ||
-      laserAttack?.cooldownMs !== 3000 || laserAttack.range !== 1500 ||
+      laserAttack?.cooldownMs !== 1500 || laserAttack.range !== 1500 ||
       laserAttack.projectileSpeed !== 2800 || laserAttack.maxFlightMs !== 1800) {
-    throw new Error(label + ' deve permanecer estacionário e usar somente o laser roxo a cada 3 segundos.');
+    throw new Error(label + ' deve permanecer estacionário e usar somente o laser roxo a cada 1,5 segundo.');
   }
 }
 await validateStationaryBossAssets(VIGIA_DO_PANTANO_BOSS, 'Vigia do Pântano');
