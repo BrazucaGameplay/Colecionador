@@ -1,3 +1,9 @@
+## 2.41.374 — integrar o Vestiário ao visual do Menu (28/12/2026)
+
+- O Vestiário passa a usar a mesma moldura vermelha e dourada do Menu principal, mantendo o botão de fechar.
+- Reorganizadas as skins em cartões compactos com arte 2:3, nome, estado e ações Equipar/Desequipar visualmente integradas ao painel.
+- Preservados catálogo, propriedade das skins, seleção equipada, carregamento dos atlas e persistência.
+
 ## 2.41.373 — redesenhar o Menu principal (28/12/2026)
 
 - Redesenhada somente a janela principal do Menu com acabamento vermelho e dourado, título e botões com ícones.

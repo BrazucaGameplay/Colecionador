@@ -23,7 +23,7 @@ const definitions = {
   },
   wardrobe: {
     label: 'Vestiário',
-    className: 'html-game-ui__panel--fullscreen html-game-ui__panel--wardrobe',
+    className: 'html-game-ui__panel--menu html-game-ui__panel--wardrobe',
     closeable: true
   },
   bestiary: {

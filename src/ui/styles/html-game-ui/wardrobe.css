@@ -1,143 +1,200 @@
-/* Vestiário dentro da moldura compartilhada dos painéis padrão. */
+/* Conteúdo do Vestiário dentro da mesma moldura do Menu principal. */
 .html-game-ui__panel--wardrobe .html-game-ui__panel-content {
-  inset: 14% 11% 14%;
+  inset: 0;
 }
 .html-game-ui__wardrobe {
   position: absolute;
   inset: 0;
-  display: flex;
-  flex-direction: column;
   min-width: 0;
   min-height: 0;
-  box-sizing: border-box;
-  padding: 0;
   color: #fff0d2;
 }
 .html-game-ui__wardrobe-header {
+  position: absolute;
+  top: 4.5%;
+  left: 18%;
+  right: 18%;
+  height: 16%;
   display: flex;
-  flex: 0 0 auto;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  min-height: 52px;
-  padding: 0 46px 7px;
-  border-bottom: 1px solid rgba(235, 194, 111, .42);
+  gap: 4px;
   text-align: center;
 }
 .html-game-ui__wardrobe-title {
   margin: 0;
-  color: #f5d58e;
-  font-family: "Almendra", Georgia, serif;
-  font-size: clamp(16px, 4vw, 22px);
+  color: #ffe4a6;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(19px, 5.8vw, 32px);
   font-weight: 700;
-  letter-spacing: .16em;
-  text-shadow: 0 2px 8px rgba(0,0,0,.8);
+  letter-spacing: .12em;
+  line-height: 1.1;
+  text-shadow: 0 2px 3px #390507, 0 0 10px rgba(255, 209, 112, .45);
 }
 .html-game-ui__wardrobe-current {
+  max-width: 100%;
+  overflow: hidden;
   color: #ffe5ad;
-  font-size: clamp(10px, 2.8vw, 13px);
+  font-size: clamp(9px, 2.5vw, 12px);
   font-weight: 700;
-  letter-spacing: .08em;
+  letter-spacing: .07em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-shadow: 0 1px 3px #390507;
 }
 .html-game-ui__wardrobe-gallery {
-  flex: 1 1 auto;
-  width: 100%;
-  min-height: 0;
+  position: absolute;
+  top: 23%;
+  left: 8%;
+  right: 8%;
+  bottom: 8%;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr));
   grid-auto-rows: max-content;
   align-content: start;
-  justify-items: stretch;
-  gap: 10px 10px;
-  padding: 8px 2px 10px;
+  gap: 10px;
+  min-width: 0;
+  min-height: 0;
+  padding: 4px 3px 12px;
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
   touch-action: pan-y;
   scrollbar-width: thin;
-  scrollbar-color: rgba(255,211,140,.5) transparent;
+  scrollbar-color: rgba(255,211,140,.55) transparent;
 }
 .html-game-ui__wardrobe-card {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: clamp(62px, 28%, 82px) minmax(0, 1fr);
   align-items: center;
-  gap: 7px;
-  padding: 0 0 8px;
-  border-bottom: 1px solid rgba(235, 194, 111, .2);
+  gap: 9px;
+  min-width: 0;
+  min-height: 132px;
+  padding: 8px;
+  border: 1px solid rgba(255, 218, 143, .78);
+  border-radius: 10px;
+  background:
+    linear-gradient(145deg, rgba(153, 31, 29, .96), rgba(75, 7, 12, .98));
+  box-shadow:
+    inset 0 1px 3px rgba(255, 238, 195, .22),
+    inset 0 -5px 10px rgba(24, 0, 0, .35),
+    0 3px 0 #55200d,
+    0 5px 10px rgba(0, 0, 0, .28);
 }
 .html-game-ui__wardrobe-option-image {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  align-self: center;
   display: block;
   width: 100%;
-  height: auto;
+  max-height: 116px;
   aspect-ratio: 2 / 3;
   object-fit: contain;
   pointer-events: none;
-  filter: drop-shadow(0 3px 8px rgba(0,0,0,.55));
+  filter: drop-shadow(0 3px 6px rgba(0,0,0,.55));
 }
 .html-game-ui__wardrobe-card.is-equipped .html-game-ui__wardrobe-option-image {
   filter: drop-shadow(0 0 7px rgba(255, 218, 133, .78));
 }
 .html-game-ui__wardrobe-card-name {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
   width: 100%;
   min-height: 18px;
   margin: 0;
   overflow: hidden;
   color: #ffe5ad;
-  font-family: "Almendra", Georgia, serif;
-  font-size: clamp(12px, 3.2vw, 15px);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(11px, 2.8vw, 14px);
   font-weight: 700;
+  line-height: 1.2;
   text-align: center;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .html-game-ui__wardrobe-card-state {
-  min-height: 12px;
+  grid-column: 2;
+  grid-row: 2;
+  align-self: center;
+  display: block;
+  min-height: 14px;
   color: #f5d58e;
   font-size: 9px;
   font-weight: 800;
-  letter-spacing: .14em;
+  letter-spacing: .12em;
+  text-align: center;
 }
 .html-game-ui__wardrobe-action {
+  grid-column: 2;
+  grid-row: 3;
+  align-self: start;
   width: 100%;
   min-height: 44px;
-  padding: 7px 5px;
-  border: 1px solid rgba(239, 198, 119, .78);
-  border-radius: 5px;
-  background: linear-gradient(180deg, #8e541e, #4e260f);
-  box-shadow: inset 0 1px 0 rgba(255,238,190,.28), 0 2px 5px rgba(0,0,0,.45);
-  color: #fff0c9;
-  font-size: clamp(11px, 2.9vw, 13px);
+  padding: 6px 5px;
+  border: 1px solid rgba(255, 218, 143, .96);
+  border-radius: 8px;
+  background: linear-gradient(180deg, #a32324 0%, #781014 54%, #4a080c 100%);
+  box-shadow:
+    inset 0 1px 3px rgba(255, 238, 195, .35),
+    inset 0 -4px 8px rgba(24, 0, 0, .38),
+    0 2px 0 #55200d;
+  color: #ffe6b5;
+  font-size: clamp(10px, 2.7vw, 12px);
   font-weight: 800;
-  letter-spacing: .08em;
+  letter-spacing: .06em;
+  text-shadow: 0 1px 2px #310407;
   cursor: pointer;
   touch-action: manipulation;
 }
 .html-game-ui__wardrobe-action.is-equipped {
-  border-color: rgba(245, 212, 145, .8);
+  border-color: rgba(255, 226, 160, .9);
   background: linear-gradient(180deg, #6e2119, #3d0d0c);
+  box-shadow: inset 0 1px 3px rgba(255, 238, 195, .2), 0 2px 0 #55200d;
+}
+.html-game-ui__wardrobe-action:active:not(:disabled) {
+  transform: translateY(1px);
+  filter: brightness(1.12);
+}
+.html-game-ui__wardrobe-action:focus-visible {
+  outline: 2px solid #fff0bd;
+  outline-offset: 3px;
 }
 .html-game-ui__wardrobe-action:disabled {
-  opacity: .55;
+  opacity: .58;
   cursor: default;
 }
 .html-game-ui__wardrobe-status {
-  flex: 0 0 auto;
-  min-height: 18px;
-  padding-top: 2px;
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 2%;
+  min-height: 14px;
   color: #ffb7a8;
   font-size: 10px;
   font-weight: 700;
   text-align: center;
+  text-shadow: 0 1px 3px #390507;
+  pointer-events: none;
 }
-@media (min-width: 700px) {
-  .html-game-ui__wardrobe-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 420px) {
+  .html-game-ui__wardrobe-gallery {
+    left: 9%;
+    right: 9%;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .html-game-ui__wardrobe-card {
+    grid-template-columns: 66px minmax(0, 1fr);
+    min-height: 116px;
+  }
+  .html-game-ui__wardrobe-option-image { max-height: 100px; }
 }
 @media (max-height: 620px) {
-  .html-game-ui__wardrobe-header { min-height: 54px; padding-bottom: 7px; }
-  .html-game-ui__wardrobe-gallery { gap: 10px; padding-top: 10px; }
-  .html-game-ui__wardrobe-card { gap: 4px; }
+  .html-game-ui__wardrobe-gallery { top: 24%; bottom: 7%; gap: 7px; }
+  .html-game-ui__wardrobe-card { min-height: 112px; padding: 6px; }
+  .html-game-ui__wardrobe-option-image { max-height: 96px; }
   .html-game-ui__wardrobe-action { min-height: 40px; }
 }
