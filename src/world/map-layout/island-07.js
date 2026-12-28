@@ -16,5 +16,5 @@ export const ISLAND_07_LAYOUT = Object.freeze([
   Object.freeze({ id: 'island-07-shop', assetKey: 'island-07-shop', x: 1901, y: 768, targetHeight: 620, depthRole: 'structure', collision: collision(-72, 235, 112) }),
   Object.freeze({ id: 'island-07-house', assetKey: 'island-07-house', x: 3017, y: 1115, targetHeight: 700, depthRole: 'structure', collision: collision(-86, 260, 126) }),
   Object.freeze({ id: 'island-07-altar-sacrifice', assetKey: 'island-07-altar', x: 850, y: 1550, targetHeight: 500, depthRole: 'structure', animation: Object.freeze({ key: 'island-07-altar-sacrifice-loop', frameCount: 12, frameRate: 8, repeat: -1 }), collision: collision(-70, 250, 110) }),
-  Object.freeze({ id: 'island-07-quest-npc', assetKey: 'island-07-quest-npc', x: 2480, y: 1540, targetHeight: 420, depthRole: 'structure', animation: Object.freeze({ key: 'island-07-quest-npc-training-loop', frameCount: 12, frameRate: 8, repeat: -1 }), collision: collision(-32, 145, 72) })
+  Object.freeze({ id: 'island-07-quest-npc', assetKey: 'island-07-quest-npc', x: 2480, y: 1540, targetHeight: 220, depthRole: 'structure', animation: Object.freeze({ key: 'island-07-quest-npc-training-loop', frameCount: 12, frameRate: 8, repeat: -1 }), collision: collision(-32, 145, 72) })
 ]);

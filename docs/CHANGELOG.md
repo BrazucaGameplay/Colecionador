@@ -1,3 +1,9 @@
+## 2.41.369 — ajustar escala da NPC da Base (28/12/2026)
+
+- Reduzida a altura visual da NPC animada de 420 para 220 unidades do mundo, aproximando-a da altura visível do protagonista.
+- Mantidos os 12 quadros originais, a animação, posição e colisão; nenhum arquivo de arte foi redimensionado.
+- Versão PATCH: 2.41.368 → 2.41.369.
+
 ## 2.41.368 — adicionar NPC animada à Base (28/12/2026)
 
 - Registrada a spritesheet PNG da NPC da Base (1086 × 362, RGBA), com 12 quadros de 181 × 181 em grade 6 × 2.
