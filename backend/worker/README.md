@@ -18,7 +18,7 @@ O projeto Firebase configurado em `FIREBASE_PROJECT_ID` é `colecionador-1dfdb`.
 - `GET /health`: saúde do serviço.
 - `GET /v1/state`: cria (se necessário) e lê o agregado associado ao UID autenticado.
 - `POST /v1/state`: aplica merge por allowlist dos campos do cliente e preserva no D1 inventário, Gold, coleção, intimidade, Casa e garantia de qualidade.
-- `POST /v1/commands`: executa compras, consumo, presentes, sacrifício, alocação na Casa, troca da estátua e recompensas com revisão, hash e recibos idempotentes.
+- `POST /v1/commands`: executa compras, consumo, presentes, sacrifício, alocação na Casa, troca da estátua, recompensas e autorização de ressuscitação por anúncio com revisão, hash e recibos idempotentes.
 - `POST /v1/session/ticket` e `GET /v1/session/connect`: infraestrutura Durable Object/WebSocket publicada na versão 2.41.222, sem integração no cliente e fora da arquitetura de progressão HTTP. Não adicionar funcionalidades a esse canal.
 
 ## Arquitetura de autoridade

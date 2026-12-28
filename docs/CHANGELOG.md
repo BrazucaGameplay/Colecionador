@@ -1,3 +1,12 @@
+## 2.41.362 — adicionar ressuscitação por anúncio recompensado (28/12/2026)
+
+- Integrado o formato Rewarded fora da página do Google Publisher Tag usando a unidade `/23419276833/hp_web_revive`.
+- Após a morte, o jogador pode optar por assistir ao anúncio; a recompensa recebida é enviada ao Worker e a ressuscitação só ocorre após autorização confirmada.
+- Adicionado comando `player.revive` com autenticação Firebase, revisão do agregado e recibo idempotente por evento.
+- Mantida a alternativa de aguardar três minutos para ressuscitar sem anúncio.
+- A confirmação do evento GPT é recebida no cliente; o Worker registra a autorização, mas não verifica independentemente a visualização junto ao Google.
+- Versão PATCH: 2.41.361 → 2.41.362.
+
 ## 2.41.360 — retirar skins da Loja e preservar coleções existentes (28/12/2026)
 
 - Removidas da Loja as opções de compra de Skin Flamejante, Skin Slime e Lobo Invernal.

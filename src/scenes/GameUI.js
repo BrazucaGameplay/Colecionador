@@ -3,6 +3,7 @@ import * as Phaser from 'phaser';
 import PlayerHUD from '../ui/HUD/PlayerHUD.js';
 import HtmlGameUI from '../ui/HtmlGameUI.js';
 import { getCanvasLogicalSize, getCanvasPixelRatio } from '../core/rendering/CanvasResolutionController.js';
+import { requestRewardedReviveAd } from '../core/ads/RewardedReviveAd.js';
 
 export default class GameUI extends Phaser.Scene {
   constructor() {
@@ -11,6 +12,12 @@ export default class GameUI extends Phaser.Scene {
     this.defeatOverlay = null;
     this.defeatText = null;
     this.defeatTimer = null;
+    this.defeatWaitTimer = null;
+    this.defeatAdButton = null;
+    this.defeatWaitButton = null;
+    this.defeatStatus = null;
+    this.defeatBusy = false;
+    this.defeatCompleted = false;
   }
 
   create() {
@@ -47,28 +54,117 @@ export default class GameUI extends Phaser.Scene {
 
   showDefeatSequence(onComplete = () => {}) {
     if (this.defeatOverlay) return;
+    this.defeatCompleted = false;
+    this.defeatBusy = false;
+    this.defeatOnComplete = onComplete;
     this.htmlUI?.closePanel();
     this.gameScene?.touchInput?.setInputBlocked(true);
     const size = getCanvasLogicalSize(this.game);
-    this.defeatOverlay = this.add.rectangle(size.width / 2, size.height / 2, size.width, size.height, 0x000000, 1)
+    const centerX = size.width / 2;
+    this.defeatOverlay = this.add.rectangle(centerX, size.height / 2, size.width, size.height, 0x000000, 1)
       .setScrollFactor(0).setDepth(10000).setAlpha(0);
-    this.defeatText = this.add.text(size.width / 2, size.height / 2, 'FRACO', {
+    this.defeatText = this.add.text(centerX, size.height * 0.34, 'FRACO', {
       fontFamily: 'Georgia, serif', fontSize: `${Math.max(42, Math.min(72, size.width * 0.16))}px`,
       fontStyle: 'bold', color: '#ffffff', stroke: '#240d0d', strokeThickness: 5, align: 'center'
     }).setOrigin(0.5).setScrollFactor(0).setDepth(10001).setAlpha(0);
+    const buttonStyle = {
+      fontFamily: 'Arial, sans-serif', fontSize: '16px', fontStyle: 'bold',
+      color: '#ffffff', backgroundColor: '#254b35', padding: { x: 18, y: 14 },
+      align: 'center'
+    };
+    this.defeatAdButton = this.add.text(centerX, size.height * 0.56, 'ASSISTIR ANÚNCIO E REVIVER', buttonStyle)
+      .setOrigin(0.5).setScrollFactor(0).setDepth(10002).setAlpha(0).setInteractive({ useHandCursor: true });
+    this.defeatAdButton.on('pointerdown', () => void this.handleRewardedRevive());
+    this.defeatWaitButton = this.add.text(centerX, size.height * 0.68, 'AGUARDAR 03:00', {
+      ...buttonStyle, backgroundColor: '#343b49'
+    }).setOrigin(0.5).setScrollFactor(0).setDepth(10002).setAlpha(0).setInteractive({ useHandCursor: true });
+    this.defeatWaitButton.on('pointerdown', () => this.startDefeatWait());
+    this.defeatStatus = this.add.text(centerX, size.height * 0.81, 'Ou aguarde três minutos para retornar.', {
+      fontFamily: 'Arial, sans-serif', fontSize: '13px', color: '#d1d5db', align: 'center',
+      wordWrap: { width: size.width * 0.86 }
+    }).setOrigin(0.5).setScrollFactor(0).setDepth(10002).setAlpha(0);
     this.tweens.add({
       targets: this.defeatOverlay, alpha: 1, duration: 420, ease: 'Sine.easeIn',
       onComplete: () => {
         this.defeatText?.setAlpha(1);
-        this.defeatTimer = this.time.delayedCall(1500, () => {
-          this.defeatText?.setAlpha(0);
-          onComplete();
-          this.defeatOverlay?.destroy(); this.defeatOverlay = null;
-          this.defeatText?.destroy(); this.defeatText = null;
-          this.gameScene?.touchInput?.setInputBlocked(false);
+        this.defeatTimer = this.time.delayedCall(900, () => {
+          this.defeatAdButton?.setAlpha(1);
+          this.defeatWaitButton?.setAlpha(1);
+          this.defeatStatus?.setAlpha(1);
         });
       }
     });
+  }
+
+  async handleRewardedRevive() {
+    if (this.defeatBusy || this.defeatCompleted) return;
+    this.defeatBusy = true;
+    this.defeatAdButton?.disableInteractive().setAlpha(0.55).setText('CARREGANDO ANÚNCIO...');
+    this.defeatStatus?.setText('Aguarde enquanto buscamos um anúncio.');
+    const granted = await requestRewardedReviveAd();
+    if (this.defeatCompleted || !this.gameScene) return;
+    if (!granted) {
+      this.defeatBusy = false;
+      this.defeatAdButton?.setText('TENTAR ANÚNCIO NOVAMENTE').setAlpha(1).setInteractive({ useHandCursor: true });
+      this.defeatStatus?.setText('Nenhum anúncio disponível. Você pode tentar novamente ou aguardar 3 minutos.');
+      return;
+    }
+    this.defeatAdButton?.setText('RECOMPENSA RECEBIDA').setAlpha(0.55);
+    this.defeatStatus?.setText('Confirmando a recompensa no servidor...');
+    const revived = await this.gameScene?.authorizeRewardedRevive?.();
+    if (this.defeatCompleted || !this.gameScene) return;
+    if (revived) {
+      this.completeDefeat(true);
+      return;
+    }
+    this.defeatBusy = false;
+    this.defeatStatus?.setText('O servidor não confirmou a recompensa. Aguarde 3 minutos para reviver.');
+  }
+
+  startDefeatWait() {
+    if (this.defeatBusy || this.defeatCompleted || this.defeatWaitTimer) return;
+    this.defeatAdButton?.disableInteractive().setAlpha(0.45);
+    this.defeatWaitButton?.disableInteractive();
+    let remaining = 180;
+    const updateLabel = () => {
+      const minutes = String(Math.floor(remaining / 60)).padStart(2, '0');
+      const seconds = String(remaining % 60).padStart(2, '0');
+      this.defeatWaitButton?.setText(`AGUARDANDO ${minutes}:${seconds}`);
+    };
+    updateLabel();
+    this.defeatStatus?.setText('Você poderá retornar quando a contagem terminar.');
+    this.defeatWaitTimer = this.time.addEvent({
+      delay: 1000, loop: true,
+      callback: () => {
+        remaining -= 1;
+        if (remaining <= 0) {
+          this.defeatWaitTimer?.remove(false);
+          this.defeatWaitTimer = null;
+          this.completeDefeat(false);
+          return;
+        }
+        updateLabel();
+      }
+    });
+  }
+
+  completeDefeat(alreadyRevived = false) {
+    if (this.defeatCompleted) return false;
+    if (!alreadyRevived && this.defeatOnComplete?.() === false) {
+      this.defeatStatus?.setText('Não foi possível retornar. Tente novamente.');
+      return false;
+    }
+    this.defeatCompleted = true;
+    this.defeatTimer?.remove?.(false);
+    this.defeatWaitTimer?.remove?.(false);
+    this.defeatWaitTimer = null;
+    this.defeatOverlay?.destroy(); this.defeatOverlay = null;
+    this.defeatText?.destroy(); this.defeatText = null;
+    this.defeatAdButton?.destroy(); this.defeatAdButton = null;
+    this.defeatWaitButton?.destroy(); this.defeatWaitButton = null;
+    this.defeatStatus?.destroy(); this.defeatStatus = null;
+    this.gameScene?.touchInput?.setInputBlocked(false);
+    return true;
   }
 
   openPanel(key) {
@@ -87,7 +183,10 @@ export default class GameUI extends Phaser.Scene {
     const canvas = this.game.canvas;
     this.cameras.main.setViewport(0, 0, canvas.width, canvas.height);
     if (this.defeatOverlay) this.defeatOverlay.setPosition(logicalWidth / 2, logicalHeight / 2).setSize(logicalWidth, logicalHeight);
-    if (this.defeatText) this.defeatText.setPosition(logicalWidth / 2, logicalHeight / 2);
+    if (this.defeatText) this.defeatText.setPosition(logicalWidth / 2, logicalHeight * 0.34);
+    if (this.defeatAdButton) this.defeatAdButton.setPosition(logicalWidth / 2, logicalHeight * 0.56);
+    if (this.defeatWaitButton) this.defeatWaitButton.setPosition(logicalWidth / 2, logicalHeight * 0.68);
+    if (this.defeatStatus) this.defeatStatus.setPosition(logicalWidth / 2, logicalHeight * 0.81);
     this.cameras.main.setOrigin(0, 0).setZoom(ratio).setScroll(0, 0);
     this.cameras.main.roundPixels = true;
     this.htmlUI?.layout();
@@ -103,8 +202,12 @@ export default class GameUI extends Phaser.Scene {
 
   shutdown() {
     this.defeatTimer?.remove?.(false);
+    this.defeatWaitTimer?.remove?.(false);
     this.defeatOverlay?.destroy(); this.defeatOverlay = null;
     this.defeatText?.destroy(); this.defeatText = null;
+    this.defeatAdButton?.destroy(); this.defeatAdButton = null;
+    this.defeatWaitButton?.destroy(); this.defeatWaitButton = null;
+    this.defeatStatus?.destroy(); this.defeatStatus = null;
     this.game.events.off('canvasresolutionchange', this.handleResize, this);
     this.htmlUI?.destroy();
     this.htmlUI = null;

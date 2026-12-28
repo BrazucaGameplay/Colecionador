@@ -202,6 +202,7 @@ export async function executeProgressionCommand(env, uid, envelope, currentAccou
     "waifu.house.place": ["instanceId", "slot"],
     "waifu.house.remove": ["slot"],
     "reward.claim": ["eventId", "sourceType", "sourceId"],
+    "player.revive": ["eventId"],
     "waifu.exchange": ["exchangeId"]
   };
   if (!allowed[type] || Object.keys(payload).some(key => !allowed[type].includes(key))) fail("COMMAND_NOT_ALLOWED", "Tipo ou campos de comando não permitidos.");
@@ -224,7 +225,12 @@ export async function executeProgressionCommand(env, uid, envelope, currentAccou
   const now = Date.now();
   let result;
 
-  if (type === "inventory.purchase") {
+  if (type === "player.revive") {
+    if (typeof payload.eventId !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(payload.eventId)) {
+      fail("INVALID_REVIVE_EVENT", "Evento de ressuscitação inválido.");
+    }
+    result = { changed: true, reviveAuthorized: true, eventId: payload.eventId };
+  } else if (type === "inventory.purchase") {
     const { itemId, quantity } = payload;
     const item = getItemDefinition(itemId);
     if (!item || !Number.isSafeInteger(quantity) || quantity < 1 || quantity > 99 ||
@@ -328,16 +334,18 @@ export async function executeProgressionCommand(env, uid, envelope, currentAccou
     env.DB.prepare("INSERT INTO player_command_receipts (uid, command_id, command_type, request_hash, response_json, resulting_revision, created_at) SELECT ?, ?, ?, ?, ?, ?, ? WHERE EXISTS (SELECT 1 FROM player_saves WHERE uid = ? AND revision = ? AND json_extract(state_json, '$.lastProgressionCommandId') = ?) AND NOT EXISTS (SELECT 1 FROM player_command_receipts WHERE uid = ? AND command_id = ?)")
       .bind(uid, commandId, type, requestHash, responseJson, revision, now, uid, revision, commandId, uid, commandId)
   ];
-  if (type === "reward.claim") {
-    const eventKey = "reward:" + payload.eventId;
+  if (type === "reward.claim" || type === "player.revive") {
+    const eventKey = type === "reward.claim" ? "reward:" + payload.eventId : "revive-ad:" + payload.eventId;
     const priorEvent = await env.DB.prepare("SELECT request_hash, response_json FROM player_command_receipts WHERE uid = ? AND command_id = ?").bind(uid, eventKey).first();
-    const eventHash = await hash({ eventId: payload.eventId, sourceType: payload.sourceType, sourceId: payload.sourceId });
+    const eventHash = type === "reward.claim"
+      ? await hash({ eventId: payload.eventId, sourceType: payload.sourceType, sourceId: payload.sourceId })
+      : await hash({ type: "player.revive", eventId: payload.eventId });
     if (priorEvent) {
-      if (priorEvent.request_hash !== eventHash) fail("EVENT_ID_REUSED", "O evento já foi utilizado com outra origem.", 409);
+      if (priorEvent.request_hash !== eventHash) fail("EVENT_ID_REUSED", "O identificador do evento já foi utilizado.", 409);
       return { ...JSON.parse(priorEvent.response_json), account: currentAccount };
     }
     statements.push(env.DB.prepare("INSERT INTO player_command_receipts (uid, command_id, command_type, request_hash, response_json, resulting_revision, created_at) SELECT ?, ?, ?, ?, ?, ?, ? WHERE EXISTS (SELECT 1 FROM player_saves WHERE uid = ? AND revision = ? AND json_extract(state_json, '$.lastProgressionCommandId') = ?) AND NOT EXISTS (SELECT 1 FROM player_command_receipts WHERE uid = ? AND command_id = ?)")
-      .bind(uid, eventKey, "reward.event", eventHash, responseJson, revision, now, uid, revision, commandId, uid, eventKey));
+      .bind(uid, eventKey, type === "reward.claim" ? "reward.event" : "revive.ad", eventHash, responseJson, revision, now, uid, revision, commandId, uid, eventKey));
   }
   const batch = await env.DB.batch(statements);
   if (Number(batch[0]?.meta?.changes || 0) !== 1 || Number(batch[1]?.meta?.changes || 0) !== 1) {

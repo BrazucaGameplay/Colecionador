@@ -1,6 +1,6 @@
 # Harem Paradise — estado atual do projeto
 
-**Atualizado em:** 27/12/2026  
+**Atualizado em:** 28/12/2026  
 **Repositório:** `BrazucaGameplay/Colecionador`  
 **Branch:** `main`
 
@@ -65,6 +65,10 @@ A infraestrutura Durable Object SQLite `GameSession`, tickets e WebSocket da ver
 - A verificação automática da Cloudflare confere a versão na URL exclusiva retornada pelo deploy manual; o domínio personalizado `haremparadise.com.br` está associado ao projeto.
 - As etapas de testes unitários e E2E no workflow estão desativadas; não considerar a suíte automaticamente executada.
 - A validação visual e funcional em dispositivo Android real continua sendo uma conferência separada da publicação web.
+
+### Ressuscitação por anúncio
+
+A tela de derrota oferece duas alternativas: assistir a um anúncio Rewarded fora da página via Google Publisher Tag (unidade `/23419276833/hp_web_revive`) ou aguardar três minutos. A ressuscitação por anúncio depende do evento `rewardedSlotGranted`, do comando autenticado `player.revive` e da autorização confirmada pelo Worker. O Worker registra o evento com recibo idempotente por conta; a confirmação de visualização vem do cliente GPT e não é uma validação server-side independente do Google.
 
 ## Organização e manutenção
 

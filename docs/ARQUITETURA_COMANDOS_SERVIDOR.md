@@ -1,7 +1,7 @@
 # Arquitetura de comandos de progressão
 
 **Estado:** snapshots filtrados por allowlist; comandos de progressão transacionais ativos; recibos idempotentes no D1.  
-**Escopo:** inventário, Gold, compras de skins, aquisição e qualidade de cartas, sacrifício, intimidade e alocação na Casa. O combate continua no Phaser.
+**Escopo:** inventário, Gold, compras de skins, aquisição e qualidade de cartas, sacrifício, intimidade e alocação na Casa. O combate continua no Phaser. A autorização de ressuscitação por anúncio é uma operação protegida separada.
 
 ## Fonte canônica
 
@@ -85,3 +85,9 @@ Na primeira leitura de uma conta sem a marca `progressionAuthorityVersion`, o Wo
 ## Estado desta arquitetura
 
 O filtro de snapshots e os comandos de progressão estão ativos. A atualização do agregado e os recibos de comando são executados em lote transacional no D1. A infraestrutura Durable Object/WebSocket existente não é necessária para esses comandos HTTP e não deve ser ampliada. Movimento, navegação, colisões, IA, ataques, habilidades, vida de combate, câmera e renderização continuam no Phaser.
+
+## Ressuscitação por anúncio Rewarded
+
+O cliente solicita um anúncio GPT fora da página pela unidade `/23419276833/hp_web_revive`. A interface só oferece a ressuscitação após o evento `rewardedSlotGranted`. Em seguida, envia o comando autenticado `player.revive`, contendo somente um `eventId` UUID. O Worker valida o formato, associa o evento ao UID autenticado e registra um recibo idempotente `revive-ad:<eventId>` na mesma transação D1 que atualiza a revisão. O cliente só executa a ressuscitação após receber `reviveAuthorized: true`.
+
+A confirmação GPT é originada no navegador. O Worker impede reutilização do mesmo evento, mas não valida de forma independente junto ao Google se o anúncio foi efetivamente assistido. A alternativa sem anúncio permanece disponível: aguardar três minutos e retornar pelo fluxo normal do jogo.

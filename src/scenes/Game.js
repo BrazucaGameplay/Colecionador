@@ -920,6 +920,15 @@ export default class Game extends Phaser.Scene {
       || { x: baseSpawn.x, y: baseSpawn.y };
   }
 
+  async authorizeRewardedRevive() {
+    if (!this._deathFlowStarted || !this.player || this.player.alive) return false;
+    const result = await this.executeProgressionCommand("player.revive", {
+      eventId: crypto.randomUUID()
+    });
+    if (result?.reviveAuthorized !== true) return false;
+    return this.respawnPlayer();
+  }
+
   respawnPlayer() {
     if (!this._deathFlowStarted || !this.player || this.player.alive) return false;
 
