@@ -1,3 +1,10 @@
+## 2.41.351 — ajustar preço da Poção de Qualidade Máxima (27/12/2026)
+
+- Atualizado o preço da Poção de Qualidade Máxima de 100 para 1.000.000 Gold na loja.
+- Compra continua usando o catálogo compartilhado, validado também pelo servidor.
+- Adicionada asserção do novo preço ao teste da loja.
+- Versão PATCH: 2.41.350 → 2.41.351.
+
 ## 2.41.350 — refazer o preenchimento de HP e EN (27/12/2026)
 
 - Removida a implementação anterior de gradientes, brilho, sombra e marca de extremidade.

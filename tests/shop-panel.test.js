@@ -55,8 +55,9 @@ test('loja apresenta a poção, compra e atualiza o saldo e a quantidade', () =>
   }
 });
 
-test('preço da poção e débito de Gold são validados pelo inventário', () => {
+test('preço das poções e débito de Gold são validados pelo inventário', () => {
   assert.equal(getItemDefinition('health-potion').shopPrice, 50);
+  assert.equal(getItemDefinition('maximum-quality-potion').shopPrice, 1000000);
   const manager = new ItemInventoryManager({ gold: 80 });
   assert.deepEqual(manager.spendGold(50), { changed: true, quantity: 30 });
   assert.deepEqual(manager.spendGold(50), { changed: false, reason: 'insufficient-gold' });
