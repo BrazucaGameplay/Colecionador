@@ -29,10 +29,16 @@ export function createPanelFrame({ key, definition, onClose, onBack, showBack = 
 
   let closeButton = null;
   if (definition.closeable) {
-    closeButton = createElement('button', 'html-game-ui__close');
+    const cageNavigation = definition.navigationStyle === 'cage';
+    closeButton = createElement('button', 'html-game-ui__close' +
+      (cageNavigation ? ' html-game-ui__nav-action html-game-ui__nav-action--exit' : ''));
     closeButton.type = 'button';
-    closeButton.setAttribute('aria-label', 'Fechar painel');
-    if (['menu', 'wardrobe', 'ranking', 'audio-settings', 'hud-settings'].includes(key)) {
+    closeButton.setAttribute('aria-label', cageNavigation
+      ? (key === 'waifus' ? 'Sair da Jaula' : 'Fechar detalhes da carta')
+      : 'Fechar painel');
+    if (cageNavigation) {
+      closeButton.textContent = 'SAIR';
+    } else if (['menu', 'wardrobe', 'ranking', 'audio-settings', 'hud-settings'].includes(key)) {
       closeButton.classList.add('html-game-ui__close--ornate');
       closeButton.textContent = '×';
     } else {
@@ -51,7 +57,9 @@ export function createPanelFrame({ key, definition, onClose, onBack, showBack = 
 
   let backButton = null;
   if (showBack) {
-    backButton = createElement('button', 'html-game-ui__panel-back', '‹');
+    backButton = createElement('button',
+      'html-game-ui__panel-back' + (cageNavigation ? ' html-game-ui__nav-action html-game-ui__nav-action--back' : ''),
+      cageNavigation ? 'VOLTAR' : '‹');
     backButton.type = 'button';
     backButton.setAttribute('aria-label', 'Voltar');
     backButton.addEventListener('click', event => {

@@ -34,6 +34,7 @@ const definitions = {
   waifus: {
     label: 'Jaula',
     className: 'html-game-ui__panel--fullscreen html-game-ui__panel--waifus html-game-ui__panel--cage',
+    navigationStyle: 'cage',
     closeable: true,
     backable: true,
     contentInsets: '15% 10% 16%',
@@ -78,6 +79,7 @@ const definitions = {
   'waifu-card-details': {
     label: 'Detalhes da carta',
     className: 'html-game-ui__panel--fullscreen html-game-ui__panel--waifus html-game-ui__panel--cage html-game-ui__panel--cage-details',
+    navigationStyle: 'cage',
     closeable: true,
     backable: true
   },

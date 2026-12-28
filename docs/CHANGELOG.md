@@ -1,3 +1,8 @@
+## 2.41.394 — adaptar botões da Jaula e telas de waifus (28/12/2026)
+
+- Substituídos o medalhão de saída e a seta circular de retorno da Jaula e dos detalhes da carta por botões textuais azul-marinho.
+- Padronizada a ação Equipar da seleção de cartas; mantidos os controles touch com área mínima de 44 px e as artes originais.
+
 ## 2.41.393 — padronizar ações e saída do Perfil (28/12/2026)
 
 - Substituídas as molduras antigas dos botões Remover, Detalhes e Equipar por controles HTML no padrão visual do Perfil.

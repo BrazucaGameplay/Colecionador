@@ -1390,12 +1390,12 @@ export default class HtmlPanel {
         alt: 'Carta de ' + (card.name || definition.name)
       });
       tile.append(art.node, element('span', 'html-game-ui__card-name', card.name || definition.name));
-      tile.append(imageButton('EQUIPAR', UI.button200, () => {
+      tile.append(imageButton('EQUIPAR', null, () => {
         const result = equipment?.equip(card.instanceId, this.waifuSlot);
         if (!result?.changed) return;
         this.owner.panelHistory.clear();
         this.owner.openPanel('profile', { pushHistory: false, page: 2 });
-      }, 'html-game-ui__waifu-selection-equip'));
+      }, 'html-game-ui__waifu-selection-equip html-game-ui__cage-action'));
       grid.append(tile);
     }
     this.waifuGalleryHost.append(grid);
@@ -1534,7 +1534,7 @@ export default class HtmlPanel {
   updateBackButton() {
     if (!this.backButton) return;
     let label = 'Voltar';
-    let direction = '‹';
+    let direction = this.definition.navigationStyle === 'cage' ? 'VOLTAR' : '‹';
     if (this.key === 'bestiary' && this.waifuSlot !== null) {
       label = 'Voltar ao equipamento';
     } else if (this.key === 'waifus' && this.waifuSlot !== null) {

@@ -755,3 +755,16 @@ test('painel da estátua mantém título separado da carta e hierarquia tipográ
   assert.ok(panelCss.includes('grid-template-rows: min-content min-content min-content min-content min-content'));
 });
 
+
+
+test('Jaula e detalhes usam navegação textual adaptada, sem medalhão ou seta antigos', () => {
+  const css = readHtmlGameUICss();
+  const frame = readFileSync(new URL('../src/ui/frames/PanelFrame.js', import.meta.url), 'utf8');
+  const registry = readFileSync(new URL('../src/ui/core/PanelRegistry.js', import.meta.url), 'utf8');
+  assert.match(frame, /definition\.navigationStyle === 'cage'/);
+  assert.match(registry, /waifus:\s*\{[^}]*navigationStyle: 'cage'/s);
+  assert.match(registry, /'waifu-card-details':\s*\{[^}]*navigationStyle: 'cage'/s);
+  assert.match(css, /\.html-game-ui__panel--cage \.html-game-ui__nav-action/);
+  assert.match(css, /\.html-game-ui__panel--cage \.html-game-ui__cage-action/);
+  assert.match(css, /\.html-game-ui__panel--cage \.html-game-ui__nav-action--back\s*\{[^}]*min-height: 44px/s);
+});
