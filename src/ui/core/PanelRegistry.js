@@ -17,8 +17,7 @@ const definitions = {
   },
   ranking: {
     label: 'Ranking',
-    className: 'html-game-ui__panel--wide html-game-ui__panel--ranking',
-    frameAsset: asset('assets/ui/panels/painel_3x2_600x400.webp'),
+    className: 'html-game-ui__panel--menu html-game-ui__panel--ranking',
     closeable: true
   },
   wardrobe: {
@@ -59,15 +58,13 @@ const definitions = {
   },
   'hud-settings': {
     label: 'Configurações de HUD',
-    className: 'html-game-ui__panel--square html-game-ui__panel--hud-settings',
-    frameAsset: asset('assets/ui/panels/painel_1200x1200.webp'),
+    className: 'html-game-ui__panel--menu html-game-ui__panel--hud-settings',
     closeable: true,
     backable: true
   },
   'audio-settings': {
     label: 'Configurações de áudio',
-    className: 'html-game-ui__panel--square html-game-ui__panel--audio-settings',
-    frameAsset: asset('assets/ui/panels/painel_1200x1200.webp'),
+    className: 'html-game-ui__panel--menu html-game-ui__panel--audio-settings',
     closeable: true
   },
   house: {

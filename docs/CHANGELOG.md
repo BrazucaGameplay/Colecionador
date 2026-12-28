@@ -1,3 +1,10 @@
+## 2.41.377 — padronizar saída e painéis das opções do Menu (28/12/2026)
+
+- O Menu, Ranking, Áudio e Configurações de HUD passam a usar o mesmo acabamento vermelho e dourado do Vestiário.
+- O botão de saída dessas janelas usa o mesmo medalhão X do Vestiário.
+- Reorganizados os conteúdos de Ranking, Áudio e HUD para caber na moldura compartilhada; ações e configurações foram preservadas.
+- O controle FPS continua como alternância direta no Menu, sem abrir painel.
+
 ## 2.41.376 — criar botão de saída próprio para o Vestiário (28/12/2026)
 
 - O botão de fechar do Vestiário recebe desenho próprio em vermelho e dourado, sem reutilizar a arte de fechar dos outros painéis.

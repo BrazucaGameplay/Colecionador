@@ -32,8 +32,8 @@ export function createPanelFrame({ key, definition, onClose, onBack, showBack = 
     closeButton = createElement('button', 'html-game-ui__close');
     closeButton.type = 'button';
     closeButton.setAttribute('aria-label', 'Fechar painel');
-    if (key === 'wardrobe') {
-      closeButton.classList.add('html-game-ui__close--wardrobe');
+    if (['menu', 'wardrobe', 'ranking', 'audio-settings', 'hud-settings'].includes(key)) {
+      closeButton.classList.add('html-game-ui__close--ornate');
       closeButton.textContent = '×';
     } else {
       const closeImage = createElement('img');

@@ -164,7 +164,7 @@
   text-shadow: 0 1px 3px #310407, 0 0 8px rgba(255, 211, 130, .3);
   pointer-events: none;
 }
-.html-game-ui__panel--wardrobe .html-game-ui__close--wardrobe {
+.html-game-ui__panel--menu .html-game-ui__close--ornate {
   top: 4.5%;
   right: 4.5%;
   display: grid;
@@ -189,7 +189,7 @@
   text-shadow: 0 2px 3px #51070a, 0 0 8px rgba(255, 221, 145, .75);
   cursor: pointer;
 }
-.html-game-ui__panel--wardrobe .html-game-ui__close--wardrobe::before {
+.html-game-ui__panel--menu .html-game-ui__close--ornate::before {
   content: '';
   position: absolute;
   inset: 4px;
@@ -197,7 +197,7 @@
   border-radius: 50%;
   pointer-events: none;
 }
-.html-game-ui__panel--wardrobe .html-game-ui__close--wardrobe:active {
+.html-game-ui__panel--menu .html-game-ui__close--ornate:active {
   transform: scale(.95);
   filter: brightness(1.15);
 }

@@ -142,7 +142,7 @@ export default class HtmlPanel {
     const settings = element('div', 'html-game-ui__hud-settings');
     settings.append(element('div', 'html-game-ui__hud-settings-title', 'CONFIGURAÇÕES DE HUD'));
     const status = element('div', 'html-game-ui__hud-settings-status', 'POSIÇÕES PERSONALIZADAS ATIVAS');
-    const reset = imageButton('RESTAURAR LAYOUT INICIAL', UI.button400, () => {
+    const reset = imageButton('RESTAURAR LAYOUT INICIAL', null, () => {
       const persisted = this.owner.resetHudPositions();
       status.textContent = persisted ? 'LAYOUT INICIAL RESTAURADO' : 'RESTAURADO NESTA SESSÃO';
     }, 'html-game-ui__hud-settings-reset');
@@ -177,6 +177,7 @@ export default class HtmlPanel {
     const settings = manager?.settings;
     const values = settings?.getSnapshot?.() || { master: 0.8, music: 0.55, effects: 0.85, ui: 0.7, muted: false };
     const container = element('div', 'html-game-ui__audio-settings');
+    container.append(element('div', 'html-game-ui__audio-title', 'ÁUDIO'));
     const channels = [['master', 'VOLUME GERAL'], ['music', 'MÚSICA'], ['effects', 'EFEITOS SONOROS'], ['ui', 'INTERFACE']];
     for (const [key, label] of channels) {
       const row = element('label', 'html-game-ui__audio-row');
