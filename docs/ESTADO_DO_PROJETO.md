@@ -26,7 +26,7 @@ RPG 2D de ação com estética anime. O runtime usa Phaser 4, JavaScript ES modu
 
 ## Mundo
 
-O catálogo registra sete ilhas disponíveis: Base, Floresta dos Novatos, Cordilheira Nefasta, Pântano dos Olhos, Tundra Boreal, Masmorra Glacial e Bosque do Guardião. A Base é o ponto central de seleção e retorno: seu portal abre o painel de destinos, mapas sem chave retornam diretamente e mapas com chave mantêm a confirmação pelo painel. A área também contém uma NPC decorativa de missões, com animação em loop de 12 quadros chutando um boneco de treinamento, dimensionada para aproximadamente a mesma altura visual do protagonista; o fluxo de missões/interação ainda não está conectado.
+O catálogo registra sete ilhas disponíveis: Base, Floresta dos Novatos, Cordilheira Nefasta, Pântano dos Olhos, Tundra Boreal, Masmorra Glacial e Bosque do Guardião. A Base é o ponto central de seleção e retorno: seu portal abre o painel de destinos, mapas sem chave retornam diretamente e mapas com chave mantêm a confirmação pelo painel. A área também contém uma NPC decorativa de missões, com animação em loop de 12 quadros chutando um boneco de treinamento, dimensionada para ficar ligeiramente maior que a altura visual anterior, mantendo proporção próxima à do protagonista; o fluxo de missões/interação ainda não está conectado.
 
 Uma ilha jogável é montada por vez. `IslandLoader` carrega e libera assets específicos; `WorldBootstrap` prepara terreno, máscara caminhável, objetos e colisões. `WorldNavigation` fornece a validação de movimento e rotas. O fundo de nuvens é aplicado no CSS atrás do canvas Phaser; a antiga textura visual do oceano não é carregada nem renderizada.
 

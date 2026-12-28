@@ -155,7 +155,7 @@ test('a NPC da Base reproduz o chute no boneco em loop com 12 quadros', () => {
   assert.deepEqual(npc.animation, { key: 'island-07-quest-npc-training-loop', frameCount: 12, frameRate: 8, repeat: -1 });
   assert.equal(npc.x, 2480);
   assert.equal(npc.y, 1540);
-  assert.equal(npc.targetHeight, 220);
+  assert.equal(npc.targetHeight, 240);
 });
 
 test('todas as estruturas da Base possuem colisão proporcional à sua largura visual', () => {
