@@ -1,28 +1,7 @@
-/* Vestiário no padrão de painel de tela cheia. */
-.html-game-ui__shade--wardrobe {
-  display: block;
-  padding: 0;
-  overflow: hidden;
-  background: rgba(3, 7, 14, .76);
+/* Vestiário dentro da moldura compartilhada dos painéis padrão. */
+.html-game-ui__panel--wardrobe .html-game-ui__panel-content {
+  inset: 14% 11% 14%;
 }
-.html-game-ui__panel--fullscreen.html-game-ui__panel--wardrobe {
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  max-height: none;
-  aspect-ratio: auto;
-  overflow: hidden;
-  filter: none;
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(133, 73, 26, .22), transparent 48%),
-    linear-gradient(180deg, rgba(9, 14, 25, .98), rgba(13, 18, 29, .96));
-}
-.html-game-ui__panel--wardrobe .html-game-ui__close {
-  top: max(12px, env(safe-area-inset-top));
-  right: max(12px, env(safe-area-inset-right));
-  width: 48px;
-}
-.html-game-ui__panel--wardrobe .html-game-ui__panel-content { inset: 0; }
 .html-game-ui__wardrobe {
   position: absolute;
   inset: 0;
@@ -31,11 +10,7 @@
   min-width: 0;
   min-height: 0;
   box-sizing: border-box;
-  padding:
-    max(18px, env(safe-area-inset-top))
-    max(16px, env(safe-area-inset-right))
-    max(14px, env(safe-area-inset-bottom))
-    max(16px, env(safe-area-inset-left));
+  padding: 0;
   color: #fff0d2;
 }
 .html-game-ui__wardrobe-header {
@@ -45,8 +20,8 @@
   align-items: center;
   justify-content: center;
   gap: 5px;
-  min-height: 68px;
-  padding: 0 58px 12px;
+  min-height: 52px;
+  padding: 0 46px 7px;
   border-bottom: 1px solid rgba(235, 194, 111, .42);
   text-align: center;
 }
@@ -54,7 +29,7 @@
   margin: 0;
   color: #f5d58e;
   font-family: "Almendra", Georgia, serif;
-  font-size: clamp(22px, 5vw, 30px);
+  font-size: clamp(16px, 4vw, 22px);
   font-weight: 700;
   letter-spacing: .16em;
   text-shadow: 0 2px 8px rgba(0,0,0,.8);
@@ -74,8 +49,8 @@
   grid-auto-rows: max-content;
   align-content: start;
   justify-items: stretch;
-  gap: 18px 14px;
-  padding: 16px 2px 20px;
+  gap: 10px 10px;
+  padding: 8px 2px 10px;
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -158,7 +133,6 @@
   text-align: center;
 }
 @media (min-width: 700px) {
-  .html-game-ui__wardrobe { padding-left: max(28px, calc((100vw - 720px) / 2)); padding-right: max(28px, calc((100vw - 720px) / 2)); }
   .html-game-ui__wardrobe-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-height: 620px) {

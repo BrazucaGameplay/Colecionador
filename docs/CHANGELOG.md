@@ -1,3 +1,9 @@
+## 2.41.371 — padronizar os painéis do Menu (28/12/2026)
+
+- Menu, Áudio, Configurações de HUD, Ranking e Vestiário passam a usar a mesma moldura horizontal 3:2 e a mesma estrutura de painel.
+- A galeria do Vestiário permanece rolável dentro da moldura, preservando equipar, desequipar e estado da skin.
+- O controle de FPS continua alternando diretamente no Menu; nenhuma função dos painéis foi removida.
+
 ## 2.41.370 — aumentar levemente a escala da NPC da Base (28/12/2026)
 
 - Aumentada a altura visual da NPC animada de 220 para 240 unidades do mundo.

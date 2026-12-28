@@ -4,7 +4,7 @@ import { applyGridLayout, resolveGridLayout } from '../src/ui/layout/GridLayout.
 import { getPanelDefinition, getRegisteredPanelKeys } from '../src/ui/core/PanelRegistry.js';
 
 test('registra todos os painéis HTML atualmente suportados', () => {
-  assert.deepEqual(getRegisteredPanelKeys(), ['profile', 'menu', 'bestiary', 'waifus', 'inventory', 'shop', 'islands', 'audio-settings', 'house', 'statue-exchange']);
+  assert.deepEqual(getRegisteredPanelKeys(), ['profile', 'menu', 'ranking', 'wardrobe', 'bestiary', 'waifus', 'inventory', 'shop', 'islands', 'hud-settings', 'audio-settings', 'house', 'waifu-card-details', 'demon-altar', 'statue-exchange']);
 });
 
 test('cada painel registrado define classe e rótulo acessível; a moldura é opcional', () => {
@@ -14,6 +14,12 @@ test('cada painel registrado define classe e rótulo acessível; a moldura é op
     assert.ok(definition.className);
     if (key === 'shop') assert.equal(definition.frameAsset, undefined);
     else assert.ok(definition.frameAsset);
+  }
+  const sharedFrame = getPanelDefinition('menu').frameAsset;
+  for (const key of ['menu', 'audio-settings', 'hud-settings', 'wardrobe', 'ranking']) {
+    const definition = getPanelDefinition(key);
+    assert.equal(definition.frameAsset, sharedFrame);
+    assert.match(definition.className, /html-game-ui__panel--standard/);
   }
 });
 
