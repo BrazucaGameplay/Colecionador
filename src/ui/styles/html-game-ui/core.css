@@ -162,19 +162,138 @@
 .html-game-ui__button > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; z-index: 0; pointer-events: none; }
 .html-game-ui__button > span { position: relative; z-index: 1; }
 .html-game-ui__button:disabled { opacity: .48; cursor: default; }
+.html-game-ui__panel--menu {
+  width: min(560px, calc(100vw - 28px), calc((100dvh - 40px) * 1.34));
+  aspect-ratio: 1.34;
+  border: 3px solid #efc66f;
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(171, 31, 28, .92), transparent 68%),
+    linear-gradient(145deg, #781014 0%, #57080c 58%, #350407 100%);
+  box-shadow:
+    inset 0 0 0 4px rgba(70, 27, 9, .95),
+    inset 0 0 0 7px rgba(241, 194, 94, .82),
+    inset 0 0 34px rgba(18, 0, 0, .55),
+    0 14px 34px rgba(0, 0, 0, .58);
+}
+.html-game-ui__panel--menu::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 11px;
+  border: 1px solid rgba(255, 220, 143, .56);
+  border-radius: 11px;
+  box-shadow: inset 0 0 18px rgba(255, 191, 89, .08);
+  pointer-events: none;
+}
+.html-game-ui__panel--menu::after {
+  content: '';
+  position: absolute;
+  z-index: 3;
+  top: -13px;
+  left: 50%;
+  width: 26px;
+  height: 26px;
+  transform: translateX(-50%) rotate(45deg);
+  border: 2px solid #ffe09a;
+  border-radius: 5px;
+  background: linear-gradient(145deg, #e94c37, #8d0711 65%);
+  box-shadow: 0 0 0 3px #6d300d, 0 0 12px rgba(255, 196, 82, .55);
+  pointer-events: none;
+}
+.html-game-ui__panel--menu .html-game-ui__panel-art { display: none; }
+.html-game-ui__panel--menu .html-game-ui__close {
+  top: 4.5%;
+  right: 4.5%;
+  width: clamp(44px, 10%, 58px);
+}
+.html-game-ui__panel--menu .html-game-ui__menu-title {
+  position: absolute;
+  z-index: 2;
+  top: 4.5%;
+  left: 20%;
+  right: 20%;
+  height: 16%;
+  display: grid;
+  place-items: center;
+  color: #ffe4a6;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(20px, 6vw, 34px);
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-shadow: 0 2px 3px #390507, 0 0 10px rgba(255, 209, 112, .45);
+}
+.html-game-ui__panel--menu .html-game-ui__menu-title::after {
+  content: '';
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 218, 142, .85), transparent);
+}
 .html-game-ui__panel--menu .html-game-ui__menu-grid {
   position: absolute;
-  left: 10%;
-  right: 10%;
-  top: 25%;
-  height: 50%;
+  left: 8%;
+  right: 8%;
+  top: 23%;
+  height: 68%;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-rows: repeat(2, minmax(44px, 1fr));
-  gap: 5% 6%;
+  grid-template-rows: repeat(3, minmax(44px, 1fr));
+  gap: 4% 4%;
 }
-.html-game-ui__panel--menu .html-game-ui__menu-grid .html-game-ui__button {
-  font-size: clamp(11px, 3.4vw, 17px);
+.html-game-ui__panel--menu .html-game-ui__menu-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 8px;
+  border: 1px solid rgba(255, 218, 143, .96);
+  border-radius: 10px;
+  background: linear-gradient(180deg, #a32324 0%, #781014 54%, #4a080c 100%);
+  box-shadow:
+    inset 0 1px 3px rgba(255, 238, 195, .42),
+    inset 0 -4px 8px rgba(24, 0, 0, .45),
+    0 3px 0 #55200d,
+    0 5px 10px rgba(0, 0, 0, .3);
+  color: #ffe6b5;
+  font-size: clamp(11px, 3.2vw, 16px);
+  font-weight: 700;
+  letter-spacing: .045em;
+  text-shadow: 0 1px 2px #310407;
+}
+.html-game-ui__panel--menu .html-game-ui__menu-option::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(255, 222, 157, .26);
+  border-radius: 6px;
+  pointer-events: none;
+}
+.html-game-ui__panel--menu .html-game-ui__menu-option--hud { grid-column: 1 / -1; }
+.html-game-ui__panel--menu .html-game-ui__menu-icon {
+  flex: 0 0 auto;
+  color: #ffdc8b;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(19px, 5vw, 27px);
+  line-height: 1;
+  text-shadow: 0 1px 2px #3b0808, 0 0 7px rgba(255, 210, 111, .55);
+}
+.html-game-ui__panel--menu .html-game-ui__menu-label {
+  min-width: 0;
+  font-size: inherit;
+  line-height: 1.1;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.html-game-ui__panel--menu .html-game-ui__menu-option:active {
+  transform: translateY(1px);
+  filter: brightness(1.12);
+}
+.html-game-ui__panel--menu .html-game-ui__menu-option:focus-visible {
+  outline: 2px solid #fff0bd;
+  outline-offset: 3px;
 }
 .html-game-ui__info-title {
   position: absolute; top: 23%; left: 15%; right: 15%;

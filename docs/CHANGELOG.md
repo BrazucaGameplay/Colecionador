@@ -1,3 +1,9 @@
+## 2.41.373 — redesenhar o Menu principal (28/12/2026)
+
+- Redesenhada somente a janela principal do Menu com acabamento vermelho e dourado, título e botões com ícones.
+- Reorganizadas as opções em duas linhas de acesso a Vestiário/Ranking e Áudio/FPS, com Configurações de HUD em largura total.
+- Mantidos os destinos, ações e funcionamento dos cinco comandos; os demais painéis não foram alterados.
+
 ## 2.41.372 — restringir a padronização ao Menu (28/12/2026)
 
 - Aplicada a classe de layout padrão somente ao painel Menu, mantendo os demais painéis com suas configurações anteriores.

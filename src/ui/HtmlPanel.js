@@ -110,20 +110,31 @@ export default class HtmlPanel {
   }
 
   buildMenu() {
+    this.content.append(element('div', 'html-game-ui__menu-title', 'MENU'));
     const grid = element('div', 'html-game-ui__menu-grid');
-    grid.append(imageButton('ÁUDIO', UI.button400, () => this.owner.openPanel('audio-settings')));
+    const option = (label, glyph, onClick, className = '') => {
+      const button = imageButton(label, null, onClick, 'html-game-ui__menu-option ' + className);
+      const caption = button.querySelector('span');
+      caption.classList.add('html-game-ui__menu-label');
+      button.insertBefore(element('span', 'html-game-ui__menu-icon', glyph), caption);
+      return button;
+    };
+
+    grid.append(option('VESTIÁRIO', '♜', () => this.owner.openPanel('wardrobe')));
+    grid.append(option('RANKING', '♛', () => this.owner.openPanel('ranking')));
+
+    grid.append(option('ÁUDIO', '♫', () => this.owner.openPanel('audio-settings')));
     const target = this.owner.scene.scene.get('Game')?.performanceMonitor;
-    const monitor = imageButton(target?.enabled ? 'FPS ON' : 'FPS', UI.button400, () => {
+    const monitor = option(target?.enabled ? 'FPS ON' : 'FPS', '▣', () => {
       const enabled = !Boolean(target?.enabled);
       target?.setEnabled(enabled);
       monitor.setAttribute('aria-pressed', String(enabled));
-      monitor.querySelector('span').textContent = enabled ? 'FPS ON' : 'FPS';
+      monitor.querySelector('.html-game-ui__menu-label').textContent = enabled ? 'FPS ON' : 'FPS';
     });
     monitor.setAttribute('aria-pressed', String(Boolean(target?.enabled)));
     grid.append(monitor);
-    grid.append(imageButton('VESTIÁRIO', UI.button400, () => this.owner.openPanel('wardrobe')));
-    grid.append(imageButton('RANKING', UI.button400, () => this.owner.openPanel('ranking')));
-    grid.append(imageButton('CONFIGURAÇÕES DE HUD', UI.button400, () => this.owner.openPanel('hud-settings')));
+
+    grid.append(option('CONFIGURAÇÕES DE HUD', '⚙', () => this.owner.openPanel('hud-settings'), 'html-game-ui__menu-option--hud'));
     this.content.append(grid);
   }
 

@@ -32,7 +32,7 @@ Uma ilha jogável é montada por vez. `IslandLoader` carrega e libera assets esp
 
 ## Interface
 
-O painel Menu utiliza a classe de layout padrão do PanelFrame. Os demais painéis preservam suas configurações visuais e estruturais próprias.
+O painel principal do Menu possui visual próprio em vermelho e dourado, com título e cinco opções organizadas em duas colunas (Vestiário/Ranking e Áudio/FPS) e uma ação de largura total (Configurações de HUD). O redesenho altera somente a janela principal; os painéis abertos por essas opções mantêm seus visuais e estruturas independentes.
 
 A HUD de combate permite reposicionar o botão de ataque, três slots de habilidade e três slots de poção com toque longo de 380 ms seguido de arraste. Cada indicador A pertence visualmente ao respectivo slot e acompanha sua posição como parte do mesmo conjunto móvel; não possui posição independente. Os sete controles usam um círculo de contorno único, fundo transparente e tamanho uniforme. Cada posição é salva automaticamente no armazenamento local do navegador em coordenadas proporcionais ao espaço disponível e reaplicada ao redimensionar ou reabrir o jogo; os controles permanecem limitados à tela. O menu principal inclui Configurações de HUD, com a ação Restaurar layout inicial. O reset remove somente as posições personalizadas da HUD e reaplica a disposição padrão da versão publicada. A chave de armazenamento da HUD é versionada para impedir que coordenadas antigas desloquem o novo layout.
 
