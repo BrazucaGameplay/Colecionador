@@ -1,3 +1,9 @@
+## 2.41.376 — criar botão de saída próprio para o Vestiário (28/12/2026)
+
+- O botão de fechar do Vestiário recebe desenho próprio em vermelho e dourado, sem reutilizar a arte de fechar dos outros painéis.
+- O indicador “EM USO” volta a ser texto de estado, sem aparência ou comportamento de botão.
+- Nenhum outro painel ou ação de skin é alterado.
+
 ## 2.41.375 — integrar o indicador de skin equipada ao Menu (28/12/2026)
 
 - Substituído o botão desabilitado “EM USO” por um indicador de estado próprio, com acabamento vermelho e dourado coerente com a moldura do Menu.

@@ -149,47 +149,57 @@
   cursor: pointer;
   touch-action: manipulation;
 }
-.html-game-ui__wardrobe-equipped-badge {
+.html-game-ui__wardrobe-equipped-label {
   grid-column: 2;
   grid-row: 3;
-  align-self: start;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
+  align-self: center;
+  display: block;
   width: 100%;
-  min-height: 44px;
-  padding: 6px 5px;
-  border: 1px solid rgba(255, 218, 143, .96);
-  border-radius: 9px;
-  background:
-    linear-gradient(180deg, rgba(171, 35, 36, .98), rgba(105, 12, 17, .98)),
-    #781014;
-  box-shadow:
-    inset 0 0 0 2px rgba(255, 222, 157, .2),
-    inset 0 1px 3px rgba(255, 238, 195, .3),
-    0 2px 0 #55200d;
   color: #ffe6b5;
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(11px, 2.8vw, 13px);
+  font-size: clamp(12px, 3vw, 15px);
   font-weight: 700;
-  letter-spacing: .12em;
-  text-shadow: 0 1px 2px #310407;
+  letter-spacing: .16em;
+  text-align: center;
+  text-shadow: 0 1px 3px #310407, 0 0 8px rgba(255, 211, 130, .3);
   pointer-events: none;
 }
-.html-game-ui__wardrobe-equipped-badge::before {
-  content: '✓';
+.html-game-ui__panel--wardrobe .html-game-ui__close--wardrobe {
+  top: 4.5%;
+  right: 4.5%;
   display: grid;
   place-items: center;
-  width: 19px;
-  height: 19px;
-  border: 1px solid rgba(255, 224, 160, .9);
+  width: clamp(44px, 10%, 58px);
+  padding: 0 0 3px;
+  border: 2px solid #ffe09a;
   border-radius: 50%;
-  color: #ffe7ad;
+  background:
+    radial-gradient(circle at 32% 25%, #e45a3c 0%, #a8171c 43%, #5a080e 100%);
+  box-shadow:
+    0 0 0 3px #71330f,
+    0 0 0 5px rgba(255, 211, 120, .88),
+    inset 0 0 0 2px rgba(255, 231, 173, .35),
+    inset 0 -5px 9px rgba(30, 0, 0, .5),
+    0 3px 9px rgba(0, 0, 0, .55);
+  color: #fff0bd;
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: 12px;
+  font-size: clamp(31px, 7.5vw, 42px);
+  font-weight: 400;
   line-height: 1;
-  box-shadow: inset 0 0 5px rgba(255, 220, 140, .18);
+  text-shadow: 0 2px 3px #51070a, 0 0 8px rgba(255, 221, 145, .75);
+  cursor: pointer;
+}
+.html-game-ui__panel--wardrobe .html-game-ui__close--wardrobe::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(255, 225, 157, .72);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.html-game-ui__panel--wardrobe .html-game-ui__close--wardrobe:active {
+  transform: scale(.95);
+  filter: brightness(1.15);
 }
 .html-game-ui__wardrobe-action.is-equipped {
   border-color: rgba(255, 226, 160, .9);

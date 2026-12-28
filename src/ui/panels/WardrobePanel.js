@@ -53,7 +53,7 @@ export default class WardrobePanel {
       const state = element('span', 'html-game-ui__wardrobe-card-state', equipped ? 'EQUIPADA' : '');
       let action;
       if (equipped && isDefault) {
-        action = element('span', 'html-game-ui__wardrobe-equipped-badge', 'EM USO');
+        action = element('span', 'html-game-ui__wardrobe-equipped-label', 'EM USO');
         action.setAttribute('aria-label', 'Novato equipado');
       } else {
         action = element('button', 'html-game-ui__wardrobe-action' + (equipped ? ' is-equipped' : ''));
