@@ -1,3 +1,9 @@
+## 2.41.357 — ajustar ataques do Sentinela Caído e do Vigia do Pântano (27/12/2026)
+
+- Sentinela Caído: ataque base aumentado de 150 para 165.
+- Vigia do Pântano: intervalo do Raio Laser reduzido de 3 segundos para 1,5 segundo (recarga de 1.500 ms).
+- Versão PATCH: 2.41.356 → 2.41.357.
+
 ## 2.41.356 — adicionar Vigor Escalonado ao Sentinela Caído (27/12/2026)
 
 - Adicionada a passiva Vigor Escalonado: +10 de Vida máxima por nível atual do jogador.
