@@ -1,3 +1,12 @@
+## 2.41.348 — reconstruir o preenchimento dinâmico da HUD (27/12/2026)
+
+- Refeito o preenchimento de HP e EN com texturas de alta resolução, gradiente ancorado à largura total do canal e recorte proporcional ao valor atual.
+- A extremidade do preenchimento acompanha o percentual sem arredondar indevidamente os dois lados; brilho e sombra internos são recortados ao preenchimento.
+- Valores renderizados em resolução 4x, com tamanho adaptativo, contorno e contraste reforçados.
+- Texturas reutilizadas e atualizadas somente quando o percentual muda; removidas no encerramento da HUD.
+- Preservadas a arte original da moldura, as fontes dos valores, os cálculos de status e os controles da HUD.
+- Versão PATCH: 2.41.347 → 2.41.348.
+
 ## 2.41.347 — corrigir legibilidade das barras e camada dos modais (27/12/2026)
 
 - Ajustados o início e a largura dos preenchimentos para acompanhar melhor os canais da moldura.
