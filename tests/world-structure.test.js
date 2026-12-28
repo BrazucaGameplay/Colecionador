@@ -148,8 +148,17 @@ test('a escala visual padrão do protagonista foi aumentada sem alterar os quadr
 });
 
 
+test('a NPC da Base reproduz o chute no boneco em loop com 12 quadros', () => {
+  const npc = ISLAND_07_LAYOUT.find(item => item.id === 'island-07-quest-npc');
+  assert.ok(npc);
+  assert.equal(npc.assetKey, 'island-07-quest-npc');
+  assert.deepEqual(npc.animation, { key: 'island-07-quest-npc-training-loop', frameCount: 12, frameRate: 8, repeat: -1 });
+  assert.equal(npc.x, 2480);
+  assert.equal(npc.y, 1540);
+});
+
 test('todas as estruturas da Base possuem colisão proporcional à sua largura visual', () => {
-  assert.equal(ISLAND_07_LAYOUT.length, 8);
+  assert.equal(ISLAND_07_LAYOUT.length, 9);
   for (const item of ISLAND_07_LAYOUT) {
     const shapes = item.collision?.shapes;
     assert.ok(Array.isArray(shapes) && shapes.length > 0, 'Colisão ausente: ' + item.id);

@@ -26,7 +26,8 @@ const ISLAND_TELEPORT_ICONS = Object.freeze({
 function readPngInfo(buffer, label) {
   const signature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
   if (buffer.length < 24 || !buffer.subarray(0, 8).equals(signature)) throw new Error('Asset não é um PNG válido: ' + label);
-  return { width: buffer.readUInt32BE(16), height: buffer.readUInt32BE(20) };
+  const colorType = buffer[25];
+  return { width: buffer.readUInt32BE(16), height: buffer.readUInt32BE(20), hasAlpha: colorType === 4 || colorType === 6 };
 }
 
 function readWebpInfo(buffer, label) {
@@ -283,10 +284,11 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
       ['island-07-bestiary', { path: 'assets/world/islands/base/bestiario_256px.webp', count: 1 }],
       ['island-07-shop', { path: 'assets/world/islands/base/loja_356px.webp', width: 356, height: 356, count: 1 }],
       ['island-07-house', { path: 'assets/world/islands/base/casa.webp', width: 356, height: 356, count: 1 }],
-      ['island-07-altar', { path: 'assets/world/islands/base/altar-sacrificio.webp', width: 624, height: 468, count: 1, frameWidth: 156, frameHeight: 156, frameCount: 12 }]
+      ['island-07-altar', { path: 'assets/world/islands/base/altar-sacrificio.webp', width: 624, height: 468, count: 1, frameWidth: 156, frameHeight: 156, frameCount: 12, columns: 4, rows: 3 }],
+      ['island-07-quest-npc', { path: 'assets/npc/npc-mission-training-kick-12f-6x2-1086x362.png', width: 1086, height: 362, count: 1, frameWidth: 181, frameHeight: 181, frameCount: 12, columns: 6, rows: 2 }]
     ]);
     const portalInteraction = config.interactions?.islandHub;
-    if (layout.length !== 8 || assetKeys.size !== expectedAssets.size ||
+    if (layout.length !== 9 || assetKeys.size !== expectedAssets.size ||
         config.assets?.structures?.length !== expectedAssets.size ||
         config.assets?.portal || config.assets?.trees?.length ||
         config.spawnZones?.length !== 0 ||
@@ -322,13 +324,16 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
         }
       }
       const structurePath = await requireAsset(asset, entry.id, key);
-      const info = readWebpInfo(await readFile(structurePath), 'public/' + asset.path);
+      const structureBytes = await readFile(structurePath);
+      const info = asset.path.toLowerCase().endsWith('.png')
+        ? readPngInfo(structureBytes, 'public/' + asset.path)
+        : readWebpInfo(structureBytes, 'public/' + asset.path);
       if (!info.hasAlpha || (expected.width && info.width !== expected.width) ||
           (expected.height && info.height !== expected.height)) {
         throw new Error('Asset da Base deve preservar canal alfa e dimensões definidas: ' + asset.path);
       }
       if (expected.frameCount && (asset.frameWidth !== expected.frameWidth || asset.frameHeight !== expected.frameHeight ||
-          asset.frameCount !== expected.frameCount || info.width !== asset.frameWidth * 4 || info.height !== asset.frameHeight * 3 ||
+          asset.frameCount !== expected.frameCount || info.width !== asset.frameWidth * (expected.columns || 4) || info.height !== asset.frameHeight * (expected.rows || 3) ||
           items.some(item => item.animation?.frameCount !== expected.frameCount))) {
         throw new Error('Spritesheet do altar deve possuir 12 quadros de 156 × 156 em grade 4 × 3: ' + asset.path);
       }

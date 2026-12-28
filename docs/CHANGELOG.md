@@ -1,3 +1,11 @@
+## 2.41.368 — adicionar NPC animada à Base (28/12/2026)
+
+- Registrada a spritesheet PNG da NPC da Base (1086 × 362, RGBA), com 12 quadros de 181 × 181 em grade 6 × 2.
+- A animação de chute no boneco de treinamento é reproduzida em loop a 8 FPS, em uma única direção.
+- Adicionada a NPC como estrutura animada da Base, com ponto de apoio e colisão no mapa.
+- O fluxo funcional de missões e recompensas não foi alterado.
+- Versão PATCH: 2.41.367 → 2.41.368.
+
 ## 2.41.367 — adicionar apelidos públicos e ranking (28/12/2026)
 
 - Cada conta recebe um apelido público aleatório, gerado no servidor e protegido por unicidade no banco.
