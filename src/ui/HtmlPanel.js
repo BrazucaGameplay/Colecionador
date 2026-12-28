@@ -88,7 +88,8 @@ export default class HtmlPanel {
     if (key === 'profile') this.buildProfile(skin);
     else if (key === 'audio-settings') this.buildAudioSettings();
     else if (key === 'wardrobe') this.wardrobePanel = new WardrobePanel(this.game, this.content);
-    else if (key === 'menu') this.buildMenu();\n    else if (key === 'ranking') this.buildRanking();
+    else if (key === 'menu') this.buildMenu();
+    else if (key === 'ranking') this.buildRanking();
     else if (key === 'hud-settings') this.buildHudSettings();
     else if (key === 'islands') this.buildIslandSelection();
     else if (key === 'house') this.buildHouse();
