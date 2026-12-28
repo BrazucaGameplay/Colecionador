@@ -893,6 +893,7 @@ export default class Game extends Phaser.Scene {
   beginPlayerDefeat() {
     if (this._deathFlowStarted || !this.player || this.player.alive) return;
     this._deathFlowStarted = true;
+    this._playerDefeatedAt = Date.now();
     this.movementEngine?.setPaused(true);
     this.movementEngine?.clearManualDestination();
     this.movementEngine?.resetIntent('player');

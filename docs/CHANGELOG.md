@@ -1,3 +1,10 @@
+## 2.41.363 — iniciar automaticamente a espera para ressuscitar (28/12/2026)
+
+- A contagem de três minutos começa no instante da morte, incluindo o tempo da animação de derrota.
+- A opção de anúncio permanece disponível durante toda a contagem; o contador é apenas informativo.
+- Se o prazo terminar enquanto um anúncio ou sua autorização estiver em processamento, o retorno aguarda essa resposta para evitar conflito entre os fluxos.
+- Versão PATCH: 2.41.362 → 2.41.363.
+
 ## 2.41.362 — adicionar ressuscitação por anúncio recompensado (28/12/2026)
 
 - Integrado o formato Rewarded fora da página do Google Publisher Tag usando a unidade `/23419276833/hp_web_revive`.

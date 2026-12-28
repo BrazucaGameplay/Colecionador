@@ -68,7 +68,7 @@ A infraestrutura Durable Object SQLite `GameSession`, tickets e WebSocket da ver
 
 ### Ressuscitação por anúncio
 
-A tela de derrota oferece duas alternativas: assistir a um anúncio Rewarded fora da página via Google Publisher Tag (unidade `/23419276833/hp_web_revive`) ou aguardar três minutos. A ressuscitação por anúncio depende do evento `rewardedSlotGranted`, do comando autenticado `player.revive` e da autorização confirmada pelo Worker. O Worker registra o evento com recibo idempotente por conta; a confirmação de visualização vem do cliente GPT e não é uma validação server-side independente do Google.
+A tela de derrota inicia automaticamente a contagem de três minutos no instante da morte, inclusive durante a animação. A opção de assistir a um anúncio Rewarded fora da página via Google Publisher Tag (unidade `/23419276833/hp_web_revive`) permanece disponível durante toda a contagem. A ressuscitação por anúncio depende do evento `rewardedSlotGranted`, do comando autenticado `player.revive` e da autorização confirmada pelo Worker. Se o prazo terminar enquanto o anúncio ou a autorização estiverem em processamento, o retorno aguarda a conclusão desse fluxo. O Worker registra o evento com recibo idempotente por conta; a confirmação de visualização vem do cliente GPT e não é uma validação server-side independente do Google.
 
 ## Organização e manutenção
 

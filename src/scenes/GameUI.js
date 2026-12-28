@@ -18,6 +18,8 @@ export default class GameUI extends Phaser.Scene {
     this.defeatStatus = null;
     this.defeatBusy = false;
     this.defeatCompleted = false;
+    this.defeatWaitExpired = false;
+    this.defeatDeadline = 0;
   }
 
   create() {
@@ -56,6 +58,8 @@ export default class GameUI extends Phaser.Scene {
     if (this.defeatOverlay) return;
     this.defeatCompleted = false;
     this.defeatBusy = false;
+    this.defeatWaitExpired = false;
+    this.defeatDeadline = (Number(this.gameScene?._playerDefeatedAt) || Date.now()) + 180000;
     this.defeatOnComplete = onComplete;
     this.htmlUI?.closePanel();
     this.gameScene?.touchInput?.setInputBlocked(true);
@@ -75,14 +79,20 @@ export default class GameUI extends Phaser.Scene {
     this.defeatAdButton = this.add.text(centerX, size.height * 0.56, 'ASSISTIR ANÚNCIO E REVIVER', buttonStyle)
       .setOrigin(0.5).setScrollFactor(0).setDepth(10002).setAlpha(0).setInteractive({ useHandCursor: true });
     this.defeatAdButton.on('pointerdown', () => void this.handleRewardedRevive());
-    this.defeatWaitButton = this.add.text(centerX, size.height * 0.68, 'AGUARDAR 03:00', {
+    this.defeatWaitButton = this.add.text(centerX, size.height * 0.68, 'AGUARDANDO 03:00', {
       ...buttonStyle, backgroundColor: '#343b49'
-    }).setOrigin(0.5).setScrollFactor(0).setDepth(10002).setAlpha(0).setInteractive({ useHandCursor: true });
-    this.defeatWaitButton.on('pointerdown', () => this.startDefeatWait());
+    }).setOrigin(0.5).setScrollFactor(0).setDepth(10002).setAlpha(0);
     this.defeatStatus = this.add.text(centerX, size.height * 0.81, 'Ou aguarde três minutos para retornar.', {
       fontFamily: 'Arial, sans-serif', fontSize: '13px', color: '#d1d5db', align: 'center',
       wordWrap: { width: size.width * 0.86 }
     }).setOrigin(0.5).setScrollFactor(0).setDepth(10002).setAlpha(0);
+    this.updateDefeatCountdown();
+    if (!this.defeatCompleted) {
+      this.defeatWaitTimer = this.time.addEvent({
+        delay: 250, loop: true,
+        callback: () => this.updateDefeatCountdown()
+      });
+    }
     this.tweens.add({
       targets: this.defeatOverlay, alpha: 1, duration: 420, ease: 'Sine.easeIn',
       onComplete: () => {
@@ -105,8 +115,12 @@ export default class GameUI extends Phaser.Scene {
     if (this.defeatCompleted || !this.gameScene) return;
     if (!granted) {
       this.defeatBusy = false;
+      if (this.defeatWaitExpired) {
+        this.completeDefeat(false);
+        return;
+      }
       this.defeatAdButton?.setText('TENTAR ANÚNCIO NOVAMENTE').setAlpha(1).setInteractive({ useHandCursor: true });
-      this.defeatStatus?.setText('Nenhum anúncio disponível. Você pode tentar novamente ou aguardar 3 minutos.');
+      this.defeatStatus?.setText('Nenhum anúncio disponível. Você pode tentar novamente enquanto aguarda.');
       return;
     }
     this.defeatAdButton?.setText('RECOMPENSA RECEBIDA').setAlpha(0.55);
@@ -118,34 +132,29 @@ export default class GameUI extends Phaser.Scene {
       return;
     }
     this.defeatBusy = false;
-    this.defeatStatus?.setText('O servidor não confirmou a recompensa. Aguarde 3 minutos para reviver.');
+    if (this.defeatWaitExpired) {
+      this.completeDefeat(false);
+      return;
+    }
+    this.defeatStatus?.setText('O servidor não confirmou a recompensa. Você poderá retornar quando a contagem terminar.');
   }
 
-  startDefeatWait() {
-    if (this.defeatBusy || this.defeatCompleted || this.defeatWaitTimer) return;
-    this.defeatAdButton?.disableInteractive().setAlpha(0.45);
-    this.defeatWaitButton?.disableInteractive();
-    let remaining = 180;
-    const updateLabel = () => {
-      const minutes = String(Math.floor(remaining / 60)).padStart(2, '0');
-      const seconds = String(remaining % 60).padStart(2, '0');
-      this.defeatWaitButton?.setText(`AGUARDANDO ${minutes}:${seconds}`);
-    };
-    updateLabel();
-    this.defeatStatus?.setText('Você poderá retornar quando a contagem terminar.');
-    this.defeatWaitTimer = this.time.addEvent({
-      delay: 1000, loop: true,
-      callback: () => {
-        remaining -= 1;
-        if (remaining <= 0) {
-          this.defeatWaitTimer?.remove(false);
-          this.defeatWaitTimer = null;
-          this.completeDefeat(false);
-          return;
-        }
-        updateLabel();
-      }
-    });
+  updateDefeatCountdown() {
+    if (this.defeatCompleted || !this.defeatWaitButton) return;
+    const remaining = Math.max(0, Math.ceil((this.defeatDeadline - Date.now()) / 1000));
+    const minutes = String(Math.floor(remaining / 60)).padStart(2, '0');
+    const seconds = String(remaining % 60).padStart(2, '0');
+    this.defeatWaitButton.setText(`AGUARDANDO ${minutes}:${seconds}`);
+    if (remaining > 0) return;
+
+    this.defeatWaitTimer?.remove(false);
+    this.defeatWaitTimer = null;
+    if (this.defeatBusy) {
+      this.defeatWaitExpired = true;
+      this.defeatStatus?.setText('Tempo encerrado. Aguardando a conclusão do anúncio...');
+      return;
+    }
+    this.completeDefeat(false);
   }
 
   completeDefeat(alreadyRevived = false) {
