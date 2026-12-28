@@ -25,7 +25,6 @@ export const CHARACTER_SKINS = Object.freeze({
     id: 'skin_01',
     name: 'Skin Flamejante',
     cardAsset: 'assets/cards/skin/skin-flamejante-690x1035-q90.webp',
-    shopPrice: 10,
     status: 'ready',
     selectable: true,
     directory: 'assets/characters/sprites/skin_01/',
@@ -42,7 +41,6 @@ export const CHARACTER_SKINS = Object.freeze({
     id: 'skin_2',
     name: 'Skin Slime',
     cardAsset: 'assets/cards/skin/skin-slime-690x1035-q90.webp',
-    shopPrice: 10,
     status: 'ready',
     selectable: true,
     directory: 'assets/characters/sprites/skin_2/',
@@ -58,7 +56,6 @@ export const CHARACTER_SKINS = Object.freeze({
   skin_lobo: Object.freeze({
     id: 'skin_lobo',
     name: 'Lobo Invernal',
-    shopPrice: 10,
     status: 'ready',
     selectable: true,
     directory: 'assets/characters/sprites/skin-lobo/',

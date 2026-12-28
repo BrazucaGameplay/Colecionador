@@ -52,7 +52,7 @@ O endpoint `POST /v1/commands` aceita uma lista fechada de operações:
 | Comando | Entrada do cliente | Decisão exclusiva do servidor |
 |---|---|---|
 | `inventory.purchase` | `itemId`, `quantity` | preço do catálogo, saldo e concessão |
-| `skin.purchase` | `skinId` | preço do catálogo, saldo, propriedade única e concessão da carta de skin |
+| `skin.purchase` | `skinId` | rejeitado enquanto não houver preço de loja definido para a skin |
 | `inventory.consume` | `itemId`, `quantity` | propriedade, consumo e ativação da garantia de qualidade |
 | `waifu.gift` | `instanceId`, `itemId` | propriedade, item presente, consumo e EXP de intimidade |
 | `waifu.sacrifice` | lista de `instanceId` | elegibilidade, fórmula compartilhada do Altar, remoção e crédito |

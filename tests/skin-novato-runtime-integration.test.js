@@ -13,8 +13,7 @@ const cardDirectory = path.join(root, 'public/assets/cards/skin');
 test('Novato é a skin inicial e possui carta e retrato WebP próprios', async () => {
   assert.equal(DEFAULT_CHARACTER_SKIN, 'skin_novato');
   assert.equal(CHARACTER_SKINS.skin_novato.shopPrice, undefined);
-  assert.equal(CHARACTER_SKINS.skin_01.shopPrice, 10);
-  assert.equal(CHARACTER_SKINS.skin_2.shopPrice, 10);
+  for (const skin of Object.values(CHARACTER_SKINS)) assert.equal(skin.shopPrice, undefined);
   for (const file of ['novato_carta.webp', 'novato_perfil.webp']) {
     const bytes = await readFile(path.join(cardDirectory, file));
     assert.equal(bytes.toString('ascii', 0, 4), 'RIFF');

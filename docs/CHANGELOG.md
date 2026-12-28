@@ -1,3 +1,10 @@
+## 2.41.360 — retirar skins da Loja e preservar coleções existentes (28/12/2026)
+
+- Removidas da Loja as opções de compra de Skin Flamejante, Skin Slime e Lobo Invernal.
+- O catálogo, os assets, a seleção no Vestiário e as cartas já pertencentes às contas permanecem intactos.
+- O servidor rejeita compras de skin pelo comando legado enquanto não houver preço de loja; futuras formas de obtenção serão definidas posteriormente.
+- Versão PATCH: 2.41.359 → 2.41.360.
+
 ## 2.41.358 — alinhar validação do Vigia ao novo intervalo do laser (27/12/2026)
 
 - Corrigida a validação do Vigia do Pântano para aceitar o intervalo aprovado de 1,5 segundo (1.500 ms) do laser.

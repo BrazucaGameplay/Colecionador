@@ -51,58 +51,29 @@ test('migração transfere Skin 2 sem remover a carta inicial Novato', () => {
   assert.equal('activeWaifuSkinIds' in state, false);
 });
 
-test('compra de skin debita 10 Gold e concede uma carta única no servidor', async () => {
+test('servidor bloqueia a compra de todas as skins pela Loja', async () => {
+  const db = { DB: createCommandDatabase() };
   const state = initializeProtectedState({
     progressionAuthorityVersion: 1,
-    inventoryGold: 20,
-    skinCards: ['skin_novato'],
-    selectedSkinId: 'skin_novato'
-  });
-  const response = await executeProgressionCommand(
-    { DB: createCommandDatabase() },
-    'uid-test',
-    {
-      commandId: 'b0f2b02c-0ed2-4c0b-a3b4-5ed48c5d4b11',
-      type: 'skin.purchase',
-      expectedRevision: 0,
-      payload: { skinId: 'skin_01' }
-    },
-    { state, revision: 0 }
-  );
-  assert.equal(response.result.changed, true);
-  assert.equal(response.result.totalCost, 10);
-  assert.equal(response.account.state.inventoryGold, 10);
-  assert.deepEqual(response.account.state.skinCards, ['skin_novato', 'skin_01']);
-});
-
-test('servidor rejeita compra duplicada ou sem Gold suficiente', async () => {
-  const db = { DB: createCommandDatabase() };
-  const owned = initializeProtectedState({
-    progressionAuthorityVersion: 1,
     inventoryGold: 100,
-    skinCards: ['skin_novato', 'skin_01']
+    skinCards: ['skin_novato', 'skin_01'],
+    selectedSkinId: 'skin_01'
   });
-  await assert.rejects(
-    executeProgressionCommand(db, 'uid-test', {
-      commandId: 'b0f2b02c-0ed2-4c0b-a3b4-5ed48c5d4b12',
-      type: 'skin.purchase', expectedRevision: 0, payload: { skinId: 'skin_01' }
-    }, { state: owned, revision: 0 }),
-    error => error.code === 'SKIN_ALREADY_OWNED'
-  );
-  const poor = initializeProtectedState({
-    progressionAuthorityVersion: 1,
-    inventoryGold: 9,
-    skinCards: ['skin_novato']
-  });
-  await assert.rejects(
-    executeProgressionCommand(db, 'uid-test', {
-      commandId: 'b0f2b02c-0ed2-4c0b-a3b4-5ed48c5d4b13',
-      type: 'skin.purchase', expectedRevision: 0, payload: { skinId: 'skin_2' }
-    }, { state: poor, revision: 0 }),
-    error => error.code === 'INSUFFICIENT_GOLD'
-  );
+  for (const [index, skinId] of ['skin_01', 'skin_2', 'skin_lobo'].entries()) {
+    await assert.rejects(
+      executeProgressionCommand(db, 'uid-test', {
+        commandId: 'b0f2b02c-0ed2-4c0b-a3b4-5ed48c5d4b' + (20 + index),
+        type: 'skin.purchase',
+        expectedRevision: 0,
+        payload: { skinId }
+      }, { state, revision: 0 }),
+      error => error.code === 'INVALID_SKIN_PURCHASE'
+    );
+  }
+  assert.equal(state.inventoryGold, 100);
+  assert.deepEqual(state.skinCards, ['skin_novato', 'skin_01']);
+  assert.equal(state.selectedSkinId, 'skin_01');
 });
-
 
 test('sacrifício remove cartas e credita Moedas Demoníacas na transação protegida', async () => {
   const definition = (await import('../src/data/waifus/catalog.js')).WAIFU_CATALOG[0];
