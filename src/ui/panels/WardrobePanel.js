@@ -51,16 +51,20 @@ export default class WardrobePanel {
 
       const name = element('h2', 'html-game-ui__wardrobe-card-name', skin.name);
       const state = element('span', 'html-game-ui__wardrobe-card-state', equipped ? 'EQUIPADA' : '');
-      const action = element('button', 'html-game-ui__wardrobe-action' + (equipped ? ' is-equipped' : ''));
-      action.type = 'button';
-      action.textContent = equipped
-        ? (isDefault ? 'EM USO' : 'DESEQUIPAR')
-        : 'EQUIPAR';
-      action.disabled = this.busy || (equipped && isDefault);
-      action.setAttribute('aria-label', equipped && !isDefault
-        ? 'Desequipar ' + skin.name + ' e voltar para Novato'
-        : equipped ? 'Novato equipado' : 'Equipar ' + skin.name);
-      action.addEventListener('click', () => this.equip(equipped ? DEFAULT_CHARACTER_SKIN : skin.id));
+      let action;
+      if (equipped && isDefault) {
+        action = element('span', 'html-game-ui__wardrobe-equipped-badge', 'EM USO');
+        action.setAttribute('aria-label', 'Novato equipado');
+      } else {
+        action = element('button', 'html-game-ui__wardrobe-action' + (equipped ? ' is-equipped' : ''));
+        action.type = 'button';
+        action.textContent = equipped ? 'DESEQUIPAR' : 'EQUIPAR';
+        action.disabled = this.busy;
+        action.setAttribute('aria-label', equipped
+          ? 'Desequipar ' + skin.name + ' e voltar para Novato'
+          : 'Equipar ' + skin.name);
+        action.addEventListener('click', () => this.equip(equipped ? DEFAULT_CHARACTER_SKIN : skin.id));
+      }
 
       card.append(image, name, state, action);
       this.gallery.append(card);

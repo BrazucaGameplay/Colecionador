@@ -1,3 +1,8 @@
+## 2.41.375 — integrar o indicador de skin equipada ao Menu (28/12/2026)
+
+- Substituído o botão desabilitado “EM USO” por um indicador de estado próprio, com acabamento vermelho e dourado coerente com a moldura do Menu.
+- Mantidas as ações Equipar e Desequipar das demais skins.
+
 ## 2.41.374 — integrar o Vestiário ao visual do Menu (28/12/2026)
 
 - O Vestiário passa a usar a mesma moldura vermelha e dourada do Menu principal, mantendo o botão de fechar.
