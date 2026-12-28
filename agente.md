@@ -60,6 +60,19 @@ O autor é a autoridade máxima sobre as decisões do projeto. Uma instrução e
 - Mensagens de commit em português, no imperativo e descrevendo a alteração.
 - Se a ferramenta disponível não permitir preservar os arquivos ou conferir o resultado antes de publicar, interromper e explicar a limitação. Não experimentar métodos alternativos em produção.
 
+
+### Recuperação obrigatória do SHA da árvore Git
+
+A ausência do SHA da árvore na resposta inicial de uma ferramenta não comprova que o dado esteja indisponível. Antes de interromper uma alteração que dependa da árvore-base:
+
+1. Na resposta da branch, extrair o HEAD de `commit.sha` e a árvore-base de `commit.commit.tree.sha`. A resposta pode chegar como JSON dentro de `content` ou em campos estruturados; inspecionar o objeto retornado, sem depender de uma visualização textual truncada.
+2. Se a consulta da branch não fornecer o objeto de commit completo, consultar diretamente `GET /repos/{owner}/{repo}/git/commits/{HEAD}` e extrair `tree.sha` do commit retornado.
+3. Se necessário, consultar `GET /repos/{owner}/{repo}/git/trees/{tree_sha}?recursive=1` para inspecionar a árvore. Não confundir o SHA do commit, o SHA do blob de um arquivo e o SHA da árvore.
+4. Só declarar a consulta da árvore indisponível depois de tentar as alternativas acima e registrar qual chamada falhou e o erro efetivamente retornado. Uma resposta truncada na interface não é evidência de ausência do campo; usar a leitura estruturada/extração do JSON.
+5. Nunca interromper apenas porque uma primeira ferramenta não exibiu o campo esperado. Também nunca inventar ou reutilizar um SHA antigo: todos os valores devem pertencer ao HEAD confirmado na Fase A.
+
+Para commits com vários arquivos, usar o SHA da árvore extraído do HEAD confirmado como `base_tree_sha` em `create_tree`, enviando somente os caminhos alterados. Antes de atualizar `main`, conferir o commit criado contra seu pai e validar que somente os arquivos previstos mudaram.
+
 ## 3. Versão do jogo e dependências
 
 A versão que importa para o autor é a **versão visível na tela do jogo**, usada para identificar qual atualização está publicada.

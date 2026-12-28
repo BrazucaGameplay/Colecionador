@@ -1,3 +1,10 @@
+## 2.41.355 — tornar robusta a recuperação da árvore Git (27/12/2026)
+
+- Documentado como extrair o SHA da árvore diretamente do objeto da branch e, como alternativa, consultar o commit pelo HEAD confirmado.
+- Diferenciado SHA de commit, árvore e blob; resposta truncada não pode ser tratada como ausência do dado.
+- Exigido registrar o erro real e esgotar as consultas alternativas antes de interromper uma alteração.
+- Versão PATCH: 2.41.354 → 2.41.355.
+
 ## 2.41.354 — ajustar custos de energia das habilidades de três waifus (27/12/2026)
 
 - Orca: custo da habilidade ativa atualizado para 15 de Energia.
