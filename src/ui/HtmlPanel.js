@@ -839,17 +839,12 @@ export default class HtmlPanel {
     this.portrait.addEventListener('load', () => { this.profilePortraitFallback.hidden = true; });
     this.portrait.addEventListener('error', () => { this.profilePortraitFallback.hidden = false; });
     this.profilePortraitFrame.append(this.profilePortraitFallback, this.portrait);
-    this.content.append(this.profilePortraitFrame);
-
-    this.swipeHints = element('div', 'html-game-ui__swipe-hints');
-    this.swipeHints.setAttribute('aria-hidden', 'true');
-    this.swipeHints.append(
-      element('span', 'html-game-ui__swipe-arrow html-game-ui__swipe-arrow--left', '‹'),
-      element('span', 'html-game-ui__swipe-arrow html-game-ui__swipe-arrow--right', '›')
-    );
-    this.content.append(this.swipeHints);
-
+    this.profileIdentity = element('div', 'html-game-ui__profile-identity');
+    this.profileHeader = element('header', 'html-game-ui__profile-header');
     this.statsPage = element('div', 'html-game-ui__stats-page');
+    this.statsPage.setAttribute('aria-label', 'Status do personagem');
+    this.attributesPage = element('div', 'html-game-ui__attributes-page');
+    this.attributesPage.setAttribute('aria-label', 'Atributos do personagem');
 
     this.publicName = element('div', 'html-game-ui__profile-public-name');
     this.publicNameLabel = element('span', 'html-game-ui__profile-public-name-label', 'APELIDO PÚBLICO');
@@ -870,7 +865,7 @@ export default class HtmlPanel {
     this.publicNameStatus.setAttribute('role', 'status');
     this.publicNameStatus.setAttribute('aria-live', 'polite');
     this.publicName.append(this.publicNameLabel, this.publicNameInput, this.publicNameSave, this.publicNameStatus);
-    this.content.append(this.publicName);
+    this.profileIdentity.append(this.publicName);
     this.loadPublicName();
 
     this.summary = element('section', 'html-game-ui__profile-summary');
@@ -889,7 +884,21 @@ export default class HtmlPanel {
     this.summaryFill = element('div', 'html-game-ui__profile-summary-fill');
     this.summaryTrack.append(this.summaryFill);
     this.summary.append(this.summaryTop, this.summaryExpRow, this.summaryTrack);
-    this.statsPage.append(this.summary);
+    this.profileIdentity.append(this.summary);
+    this.profileHeader.append(this.profilePortraitFrame, this.profileIdentity);
+    this.content.append(this.profileHeader);
+    this.profileTabs = element('nav', 'html-game-ui__profile-tabs');
+    this.profileTabs.setAttribute('role', 'tablist');
+    this.profileTabButtons = ['STATUS', 'ATRIBUTOS', 'EQUIPAMENTOS'].map((label, index) => {
+      const button = element('button', 'html-game-ui__profile-tab', label);
+      button.type = 'button';
+      button.setAttribute('role', 'tab');
+      button.setAttribute('aria-selected', 'false');
+      button.addEventListener('click', () => this.setPage(index, index > this.page ? 'forward' : 'backward'));
+      this.profileTabs.append(button);
+      return button;
+    });
+    this.content.append(this.profileTabs);
     this.vitals = element('section', 'html-game-ui__profile-vitals');
     this.vitalsBars = {};
     for (const vital of [
@@ -926,8 +935,8 @@ export default class HtmlPanel {
       const label = this.addText(row, 'html-game-ui__stat-label', definition.label);
       const value = this.addText(row, 'html-game-ui__stat-value', '');
       const controls = element('div', 'html-game-ui__stat-controls');
-      const minus = imageButton('−', UI.button200, () => this.removePendingStat(key), 'html-game-ui__minus');
-      const plus = imageButton('+', UI.button200, () => this.allocateStat(key), 'html-game-ui__plus');
+      const minus = imageButton('−', null, () => this.removePendingStat(key), 'html-game-ui__minus');
+      const plus = imageButton('+', null, () => this.allocateStat(key), 'html-game-ui__plus');
       controls.append(minus, plus);
       row.append(value, controls);
       const toggleDetails = event => {
@@ -950,10 +959,10 @@ export default class HtmlPanel {
     this.attributeDetails = element('section', 'html-game-ui__attribute-details');
     this.attributeDetails.hidden = true;
     this.attributesSection.append(this.attributeDetails);
-    this.confirmStatsButton = imageButton('CONFIRMAR', UI.button300, () => this.confirmPendingStats(), 'html-game-ui__confirm-stats');
+    this.confirmStatsButton = imageButton('CONFIRMAR', null, () => this.confirmPendingStats(), 'html-game-ui__confirm-stats');
     this.confirmStatsButton.hidden = true;
     this.attributesSection.append(this.confirmStatsButton);
-    this.statsPage.append(this.attributesSection);
+    this.attributesPage.append(this.attributesSection);
 
     this.derivedStats = element('div', 'html-game-ui__derived-groups');
     this.derivedStatValues = {};
@@ -976,8 +985,8 @@ export default class HtmlPanel {
       this.derivedStats.append(section);
     }
     this.statsPage.append(this.derivedStats);
-    this.statsFooter = this.addText(this.statsPage, 'html-game-ui__profile-footer', 'Os atributos definem seus status de combate.');
-    this.content.append(this.statsPage);
+    this.statsFooter = this.addText(this.statsPage, 'html-game-ui__profile-footer', 'Valores atuais considerando atributos e bônus equipados.');
+    this.content.append(this.statsPage, this.attributesPage);
 
     this.waifuEquipPage = element('div', 'html-game-ui__waifu-equipment-page');
     this.waifuEquipSlots = element('div', 'html-game-ui__waifu-equip-slots');
@@ -1571,18 +1580,23 @@ export default class HtmlPanel {
   setPage(page, direction = 'forward') {
     const previous = this.page;
     this.page = Math.max(0, Math.min(2, page));
-    this.profilePortraitFrame.hidden = this.page !== 0;
-    this.statsPage.hidden = this.page !== 1;
+    this.profilePortraitFrame.hidden = false;
+    this.statsPage.hidden = this.page !== 0;
+    this.attributesPage.hidden = this.page !== 1;
     this.waifuEquipPage.hidden = this.page !== 2;
-    if (previous !== this.page && this.page === 1) this.statsPage.scrollTop = 0;
-    const active = this.page === 0 ? this.profilePortraitFrame : this.page === 1 ? this.statsPage : this.waifuEquipPage;
-    if (previous !== this.page && active) {
-      active.className = active.className
-        .replace(/\s+is-entering-from-(?:left|right)/g, '')
+    for (const [index, button] of this.profileTabButtons.entries()) {
+      const selected = index === this.page;
+      button.setAttribute('aria-selected', String(selected));
+      button.classList.toggle('is-active', selected);
+    }
+    if (previous !== this.page) {
+      const active = this.page === 0 ? this.statsPage : this.page === 1 ? this.attributesPage : this.waifuEquipPage;
+      active.scrollTop = 0;
+      active.className = active.className.replace(/\s+is-entering-from-(?:left|right)/g, '')
         + (direction === 'forward' ? ' is-entering-from-right' : ' is-entering-from-left');
     }
     this.updateBackButton();
-    if (this.page === 1) this.refreshProfileData();
+    if (this.page === 0 || this.page === 1) this.refreshProfileData();
     if (this.page === 2) this.buildWaifuEquipmentPage();
   }
 

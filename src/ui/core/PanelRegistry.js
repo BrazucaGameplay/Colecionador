@@ -4,8 +4,7 @@ const asset = path => BASE + path;
 const definitions = {
   profile: {
     label: 'Perfil do personagem',
-    className: 'html-game-ui__panel--vertical',
-    frameAsset: asset('assets/ui/panels/Painel_1440x2160.webp'),
+    className: 'html-game-ui__panel--profile',
     closeable: false,
     backable: false
   },

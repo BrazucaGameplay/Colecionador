@@ -1,3 +1,8 @@
+## 2.41.392 — reorganizar o Perfil em padrão MMORPG (28/12/2026)
+
+- Removida a moldura ornamental do Perfil e substituída por um painel compacto com cabeçalho de identidade.
+- Separadas as abas Status, Atributos e Equipamentos; o editor de apelido deixa de ficar sobreposto ao conteúdo.
+
 ## 2.41.391 — corrigir nova tentativa da atualização obrigatória (28/12/2026)
 
 - Corrigido o tratamento de erros no fluxo de atualização para que falhas não deixem o botão sem resposta.

@@ -64,28 +64,21 @@ test('CSS do Perfil e da Casa não mantém seletores de layout obsoletos', () =>
   assert.doesNotMatch(css, /html-game-ui__stat-row:nth-child\\(n\\)/);
 });
 
-test('retrato do Perfil usa encaixe nativo e uma única geometria responsiva', () => {
+test('Perfil usa retrato compacto integrado ao cabeçalho, sem moldura externa', () => {
   const css = readHtmlGameUICss();
-  const ui = readHtmlGameUISource();
-  const frameRules = css.match(/\.html-game-ui__profile-portrait-frame\s*\{[^}]*\}/g) || [];
-  const portraitRules = css.match(/\.html-game-ui__profile-portrait\s*\{[^}]*\}/g) || [];
-  assert.equal(frameRules.length, 1, 'o frame deve ter uma única regra de geometria');
-  assert.equal(portraitRules.length, 1, 'o retrato deve ter uma única regra de dimensionamento');
-  assert.match(frameRules[0], /position:\s*absolute/);
-  assert.match(frameRules[0], /width:\s*74%/);
-  assert.match(frameRules[0], /height:\s*66%/);
-  assert.match(frameRules[0], /touch-action:\s*pan-y/);
-  assert.match(css, /\.html-game-ui__panel--vertical \.html-game-ui__panel-content\s*\{\s*touch-action:\s*pan-y;/);
-  assert.doesNotMatch(css, /\.html-game-ui__panel--vertical \.html-game-ui__panel-content\s*,\s*\.html-game-ui__swipe-hints/);
-  assert.match(portraitRules[0], /inset:\s*0/);
-  assert.match(portraitRules[0], /width:\s*100%/);
-  assert.match(portraitRules[0], /height:\s*100%/);
-  assert.match(portraitRules[0], /object-fit:\s*contain/);
-  assert.doesNotMatch(ui, /ProfileImageFitter/);
-  assert.match(ui, /this\.portrait = element\('img', 'html-game-ui__profile-portrait'\)/);
+  const registry = readFileSync(new URL('../src/ui/core/PanelRegistry.js', import.meta.url), 'utf8');
+  const profile = css.match(/\.html-game-ui__panel--profile\s*\{[^}]*\}/s)?.[0] || '';
+  const portrait = css.match(/\.html-game-ui__panel--profile \.html-game-ui__profile-portrait-frame\s*\{[^}]*\}/s)?.[0] || '';
+  assert.match(registry, /profile:\s*\{[^}]*className: 'html-game-ui__panel--profile'/s);
+  assert.doesNotMatch(registry, /profile:\s*\{[^}]*frameAsset:/s);
+  assert.match(profile, /border-radius:\s*16px/);
+  assert.match(portrait, /position:\s*relative/);
+  assert.match(portrait, /aspect-ratio:\s*16 \/ 21/);
+  assert.match(css, /\.html-game-ui__panel--profile \.html-game-ui__profile-public-name\s*\{[^}]*position:\s*relative/s);
+  assert.match(css, /\.html-game-ui__panel--profile \.html-game-ui__profile-tabs\s*\{[^}]*grid-template-columns:\s*repeat\(3/s);
+  assert.match(css, /\.html-game-ui__panel--profile \.html-game-ui__attributes-page/);
 });
-
-test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações reais do Player', () => {
+test('perfil separa Status, Atributos e Equipamentos e executa ações reais do Player', () => {
   const dom = installFakeDom();
   try {
     const player = new Player({ saveData: { statPoints: 1 } });
@@ -116,8 +109,11 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
 
     assert.equal(panel.page, 0);
     assert.equal(panel.profilePortraitFrame.hidden, false);
-    assert.equal(panel.statsPage.hidden, true);
+    assert.equal(panel.statsPage.hidden, false);
+    assert.equal(panel.attributesPage.hidden, true);
     assert.equal(panel.waifuEquipPage.hidden, true);
+    assert.equal(panel.profileTabButtons.length, 3);
+    assert.equal(panel.profileTabButtons[0].getAttribute('aria-selected'), 'true');
     assert.ok(panel.portrait.src.endsWith('/assets/characters/sprites/skin_01/perfilSkin1.webp'));
 
     Object.defineProperties(panel.portrait, {
@@ -135,13 +131,14 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
     panel.content.dispatch('pointerdown', { pointerType: 'touch', clientX: 320, clientY: 220 });
     panel.content.dispatch('pointerup', { pointerType: 'touch', clientX: 220, clientY: 220 });
     assert.equal(panel.page, 1);
-    assert.equal(panel.profilePortraitFrame.hidden, true);
-    assert.equal(panel.statsPage.hidden, false);
-    const attackPlus = findAllByClass(panel.statsPage, 'html-game-ui__plus')[0];
+    assert.equal(panel.profilePortraitFrame.hidden, false);
+    assert.equal(panel.statsPage.hidden, true);
+    assert.equal(panel.attributesPage.hidden, false);
+    const attackPlus = findAllByClass(panel.attributesPage, 'html-game-ui__plus')[0];
     assert.ok(attackPlus);
-    const strengthRow = findAllByClass(panel.statsPage, 'html-game-ui__stat-row')[0];
+    const strengthRow = findAllByClass(panel.attributesPage, 'html-game-ui__stat-row')[0];
     strengthRow.click();
-    const strengthDetails = findByClass(panel.statsPage, 'html-game-ui__attribute-details');
+    const strengthDetails = findByClass(panel.attributesPage, 'html-game-ui__attribute-details');
     assert.equal(strengthDetails.hidden, false);
     assert.match(findByClass(strengthDetails, 'html-game-ui__attribute-details-description').textContent, /Ataque e Penetração/);
     assert.ok(findAllByClass(strengthDetails, 'html-game-ui__attribute-effect').some(node => node.textContent === 'Ataque +2'));
@@ -149,20 +146,20 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
     assert.equal(player.stats.attack, 5, 'ponto provisório não altera os status reais');
     assert.equal(player.statPoints, 1, 'ponto ainda não é consumido antes de confirmar');
     assert.equal(saves, 0, 'alteração provisória não salva');
-    assert.equal(findByClass(panel.statsPage, 'html-game-ui__confirm-stats').hidden, false);
-    findAllByClass(panel.statsPage, 'html-game-ui__minus')[0].click();
-    assert.equal(findByClass(panel.statsPage, 'html-game-ui__confirm-stats').hidden, true,
+    assert.equal(findByClass(panel.attributesPage, 'html-game-ui__confirm-stats').hidden, false);
+    findAllByClass(panel.attributesPage, 'html-game-ui__minus')[0].click();
+    assert.equal(findByClass(panel.attributesPage, 'html-game-ui__confirm-stats').hidden, true,
       'retirar o ponto provisório oculta Confirmar');
     attackPlus.click();
-    findByClass(panel.statsPage, 'html-game-ui__confirm-stats').click();
+    findByClass(panel.attributesPage, 'html-game-ui__confirm-stats').click();
     assert.equal(player.stats.attack, 7, 'confirmar aplica os efeitos do atributo');
     assert.equal(player.statPoints, 0);
     assert.equal(saves, 1, 'todas as alterações são salvas em uma única confirmação');
-    assert.equal(findAllByClass(panel.statsPage, 'html-game-ui__profile-section-title').map(node => node.textContent).join('|'),
-      'ATRIBUTOS|OFENSIVO|DEFENSIVO|RECURSOS E MOBILIDADE');
+    assert.equal(findAllByClass(panel.attributesPage, 'html-game-ui__profile-section-title').map(node => node.textContent).join('|'),
+      'ATRIBUTOS');
     assert.equal(findAllByClass(panel.statsPage, 'html-game-ui__derived-stat').length, 11,
       'os onze status derivados aparecem uma única vez, distribuídos por categoria');
-    assert.equal(findAllByClass(panel.statsPage, 'html-game-ui__stat-row').length, 4,
+    assert.equal(findAllByClass(panel.attributesPage, 'html-game-ui__stat-row').length, 4,
       'somente os quatro atributos evolutivos recebem controles de distribuição');
     assert.equal(findAllByClass(panel.statsPage, 'html-game-ui__vital-row').length, 2,
       'o Perfil apresenta barras de Vida e Energia');
@@ -208,10 +205,10 @@ test('perfil percorre Personagem, Status e Cartas Equipadas e executa ações re
     assert.equal(findByClass(returnedProfile.node, 'html-game-ui__panel-back'), null, 'o Perfil não possui botão Voltar');
     returnedProfile.content.dispatch('pointerdown', { pointerType: 'touch', clientX: 220, clientY: 220 });
     returnedProfile.content.dispatch('pointerup', { pointerType: 'touch', clientX: 320, clientY: 220 });
-    assert.equal(returnedProfile.page, 1, 'arrastar para a direita retorna de Skills a Status');
+    assert.equal(returnedProfile.page, 1, 'arrastar para a direita retorna de Equipamentos a Atributos');
     returnedProfile.content.dispatch('pointerdown', { pointerType: 'touch', clientX: 220, clientY: 220 });
     returnedProfile.content.dispatch('pointerup', { pointerType: 'touch', clientX: 320, clientY: 220 });
-    assert.equal(returnedProfile.page, 0, 'arrastar novamente para a direita retorna de Status a Personagem');
+    assert.equal(returnedProfile.page, 0, 'arrastar novamente para a direita retorna de Atributos a Status');
     assert.equal(findByClass(returnedProfile.node, 'html-game-ui__close'), null, 'o Perfil não deve exibir botão X/Sair');
     assert.equal(findByClass(returnedProfile.node, 'html-game-ui__panel-back'), null, 'nenhuma página do Perfil exibe Voltar');
     ui.closePanel();
