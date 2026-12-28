@@ -121,7 +121,8 @@ export default class HtmlPanel {
     });
     monitor.setAttribute('aria-pressed', String(Boolean(target?.enabled)));
     grid.append(monitor);
-    grid.append(imageButton('VESTIÁRIO', UI.button400, () => this.owner.openPanel('wardrobe')));\n    grid.append(imageButton('RANKING', UI.button400, () => this.owner.openPanel('ranking')));
+    grid.append(imageButton('VESTIÁRIO', UI.button400, () => this.owner.openPanel('wardrobe')));
+    grid.append(imageButton('RANKING', UI.button400, () => this.owner.openPanel('ranking')));
     grid.append(imageButton('CONFIGURAÇÕES DE HUD', UI.button400, () => this.owner.openPanel('hud-settings')));
     this.content.append(grid);
   }
@@ -850,7 +851,8 @@ export default class HtmlPanel {
     this.publicName.append(this.publicNameLabel, this.publicNameInput, this.publicNameSave, this.publicNameStatus);
     this.content.append(this.publicName);
     this.loadPublicName();
-\n    this.summary = element('section', 'html-game-ui__profile-summary');
+
+    this.summary = element('section', 'html-game-ui__profile-summary');
     this.summaryTop = element('div', 'html-game-ui__profile-summary-top');
     this.summaryLevel = this.addText(this.summaryTop, 'html-game-ui__profile-summary-level', '');
     this.summaryPoints = this.addText(this.summaryTop, 'html-game-ui__profile-summary-points', '');
