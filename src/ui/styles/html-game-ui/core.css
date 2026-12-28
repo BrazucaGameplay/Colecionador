@@ -39,6 +39,7 @@
 .html-game-ui__shade {
   position: absolute;
   inset: 0;
+  z-index: 4;
   display: grid;
   place-items: center;
   padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));

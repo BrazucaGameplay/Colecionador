@@ -26,14 +26,14 @@ export default class StatusBars {
       fontStyle: 'bold',
       color: '#fff5d9',
       stroke: '#14233a',
-      strokeThickness: 2,
+      strokeThickness: 3,
       shadow: { offsetX: 0, offsetY: 1, color: '#07101d', blur: 2, fill: true },
       align: 'right'
     };
     this.hpValue = this.scene.add.text(0, 0, '', valueStyle)
-      .setOrigin(1, 0.5).setScrollFactor(0).setDepth(3002);
+      .setOrigin(0.5, 0.5).setScrollFactor(0).setDepth(3002).setResolution(3);
     this.energyValueText = this.scene.add.text(0, 0, '', valueStyle)
-      .setOrigin(1, 0.5).setScrollFactor(0).setDepth(3002);
+      .setOrigin(0.5, 0.5).setScrollFactor(0).setDepth(3002).setResolution(3);
   }
 
   drawFill(graphics, x, y, width, height, ratio, colors) {
@@ -59,15 +59,15 @@ export default class StatusBars {
     this.frame.setPosition(this.left, this.top).setDisplaySize(this.displayWidth, this.displayHeight);
 
     // Áreas internas da arte 1086 × 362: canais vazios, sem preenchimento incorporado.
-    this.barX = this.left + this.displayWidth * 0.392;
-    this.barWidth = this.displayWidth * 0.518;
+    this.barX = this.left + this.displayWidth * 0.378;
+    this.barWidth = this.displayWidth * 0.53;
     this.barHeight = this.displayHeight * 0.105;
     this.hpY = this.top + this.displayHeight * 0.303;
     this.energyY = this.top + this.displayHeight * 0.545;
 
-    this.hpValue.setPosition(this.barX + this.barWidth - 5, this.hpY + this.barHeight / 2);
-    this.energyValueText.setPosition(this.barX + this.barWidth - 5, this.energyY + this.barHeight / 2);
-    const fontSize = Math.max(7, this.displayWidth * 0.034);
+    this.hpValue.setPosition(this.barX + this.barWidth / 2, this.hpY + this.barHeight / 2);
+    this.energyValueText.setPosition(this.barX + this.barWidth / 2, this.energyY + this.barHeight / 2);
+    const fontSize = Math.max(8, this.displayWidth * 0.036);
     this.hpValue.setFontSize(fontSize);
     this.energyValueText.setFontSize(fontSize);
 

@@ -1,3 +1,11 @@
+## 2.41.347 — corrigir legibilidade das barras e camada dos modais (27/12/2026)
+
+- Ajustados o início e a largura dos preenchimentos para acompanhar melhor os canais da moldura.
+- Valores de HP/EN centralizados e renderizados em resolução 3x, com contorno reforçado para melhorar a nitidez.
+- Camada dos painéis modais elevada acima do retrato da HUD, evitando que ele permaneça iluminado ou interativo sobre o fundo escurecido.
+- Preservados dados, cálculos, atualização, clique no retrato, habilidades, poções e ataque.
+- Versão PATCH: 2.41.346 → 2.41.347.
+
 ## 2.41.346 — integrar moldura única do perfil e barras (27/12/2026)
 
 - Integrada a arte enviada `HUD_perfil_hp_energia_1086x362.png` como composição única de perfil, HP e energia.
