@@ -12,10 +12,19 @@ export default class MonsterAIController {
     if (now < this.nextDecisionAt) return;
     this.nextDecisionAt = now + this.decisionIntervalMs;
     if (!this.player?.alive) {
+      for (const id of this.registered) {
+        this.intents.clear(id);
+        this.movement.unregisterActor(id);
+      }
+      this.registered.clear();
       for (const entry of this.manager.entries.values()) {
-        this.intents.clear(entry.entity.id);
-        this.movement.unregisterActor(entry.entity.id);
-        entry.entity.setMoving(false);
+        const monster = entry.entity;
+        this.intents.clear(monster.id);
+        this.movement.unregisterActor(monster.id);
+        if (monster.alive && (entry.mode === 'pursuit' || entry.mode === 'combat')) {
+          this.manager.setEntryMode(entry, 'idle', now);
+        }
+        monster.setMoving(false);
       }
       return;
     }

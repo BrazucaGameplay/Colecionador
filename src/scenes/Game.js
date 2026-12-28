@@ -863,20 +863,12 @@ export default class Game extends Phaser.Scene {
     if (!this.initialized) return;
     this.consumableEffects?.update(Date.now());
     const updateStartedAt = performance.now();
-    if (!this.player?.alive) {
-      this.beginPlayerDefeat();
-      this.cameraController?.update(delta);
-      this.performanceMonitor?.update(delta, performance.now() - updateStartedAt, this.monsterManager?.metrics);
-      return;
-    }
-    this.movementEngine?.setPaused(false);
+    if (!this.player?.alive) this.beginPlayerDefeat();
     this.gameplaySimulation?.advance(delta, this.time.now, this.camera);
-    void this.tryUseAutomaticPotion(this.gameplaySimulation?.getTime?.() ?? this.time.now);
-    if (!this.player?.alive) {
+    if (this.player?.alive) {
+      void this.tryUseAutomaticPotion(this.gameplaySimulation?.getTime?.() ?? this.time.now);
+    } else {
       this.beginPlayerDefeat();
-      this.cameraController?.update(delta);
-      this.performanceMonitor?.update(delta, performance.now() - updateStartedAt, this.monsterManager?.metrics);
-      return;
     }
     this.northernGothicWarChieftainEncounter?.update(delta, time);
     this.abilityVfx?.update();
@@ -894,7 +886,6 @@ export default class Game extends Phaser.Scene {
     if (this._deathFlowStarted || !this.player || this.player.alive) return;
     this._deathFlowStarted = true;
     this._playerDefeatedAt = Date.now();
-    this.movementEngine?.setPaused(true);
     this.movementEngine?.clearManualDestination();
     this.movementEngine?.resetIntent('player');
     this.movementIntents?.clearAll();

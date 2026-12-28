@@ -103,7 +103,13 @@ export default class NorthernGothicWarChieftainEncounter {
   update(deltaMs, now) {
     if (this.destroyed || !this.runtime) return;
     if (!this.runtime.entity.alive) { this.runtime.update(deltaMs, { paused: true }); return; }
-    if (!this.player?.alive) return;
+    if (!this.player?.alive) {
+      this.active = false;
+      this.route.length = 0;
+      this.runtime.setMoving(false);
+      this.runtime.update(deltaMs, { paused: true });
+      return;
+    }
     const boss = this.runtime.entity;
     const dx = this.player.x - boss.x;
     const dy = this.player.y - boss.y;

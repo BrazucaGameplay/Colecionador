@@ -68,7 +68,7 @@ A infraestrutura Durable Object SQLite `GameSession`, tickets e WebSocket da ver
 
 ### Ressuscitação por anúncio
 
-A tela de derrota inicia automaticamente a contagem de três minutos no instante da morte, inclusive durante a animação. A opção de assistir a um anúncio Rewarded fora da página via Google Publisher Tag (unidade `/23419276833/hp_web_revive`) permanece disponível durante toda a contagem. A ressuscitação por anúncio depende do evento `rewardedSlotGranted`, do comando autenticado `player.revive` e da autorização confirmada pelo Worker. Se o prazo terminar enquanto o anúncio ou a autorização estiverem em processamento, o retorno aguarda a conclusão desse fluxo. O Worker registra o evento com recibo idempotente por conta; a confirmação de visualização vem do cliente GPT e não é uma validação server-side independente do Google.
+Durante a espera de ressuscitação, o cenário permanece visível e a simulação do mundo continua atualizando. O contador de três minutos começa no instante da morte e aparece sobre o jogo junto da opção Rewarded da Google Publisher Tag (unidade `/23419276833/hp_web_revive`), sempre disponível durante a contagem. Monstros e Bosses não selecionam, perseguem nem atacam o jogador morto; conjurações e projéteis direcionados a ele são cancelados. O jogador permanece sem movimento, ataques ou uso de habilidades. A ressuscitação continua usando o evento `rewardedSlotGranted`, o comando autenticado `player.revive` e a autorização confirmada pelo Worker; ao terminar o prazo, o fluxo atual de retorno é executado. O Worker registra o evento com recibo idempotente por conta; a confirmação de visualização vem do cliente GPT e não é uma validação server-side independente do Google.
 
 ## Organização e manutenção
 

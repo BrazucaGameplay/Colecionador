@@ -55,7 +55,7 @@ export default class GameUI extends Phaser.Scene {
   }
 
   showDefeatSequence(onComplete = () => {}) {
-    if (this.defeatOverlay) return;
+    if (this.defeatAdButton) return;
     this.defeatCompleted = false;
     this.defeatBusy = false;
     this.defeatWaitExpired = false;
@@ -65,27 +65,22 @@ export default class GameUI extends Phaser.Scene {
     this.gameScene?.touchInput?.setInputBlocked(true);
     const size = getCanvasLogicalSize(this.game);
     const centerX = size.width / 2;
-    this.defeatOverlay = this.add.rectangle(centerX, size.height / 2, size.width, size.height, 0x000000, 1)
-      .setScrollFactor(0).setDepth(10000).setAlpha(0);
-    this.defeatText = this.add.text(centerX, size.height * 0.34, 'FRACO', {
-      fontFamily: 'Georgia, serif', fontSize: `${Math.max(42, Math.min(72, size.width * 0.16))}px`,
-      fontStyle: 'bold', color: '#ffffff', stroke: '#240d0d', strokeThickness: 5, align: 'center'
-    }).setOrigin(0.5).setScrollFactor(0).setDepth(10001).setAlpha(0);
     const buttonStyle = {
       fontFamily: 'Arial, sans-serif', fontSize: '16px', fontStyle: 'bold',
       color: '#ffffff', backgroundColor: '#254b35', padding: { x: 18, y: 14 },
       align: 'center'
     };
     this.defeatAdButton = this.add.text(centerX, size.height * 0.56, 'ASSISTIR ANÚNCIO E REVIVER', buttonStyle)
-      .setOrigin(0.5).setScrollFactor(0).setDepth(10002).setAlpha(0).setInteractive({ useHandCursor: true });
+      .setOrigin(0.5).setScrollFactor(0).setDepth(10002).setInteractive({ useHandCursor: true });
     this.defeatAdButton.on('pointerdown', () => void this.handleRewardedRevive());
     this.defeatWaitButton = this.add.text(centerX, size.height * 0.68, 'AGUARDANDO 03:00', {
       ...buttonStyle, backgroundColor: '#343b49'
-    }).setOrigin(0.5).setScrollFactor(0).setDepth(10002).setAlpha(0);
+    }).setOrigin(0.5).setScrollFactor(0).setDepth(10002);
     this.defeatStatus = this.add.text(centerX, size.height * 0.81, 'Ou aguarde três minutos para retornar.', {
-      fontFamily: 'Arial, sans-serif', fontSize: '13px', color: '#d1d5db', align: 'center',
+      fontFamily: 'Arial, sans-serif', fontSize: '13px', color: '#ffffff', align: 'center',
+      backgroundColor: '#111827cc', padding: { x: 12, y: 8 },
       wordWrap: { width: size.width * 0.86 }
-    }).setOrigin(0.5).setScrollFactor(0).setDepth(10002).setAlpha(0);
+    }).setOrigin(0.5).setScrollFactor(0).setDepth(10002);
     this.updateDefeatCountdown();
     if (!this.defeatCompleted) {
       this.defeatWaitTimer = this.time.addEvent({
@@ -93,17 +88,7 @@ export default class GameUI extends Phaser.Scene {
         callback: () => this.updateDefeatCountdown()
       });
     }
-    this.tweens.add({
-      targets: this.defeatOverlay, alpha: 1, duration: 420, ease: 'Sine.easeIn',
-      onComplete: () => {
-        this.defeatText?.setAlpha(1);
-        this.defeatTimer = this.time.delayedCall(900, () => {
-          this.defeatAdButton?.setAlpha(1);
-          this.defeatWaitButton?.setAlpha(1);
-          this.defeatStatus?.setAlpha(1);
-        });
-      }
-    });
+
   }
 
   async handleRewardedRevive() {
@@ -167,8 +152,6 @@ export default class GameUI extends Phaser.Scene {
     this.defeatTimer?.remove?.(false);
     this.defeatWaitTimer?.remove?.(false);
     this.defeatWaitTimer = null;
-    this.defeatOverlay?.destroy(); this.defeatOverlay = null;
-    this.defeatText?.destroy(); this.defeatText = null;
     this.defeatAdButton?.destroy(); this.defeatAdButton = null;
     this.defeatWaitButton?.destroy(); this.defeatWaitButton = null;
     this.defeatStatus?.destroy(); this.defeatStatus = null;
@@ -191,8 +174,6 @@ export default class GameUI extends Phaser.Scene {
     const ratio = Number(pixelRatio) > 0 ? Number(pixelRatio) : getCanvasPixelRatio(this.game);
     const canvas = this.game.canvas;
     this.cameras.main.setViewport(0, 0, canvas.width, canvas.height);
-    if (this.defeatOverlay) this.defeatOverlay.setPosition(logicalWidth / 2, logicalHeight / 2).setSize(logicalWidth, logicalHeight);
-    if (this.defeatText) this.defeatText.setPosition(logicalWidth / 2, logicalHeight * 0.34);
     if (this.defeatAdButton) this.defeatAdButton.setPosition(logicalWidth / 2, logicalHeight * 0.56);
     if (this.defeatWaitButton) this.defeatWaitButton.setPosition(logicalWidth / 2, logicalHeight * 0.68);
     if (this.defeatStatus) this.defeatStatus.setPosition(logicalWidth / 2, logicalHeight * 0.81);
@@ -212,8 +193,6 @@ export default class GameUI extends Phaser.Scene {
   shutdown() {
     this.defeatTimer?.remove?.(false);
     this.defeatWaitTimer?.remove?.(false);
-    this.defeatOverlay?.destroy(); this.defeatOverlay = null;
-    this.defeatText?.destroy(); this.defeatText = null;
     this.defeatAdButton?.destroy(); this.defeatAdButton = null;
     this.defeatWaitButton?.destroy(); this.defeatWaitButton = null;
     this.defeatStatus?.destroy(); this.defeatStatus = null;

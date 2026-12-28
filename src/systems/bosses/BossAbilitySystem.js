@@ -404,10 +404,14 @@ export default class BossAbilitySystem {
   }
   cancelProjectiles() {
     this.cancelVigiaLasers();
-    for (const state of this.states.values()) {
+    for (const [id, state] of this.states) {
       this.destroyChargingOrb(state);
       this.destroyProjectile(state);
+      state.telegraph?.destroy();
+      state.telegraph = null;
       state.castUntil = 0;
+      const boss = this.manager.entries.get(id)?.entity;
+      if (boss) boss.isCasting = false;
     }
   }
   destroyChargingOrb(state) {

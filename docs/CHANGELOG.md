@@ -1,3 +1,11 @@
+## 2.41.364 — manter o mundo ativo durante a espera de ressuscitação (28/12/2026)
+
+- Removida a página opaca de derrota; contador e opção de anúncio ficam sobre o cenário visível.
+- A simulação, os spawns, os renderizadores e os ciclos do mundo continuam atualizando enquanto o jogador está morto.
+- Monstros e Bosses deixam de selecionar, perseguir ou atacar o jogador morto; conjurações e projéteis direcionados a ele são cancelados.
+- Movimento e ações do jogador permanecem bloqueados; o fluxo atual de ressuscitação é executado ao fim do tempo ou após autorização da recompensa.
+- Versão PATCH: 2.41.363 → 2.41.364.
+
 ## 2.41.363 — iniciar automaticamente a espera para ressuscitar (28/12/2026)
 
 - A contagem de três minutos começa no instante da morte, incluindo o tempo da animação de derrota.

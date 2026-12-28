@@ -12,18 +12,18 @@ export default class GameplaySimulation {
     if (this.simulationTime === null) this.simulationTime = Math.max(0, Number(now) || 0) - Math.max(0, Number(delta) || 0);
     this.accumulator += Math.min(MAX_FRAME_DELTA_MS, Math.max(0, Number(delta) || 0));
     let steps = 0;
-    while (this.accumulator >= FIXED_STEP_MS && steps < MAX_STEPS_PER_FRAME && this.player?.alive) {
+    while (this.accumulator >= FIXED_STEP_MS && steps < MAX_STEPS_PER_FRAME) {
       this.simulationTime += FIXED_STEP_MS;
       this.step(FIXED_STEP_MS, this.simulationTime, camera);
-      this.accumulator -= FIXED_STEP_MS; steps += 1;
-      if (!this.player?.alive) this.accumulator = 0;
+      this.accumulator -= FIXED_STEP_MS;
+      steps += 1;
     }
     this.lastSteps = steps;
     return steps;
   }
   getTime() { return this.simulationTime ?? 0; }
   step(delta, now, camera) {
-    this.commands.drain(command => this.commandHandlers[command.type]?.(command));
+    if (this.player?.alive) this.commands.drain(command => this.commandHandlers[command.type]?.(command));
     this.effectScheduler?.update(now);
     this.monsterAI.update(now);
     this.bossAbilities?.update(now, delta);
@@ -33,8 +33,7 @@ export default class GameplaySimulation {
     this.movement.update(delta, now);
     this.bossAbilities?.updateActiveAreaStatuses(now);
     this.combatResolver.update(now);
-    if (!this.player?.alive) { this.bossAbilities?.cancelProjectiles(); return; }
-    this.player.update(delta, now);
+    if (this.player?.alive) this.player.update(delta, now);
     this.monsterManager.update(now, delta);
     this.bossManager?.update(now, delta);
     this.rendererSync.update(delta, now, camera);
