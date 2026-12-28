@@ -1,3 +1,10 @@
+## 2.41.352 — ajustar energia base e ganhos dos atributos (27/12/2026)
+
+- Reduzida a Energia máxima base do jogador de 100 para 30.
+- Agilidade concede +1 de Energia máxima por ponto distribuído.
+- Poder Interno também concede +1 de Energia máxima por ponto, mantendo seus demais efeitos.
+- Versão PATCH: 2.41.351 → 2.41.352.
+
 ## 2.41.351 — ajustar preço da Poção de Qualidade Máxima (27/12/2026)
 
 - Atualizado o preço da Poção de Qualidade Máxima de 100 para 1.000.000 Gold na loja.

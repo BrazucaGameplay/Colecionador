@@ -11,13 +11,13 @@ export const PLAYER_ATTRIBUTES = Object.freeze({
   }),
   agility: Object.freeze({
     label: 'Agilidade',
-    description: 'Aumenta Ataque, Velocidade de ataque e Velocidade de movimento.',
-    effects: Object.freeze({ attack: 2, attackSpeed: 0.015, movementSpeed: 0.01 })
+    description: 'Aumenta Ataque, Velocidade de ataque, Velocidade de movimento e Energia máxima (+1 por ponto).',
+    effects: Object.freeze({ attack: 2, attackSpeed: 0.015, movementSpeed: 0.01, maxEnergy: 1 })
   }),
   innerPower: Object.freeze({
     label: 'Poder Interno',
-    description: 'Aumenta Poder da Habilidade em 10% e Recuperação de energia.',
-    effects: Object.freeze({ skillPower: 0.1, energyRegen: 1 })
+    description: 'Aumenta Poder da Habilidade em 10%, Recuperação de energia e Energia máxima (+1 por ponto).',
+    effects: Object.freeze({ skillPower: 0.1, energyRegen: 1, maxEnergy: 1 })
   })
 });
 

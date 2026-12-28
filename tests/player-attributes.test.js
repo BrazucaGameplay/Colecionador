@@ -9,6 +9,7 @@ test('os quatro atributos distribuem pontos e calculam os onze status derivados'
     assert.equal(player.allocateStat(attribute), true);
   }
   assert.equal(player.statPoints, 0);
+  assert.equal(new Player().stats.maxEnergy, 30);
   assert.deepEqual(player.attributes, { strength: 1, vitality: 1, agility: 1, innerPower: 1 });
   assert.deepEqual(Object.keys(DERIVED_STAT_LABELS).length, 11);
   assert.equal(player.stats.attack, 8);
@@ -16,11 +17,12 @@ test('os quatro atributos distribuem pontos e calculam os onze status derivados'
   assert.equal(player.stats.defense, 1);
   assert.equal(player.stats.maxHealth, 110);
   assert.equal(player.stats.healthRegen, 1.5);
-  assert.equal(player.stats.maxEnergy, 105);
+  assert.equal(player.stats.maxEnergy, 42);
   assert.equal(player.stats.attackSpeed, 1.05);
   assert.equal(player.stats.movementSpeed, 1.03);
   assert.equal(player.stats.skillPower, 1.1);
   assert.equal(player.stats.energyRegen, 2.5);
+  assert.equal(player.stats.maxEnergy, 42);
   assert.ok(DERIVED_STAT_LABELS.tenacity);
 });
 
