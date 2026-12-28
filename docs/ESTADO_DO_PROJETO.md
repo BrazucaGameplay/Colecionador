@@ -22,6 +22,7 @@ RPG 2D de ação com estética anime. O runtime usa Phaser 4, JavaScript ES modu
 - `src/ui/`: interface HTML, painéis, componentes e estilos.
 - `public/assets/`: artes, terrenos, sprites, áudio e demais recursos.
 - `backend/worker/`: API autenticada, persistência D1 e migrações SQL.
+- Os recibos de comandos no D1 armazenam somente o resultado da operação; o save completo permanece exclusivamente em `player_saves`, evitando duplicar snapshots em cada recibo.
 
 ## Mundo
 

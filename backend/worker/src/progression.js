@@ -327,12 +327,13 @@ export async function executeProgressionCommand(env, uid, envelope, currentAccou
   const revision = currentAccount.revision + 1;
   const account = { state, revision, updatedAt: now };
   const response = { ok: true, result, account };
-  const responseJson = JSON.stringify(response);
+  // Recibos guardam somente o resultado necessário ao replay; o save canônico fica em player_saves.
+  const receiptJson = JSON.stringify({ ok: true, result });
   const statements = [
     env.DB.prepare("UPDATE player_saves SET state_json = ?, revision = ?, updated_at = ? WHERE uid = ? AND revision = ?")
       .bind(JSON.stringify(state), revision, now, uid, expectedRevision),
     env.DB.prepare("INSERT INTO player_command_receipts (uid, command_id, command_type, request_hash, response_json, resulting_revision, created_at) SELECT ?, ?, ?, ?, ?, ?, ? WHERE EXISTS (SELECT 1 FROM player_saves WHERE uid = ? AND revision = ? AND json_extract(state_json, '$.lastProgressionCommandId') = ?) AND NOT EXISTS (SELECT 1 FROM player_command_receipts WHERE uid = ? AND command_id = ?)")
-      .bind(uid, commandId, type, requestHash, responseJson, revision, now, uid, revision, commandId, uid, commandId)
+      .bind(uid, commandId, type, requestHash, receiptJson, revision, now, uid, revision, commandId, uid, commandId)
   ];
   if (type === "reward.claim" || type === "player.revive") {
     const eventKey = type === "reward.claim" ? "reward:" + payload.eventId : "revive-ad:" + payload.eventId;
@@ -345,7 +346,7 @@ export async function executeProgressionCommand(env, uid, envelope, currentAccou
       return { ...JSON.parse(priorEvent.response_json), account: currentAccount };
     }
     statements.push(env.DB.prepare("INSERT INTO player_command_receipts (uid, command_id, command_type, request_hash, response_json, resulting_revision, created_at) SELECT ?, ?, ?, ?, ?, ?, ? WHERE EXISTS (SELECT 1 FROM player_saves WHERE uid = ? AND revision = ? AND json_extract(state_json, '$.lastProgressionCommandId') = ?) AND NOT EXISTS (SELECT 1 FROM player_command_receipts WHERE uid = ? AND command_id = ?)")
-      .bind(uid, eventKey, type === "reward.claim" ? "reward.event" : "revive.ad", eventHash, responseJson, revision, now, uid, revision, commandId, uid, eventKey));
+      .bind(uid, eventKey, type === "reward.claim" ? "reward.event" : "revive.ad", eventHash, receiptJson, revision, now, uid, revision, commandId, uid, eventKey));
   }
   const batch = await env.DB.batch(statements);
   if (Number(batch[0]?.meta?.changes || 0) !== 1 || Number(batch[1]?.meta?.changes || 0) !== 1) {

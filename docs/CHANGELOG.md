@@ -1,3 +1,10 @@
+## 2.41.366 — reduzir o tamanho dos recibos de progressão (28/12/2026)
+
+- Recibos novos armazenam somente o resultado da operação, sem duplicar o save completo do jogador.
+- A idempotência por comando e evento permanece; replays recuperam o resultado registrado e associam o estado atual carregado de `player_saves`.
+- Recibos existentes e dados dos jogadores não são alterados.
+- Versão PATCH: 2.41.365 → 2.41.366.
+
 ## 2.41.365 — diagnosticar falhas de entrega de anúncios Rewarded (28/12/2026)
 
 - A integração GPT registra no console eventos de solicitação, resposta, renderização, disponibilidade, exibição e concessão de recompensa, com identificador de tentativa.
