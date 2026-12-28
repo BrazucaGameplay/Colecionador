@@ -1,3 +1,10 @@
+## 2.41.346 — integrar moldura única do perfil e barras (27/12/2026)
+
+- Integrada a arte enviada `HUD_perfil_hp_energia_1086x362.png` como composição única de perfil, HP e energia.
+- Retrato da skin permanece carregado pelo HTML e foi alinhado à abertura da moldura; clique continua abrindo o Perfil.
+- Preenchimentos e valores de HP/EN continuam dinâmicos no Phaser; habilidades, poções, ataque e MENU não foram alterados.
+- Versão PATCH: 2.41.345 → 2.41.346.
+
 ## 2.41.345 — redesenhar o perfil e as barras de status (27/12/2026)
 
 - Aplicada a moldura ilustrada dourada já existente para HP e energia; preenchimentos dinâmicos vermelho e azul permanecem ligados aos valores do jogador.

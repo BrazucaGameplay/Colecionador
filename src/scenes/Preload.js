@@ -7,7 +7,7 @@ import { BOSS_DEFINITIONS } from '../data/bosses/index.js';
 const WORLD_ASSETS=[
  ['sylvaria-homing-arrow','assets/effects/waifus/sylvaria/flecha-perseguidora.svg'],
  ['ui-button-menu','assets/ui/buttons/botao_menu_400x100_transparente.webp'],
- ['ui-hud-status','assets/ui/hud/moldura_hp_energia_sem_barras_600px.webp']
+ ['ui-hud-status','assets/ui/hud/HUD_perfil_hp_energia_1086x362.png']
 ];
 function notifyLoading(progress,message){window.dispatchEvent(new CustomEvent('colecionador:loading-progress',{detail:{progress,message}}));}
 function getSavedSkinId(){

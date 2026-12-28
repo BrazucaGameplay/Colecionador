@@ -1,6 +1,6 @@
 import { getCanvasLogicalSize } from '../../core/rendering/CanvasResolutionController.js';
 
-/** Barras dinâmicas desenhadas sobre a moldura ilustrada da HUD. */
+/** Composição única de perfil, HP e energia; preenchimentos continuam dinâmicos. */
 export default class StatusBars {
   constructor(scene) {
     this.scene = scene;
@@ -15,19 +15,19 @@ export default class StatusBars {
   }
 
   create() {
+    this.hpFill = this.scene.add.graphics().setScrollFactor(0).setDepth(2999);
+    this.energyFill = this.scene.add.graphics().setScrollFactor(0).setDepth(2999);
     this.frame = this.scene.add.image(0, 0, 'ui-hud-status')
       .setOrigin(0, 0).setScrollFactor(0).setDepth(3000);
-    this.hpFill = this.scene.add.graphics().setScrollFactor(0).setDepth(3001);
-    this.energyFill = this.scene.add.graphics().setScrollFactor(0).setDepth(3001);
 
     const valueStyle = {
       fontFamily: 'Georgia, "Times New Roman", serif',
       fontSize: '9px',
       fontStyle: 'bold',
       color: '#fff5d9',
-      stroke: '#35120b',
+      stroke: '#14233a',
       strokeThickness: 2,
-      shadow: { offsetX: 0, offsetY: 1, color: '#160805', blur: 2, fill: true },
+      shadow: { offsetX: 0, offsetY: 1, color: '#07101d', blur: 2, fill: true },
       align: 'right'
     };
     this.hpValue = this.scene.add.text(0, 0, '', valueStyle)
@@ -52,23 +52,24 @@ export default class StatusBars {
   layout(viewport = null) {
     if (!this.scene) return;
     const { width } = viewport || getCanvasLogicalSize(this.scene.game);
-    this.left = 80;
+    this.left = 8;
     this.top = 8;
-    this.displayWidth = Math.min(236, Math.max(140, width - this.left - 100));
+    this.displayWidth = Math.min(360, Math.max(220, width - 100));
     this.displayHeight = this.displayWidth / 3;
     this.frame.setPosition(this.left, this.top).setDisplaySize(this.displayWidth, this.displayHeight);
 
-    // Coordenadas proporcionais às áreas internas da moldura ilustrada 600 × 200.
-    this.barX = this.left + this.displayWidth * 0.229;
-    this.barWidth = this.displayWidth * 0.625;
-    this.barHeight = this.displayHeight * 0.145;
-    this.hpY = this.top + this.displayHeight * 0.305;
-    this.energyY = this.top + this.displayHeight * 0.565;
+    // Áreas internas da arte 1086 × 362: canais vazios, sem preenchimento incorporado.
+    this.barX = this.left + this.displayWidth * 0.392;
+    this.barWidth = this.displayWidth * 0.518;
+    this.barHeight = this.displayHeight * 0.105;
+    this.hpY = this.top + this.displayHeight * 0.303;
+    this.energyY = this.top + this.displayHeight * 0.545;
 
     this.hpValue.setPosition(this.barX + this.barWidth - 5, this.hpY + this.barHeight / 2);
     this.energyValueText.setPosition(this.barX + this.barWidth - 5, this.energyY + this.barHeight / 2);
-    this.hpValue.setFontSize(Math.max(7, this.displayWidth * 0.039));
-    this.energyValueText.setFontSize(Math.max(7, this.displayWidth * 0.039));
+    const fontSize = Math.max(7, this.displayWidth * 0.034);
+    this.hpValue.setFontSize(fontSize);
+    this.energyValueText.setFontSize(fontSize);
 
     this.setValues(this.healthValue, this.maxHealthValue, this.energyCurrent, this.maxEnergyValue);
   }
@@ -96,7 +97,7 @@ export default class StatusBars {
       this.barWidth - insetX * 2,
       this.barHeight - insetY * 2,
       this.healthRatio,
-      [0xffa47d, 0xff6b43, 0xd52a30, 0x8e111d, 0xffd1a0]
+      [0xffb39a, 0xff654f, 0xe12d36, 0x9b1425, 0xffd6ad]
     );
     this.drawFill(
       this.energyFill,
@@ -105,7 +106,7 @@ export default class StatusBars {
       this.barWidth - insetX * 2,
       this.barHeight - insetY * 2,
       this.energyRatio,
-      [0xb9f5ff, 0x55caff, 0x168be0, 0x07518e, 0xc4f6ff]
+      [0xc4f4ff, 0x64d5ff, 0x218fdf, 0x0b4c91, 0xd6f7ff]
     );
   }
 
