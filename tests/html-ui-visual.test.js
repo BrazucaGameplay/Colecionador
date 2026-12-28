@@ -77,6 +77,8 @@ test('Perfil usa retrato compacto integrado ao cabeçalho, sem moldura externa',
   assert.match(css, /\.html-game-ui__panel--profile \.html-game-ui__profile-public-name\s*\{[^}]*position:\s*relative/s);
   assert.match(css, /\.html-game-ui__panel--profile \.html-game-ui__profile-tabs\s*\{[^}]*grid-template-columns:\s*repeat\(3/s);
   assert.match(css, /\.html-game-ui__panel--profile \.html-game-ui__attributes-page/);
+  assert.match(css, /\.html-game-ui__panel--profile \.html-game-ui__profile-action\s*\{/);
+  assert.match(css, /\.html-game-ui__panel--profile \.html-game-ui__profile-exit\s*\{/);
 });
 test('perfil separa Status, Atributos e Equipamentos e executa ações reais do Player', () => {
   const dom = installFakeDom();
@@ -114,6 +116,9 @@ test('perfil separa Status, Atributos e Equipamentos e executa ações reais do 
     assert.equal(panel.waifuEquipPage.hidden, true);
     assert.equal(panel.profileTabButtons.length, 3);
     assert.equal(panel.profileTabButtons[0].getAttribute('aria-selected'), 'true');
+    assert.ok(panel.profileExitButton);
+    assert.equal(panel.profileExitButton.textContent, 'SAIR');
+    assert.equal(panel.profileExitButton.parentNode, panel.profileTitlebar);
     assert.ok(panel.portrait.src.endsWith('/assets/characters/sprites/skin_01/perfilSkin1.webp'));
 
     Object.defineProperties(panel.portrait, {
@@ -177,6 +182,9 @@ test('perfil separa Status, Atributos e Equipamentos e executa ações reais do 
     assert.equal(panel.waifuEquipList.children.length, 0, 'a página de equipamento não exibe a lista de cartas disponíveis');
     const equip = findByClass(panel.waifuEquipSlots.children[0], 'html-game-ui__waifu-equip-equip');
     assert.ok(equip);
+    const removeButton = findByClass(panel.waifuEquipSlots.children[0], 'html-game-ui__profile-action');
+    assert.equal(removeButton.textContent, 'REMOVER');
+    assert.equal(removeButton.querySelector('img'), null, 'Remover não usa imagem de moldura antiga');
     equip.click();
     assert.equal(ui.activePanel.key, 'waifus', 'EQUIPAR abre a Jaula em modo de seleção');
     const selectable = findByClass(ui.activePanel.waifuGalleryHost, 'html-game-ui__waifu-selection-card');
@@ -194,6 +202,10 @@ test('perfil separa Status, Atributos e Equipamentos e executa ações reais do 
       'o nível exibido acompanha as atualizações de intimidade');
     assert.ok(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-equip-card-image'));
     assert.ok(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-card-quality-symbol'));
+    const detailButton = findAllByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__profile-action')
+      .find(button => button.textContent === 'DETALHES');
+    assert.ok(detailButton);
+    assert.equal(detailButton.querySelector('img'), null, 'Detalhes não usa imagem de moldura antiga');
     assert.equal(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-card-frame'), null);
     assert.equal(findByClass(ui.activePanel.waifuEquipSlots.children[0], 'html-game-ui__waifu-equip-ability-descriptions'), null,
       'as habilidades detalhadas são exibidas no painel próprio da Casa, não dentro da carta equipada');
@@ -209,10 +221,10 @@ test('perfil separa Status, Atributos e Equipamentos e executa ações reais do 
     returnedProfile.content.dispatch('pointerdown', { pointerType: 'touch', clientX: 220, clientY: 220 });
     returnedProfile.content.dispatch('pointerup', { pointerType: 'touch', clientX: 320, clientY: 220 });
     assert.equal(returnedProfile.page, 0, 'arrastar novamente para a direita retorna de Atributos a Status');
-    assert.equal(findByClass(returnedProfile.node, 'html-game-ui__close'), null, 'o Perfil não deve exibir botão X/Sair');
+    assert.equal(findByClass(returnedProfile.node, 'html-game-ui__close'), null, 'o Perfil não reutiliza o botão X antigo');
     assert.equal(findByClass(returnedProfile.node, 'html-game-ui__panel-back'), null, 'nenhuma página do Perfil exibe Voltar');
-    ui.closePanel();
-    assert.equal(ui.activePanel, null, 'o teste fecha o painel ao concluir a navegação');
+    returnedProfile.profileExitButton.click();
+    assert.equal(ui.activePanel, null, 'o botão SAIR fecha o Perfil e retorna ao jogo');
     assert.equal(dom.root.querySelector('.html-game-ui__shade'), null);
     ui.destroy();
     assert.equal(dom.root.children.length, 0);

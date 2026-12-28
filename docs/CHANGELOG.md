@@ -1,3 +1,8 @@
+## 2.41.393 — padronizar ações e saída do Perfil (28/12/2026)
+
+- Substituídas as molduras antigas dos botões Remover, Detalhes e Equipar por controles HTML no padrão visual do Perfil.
+- Adicionado botão Sair próprio no cabeçalho, sem reutilizar o botão X compartilhado.
+
 ## 2.41.392 — reorganizar o Perfil em padrão MMORPG (28/12/2026)
 
 - Removida a moldura ornamental do Perfil e substituída por um painel compacto com cabeçalho de identidade.

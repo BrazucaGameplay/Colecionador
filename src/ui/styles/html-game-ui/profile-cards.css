@@ -853,3 +853,38 @@
   .html-game-ui__panel--profile .html-game-ui__profile-portrait-frame { width:54px; }
   .html-game-ui__panel--profile .html-game-ui__profile-tab { min-height:40px; }
 }
+
+
+/* Ações do Perfil: botões HTML nativos, alinhados às abas e sem arte ornamental. */
+.html-game-ui__panel--profile .html-game-ui__profile-titlebar {
+  display:flex; align-items:center; justify-content:space-between; gap:10px; min-width:0;
+}
+.html-game-ui__panel--profile .html-game-ui__profile-title {
+  color:#d9c69f; font:700 11px/1.2 system-ui,sans-serif; letter-spacing:.12em;
+}
+.html-game-ui__panel--profile .html-game-ui__profile-exit {
+  flex:0 0 auto; min-width:64px; min-height:36px; padding:6px 12px;
+  border:1px solid rgba(155,174,191,.34); border-radius:8px; background:rgba(19,34,50,.94);
+  color:#dce4eb; font:700 10px/1 system-ui,sans-serif; letter-spacing:.08em; touch-action:manipulation;
+}
+.html-game-ui__panel--profile .html-game-ui__profile-exit:active,
+.html-game-ui__panel--profile .html-game-ui__profile-action:active {
+  border-color:rgba(218,186,126,.86); background:rgba(109,82,44,.78); color:#fff0ce;
+}
+.html-game-ui__panel--profile .html-game-ui__profile-action {
+  display:grid; place-items:center; width:100%; min-width:0; min-height:42px; height:auto; padding:7px 5px;
+  border:1px solid rgba(155,174,191,.34); border-radius:8px;
+  background:linear-gradient(180deg,rgba(29,49,68,.98),rgba(15,29,44,.98));
+  color:#e2e9ef; font:700 10px/1.15 system-ui,sans-serif; letter-spacing:.055em;
+  text-shadow:none; box-shadow:inset 0 1px 0 rgba(255,255,255,.045); touch-action:manipulation;
+}
+.html-game-ui__panel--profile .html-game-ui__profile-action > span { position:relative; z-index:1; }
+.html-game-ui__panel--profile .html-game-ui__profile-action:focus-visible,
+.html-game-ui__panel--profile .html-game-ui__profile-exit:focus-visible {
+  outline:2px solid #e8c98f; outline-offset:2px;
+}
+.html-game-ui__panel--profile .html-game-ui__waifu-equip-equip { border:0; background:transparent; }
+@media (max-width:390px) {
+  .html-game-ui__panel--profile .html-game-ui__profile-exit { min-width:58px; min-height:36px; }
+  .html-game-ui__panel--profile .html-game-ui__profile-action { min-height:42px; font-size:9px; }
+}

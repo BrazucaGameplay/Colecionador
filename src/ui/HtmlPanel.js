@@ -840,6 +840,18 @@ export default class HtmlPanel {
     this.portrait.addEventListener('error', () => { this.profilePortraitFallback.hidden = false; });
     this.profilePortraitFrame.append(this.profilePortraitFallback, this.portrait);
     this.profileIdentity = element('div', 'html-game-ui__profile-identity');
+    this.profileTitlebar = element('div', 'html-game-ui__profile-titlebar');
+    this.profileTitlebar.append(element('span', 'html-game-ui__profile-title', 'PERFIL DO PERSONAGEM'));
+    this.profileExitButton = element('button', 'html-game-ui__profile-exit', 'SAIR');
+    this.profileExitButton.type = 'button';
+    this.profileExitButton.setAttribute('aria-label', 'Sair do Perfil e voltar ao jogo');
+    this.profileExitButton.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopPropagation();
+      this.owner.closePanel();
+    });
+    this.profileTitlebar.append(this.profileExitButton);
+    this.profileIdentity.append(this.profileTitlebar);
     this.profileHeader = element('header', 'html-game-ui__profile-header');
     this.statsPage = element('div', 'html-game-ui__stats-page');
     this.statsPage.setAttribute('aria-label', 'Status do personagem');
@@ -1121,11 +1133,11 @@ export default class HtmlPanel {
         });
         frame.append(art.node);
         slot.append(frame);
-        slot.append(imageButton('REMOVER', UI.button200, () => this.unequipWaifu(index), 'html-game-ui__waifu-equip-equip'));
-        slot.append(imageButton('DETALHES', UI.button200, () => this.openWaifuCardDetails(card), 'html-game-ui__waifu-equip-equip html-game-ui__waifu-equip-details-button'));
+        slot.append(imageButton('REMOVER', null, () => this.unequipWaifu(index), 'html-game-ui__waifu-equip-equip html-game-ui__profile-action'));
+        slot.append(imageButton('DETALHES', null, () => this.openWaifuCardDetails(card), 'html-game-ui__waifu-equip-equip html-game-ui__waifu-equip-details-button html-game-ui__profile-action'));
       } else {
         slot.append(element('span', 'html-game-ui__waifu-equip-slot-label', 'CARTA ' + (index + 1)));
-        slot.append(imageButton('EQUIPAR', UI.button200, () => this.owner.openPanel('waifus', { waifuSlot: index }), 'html-game-ui__waifu-equip-equip'));
+        slot.append(imageButton('EQUIPAR', null, () => this.owner.openPanel('waifus', { waifuSlot: index }), 'html-game-ui__waifu-equip-equip html-game-ui__profile-action'));
       }
       this.waifuEquipSlots.append(slot);
     }
@@ -1304,9 +1316,9 @@ export default class HtmlPanel {
       content.append(element('p', 'html-game-ui__waifu-equip-passive-empty', 'Nenhum status passivo cadastrado.'));
     }
     if (selectedIndex !== null) {
-      content.append(imageButton('TODAS AS CARTAS', UI.button300,
+      content.append(imageButton('TODAS AS CARTAS', null,
         () => this.renderWaifuPassiveSummary(equipped),
-        'html-game-ui__waifu-equip-details-back'));
+        'html-game-ui__waifu-equip-details-back html-game-ui__profile-action'));
     }
     this.waifuEquipDetails.replaceChildren(content);
     this.waifuEquipDetails.hidden = false;
