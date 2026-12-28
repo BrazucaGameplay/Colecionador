@@ -1,3 +1,8 @@
+## 2.41.372 — restringir a padronização ao Menu (28/12/2026)
+
+- Aplicada a classe de layout padrão somente ao painel Menu, mantendo os demais painéis com suas configurações anteriores.
+- Restauradas as configurações originais de Ranking, Vestiário, Áudio e HUD que haviam sido alteradas indevidamente.
+
 ## 2.41.371 — padronizar os painéis do Menu (28/12/2026)
 
 - Menu, Áudio, Configurações de HUD, Ranking e Vestiário passam a usar a mesma moldura horizontal 3:2 e a mesma estrutura de painel.

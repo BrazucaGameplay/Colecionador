@@ -1,6 +1,5 @@
 const BASE = import.meta.env?.BASE_URL ?? '/';
 const asset = path => BASE + path;
-const STANDARD_FRAME = asset('assets/ui/panels/painel_3x2_600x400.webp');
 
 const definitions = {
   profile: {
@@ -13,19 +12,18 @@ const definitions = {
   menu: {
     label: 'Menu principal',
     className: 'html-game-ui__panel--standard html-game-ui__panel--menu',
-    frameAsset: STANDARD_FRAME,
+    frameAsset: asset('assets/ui/panels/painel_3x2_600x400.webp'),
     closeable: true
   },
   ranking: {
     label: 'Ranking',
-    className: 'html-game-ui__panel--standard html-game-ui__panel--ranking',
-    frameAsset: STANDARD_FRAME,
+    className: 'html-game-ui__panel--wide html-game-ui__panel--ranking',
+    frameAsset: asset('assets/ui/panels/painel_3x2_600x400.webp'),
     closeable: true
   },
   wardrobe: {
     label: 'Vestiário',
-    className: 'html-game-ui__panel--standard html-game-ui__panel--wardrobe',
-    frameAsset: STANDARD_FRAME,
+    className: 'html-game-ui__panel--fullscreen html-game-ui__panel--wardrobe',
     closeable: true
   },
   bestiary: {
@@ -61,15 +59,15 @@ const definitions = {
   },
   'hud-settings': {
     label: 'Configurações de HUD',
-    className: 'html-game-ui__panel--standard html-game-ui__panel--hud-settings',
-    frameAsset: STANDARD_FRAME,
+    className: 'html-game-ui__panel--square html-game-ui__panel--hud-settings',
+    frameAsset: asset('assets/ui/panels/painel_1200x1200.webp'),
     closeable: true,
     backable: true
   },
   'audio-settings': {
     label: 'Configurações de áudio',
-    className: 'html-game-ui__panel--standard html-game-ui__panel--audio-settings',
-    frameAsset: STANDARD_FRAME,
+    className: 'html-game-ui__panel--square html-game-ui__panel--audio-settings',
+    frameAsset: asset('assets/ui/panels/painel_1200x1200.webp'),
     closeable: true
   },
   house: {
