@@ -1,3 +1,8 @@
+## 2.41.378 — corrigir encaixe do painel de áudio (28/12/2026)
+
+- Reorganizado o painel de áudio em grade compacta para manter título, quatro controles e botão de silenciar dentro da moldura em telas móveis.
+- Reservado espaço superior para o botão de fechar e reduzidos espaçamentos e alturas dos controles sem alterar seus valores ou ações.
+
 ## 2.41.377 — padronizar saída e painéis das opções do Menu (28/12/2026)
 
 - O Menu, Ranking, Áudio e Configurações de HUD passam a usar o mesmo acabamento vermelho e dourado do Vestiário.
