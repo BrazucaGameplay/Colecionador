@@ -1,3 +1,11 @@
+## 2.41.356 — adicionar Vigor Escalonado ao Sentinela Caído (27/12/2026)
+
+- Adicionada a passiva Vigor Escalonado: +10 de Vida máxima por nível atual do jogador.
+- O bônus é somado à Vida já calculada pelo nível do Boss, preservando os demais atributos; a Vida atual inicial acompanha o novo máximo.
+- Impacto Sísmico permanece com 2 segundos de conjuração e 3 segundos de atordoamento.
+- Incluído teste de caracterização da soma do bônus sem substituir os atributos resolvidos.
+- Versão PATCH: 2.41.355 → 2.41.356.
+
 ## 2.41.355 — tornar robusta a recuperação da árvore Git (27/12/2026)
 
 - Documentado como extrair o SHA da árvore diretamente do objeto da branch e, como alternativa, consultar o commit pelo HEAD confirmado.

@@ -16,7 +16,13 @@ export const SENTINELA_CAIDO_BOSS = Object.freeze({
     description: 'Outrora encarregado de proteger a Caverna de Musgo, na Cordilheira Nefasta, o Sentinela Caído agora enfrenta qualquer intruso que atravesse seu domínio. Seus golpes fazem o solo estremecer, e quanto mais a batalha o enfraquece, mais sua antiga disciplina dá lugar à fúria.',
     cardAsset: 'assets/cards/bosses/sentinela_caido.jpg'
   }),
-  stats: freezeStats, experience: 5000, collision: Object.freeze({ radius: 24 }), deathDurationMs: 650,
+  stats: freezeStats,
+  passives: Object.freeze([Object.freeze({
+    id: 'vigor-escalonado', name: 'Vigor Escalonado',
+    description: 'Recebe +10 de Vida máxima por nível do jogador, além dos demais atributos calculados.',
+    maxHealthPerPlayerLevel: 10
+  })]),
+  experience: 5000, collision: Object.freeze({ radius: 24 }), deathDurationMs: 650,
   behavior: Object.freeze({ kind: 'basic-melee', attacks: Object.freeze(['basic-attack']) }),
   abilities: Object.freeze([Object.freeze({
     id: 'seismic-stun', kind: 'area-stun', name: 'Impacto Sísmico',

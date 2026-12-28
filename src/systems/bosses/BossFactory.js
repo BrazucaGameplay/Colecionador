@@ -30,9 +30,15 @@ export default class BossFactory extends MonsterFactory {
   this.registerAnimations(definition);
   const id = 'boss-' + definition.id + '-' + zone.id + '-' + (++this.sequence);
   const resolved = this.levelResolver.resolve(definition, zone, playerLevel, playerStats);
+  const healthPerPlayerLevel = (definition.passives || []).reduce((total, passive) =>
+   total + Math.max(0, Number(passive.maxHealthPerPlayerLevel) || 0), 0);
+  const safePlayerLevel = Math.max(1, Math.floor(Number(playerLevel) || 1));
+  const stats = healthPerPlayerLevel > 0
+   ? Object.freeze({ ...resolved.stats, maxHealth: (Number(resolved.stats?.maxHealth) || 0) + healthPerPlayerLevel * safePlayerLevel })
+   : resolved.stats;
   const entity = new Monster({
    id, speciesId: definition.id, x: point.x, y: point.y, definition, spawnZoneId: zone.id,
-   level: resolved.level, stats: resolved.stats, experienceReward: resolved.experience
+   level: resolved.level, stats, experienceReward: resolved.experience
   });
   entity.isBoss = true;
   const renderer = this.rendererPool.pop()?.reset(entity, definition) || new BossRenderer(this.scene, entity, definition, this.depthManager);

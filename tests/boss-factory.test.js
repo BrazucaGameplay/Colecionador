@@ -25,3 +25,19 @@ test('corrida e combate do Sentinela Caído preservam a ordem original dos quadr
     assert.deepEqual(combat.frames.map(frame => frame.frame), Array.from({ length: 16 }, (_, i) => i));
   }
 });
+
+
+test('passiva Vigor Escalonado soma 10 de Vida por nível do jogador sem substituir os atributos resolvidos', () => {
+  const factory = Object.create(BossFactory.prototype);
+  factory.scene = { textures: { exists: () => false }, anims: { exists: () => true } };
+  factory.sequence = 0;
+  factory.registerAnimations = () => {};
+  factory.levelResolver = { resolve: () => ({ level: 12, stats: Object.freeze({ attack: 210, defense: 90, maxHealth: 5600, maxEnergy: 100 }), experience: 5000 }) };
+  factory.rendererPool = [{ reset(entity, definition) { return { entity, definition }; } }];
+  const result = factory.create(SENTINELA_CAIDO_BOSS, { x: 0, y: 0 }, { id: 'test' }, 30);
+  assert.equal(result.entity.maxHealth, 5900);
+  assert.equal(result.entity.health, 5900);
+  assert.equal(result.entity.stats.attack, 210);
+  assert.equal(result.entity.stats.defense, 90);
+  assert.equal(result.entity.level, 12);
+});
