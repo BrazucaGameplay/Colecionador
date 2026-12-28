@@ -10,10 +10,8 @@ import Boot from './scenes/Boot.js';
 import Preload from './scenes/Preload.js';
 import Game from './scenes/Game.js';
 import GameUI from './scenes/GameUI.js';
-import { initializePlaygamaBottomBanner } from './core/ads/PlaygamaBottomBannerAd.js';
 
 initErrorMonitoring();
-initializePlaygamaBottomBanner();
 
 const loadingScreen = new LoadingScreen();
 const cloudAccount = new CloudAccount();
