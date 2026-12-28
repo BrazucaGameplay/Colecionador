@@ -216,6 +216,79 @@ async function handleRequest(request, env) {
     return json({ ok: true, exists: Boolean(row) });
   }
 
+
+  if (url.pathname === "/v1/profile" && request.method === "GET") {
+    const user = await verifyFirebaseToken(request, env);
+    await loadAccount(env, user);
+    let profile = await env.DB.prepare(
+      "SELECT display_name AS displayName FROM player_profiles WHERE uid = ?"
+    ).bind(user.uid).first();
+    if (!profile) {
+      const adjectives = ["Astro", "Bravio", "Celeste", "Dourado", "Errante", "Feroz", "Lunar", "Místico", "Nobre", "Solar"];
+      const nouns = ["Lobo", "Dragão", "Falcão", "Guardião", "Cavaleiro", "Viajante", "Feiticeiro", "Sentinela", "Corvo", "Titã"];
+      for (let attempt = 0; attempt < 12 && !profile; attempt += 1) {
+        const name = adjectives[crypto.getRandomValues(new Uint8Array(1))[0] % adjectives.length] +
+          nouns[crypto.getRandomValues(new Uint8Array(1))[0] % nouns.length] +
+          "-" + crypto.randomUUID().slice(0, 4).toUpperCase();
+        const normalized = name.normalize("NFKC").toLocaleLowerCase("pt-BR");
+        await env.DB.prepare(
+          "INSERT OR IGNORE INTO player_profiles (uid, display_name, normalized_name, created_at, updated_at) VALUES (?, ?, ?, ?, ?)"
+        ).bind(user.uid, name, normalized, Date.now(), Date.now()).run();
+        profile = await env.DB.prepare(
+          "SELECT display_name AS displayName FROM player_profiles WHERE uid = ?"
+        ).bind(user.uid).first();
+      }
+      if (!profile) throw new Error("Não foi possível criar o apelido da conta.");
+    }
+    return json({ ok: true, profile });
+  }
+
+  if (url.pathname === "/v1/profile" && request.method === "POST") {
+    const user = await verifyFirebaseToken(request, env);
+    const rawBody = await request.text();
+    if (new TextEncoder().encode(rawBody).byteLength > 1024) {
+      return json({ ok: false, code: "INVALID_PROFILE", error: "O apelido excede o limite permitido." }, 413);
+    }
+    let payload;
+    try { payload = JSON.parse(rawBody); }
+    catch { return json({ ok: false, code: "INVALID_JSON", error: "O conteúdo não é um JSON válido." }, 400); }
+    if (!payload || typeof payload.displayName !== "string") {
+      return json({ ok: false, code: "INVALID_PROFILE", error: "Informe um apelido válido." }, 400);
+    }
+    const displayName = payload.displayName.normalize("NFKC").trim().replace(/\\s+/gu, " ");
+    if (displayName.length < 3 || displayName.length > 20 ||
+        !/^[\\p{L}\\p{N}][\\p{L}\\p{N} _-]*[\\p{L}\\p{N}]$/u.test(displayName)) {
+      return json({ ok: false, code: "INVALID_PROFILE", error: "Use de 3 a 20 caracteres: letras, números, espaços, hífen ou sublinhado." }, 400);
+    }
+    const normalized = displayName.toLocaleLowerCase("pt-BR");
+    const exists = await env.DB.prepare(
+      "SELECT 1 AS found FROM player_profiles WHERE uid = ?"
+    ).bind(user.uid).first();
+    if (!exists) await loadAccount(env, user);
+    try {
+      await env.DB.prepare(
+        "INSERT INTO player_profiles (uid, display_name, normalized_name, created_at, updated_at) VALUES (?, ?, ?, ?, ?) ON CONFLICT(uid) DO UPDATE SET display_name = excluded.display_name, normalized_name = excluded.normalized_name, updated_at = excluded.updated_at"
+      ).bind(user.uid, displayName, normalized, Date.now(), Date.now()).run();
+    } catch (error) {
+      if (/unique|constraint/i.test(String(error?.message || error))) {
+        return json({ ok: false, code: "NAME_TAKEN", error: "Esse apelido já está em uso." }, 409);
+      }
+      throw error;
+    }
+    return json({ ok: true, profile: { displayName } });
+  }
+
+  if (url.pathname === "/v1/leaderboard" && request.method === "GET") {
+    const rows = await env.DB.prepare(
+      "SELECT p.display_name AS displayName, MAX(1, COALESCE(CAST(json_extract(s.state_json, '$.player.level') AS INTEGER), 1)) AS level FROM player_profiles p INNER JOIN player_saves s ON s.uid = p.uid ORDER BY level DESC, p.display_name COLLATE NOCASE ASC LIMIT 50"
+    ).all();
+    return json({ ok: true, entries: (rows.results || []).map((row, index) => ({
+      position: index + 1,
+      displayName: row.displayName,
+      level: row.level
+    })) });
+  }
+
   if (url.pathname === "/v1/state" && request.method === "GET") {
     const user = await verifyFirebaseToken(request, env);
     return json({ ok: true, account: await loadAccount(env, user) });

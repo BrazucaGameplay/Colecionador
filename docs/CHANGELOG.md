@@ -1,3 +1,11 @@
+## 2.41.367 — adicionar apelidos públicos e ranking (28/12/2026)
+
+- Cada conta recebe um apelido público aleatório, gerado no servidor e protegido por unicidade no banco.
+- O Perfil permite alterar o apelido; a identidade pública fica separada do save e é recuperada em outros dispositivos.
+- Adicionado ranking público com posição, apelido e nível. UID, e-mail e save não são expostos.
+- Adicionada migração D1 para a tabela de perfis públicos.
+- Versão PATCH: 2.41.366 → 2.41.367.
+
 ## 2.41.366 — reduzir o tamanho dos recibos de progressão (28/12/2026)
 
 - Recibos novos armazenam somente o resultado da operação, sem duplicar o save completo do jogador.

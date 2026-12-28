@@ -78,7 +78,7 @@ Durante a espera de ressuscitação, o cenário permanece visível e a simulaç�
 - Contratos técnicos e decisões permanentes ficam nos documentos de arquitetura específicos.
 - Não remover módulos, assets ou testes sem rastrear consumidores e verificar os fluxos afetados.
 
-## Persistência e conta
+## Identidade pública e ranking\n\nCada conta autenticada possui um perfil público separado de `player_saves`, vinculado internamente ao UID. O Worker gera um apelido inicial aleatório e aplica unicidade no banco; o jogador pode alterá-lo pelo Perfil. O endpoint público de ranking retorna somente posição, apelido e nível, sem UID, e-mail ou conteúdo do save.\n\n## Persistência e conta
 
 - O progresso é carregado exclusivamente da API autenticada e mantido em memória durante a sessão; o SaveManager não usa armazenamento local.
 - `POST /v1/state` aplica allowlist para campos do cliente e preserva no D1 inventário, Gold, coleção, intimidade, Casa e garantia de qualidade.

@@ -15,6 +15,12 @@ const definitions = {
     frameAsset: asset('assets/ui/panels/painel_3x2_600x400.webp'),
     closeable: true
   },
+  ranking: {
+    label: 'Ranking',
+    className: 'html-game-ui__panel--wide html-game-ui__panel--ranking',
+    frameAsset: asset('assets/ui/panels/painel_3x2_600x400.webp'),
+    closeable: true
+  },
   wardrobe: {
     label: 'Vestiário',
     className: 'html-game-ui__panel--fullscreen html-game-ui__panel--wardrobe',

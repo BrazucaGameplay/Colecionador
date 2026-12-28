@@ -88,7 +88,7 @@ export default class HtmlPanel {
     if (key === 'profile') this.buildProfile(skin);
     else if (key === 'audio-settings') this.buildAudioSettings();
     else if (key === 'wardrobe') this.wardrobePanel = new WardrobePanel(this.game, this.content);
-    else if (key === 'menu') this.buildMenu();
+    else if (key === 'menu') this.buildMenu();\n    else if (key === 'ranking') this.buildRanking();
     else if (key === 'hud-settings') this.buildHudSettings();
     else if (key === 'islands') this.buildIslandSelection();
     else if (key === 'house') this.buildHouse();
@@ -120,7 +120,7 @@ export default class HtmlPanel {
     });
     monitor.setAttribute('aria-pressed', String(Boolean(target?.enabled)));
     grid.append(monitor);
-    grid.append(imageButton('VESTIÁRIO', UI.button400, () => this.owner.openPanel('wardrobe')));
+    grid.append(imageButton('VESTIÁRIO', UI.button400, () => this.owner.openPanel('wardrobe')));\n    grid.append(imageButton('RANKING', UI.button400, () => this.owner.openPanel('ranking')));
     grid.append(imageButton('CONFIGURAÇÕES DE HUD', UI.button400, () => this.owner.openPanel('hud-settings')));
     this.content.append(grid);
   }
@@ -836,7 +836,20 @@ export default class HtmlPanel {
     this.content.append(this.swipeHints);
 
     this.statsPage = element('div', 'html-game-ui__stats-page');
-    this.summary = element('section', 'html-game-ui__profile-summary');
+
+    this.publicName = element('div', 'html-game-ui__profile-public-name');
+    this.publicNameLabel = element('span', 'html-game-ui__profile-public-name-label', 'APELIDO PÚBLICO');
+    this.publicNameInput = element('input', 'html-game-ui__profile-public-name-input');
+    this.publicNameInput.type = 'text';
+    this.publicNameInput.maxLength = 20;
+    this.publicNameInput.autocomplete = 'nickname';
+    this.publicNameInput.setAttribute('aria-label', 'Apelido público');
+    this.publicNameSave = imageButton('SALVAR', null, () => this.savePublicName(), 'html-game-ui__profile-public-name-save');
+    this.publicNameStatus = element('span', 'html-game-ui__profile-public-name-status');
+    this.publicName.append(this.publicNameLabel, this.publicNameInput, this.publicNameSave, this.publicNameStatus);
+    this.content.append(this.publicName);
+    this.loadPublicName();
+\n    this.summary = element('section', 'html-game-ui__profile-summary');
     this.summaryTop = element('div', 'html-game-ui__profile-summary-top');
     this.summaryLevel = this.addText(this.summaryTop, 'html-game-ui__profile-summary-level', '');
     this.summaryPoints = this.addText(this.summaryTop, 'html-game-ui__profile-summary-points', '');
@@ -953,6 +966,60 @@ export default class HtmlPanel {
 
     this.setPage(this.page);
     this.refreshProfileData();
+  }
+
+
+  async loadPublicName() {
+    const cloud = globalThis.colecionadorCloudSync;
+    if (!cloud?.user) return;
+    try {
+      const profile = cloud.profile || await cloud.requestProfile();
+      this.publicNameInput.value = profile.displayName;
+    } catch (error) {
+      this.publicNameStatus.textContent = error.message || "Falha ao carregar apelido.";
+    }
+  }
+
+  async savePublicName() {
+    const cloud = globalThis.colecionadorCloudSync;
+    if (!cloud?.user || !this.publicNameInput) return;
+    this.publicNameSave.disabled = true;
+    this.publicNameStatus.textContent = "Salvando...";
+    try {
+      const profile = await cloud.updateProfileName(this.publicNameInput.value);
+      this.publicNameInput.value = profile.displayName;
+      this.publicNameStatus.textContent = "Apelido atualizado.";
+    } catch (error) {
+      this.publicNameStatus.textContent = error.message || "Não foi possível salvar.";
+    } finally {
+      this.publicNameSave.disabled = false;
+    }
+  }
+
+  async buildRanking() {
+    this.rankingContent = element('div', 'html-game-ui__ranking-content');
+    this.rankingContent.append(element('div', 'html-game-ui__ranking-title', 'RANKING DE JOGADORES'));
+    this.rankingStatus = element('div', 'html-game-ui__ranking-status', 'Carregando ranking...');
+    this.rankingList = element('ol', 'html-game-ui__ranking-list');
+    this.rankingContent.append(this.rankingStatus, this.rankingList);
+    this.content.append(this.rankingContent);
+    try {
+      const entries = await globalThis.colecionadorCloudSync?.getLeaderboard?.();
+      if (!Array.isArray(entries)) throw new Error("Ranking indisponível.");
+      this.rankingList.replaceChildren();
+      for (const entry of entries) {
+        const row = element('li', 'html-game-ui__ranking-row');
+        row.append(
+          element('span', 'html-game-ui__ranking-position', String(entry.position)),
+          element('span', 'html-game-ui__ranking-name', entry.displayName),
+          element('span', 'html-game-ui__ranking-level', 'Nível ' + entry.level)
+        );
+        this.rankingList.append(row);
+      }
+      this.rankingStatus.textContent = entries.length ? entries.length + " jogadores" : "Ainda não há jogadores no ranking.";
+    } catch (error) {
+      this.rankingStatus.textContent = error.message || "Não foi possível carregar o ranking.";
+    }
   }
 
   buildWaifuEquipmentPage() {

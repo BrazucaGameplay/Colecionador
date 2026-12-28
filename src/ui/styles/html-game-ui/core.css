@@ -629,3 +629,50 @@
   pointer-events: none;
 }
 .html-game-ui__portrait-fallback[hidden] { display: none !important; }
+
+/* Identidade pública e ranking. */
+.html-game-ui__profile-public-name {
+  position: absolute;
+  z-index: 3;
+  left: 18%;
+  right: 18%;
+  top: 18%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 6px;
+  align-items: center;
+  color: #fff0d4;
+  text-shadow: 0 1px 3px #3b0808;
+  pointer-events: auto;
+}
+.html-game-ui__profile-public-name-label,
+.html-game-ui__profile-public-name-status {
+  grid-column: 1 / -1;
+  font-size: clamp(8px, 2.2vw, 10px);
+  letter-spacing: .06em;
+  text-align: center;
+}
+.html-game-ui__profile-public-name-input {
+  min-width: 0;
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid rgba(255,220,160,.7);
+  border-radius: 5px;
+  background: rgba(35,12,12,.78);
+  color: #fff3df;
+  font: inherit;
+  font-size: clamp(10px, 2.8vw, 13px);
+  text-align: center;
+  user-select: text;
+}
+.html-game-ui__profile-public-name-save { min-height: 30px; padding: 4px 8px; background: rgba(70,35,18,.85); border: 1px solid #d9ad67; border-radius: 5px; font-size: 10px; }
+.html-game-ui__profile-public-name-status { min-height: 1em; letter-spacing: 0; }
+.html-game-ui__panel--ranking { width: min(560px, calc(100vw - 24px), calc((100dvh - 24px) * 1.5)); }
+.html-game-ui__ranking-content { position: absolute; inset: 18% 13% 15%; overflow-y: auto; touch-action: pan-y; }
+.html-game-ui__ranking-title { text-align: center; font-size: clamp(14px, 4vw, 20px); font-weight: 800; color: #ffe0a0; margin-bottom: 12px; }
+.html-game-ui__ranking-status { text-align: center; font-size: 11px; margin-bottom: 8px; color: #f8e5cb; }
+.html-game-ui__ranking-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 5px; }
+.html-game-ui__ranking-row { display: grid; grid-template-columns: 28px minmax(0,1fr) auto; gap: 8px; align-items: center; padding: 7px 9px; border-bottom: 1px solid rgba(255,220,160,.28); font-size: clamp(10px, 2.8vw, 13px); }
+.html-game-ui__ranking-position { color: #ffe0a0; font-weight: 800; text-align: center; }
+.html-game-ui__ranking-name { overflow-wrap: anywhere; }
+.html-game-ui__ranking-level { color: #ffe0a0; white-space: nowrap; }

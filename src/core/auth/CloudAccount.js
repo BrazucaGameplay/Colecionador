@@ -266,6 +266,60 @@ export default class CloudAccount {
     return this.account;
   }
 
+
+  async requestProfile(user = this.user) {
+    if (!user) throw new Error("Conta Google não conectada.");
+    const token = await user.getIdToken();
+    const response = await fetch(API_BASE_URL + "/v1/profile", {
+      method: "GET",
+      headers: { authorization: "Bearer " + token },
+      cache: "no-store"
+    });
+    const result = await response.json();
+    if (!response.ok || result.ok !== true || typeof result.profile?.displayName !== "string") {
+      throw new Error(result.error || "Não foi possível carregar o apelido.");
+    }
+    this.profile = result.profile;
+    globalThis.dispatchEvent(new CustomEvent("colecionador:public-profile", { detail: this.profile }));
+    return this.profile;
+  }
+
+  async updateProfileName(displayName) {
+    if (!this.user) throw new Error("Conta Google não conectada.");
+    const token = await this.user.getIdToken();
+    const response = await fetch(API_BASE_URL + "/v1/profile", {
+      method: "POST",
+      headers: {
+        authorization: "Bearer " + token,
+        "content-type": "application/json"
+      },
+      body: JSON.stringify({ displayName }),
+      cache: "no-store"
+    });
+    const result = await response.json();
+    if (!response.ok || result.ok !== true || typeof result.profile?.displayName !== "string") {
+      const error = new Error(result.error || "Não foi possível alterar o apelido.");
+      error.code = result.code || "PROFILE_UPDATE_FAILED";
+      error.status = response.status;
+      throw error;
+    }
+    this.profile = result.profile;
+    globalThis.dispatchEvent(new CustomEvent("colecionador:public-profile", { detail: this.profile }));
+    return this.profile;
+  }
+
+  async getLeaderboard() {
+    const response = await fetch(API_BASE_URL + "/v1/leaderboard", {
+      method: "GET",
+      cache: "no-store"
+    });
+    const result = await response.json();
+    if (!response.ok || result.ok !== true || !Array.isArray(result.entries)) {
+      throw new Error(result.error || "Não foi possível carregar o ranking.");
+    }
+    return result.entries;
+  }
+
   async loadCloudAccount(user) {
     this.setStatus("Conectando à nuvem...");
     await this.requestAccount(user);
