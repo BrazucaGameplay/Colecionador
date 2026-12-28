@@ -1,3 +1,11 @@
+## 2.41.365 — diagnosticar falhas de entrega de anúncios Rewarded (28/12/2026)
+
+- A integração GPT registra no console eventos de solicitação, resposta, renderização, disponibilidade, exibição e concessão de recompensa, com identificador de tentativa.
+- Diferencia ausência de preenchimento, formato não suportado, falha de carregamento, ausência de resposta, falha de renderização, timeout e fechamento sem recompensa.
+- A tela informa a causa identificada em vez de apresentar a mesma mensagem genérica para todos os erros.
+- Os registros ficam somente no dispositivo; não foram adicionados serviços de analytics nem coleta remota.
+- Versão PATCH: 2.41.364 → 2.41.365.
+
 ## 2.41.364 — manter o mundo ativo durante a espera de ressuscitação (28/12/2026)
 
 - Removida a página opaca de derrota; contador e opção de anúncio ficam sobre o cenário visível.

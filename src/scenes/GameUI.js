@@ -96,16 +96,32 @@ export default class GameUI extends Phaser.Scene {
     this.defeatBusy = true;
     this.defeatAdButton?.disableInteractive().setAlpha(0.55).setText('CARREGANDO ANÚNCIO...');
     this.defeatStatus?.setText('Aguarde enquanto buscamos um anúncio.');
-    const granted = await requestRewardedReviveAd();
+    const adResult = await requestRewardedReviveAd();
     if (this.defeatCompleted || !this.gameScene) return;
-    if (!granted) {
+    if (!adResult?.granted) {
       this.defeatBusy = false;
       if (this.defeatWaitExpired) {
         this.completeDefeat(false);
         return;
       }
+      const messages = {
+        no_fill: 'O Google recebeu a solicitação, mas não encontrou anúncio para exibir.',
+        rewarded_format_unsupported: 'Este navegador ou dispositivo não oferece suporte ao anúncio premiado.',
+        gpt_script_load_failed: 'Não foi possível carregar o serviço de anúncios do Google. Verifique a conexão.',
+        request_not_sent: 'O serviço do Google não conseguiu iniciar a solicitação do anúncio.',
+        response_timeout: 'O Google não respondeu à solicitação do anúncio dentro do prazo.',
+        render_timeout: 'O Google respondeu, mas não concluiu a entrega do anúncio.',
+        rewarded_ready_timeout: 'O anúncio não ficou pronto para exibição dentro do prazo.',
+        rewarded_display_rejected: 'O Google encontrou um anúncio, mas recusou a exibição.',
+        rewarded_display_error: 'Ocorreu um erro ao tentar exibir o anúncio.',
+        closed_without_reward: 'O anúncio foi fechado antes da confirmação da recompensa.',
+        gpt_request_error: 'Ocorreu um erro ao solicitar o anúncio ao Google.',
+        gpt_initialization_error: 'Não foi possível inicializar o serviço de anúncios.'
+      };
+      const message = messages[adResult?.reason] || 'Não foi possível exibir um anúncio.';
+      console.warn('[RewardedReviveAd] Diagnóstico da tentativa:', adResult);
       this.defeatAdButton?.setText('TENTAR ANÚNCIO NOVAMENTE').setAlpha(1).setInteractive({ useHandCursor: true });
-      this.defeatStatus?.setText('Nenhum anúncio disponível. Você pode tentar novamente enquanto aguarda.');
+      this.defeatStatus?.setText(message);
       return;
     }
     this.defeatAdButton?.setText('RECOMPENSA RECEBIDA').setAlpha(0.55);
