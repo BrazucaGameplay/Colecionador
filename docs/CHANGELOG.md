@@ -1,3 +1,11 @@
+## 2.41.350 — refazer o preenchimento de HP e EN (27/12/2026)
+
+- Removida a implementação anterior de gradientes, brilho, sombra e marca de extremidade.
+- Reconstruído o preenchimento com uma única cor sólida por recurso: vermelho vivo no HP e azul elétrico na EN.
+- A largura acompanha diretamente o percentual atual; a área não preenchida permanece transparente para mostrar o canal escuro da moldura.
+- Mantidos os valores, cálculos, moldura, perfil e atualização dos recursos.
+- Versão PATCH: 2.41.349 → 2.41.350.
+
 ## 2.41.349 — intensificar as cores das barras HP e EN (27/12/2026)
 
 - Substituída a paleta desbotada por vermelho mais saturado no HP e azul elétrico na EN.

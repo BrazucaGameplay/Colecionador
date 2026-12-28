@@ -56,59 +56,24 @@ export default class StatusBars {
       .setOrigin(0.5, 0.5).setScrollFactor(0).setDepth(3002);
   }
 
-  drawFill(canvas, image, ratio, colors, previousRatio) {
+  drawFill(canvas, image, ratio, color, previousRatio) {
     if (Math.abs(ratio - previousRatio) < 0.0001) return previousRatio;
 
     const { context: ctx, texture } = canvas;
     const width = FILL_TEXTURE_WIDTH;
     const height = FILL_TEXTURE_HEIGHT;
     const filled = Math.max(0, Math.min(width, width * ratio));
+
     ctx.clearRect(0, 0, width, height);
-
-    if (filled >= 1) {
-      const radius = Math.min(height / 2, filled / 2);
+    if (filled > 0) {
       ctx.beginPath();
-      ctx.moveTo(radius, 0);
-      ctx.lineTo(filled, 0);
-      ctx.lineTo(filled, height);
-      ctx.lineTo(radius, height);
-      ctx.arc(radius, height / 2, radius, Math.PI / 2, Math.PI * 1.5, true);
-      ctx.closePath();
-
-      // O gradiente ocupa sempre a largura total: a cor não muda ao perder HP.
-      const gradient = ctx.createLinearGradient(0, 0, width, 0);
-      gradient.addColorStop(0, colors[0]);
-      gradient.addColorStop(0.48, colors[1]);
-      gradient.addColorStop(1, colors[2]);
-      ctx.fillStyle = gradient;
+      ctx.roundRect(0, 0, filled, height, Math.min(height / 2, filled / 2));
+      ctx.fillStyle = color;
       ctx.fill();
-
-      // Brilho superior e sombra inferior ficam recortados no preenchimento real.
-      ctx.save();
-      ctx.clip();
-      const gloss = ctx.createLinearGradient(0, 0, 0, height * 0.78);
-      gloss.addColorStop(0, 'rgba(255,255,255,0.24)');
-      gloss.addColorStop(0.48, 'rgba(255,255,255,0.05)');
-      gloss.addColorStop(1, 'rgba(255,255,255,0)');
-      ctx.fillStyle = gloss;
-      ctx.fillRect(0, 0, filled, height * 0.78);
-
-      const shade = ctx.createLinearGradient(0, height * 0.55, 0, height);
-      shade.addColorStop(0, 'rgba(8,12,28,0)');
-      shade.addColorStop(1, 'rgba(8,12,28,0.10)');
-      ctx.fillStyle = shade;
-      ctx.fillRect(0, height * 0.55, filled, height * 0.45);
-
-      // Marca a extremidade atual sem desenhar uma borda artificial em todo o fill.
-      if (ratio < 0.995 && filled > 3) {
-        ctx.fillStyle = 'rgba(255,255,255,0.42)';
-        ctx.fillRect(Math.max(0, filled - 2), 3, 1.5, height - 6);
-      }
-      ctx.restore();
     }
 
     texture.refresh();
-    image.setVisible(ratio > 0);
+    image.setVisible(filled > 0);
     return ratio;
   }
 
@@ -166,11 +131,11 @@ export default class StatusBars {
 
     this.lastHealthRatio = this.drawFill(
       this.healthCanvas, this.hpFill, this.healthRatio,
-      ['#ff796b', '#ff263f', '#d6002b'], this.lastHealthRatio
+      '#ff263f', this.lastHealthRatio
     );
     this.lastEnergyRatio = this.drawFill(
       this.energyCanvas, this.energyFill, this.energyRatio,
-      ['#a8f5ff', '#00bfff', '#0868e8'], this.lastEnergyRatio
+      '#00bfff', this.lastEnergyRatio
     );
   }
 
