@@ -1,3 +1,7 @@
+## 2.41.395 — corrigir abertura dos painéis com Voltar (28/12/2026)
+
+- Corrigido o escopo da configuração de navegação compartilhada no `PanelFrame`, que impedia a criação da Jaula, da Casa e de outros painéis com retorno.
+
 ## 2.41.394 — adaptar botões da Jaula e telas de waifus (28/12/2026)
 
 - Substituídos o medalhão de saída e a seta circular de retorno da Jaula e dos detalhes da carta por botões textuais azul-marinho.

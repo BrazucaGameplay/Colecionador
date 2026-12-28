@@ -27,9 +27,9 @@ export function createPanelFrame({ key, definition, onClose, onBack, showBack = 
     node.append(art);
   }
 
+  const cageNavigation = definition.navigationStyle === 'cage';
   let closeButton = null;
   if (definition.closeable) {
-    const cageNavigation = definition.navigationStyle === 'cage';
     closeButton = createElement('button', 'html-game-ui__close' +
       (cageNavigation ? ' html-game-ui__nav-action html-game-ui__nav-action--exit' : ''));
     closeButton.type = 'button';
