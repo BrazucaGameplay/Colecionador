@@ -153,9 +153,9 @@ export default class HtmlPanel {
 
   buildIslandSelection() {
     this.islandSelectionPanel = new IslandSelectionPanel(this.game, this.content, {
-      onSelect: islandId => {
-        if (islandId === this.game?.activeIslandId) { this.owner.closePanel(); return; }
-        this.game?.worldTransition?.travelTo(islandId);
+      onSelect: (islandId, accessMethod) => {
+        if (islandId === this.game?.activeIslandId) { this.owner.closePanel(); return true; }
+        return this.game?.worldTransition?.travelTo(islandId, { accessMethod }) ?? false;
       }
     });
   }

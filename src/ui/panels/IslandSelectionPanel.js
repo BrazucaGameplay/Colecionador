@@ -81,13 +81,13 @@ export default class IslandSelectionPanel {
       const current = island.id === this.game?.activeIslandId;
       const requiresKey = island.id === 'island-05' || island.id === 'island-06';
       const keyQuantity = requiresKey ? (this.game?.itemInventory?.getQuantity('key') || 0) : 0;
-      const locked = !island.available || (requiresKey && keyQuantity < 1);
+      const locked = !island.available || requiresKey;
       const item = element('section', 'html-game-ui__island-item');
       const button = element('button', 'html-game-ui__island-entry' + (locked ? ' is-locked' : '') + (current ? ' is-current' : ''));
       button.type = 'button';
       button.disabled = locked || current;
       button.setAttribute('aria-disabled', String(locked || current));
-      button.setAttribute('aria-label', island.name + (current ? ', você está aqui' : requiresKey && keyQuantity < 1 ? ', requer uma ' + ITEM_CATALOG.key.name : locked ? ', indisponível' : ', disponível'));
+      button.setAttribute('aria-label', island.name + (current ? ', você está aqui' : requiresKey ? ', escolha usar chave ou assistir anúncio' : locked ? ', indisponível' : ', disponível'));
       const image = element('img', 'html-game-ui__island-icon');
       image.src = asset(iconPath);
       image.alt = '';
@@ -96,7 +96,7 @@ export default class IslandSelectionPanel {
       image.decoding = 'async';
       image.setAttribute('aria-hidden', 'true');
       button.append(image);
-      if (!locked && !current) button.addEventListener('click', () => this.onSelect(island.id));
+      if (!locked && !current) button.addEventListener('click', () => this.onSelect(island.id, 'key'));
       item.append(button);
 
       const details = getIslandDetails(island.id);
@@ -111,6 +111,35 @@ export default class IslandSelectionPanel {
         const keyLine = createInfoLine('Acesso', ITEM_CATALOG.key.name + ' ×1 · Possui: ' + keyQuantity);
         keyLine.classList.add('html-game-ui__island-info-line--key');
         info.append(keyLine);
+        if (!current) {
+          const actions = element('div', 'html-game-ui__island-access-actions');
+          const status = element('p', 'html-game-ui__island-access-status');
+          status.setAttribute('role', 'status');
+          status.setAttribute('aria-live', 'polite');
+          const addAccessButton = (label, method, className) => {
+            const action = element('button', 'html-game-ui__island-access-button ' + className, label);
+            action.type = 'button';
+            action.addEventListener('click', async () => {
+              if (action.disabled) return;
+              action.disabled = true;
+              const originalLabel = label;
+              action.textContent = method === 'ad' ? 'CARREGANDO ANÚNCIO...' : 'USANDO CHAVE...';
+              status.textContent = method === 'ad' ? 'Aguarde a confirmação da recompensa.' : 'Preparando a viagem...';
+              const traveled = await this.onSelect(island.id, method);
+              if (!traveled) {
+                action.disabled = false;
+                action.textContent = originalLabel;
+                status.textContent = method === 'ad'
+                  ? 'Anúncio indisponível ou recompensa não confirmada. Tente novamente.'
+                  : 'Não foi possível usar a chave. Tente novamente.';
+              }
+            });
+            return action;
+          };
+          if (keyQuantity > 0) actions.append(addAccessButton('USAR CHAVE', 'key', 'is-key'));
+          actions.append(addAccessButton('VER ANÚNCIO', 'ad', 'is-ad'));
+          info.append(actions, status);
+        }
       }
       if (details.monsters.length) {
         const monsterText = details.monsters
