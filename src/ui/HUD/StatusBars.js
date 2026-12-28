@@ -87,15 +87,15 @@ export default class StatusBars {
       ctx.save();
       ctx.clip();
       const gloss = ctx.createLinearGradient(0, 0, 0, height * 0.78);
-      gloss.addColorStop(0, 'rgba(255,255,255,0.42)');
-      gloss.addColorStop(0.48, 'rgba(255,255,255,0.12)');
+      gloss.addColorStop(0, 'rgba(255,255,255,0.24)');
+      gloss.addColorStop(0.48, 'rgba(255,255,255,0.05)');
       gloss.addColorStop(1, 'rgba(255,255,255,0)');
       ctx.fillStyle = gloss;
       ctx.fillRect(0, 0, filled, height * 0.78);
 
       const shade = ctx.createLinearGradient(0, height * 0.55, 0, height);
       shade.addColorStop(0, 'rgba(8,12,28,0)');
-      shade.addColorStop(1, 'rgba(8,12,28,0.28)');
+      shade.addColorStop(1, 'rgba(8,12,28,0.10)');
       ctx.fillStyle = shade;
       ctx.fillRect(0, height * 0.55, filled, height * 0.45);
 
@@ -166,11 +166,11 @@ export default class StatusBars {
 
     this.lastHealthRatio = this.drawFill(
       this.healthCanvas, this.hpFill, this.healthRatio,
-      ['#ffb9a4', '#ff5549', '#a90e29'], this.lastHealthRatio
+      ['#ff796b', '#ff263f', '#d6002b'], this.lastHealthRatio
     );
     this.lastEnergyRatio = this.drawFill(
       this.energyCanvas, this.energyFill, this.energyRatio,
-      ['#d0f7ff', '#4fcaff', '#07559f'], this.lastEnergyRatio
+      ['#a8f5ff', '#00bfff', '#0868e8'], this.lastEnergyRatio
     );
   }
 

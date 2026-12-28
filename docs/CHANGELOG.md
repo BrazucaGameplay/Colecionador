@@ -1,3 +1,10 @@
+## 2.41.349 — intensificar as cores das barras HP e EN (27/12/2026)
+
+- Substituída a paleta desbotada por vermelho mais saturado no HP e azul elétrico na EN.
+- Reduzidas as camadas de brilho branco e sombra escura para preservar a intensidade das cores.
+- Mantidos o preenchimento proporcional, gradiente estável, recorte, moldura e renderização dos valores.
+- Versão PATCH: 2.41.348 → 2.41.349.
+
 ## 2.41.348 — reconstruir o preenchimento dinâmico da HUD (27/12/2026)
 
 - Refeito o preenchimento de HP e EN com texturas de alta resolução, gradiente ancorado à largura total do canal e recorte proporcional ao valor atual.
