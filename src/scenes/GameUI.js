@@ -98,7 +98,7 @@ export default class GameUI extends Phaser.Scene {
     this.defeatStatus?.setText('Aguarde enquanto buscamos um anúncio.');
     const adResult = await requestPlaygamaRewardedReviveAd();
     if (this.defeatCompleted || !this.gameScene) return;
-    if (!adResult?.granted && adResult?.reason !== 'no_fill') {
+    if (adResult?.granted !== true) {
       this.defeatBusy = false;
       if (this.defeatWaitExpired) {
         this.completeDefeat(false);
@@ -129,9 +129,7 @@ export default class GameUI extends Phaser.Scene {
       return;
     }
     this.defeatAdButton?.setText('RECOMPENSA RECEBIDA').setAlpha(0.55);
-    this.defeatStatus?.setText(adResult?.reason === 'no_fill'
-      ? 'Nenhum anúncio disponível. Liberando a recompensa...'
-      : 'Confirmando a recompensa no servidor...');
+    this.defeatStatus?.setText('Confirmando a recompensa no servidor...');
     const revived = await this.gameScene?.authorizeRewardedRevive?.();
     if (this.defeatCompleted || !this.gameScene) return;
     if (revived) {
