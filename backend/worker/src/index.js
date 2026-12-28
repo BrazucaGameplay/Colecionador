@@ -255,9 +255,9 @@ async function handleRequest(request, env) {
     if (!payload || typeof payload.displayName !== "string") {
       return json({ ok: false, code: "INVALID_PROFILE", error: "Informe um apelido válido." }, 400);
     }
-    const displayName = payload.displayName.normalize("NFKC").trim().replace(/\\s+/gu, " ");
+    const displayName = payload.displayName.normalize("NFKC").trim().replace(/\s+/gu, " ");
     if (displayName.length < 3 || displayName.length > 20 ||
-        !/^[\\p{L}\\p{N}][\\p{L}\\p{N} _-]*[\\p{L}\\p{N}]$/u.test(displayName)) {
+        !/^[\p{L}\p{N}][\p{L}\p{N} _-]*[\p{L}\p{N}]$/u.test(displayName)) {
       return json({ ok: false, code: "INVALID_PROFILE", error: "Use de 3 a 20 caracteres: letras, números, espaços, hífen ou sublinhado." }, 400);
     }
     const normalized = displayName.toLocaleLowerCase("pt-BR");
