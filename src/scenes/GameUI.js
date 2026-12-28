@@ -3,7 +3,7 @@ import * as Phaser from 'phaser';
 import PlayerHUD from '../ui/HUD/PlayerHUD.js';
 import HtmlGameUI from '../ui/HtmlGameUI.js';
 import { getCanvasLogicalSize, getCanvasPixelRatio } from '../core/rendering/CanvasResolutionController.js';
-import { requestRewardedReviveAd } from '../core/ads/RewardedReviveAd.js';
+import { requestPlaygamaRewardedReviveAd } from '../core/ads/PlaygamaRewardedReviveAd.js';
 
 export default class GameUI extends Phaser.Scene {
   constructor() {
@@ -96,7 +96,7 @@ export default class GameUI extends Phaser.Scene {
     this.defeatBusy = true;
     this.defeatAdButton?.disableInteractive().setAlpha(0.55).setText('CARREGANDO ANÚNCIO...');
     this.defeatStatus?.setText('Aguarde enquanto buscamos um anúncio.');
-    const adResult = await requestRewardedReviveAd();
+    const adResult = await requestPlaygamaRewardedReviveAd();
     if (this.defeatCompleted || !this.gameScene) return;
     if (!adResult?.granted) {
       this.defeatBusy = false;
@@ -105,21 +105,25 @@ export default class GameUI extends Phaser.Scene {
         return;
       }
       const messages = {
-        no_fill: 'O Google recebeu a solicitação, mas não encontrou anúncio para exibir.',
+        no_fill: 'A Playgama não encontrou anúncio disponível neste momento.',
+        sdk_unavailable: 'O serviço de anúncios da Playgama não está disponível.',
+        sdk_init_failed: 'Não foi possível inicializar o serviço de anúncios da Playgama.',
+        ad_request_failed: 'Não foi possível solicitar um anúncio à Playgama.',
+        ad_timeout: 'A Playgama não concluiu a exibição do anúncio dentro do prazo.',
         rewarded_format_unsupported: 'Este navegador ou dispositivo não oferece suporte ao anúncio premiado.',
-        gpt_script_load_failed: 'Não foi possível carregar o serviço de anúncios do Google. Verifique a conexão.',
-        request_not_sent: 'O serviço do Google não conseguiu iniciar a solicitação do anúncio.',
-        response_timeout: 'O Google não respondeu à solicitação do anúncio dentro do prazo.',
-        render_timeout: 'O Google respondeu, mas não concluiu a entrega do anúncio.',
+        gpt_script_load_failed: 'Não foi possível carregar o serviço de anúncios da Playgama. Verifique a conexão.',
+        request_not_sent: 'A Playgama não conseguiu iniciar a solicitação do anúncio.',
+        response_timeout: 'A Playgama não respondeu à solicitação do anúncio dentro do prazo.',
+        render_timeout: 'A Playgama respondeu, mas não concluiu a entrega do anúncio.',
         rewarded_ready_timeout: 'O anúncio não ficou pronto para exibição dentro do prazo.',
-        rewarded_display_rejected: 'O Google encontrou um anúncio, mas recusou a exibição.',
+        rewarded_display_rejected: 'A Playgama encontrou um anúncio, mas recusou a exibição.',
         rewarded_display_error: 'Ocorreu um erro ao tentar exibir o anúncio.',
         closed_without_reward: 'O anúncio foi fechado antes da confirmação da recompensa.',
-        gpt_request_error: 'Ocorreu um erro ao solicitar o anúncio ao Google.',
-        gpt_initialization_error: 'Não foi possível inicializar o serviço de anúncios.'
+        gpt_request_error: 'Ocorreu um erro ao solicitar o anúncio à Playgama.',
+        gpt_initialization_error: 'Não foi possível inicializar o serviço de anúncios da Playgama.'
       };
       const message = messages[adResult?.reason] || 'Não foi possível exibir um anúncio.';
-      console.warn('[RewardedReviveAd] Diagnóstico da tentativa:', adResult);
+      console.warn('[PlaygamaRewardedReviveAd] Diagnóstico da tentativa:', adResult);
       this.defeatAdButton?.setText('TENTAR ANÚNCIO NOVAMENTE').setAlpha(1).setInteractive({ useHandCursor: true });
       this.defeatStatus?.setText(message);
       return;
