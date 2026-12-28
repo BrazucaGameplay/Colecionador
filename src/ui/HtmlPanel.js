@@ -858,8 +858,17 @@ export default class HtmlPanel {
     this.publicNameInput.maxLength = 20;
     this.publicNameInput.autocomplete = 'nickname';
     this.publicNameInput.setAttribute('aria-label', 'Apelido público');
+    this.publicNameInput.spellcheck = false;
+    this.publicNameInput.addEventListener('keydown', event => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        this.savePublicName();
+      }
+    });
     this.publicNameSave = imageButton('SALVAR', null, () => this.savePublicName(), 'html-game-ui__profile-public-name-save');
     this.publicNameStatus = element('span', 'html-game-ui__profile-public-name-status');
+    this.publicNameStatus.setAttribute('role', 'status');
+    this.publicNameStatus.setAttribute('aria-live', 'polite');
     this.publicName.append(this.publicNameLabel, this.publicNameInput, this.publicNameSave, this.publicNameStatus);
     this.content.append(this.publicName);
     this.loadPublicName();
@@ -986,10 +995,20 @@ export default class HtmlPanel {
 
   async loadPublicName() {
     const cloud = globalThis.colecionadorCloudSync;
-    if (!cloud?.user) return;
+    this.publicNameInput.disabled = true;
+    this.publicNameSave.disabled = true;
+    if (!cloud?.user) {
+      this.publicNameStatus.textContent = "Conecte-se com Google para editar.";
+      return;
+    }
+    this.publicNameStatus.textContent = "Carregando apelido...";
     try {
       const profile = cloud.profile || await cloud.requestProfile();
+      this.savedPublicName = profile.displayName;
       this.publicNameInput.value = profile.displayName;
+      this.publicNameStatus.textContent = "";
+      this.publicNameInput.disabled = false;
+      this.publicNameSave.disabled = false;
     } catch (error) {
       this.publicNameStatus.textContent = error.message || "Falha ao carregar apelido.";
     }
@@ -997,16 +1016,31 @@ export default class HtmlPanel {
 
   async savePublicName() {
     const cloud = globalThis.colecionadorCloudSync;
-    if (!cloud?.user || !this.publicNameInput) return;
+    if (!cloud?.user || !this.publicNameInput || this.publicNameSave.disabled) return;
+    const displayName = this.publicNameInput.value.normalize("NFKC").trim().replace(/\s+/gu, " ");
+    if (displayName.length < 3 || displayName.length > 20 ||
+        !/^[\p{L}\p{N}][\p{L}\p{N} _-]*[\p{L}\p{N}]$/u.test(displayName)) {
+      this.publicNameStatus.textContent = "Use de 3 a 20 caracteres: letras, números, espaços, hífen ou sublinhado.";
+      this.publicNameInput.focus();
+      return;
+    }
+    if (displayName === this.savedPublicName) {
+      this.publicNameInput.value = displayName;
+      this.publicNameStatus.textContent = "Nenhuma alteração.";
+      return;
+    }
     this.publicNameSave.disabled = true;
+    this.publicNameInput.disabled = true;
     this.publicNameStatus.textContent = "Salvando...";
     try {
-      const profile = await cloud.updateProfileName(this.publicNameInput.value);
+      const profile = await cloud.updateProfileName(displayName);
+      this.savedPublicName = profile.displayName;
       this.publicNameInput.value = profile.displayName;
       this.publicNameStatus.textContent = "Apelido atualizado.";
     } catch (error) {
       this.publicNameStatus.textContent = error.message || "Não foi possível salvar.";
     } finally {
+      this.publicNameInput.disabled = false;
       this.publicNameSave.disabled = false;
     }
   }

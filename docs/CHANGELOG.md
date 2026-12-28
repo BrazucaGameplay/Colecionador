@@ -1,3 +1,10 @@
+## 2.41.388 — concluir edição do apelido público no Perfil (28/12/2026)
+
+- Reposicionado o editor para a faixa superior do painel, sem cobrir o retrato do personagem.
+- Ajustados os tamanhos do campo e do botão para telas móveis.
+- Adicionadas validação imediata, salvamento pela tecla Enter e estados acessíveis de carregamento, sucesso e erro.
+- Mantida a unicidade e a persistência do apelido no Worker/D1.
+
 ## 2.41.378 — corrigir encaixe do painel de áudio (28/12/2026)
 
 - Reorganizado o painel de áudio em grade compacta para manter título, quatro controles e botão de silenciar dentro da moldura em telas móveis.
