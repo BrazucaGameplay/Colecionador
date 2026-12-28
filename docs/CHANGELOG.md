@@ -1,3 +1,8 @@
+## 2.41.391 — corrigir nova tentativa da atualização obrigatória (28/12/2026)
+
+- Corrigido o tratamento de erros no fluxo de atualização para que falhas não deixem o botão sem resposta.
+- A nova tentativa informa seu estado e pode reenviar o snapshot atual quando a fila de sincronização anterior falha.
+
 ## 2.41.390 — reorganizar avisos de derrota e ressuscitação (28/12/2026)
 
 - Reunidos título, ação de anúncio, contagem de retorno automático e mensagens em um painel central responsivo.

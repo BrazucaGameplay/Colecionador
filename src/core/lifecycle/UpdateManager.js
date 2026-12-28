@@ -10,6 +10,7 @@ export default class UpdateManager {
     this.timer = null;
     this.initialTimer = null;
     this.checking = false;
+    this.applyingUpdate = false;
     this.updateRequired = false;
     this.overlay = null;
     this.statusNode = null;
@@ -87,10 +88,13 @@ export default class UpdateManager {
     retry.type = 'button';
     retry.textContent = 'TENTAR ATUALIZAR NOVAMENTE';
     retry.hidden = true;
-    retry.style.cssText = 'min-height:46px;padding:0 20px;border:1px solid #f4d28a;border-radius:9px;background:#8b5b1b;color:#fff;font-weight:700';
-    retry.addEventListener('click', () => {
+    retry.style.cssText = 'min-height:46px;padding:0 20px;border:1px solid #f4d28a;border-radius:9px;background:#8b5b1b;color:#fff;font-weight:700;cursor:pointer;touch-action:manipulation;pointer-events:auto;-webkit-tap-highlight-color:transparent';
+    retry.addEventListener('click', event => {
+      event.preventDefault();
+      if (this.applyingUpdate) return;
       retry.disabled = true;
       retry.hidden = true;
+      status.textContent = 'Nova tentativa: sincronizando seu progresso...';
       void this.applyUpdate();
     });
     panel.append(title, message, status, retry);
@@ -102,58 +106,81 @@ export default class UpdateManager {
   }
 
   async applyUpdate() {
+    if (this.applyingUpdate) return false;
+    this.applyingUpdate = true;
     if (!this.overlay) this.showOverlay();
-    if (this.retryButton) this.retryButton.hidden = true;
+    if (this.retryButton) {
+      this.retryButton.hidden = true;
+      this.retryButton.disabled = true;
+    }
     if (this.statusNode) this.statusNode.textContent = 'Sincronizando seu progresso...';
 
-    const game = this.getGame?.();
-    const gameScene = game?.scene?.getScene?.('Game');
-    const hasActiveGame = Boolean(gameScene?.player && gameScene?.saveManager);
-    const cloud = globalThis.colecionadorCloudSync;
+    try {
+      const game = this.getGame?.();
+      let gameScene = null;
+      try {
+        gameScene = game?.scene?.getScene?.('Game') || null;
+      } catch (error) {
+        throw new Error('Não foi possível acessar a sessão atual do jogo. ' + (error?.message || ''));
+      }
+      const hasActiveGame = Boolean(gameScene?.player && gameScene?.saveManager);
+      const cloud = globalThis.colecionadorCloudSync;
+      const canRetrySnapshot = Boolean(
+        hasActiveGame && cloud && typeof cloud.retryPendingSave === 'function'
+      );
+      let persisted = false;
 
-    const retryingBlockedSave = Boolean(
-      hasActiveGame && cloud?.sessionBlocked && typeof cloud.retryPendingSave === 'function'
-    );
-
-    if (hasActiveGame) {
-      if (!retryingBlockedSave) {
-        const persisted = gameScene.persistProgress?.();
-        if (persisted !== true) {
+      if (hasActiveGame) {
+        if (!cloud?.sessionBlocked) {
+          persisted = gameScene.persistProgress?.() === true;
+        }
+        if (persisted !== true && !canRetrySnapshot) {
           this.showRetry('Não foi possível preparar o salvamento. O jogo continua bloqueado para proteger seu progresso.');
           return false;
         }
+        try {
+          game.scene.pause('Game');
+          if (game.scene.isActive?.('GameUI')) game.scene.pause('GameUI');
+        } catch (error) {
+          console.warn('[UpdateManager] Não foi possível pausar as cenas antes da atualização.', error);
+        }
       }
-      try {
-        game.scene.pause('Game');
-        if (game.scene.isActive?.('GameUI')) game.scene.pause('GameUI');
-      } catch (error) {
-        console.warn('[UpdateManager] Não foi possível pausar as cenas antes da atualização.', error);
-      }
-    }
 
-    if (cloud) {
-      let saved = false;
-      try {
-        saved = retryingBlockedSave
-          ? await cloud.retryPendingSave(gameScene.saveManager.data)
-          : await cloud.flushPendingSave();
-      } catch (error) {
-        console.error('[UpdateManager] Falha ao sincronizar antes da atualização.', error);
-      }
-      if (saved !== true) {
-        this.showRetry('A sincronização não foi confirmada. Verifique a conexão e tente novamente; seu progresso não será descartado.');
+      if (cloud) {
+        let saved = false;
+        try {
+          if (hasActiveGame && canRetrySnapshot && (cloud.sessionBlocked || persisted !== true)) {
+            saved = await cloud.retryPendingSave(gameScene.saveManager.data);
+          } else {
+            saved = await cloud.flushPendingSave();
+          }
+          if (saved !== true && hasActiveGame && canRetrySnapshot) {
+            saved = await cloud.retryPendingSave(gameScene.saveManager.data);
+          }
+        } catch (error) {
+          console.error('[UpdateManager] Falha ao sincronizar antes da atualização.', error);
+        }
+        if (saved !== true) {
+          this.showRetry('A sincronização não foi confirmada. Verifique a conexão e tente novamente; seu progresso não será descartado.');
+          return false;
+        }
+      } else if (hasActiveGame) {
+        this.showRetry('A conexão de salvamento não está disponível. O jogo não será reiniciado para evitar perda de progresso.');
         return false;
       }
-    } else if (hasActiveGame) {
-      this.showRetry('A conexão de salvamento não está disponível. O jogo não será reiniciado para evitar perda de progresso.');
-      return false;
-    }
 
-    if (this.statusNode) this.statusNode.textContent = 'Atualização pronta. Reiniciando o jogo...';
-    const nextUrl = new URL(window.location.href);
-    nextUrl.searchParams.set('__required_update', String(Date.now()));
-    window.location.replace(nextUrl.toString());
-    return true;
+      if (this.statusNode) this.statusNode.textContent = 'Atualização pronta. Reiniciando o jogo...';
+      const nextUrl = new URL(window.location.href);
+      nextUrl.searchParams.set('__required_update', String(Date.now()));
+      window.location.replace(nextUrl.toString());
+      return true;
+    } catch (error) {
+      console.error('[UpdateManager] Não foi possível concluir a atualização obrigatória.', error);
+      this.showRetry('Não foi possível concluir a atualização. Verifique a conexão e tente novamente; seu progresso será preservado.');
+      return false;
+    } finally {
+      this.applyingUpdate = false;
+    }
   }
 
   showRetry(message) {
