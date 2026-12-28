@@ -41,7 +41,7 @@ A HUD superior usa uma única composição PNG para perfil, HP e energia. O Phas
 
 ## Sistemas de jogo
 
-A energia máxima base do jogador é 30. Cada ponto de Agilidade e cada ponto de Poder Interno acrescenta +1 à Energia máxima; os demais efeitos desses atributos e da Vitalidade permanecem conforme `PlayerAttributeConfig.js`.
+A energia máxima base do jogador é 30. Cada ponto de Vitalidade e cada ponto de Poder Interno acrescenta +1 à Energia máxima. Agilidade não altera a Energia máxima; seus demais efeitos permanecem conforme `PlayerAttributeConfig.js`.
 
 O código contém sistemas de jogador, câmera e entrada touch, movimento por destino, combate, monstros e Bosses, habilidades, equipamentos, consumíveis, progressão, waifus, interface e persistência. A câmera usa um único interpolador com modos FOLLOW, MANUAL e RETURN; o arraste suspende o acompanhamento e o comando de destino retoma a centralização suave no jogador. Zoom, pinça, limites do mundo e câmera HUD permanecem independentes. O mundo e a simulação de combate permanecem no Phaser.
 

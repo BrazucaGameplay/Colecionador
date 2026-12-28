@@ -17,12 +17,12 @@ test('os quatro atributos distribuem pontos e calculam os onze status derivados'
   assert.equal(player.stats.defense, 1);
   assert.equal(player.stats.maxHealth, 110);
   assert.equal(player.stats.healthRegen, 1.5);
-  assert.equal(player.stats.maxEnergy, 42);
+  assert.equal(player.stats.maxEnergy, 32);
   assert.equal(player.stats.attackSpeed, 1.05);
   assert.equal(player.stats.movementSpeed, 1.03);
   assert.equal(player.stats.skillPower, 1.1);
   assert.equal(player.stats.energyRegen, 2.5);
-  assert.equal(player.stats.maxEnergy, 42);
+  assert.equal(player.stats.maxEnergy, 32);
   assert.ok(DERIVED_STAT_LABELS.tenacity);
 });
 

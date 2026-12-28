@@ -6,13 +6,13 @@ export const PLAYER_ATTRIBUTES = Object.freeze({
   }),
   vitality: Object.freeze({
     label: 'Vitalidade',
-    description: 'Aumenta Defesa, Vida máxima, Recuperação de vida e Energia máxima.',
-    effects: Object.freeze({ defense: 5, maxHealth: 50, healthRegen: 2, maxEnergy: 10 })
+    description: 'Aumenta Defesa, Vida máxima, Recuperação de vida e Energia máxima (+1 por ponto).',
+    effects: Object.freeze({ defense: 5, maxHealth: 50, healthRegen: 2, maxEnergy: 1 })
   }),
   agility: Object.freeze({
     label: 'Agilidade',
-    description: 'Aumenta Ataque, Velocidade de ataque, Velocidade de movimento e Energia máxima (+1 por ponto).',
-    effects: Object.freeze({ attack: 2, attackSpeed: 0.015, movementSpeed: 0.01, maxEnergy: 1 })
+    description: 'Aumenta Ataque, Velocidade de ataque e Velocidade de movimento.',
+    effects: Object.freeze({ attack: 2, attackSpeed: 0.015, movementSpeed: 0.01 })
   }),
   innerPower: Object.freeze({
     label: 'Poder Interno',

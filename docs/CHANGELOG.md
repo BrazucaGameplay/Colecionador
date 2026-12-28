@@ -1,3 +1,11 @@
+## 2.41.353 — corrigir os ganhos de Energia máxima por atributo (27/12/2026)
+
+- Removido o ganho de Energia máxima da Agilidade.
+- Vitalidade passa a conceder +1 de Energia máxima por ponto, em vez de +10.
+- Poder Interno mantém +1 de Energia máxima por ponto; energia base permanece 30.
+- Corrigida a expectativa do teste para 32 de Energia máxima com um ponto em cada atributo.
+- Versão PATCH: 2.41.352 → 2.41.353.
+
 ## 2.41.352 — ajustar energia base e ganhos dos atributos (27/12/2026)
 
 - Reduzida a Energia máxima base do jogador de 100 para 30.
