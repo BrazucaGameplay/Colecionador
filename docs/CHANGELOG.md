@@ -1,3 +1,8 @@
+## 2.41.390 — reorganizar avisos de derrota e ressuscitação (28/12/2026)
+
+- Reunidos título, ação de anúncio, contagem de retorno automático e mensagens em um painel central responsivo.
+- Aplicados fundo escurecido, moldura dourada e hierarquia visual mais clara, sem alterar as regras de ressuscitação.
+
 ## 2.41.388 — concluir edição do apelido público no Perfil (28/12/2026)
 
 - Reposicionado o editor para a faixa superior do painel, sem cobrir o retrato do personagem.
