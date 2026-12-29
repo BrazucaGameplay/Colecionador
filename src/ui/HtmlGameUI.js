@@ -50,9 +50,13 @@ export default class HtmlGameUI {
       this.openProfile();
     });
     this.root.append(this.portraitButton);
-    this.packageOffer = element('button', 'html-game-ui__package-offer');
-    this.packageOffer.type = 'button';
-    this.packageOffer.setAttribute('aria-label', 'Comprar pacote promocional por cinco reais');
+    this.packageOffer = element('div', 'html-game-ui__package-offer');
+    this.packageOfferAction = element('button', 'html-game-ui__package-offer-action');
+    this.packageOfferAction.type = 'button';
+    this.packageOfferAction.setAttribute('aria-label', 'Comprar pacote promocional por cinco reais');
+    this.packageOfferClose = element('button', 'html-game-ui__package-offer-close', '×');
+    this.packageOfferClose.type = 'button';
+    this.packageOfferClose.setAttribute('aria-label', 'Fechar oferta promocional');
     this.packageOfferImage = element('img', 'html-game-ui__package-offer-image');
     this.packageOfferImage.src = asset('assets/cards/skin/lobo-512x768.webp');
     this.packageOfferImage.alt = 'Skin Lobo Invernal';
@@ -62,11 +66,20 @@ export default class HtmlGameUI {
     this.packageOfferPrice = element('span', 'html-game-ui__package-offer-price', 'R$ 5,00');
     this.packageOfferStatus = element('span', 'html-game-ui__package-offer-status', 'Verificando oferta...');
     this.packageOfferCopy.append(this.packageOfferTitle, this.packageOfferPrice, this.packageOfferStatus);
-    this.packageOffer.append(this.packageOfferImage, this.packageOfferCopy);
-    this.packageOffer.addEventListener('pointerdown', event => event.stopPropagation());
-    this.packageOffer.addEventListener('click', event => { event.preventDefault(); event.stopPropagation(); this.activatePackageOffer(); });
+    this.packageOfferAction.append(this.packageOfferImage, this.packageOfferCopy);
+    this.packageOffer.append(this.packageOfferAction, this.packageOfferClose);
+    this.packageOfferAction.addEventListener('pointerdown', event => event.stopPropagation());
+    this.packageOfferAction.addEventListener('click', event => { event.preventDefault(); event.stopPropagation(); this.activatePackageOffer(); });
+    this.packageOfferClose.addEventListener('pointerdown', event => event.stopPropagation());
+    this.packageOfferClose.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopPropagation();
+      this.packageOfferDismissed = true;
+      this.packageOffer.hidden = true;
+    });
     this.root.append(this.packageOffer);
     this.packageOfferRequest = null;
+    this.packageOfferDismissed = false;
     this.handlePackageOfferRefresh = () => this.refreshPackageOffer();
     this.handlePlayerLevelUp = level => {
       if (Number(level) >= 20) this.refreshPackageOffer();
@@ -228,7 +241,7 @@ export default class HtmlGameUI {
   }
 
   async refreshPackageOffer() {
-    if (!this.packageOffer || this.packageOfferRequest || document.visibilityState === 'hidden') return this.packageOfferRequest;
+    if (!this.packageOffer || this.packageOfferRequest || this.packageOfferDismissed || document.visibilityState === 'hidden') return this.packageOfferRequest;
     const cloud = globalThis.colecionadorCloudSync;
     if (Math.max(1, Math.floor(Number(this.gameScene?.player?.level) || 1)) < 20 ||
         !cloud?.user || !cloud?.account) {
@@ -243,7 +256,7 @@ export default class HtmlGameUI {
         const status = await cloud.requestPackageStatus();
         this.packageOffer.dataset.status = status.status;
         if (status.status === 'granted') {
-          this.packageOfferTitle.textContent = 'PACOTE ADQUIRIDO';
+          this.packageOffer.hidden = true;
           this.packageOfferPrice.textContent = 'Itens entregues';
           this.packageOfferStatus.textContent = 'Compra confirmada';
           await cloud.requestAccount();
@@ -255,9 +268,7 @@ export default class HtmlGameUI {
         } else if (status.status === 'locked') {
           this.packageOffer.hidden = true;
         } else if (status.status === 'unavailable') {
-          this.packageOfferTitle.textContent = 'OFERTA INDISPONÍVEL';
-          this.packageOfferPrice.textContent = 'Skin já adquirida';
-          this.packageOfferStatus.textContent = 'Limitada a uma conta';
+          this.packageOffer.hidden = true;
         } else {
           this.packageOfferTitle.textContent = 'PACOTE PROMOCIONAL';
           this.packageOfferPrice.textContent = 'R$ 5,00';
@@ -684,6 +695,8 @@ export default class HtmlGameUI {
     this.closePanel();
     this.portraitButton?.remove();
     this.packageOffer?.remove();
+    this.packageOfferClose = null;
+    this.packageOfferAction = null;
     this.combatControls?.remove();
     this.root?.remove();
     this.root = null;
