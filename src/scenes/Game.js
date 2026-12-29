@@ -968,6 +968,7 @@ export default class Game extends Phaser.Scene {
   }
 
   showLevelUpNotice(level) {
+    this.events.emit('player-level-up', level);
     const n = this.add.text(this.scale.width/2,this.scale.height*.22,'NÍVEL '+level+'!',{fontSize:'28px',color:'#fde68a',fontStyle:'bold',stroke:'#422006',strokeThickness:5}).setOrigin(.5).setScrollFactor(0).setDepth(1250);
     this.tweens.add({targets:n,y:n.y-34,alpha:0,duration:1800,onComplete:()=>n.destroy()});
   }

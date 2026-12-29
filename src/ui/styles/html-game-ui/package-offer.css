@@ -1,6 +1,6 @@
 .html-game-ui__package-offer {
   position: absolute; z-index: 8;
-  top: calc(max(8px, env(safe-area-inset-top, 0px)) + 54px);
+  top: calc(max(8px, env(safe-area-inset-top, 0px)) + 100px);
   left: max(8px, env(safe-area-inset-left, 0px));
   display: flex; align-items: center; gap: 7px;
   width: 142px; min-height: 76px; padding: 6px;

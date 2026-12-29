@@ -30,9 +30,13 @@ export async function getPackageStatus(env, uid, account) {
   if (row?.status === "granted") return { ok: true, status: "granted" };
   if (row?.status === "created") return { ok: true, status: "pending", checkoutUrl: row.checkout_url };
   if (account.state.skinCards?.includes(OFFER.skin)) return { ok: true, status: "unavailable" };
+  const playerLevel = Math.max(1, Math.floor(Number(account.state.player?.level) || 1));
+  if (playerLevel < 20) return { ok: true, status: "locked" };
   return { ok: true, status: "available" };
 }
 export async function createPackageOrder(env, user, account) {
+  const playerLevel = Math.max(1, Math.floor(Number(account.state.player?.level) || 1));
+  if (playerLevel < 20) fail("PACKAGE_LEVEL_REQUIRED", "O pacote promocional é desbloqueado no nível 20.", 403);
   if (!env.MP_ACCESS_TOKEN || !env.MP_WEBHOOK_SECRET) fail("PAYMENT_NOT_CONFIGURED", "A integração de pagamento ainda não foi configurada.", 503);
   if (!user.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(user.email)) fail("PAYMENT_EMAIL_REQUIRED", "Entre com uma conta Google que tenha um e-mail válido para comprar.");
   if (account.state.skinCards?.includes(OFFER.skin)) fail("PACKAGE_SKIN_OWNED", "Sua conta já possui a Skin Lobo Invernal.", 409);

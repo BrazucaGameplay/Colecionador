@@ -68,6 +68,10 @@ export default class HtmlGameUI {
     this.root.append(this.packageOffer);
     this.packageOfferRequest = null;
     this.handlePackageOfferRefresh = () => this.refreshPackageOffer();
+    this.handlePlayerLevelUp = level => {
+      if (Number(level) >= 20) this.refreshPackageOffer();
+    };
+    this.gameScene?.events?.on('player-level-up', this.handlePlayerLevelUp);
     globalThis.addEventListener('focus', this.handlePackageOfferRefresh);
     document.addEventListener('visibilitychange', this.handlePackageOfferRefresh);
     this.refreshPackageOffer();
@@ -226,7 +230,11 @@ export default class HtmlGameUI {
   async refreshPackageOffer() {
     if (!this.packageOffer || this.packageOfferRequest || document.visibilityState === 'hidden') return this.packageOfferRequest;
     const cloud = globalThis.colecionadorCloudSync;
-    if (!cloud?.user || !cloud?.account) { this.packageOffer.hidden = true; return null; }
+    if (Math.max(1, Math.floor(Number(this.gameScene?.player?.level) || 1)) < 20 ||
+        !cloud?.user || !cloud?.account) {
+      this.packageOffer.hidden = true;
+      return null;
+    }
     this.packageOffer.hidden = false;
     this.packageOffer.disabled = true;
     this.packageOfferStatus.textContent = 'Verificando...';
@@ -244,6 +252,8 @@ export default class HtmlGameUI {
           this.packageOfferTitle.textContent = 'PAGAMENTO PENDENTE';
           this.packageOfferPrice.textContent = 'R$ 5,00';
           this.packageOfferStatus.textContent = 'Toque para continuar';
+        } else if (status.status === 'locked') {
+          this.packageOffer.hidden = true;
         } else if (status.status === 'unavailable') {
           this.packageOfferTitle.textContent = 'OFERTA INDISPONÍVEL';
           this.packageOfferPrice.textContent = 'Skin já adquirida';
@@ -663,6 +673,7 @@ export default class HtmlGameUI {
     if (!this.root) return;
     this.scene?.scale?.off('resize', this.handleViewportResize);
     globalThis.removeEventListener('focus', this.handlePackageOfferRefresh);
+    this.gameScene?.events?.off('player-level-up', this.handlePlayerLevelUp);
     document.removeEventListener('visibilitychange', this.handlePackageOfferRefresh);
     if (this.hudDragState?.timer) clearTimeout(this.hudDragState.timer);
     document.removeEventListener('pointermove', this.handleHudPointerMove);
