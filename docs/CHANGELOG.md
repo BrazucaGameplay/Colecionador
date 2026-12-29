@@ -1,3 +1,8 @@
+## 2.41.426 — adaptar identidade e barra de carregamento (29/12/2026)
+
+- Reforçado o destaque tipográfico dourado de Harem Paradise na tela de carregamento, com divisor ornamental discreto.
+- A área de progresso passa a usar painel azul-marinho translúcido, contorno dourado e preenchimento dourado mais visível; o percentual e as mensagens mantêm o funcionamento existente.
+
 ## 2.41.425 — substituir as artes da tela de carregamento (29/12/2026)
 
 - A tela de carregamento passa a usar somente as três novas ilustrações enviadas: Atlas, Status e Atributos, e Coleção.
