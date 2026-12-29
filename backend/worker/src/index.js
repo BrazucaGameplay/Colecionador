@@ -99,10 +99,35 @@ async function verifyFirebaseToken(request, env) {
   return { uid: claims.sub, email: typeof claims.email === "string" ? claims.email : null };
 }
 
+async function ensurePublicProfile(env, uid) {
+  let profile = await env.DB.prepare(
+    "SELECT display_name AS displayName FROM player_profiles WHERE uid = ?"
+  ).bind(uid).first();
+  if (profile) return profile;
+
+  const adjectives = ["Astro", "Bravio", "Celeste", "Dourado", "Errante", "Feroz", "Lunar", "Místico", "Nobre", "Solar"];
+  const nouns = ["Lobo", "Dragão", "Falcão", "Guardião", "Cavaleiro", "Viajante", "Feiticeiro", "Sentinela", "Corvo", "Titã"];
+  for (let attempt = 0; attempt < 12 && !profile; attempt += 1) {
+    const name = adjectives[crypto.getRandomValues(new Uint8Array(1))[0] % adjectives.length] +
+      nouns[crypto.getRandomValues(new Uint8Array(1))[0] % nouns.length] +
+      "-" + crypto.randomUUID().slice(0, 4).toUpperCase();
+    const normalized = name.normalize("NFKC").toLocaleLowerCase("pt-BR");
+    await env.DB.prepare(
+      "INSERT OR IGNORE INTO player_profiles (uid, display_name, normalized_name, created_at, updated_at) VALUES (?, ?, ?, ?, ?)"
+    ).bind(uid, name, normalized, Date.now(), Date.now()).run();
+    profile = await env.DB.prepare(
+      "SELECT display_name AS displayName FROM player_profiles WHERE uid = ?"
+    ).bind(uid).first();
+  }
+  if (!profile) throw new Error("Não foi possível criar o apelido da conta.");
+  return profile;
+}
+
 async function loadAccount(env, user) {
   await env.DB.prepare(
     "INSERT OR IGNORE INTO player_saves (uid, state_json, revision, updated_at) VALUES (?, '{}', 0, ?)"
   ).bind(user.uid, Date.now()).run();
+  await ensurePublicProfile(env, user.uid);
 
   for (let attempt = 0; attempt < 3; attempt += 1) {
     const row = await env.DB.prepare(
@@ -235,26 +260,7 @@ async function handleRequest(request, env) {
   if (url.pathname === "/v1/profile" && request.method === "GET") {
     const user = await verifyFirebaseToken(request, env);
     await loadAccount(env, user);
-    let profile = await env.DB.prepare(
-      "SELECT display_name AS displayName FROM player_profiles WHERE uid = ?"
-    ).bind(user.uid).first();
-    if (!profile) {
-      const adjectives = ["Astro", "Bravio", "Celeste", "Dourado", "Errante", "Feroz", "Lunar", "Místico", "Nobre", "Solar"];
-      const nouns = ["Lobo", "Dragão", "Falcão", "Guardião", "Cavaleiro", "Viajante", "Feiticeiro", "Sentinela", "Corvo", "Titã"];
-      for (let attempt = 0; attempt < 12 && !profile; attempt += 1) {
-        const name = adjectives[crypto.getRandomValues(new Uint8Array(1))[0] % adjectives.length] +
-          nouns[crypto.getRandomValues(new Uint8Array(1))[0] % nouns.length] +
-          "-" + crypto.randomUUID().slice(0, 4).toUpperCase();
-        const normalized = name.normalize("NFKC").toLocaleLowerCase("pt-BR");
-        await env.DB.prepare(
-          "INSERT OR IGNORE INTO player_profiles (uid, display_name, normalized_name, created_at, updated_at) VALUES (?, ?, ?, ?, ?)"
-        ).bind(user.uid, name, normalized, Date.now(), Date.now()).run();
-        profile = await env.DB.prepare(
-          "SELECT display_name AS displayName FROM player_profiles WHERE uid = ?"
-        ).bind(user.uid).first();
-      }
-      if (!profile) throw new Error("Não foi possível criar o apelido da conta.");
-    }
+    const profile = await ensurePublicProfile(env, user.uid);
     return json({ ok: true, profile });
   }
 
@@ -294,6 +300,12 @@ async function handleRequest(request, env) {
   }
 
   if (url.pathname === "/v1/leaderboard" && request.method === "GET") {
+    const missingProfiles = await env.DB.prepare(
+      "SELECT s.uid FROM player_saves s LEFT JOIN player_profiles p ON p.uid = s.uid WHERE p.uid IS NULL"
+    ).all();
+    for (const account of missingProfiles.results || []) {
+      await ensurePublicProfile(env, account.uid);
+    }
     const rows = await env.DB.prepare(
       "SELECT p.display_name AS displayName, MAX(1, COALESCE(CAST(json_extract(s.state_json, '$.player.level') AS INTEGER), 1)) AS level FROM player_profiles p INNER JOIN player_saves s ON s.uid = p.uid ORDER BY level DESC, p.display_name COLLATE NOCASE ASC LIMIT 50"
     ).all();
