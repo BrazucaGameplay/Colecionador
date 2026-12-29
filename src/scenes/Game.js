@@ -320,6 +320,13 @@ export default class Game extends Phaser.Scene {
       return;
     }
 
+    if (this.registry.get('respawnAtFullHealth') === true) {
+      this.player.alive = true;
+      this.player.health = this.player.maxHealth;
+      this.player.energy = this.player.maxEnergy;
+      this.registry.remove('respawnAtFullHealth');
+    }
+
     // Game permanece ativo enquanto a interface é exibida em cena própria.
     this._initializationStage = 'abertura da interface';
     this.scene.launch('GameUI');
@@ -937,6 +944,7 @@ export default class Game extends Phaser.Scene {
       if (!this.writeProgress({ player: playerData, currentIslandId: 'island-07', islandPositions })) return false;
       this._islandTransitionPending = true;
       this.registry.set('activeIslandId', 'island-07');
+      this.registry.set('respawnAtFullHealth', true);
       this.showLoadingScreen?.('Retornando à Base...');
       this.scene.restart();
       return true;

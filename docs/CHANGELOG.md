@@ -1,3 +1,8 @@
+## 2.41.413 — restaurar vida cheia ao ressuscitar (29/12/2026)
+
+- Após retornar à Base, a vida e a energia são restauradas ao máximo depois da aplicação dos bônus passivos das waifus.
+- Corrigido o caso em que a vida era preenchida antes do recálculo dos atributos e podia ficar abaixo do máximo efetivo.
+
 ## 2.41.404 — adicionar pacote promocional com Mercado Pago (29/12/2026)
 
 - Oferta única por conta: Skin Lobo Invernal, 1.000 Gold e 200 Moedas Demoníacas por R$ 5,00.
