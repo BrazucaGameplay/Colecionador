@@ -68,11 +68,11 @@ export const WAIFU_CATALOG = Object.freeze([
       cost: Object.freeze({ energy: 15 }),
       targeting: Object.freeze({ type: 'self' }),
       vfx: Object.freeze({ animationKey: 'ogra-healing-vfx', frameKey: 'ogra-healing-vfx-000', size: 96, alpha: 0.86, target: 'self', followTarget: false }),
-      effects: Object.freeze([Object.freeze({ type: 'heal-over-time', value: 90, intervalMs: 1000, durationMs: 3000 })])
+      effects: Object.freeze([Object.freeze({ type: 'heal-over-time', value: 250, intervalMs: 1000, durationMs: 3000 })])
     }),
     passiveAbilities: Object.freeze([
       Object.freeze({ id: 'orca-regeneracao-brutal', name: 'Regeneração Brutal',
-        effect: Object.freeze({ stat: 'healthRegen', mode: 'flat', value: 8 }) }),
+        effect: Object.freeze({ stat: 'healthRegen', mode: 'flat', value: 20 }) }),
       Object.freeze({ id: 'orca-vitalidade-colossal', name: 'Vitalidade Colossal',
         effect: Object.freeze({ stat: 'maxHealth', mode: 'flat', value: 250 }) })
     ])

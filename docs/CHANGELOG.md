@@ -1,3 +1,9 @@
+## 2.41.415 — aumentar a regeneração de vida (29/12/2026)
+
+- A recuperação natural inicial do jogador passa de 10 para 50 pontos de vida por segundo.
+- A passiva Regeneração Brutal da Orca passa de +8 para +20 pontos de vida por segundo.
+- A habilidade ativa Regeneração Orca passa a restaurar 250 pontos de vida por segundo durante 3 segundos.
+
 ## 2.41.414 — antecipar a recuperação de vida após combate (29/12/2026)
 
 - Reduzido de 5 para 2 segundos o período após a última ação de combate antes de iniciar a recuperação natural de vida.
