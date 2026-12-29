@@ -1,3 +1,9 @@
+## 2.41.427 — reorganizar título e progresso do carregamento (29/12/2026)
+
+- Refinada a marca Harem Paradise com tipografia serifada mais contida, em caixa de título e menor espaçamento entre letras.
+- Movido o painel de progresso para a região superior, abaixo da marca, em formato mais compacto para não cobrir o texto do tutorial incorporado às ilustrações.
+- Mantido o posicionamento inferior no modo paisagem e preservados percentual, mensagens e eventos de carregamento.
+
 ## 2.41.426 — adaptar identidade e barra de carregamento (29/12/2026)
 
 - Reforçado o destaque tipográfico dourado de Harem Paradise na tela de carregamento, com divisor ornamental discreto.
