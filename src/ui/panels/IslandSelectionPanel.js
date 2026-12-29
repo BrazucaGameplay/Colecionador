@@ -15,158 +15,172 @@ const ISLAND_ICON_PATHS = Object.freeze({
   'island-05': 'assets/ui/ícones_planetas/masmorra-glacial-tharion-624x156-1.webp',
   'island-06': 'assets/ui/ícones_planetas/bosque-do-guardiao-624x156.webp'
 });
-
 const ISLAND_DIFFICULTY = Object.freeze({
-  'island-01': 'Fácil',
-  'island-02': 'Médio',
-  'island-03': 'Fácil',
-  'island-04': 'Difícil',
-  'island-05': 'Extremo',
-  'island-06': 'Difícil'
+  'island-01': 'Fácil', 'island-02': 'Médio', 'island-03': 'Fácil',
+  'island-04': 'Difícil', 'island-05': 'Extremo', 'island-06': 'Difícil'
 });
-
+const ATLAS_POSITIONS = Object.freeze({
+  'island-02': 'north', 'island-01': 'west', 'island-07': 'center',
+  'island-03': 'east', 'island-06': 'south-west', 'island-04': 'south',
+  'island-05': 'south-east'
+});
 function formatRespawn(milliseconds) {
   if (!Number.isFinite(milliseconds) || milliseconds <= 0) return '—';
   const seconds = milliseconds / 1000;
   return Number.isInteger(seconds) ? seconds + ' s' : seconds.toLocaleString('pt-BR') + ' s';
 }
-
 function getIslandDetails(islandId) {
   const config = getIslandDefinition(islandId);
-  const zones = (config?.spawnZones || []).filter(zone => zone.enabled !== false);
-  const monsters = zones.map(zone => ({
+  const monsters = (config?.spawnZones || []).filter(zone => zone.enabled !== false).map(zone => ({
     name: MONSTER_DEFINITIONS[zone.speciesId]?.name || zone.speciesId,
-    maxAlive: zone.maxAlive,
-    respawnMs: zone.respawnMs
+    maxAlive: zone.maxAlive, respawnMs: zone.respawnMs
   }));
   const bosses = getBossEncountersForIsland(islandId, { enabledOnly: true }).map(encounter => ({
     name: getBossDefinition(encounter.bossId)?.name || encounter.bossId,
-    maxAlive: encounter.maxAlive,
-    respawnMs: encounter.respawnMs
+    maxAlive: encounter.maxAlive, respawnMs: encounter.respawnMs
   }));
-  if (islandId === 'island-05') {
-    bosses.push({ name: NORTHERN_GOTHIC_WAR_CHIEFTAIN.name, maxAlive: 1, respawnMs: null });
-  }
+  if (islandId === 'island-05') bosses.push({ name: NORTHERN_GOTHIC_WAR_CHIEFTAIN.name, maxAlive: 1, respawnMs: null });
   return { monsters, bosses };
 }
-
-function createInfoLine(label, value) {
-  const line = element('p', 'html-game-ui__island-info-line');
-  line.append(element('span', 'html-game-ui__island-info-label', label + ': '));
-  line.append(document.createTextNode(value));
-  return line;
+function appendInfoLine(parent, label, value) {
+  const line = element('p', 'html-game-ui__atlas-info-line');
+  line.append(element('span', 'html-game-ui__atlas-info-label', label), document.createTextNode(value));
+  parent.append(line);
 }
-
 export default class IslandSelectionPanel {
   constructor(game, host, { onSelect = () => {} } = {}) {
-    this.game = game; this.host = host; this.onSelect = onSelect;
+    this.game = game;
+    this.host = host;
+    this.onSelect = onSelect;
     this.root = element('div', 'html-game-ui__island-selector');
-    const atBase = this.game?.activeIslandId === 'island-07';
-    this.root.append(element('div', 'html-game-ui__island-heading', atBase ? 'DESTINOS DO MUNDO' : 'RETORNO À BASE'));
-    this.root.append(element('p', 'html-game-ui__island-hint', atBase
-      ? 'Escolha um planeta para viajar.'
-      : 'A Base é o único caminho para outros planetas.'));
-    this.list = element('div', 'html-game-ui__island-list');
-    this.root.append(this.list); host.append(this.root); this.render();
-  }
-  render() {
-    this.list.replaceChildren();
-    const catalog = getIslandCatalog();
-    const destinations = this.game?.activeIslandId === 'island-07'
-      ? catalog
-      : catalog.filter(island => island.id === 'island-07');
-    for (const island of destinations) {
-      const iconPath = ISLAND_ICON_PATHS[island.id];
-      if (!iconPath) continue;
-      const current = island.id === this.game?.activeIslandId;
-      const requiresKey = island.id === 'island-05' || island.id === 'island-06';
-      const keyQuantity = requiresKey ? (this.game?.itemInventory?.getQuantity('key') || 0) : 0;
-      const locked = !island.available || requiresKey;
-      const item = element('section', 'html-game-ui__island-item');
-      const button = element('button', 'html-game-ui__island-entry' + (locked ? ' is-locked' : '') + (current ? ' is-current' : ''));
-      button.type = 'button';
-      button.disabled = locked || current;
-      button.setAttribute('aria-disabled', String(locked || current));
-      button.setAttribute('aria-label', island.name + (current ? ', você está aqui' : requiresKey ? ', escolha usar chave ou assistir anúncio' : locked ? ', indisponível' : ', disponível'));
-      const image = element('img', 'html-game-ui__island-icon');
-      image.src = asset(iconPath);
-      image.alt = '';
-      image.draggable = false;
-      image.loading = 'lazy';
-      image.decoding = 'async';
-      image.setAttribute('aria-hidden', 'true');
-      button.append(image);
-      if (!locked && !current) button.addEventListener('click', () => this.onSelect(island.id, 'key'));
-      item.append(button);
+    this.atBase = this.game?.activeIslandId === 'island-07';
+    const catalog = getIslandCatalog().filter(island => island.available && ISLAND_ICON_PATHS[island.id]);
+    this.destinations = this.atBase ? catalog : catalog.filter(island => island.id === 'island-07');
+    this.selectedId = this.atBase
+      ? (this.destinations.find(island => island.id === 'island-01')?.id || this.destinations[0]?.id)
+      : 'island-07';
 
-      const details = getIslandDetails(island.id);
-      const info = element('div', 'html-game-ui__island-details');
-      const heading = element('div', 'html-game-ui__island-details-heading');
-      heading.append(element('h3', 'html-game-ui__island-name', island.name));
-      const difficulty = ISLAND_DIFFICULTY[island.id];
-      if (difficulty) heading.append(element('span', 'html-game-ui__island-difficulty', difficulty));
-      info.append(heading);
-
-      if (requiresKey) {
-        const keyLine = createInfoLine('Acesso', ITEM_CATALOG.key.name + ' ×1 · Possui: ' + keyQuantity);
-        keyLine.classList.add('html-game-ui__island-info-line--key');
-        info.append(keyLine);
-        if (!current) {
-          const actions = element('div', 'html-game-ui__island-access-actions');
-          const status = element('p', 'html-game-ui__island-access-status');
-          status.setAttribute('role', 'status');
-          status.setAttribute('aria-live', 'polite');
-          const addAccessButton = (label, method, className) => {
-            const action = element('button', 'html-game-ui__island-access-button ' + className, label);
-            action.type = 'button';
-            action.addEventListener('click', async () => {
-              if (action.disabled) return;
-              action.disabled = true;
-              const originalLabel = label;
-              action.textContent = method === 'ad' ? 'CARREGANDO ANÚNCIO...' : 'USANDO CHAVE...';
-              status.textContent = method === 'ad' ? 'Aguarde a confirmação da recompensa.' : 'Preparando a viagem...';
-              const traveled = await this.onSelect(island.id, method);
-              if (!traveled) {
-                action.disabled = false;
-                action.textContent = originalLabel;
-                status.textContent = method === 'ad'
-                  ? 'Anúncio indisponível ou recompensa não confirmada. Tente novamente.'
-                  : 'Não foi possível usar a chave. Tente novamente.';
-              }
-            });
-            return action;
-          };
-          if (keyQuantity > 0) actions.append(addAccessButton('USAR CHAVE', 'key', 'is-key'));
-          actions.append(addAccessButton('VER ANÚNCIO', 'ad', 'is-ad'));
-          info.append(actions, status);
-        }
-      }
-      if (details.monsters.length) {
-        const monsterText = details.monsters
-          .map(monster => monster.name + ' ×' + monster.maxAlive)
-          .join(' · ');
-        info.append(createInfoLine('Monstros', monsterText));
-      }
-      if (details.bosses.length) {
-        const bossText = details.bosses
-          .map(boss => boss.name + ' ×' + boss.maxAlive)
-          .join(' · ');
-        info.append(createInfoLine('Boss', bossText));
-      }
-      const respawnEntries = [
-        ...details.monsters
-          .filter(monster => Number.isFinite(monster.respawnMs) && monster.respawnMs > 0)
-          .map(monster => monster.name + ' ' + formatRespawn(monster.respawnMs)),
-        ...details.bosses
-          .filter(boss => Number.isFinite(boss.respawnMs) && boss.respawnMs > 0)
-          .map(boss => boss.name + ' ' + formatRespawn(boss.respawnMs))
-      ];
-      if (respawnEntries.length) {
-        info.append(createInfoLine('Respawn', respawnEntries.join(' · ')));
-      }
-      item.append(info);
-      this.list.append(item);
+    const header = element('header', 'html-game-ui__atlas-header');
+    header.append(
+      element('div', 'html-game-ui__atlas-eyebrow', 'REDE DE PORTAIS'),
+      element('h1', 'html-game-ui__atlas-heading', 'ATLAS DOS MUNDOS'),
+      element('p', 'html-game-ui__atlas-hint', this.atBase
+        ? 'Selecione um portal para explorar outro mundo.'
+        : 'A Base é o único portal de retorno disponível.')
+    );
+    this.root.append(header);
+    this.map = element('div', 'html-game-ui__atlas-map');
+    this.map.setAttribute('aria-label', 'Mapa de portais');
+    this.map.append(element('div', 'html-game-ui__atlas-map-core', '✦'));
+    this.nodes = new Map();
+    for (const island of this.destinations) {
+      const node = this.createPortalNode(island);
+      this.nodes.set(island.id, node);
+      this.map.append(node);
     }
+    this.root.append(this.map);
+    this.details = element('section', 'html-game-ui__atlas-details');
+    this.details.setAttribute('aria-live', 'polite');
+    this.root.append(this.details);
+    host.append(this.root);
+    this.renderSelection();
   }
-  destroy() { this.root?.remove(); this.root = null; this.host = null; this.game = null; this.onSelect = null; }
+  createPortalNode(island) {
+    const current = island.id === this.game?.activeIslandId;
+    const requiresKey = island.id === 'island-05' || island.id === 'island-06';
+    const button = element('button', 'html-game-ui__atlas-portal');
+    button.type = 'button';
+    button.classList.add('is-' + (ATLAS_POSITIONS[island.id] || 'south'));
+    if (current) button.classList.add('is-current');
+    if (requiresKey) button.classList.add('is-key-gated');
+    button.setAttribute('aria-label', island.name + (current ? ', localização atual' : requiresKey ? ', requer chave ou anúncio' : ', selecionar destino'));
+    button.setAttribute('aria-pressed', String(island.id === this.selectedId));
+    const image = element('img', 'html-game-ui__atlas-portal-image');
+    image.src = asset(ISLAND_ICON_PATHS[island.id]);
+    image.alt = '';
+    image.draggable = false;
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    button.append(image, element('span', 'html-game-ui__atlas-portal-name', island.name));
+    button.append(element('span', 'html-game-ui__atlas-portal-state',
+      current ? 'LOCAL ATUAL' : requiresKey ? 'CHAVE' : 'ABERTO'));
+    button.addEventListener('click', () => {
+      this.selectedId = island.id;
+      this.renderSelection();
+    });
+    return button;
+  }
+  renderSelection() {
+    for (const [id, node] of this.nodes) {
+      const selected = id === this.selectedId;
+      node.classList.toggle('is-selected', selected);
+      node.setAttribute('aria-pressed', String(selected));
+    }
+    this.details.replaceChildren();
+    const island = this.destinations.find(entry => entry.id === this.selectedId);
+    if (!island) return;
+    const current = island.id === this.game?.activeIslandId;
+    const requiresKey = island.id === 'island-05' || island.id === 'island-06';
+    const keyQuantity = requiresKey ? (this.game?.itemInventory?.getQuantity('key') || 0) : 0;
+    const detailImage = element('img', 'html-game-ui__atlas-detail-image');
+    detailImage.src = asset(ISLAND_ICON_PATHS[island.id]);
+    detailImage.alt = '';
+    detailImage.draggable = false;
+    detailImage.decoding = 'async';
+    const copy = element('div', 'html-game-ui__atlas-detail-copy');
+    const titleRow = element('div', 'html-game-ui__atlas-detail-title-row');
+    titleRow.append(element('h2', 'html-game-ui__atlas-detail-title', island.name));
+    const difficulty = ISLAND_DIFFICULTY[island.id];
+    if (difficulty) titleRow.append(element('span', 'html-game-ui__atlas-difficulty', difficulty));
+    copy.append(titleRow, element('p', 'html-game-ui__atlas-description', island.description || 'Destino disponível para exploração.'));
+    const details = getIslandDetails(island.id);
+    const monsterNames = details.monsters.map(monster => monster.name + ' ×' + monster.maxAlive);
+    if (monsterNames.length) appendInfoLine(copy, 'MONSTROS', monsterNames.join(' · '));
+    if (details.bosses.length) appendInfoLine(copy, 'BOSS', details.bosses.map(boss => boss.name + ' ×' + boss.maxAlive).join(' · '));
+    const respawns = [
+      ...details.monsters.filter(monster => Number.isFinite(monster.respawnMs) && monster.respawnMs > 0).map(monster => monster.name + ' ' + formatRespawn(monster.respawnMs)),
+      ...details.bosses.filter(boss => Number.isFinite(boss.respawnMs) && boss.respawnMs > 0).map(boss => boss.name + ' ' + formatRespawn(boss.respawnMs))
+    ];
+    if (respawns.length) appendInfoLine(copy, 'RESPAWN', respawns.join(' · '));
+    if (requiresKey) appendInfoLine(copy, 'ACESSO', ITEM_CATALOG.key.name + ' ×1 · Possui: ' + keyQuantity);
+    const actions = element('div', 'html-game-ui__atlas-actions');
+    const status = element('p', 'html-game-ui__atlas-status');
+    status.setAttribute('role', 'status');
+    status.setAttribute('aria-live', 'polite');
+    if (current) actions.append(element('div', 'html-game-ui__atlas-current', 'VOCÊ JÁ ESTÁ NESTE MUNDO'));
+    else if (requiresKey) {
+      if (keyQuantity > 0) actions.append(this.createTravelButton(island.id, 'key', 'USAR CHAVE', status, 'is-key'));
+      actions.append(this.createTravelButton(island.id, 'ad', 'VER ANÚNCIO', status, 'is-ad'));
+    } else actions.append(this.createTravelButton(island.id, 'key', 'VIAJAR PARA ESTE MUNDO', status, 'is-travel'));
+    this.details.append(detailImage, copy, actions, status);
+  }
+  createTravelButton(islandId, method, label, status, className) {
+    const button = element('button', 'html-game-ui__atlas-action ' + className, label);
+    button.type = 'button';
+    button.addEventListener('click', async () => {
+      if (button.disabled) return;
+      button.disabled = true;
+      button.textContent = method === 'ad' ? 'CARREGANDO ANÚNCIO...' : method === 'key' && className === 'is-key' ? 'USANDO CHAVE...' : 'PREPARANDO VIAGEM...';
+      status.textContent = method === 'ad' ? 'Aguarde a confirmação da recompensa.' : 'Preparando a viagem...';
+      const traveled = await this.onSelect(islandId, method);
+      if (!traveled) {
+        button.disabled = false;
+        button.textContent = label;
+        status.textContent = method === 'ad'
+          ? 'Anúncio indisponível ou recompensa não confirmada. Tente novamente.'
+          : 'Não foi possível iniciar a viagem. Tente novamente.';
+      }
+    });
+    return button;
+  }
+  destroy() {
+    this.root?.remove();
+    this.nodes?.clear();
+    this.root = null;
+    this.map = null;
+    this.details = null;
+    this.host = null;
+    this.game = null;
+    this.onSelect = null;
+  }
 }

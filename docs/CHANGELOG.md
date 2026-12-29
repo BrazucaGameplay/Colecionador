@@ -1,3 +1,10 @@
+## 2.41.418 — redesenhar painel de teletransporte como Atlas dos Mundos (29/12/2026)
+
+- Substituída a lista vertical de destinos por um mapa astral interativo com sete portais selecionáveis.
+- A seleção abre uma ficha de destino com descrição, dificuldade, monstros, Bosses, respawn e requisitos de acesso.
+- Mantidos os fluxos existentes de viagem, chave e anúncio; a viagem exige ação explícita no botão da ficha.
+- O painel usa identidade azul-marinho e celeste em tela cheia, preservando a estrutura compartilhada, o fechamento e o catálogo de ilhas.
+
 ## 2.41.417 — recuperar renderização ao retornar ao navegador (29/12/2026)
 
 - O controlador do canvas detecta o retorno da aba à visibilidade e o retorno do navegador ao primeiro plano.

@@ -57,8 +57,7 @@ const definitions = {
   },
   islands: {
     label: 'Viagem entre ilhas',
-    className: 'html-game-ui__panel--vertical html-game-ui__panel--islands',
-    frameAsset: asset('assets/ui/panels/Painel_1440x2160.webp'),
+    className: 'html-game-ui__panel--fullscreen html-game-ui__panel--islands',
     closeable: true
   },
   'hud-settings': {

@@ -1,29 +1,128 @@
-.html-game-ui__panel--islands .html-game-ui__panel-content { inset: 14% 9% 13%; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
-.html-game-ui__island-selector { display: flex; flex: 1; min-height: 0; flex-direction: column; gap: 8px; pointer-events: auto; }
-.html-game-ui__island-heading { color: #f5d58a; text-align: center; font: 700 clamp(15px, 4.2vw, 21px) Almendra, Georgia, serif; letter-spacing: .06em; text-shadow: 0 2px 4px #35100b; }
-.html-game-ui__island-hint { margin: 0; color: #e8dcc8; text-align: center; font-size: clamp(12px, 3.2vw, 15px); }
-.html-game-ui__island-list { display: flex; flex: 1; min-height: 0; flex-direction: column; gap: 14px; overflow-y: auto; overscroll-behavior: contain; padding: 4px 2px 10px; scrollbar-width: none; }
-.html-game-ui__island-list::-webkit-scrollbar { display: none; }
-.html-game-ui__island-item { display: flex; flex: 0 0 auto; flex-direction: column; gap: 7px; padding-bottom: 11px; border-bottom: 1px solid rgba(220, 174, 91, .42); }
-.html-game-ui__island-item:last-child { border-bottom: 0; padding-bottom: 2px; }
-.html-game-ui__island-entry { display: block; flex: 0 0 auto; width: 100%; aspect-ratio: 4 / 1; min-height: 0; padding: 0; border: 0; border-radius: 0; outline: 0; background: transparent; box-shadow: none; color: inherit; cursor: pointer; overflow: visible; touch-action: manipulation; }
-.html-game-ui__island-icon { display: block; width: 100%; height: 100%; object-fit: contain; border: 0; border-radius: 0; pointer-events: none; }
-.html-game-ui__island-details { display: flex; flex-direction: column; gap: 2px; padding: 0 2px; color: #eadcc6; font-size: clamp(10px, 2.8vw, 12px); line-height: 1.35; }
-.html-game-ui__island-details-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 2px; }
-.html-game-ui__island-name { margin: 0; color: #f5d58a; font: 700 clamp(13px, 3.5vw, 16px) Almendra, Georgia, serif; }
-.html-game-ui__island-difficulty { flex: 0 0 auto; color: #f0c77b; font-weight: 700; }
-.html-game-ui__island-info-line { margin: 0; overflow-wrap: anywhere; }
-.html-game-ui__island-info-label { color: #d9ad68; font-weight: 700; }
-.html-game-ui__island-entry.is-current .html-game-ui__island-icon { filter: brightness(.78) saturate(.82); }
-.html-game-ui__island-entry.is-locked .html-game-ui__island-icon { filter: grayscale(1) brightness(.65); opacity: .62; }
-.html-game-ui__island-entry:active:not(:disabled) .html-game-ui__island-icon { transform: scale(.985); }
-.html-game-ui__island-entry:focus-visible .html-game-ui__island-icon { filter: drop-shadow(0 0 4px #ffe5a8); }
-
-.html-game-ui__island-info-line--key { color: #f4d18a; font-weight: 700; }
-.html-game-ui__island-entry.is-locked { cursor: not-allowed; }
-
-.html-game-ui__island-access-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 5px; }
-.html-game-ui__island-access-button { flex: 1 1 120px; min-height: 44px; padding: 8px 12px; border: 1px solid rgba(226, 190, 119, .7); border-radius: 7px; background: rgba(45, 31, 20, .92); color: #f8e5bd; font: 700 12px/1.2 system-ui, sans-serif; letter-spacing: .03em; touch-action: manipulation; }
-.html-game-ui__island-access-button.is-ad { border-color: rgba(126, 190, 138, .8); background: rgba(24, 54, 39, .94); color: #e0f6df; }
-.html-game-ui__island-access-button:disabled { opacity: .65; cursor: wait; }
-.html-game-ui__island-access-status { margin: 0; color: #f3d9a6; font-size: 11px; line-height: 1.3; }
+/* Atlas de Portais: mapa de destinos e ficha de viagem em uma única tela. */
+.html-game-ui__panel--fullscreen.html-game-ui__panel--islands {
+  width: 100%; height: 100%; max-width: none; max-height: none;
+  min-width: 0; min-height: 0; aspect-ratio: auto; overflow: hidden;
+  border: 1px solid rgba(129, 180, 220, .42); border-radius: 0;
+  background:
+    radial-gradient(ellipse at 50% 25%, rgba(28, 82, 125, .48), transparent 48%),
+    radial-gradient(circle at 20% 70%, rgba(28, 55, 91, .28), transparent 36%),
+    linear-gradient(160deg, #101f35 0%, #091421 52%, #050b14 100%);
+  box-shadow: inset 0 0 50px rgba(43, 117, 172, .12); filter: none;
+}
+.html-game-ui__panel--islands::before {
+  content: ''; position: absolute; inset: 0; opacity: .34; pointer-events: none;
+  background-image: radial-gradient(circle, rgba(205,230,255,.9) 0 1px, transparent 1.5px), radial-gradient(circle, rgba(124,183,224,.65) 0 1px, transparent 1.5px);
+  background-size: 67px 73px, 103px 89px; background-position: 11px 19px, 43px 51px;
+}
+.html-game-ui__panel--islands .html-game-ui__close {
+  top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right));
+  width: 46px; height: 46px; padding: 7px; border: 1px solid rgba(191,219,242,.56);
+  border-radius: 50%; background: rgba(9,24,40,.92);
+  box-shadow: 0 3px 14px rgba(0,0,0,.42), inset 0 0 12px rgba(90,160,210,.18);
+}
+.html-game-ui__panel--islands .html-game-ui__panel-content { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.html-game-ui__island-selector {
+  position: absolute; inset: 0; display: grid; grid-template-rows: auto minmax(190px, 1fr) auto;
+  gap: clamp(8px,1.6vh,14px); min-width: 0; min-height: 0;
+  padding: max(18px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));
+  color: #e9f2fa; pointer-events: auto;
+}
+.html-game-ui__atlas-header {
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  padding: 4px 52px 9px; border-bottom: 1px solid rgba(139,188,224,.28); text-align: center;
+}
+.html-game-ui__atlas-eyebrow { color: #79b9e5; font-size: 9px; font-weight: 800; letter-spacing: .24em; }
+.html-game-ui__atlas-heading {
+  margin: 0; color: #f0d59b; font: 700 clamp(21px,5.6vw,29px)/1.08 Almendra,Georgia,serif;
+  letter-spacing: .08em; text-shadow: 0 2px 8px rgba(0,0,0,.8),0 0 18px rgba(90,166,220,.28);
+}
+.html-game-ui__atlas-hint { margin: 1px 0 0; color: #b8cddd; font-size: clamp(11px,2.8vw,13px); line-height: 1.3; }
+.html-game-ui__atlas-map {
+  position: relative; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); grid-template-rows: repeat(3,minmax(0,1fr));
+  align-items: center; justify-items: center; gap: 4px; min-width: 0; min-height: 190px; padding: 8px 3px;
+  border: 1px solid rgba(110,165,207,.25); border-radius: 18px;
+  background: radial-gradient(ellipse at 50% 50%,rgba(45,117,167,.23),transparent 62%),linear-gradient(145deg,rgba(17,42,65,.72),rgba(5,16,29,.86));
+  box-shadow: inset 0 0 30px rgba(0,0,0,.36),0 5px 18px rgba(0,0,0,.2);
+}
+.html-game-ui__atlas-map::before,.html-game-ui__atlas-map::after {
+  content: ''; position: absolute; z-index: 0; left: 17%; right: 17%; top: 50%; height: 1px;
+  background: linear-gradient(90deg,transparent,rgba(101,174,222,.48),transparent); transform: rotate(-27deg); pointer-events: none;
+}
+.html-game-ui__atlas-map::after { transform: rotate(27deg); opacity: .65; }
+.html-game-ui__atlas-map-core {
+  position: absolute; z-index: 1; left: 50%; top: 50%; display: grid; width: 42px; height: 42px; place-items: center;
+  transform: translate(-50%,-50%); border: 1px solid rgba(243,210,143,.75); border-radius: 50%;
+  background: radial-gradient(circle,rgba(242,200,119,.3),rgba(13,43,68,.92) 72%);
+  box-shadow: 0 0 0 5px rgba(94,164,212,.08),0 0 22px rgba(93,185,241,.34); color: #f6d99b; font-size: 23px; pointer-events: none;
+}
+.html-game-ui__atlas-portal {
+  position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2px; width: min(100%,104px); min-width: 0; min-height: 44px; padding: 4px 3px;
+  border: 1px solid rgba(112,167,205,.42); border-radius: 10px;
+  background: linear-gradient(155deg,rgba(23,49,72,.96),rgba(7,18,31,.96));
+  box-shadow: 0 3px 10px rgba(0,0,0,.35),inset 0 0 12px rgba(89,160,206,.1); color: #dbeaf5; cursor: pointer; touch-action: manipulation;
+}
+.html-game-ui__atlas-portal.is-north { grid-area: 1 / 2; }
+.html-game-ui__atlas-portal.is-west { grid-area: 2 / 1; }
+.html-game-ui__atlas-portal.is-center { grid-area: 2 / 2; }
+.html-game-ui__atlas-portal.is-east { grid-area: 2 / 3; }
+.html-game-ui__atlas-portal.is-south-west { grid-area: 3 / 1; }
+.html-game-ui__atlas-portal.is-south { grid-area: 3 / 2; }
+.html-game-ui__atlas-portal.is-south-east { grid-area: 3 / 3; }
+.html-game-ui__atlas-portal-image {
+  display: block; width: 100%; height: clamp(26px,5.3vh,43px); object-fit: cover;
+  border: 1px solid rgba(155,196,224,.45); border-radius: 5px; opacity: .86; pointer-events: none;
+}
+.html-game-ui__atlas-portal-name {
+  display: block; width: 100%; overflow: hidden; color: #e6d6b2; font-size: clamp(8px,2.05vw,10px);
+  font-weight: 750; line-height: 1.12; text-align: center; text-overflow: ellipsis; white-space: nowrap;
+}
+.html-game-ui__atlas-portal-state { color: #83c6e9; font-size: 7px; font-weight: 900; letter-spacing: .1em; }
+.html-game-ui__atlas-portal.is-current { border-color: rgba(242,205,129,.9); box-shadow: 0 0 0 2px rgba(224,182,102,.2),0 0 18px rgba(241,190,100,.3); }
+.html-game-ui__atlas-portal.is-current .html-game-ui__atlas-portal-state { color: #f2d18d; }
+.html-game-ui__atlas-portal.is-key-gated .html-game-ui__atlas-portal-state { color: #d8a86b; }
+.html-game-ui__atlas-portal.is-selected { border-color: #b9e5ff; background: linear-gradient(155deg,rgba(34,87,122,.98),rgba(9,29,48,.98)); box-shadow: 0 0 0 2px rgba(114,195,239,.25),0 0 20px rgba(92,183,238,.48); }
+.html-game-ui__atlas-portal.is-selected .html-game-ui__atlas-portal-image { opacity: 1; }
+.html-game-ui__atlas-portal:focus-visible { outline: 2px solid #f4d99e; outline-offset: 2px; }
+.html-game-ui__atlas-details {
+  display: grid; grid-template-columns: minmax(78px,30%) minmax(0,1fr); grid-template-rows: minmax(0,auto) auto;
+  align-content: start; gap: 8px 11px; min-width: 0; max-height: 40%; overflow-y: auto; padding: 10px;
+  border: 1px solid rgba(120,173,211,.38); border-radius: 13px;
+  background: linear-gradient(145deg,rgba(17,39,59,.96),rgba(6,17,29,.98));
+  box-shadow: inset 0 0 18px rgba(76,142,189,.08),0 5px 16px rgba(0,0,0,.24);
+  scrollbar-width: thin; scrollbar-color: rgba(126,184,220,.48) transparent; touch-action: pan-y;
+}
+.html-game-ui__atlas-detail-image { grid-column: 1; grid-row: 1; width: 100%; aspect-ratio: 4 / 3; max-height: 104px; object-fit: cover; border: 1px solid rgba(198,170,115,.6); border-radius: 8px; }
+.html-game-ui__atlas-detail-copy { min-width: 0; }
+.html-game-ui__atlas-detail-title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 5px; }
+.html-game-ui__atlas-detail-title { min-width: 0; margin: 0; color: #f0d59b; font: 700 clamp(14px,3.7vw,18px)/1.15 Almendra,Georgia,serif; }
+.html-game-ui__atlas-difficulty { flex: 0 0 auto; color: #83c6e9; font-size: 10px; font-weight: 800; }
+.html-game-ui__atlas-description { margin: 5px 0 7px; color: #b9cad8; font-size: 10px; line-height: 1.35; }
+.html-game-ui__atlas-info-line { margin: 3px 0 0; color: #d9e4ed; font-size: 9px; line-height: 1.35; overflow-wrap: anywhere; }
+.html-game-ui__atlas-info-label { margin-right: 5px; color: #7eb9df; font-size: 8px; font-weight: 900; letter-spacing: .07em; }
+.html-game-ui__atlas-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-width: 0; }
+.html-game-ui__atlas-action {
+  flex: 1 1 130px; min-height: 46px; padding: 9px 12px; border: 1px solid rgba(131,193,229,.75); border-radius: 8px;
+  background: linear-gradient(180deg,#245d7f,#12334f); box-shadow: inset 0 1px 3px rgba(225,245,255,.18),0 3px 0 #071725;
+  color: #f0f7fc; font-size: clamp(10px,2.7vw,12px); font-weight: 850; letter-spacing: .045em; text-shadow: 0 1px 2px #061421; touch-action: manipulation;
+}
+.html-game-ui__atlas-action.is-key { border-color: rgba(238,196,121,.8); background: linear-gradient(180deg,#80602d,#49351b); }
+.html-game-ui__atlas-action.is-ad { border-color: rgba(132,204,157,.78); background: linear-gradient(180deg,#28684e,#123b30); }
+.html-game-ui__atlas-action:disabled { opacity: .62; }
+.html-game-ui__atlas-current {
+  display: grid; flex: 1 1 100%; min-height: 44px; place-items: center; border: 1px solid rgba(239,204,139,.48);
+  border-radius: 8px; background: rgba(102,74,32,.22); color: #f1d49b; font-size: 10px; font-weight: 850; letter-spacing: .08em;
+}
+.html-game-ui__atlas-status { grid-column: 1 / -1; min-height: 1em; margin: 0; color: #b8cfdf; font-size: 10px; line-height: 1.35; }
+@media (max-height: 700px) {
+  .html-game-ui__island-selector { gap: 7px; padding-top: max(12px,env(safe-area-inset-top)); }
+  .html-game-ui__atlas-header { padding-bottom: 6px; }
+  .html-game-ui__atlas-map { min-height: 170px; }
+  .html-game-ui__atlas-details { max-height: 38%; gap: 6px 8px; padding: 8px; }
+  .html-game-ui__atlas-portal-image { height: 25px; }
+}
+@media (min-width: 700px) {
+  .html-game-ui__island-selector { max-width: 900px; margin: 0 auto; padding-left: 28px; padding-right: 28px; }
+  .html-game-ui__atlas-map { max-width: 760px; width: 100%; margin: 0 auto; }
+  .html-game-ui__atlas-details { max-width: 760px; width: 100%; margin: 0 auto; }
+}
