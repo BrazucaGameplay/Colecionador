@@ -1,3 +1,9 @@
+## 2.41.428 — simplificar a tela de carregamento (29/12/2026)
+
+- Removido o nome do jogo da tela de carregamento.
+- Substituído o painel retangular por uma barra fina e transparente, com texto e percentual discretos acima do trilho de progresso.
+- Mantidos o espaço do tutorial nas ilustrações e os eventos existentes de carregamento.
+
 ## 2.41.427 — reorganizar título e progresso do carregamento (29/12/2026)
 
 - Refinada a marca Harem Paradise com tipografia serifada mais contida, em caixa de título e menor espaçamento entre letras.

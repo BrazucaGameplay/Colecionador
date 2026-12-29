@@ -29,8 +29,8 @@
     #game canvas { display: block; width: 100% !important; height: 100% !important; background: transparent; touch-action: none; }
     #loading-screen { position: fixed; inset: 0; z-index: 20000; overflow: hidden; display: grid; place-items: center; background: #0b0f1a; color: #fff; font-family: system-ui, sans-serif; }
     #loading-screen .loading-content { position: absolute; inset: 0; }
-    #loading-screen .loading-progress { position: absolute; left: max(22px, env(safe-area-inset-left)); right: max(22px, env(safe-area-inset-right)); bottom: max(28px, calc(env(safe-area-inset-bottom) + 18px)); }
-    #loading-screen .loading-track { height: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,.55); border-radius: 20px; background: rgba(8,10,16,.72); }
+    #loading-screen .loading-progress { position: absolute; top: max(18px, calc(env(safe-area-inset-top) + 12px)); left: max(24px, calc(env(safe-area-inset-left) + 20px)); right: max(24px, calc(env(safe-area-inset-right) + 20px)); padding: 0; background: transparent; }
+    #loading-screen .loading-track { height: 4px; overflow: hidden; border: 0; border-radius: 20px; background: rgba(4,10,18,.72); box-shadow: 0 1px 5px rgba(0,0,0,.72),0 0 0 1px rgba(255,231,190,.68); }
     #loading-screen .loading-fill { width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg,#b66a35,#f3c47a); transition: width .22s ease; }
     #loading-screen .loading-meta { display:flex; justify-content:space-between; gap:12px; margin-top:10px; color:#fff; font-size:12px; text-shadow:0 2px 5px #000; }
     #loading-screen.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .55s ease, visibility .55s ease; }
@@ -45,9 +45,6 @@
       <div class="loading-backdrop" aria-hidden="true"></div>
       <img class="loading-art" alt="" aria-hidden="true"/>
       <div class="loading-shade" aria-hidden="true"></div>
-      <div class="loading-brand">
-        <div class="loading-title">Harem Paradise</div>
-      </div>
       <div class="loading-progress">
         <div class="loading-heading"><span class="loading-message">Preparando aventura...</span><span class="loading-percent">0%</span></div>
         <div class="loading-track"><div class="loading-fill"></div></div>
