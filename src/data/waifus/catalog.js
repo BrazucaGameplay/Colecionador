@@ -107,7 +107,7 @@ export const WAIFU_CATALOG = Object.freeze([
     displaySpeciesName: 'Slime',
     rarity: 'Comum',
     cardAsset: 'assets/cards/waifus/card_slime.webp',
-    activeAbility: createActiveAbility({ id: 'blue-slime-projectile', name: 'Gosma Azul', kind: 'projectile', iconAsset: 'assets/ui/abilities/slime_gosma_azul_128.png', cooldownMs: 10000, cost: Object.freeze({ energy: 10 }), targeting: Object.freeze({ type: 'current-target' }), effects: Object.freeze([Object.freeze({ type: 'projectile', speed: 520, onHit: Object.freeze([Object.freeze({ type: 'damage', target: 'target', value: 300, multiplier: Object.freeze({ stat: 'skillPower' }) })]) })]) }),
+    activeAbility: createActiveAbility({ id: 'blue-slime-projectile', name: 'Gosma Azul', kind: 'projectile', iconAsset: 'assets/ui/abilities/slime_gosma_azul_128.png', cooldownMs: 10000, cost: Object.freeze({ energy: 10 }), targeting: Object.freeze({ type: 'current-target' }), effects: Object.freeze([Object.freeze({ type: 'projectile', speed: 520, onHit: Object.freeze([Object.freeze({ type: 'damage', target: 'target', value: 500, multiplier: Object.freeze({ stat: 'skillPower' }) })]) })]) }),
     passiveAbilities: Object.freeze([
       Object.freeze({ id: 'slime-vitality', name: 'Vitalidade Gelatinosa', effect: Object.freeze({ stat: 'maxHealth', mode: 'flat', value: 250 }) }),
       Object.freeze({ id: 'slime-natural-defense', name: 'Defesa Natural', effect: Object.freeze({ stat: 'defense', mode: 'flat', value: 5 }) })

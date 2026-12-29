@@ -1,3 +1,9 @@
+## 2.41.421 — remover o botão herdado e aumentar o dano da Gosma Azul (29/12/2026)
+
+- Removido do Atlas dos Mundos o botão de fechar herdado da moldura compartilhada.
+- A habilidade ativa Gosma Azul da carta Slime passa de 300 para 500 de dano-base por impacto.
+- Preservados custo, recarga, velocidade do projétil, escalonamento por Poder da Habilidade e passivas da carta.
+
 ## 2.41.420 — exibir as duas opções de acesso aos mundos bloqueados (29/12/2026)
 
 - As ações USAR CHAVE e VER ANÚNCIO agora aparecem sempre juntas, em botões empilhados e com dimensões iguais.

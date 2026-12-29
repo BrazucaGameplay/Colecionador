@@ -89,7 +89,7 @@ Na interface, **Jaula** é o nome do painel de coleção; **Casa** é o painel s
 
 Valores de referência: qualidade Plebeia (D), intimidade nível 1 e Poder da Habilidade 1. A qualidade multiplica os valores-base por D 100%, C 110%, B 112%, A 115% e S 120%; dano e cura recebem +5% do valor-base por nível de intimidade acima do nível 1. Poder da Habilidade multiplica todo dano de habilidade, inclusive dano periódico.
 
-- **Slime — Gosma Azul:** 300 de dano; recarga 10 s; custo 10 de energia. Passivas: +50 de vida máxima e +5 de defesa.
+- **Slime — Gosma Azul:** 500 de dano; recarga 10 s; custo 10 de energia. Passivas: +50 de vida máxima e +5 de defesa.
 - **Globina — Adaga Envenenada:** 180 de dano no impacto +40 de dano/s por 3 s (300 de dano-base total); recarga 12 s; custo 12 de energia. Passivas: +8 de penetração e +5% de velocidade de movimento.
 - **Yuki — Mordida Congelante:** 260 de dano e lentidão de 25% por 2 s; recarga 10 s; custo 12 de energia. Passivas: +5% de velocidade de movimento e +5 de defesa.
 - **Diana — Golpe Esmagador:** 380 de dano; recarga 10 s; sem custo de energia. Passivas: +8 de ataque e +5 de defesa.
