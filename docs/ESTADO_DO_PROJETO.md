@@ -72,7 +72,7 @@ A infraestrutura Durable Object SQLite `GameSession`, tickets e WebSocket da ver
 - A verificação automática da Cloudflare confere a versão na URL exclusiva retornada pelo deploy manual; o domínio personalizado `haremparadise.com.br` está associado ao projeto.
 - As etapas de testes unitários e E2E no workflow estão desativadas; não considerar a suíte automaticamente executada.
 - A validação visual e funcional em dispositivo Android real continua sendo uma conferência separada da publicação web.
-- A atualização obrigatória mantém a tentativa de sincronização recuperável: o botão informa o início da nova tentativa, exceções são exibidas no painel e uma gravação pendente pode ser reenviada com o snapshot atual antes do reinício.
+- A atualização obrigatória mantém a tentativa de sincronização recuperável: o botão responde a toque e clique, evita disparos duplicados, e as gravações na nuvem encerram após 15 segundos sem resposta para liberar uma nova tentativa. O reinício continua condicionado à confirmação do progresso.
 
 ### Ressuscitação por anúncio
 

@@ -88,15 +88,18 @@ export default class UpdateManager {
     retry.type = 'button';
     retry.textContent = 'TENTAR ATUALIZAR NOVAMENTE';
     retry.hidden = true;
-    retry.style.cssText = 'min-height:46px;padding:0 20px;border:1px solid #f4d28a;border-radius:9px;background:#8b5b1b;color:#fff;font-weight:700;cursor:pointer;touch-action:manipulation;pointer-events:auto;-webkit-tap-highlight-color:transparent';
-    retry.addEventListener('click', event => {
+    retry.style.cssText = 'min-height:46px;padding:0 20px;border:1px solid #f4d28a;border-radius:9px;background:#8b5b1b;color:#fff;font-weight:700;cursor:pointer;touch-action:manipulation;pointer-events:auto;position:relative;z-index:1;user-select:none;-webkit-tap-highlight-color:transparent';
+    const retryUpdate = event => {
       event.preventDefault();
+      event.stopPropagation();
       if (this.applyingUpdate) return;
       retry.disabled = true;
       retry.hidden = true;
       status.textContent = 'Nova tentativa: sincronizando seu progresso...';
       void this.applyUpdate();
-    });
+    };
+    retry.addEventListener('pointerup', retryUpdate);
+    retry.addEventListener('click', retryUpdate);
     panel.append(title, message, status, retry);
     overlay.append(panel);
     document.body.append(overlay);

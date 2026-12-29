@@ -8,6 +8,7 @@ const FIREBASE_CONFIG = {
 };
 
 const API_BASE_URL = "https://colecionador-api.tec-luan-lisboa.workers.dev";
+const CLOUD_WRITE_TIMEOUT_MS = 15_000;
 
 export default class CloudAccount {
   constructor() {
@@ -511,16 +512,25 @@ export default class CloudAccount {
   async writeCloudState(state) {
     if (!this.user || !this.account) return false;
     const token = await this.user.getIdToken();
-    const response = await fetch(API_BASE_URL + "/v1/state", {
-      method: "POST",
-      headers: {
-        authorization: "Bearer " + token,
-        "content-type": "application/json"
-      },
-      body: JSON.stringify({ expectedRevision: this.account.revision, state }),
-      cache: "no-store"
-    });
-    const result = await response.json();
+    const controller = new AbortController();
+    const timeoutId = globalThis.setTimeout(() => controller.abort(), CLOUD_WRITE_TIMEOUT_MS);
+    let response;
+    let result;
+    try {
+      response = await fetch(API_BASE_URL + "/v1/state", {
+        method: "POST",
+        headers: {
+          authorization: "Bearer " + token,
+          "content-type": "application/json"
+        },
+        body: JSON.stringify({ expectedRevision: this.account.revision, state }),
+        cache: "no-store",
+        signal: controller.signal
+      });
+      result = await response.json();
+    } finally {
+      globalThis.clearTimeout(timeoutId);
+    }
 
     if (response.status === 409 && result.account) {
       this.account = result.account;

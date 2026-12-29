@@ -1,3 +1,8 @@
+## 2.41.399 — recuperar atualização obrigatória (28/12/2026)
+
+- O botão de nova tentativa responde a toque e clique, com proteção contra disparo duplicado.
+- A gravação do progresso na nuvem tem tempo limite de 15 segundos; falhas de conexão liberam o fluxo para uma nova tentativa sem reiniciar antes da confirmação.
+
 ## 2.41.398 — acesso como convidado (28/12/2026)
 
 - Adicionado o acesso JOGAR COMO CONVIDADO usando identidade anônima do Firebase, sem exigir login Google.
