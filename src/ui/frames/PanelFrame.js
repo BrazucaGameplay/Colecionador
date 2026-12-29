@@ -9,21 +9,11 @@ function createElement(tag, className, text) {
 /** Estrutura visual comum de todos os painéis HTML. O conteúdo é fornecido pelo painel. */
 export function createPanelFrame({ key, definition, onClose, onBack, showBack = Boolean(definition.backable) }) {
   const node = createElement('section', 'html-game-ui__panel ' + definition.className);
-  if (definition.frameAsset) node.style.setProperty('--panel-frame-asset', 'url("' + definition.frameAsset + '")');
   node.setAttribute('data-panel-key', key);
   node.setAttribute('role', 'dialog');
   node.setAttribute('aria-modal', 'true');
   node.setAttribute('aria-label', definition.label);
   node.addEventListener('pointerdown', event => event.stopPropagation());
-
-  let art = null;
-  if (definition.frameAsset) {
-    art = createElement('img', 'html-game-ui__panel-art');
-    art.src = definition.frameAsset;
-    art.alt = '';
-    art.draggable = false;
-    node.append(art);
-  }
 
   const cageNavigation = definition.navigationStyle === 'cage';
   let closeButton = null;
@@ -65,5 +55,5 @@ export function createPanelFrame({ key, definition, onClose, onBack, showBack = 
   }
   node.append(content);
 
-  return { node, art, closeButton, backButton, content };
+  return { node, closeButton, backButton, content };
 }

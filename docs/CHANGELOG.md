@@ -1,6 +1,6 @@
 ## 2.41.424 — remover referências e molduras antigas dos painéis (29/12/2026)
 
-- Removidas as referências ativas às quatro molduras raster vermelhas e douradas no registro de painéis, pré-carregador, testes e documentação.
+- Removidas as referências ativas às quatro molduras raster vermelhas e douradas no registro, pré-carregador, testes e documentação; eliminado o suporte genérico a imagens de moldura nos painéis.
 - Menu, Vestiário, Ranking, Áudio, Configurações de HUD e botões Voltar/fechar passam a usar o acabamento azul-marinho compartilhado.
 - Removidos os quatro arquivos antigos de moldura; mantidos os layouts, conteúdos e ações dos painéis.
 

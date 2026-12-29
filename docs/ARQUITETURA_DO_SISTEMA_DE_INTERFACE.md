@@ -8,7 +8,7 @@
 - Um único ponto de entrada para a camada HTML: `src/ui/HtmlGameUI.js`.
 - Uma única configuração por painel em `src/ui/core/PanelRegistry.js`.
 - Uma estrutura visual comum em `src/ui/frames/PanelFrame.js`.
-- Conteúdo e regras de domínio permanecem separados da moldura.
+- Conteúdo e regras de domínio permanecem separados da composição visual do painel.
 - Layout de grades é calculado pelo CSS Grid a partir da área disponível; não posicionar cada carta individualmente.
 - Artes originais e molduras ornamentadas devem preservar proporção e composição. Não deformar cartas para preencher células.
 
@@ -19,9 +19,9 @@
 | `HtmlGameUI.js` | Ciclo de vida da camada HTML, integração com Phaser, navegação e histórico |
 | `HtmlPanel.js` | Construção, atualização e ações específicas dos painéis |
 | `dom.js` | Criação padronizada de elementos HTML e resolução de caminhos de assets |
-| `styles/html-game-ui/` | `core.css` define a moldura e a base; `cards.css` define a galeria compartilhada; `waifus.css` define equipamento e integração da seleção; `profile-cards.css` define Perfil, coleção e tipografia; `house-inventory.css` define Casa e Inventário. A ordem é centralizada em `index.css` |
+| `styles/html-game-ui/` | `core.css` define a base visual e os layouts; `cards.css` define a galeria compartilhada; `waifus.css` define equipamento e integração da seleção; `profile-cards.css` define Perfil, coleção e tipografia; `house-inventory.css` define Casa e Inventário. A ordem é centralizada em `index.css` |
 | `PanelRegistry.js` | Rótulo acessível, classes CSS, controles e área útil |
-| `PanelFrame.js` | DOM comum: arte, fechar, voltar e contêiner de conteúdo |
+| `PanelFrame.js` | DOM comum: fechar, voltar e contêiner de conteúdo |
 | `GridLayout.js` | Normalização de largura mínima, máximo de colunas e espaçamento |
 | `CardGallery.js` | Grade, detalhe, verso e navegação de cartas |
 | `WaifuCardLayers.js` | Exibição da carta final integral e sobreposição do símbolo de qualidade |

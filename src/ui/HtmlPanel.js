@@ -79,7 +79,6 @@ export default class HtmlPanel {
       showBack: Boolean(this.definition.backable || (key === 'waifus' && waifuSlot !== null))
     });
     this.node = frame.node;
-    this.art = frame.art;
     this.closeButton = frame.closeButton;
     this.backButton = frame.backButton;
     this.content = frame.content;

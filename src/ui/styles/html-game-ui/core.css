@@ -89,14 +89,6 @@
   object-fit: contain;
   object-position: center;
 }
-.html-game-ui__panel-art {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: fill;
-  pointer-events: none;
-}
 .html-game-ui__close {
   position: absolute;
   z-index: 5;
@@ -110,7 +102,6 @@
   pointer-events: auto;
   touch-action: manipulation;
 }
-.html-game-ui__close img { width: 100%; height: 100%; display: block; }
 /* Botão padrão de fechar: metal azul e detalhe dourado, sem medalhão vermelho legado. */
 .html-game-ui__close--standard {
   display: grid;
