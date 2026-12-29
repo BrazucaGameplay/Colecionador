@@ -6,5 +6,6 @@ const QUALITY_VALUE = Object.freeze({ D: 0, C: 1, B: 2, A: 3, S: 4, Plebeia: 0, 
 export function getDemonAltarReward(card) {
   const definition = getWaifuDefinition(card?.waifuId);
   if (!definition?.cardAsset) return 0;
+  if (card.quality === "S" || card.quality === "Rainha") return 50;
   return 1 + (RARITY_VALUE[definition.rarity] ?? 0) + (QUALITY_VALUE[card.quality || "D"] ?? 0);
 }

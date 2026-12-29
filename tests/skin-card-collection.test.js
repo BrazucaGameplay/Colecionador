@@ -75,12 +75,18 @@ test('servidor bloqueia a compra de todas as skins pela Loja', async () => {
   assert.equal(state.selectedSkinId, 'skin_01');
 });
 
+test('qualidade Rainha rende 50 Moedas Demoníacas no cálculo do Altar', async () => {
+  const definition = (await import('../src/data/waifus/catalog.js')).WAIFU_CATALOG[0];
+  assert.equal(getDemonAltarReward({ waifuId: definition.id, quality: 'Rainha' }), 50);
+  assert.equal(getDemonAltarReward({ waifuId: definition.id, quality: 'S' }), 50);
+});
+
 test('sacrifício remove cartas e credita Moedas Demoníacas na transação protegida', async () => {
   const definition = (await import('../src/data/waifus/catalog.js')).WAIFU_CATALOG[0];
   const card = {
     instanceId: 'waifu-sacrifice-test',
     waifuId: definition.id,
-    quality: 'D',
+    quality: 'Rainha',
     intimacy: { level: 1, experience: 0, experienceToNextLevel: 100 }
   };
   const state = initializeProtectedState({
@@ -91,6 +97,7 @@ test('sacrifício remove cartas e credita Moedas Demoníacas na transação prot
     inventoryItems: { 'demon-coin': 5 }
   });
   const reward = getDemonAltarReward(card);
+  assert.equal(reward, 50);
   const response = await executeProgressionCommand(
     { DB: createCommandDatabase() },
     'uid-sacrifice-test',

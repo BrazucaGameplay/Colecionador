@@ -1,3 +1,8 @@
+## 2.41.403 — ajustar recompensa de Rainha no Altar Demoníaco (29/12/2026)
+
+- Cartas com qualidade Rainha passam a conceder 50 Moedas Demoníacas ao serem sacrificadas, independentemente da raridade da waifu.
+- Aplicada a regra ao cálculo compartilhado pelo cliente e pelo Worker, mantendo a recompensa autoritativa no servidor.
+
 ## 2.41.402 — adicionar informações legais (28/12/2026)
 
 - Adicionada ao Menu uma página simples com privacidade, termos de uso, licenças e créditos e solicitação de exclusão de dados.
