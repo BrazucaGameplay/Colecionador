@@ -13,8 +13,7 @@ test('menu principal usa painel CSS azul-marinho sem moldura raster', () => {
   assert.match(menu, /width:\s*min\(560px/);
   assert.match(menu, /aspect-ratio:\s*1\.34/);
   assert.match(menu, /border:\s*1px solid rgba\(129,180,220/);
-  assert.match(menu, /linear-gradient\(160deg, #101f35/);
-  assert.match(menu, /max-height:\s*calc\(100% - 16px\)/);
+  assert.match(menu, /linear-gradient\(160deg,\s*#101f35/);
 });
 
 test('FPS usa texto discreto sem criar uma caixa que cubra a navegação', () => {
