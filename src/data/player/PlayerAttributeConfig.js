@@ -16,8 +16,8 @@ export const PLAYER_ATTRIBUTES = Object.freeze({
   }),
   innerPower: Object.freeze({
     label: 'Poder Interno',
-    description: 'Aumenta Poder da Habilidade em 10%, Recuperação de energia e Energia máxima (+1 por ponto).',
-    effects: Object.freeze({ skillPower: 0.1, energyRegen: 1, maxEnergy: 1 })
+    description: 'Aumenta Poder da Habilidade em 10%, Recuperação de energia (+1 a cada 10 pontos) e Energia máxima (+1 por ponto).',
+    effects: Object.freeze({ skillPower: 0.1, energyRegen: 0.1, maxEnergy: 1 })
   })
 });
 

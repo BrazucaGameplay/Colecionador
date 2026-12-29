@@ -1,3 +1,7 @@
+## 2.41.416 — ajustar recuperação de energia pelo Poder Interno (29/12/2026)
+
+- Cada 10 pontos de Poder Interno concedem +1 ponto de recuperação de energia por segundo.
+
 ## 2.41.415 — aumentar a regeneração de vida (29/12/2026)
 
 - A recuperação natural inicial do jogador passa de 10 para 50 pontos de vida por segundo.
