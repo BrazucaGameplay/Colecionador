@@ -76,3 +76,55 @@ test('logout é cancelado se a nuvem falhar e mantém o snapshot pendente', asyn
     assert.equal(account.signingOut, false);
   });
 });
+
+
+test('restaura sessão anônima e cria/carrega o progresso no D1 sem exigir conta Google', async () => {
+  await withBrowserGlobals(async () => {
+    const account = new CloudAccount();
+    const user = {
+      uid: 'temporary-guest-uid',
+      isAnonymous: true,
+      email: null,
+      async getIdToken() { return 'anonymous-firebase-token'; }
+    };
+    const calls = [];
+    globalThis.fetch = async url => {
+      calls.push(String(url));
+      assert.match(String(url), /\/v1\/state$/);
+      return new Response(JSON.stringify({
+        ok: true,
+        account: { revision: 0, state: { schemaVersion: 7 }, updatedAt: 300 }
+      }), { status: 200 });
+    };
+
+    await account.handleAuthState(user);
+
+    assert.equal(account.user, user);
+    assert.equal(account.account.revision, 0);
+    assert.deepEqual(calls, ['https://colecionador-api.tec-luan-lisboa.workers.dev/v1/state']);
+  });
+});
+
+test('cria uma identidade Firebase anônima ao escolher jogar como convidado', async () => {
+  await withBrowserGlobals(async () => {
+    const account = new CloudAccount();
+    const user = {
+      uid: 'new-temporary-guest-uid',
+      isAnonymous: true,
+      email: null,
+      async getIdToken() { return 'anonymous-firebase-token'; }
+    };
+    account.auth = {
+      async signInAnonymously() { return { user }; }
+    };
+    globalThis.fetch = async () => new Response(JSON.stringify({
+      ok: true,
+      account: { revision: 0, state: { schemaVersion: 7 }, updatedAt: 400 }
+    }), { status: 200 });
+
+    assert.equal(await account.signInAsGuest(), true);
+    assert.equal(account.user.uid, user.uid);
+    assert.equal(account.user.isAnonymous, true);
+    assert.equal(account.account.state.schemaVersion, 7);
+  });
+});

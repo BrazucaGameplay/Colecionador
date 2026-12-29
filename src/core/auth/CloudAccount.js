@@ -15,6 +15,7 @@ export default class CloudAccount {
     this.createButton = document.getElementById("start-create-account");
     this.loginButton = document.getElementById("start-login-account");
     this.switchButton = document.getElementById("start-switch-account");
+    this.guestButton = document.getElementById("start-guest-account");
     this.auth = null;
     this.user = null;
     this.account = null;
@@ -114,8 +115,14 @@ export default class CloudAccount {
       try {
         if (!user) {
           this.conflicted = false;
-          this.setStatus("Entre com sua conta Google para começar.");
+          this.setStatus("Entre com Google ou escolha jogar como convidado.");
           this.dispatchAccountChange();
+          return;
+        }
+
+        if (user.isAnonymous) {
+          await this.loadCloudAccount(user);
+          this.setStatus("Sessão temporária restaurada · progresso carregado.");
           return;
         }
 
@@ -144,6 +151,7 @@ export default class CloudAccount {
     if (this.createButton) this.createButton.disabled = !available;
     if (this.loginButton) this.loginButton.disabled = !available;
     if (this.switchButton) this.switchButton.hidden = !this.user;
+    if (this.guestButton) this.guestButton.disabled = !available || Boolean(this.user && !this.user.isAnonymous);
   }
 
   async accountExists(user = this.user) {
@@ -183,6 +191,40 @@ export default class CloudAccount {
     this.setStatus(user.email ? user.email + " · conta conectada" : "Google · conta conectada");
     this.updateControls();
     return true;
+  }
+
+  async signInAsGuest() {
+    if (!this.auth || this.signingOut) {
+      this.setStatus("Não foi possível iniciar uma sessão temporária.");
+      return false;
+    }
+
+    try {
+      if (this.user && !this.user.isAnonymous) {
+        this.setStatus("Saia da conta Google antes de iniciar como convidado.");
+        return false;
+      }
+
+      if (this.user?.isAnonymous) {
+        if (!this.account?.state) await this.loadCloudAccount(this.user);
+        return Boolean(this.account?.state);
+      }
+
+      this.setStatus("Criando sua sessão temporária...");
+      const result = await this.auth.signInAnonymously();
+      if (!result?.user?.isAnonymous) throw new Error("O Firebase não criou uma identidade de convidado.");
+      await this.handleAuthState(result.user);
+      if (!this.account?.state) throw new Error("O servidor não confirmou a criação do progresso temporário.");
+      this.setStatus("Sessão temporária ativa · progresso salvo na nuvem.");
+      this.updateControls();
+      return true;
+    } catch (error) {
+      console.error("[CloudAccount] Falha ao criar sessão temporária:", error);
+      const reason = error.code || error.message || "erro";
+      this.setStatus("Não foi possível iniciar como convidado (" + reason + ").");
+      this.updateControls();
+      return false;
+    }
   }
 
   async signIn(mode = "login") {

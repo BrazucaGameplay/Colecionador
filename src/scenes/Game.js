@@ -63,7 +63,7 @@ export default class Game extends Phaser.Scene {
     };
     this._onCloudAccountChange = event => {
       if (!event.detail?.account) {
-        globalThis.colecionadorCloudSync?.blockSession(new Error('A conta Google foi desconectada.'));
+        globalThis.colecionadorCloudSync?.blockSession(new Error('A sessão do jogo foi encerrada.'));
       }
     };
     window.addEventListener('colecionador:cloud-account', this._onCloudAccountChange);
@@ -71,7 +71,7 @@ export default class Game extends Phaser.Scene {
     attachPlayerSpriteRegistry(this);
     const cloudAccount = globalThis.colecionadorCloudSync;
     if (!cloudAccount?.user || !cloudAccount?.account || cloudAccount.sessionBlocked) {
-      throw new Error('É necessário entrar com Google e carregar o progresso da nuvem para jogar.');
+      throw new Error('É necessário iniciar uma sessão e carregar o progresso da nuvem para jogar.');
     }
     this.saveManager = new SaveManager({ key: SAVE_KEY });
     this.savedProgress = this.saveManager.load(cloudAccount.account.state);

@@ -91,3 +91,8 @@ O filtro de snapshots e os comandos de progressão estão ativos. A atualizaçã
 O cliente solicita um anúncio GPT fora da página pela unidade `/23419276833/hp_web_revive`. A interface só oferece a ressuscitação após o evento `rewardedSlotGranted`. Em seguida, envia o comando autenticado `player.revive`, contendo somente um `eventId` UUID. O Worker valida o formato, associa o evento ao UID autenticado e registra um recibo idempotente `revive-ad:<eventId>` na mesma transação D1 que atualiza a revisão. O cliente só executa a ressuscitação após receber `reviveAuthorized: true`.
 
 A confirmação GPT é originada no navegador. O Worker impede reutilização do mesmo evento, mas não valida de forma independente junto ao Google se o anúncio foi efetivamente assistido. A alternativa sem anúncio permanece disponível: aguardar três minutos e retornar pelo fluxo normal do jogo.
+
+
+## Sessão temporária de convidado
+
+O cliente pode iniciar uma identidade anônima pelo Firebase Authentication (`signInAnonymously`). O UID anônimo é a identidade da sessão e a chave do agregado `player_saves`; o endpoint autenticado `GET /v1/state` cria ou carrega o save no D1. O Worker valida assinatura, emissor, projeto e validade do token Firebase, sem exigir que o provedor seja Google. A persistência da autenticação local permite restaurar a sessão no mesmo navegador. Apagar os dados do navegador ou perder a identidade anônima pode tornar o save inacessível; a sessão temporária não é uma conta recuperável por e-mail. O provedor Anonymous precisa estar habilitado no Firebase Authentication.

@@ -1,3 +1,10 @@
+## 2.41.398 — acesso como convidado (28/12/2026)
+
+- Adicionado o acesso JOGAR COMO CONVIDADO usando identidade anônima do Firebase, sem exigir login Google.
+- O Worker continua usando o UID Firebase como chave e cria/carrega o progresso temporário no D1 pelo endpoint autenticado de estado; não foi necessária alteração na API.
+- Sessões anônimas restauradas no mesmo navegador entram diretamente no jogo.
+- A tela informa que a identidade temporária pode ser perdida quando os dados do navegador são apagados.
+
 ## 2.41.397 — presentear waifus em lote (28/12/2026)
 
 - A tela de Intimidade permite selecionar a quantidade de presentes, preencher o total ou usar o saldo máximo e confirmar em uma única ação.

@@ -10,6 +10,7 @@ export default class StartScreen {
     this.createButton = document.getElementById('start-create-account');
     this.loginButton = document.getElementById('start-login-account');
     this.switchButton = document.getElementById('start-switch-account');
+    this.guestButton = document.getElementById('start-guest-account');
     this.welcomeToast = document.getElementById('welcome-toast');
     this.welcomeName = document.getElementById('welcome-name');
     this.busy = false;
@@ -19,6 +20,7 @@ export default class StartScreen {
     this.createButton?.addEventListener('click', () => this.run('create'));
     this.loginButton?.addEventListener('click', () => this.run('login'));
     this.switchButton?.addEventListener('click', () => this.switchAccount());
+    this.guestButton?.addEventListener('click', () => this.runGuest());
     this.onAccountChange = () => this.refresh();
     this.onGameReady = () => this.showWelcome();
     this.onWelcomeAnimationEnd = event => {
@@ -33,10 +35,12 @@ export default class StartScreen {
   refresh() {
     const user = this.cloudAccount.user;
     if (this.accountLabel) {
-      this.accountLabel.hidden = !user?.email;
-      this.accountLabel.textContent = user?.email ? 'Google: ' + user.email : '';
+      const label = user?.isAnonymous ? 'Sessão temporária' : user?.email ? 'Google: ' + user.email : '';
+      this.accountLabel.hidden = !label;
+      this.accountLabel.textContent = label;
     }
     if (this.switchButton) this.switchButton.hidden = !user;
+    if (this.guestButton) this.guestButton.hidden = Boolean(user && !user.isAnonymous);
     this.setBusy(this.busy);
   }
 
@@ -53,7 +57,7 @@ export default class StartScreen {
 
   setBusy(value) {
     this.busy = value;
-    for (const button of [this.createButton, this.loginButton, this.switchButton]) {
+    for (const button of [this.createButton, this.loginButton, this.switchButton, this.guestButton]) {
       if (button) button.disabled = value || !this.cloudAccount.auth;
     }
     if (this.root) this.root.setAttribute('aria-busy', String(value));
@@ -64,6 +68,20 @@ export default class StartScreen {
     this.setBusy(true);
     this.loadingScreen.show(mode === 'create' ? 'Preparando sua nova conta...' : 'Verificando sua conta...');
     const authenticated = await this.cloudAccount.signIn(mode);
+    this.setBusy(false);
+    this.refresh();
+    if (authenticated) {
+      this.continueGame();
+    } else {
+      this.loadingScreen.hide();
+    }
+  }
+
+  async runGuest() {
+    if (this.busy) return;
+    this.setBusy(true);
+    this.loadingScreen.show('Criando sua sessão temporária...');
+    const authenticated = await this.cloudAccount.signInAsGuest();
     this.setBusy(false);
     this.refresh();
     if (authenticated) {
@@ -84,6 +102,7 @@ export default class StartScreen {
 
   getWelcomeName() {
     const user = this.cloudAccount.user;
+    if (user?.isAnonymous) return 'Aventureiro';
     const displayName = user?.displayName?.trim();
     if (displayName) return displayName.split(/\s+/)[0];
     const emailName = user?.email?.split('@')[0];
