@@ -8,7 +8,6 @@ Registro ativo: `src/ui/core/PanelRegistry.js`.
 - `painel_3x2_600x400.webp` — Menu, horizontal 3:2.
 - `Meta_3x3_1200x1200.webp` — Bestiário, quadrado 1:1.
 - `painel_1200x1200.webp` — Inventário, quadrado 1:1.
-- `painel_1200x600.webp` — asset horizontal legado, não utilizado na Casa.
 
 - Loja — painel HTML de tela cheia sem asset de moldura; mantém o mapa visível ao fundo e utiliza somente os controles HTML existentes.
 

@@ -21,11 +21,6 @@ import ShopPanel from './panels/ShopPanel.js';
 import WardrobePanel from './panels/WardrobePanel.js';
 
 const WAIFU_CARD_ASSETS = Object.freeze(Object.fromEntries(WAIFU_CATALOG.map(card => [card.id, card.cardAsset])));
-const UI = Object.freeze({
-  button200: asset('assets/ui/buttons/botao_sem_ornamento_central_200x100.webp'),
-  button300: asset('assets/ui/buttons/botao_sem_ornamento_central_300x100.webp'),
-  button400: asset('assets/ui/buttons/botao_sem_ornamento_central_400x100.webp')
-});
 function formatCompactExperience(value) {
   const amount = Math.max(0, Number(value) || 0);
   const units = [

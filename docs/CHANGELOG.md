@@ -1,3 +1,9 @@
+## 2.41.423 — atualizar o botão de fechar e remover assets antigos sem uso (29/12/2026)
+
+- O botão de fechar do Atlas agora usa o padrão azul-escuro e dourado em CSS, mantendo a ação de saída.
+- Removidos o medalhão vermelho antigo, três botões ornamentados sem uso, a moldura horizontal legada e uma cópia duplicada da moldura vertical.
+- Retiradas as referências e o pré-carregamento dos assets removidos; preservadas as molduras e botões que continuam ligados a painéis ativos.
+
 ## 2.41.422 — restaurar o botão padrão de fechar no Atlas (29/12/2026)
 
 - Restaurado no Atlas dos Mundos o botão padrão de fechar dos painéis, usando o asset circular dourado já adotado pelo projeto e mantendo a ação de sair.

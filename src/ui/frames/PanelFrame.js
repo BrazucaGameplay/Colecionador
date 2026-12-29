@@ -1,5 +1,3 @@
-const BASE = import.meta.env?.BASE_URL ?? '/';
-const CLOSE_ASSET = BASE + 'assets/ui/buttons/fechar_circular.svg';
 
 function createElement(tag, className, text) {
   const node = document.createElement(tag);
@@ -31,7 +29,7 @@ export function createPanelFrame({ key, definition, onClose, onBack, showBack = 
   let closeButton = null;
   if (definition.closeable) {
     closeButton = createElement('button', 'html-game-ui__close' +
-      (cageNavigation ? ' html-game-ui__nav-action html-game-ui__nav-action--exit' : ''));
+      (cageNavigation ? ' html-game-ui__nav-action html-game-ui__nav-action--exit' : ' html-game-ui__close--standard'));
     closeButton.type = 'button';
     closeButton.setAttribute('aria-label', cageNavigation
       ? (key === 'waifus' ? 'Sair da Jaula' : key === 'house' ? 'Sair da Casa' : 'Fechar detalhes da carta')
@@ -42,10 +40,7 @@ export function createPanelFrame({ key, definition, onClose, onBack, showBack = 
       closeButton.classList.add('html-game-ui__close--ornate');
       closeButton.textContent = '×';
     } else {
-      const closeImage = createElement('img');
-      closeImage.src = CLOSE_ASSET;
-      closeImage.alt = '';
-      closeButton.append(closeImage);
+      closeButton.textContent = '×';
     }
     closeButton.addEventListener('click', event => {
       event.preventDefault();

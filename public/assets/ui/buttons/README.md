@@ -1,9 +1,6 @@
 # Botões da interface
 
-Artes finais atualmente integradas:
-- `botao_menu_400x100_transparente.webp` — botão MENU da HUD.
-- `botao_sem_ornamento_central_200x100.webp` — controles compactos e fechar.
-- `botao_sem_ornamento_central_300x100.webp` — variante intermediária disponível.
-- `botao_sem_ornamento_central_400x100.webp` — navegação principal.
+Assets finais mantidos e integrados:
+- `botao_menu_400x100_transparente.webp` — botão MENU da HUD, carregado pela cena Preload.
 
-Os rótulos são renderizados pelo Phaser, separados das imagens. Os botões mantêm a proporção 4:1 ou 2:1 da arte correspondente.
+Os antigos botões ornamentados de 200, 300 e 400 px e o medalhão vermelho de fechar foram removidos após a migração para os controles HTML/CSS atuais.
