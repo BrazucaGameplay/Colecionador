@@ -92,6 +92,7 @@ export default class HtmlPanel {
     else if (key === 'audio-settings') this.buildAudioSettings();
     else if (key === 'wardrobe') this.wardrobePanel = new WardrobePanel(this.game, this.content);
     else if (key === 'menu') this.buildMenu();
+    else if (key === 'legal') this.buildLegalInformation();
     else if (key === 'ranking') this.buildRanking();
     else if (key === 'hud-settings') this.buildHudSettings();
     else if (key === 'islands') this.buildIslandSelection();
@@ -143,7 +144,27 @@ export default class HtmlPanel {
       const body = encodeURIComponent('Olá, equipe de suporte do Harem Paradise,\n\nPreciso de ajuda com:\n\n\nInformações do dispositivo/navegador (opcional):\n');
       window.location.href = 'mailto:gambiarraworks@gmail.com?subject=' + subject + '&body=' + body;
     }, 'html-game-ui__menu-option--support'));
+    grid.append(option('INFORMAÇÕES LEGAIS', '§', () => this.owner.openPanel('legal'), 'html-game-ui__menu-option--legal'));
     this.content.append(grid);
+  }
+
+  buildLegalInformation() {
+    const container = element('div', 'html-game-ui__legal-content');
+    container.append(element('div', 'html-game-ui__legal-title', 'INFORMAÇÕES LEGAIS'));
+    const sections = [
+      ['Privacidade', 'O jogo utiliza o Google e o Firebase para autenticação e identificação da conta, e serviços de hospedagem para salvar o progresso. O Playgama fornece os anúncios exibidos no jogo e pode tratar dados técnicos conforme suas próprias regras de privacidade. Não solicitamos dados pessoais além do necessário para oferecer essas funções.'],
+      ['Termos de uso', 'Use sua conta de forma legítima. Não tente explorar falhas, interferir no serviço ou prejudicar outros jogadores. Progresso, moedas e itens virtuais servem apenas para uso dentro do jogo, não têm valor em dinheiro e não podem ser convertidos em pagamento. O jogo pode receber atualizações e alterações.'],
+      ['Licenças e créditos', 'Harem Paradise e seus conteúdos próprios são protegidos por direitos autorais. Bibliotecas, serviços e materiais de terceiros permanecem sujeitos às respectivas licenças e condições de uso. A utilização de conteúdo de terceiros não transfere sua propriedade ao jogo.'],
+      ['Exclusão de dados', 'Para solicitar a exclusão da conta e dos dados associados, envie um e-mail para gambiarraworks@gmail.com usando o endereço vinculado à conta, quando aplicável. Informe que deseja excluir seus dados e o identificador da conta, se souber.']
+    ];
+    for (const [title, description] of sections) {
+      const section = element('section', 'html-game-ui__legal-section');
+      section.append(element('h2', 'html-game-ui__legal-heading', title));
+      section.append(element('p', 'html-game-ui__legal-text', description));
+      container.append(section);
+    }
+    container.append(element('p', 'html-game-ui__legal-updated', 'Contato: gambiarraworks@gmail.com'));
+    this.content.append(container);
   }
 
   buildHudSettings() {

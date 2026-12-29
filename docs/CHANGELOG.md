@@ -1,3 +1,7 @@
+## 2.41.402 — adicionar informações legais (28/12/2026)
+
+- Adicionada ao Menu uma página simples com privacidade, termos de uso, licenças e créditos e solicitação de exclusão de dados.
+
 ## 2.41.401 — adicionar contato com suporte ao Menu (28/12/2026)
 
 - Adicionada a opção Falar com Suporte ao Menu principal, com abertura do aplicativo de e-mail padrão.

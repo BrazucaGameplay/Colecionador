@@ -14,6 +14,11 @@ const definitions = {
     frameAsset: asset('assets/ui/panels/painel_3x2_600x400.webp'),
     closeable: true
   },
+  legal: {
+    label: 'Informações legais',
+    className: 'html-game-ui__panel--menu html-game-ui__panel--legal',
+    closeable: true
+  },
   ranking: {
     label: 'Ranking',
     className: 'html-game-ui__panel--menu html-game-ui__panel--ranking',
