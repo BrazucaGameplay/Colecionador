@@ -1,3 +1,8 @@
+## 2.41.425 — substituir as artes da tela de carregamento (29/12/2026)
+
+- A tela de carregamento passa a usar somente as três novas ilustrações enviadas: Atlas, Status e Atributos, e Coleção.
+- Removidas as quatro imagens anteriores e atualizados o catálogo e a documentação das artes.
+
 ## 2.41.424 — remover referências e molduras antigas dos painéis (29/12/2026)
 
 - Removidas as referências ativas às quatro molduras raster vermelhas e douradas no registro, pré-carregador, testes e documentação; eliminado o suporte genérico a imagens de moldura nos painéis.
