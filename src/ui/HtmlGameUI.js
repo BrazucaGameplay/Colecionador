@@ -50,6 +50,27 @@ export default class HtmlGameUI {
       this.openProfile();
     });
     this.root.append(this.portraitButton);
+    this.packageOffer = element('button', 'html-game-ui__package-offer');
+    this.packageOffer.type = 'button';
+    this.packageOffer.setAttribute('aria-label', 'Comprar pacote promocional por cinco reais');
+    this.packageOfferImage = element('img', 'html-game-ui__package-offer-image');
+    this.packageOfferImage.src = asset('assets/cards/skin/lobo-512x768.webp');
+    this.packageOfferImage.alt = 'Skin Lobo Invernal';
+    this.packageOfferImage.draggable = false;
+    this.packageOfferCopy = element('span', 'html-game-ui__package-offer-copy');
+    this.packageOfferTitle = element('strong', 'html-game-ui__package-offer-title', 'PACOTE PROMOCIONAL');
+    this.packageOfferPrice = element('span', 'html-game-ui__package-offer-price', 'R$ 5,00');
+    this.packageOfferStatus = element('span', 'html-game-ui__package-offer-status', 'Verificando oferta...');
+    this.packageOfferCopy.append(this.packageOfferTitle, this.packageOfferPrice, this.packageOfferStatus);
+    this.packageOffer.append(this.packageOfferImage, this.packageOfferCopy);
+    this.packageOffer.addEventListener('pointerdown', event => event.stopPropagation());
+    this.packageOffer.addEventListener('click', event => { event.preventDefault(); event.stopPropagation(); this.activatePackageOffer(); });
+    this.root.append(this.packageOffer);
+    this.packageOfferRequest = null;
+    this.handlePackageOfferRefresh = () => this.refreshPackageOffer();
+    globalThis.addEventListener('focus', this.handlePackageOfferRefresh);
+    document.addEventListener('visibilitychange', this.handlePackageOfferRefresh);
+    this.refreshPackageOffer();
 
     this.combatControls = element('div', 'html-game-ui__combat-controls');
     this.combatControls.setAttribute('aria-label', 'Controles de combate');
@@ -200,6 +221,65 @@ export default class HtmlGameUI {
     if (!portrait && this.portraitFallback.hidden) this.portraitFallback.hidden = false;
     this.refreshCombatControls();
     this.activePanel?.refresh?.();
+  }
+
+  async refreshPackageOffer() {
+    if (!this.packageOffer || this.packageOfferRequest || document.visibilityState === 'hidden') return this.packageOfferRequest;
+    const cloud = globalThis.colecionadorCloudSync;
+    if (!cloud?.user || !cloud?.account) { this.packageOffer.hidden = true; return null; }
+    this.packageOffer.hidden = false;
+    this.packageOffer.disabled = true;
+    this.packageOfferStatus.textContent = 'Verificando...';
+    this.packageOfferRequest = (async () => {
+      try {
+        const status = await cloud.requestPackageStatus();
+        this.packageOffer.dataset.status = status.status;
+        if (status.status === 'granted') {
+          this.packageOfferTitle.textContent = 'PACOTE ADQUIRIDO';
+          this.packageOfferPrice.textContent = 'Itens entregues';
+          this.packageOfferStatus.textContent = 'Compra confirmada';
+          await cloud.requestAccount();
+          this.gameScene?.applyProtectedState?.();
+        } else if (status.status === 'pending') {
+          this.packageOfferTitle.textContent = 'PAGAMENTO PENDENTE';
+          this.packageOfferPrice.textContent = 'R$ 5,00';
+          this.packageOfferStatus.textContent = 'Toque para continuar';
+        } else if (status.status === 'unavailable') {
+          this.packageOfferTitle.textContent = 'OFERTA INDISPONÍVEL';
+          this.packageOfferPrice.textContent = 'Skin já adquirida';
+          this.packageOfferStatus.textContent = 'Limitada a uma conta';
+        } else {
+          this.packageOfferTitle.textContent = 'PACOTE PROMOCIONAL';
+          this.packageOfferPrice.textContent = 'R$ 5,00';
+          this.packageOfferStatus.textContent = 'Toque para comprar';
+        }
+      } catch (error) {
+        this.packageOffer.dataset.status = 'error';
+        this.packageOfferTitle.textContent = 'PACOTE PROMOCIONAL';
+        this.packageOfferPrice.textContent = 'R$ 5,00';
+        this.packageOfferStatus.textContent = error.message || 'Indisponível no momento';
+      } finally {
+        this.packageOffer.disabled = ['granted', 'unavailable'].includes(this.packageOffer.dataset.status);
+        this.packageOfferRequest = null;
+      }
+    })();
+    return this.packageOfferRequest;
+  }
+  async activatePackageOffer() {
+    if (this.packageOffer?.disabled) return;
+    const cloud = globalThis.colecionadorCloudSync;
+    if (!cloud?.user || cloud.user.isAnonymous) { this.packageOfferStatus.textContent = 'Entre com Google para comprar'; return; }
+    this.packageOffer.disabled = true;
+    this.packageOfferStatus.textContent = 'Preparando pagamento...';
+    try {
+      const result = await cloud.createPackageOrder();
+      if (result.status === 'granted') return this.refreshPackageOffer();
+      if (!result.checkoutUrl || !result.checkoutUrl.startsWith('https://www.mercadopago.')) throw new Error('O Mercado Pago não retornou um endereço válido.');
+      globalThis.location.assign(result.checkoutUrl);
+    } catch (error) {
+      this.packageOfferStatus.textContent = error.message || 'Não foi possível iniciar o pagamento';
+      this.packageOffer.disabled = false;
+    }
   }
 
   refreshCombatControls() {
@@ -582,6 +662,8 @@ export default class HtmlGameUI {
   destroy() {
     if (!this.root) return;
     this.scene?.scale?.off('resize', this.handleViewportResize);
+    globalThis.removeEventListener('focus', this.handlePackageOfferRefresh);
+    document.removeEventListener('visibilitychange', this.handlePackageOfferRefresh);
     if (this.hudDragState?.timer) clearTimeout(this.hudDragState.timer);
     document.removeEventListener('pointermove', this.handleHudPointerMove);
     document.removeEventListener('pointerup', this.handleHudPointerUp);
@@ -590,6 +672,7 @@ export default class HtmlGameUI {
     this.combatControls?.removeEventListener('click', this.handleHudClickCapture, true);
     this.closePanel();
     this.portraitButton?.remove();
+    this.packageOffer?.remove();
     this.combatControls?.remove();
     this.root?.remove();
     this.root = null;

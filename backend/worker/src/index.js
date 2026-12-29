@@ -1,5 +1,6 @@
 export { GameSession } from "./game-session.js";
 import { initializeProtectedState, mergeClientState, executeProgressionCommand } from "./progression.js";
+import { createPackageOrder, getPackageStatus, handleMercadoPagoWebhook } from "./mercadopago.js";
 
 const FIREBASE_JWKS_URL = "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com";
 const FIREBASE_ISSUER = projectId => `https://securetoken.google.com/${projectId}`;
@@ -134,6 +135,20 @@ async function handleRequest(request, env) {
         "access-control-max-age": "86400"
       }
     });
+  }
+
+  if (url.pathname === "/v1/payments/package" && request.method === "GET") {
+    const user = await verifyFirebaseToken(request, env);
+    const account = await loadAccount(env, user);
+    return json(await getPackageStatus(env, user.uid, account));
+  }
+  if (url.pathname === "/v1/payments/package" && request.method === "POST") {
+    const user = await verifyFirebaseToken(request, env);
+    const account = await loadAccount(env, user);
+    return json(await createPackageOrder(env, user, account));
+  }
+  if (url.pathname === "/v1/payments/mercadopago/webhook" && request.method === "POST") {
+    return handleMercadoPagoWebhook(request, env);
   }
 
   if (url.pathname === "/health" && request.method === "GET") {

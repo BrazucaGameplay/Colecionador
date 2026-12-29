@@ -1,3 +1,10 @@
+## 2.41.404 — adicionar pacote promocional com Mercado Pago (29/12/2026)
+
+- Oferta única por conta: Skin Lobo Invernal, 1.000 Gold e 200 Moedas Demoníacas por R$ 5,00.
+- Checkout via Mercado Pago Orders API, com webhook assinado e confirmação server-to-server antes da entrega.
+- Pedido e entrega protegidos por unicidade de conta e atualização idempotente do progresso no D1.
+- Ativação comercial depende da configuração dos segredos do Mercado Pago no Worker.
+
 ## 2.41.403 — ajustar recompensa de Rainha no Altar Demoníaco (29/12/2026)
 
 - Cartas com qualidade Rainha passam a conceder 50 Moedas Demoníacas ao serem sacrificadas, independentemente da raridade da waifu.

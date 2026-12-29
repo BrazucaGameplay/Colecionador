@@ -351,6 +351,25 @@ export default class CloudAccount {
     return this.profile;
   }
 
+  async requestPackageStatus() {
+    if (!this.user || !this.account) throw new Error("Entre em uma conta para consultar a oferta.");
+    const token = await this.user.getIdToken();
+    const response = await fetch(API_BASE_URL + "/v1/payments/package", { method: "GET", headers: { authorization: "Bearer " + token }, cache: "no-store" });
+    const result = await response.json();
+    if (!response.ok || result.ok !== true) throw new Error(result.error || "Não foi possível consultar a oferta.");
+    return result;
+  }
+  async createPackageOrder() {
+    if (!this.user || !this.account || this.user.isAnonymous) throw new Error("Entre com uma conta Google para comprar o pacote.");
+    const token = await this.user.getIdToken();
+    const response = await fetch(API_BASE_URL + "/v1/payments/package", {
+      method: "POST", headers: { authorization: "Bearer " + token, "content-type": "application/json" }, body: "{}", cache: "no-store"
+    });
+    const result = await response.json();
+    if (!response.ok || result.ok !== true) throw new Error(result.error || "Não foi possível iniciar o pagamento.");
+    return result;
+  }
+
   async getLeaderboard() {
     const response = await fetch(API_BASE_URL + "/v1/leaderboard", {
       method: "GET",
