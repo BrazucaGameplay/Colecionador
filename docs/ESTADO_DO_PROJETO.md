@@ -32,7 +32,7 @@ Uma ilha jogável é montada por vez. `IslandLoader` carrega e libera assets esp
 
 ## Interface
 
-O painel de teletransporte usa o Atlas dos Mundos com sete portais, mapa compacto e centralizado, seleção de destino e ficha contextual separada. A ficha apresenta descrição, dificuldade, monstros, Bosses, respawn e requisitos de acesso; as ações de viagem ficam em uma faixa própria, com dimensões controladas para telas móveis. Os fluxos de chave e anúncio permanecem integrados.
+O painel de teletransporte usa o Atlas dos Mundos com sete portais, mapa compacto e centralizado, seleção de destino e ficha contextual separada. Para destinos bloqueados por chave, as opções USAR CHAVE e VER ANÚNCIO ficam sempre visíveis, empilhadas e com o mesmo tamanho; a opção de chave fica desabilitada e informa a quantidade zero quando não há chave. Os fluxos de acesso existentes são preservados.
 
 
 O Menu, Vestiário, Ranking, Áudio e Configurações de HUD usam a moldura vermelha e dourada compartilhada. O botão de saída desses painéis usa o mesmo medalhão X. Ranking, controles de áudio e restauração de layout mantêm suas funções; FPS permanece como alternância direta no Menu. O Vestiário organiza as skins possuídas em cartões compactos com arte 2:3, nome, estado e ações Equipar/Desequipar integradas ao acabamento do painel. O estado “EM USO” permanece como texto simples; a galeria rola dentro da janela. Catálogo, propriedade, seleção equipada, carregamento sob demanda dos atlas e persistência permanecem no fluxo existente.

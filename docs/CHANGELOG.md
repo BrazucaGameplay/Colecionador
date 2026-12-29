@@ -1,3 +1,9 @@
+## 2.41.420 — exibir as duas opções de acesso aos mundos bloqueados (29/12/2026)
+
+- As ações USAR CHAVE e VER ANÚNCIO agora aparecem sempre juntas, em botões empilhados e com dimensões iguais.
+- Quando o inventário não possui chaves, o botão informa a quantidade disponível e permanece desabilitado; o anúncio continua disponível.
+- Preservada a lógica existente de consumo de chave e confirmação de anúncio.
+
 ## 2.41.419 — organizar Atlas dos Mundos para telas móveis (29/12/2026)
 
 - Reduzido o espaço vertical do mapa e centralizada a composição dos portais.

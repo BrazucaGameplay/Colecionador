@@ -330,3 +330,41 @@
     font-size: 11px;
   }
 }
+
+/* Opções de acesso por chave e anúncio, sempre visíveis e empilhadas. */
+.html-game-ui__atlas-actions {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 9px;
+  width: 100%;
+}
+.html-game-ui__atlas-action {
+  display: grid;
+  flex: 0 0 auto;
+  width: 100%;
+  min-height: 48px;
+  max-height: none;
+  align-self: stretch;
+  place-items: center;
+  padding: 10px 14px;
+  line-height: 1.2;
+  text-align: center;
+}
+.html-game-ui__atlas-action.is-key {
+  border-color: rgba(238,196,121,.8);
+  background: linear-gradient(180deg,#80602d,#49351b);
+}
+.html-game-ui__atlas-action.is-ad {
+  border-color: rgba(132,204,157,.78);
+  background: linear-gradient(180deg,#28684e,#123b30);
+}
+.html-game-ui__atlas-action:disabled {
+  opacity: .48;
+  filter: saturate(.65);
+  cursor: not-allowed;
+}
+@media (max-height: 700px) {
+  .html-game-ui__atlas-actions { gap: 7px; }
+  .html-game-ui__atlas-action { min-height: 44px; padding-block: 8px; }
+}

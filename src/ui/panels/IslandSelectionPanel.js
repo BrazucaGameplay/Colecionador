@@ -149,8 +149,9 @@ export default class IslandSelectionPanel {
     status.setAttribute('aria-live', 'polite');
     if (current) actions.append(element('div', 'html-game-ui__atlas-current', 'VOCÊ JÁ ESTÁ NESTE MUNDO'));
     else if (requiresKey) {
-      if (keyQuantity > 0) actions.append(this.createTravelButton(island.id, 'key', 'USAR CHAVE', status, 'is-key'));
-      actions.append(this.createTravelButton(island.id, 'ad', 'VER ANÚNCIO', status, 'is-ad'));
+      const keyButton = this.createTravelButton(island.id, 'key', keyQuantity > 0 ? 'USAR CHAVE' : 'USAR CHAVE (0 DISPONÍVEIS)', status, 'is-key');
+      keyButton.disabled = keyQuantity < 1;
+      actions.append(keyButton, this.createTravelButton(island.id, 'ad', 'VER ANÚNCIO', status, 'is-ad'));
     } else actions.append(this.createTravelButton(island.id, 'key', 'VIAJAR PARA ESTE MUNDO', status, 'is-travel'));
     this.details.append(detailImage, copy, actions, status);
   }
