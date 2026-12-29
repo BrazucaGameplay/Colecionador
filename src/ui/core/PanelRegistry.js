@@ -58,7 +58,7 @@ const definitions = {
   islands: {
     label: 'Viagem entre ilhas',
     className: 'html-game-ui__panel--fullscreen html-game-ui__panel--islands',
-    closeable: false
+    closeable: true
   },
   'hud-settings': {
     label: 'Configurações de HUD',

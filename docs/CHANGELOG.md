@@ -1,3 +1,7 @@
+## 2.41.422 — restaurar o botão padrão de fechar no Atlas (29/12/2026)
+
+- Restaurado no Atlas dos Mundos o botão padrão de fechar dos painéis, usando o asset circular dourado já adotado pelo projeto e mantendo a ação de sair.
+
 ## 2.41.421 — remover o botão herdado e aumentar o dano da Gosma Azul (29/12/2026)
 
 - Removido do Atlas dos Mundos o botão de fechar herdado da moldura compartilhada.
