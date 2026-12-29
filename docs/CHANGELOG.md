@@ -1,3 +1,10 @@
+## 2.41.419 — organizar Atlas dos Mundos para telas móveis (29/12/2026)
+
+- Reduzido o espaço vertical do mapa e centralizada a composição dos portais.
+- Reorganizada a ficha do destino para separar imagem, informações e ações.
+- Limitadas altura, tipografia e dimensões dos botões de viagem para evitar sobreposição em celulares.
+- Ajustados os layouts de telas baixas e orientação paisagem.
+
 ## 2.41.418 — redesenhar painel de teletransporte como Atlas dos Mundos (29/12/2026)
 
 - Substituída a lista vertical de destinos por um mapa astral interativo com sete portais selecionáveis.
