@@ -113,7 +113,7 @@ export default class Player {
     }
     return false;
   }
-  markCombat(now, duration = 5000) { this.inCombatUntil = Math.max(this.inCombatUntil, Number(now) + duration); }
+  markCombat(now, duration = 2000) { this.inCombatUntil = Math.max(this.inCombatUntil, Number(now) + duration); }
   isInCombat(now) { return Number(now) < this.inCombatUntil; }
 
   takeDamage(amount = 1, now = 0, penetration = 0) {

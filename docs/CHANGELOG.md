@@ -1,3 +1,8 @@
+## 2.41.414 — antecipar a recuperação de vida após combate (29/12/2026)
+
+- Reduzido de 5 para 2 segundos o período após a última ação de combate antes de iniciar a recuperação natural de vida.
+- Mantidos o valor de recuperação por segundo e a regra de regeneração somente fora de combate.
+
 ## 2.41.413 — restaurar vida cheia ao ressuscitar (29/12/2026)
 
 - Após retornar à Base, a vida e a energia são restauradas ao máximo depois da aplicação dos bônus passivos das waifus.
