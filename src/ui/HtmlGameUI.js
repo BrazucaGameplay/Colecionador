@@ -54,7 +54,7 @@ export default class HtmlGameUI {
     this.packageOffer.hidden = true;
     this.packageOfferAction = element('button', 'html-game-ui__package-offer-action');
     this.packageOfferAction.type = 'button';
-    this.packageOfferAction.setAttribute('aria-label', 'Comprar pacote promocional por cinco reais');
+    this.packageOfferAction.setAttribute('aria-label', 'Ver conteúdo do pacote promocional');
     this.packageOfferClose = element('button', 'html-game-ui__package-offer-close', '×');
     this.packageOfferClose.type = 'button';
     this.packageOfferClose.setAttribute('aria-label', 'Fechar oferta promocional');
@@ -64,13 +64,12 @@ export default class HtmlGameUI {
     this.packageOfferImage.draggable = false;
     this.packageOfferCopy = element('span', 'html-game-ui__package-offer-copy');
     this.packageOfferTitle = element('strong', 'html-game-ui__package-offer-title', 'PACOTE PROMOCIONAL');
-    this.packageOfferPrice = element('span', 'html-game-ui__package-offer-price', 'R$ 5,00');
-    this.packageOfferStatus = element('span', 'html-game-ui__package-offer-status', 'Verificando oferta...');
-    this.packageOfferCopy.append(this.packageOfferTitle, this.packageOfferPrice, this.packageOfferStatus);
+    this.packageOfferStatus = element('span', 'html-game-ui__package-offer-status', 'Toque para ver o pacote');
+    this.packageOfferCopy.append(this.packageOfferTitle, this.packageOfferStatus);
     this.packageOfferAction.append(this.packageOfferImage, this.packageOfferCopy);
     this.packageOffer.append(this.packageOfferAction, this.packageOfferClose);
     this.packageOfferAction.addEventListener('pointerdown', event => event.stopPropagation());
-    this.packageOfferAction.addEventListener('click', event => { event.preventDefault(); event.stopPropagation(); this.activatePackageOffer(); });
+    this.packageOfferAction.addEventListener('click', event => { event.preventDefault(); event.stopPropagation(); this.openPackageDetails(); });
     this.packageOfferClose.addEventListener('pointerdown', event => event.stopPropagation());
     this.packageOfferClose.addEventListener('click', event => {
       event.preventDefault();
@@ -79,6 +78,34 @@ export default class HtmlGameUI {
       this.packageOffer.hidden = true;
     });
     this.root.append(this.packageOffer);
+    this.packageDetails = element('div', 'html-game-ui__package-details');
+    this.packageDetails.hidden = true;
+    this.packageDetails.setAttribute('role', 'dialog');
+    this.packageDetails.setAttribute('aria-modal', 'true');
+    this.packageDetails.setAttribute('aria-label', 'Conteúdo do pacote promocional');
+    this.packageDetailsBackdrop = element('div', 'html-game-ui__package-details-backdrop');
+    this.packageDetailsCard = element('section', 'html-game-ui__package-details-card');
+    this.packageDetailsClose = element('button', 'html-game-ui__package-details-close', '×');
+    this.packageDetailsClose.type = 'button';
+    this.packageDetailsClose.setAttribute('aria-label', 'Fechar descrição do pacote');
+    this.packageDetailsHeading = element('h2', 'html-game-ui__package-details-heading', 'PACOTE LOBO INVERNAL');
+    this.packageDetailsArtwork = element('img', 'html-game-ui__package-details-artwork');
+    this.packageDetailsArtwork.src = asset('assets/cards/skin/lobo-512x768.webp');
+    this.packageDetailsArtwork.alt = 'Skin Lobo Invernal';
+    this.packageDetailsArtwork.draggable = false;
+    this.packageDetailsIntro = element('p', 'html-game-ui__package-details-intro', 'Um pacote especial para fortalecer sua aventura e desbloquear um novo visual.');
+    this.packageDetailsItems = element('ul', 'html-game-ui__package-details-items');
+    for (const item of ['Skin Lobo Invernal', '1.000 Gold', '200 Moedas Demoníacas']) {
+      this.packageDetailsItems.append(element('li', '', item));
+    }
+    this.packageDetailsBuy = element('button', 'html-game-ui__package-details-buy', 'COMPRAR PACOTE');
+    this.packageDetailsStatus = element('p', 'html-game-ui__package-details-status');
+    this.packageDetailsCard.append(this.packageDetailsClose, this.packageDetailsHeading, this.packageDetailsArtwork, this.packageDetailsIntro, this.packageDetailsItems, this.packageDetailsBuy, this.packageDetailsStatus);
+    this.packageDetails.append(this.packageDetailsBackdrop, this.packageDetailsCard);
+    this.root.append(this.packageDetails);
+    this.packageDetailsBackdrop.addEventListener('click', () => this.closePackageDetails());
+    this.packageDetailsClose.addEventListener('click', () => this.closePackageDetails());
+    this.packageDetailsBuy.addEventListener('click', () => this.activatePackageOffer());
     this.packageOfferRequest = null;
     this.packageOfferDismissed = false;
     this.handlePackageOfferRefresh = () => this.refreshPackageOffer();
@@ -251,34 +278,35 @@ export default class HtmlGameUI {
     }
     this.packageOffer.hidden = true;
     this.packageOffer.disabled = true;
-    this.packageOfferStatus.textContent = 'Verificando...';
+    this.packageOfferStatus.textContent = 'Toque para ver o pacote';
     this.packageOfferRequest = (async () => {
       try {
         const status = await cloud.requestPackageStatus();
         this.packageOffer.dataset.status = status.status;
         if (status.status === 'granted') {
           this.packageOffer.hidden = true;
-          this.packageOfferPrice.textContent = 'Itens entregues';
           this.packageOfferStatus.textContent = 'Compra confirmada';
           await cloud.requestAccount();
           this.gameScene?.applyProtectedState?.();
         } else if (status.status === 'pending') {
           this.packageOfferTitle.textContent = 'PAGAMENTO PENDENTE';
-          this.packageOfferPrice.textContent = 'R$ 5,00';
-          this.packageOfferStatus.textContent = 'Toque para continuar';
+          this.packageOfferStatus.textContent = 'Pagamento pendente · toque para continuar';
+          this.packageDetailsBuy.textContent = 'CONTINUAR PAGAMENTO';
         } else if (status.status === 'locked') {
           this.packageOffer.hidden = true;
         } else if (status.status === 'unavailable') {
           this.packageOffer.hidden = true;
         } else {
           this.packageOfferTitle.textContent = 'PACOTE PROMOCIONAL';
-          this.packageOfferPrice.textContent = 'R$ 5,00';
-          this.packageOfferStatus.textContent = 'Toque para comprar';
+          this.packageOfferStatus.textContent = 'Toque para ver o pacote';
+          this.packageDetailsBuy.textContent = 'COMPRAR PACOTE';
         }
         this.packageOffer.hidden = ['granted', 'unavailable', 'locked'].includes(status.status);
+        this.packageDetailsBuy.disabled = status.status === 'granted';
       } catch (error) {
         this.packageOffer.dataset.status = 'error';
         this.packageOffer.hidden = true;
+        this.closePackageDetails();
       } finally {
         this.packageOffer.disabled = ['granted', 'unavailable'].includes(this.packageOffer.dataset.status);
         this.packageOfferRequest = null;
@@ -286,19 +314,34 @@ export default class HtmlGameUI {
     })();
     return this.packageOfferRequest;
   }
+  openPackageDetails() {
+    if (this.packageOffer?.hidden || this.packageOffer?.disabled) return;
+    this.packageDetails.hidden = false;
+    this.packageDetailsBuy.disabled = false;
+    this.packageDetailsStatus.textContent = this.packageOffer.dataset.status === 'pending'
+      ? 'Existe um pagamento pendente para este pacote.'
+      : '';
+  }
+
+  closePackageDetails() {
+    if (this.packageDetails) this.packageDetails.hidden = true;
+  }
+
   async activatePackageOffer() {
     if (this.packageOffer?.disabled) return;
     const cloud = globalThis.colecionadorCloudSync;
     if (!cloud?.user || cloud.user.isAnonymous) { this.packageOfferStatus.textContent = 'Entre com Google para comprar'; return; }
     this.packageOffer.disabled = true;
-    this.packageOfferStatus.textContent = 'Preparando pagamento...';
+    this.packageDetailsBuy.disabled = true;
+    this.packageDetailsStatus.textContent = 'Preparando pagamento...';
     try {
       const result = await cloud.createPackageOrder();
       if (result.status === 'granted') return this.refreshPackageOffer();
       if (!result.checkoutUrl || !result.checkoutUrl.startsWith('https://www.mercadopago.')) throw new Error('O Mercado Pago não retornou um endereço válido.');
       globalThis.location.assign(result.checkoutUrl);
     } catch (error) {
-      this.packageOfferStatus.textContent = error.message || 'Não foi possível iniciar o pagamento';
+      this.packageDetailsStatus.textContent = error.message || 'Não foi possível iniciar o pagamento';
+      this.packageDetailsBuy.disabled = false;
       this.packageOffer.disabled = false;
     }
   }
@@ -695,6 +738,8 @@ export default class HtmlGameUI {
     this.closePanel();
     this.portraitButton?.remove();
     this.packageOffer?.remove();
+    this.packageDetails?.remove();
+    this.packageDetails = null;
     this.packageOfferClose = null;
     this.packageOfferAction = null;
     this.combatControls?.remove();
