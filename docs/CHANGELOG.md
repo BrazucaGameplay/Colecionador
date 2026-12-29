@@ -1,3 +1,9 @@
+## 2.41.400 — reduzir chance de qualidade Rainha (28/12/2026)
+
+- A qualidade Rainha (S) passa de 1% para 0,1% entre as cartas obtidas.
+- Plebeia (D) passa de 90% para 90,9%; Nobre, Dama e Princesa permanecem em 2%, 3% e 4%.
+- Aplicada a mesma distribuição aos drops de monstros, Bosses e à troca de Hécathria; chance de drop de carta permanece em 20%.
+
 ## 2.41.399 — recuperar atualização obrigatória (28/12/2026)
 
 - O botão de nova tentativa responde a toque e clique, com proteção contra disparo duplicado.

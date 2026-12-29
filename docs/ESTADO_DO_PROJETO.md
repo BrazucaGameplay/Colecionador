@@ -56,6 +56,8 @@ A tela de carregamento HTML usa quatro ilustrações coletivas em retrato, alter
 
 ## Autoridade de progressão
 
+A qualidade das cartas de waifu é sorteada com Rainha (S) em 0,1%, Princesa (A) em 2%, Dama (B) em 3%, Nobre (C) em 4% e Plebeia (D) em 90,9%; a mesma distribuição vale para drops de monstros, Bosses e troca de Hécathria. A chance de drop de carta permanece em 20%.
+
 A arquitetura definida em `docs/ARQUITETURA_PROGRESSAO_AUTORITATIVA.md` mantém o Phaser responsável pelo mundo e pelo combate. Worker HTTP + D1 protegem inventário/Gold, compras/consumo, presentes/intimidade, sacrifício, alocação na Casa, troca da estátua e drops/qualidade.
 
 `POST /v1/state` aplica allowlist e preserva os campos protegidos. `POST /v1/commands` executa operações com revisão, hash e recibos idempotentes em transações D1. Os resolvers, catálogos e fórmulas atuais são reutilizados para calcular recompensas e qualidade no servidor.

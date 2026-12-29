@@ -16,11 +16,11 @@ export const MONSTER_DROP_TABLES = Object.freeze({
       name: 'Slime',
       chance: 0.20,
       qualityWeights: Object.freeze([
-        Object.freeze({ quality: 'S', weight: 1 }),
+        Object.freeze({ quality: 'S', weight: 0.1 }),
         Object.freeze({ quality: 'A', weight: 2 }),
         Object.freeze({ quality: 'B', weight: 3 }),
         Object.freeze({ quality: 'C', weight: 4 }),
-        Object.freeze({ quality: 'D', weight: 90 })
+        Object.freeze({ quality: 'D', weight: 90.9 })
       ])
     }),
     Object.freeze({
@@ -39,11 +39,11 @@ export const MONSTER_DROP_TABLES = Object.freeze({
       name: 'Orca',
       chance: 0.20,
       qualityWeights: Object.freeze([
-        Object.freeze({ quality: 'S', weight: 1 }),
+        Object.freeze({ quality: 'S', weight: 0.1 }),
         Object.freeze({ quality: 'A', weight: 2 }),
         Object.freeze({ quality: 'B', weight: 3 }),
         Object.freeze({ quality: 'C', weight: 4 }),
-        Object.freeze({ quality: 'D', weight: 90 })
+        Object.freeze({ quality: 'D', weight: 90.9 })
       ])
     }),
     Object.freeze({ id: 'orc-rose', kind: 'item', itemId: 'rose', name: 'Rosa', chance: 0.30 })
@@ -56,11 +56,11 @@ export const MONSTER_DROP_TABLES = Object.freeze({
       name: 'Diana',
       chance: 0.20,
       qualityWeights: Object.freeze([
-        Object.freeze({ quality: 'S', weight: 1 }),
+        Object.freeze({ quality: 'S', weight: 0.1 }),
         Object.freeze({ quality: 'A', weight: 2 }),
         Object.freeze({ quality: 'B', weight: 3 }),
         Object.freeze({ quality: 'C', weight: 4 }),
-        Object.freeze({ quality: 'D', weight: 90 })
+        Object.freeze({ quality: 'D', weight: 90.9 })
       ])
     }),
     Object.freeze({ id: 'ice-golem-rose', kind: 'item', itemId: 'rose', name: 'Rosa', chance: 0.30 })
@@ -73,11 +73,11 @@ export const MONSTER_DROP_TABLES = Object.freeze({
       name: 'Yuki',
       chance: 0.20,
       qualityWeights: Object.freeze([
-        Object.freeze({ quality: 'S', weight: 1 }),
+        Object.freeze({ quality: 'S', weight: 0.1 }),
         Object.freeze({ quality: 'A', weight: 2 }),
         Object.freeze({ quality: 'B', weight: 3 }),
         Object.freeze({ quality: 'C', weight: 4 }),
-        Object.freeze({ quality: 'D', weight: 90 })
+        Object.freeze({ quality: 'D', weight: 90.9 })
       ])
     }),
     Object.freeze({ id: 'lobo-invernal-rose', kind: 'item', itemId: 'rose', name: 'Rosa', chance: 0.30 })
@@ -87,11 +87,11 @@ export const MONSTER_DROP_TABLES = Object.freeze({
       id: 'goblin-xama-globina-xama-card', kind: 'waifu-card',
       waifuId: 'globina-xama', name: 'Globina Xamã', chance: 0.20,
       qualityWeights: Object.freeze([
-        Object.freeze({ quality: 'S', weight: 1 }),
+        Object.freeze({ quality: 'S', weight: 0.1 }),
         Object.freeze({ quality: 'A', weight: 2 }),
         Object.freeze({ quality: 'B', weight: 3 }),
         Object.freeze({ quality: 'C', weight: 4 }),
-        Object.freeze({ quality: 'D', weight: 90 })
+        Object.freeze({ quality: 'D', weight: 90.9 })
       ])
     }),
     Object.freeze({ id: 'goblin-xama-rose', kind: 'item', itemId: 'rose', name: 'Rosa', chance: 0.30 })
@@ -101,11 +101,11 @@ export const MONSTER_DROP_TABLES = Object.freeze({
       id: 'goblin-globina-card', kind: 'waifu-card', waifuId: 'globina',
       name: 'Globina', chance: 0.20,
       qualityWeights: Object.freeze([
-        Object.freeze({ quality: 'S', weight: 1 }),
+        Object.freeze({ quality: 'S', weight: 0.1 }),
         Object.freeze({ quality: 'A', weight: 2 }),
         Object.freeze({ quality: 'B', weight: 3 }),
         Object.freeze({ quality: 'C', weight: 4 }),
-        Object.freeze({ quality: 'D', weight: 90 })
+        Object.freeze({ quality: 'D', weight: 90.9 })
       ])
     }),
     Object.freeze({ id: 'goblin-rose', kind: 'item', itemId: 'rose', name: 'Rosa', chance: 0.30 })

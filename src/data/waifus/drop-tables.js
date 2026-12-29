@@ -3,11 +3,11 @@
  * "monster:<id>" para impedir colisões entre espécies e Bosses.
  */
 const WAIFU_QUALITY_WEIGHTS = Object.freeze([
-  Object.freeze({ quality: 'S', weight: 1 }),
+  Object.freeze({ quality: 'S', weight: 0.1 }),
   Object.freeze({ quality: 'A', weight: 2 }),
   Object.freeze({ quality: 'B', weight: 3 }),
   Object.freeze({ quality: 'C', weight: 4 }),
-  Object.freeze({ quality: 'D', weight: 90 })
+  Object.freeze({ quality: 'D', weight: 90.9 })
 ]);
 
 export const WAIFU_DROP_TABLES = Object.freeze({
@@ -19,11 +19,11 @@ export const WAIFU_DROP_TABLES = Object.freeze({
       name: 'Thea',
       chance: 0.20,
       qualityWeights: Object.freeze([
-          Object.freeze({ quality: 'S', weight: 1 }),
+          Object.freeze({ quality: 'S', weight: 0.1 }),
           Object.freeze({ quality: 'A', weight: 2 }),
           Object.freeze({ quality: 'B', weight: 3 }),
           Object.freeze({ quality: 'C', weight: 4 }),
-          Object.freeze({ quality: 'D', weight: 90 })
+          Object.freeze({ quality: 'D', weight: 90.9 })
         ])
     })
   ]),
