@@ -85,10 +85,7 @@
   max-height: calc(100% - 16px);
   overflow: visible;
 }
-.html-game-ui__panel--menu .html-game-ui__panel-art {
-  object-fit: contain;
-  object-position: center;
-}
+
 .html-game-ui__close {
   position: absolute;
   z-index: 5;
