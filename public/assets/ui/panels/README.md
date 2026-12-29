@@ -1,11 +1,5 @@
 # Painéis da interface
 
-Assets finais ativos no registro `src/ui/core/PanelRegistry.js`:
+Os painéis ativos não utilizam molduras raster externas. A estrutura comum e os controles são fornecidos por `src/ui/frames/PanelFrame.js`; a aparência, as proporções e as áreas úteis são definidas em CSS dentro de `src/ui/styles/html-game-ui/` e `src/ui/styles/island-selection.css`.
 
-- `Painel_1440x2160.webp` — Perfil e coleção de waifus, vertical 2:3.
-- `painel_3x2_600x400.webp` — Menu principal, horizontal 3:2.
-- `Meta_3x3_1200x1200.webp` — Bestiário, quadrado 1:1.
-- `painel_1200x1200.webp` — Inventário, quadrado 1:1.
-- `Painel_1440x2160.webp` — Perfil, coleção de waifus e Casa (painel vertical 2:3; conteúdos independentes).
-
-As artes são exibidas integralmente, mantendo a proporção intrínseca. Conteúdo, textos e controles são renderizados separadamente.
+As antigas molduras vermelhas e douradas foram removidas do repositório. Esta pasta permanece apenas como referência de organização; não contém imagens de molduras ativas.

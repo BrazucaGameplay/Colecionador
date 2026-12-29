@@ -1,9 +1,6 @@
 import { CHARACTER_SKINS } from '../../data/characters/CharacterSkinCatalog.js';
 
 const HTML_UI_ASSETS = Object.freeze([
-  'assets/ui/panels/Painel_1440x2160.webp',
-  'assets/ui/panels/Meta_3x3_1200x1200.webp',
-  'assets/ui/panels/painel_1200x1200.webp',
   ...Object.values(CHARACTER_SKINS).map(skin => skin.portrait)
 ]);
 

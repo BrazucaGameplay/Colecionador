@@ -465,13 +465,13 @@ test('camada de moldura usa a qualidade da instância sem alterar a arte origina
   } finally { dom.restore(); }
 });
 
-test('coleção waifu usa o painel 1440x2160 e preserva a proporção 2:3 das cartas', () => {
+test('coleção waifu usa layout CSS vertical e preserva a proporção 2:3 das cartas', () => {
   const css = readHtmlGameUICss();
   const ui = readHtmlGameUISource();
-  const layout = css.slice(css.lastIndexOf('/* Coleção de waifus — painel vertical 1440×2160'));
-  assert.ok(readFileSync(new URL('../src/ui/core/PanelRegistry.js', import.meta.url), 'utf8').includes('Painel_1440x2160.webp'));
+  const registry = readFileSync(new URL('../src/ui/core/PanelRegistry.js', import.meta.url), 'utf8');
+  const layout = css.slice(css.lastIndexOf('/* Coleção de waifus — layout vertical CSS 2:3. */'));
+  assert.doesNotMatch(registry, /frameAsset:/);
   assert.ok(layout.includes('aspect-ratio: 2 / 3'));
-  assert.ok(layout.includes('object-fit: contain'), 'fundo preto opaco do painel é neutralizado');
   assert.ok(layout.includes('inset: var(--panel-content-inset, 15% 10% 16%)'));
   assert.ok(layout.includes('grid-template-columns: repeat(var(--card-grid-max-columns, 3), minmax(0, 1fr))'));
   assert.ok(layout.includes('grid-template-rows: repeat(2, max-content)'));
@@ -620,8 +620,9 @@ test('Casa usa a mesma configuração vertical da Jaula e mantém células indiv
   const css = readHtmlGameUICss();
   const house = registry.match(/house:\s*\{([\s\S]*?)\n  \}/)?.[1] || '';
   const jaula = registry.match(/waifus:\s*\{([\s\S]*?)\n  \}/)?.[1] || '';
-  assert.match(house, /className: 'html-game-ui__panel--vertical html-game-ui__panel--waifus'/);
-  assert.match(house, /frameAsset: asset\('assets\/ui\/panels\/Painel_1440x2160\.webp'\)/);
+  assert.match(house, /className: 'html-game-ui__panel--profile html-game-ui__panel--waifus'/);
+  assert.doesNotMatch(house, /frameAsset:/);
+  assert.doesNotMatch(jaula, /frameAsset:/);
   assert.match(house, /grid: \{ minColumnWidth: 68, maxColumns: 3, gap: 10 \}/);
   assert.match(jaula, /grid: \{ minColumnWidth: 68, maxColumns: 3, gap: 10 \}/);
   assert.match(css, /\.html-game-ui__panel--waifus \.html-game-ui__house-slot\s*\{[^}]*aspect-ratio: 2 \/ 3/s);

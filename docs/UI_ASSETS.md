@@ -4,12 +4,9 @@ Registro ativo: `src/ui/core/PanelRegistry.js`.
 
 ## Painéis
 
-- `Painel_1440x2160.webp` — Perfil, Jaula e Casa, vertical 2:3.
-- `painel_3x2_600x400.webp` — Menu, horizontal 3:2.
-- `Meta_3x3_1200x1200.webp` — Bestiário, quadrado 1:1.
-- `painel_1200x1200.webp` — Inventário, quadrado 1:1.
+Os painéis ativos não utilizam molduras raster externas. `PanelFrame` fornece a estrutura e os controles compartilhados; cada painel recebe sua composição responsiva por classes CSS. Perfil, Jaula, Casa, Menu, Bestiário, Inventário e Atlas mantêm suas áreas úteis e proporções no CSS, sem carregar as antigas artes vermelhas e douradas.
 
-- Loja — painel HTML de tela cheia sem asset de moldura; mantém o mapa visível ao fundo e utiliza somente os controles HTML existentes.
+A Loja permanece como painel HTML de tela cheia sobre o mapa, sem arte de moldura.
 
 ## Símbolos de qualidade
 

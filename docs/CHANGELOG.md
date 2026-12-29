@@ -1,3 +1,9 @@
+## 2.41.424 — remover referências e molduras antigas dos painéis (29/12/2026)
+
+- Removidas as referências ativas às quatro molduras raster vermelhas e douradas no registro de painéis, pré-carregador, testes e documentação.
+- Menu, Vestiário, Ranking, Áudio, Configurações de HUD e botões Voltar/fechar passam a usar o acabamento azul-marinho compartilhado.
+- Removidos os quatro arquivos antigos de moldura; mantidos os layouts, conteúdos e ações dos painéis.
+
 ## 2.41.423 — atualizar o botão de fechar e remover assets antigos sem uso (29/12/2026)
 
 - O botão de fechar do Atlas agora usa o padrão azul-escuro e dourado em CSS, mantendo a ação de saída.

@@ -134,10 +134,8 @@ test('menu abre painéis informativos e o toque fora ou o X fecha o overlay', ()
     ui.openPanel('menu');
     assert.equal(ui.isUiPointer(20, 20), true);
     assert.ok(ui.activePanel.node.className.includes('html-game-ui__panel--menu'), 'o menu deve ter layout responsivo próprio');
-    assert.ok(
-      findByClass(ui.activePanel.node, 'html-game-ui__panel-art').src.endsWith('/assets/ui/panels/painel_3x2_600x400.webp'),
-      'o menu deve usar a nova moldura raster 3:2'
-    );
+    assert.equal(findByClass(ui.activePanel.node, 'html-game-ui__panel-art'), null,
+      'o menu usa composição CSS e não carrega moldura raster antiga');
     assert.equal(findByClass(ui.activePanel.node, 'html-game-ui__panel-back'), null, 'o menu principal não exibe botão Voltar');
     const menu = findByClass(ui.activePanel.node, 'html-game-ui__menu-grid');
     assert.ok(menu);
@@ -156,7 +154,7 @@ test('menu abre painéis informativos e o toque fora ou o X fecha o overlay', ()
     assert.equal(findByClass(ui.activePanel.node, 'html-game-ui__info-title'), null, 'o título BESTIÁRIO não deve aparecer');
     assert.equal(findByClass(ui.activePanel.node, 'html-game-ui__card-tabs'), null, 'as caixas de categoria superiores devem ser removidas');
     assert.ok(ui.activePanel.node.className.includes('html-game-ui__panel--bestiary'));
-    assert.ok(findByClass(ui.activePanel.node, 'html-game-ui__panel-art').src.endsWith('/assets/ui/panels/Painel_1440x2160.webp'));
+    assert.equal(findByClass(ui.activePanel.node, 'html-game-ui__panel-art'), null, 'o Bestiário não carrega moldura raster antiga');
 
     const globalBack = findByClass(ui.activePanel.node, 'html-game-ui__panel-back');
     const globalClose = findByClass(ui.activePanel.node, 'html-game-ui__close');

@@ -34,14 +34,7 @@ export function createPanelFrame({ key, definition, onClose, onBack, showBack = 
     closeButton.setAttribute('aria-label', cageNavigation
       ? (key === 'waifus' ? 'Sair da Jaula' : key === 'house' ? 'Sair da Casa' : 'Fechar detalhes da carta')
       : 'Fechar painel');
-    if (cageNavigation) {
-      closeButton.textContent = 'SAIR';
-    } else if (['menu', 'wardrobe', 'ranking', 'audio-settings', 'hud-settings'].includes(key)) {
-      closeButton.classList.add('html-game-ui__close--ornate');
-      closeButton.textContent = '×';
-    } else {
-      closeButton.textContent = '×';
-    }
+    closeButton.textContent = cageNavigation ? 'SAIR' : '×';
     closeButton.addEventListener('click', event => {
       event.preventDefault();
       event.stopPropagation();

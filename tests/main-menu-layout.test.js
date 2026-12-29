@@ -6,16 +6,15 @@ import { readFileSync } from 'node:fs';
 const css = readHtmlGameUICss();
 const registry = readFileSync(new URL('../src/ui/core/PanelRegistry.js', import.meta.url), 'utf8');
 
-test('menu principal respeita a área segura e preserva a moldura inteira', () => {
+test('menu principal usa painel CSS azul-marinho sem moldura raster', () => {
   const menu = css.match(/\.html-game-ui__panel--menu \{([\s\S]*?)\n\}/)?.[1] || '';
-  const menuArt = css.match(/\.html-game-ui__panel--menu \.html-game-ui__panel-art \{([\s\S]*?)\n\}/)?.[1] || '';
+  assert.doesNotMatch(registry, /frameAsset:/);
 
   assert.match(menu, /width:\s*min\(560px/);
-  assert.match(menu, /env\(safe-area-inset-top\)/);
-  assert.match(menu, /env\(safe-area-inset-bottom\)/);
-  assert.match(menu, /aspect-ratio:\s*3\s*\/\s*2/);
+  assert.match(menu, /aspect-ratio:\s*1\.34/);
+  assert.match(menu, /border:\s*1px solid rgba\(129,180,220/);
+  assert.match(menu, /linear-gradient\(160deg, #101f35/);
   assert.match(menu, /max-height:\s*calc\(100% - 16px\)/);
-  assert.match(menuArt, /object-fit:\s*contain/);
 });
 
 test('FPS usa texto discreto sem criar uma caixa que cubra a navegação', () => {
@@ -38,6 +37,6 @@ test('menu oferece contato direto com o suporte pelo e-mail oficial', () => {
   assert.ok(css.includes('.html-game-ui__menu-option--support { grid-column: 1 / -1; }'));
 });
 
-test('menu utiliza a nova moldura raster 3:2 registrada na main', () => {
-  assert.match(registry, /painel_3x2_600x400\.webp/);
+test('menu não mantém referência a moldura raster antiga', () => {
+  assert.doesNotMatch(registry, /painel_3x2_600x400|frameAsset:/);
 });

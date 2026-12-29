@@ -7,19 +7,15 @@ test('registra todos os painéis HTML atualmente suportados', () => {
   assert.deepEqual(getRegisteredPanelKeys(), ['profile', 'menu', 'ranking', 'wardrobe', 'bestiary', 'waifus', 'inventory', 'shop', 'islands', 'hud-settings', 'audio-settings', 'house', 'waifu-card-details', 'demon-altar', 'statue-exchange']);
 });
 
-test('cada painel registrado define classe e rótulo acessível; a moldura é opcional', () => {
+test('cada painel registrado define classe e rótulo acessível sem molduras raster antigas', () => {
   for (const key of getRegisteredPanelKeys()) {
     const definition = getPanelDefinition(key);
     assert.ok(definition.label);
     assert.ok(definition.className);
-    if (key === 'shop') assert.equal(definition.frameAsset, undefined);
-    else assert.ok(definition.frameAsset);
+    assert.equal(definition.frameAsset, undefined, key + ' não deve apontar para moldura raster');
   }
-  const sharedFrame = getPanelDefinition('menu').frameAsset;
   for (const key of ['menu', 'audio-settings', 'hud-settings', 'wardrobe', 'ranking']) {
-    const definition = getPanelDefinition(key);
-    assert.equal(definition.frameAsset, sharedFrame);
-    assert.match(definition.className, /html-game-ui__panel--standard/);
+    assert.match(getPanelDefinition(key).className, /html-game-ui__panel--menu|html-game-ui__panel--standard/);
   }
 });
 

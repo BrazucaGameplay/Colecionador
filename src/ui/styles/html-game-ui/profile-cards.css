@@ -1,18 +1,14 @@
-/* Coleção de waifus — painel vertical 1440×2160 com composição nativa. */
+/* Coleção de waifus — layout vertical CSS 2:3. */
 .html-game-ui__panel--waifus {
   width: min(680px, calc(100vw - 14px), calc((100dvh - 20px) * 2 / 3));
   aspect-ratio: 2 / 3;
-}
-.html-game-ui__panel--waifus .html-game-ui__panel-art {
-  object-fit: contain;
-  object-position: center;
 }
 .html-game-ui__panel--waifus .html-game-ui__close {
   top: 5.5%; right: 5%; width: clamp(38px, 9%, 58px);
 }
 .html-game-ui__panel--waifus .html-game-ui__panel-back { bottom: 5.2%; }
 
-/* Área útil calculada dentro do campo vermelho: 80% da largura e 69% da altura. */
+/* Área útil do layout vertical: 80% da largura e 69% da altura. */
 .html-game-ui__panel--waifus .html-game-ui__card-gallery-host {
   inset: var(--panel-content-inset, 15% 10% 16%);
 }

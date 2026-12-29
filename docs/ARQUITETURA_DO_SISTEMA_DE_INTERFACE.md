@@ -20,7 +20,7 @@
 | `HtmlPanel.js` | Construção, atualização e ações específicas dos painéis |
 | `dom.js` | Criação padronizada de elementos HTML e resolução de caminhos de assets |
 | `styles/html-game-ui/` | `core.css` define a moldura e a base; `cards.css` define a galeria compartilhada; `waifus.css` define equipamento e integração da seleção; `profile-cards.css` define Perfil, coleção e tipografia; `house-inventory.css` define Casa e Inventário. A ordem é centralizada em `index.css` |
-| `PanelRegistry.js` | Rótulo acessível, classes, arte da moldura, controles e área útil |
+| `PanelRegistry.js` | Rótulo acessível, classes CSS, controles e área útil |
 | `PanelFrame.js` | DOM comum: arte, fechar, voltar e contêiner de conteúdo |
 | `GridLayout.js` | Normalização de largura mínima, máximo de colunas e espaçamento |
 | `CardGallery.js` | Grade, detalhe, verso e navegação de cartas |
@@ -37,23 +37,23 @@ Cada chave aceita por `openPanel(key)` precisa existir no `PanelRegistry`. O reg
 
 - `label`: nome acessível do diálogo.
 - `className`: classes de geometria e estilo.
-- `frameAsset`: caminho da arte integral da moldura, quando o painel usar uma. Painéis com composição própria em tela cheia podem omitir o asset.
+- A aparência dos painéis é definida por classes CSS; os painéis ativos não usam molduras raster externas.
 - `closeable`: presença do botão de fechar.
-- `contentInsets`: área útil relativa à moldura, quando necessária.
+- `contentInsets`: área útil relativa à composição CSS do painel, quando necessária.
 - `grid`: regras específicas da grade, quando aplicáveis.
 
 Painel desconhecido deve falhar explicitamente antes de substituir o painel atualmente aberto.
 
 ### Painel compartilhado de detalhes da waifu
 
-- `waifu-card-details` é a única rota de apresentação completa compartilhada entre Perfil e Jaula; seu conteúdo é renderizado por `WaifuCardDetailsPanel.js` e sua moldura é fornecida por `PanelFrame` através do registro. A identidade, qualidade, intimidade e efeitos BASE/ATUAL têm hierarquia própria; valores de habilidades são separados em linhas, sem concatenar rótulos aos efeitos.
+- `waifu-card-details` é a única rota de apresentação completa compartilhada entre Perfil e Jaula; seu conteúdo é renderizado por `WaifuCardDetailsPanel.js` e sua estrutura e navegação são fornecidas por `PanelFrame`, com aparência definida em CSS. A identidade, qualidade, intimidade e efeitos BASE/ATUAL têm hierarquia própria; valores de habilidades são separados em linhas, sem concatenar rótulos aos efeitos.
 - Perfil e Jaula resolvem a instância selecionada e abrem essa rota com `openPanel('waifu-card-details', { waifuCard })`. A Casa não utiliza o painel compartilhado: tocar em uma carta abre seu painel próprio de ações e detalhes funcionais.
 - A Jaula exibe pilhas por qualidade e nível de intimidade; ao abrir uma pilha, selecionar uma instância real da coleção para que o painel mostre seus dados individuais. Não inventar uma instância a partir do resumo da pilha.
 - O painel compartilhado apresenta valores-base e atuais com a mesma escala de qualidade/intimidade para Perfil e Jaula. Os efeitos ativos e passivos são organizados em seções; valores originais usam tom dourado-claro e valores escalados usam azul-ciano, sem rótulos textuais BASE/ATUAL. As duas referências permanecem completas e em linhas independentes. O botão voltar restaura o painel que originou a navegação.
 
 ### Adicionar um painel
 
-1. Adicionar sua definição ao registro com a classe visual aprovada e arte de moldura quando aplicável.
+1. Adicionar sua definição ao registro com a classe visual CSS aprovada.
 2. Criar apenas o conteúdo específico necessário em `HtmlPanel`.
 3. Reutilizar `PanelFrame` para moldura e controles.
 4. Reutilizar `CardGallery` e `GridLayout` quando o conteúdo for uma coleção.
@@ -65,7 +65,7 @@ Não criar uma nova moldura DOM ou um sistema de grade por painel.
 ### Painel Troca da Estátua
 
 - `src/ui/panels/StatueExchangePanel.js` concentra a apresentação e o estado visual da troca na estátua da Ilha 2.
-- O painel é registrado em `PanelRegistry.js` e reutiliza `PanelFrame` com a moldura vertical existente.
+- O painel é registrado em `PanelRegistry.js` e reutiliza `PanelFrame` com layout vertical CSS, sem moldura raster.
 - `statue-exchange.css` mantém os estilos específicos isolados. A carta Hécathria é renderizada por `createWaifuCardArt`, preservando a proporção 2:3.
 - O painel exibe a recompensa, a exigência de 20 cartas quaisquer e a quantidade disponível na coleção. A confirmação fica desabilitada enquanto o requisito não for atendido.
 
@@ -80,7 +80,7 @@ Não criar uma nova moldura DOM ou um sistema de grade por painel.
 
 ### Molduras integrais e Nine Slice
 
-As molduras de cartas e o painel atual da coleção são artes ornamentadas completas. Devem ser exibidas como imagens integrais com proporção preservada; não aplicar Nine Slice nem dividir essas artes em nove regiões.
+As molduras incorporadas às cartas permanecem parte das artes originais e devem ser exibidas integralmente, com proporção preservada. Os painéis HTML usam composição CSS e não recebem molduras raster externas.
 
 Nine Slice pode ser avaliado futuramente para caixas retangulares, botões e painéis desenhados especificamente com cantos e bordas extensíveis. Não adicionar essa técnica aos assets existentes sem uma arte preparada para isso.
 
@@ -101,7 +101,7 @@ Para outras galerias, usar a grade responsiva compartilhada e permitir que o con
 
 Jaula e Casa são duas áreas de um único inventário de instâncias, cuja fonte canônica é `WaifuCollectionStore`. A coleção mantém os dados de cada carta; `WaifuHouseManager` registra apenas quais `instanceId` ocupam os doze espaços da Casa. `getAvailableCards()` retorna para a Jaula somente as cartas não alocadas na Casa; ao retirar uma carta da Casa, ela volta automaticamente a ficar disponível na Jaula. Não criar listas ou cópias independentes de cartas por área.
 
-Casa é um painel independente, com estado e ações próprios. Reutiliza a mesma moldura vertical e a mesma área útil visual da Jaula, mas **não reutiliza sua grade nem as regras de layout da galeria**: a Casa possui grade CSS própria em `html-game-ui.css`, isolada da classe genérica `card-grid`. Apresenta doze células individuais em três colunas, com proporção 2:3; cada carta ocupa integralmente sua célula e cada célula vazia exibe somente um botão de adicionar centralizado e translúcido. A grade tem rolagem vertical própria (`overflow-y: auto`), contenção de overscroll, ancoragem de scroll desativada e suporte a gesto vertical por toque (`touch-action: pan-y`), evitando que atualizações de conteúdo reposicionem a rolagem. A seleção usa instâncias da coleção Jaula e reutiliza `WaifuCardLayers`; a interface oferece adicionar, retirar e substituir cartas, sem duplicar dados nem implementar regras de domínio.
+Casa é um painel independente, com estado e ações próprios. Reutiliza a composição vertical CSS e a área útil da Jaula, mas **não reutiliza sua grade nem as regras de layout da galeria**: a Casa possui grade CSS própria em `html-game-ui.css`, isolada da classe genérica `card-grid`. Apresenta doze células individuais em três colunas, com proporção 2:3; cada carta ocupa integralmente sua célula e cada célula vazia exibe somente um botão de adicionar centralizado e translúcido. A grade tem rolagem vertical própria (`overflow-y: auto`), contenção de overscroll, ancoragem de scroll desativada e suporte a gesto vertical por toque (`touch-action: pan-y`), evitando que atualizações de conteúdo reposicionem a rolagem. A seleção usa instâncias da coleção Jaula e reutiliza `WaifuCardLayers`; a interface oferece adicionar, retirar e substituir cartas, sem duplicar dados nem implementar regras de domínio.
 
 A tela de ações da Casa é exclusiva desse painel: a carta é apenas uma apresentação visual, sem abrir a rota compartilhada de detalhes. Mantém composição horizontal própria — carta à esquerda, identidade, progresso de intimidade e efeitos à direita — e área informativa rolável independente das ações. A carta mantém proporção 2:3. O cabeçalho destaca nome e qualidade como texto ornamental, sem cartões ou caixas. Habilidade ativa e passivas são separadas por títulos de seção e divisórias sutis; valores originais usam tom dourado-claro e valores escalados usam azul-ciano, sem rótulos textuais BASE/ATUAL. As duas referências completas são mantidas em linhas independentes, sem descrições narrativas nem duplicação da habilidade ativa. As ações substituir, retirar e consultar intimidade ficam agrupadas no rodapé. A ação de substituir usa o seletor da Jaula excluindo o próprio espaço da consulta de disponibilidade. A Casa não possui operação de mover ou trocar posições.
 
