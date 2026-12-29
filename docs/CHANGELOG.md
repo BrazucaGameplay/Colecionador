@@ -1,3 +1,8 @@
+## 2.41.396 — atualizar visual do painel da Casa (28/12/2026)
+
+- Substituída a moldura ilustrada da Casa pelo painel MMORPG azul-marinho, com navegação e botões no padrão do Perfil.
+- Preservadas a grade de doze posições, as cartas, a seleção, as ações, a intimidade e a persistência; nenhuma regra de `WaifuHouse` foi alterada.
+
 ## 2.41.395 — corrigir abertura dos painéis com Voltar (28/12/2026)
 
 - Corrigido o escopo da configuração de navegação compartilhada no `PanelFrame`, que impedia a criação da Jaula, da Casa e de outros painéis com retorno.

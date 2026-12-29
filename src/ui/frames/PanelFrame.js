@@ -34,7 +34,7 @@ export function createPanelFrame({ key, definition, onClose, onBack, showBack = 
       (cageNavigation ? ' html-game-ui__nav-action html-game-ui__nav-action--exit' : ''));
     closeButton.type = 'button';
     closeButton.setAttribute('aria-label', cageNavigation
-      ? (key === 'waifus' ? 'Sair da Jaula' : 'Fechar detalhes da carta')
+      ? (key === 'waifus' ? 'Sair da Jaula' : key === 'house' ? 'Sair da Casa' : 'Fechar detalhes da carta')
       : 'Fechar painel');
     if (cageNavigation) {
       closeButton.textContent = 'SAIR';
