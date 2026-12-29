@@ -22,7 +22,7 @@ export const ISLAND_07_CONFIG = Object.freeze({
       Object.freeze({ key: 'island-07-shop', path: 'assets/world/islands/base/loja_356px.webp' }),
       Object.freeze({ key: 'island-07-house', path: 'assets/world/islands/base/casa.webp' }),
       Object.freeze({ key: 'island-07-altar', path: 'assets/world/islands/base/altar-sacrificio.webp', frameWidth: 156, frameHeight: 156, frameCount: 12 }),
-      Object.freeze({ key: 'island-07-quest-npc', path: 'assets/npc/npc-mission-training-kick.png', frameWidth: 181, frameHeight: 181, frameCount: 12 })
+      Object.freeze({ key: 'island-07-quest-npc', path: 'assets/npc/erza-training-sprite-sheet-6x2-magenta-key.png', frameWidth: 181, frameHeight: 181, frameCount: 12 })
     ])
   }),
   treeKeyMap: Object.freeze({}), treeLayout: Object.freeze([]), structureLayout: ISLAND_07_LAYOUT,

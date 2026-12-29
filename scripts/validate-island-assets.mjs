@@ -288,7 +288,7 @@ for (const entry of getIslandCatalog().filter(item => item.available)) {
       ['island-07-shop', { path: 'assets/world/islands/base/loja_356px.webp', width: 356, height: 356, count: 1 }],
       ['island-07-house', { path: 'assets/world/islands/base/casa.webp', width: 356, height: 356, count: 1 }],
       ['island-07-altar', { path: 'assets/world/islands/base/altar-sacrificio.webp', width: 624, height: 468, count: 1, frameWidth: 156, frameHeight: 156, frameCount: 12, columns: 4, rows: 3 }],
-      ['island-07-quest-npc', { path: 'assets/npc/npc-mission-training-kick.png', width: 1086, height: 362, count: 1, frameWidth: 181, frameHeight: 181, frameCount: 12, columns: 6, rows: 2 }]
+      ['island-07-quest-npc', { path: 'assets/npc/erza-training-sprite-sheet-6x2-magenta-key.png', width: 1086, height: 362, count: 1, frameWidth: 181, frameHeight: 181, frameCount: 12, columns: 6, rows: 2 }]
     ]);
     const portalInteraction = config.interactions?.islandHub;
     if (layout.length !== 9 || assetKeys.size !== expectedAssets.size ||
