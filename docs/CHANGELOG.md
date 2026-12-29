@@ -1,3 +1,9 @@
+## 2.41.417 — recuperar renderização ao retornar ao navegador (29/12/2026)
+
+- O controlador do canvas detecta o retorno da aba à visibilidade e o retorno do navegador ao primeiro plano.
+- Após a restauração do layout, recalcula o viewport e sincroniza novamente a escala, o buffer de desenho e as câmeras do Phaser.
+- Os listeners e o agendamento de quadros são liberados no encerramento do controlador.
+
 ## 2.41.416 — ajustar recuperação de energia pelo Poder Interno (29/12/2026)
 
 - Cada 10 pontos de Poder Interno concedem +1 ponto de recuperação de energia por segundo.

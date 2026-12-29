@@ -65,6 +65,9 @@ export default class CanvasResolutionController {
       this.inputManager.transformPointer = this.transformedPointer;
     }
     globalThis.window?.addEventListener?.('resize', this.handleWindowResize, { passive: true });
+    globalThis.window?.addEventListener?.('focus', this.handleResume, { passive: true });
+    globalThis.window?.addEventListener?.('pageshow', this.handleResume, { passive: true });
+    globalThis.document?.addEventListener?.('visibilitychange', this.handleVisibilityChange);
     this.visualViewport = globalThis.window?.visualViewport || null;
     this.visualViewport?.addEventListener?.('resize', this.handleViewportResize, { passive: true });
     this.visualViewport?.addEventListener?.('scroll', this.handleViewportResize, { passive: true });
@@ -78,6 +81,29 @@ export default class CanvasResolutionController {
 
   handleWindowResize = () => {
     this.handleViewportResize();
+  };
+
+  handleVisibilityChange = () => {
+    if (!globalThis.document?.hidden) this.handleResume();
+  };
+
+  // Re-measure after the browser has restored layout and compositing on resume.
+  handleResume = () => {
+    if (!this.game || globalThis.document?.hidden) return;
+    if (this.resumeFrame !== null && this.resumeFrame !== undefined) {
+      globalThis.cancelAnimationFrame?.(this.resumeFrame);
+    }
+    const requestFrame = globalThis.requestAnimationFrame;
+    if (typeof requestFrame !== 'function') {
+      this.handleViewportResize();
+      return;
+    }
+    this.resumeFrame = requestFrame(() => {
+      this.resumeFrame = requestFrame(() => {
+        this.resumeFrame = null;
+        if (this.game && !globalThis.document?.hidden) this.handleViewportResize();
+      });
+    });
   };
 
   // Android Chrome can change the visible viewport without a reliable window resize.
@@ -133,6 +159,13 @@ export default class CanvasResolutionController {
       this.inputManager.transformPointer = this.originalTransformPointer;
     }
     globalThis.window?.removeEventListener?.('resize', this.handleWindowResize);
+    globalThis.window?.removeEventListener?.('focus', this.handleResume);
+    globalThis.window?.removeEventListener?.('pageshow', this.handleResume);
+    globalThis.document?.removeEventListener?.('visibilitychange', this.handleVisibilityChange);
+    if (this.resumeFrame !== null && this.resumeFrame !== undefined) {
+      globalThis.cancelAnimationFrame?.(this.resumeFrame);
+    }
+    this.resumeFrame = null;
     this.visualViewport?.removeEventListener?.('resize', this.handleViewportResize);
     this.visualViewport?.removeEventListener?.('scroll', this.handleViewportResize);
     this.visualViewport = null;

@@ -1,6 +1,6 @@
 # Harem Paradise — estado atual do projeto
 
-**Atualizado em:** 28/12/2026  
+**Atualizado em:** 29/12/2026  
 **Repositório:** `BrazucaGameplay/Colecionador`  
 **Branch:** `main`
 
@@ -50,7 +50,7 @@ A HUD superior usa uma única composição PNG para perfil, HP e energia. O Phas
 
 A energia máxima base do jogador é 30. Cada ponto de Vitalidade e cada ponto de Poder Interno acrescenta +1 à Energia máxima. Cada 10 pontos de Poder Interno acrescentam +1 ponto de recuperação de energia por segundo. Agilidade não altera a Energia máxima; seus demais efeitos permanecem conforme `PlayerAttributeConfig.js`.
 
-O código contém sistemas de jogador, câmera e entrada touch, movimento por destino, combate, monstros e Bosses, habilidades, equipamentos, consumíveis, progressão, waifus, interface e persistência. A câmera usa um único interpolador com modos FOLLOW, MANUAL e RETURN; o arraste suspende o acompanhamento e o comando de destino retoma a centralização suave no jogador. Zoom, pinça, limites do mundo e câmera HUD permanecem independentes. O mundo e a simulação de combate permanecem no Phaser.
+O código contém sistemas de jogador, câmera e entrada touch, movimento por destino, combate, monstros e Bosses, habilidades, equipamentos, consumíveis, progressão, waifus, interface e persistência. A câmera usa um único interpolador com modos FOLLOW, MANUAL e RETURN; o arraste suspende o acompanhamento e o comando de destino retoma a centralização suave no jogador. Zoom, pinça, limites do mundo e câmera HUD permanecem independentes. O mundo e a simulação de combate permanecem no Phaser. O controlador de resolução também recupera o canvas ao retornar de uma aba suspensa ou do segundo plano, recalculando o viewport e sincronizando o buffer e as câmeras sem reiniciar a sessão.
 
 A tela de carregamento HTML usa quatro ilustrações coletivas em retrato, alternadas a cada 1,5 segundo; a arte é preservada inteira com fundo desfocado para preencher o espaço restante em diferentes proporções de tela. As três artes individuais anteriores foram removidas. A tela de acesso oferece jogo como convidado por autenticação anônima do Firebase, além de criação de conta e login pelo Google. A sessão temporária recebe um UID Firebase próprio; `GET /v1/state` cria/carrega o agregado no D1 e o progresso é salvo na nuvem enquanto a identidade anônima permanecer disponível no navegador. Ao restaurar a sessão anônima ou Google, o jogo inicia diretamente. A sessão de convidado pode ficar inacessível se os dados do navegador forem apagados; ela não equivale a uma conta Google recuperável. O Worker valida os tokens Firebase sem exigir provedor Google; `GET /v1/account/exists` continua verificando contas Google sem criar progresso. `POST /v1/state` aplica allowlist e preserva no D1 os campos protegidos de inventário, Gold, coleção, qualidade, intimidade e alocação da Casa. `POST /v1/commands` executa as mutações autorizadas com revisão e recibos idempotentes.
 
