@@ -51,6 +51,7 @@ export default class HtmlGameUI {
     });
     this.root.append(this.portraitButton);
     this.packageOffer = element('div', 'html-game-ui__package-offer');
+    this.packageOffer.hidden = true;
     this.packageOfferAction = element('button', 'html-game-ui__package-offer-action');
     this.packageOfferAction.type = 'button';
     this.packageOfferAction.setAttribute('aria-label', 'Comprar pacote promocional por cinco reais');
@@ -248,7 +249,7 @@ export default class HtmlGameUI {
       this.packageOffer.hidden = true;
       return null;
     }
-    this.packageOffer.hidden = false;
+    this.packageOffer.hidden = true;
     this.packageOffer.disabled = true;
     this.packageOfferStatus.textContent = 'Verificando...';
     this.packageOfferRequest = (async () => {
@@ -274,11 +275,10 @@ export default class HtmlGameUI {
           this.packageOfferPrice.textContent = 'R$ 5,00';
           this.packageOfferStatus.textContent = 'Toque para comprar';
         }
+        this.packageOffer.hidden = ['granted', 'unavailable', 'locked'].includes(status.status);
       } catch (error) {
         this.packageOffer.dataset.status = 'error';
-        this.packageOfferTitle.textContent = 'PACOTE PROMOCIONAL';
-        this.packageOfferPrice.textContent = 'R$ 5,00';
-        this.packageOfferStatus.textContent = error.message || 'Indisponível no momento';
+        this.packageOffer.hidden = true;
       } finally {
         this.packageOffer.disabled = ['granted', 'unavailable'].includes(this.packageOffer.dataset.status);
         this.packageOfferRequest = null;
