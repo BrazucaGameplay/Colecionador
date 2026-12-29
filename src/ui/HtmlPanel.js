@@ -138,6 +138,11 @@ export default class HtmlPanel {
     grid.append(monitor);
 
     grid.append(option('CONFIGURAÇÕES DE HUD', '⚙', () => this.owner.openPanel('hud-settings'), 'html-game-ui__menu-option--hud'));
+    grid.append(option('FALAR COM SUPORTE', '✉', () => {
+      const subject = encodeURIComponent('Suporte — Harem Paradise');
+      const body = encodeURIComponent('Olá, equipe de suporte do Harem Paradise,\n\nPreciso de ajuda com:\n\n\nInformações do dispositivo/navegador (opcional):\n');
+      window.location.href = 'mailto:gambiarraworks@gmail.com?subject=' + subject + '&body=' + body;
+    }, 'html-game-ui__menu-option--support'));
     this.content.append(grid);
   }
 

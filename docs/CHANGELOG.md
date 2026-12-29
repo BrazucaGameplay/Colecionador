@@ -1,3 +1,9 @@
+## 2.41.401 — adicionar contato com suporte ao Menu (28/12/2026)
+
+- Adicionada a opção Falar com Suporte ao Menu principal, com abertura do aplicativo de e-mail padrão.
+- O e-mail de destino é gambiarraworks@gmail.com; assunto e modelo de mensagem são preenchidos sem anexar dados da conta ou do dispositivo.
+- Reorganizada a grade do Menu para acomodar a nova opção, mantendo áreas de toque mínimas de 44 px.
+
 ## 2.41.400 — reduzir chance de qualidade Rainha (28/12/2026)
 
 - A qualidade Rainha (S) passa de 1% para 0,1% entre as cartas obtidas.

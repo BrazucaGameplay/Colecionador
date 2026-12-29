@@ -236,12 +236,12 @@
   position: absolute;
   left: 8%;
   right: 8%;
-  top: 23%;
-  height: 68%;
+  top: 20%;
+  height: 75%;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-rows: repeat(3, minmax(44px, 1fr));
-  gap: 4% 4%;
+  grid-template-rows: repeat(4, minmax(44px, 1fr));
+  gap: 1.5% 4%;
 }
 .html-game-ui__panel--menu .html-game-ui__menu-option {
   display: flex;
@@ -271,7 +271,8 @@
   border-radius: 6px;
   pointer-events: none;
 }
-.html-game-ui__panel--menu .html-game-ui__menu-option--hud { grid-column: 1 / -1; }
+.html-game-ui__panel--menu .html-game-ui__menu-option--hud,
+.html-game-ui__panel--menu .html-game-ui__menu-option--support { grid-column: 1 / -1; }
 .html-game-ui__panel--menu .html-game-ui__menu-icon {
   flex: 0 0 auto;
   color: #ffdc8b;

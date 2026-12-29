@@ -29,6 +29,15 @@ test('FPS usa texto discreto sem criar uma caixa que cubra a navegação', () =>
   assert.match(fps, /box-shadow:\s*none/);
 });
 
+test('menu oferece contato direto com o suporte pelo e-mail oficial', () => {
+  const source = readHtmlGameUISource();
+  assert.ok(source.includes('FALAR COM SUPORTE'));
+  assert.ok(source.includes('mailto:gambiarraworks@gmail.com'));
+  assert.ok(source.includes('Suporte — Harem Paradise'));
+  assert.ok(css.includes('grid-template-rows: repeat(4, minmax(44px, 1fr))'));
+  assert.ok(css.includes('.html-game-ui__menu-option--support { grid-column: 1 / -1; }'));
+});
+
 test('menu utiliza a nova moldura raster 3:2 registrada na main', () => {
   assert.match(registry, /painel_3x2_600x400\.webp/);
 });
