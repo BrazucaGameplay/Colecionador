@@ -92,3 +92,6 @@ Durante a espera de ressuscitação, o cenário permanece visível e a simulaç�
 - `POST /v1/commands` protege compras, consumo, presentes/intimidade, sacrifício, Casa, troca da estátua e recompensas; atualização do agregado e recibos são transacionais.
 - `player_saves.state_json` permanece o agregado canônico. A migração 0002 fornece recibos por conta/comando e IDs de eventos de recompensa.
 - Drops, itens, Gold, cartas e qualidade são calculados no Worker com os catálogos, fórmulas e resolvers existentes. A declaração de morte continua no cliente, portanto a origem do evento não é antifraude.
+
+
+A entrega de presentes na tela de Intimidade agora permite selecionar uma quantidade e confirmar o envio em lote. O cliente envia uma única operação `waifu.gift` com a quantidade escolhida; o Worker consome o total de itens e concede a experiência multiplicada em uma única atualização do progresso. O cálculo de níveis usa divisão e resto, evitando repetição por presente. A tela mantém o saldo disponível atualizado e não repete solicitações por pressão contínua. O comando conserva somente as verificações necessárias de carta pertencente à conta, item válido e saldo suficiente, além do recibo idempotente e da revisão do save.

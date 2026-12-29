@@ -1,3 +1,10 @@
+## 2.41.397 — presentear waifus em lote (28/12/2026)
+
+- A tela de Intimidade permite selecionar a quantidade de presentes, preencher o total ou usar o saldo máximo e confirmar em uma única ação.
+- O comando `waifu.gift` consome a quantidade solicitada e concede a EXP total em uma única atualização no Worker; o cálculo de níveis não percorre presente por presente.
+- Removido o envio repetido por pressão contínua, que gerava uma requisição e espera de servidor por unidade.
+- Mantidas as verificações básicas de propriedade da carta, validade do presente e saldo, sem adicionar camadas extras antifraude.
+
 ## 2.41.396 — atualizar visual do painel da Casa (28/12/2026)
 
 - Substituída a moldura ilustrada da Casa pelo painel MMORPG azul-marinho, com navegação e botões no padrão do Perfil.

@@ -1694,3 +1694,84 @@
     min-width: 72px;
   }
 }
+
+
+/* Presentear em lote: selecionar o item, informar a quantidade e confirmar uma única operação. */
+.html-game-ui__intimacy-gift-controls {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto auto;
+  align-items:center;
+  gap:6px;
+  min-width:0;
+  padding-top:3px;
+}
+.html-game-ui__intimacy-gift-quantity-field {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:7px;
+  min-width:0;
+  color:#d9c69f;
+  font:700 10px/1.2 system-ui,sans-serif;
+  letter-spacing:.08em;
+}
+.html-game-ui__intimacy-gift-quantity {
+  box-sizing:border-box;
+  width:76px;
+  min-width:64px;
+  min-height:42px;
+  padding:5px 7px;
+  border:1px solid rgba(155,174,191,.38);
+  border-radius:8px;
+  outline:none;
+  background:rgba(12,25,39,.96);
+  color:#f5e7ca;
+  font:700 14px/1 system-ui,sans-serif;
+  text-align:center;
+  appearance:textfield;
+  -moz-appearance:textfield;
+}
+.html-game-ui__intimacy-gift-quantity::-webkit-inner-spin-button,
+.html-game-ui__intimacy-gift-quantity::-webkit-outer-spin-button { margin:0; -webkit-appearance:none; }
+.html-game-ui__intimacy-gift-quantity:focus-visible {
+  border-color:rgba(218,186,126,.9);
+  outline:2px solid rgba(218,186,126,.45);
+  outline-offset:1px;
+}
+.html-game-ui__intimacy-gift-maximum,
+.html-game-ui__intimacy-gift-submit {
+  display:grid;
+  place-items:center;
+  min-width:52px;
+  min-height:42px;
+  padding:6px 9px;
+  border:1px solid rgba(155,174,191,.38);
+  border-radius:8px;
+  background:linear-gradient(180deg,rgba(29,49,68,.98),rgba(15,29,44,.98));
+  color:#e2e9ef;
+  font:800 10px/1 system-ui,sans-serif;
+  letter-spacing:.06em;
+  touch-action:manipulation;
+}
+.html-game-ui__intimacy-gift-submit { min-width:112px; border-color:rgba(195,169,120,.5); color:#f5e7ca; }
+.html-game-ui__intimacy-gift-maximum:disabled,
+.html-game-ui__intimacy-gift-submit:disabled { opacity:.45; }
+.html-game-ui__intimacy-gift-maximum:active,
+.html-game-ui__intimacy-gift-submit:active {
+  border-color:rgba(218,186,126,.86);
+  background:linear-gradient(180deg,rgba(109,82,44,.96),rgba(64,48,31,.98));
+  color:#fff0ce;
+}
+.html-game-ui__intimacy-gift-status {
+  grid-column:1 / -1;
+  min-height:14px;
+  color:#aebdca;
+  font:10px/1.3 system-ui,sans-serif;
+}
+@media (max-width:380px) {
+  .html-game-ui__intimacy-gift-controls { grid-template-columns:minmax(0,1fr) auto auto; gap:4px; }
+  .html-game-ui__intimacy-gift-quantity-field { gap:4px; font-size:9px; }
+  .html-game-ui__intimacy-gift-quantity { width:62px; min-width:56px; }
+  .html-game-ui__intimacy-gift-maximum { min-width:44px; padding-inline:6px; }
+  .html-game-ui__intimacy-gift-submit { min-width:94px; padding-inline:6px; }
+}

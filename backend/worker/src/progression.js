@@ -89,11 +89,13 @@ function updateIntimacy(state, instanceId, experience) {
   const card = state.waifus.find(entry => entry.instanceId === instanceId);
   if (!card) fail("CARD_NOT_OWNED", "A carta não pertence à conta.", 409);
   const progress = { level: 1, experience: 0, experienceToNextLevel: 100, ...(card.intimacy || state.waifuIntimacy[instanceId] || {}) };
-  progress.experience += experience;
-  while (progress.experience >= progress.experienceToNextLevel) {
-    progress.experience -= progress.experienceToNextLevel;
-    progress.level += 1;
+  const totalExperience = progress.experience + experience;
+  if (!Number.isSafeInteger(totalExperience) || !Number.isSafeInteger(progress.experienceToNextLevel) || progress.experienceToNextLevel < 1) {
+    fail("INVALID_INTIMACY_AMOUNT", "Quantidade de experiência inválida.");
   }
+  const levelsGained = Math.floor(totalExperience / progress.experienceToNextLevel);
+  progress.experience = totalExperience % progress.experienceToNextLevel;
+  progress.level += levelsGained;
   card.intimacy = progress;
   state.waifuIntimacy[instanceId] = { ...progress };
   return progress;
@@ -197,7 +199,7 @@ export async function executeProgressionCommand(env, uid, envelope, currentAccou
     "inventory.purchase": ["itemId", "quantity"],
     "skin.purchase": ["skinId"],
     "inventory.consume": ["itemId", "quantity"],
-    "waifu.gift": ["instanceId", "itemId"],
+    "waifu.gift": ["instanceId", "itemId", "quantity"],
     "waifu.sacrifice": ["instanceIds"],
     "waifu.house.place": ["instanceId", "slot"],
     "waifu.house.remove": ["slot"],
@@ -266,11 +268,15 @@ export async function executeProgressionCommand(env, uid, envelope, currentAccou
   } else if (type === "waifu.gift") {
     const card = state.waifus.find(entry => entry.instanceId === payload.instanceId);
     const item = getItemDefinition(payload.itemId);
+    const quantity = payload.quantity ?? 1;
     if (!card) fail("CARD_NOT_OWNED", "A carta não pertence à conta.", 409);
     if (!Number.isFinite(item?.giftExperience) || item.giftExperience <= 0) fail("NOT_A_GIFT", "O item não é um presente válido.");
-    consumeItem(state, payload.itemId, 1);
-    const progress = updateIntimacy(state, payload.instanceId, item.giftExperience);
-    result = { changed: true, instanceId: payload.instanceId, itemId: payload.itemId, progress };
+    if (!Number.isSafeInteger(quantity) || quantity < 1) fail("INVALID_GIFT_QUANTITY", "Quantidade de presentes inválida.");
+    const experience = item.giftExperience * quantity;
+    if (!Number.isSafeInteger(experience)) fail("INVALID_GIFT_QUANTITY", "Quantidade de experiência excede o limite permitido.");
+    consumeItem(state, payload.itemId, quantity);
+    const progress = updateIntimacy(state, payload.instanceId, experience);
+    result = { changed: true, instanceId: payload.instanceId, itemId: payload.itemId, quantity, experience, progress };
   } else if (type === "waifu.sacrifice") {
     const ids = payload.instanceIds;
     if (!Array.isArray(ids) || !ids.length || ids.length > 100 ||

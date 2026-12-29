@@ -72,6 +72,9 @@ export default class HtmlPanel {
     this.waifuSlot = waifuSlot;
     this.page = page;
     this.waifuCard = waifuCard;
+    this.selectedHouseGiftId = null;
+    this.selectedHouseGiftQuantity = 1;
+    this.houseGiftPending = false;
     this.definition = getPanelDefinition(key);
     const frame = createPanelFrame({
       key,
@@ -332,7 +335,6 @@ export default class HtmlPanel {
     this.renderHouse();
   }
   renderHouse() {
-    this.stopHouseGiftPress();
     if (!this.houseHost || !this.game?.waifuHouse) return;
     const previousGrid = this.houseHost.querySelector('.html-game-ui__house-grid');
     if (previousGrid) this.houseScrollTop = previousGrid.scrollTop;
@@ -535,77 +537,67 @@ export default class HtmlPanel {
     this.houseHost.append(buttons);
   }
 
-  stopHouseGiftPress({ refresh = false } = {}) {
-    const press = this.activeHouseGiftPress;
-    if (!press) return;
-    clearTimeout(press.delayId);
-    clearInterval(press.repeatId);
-    this.activeHouseGiftPress = null;
-    if (refresh && this.houseMode === 'intimacy' && this.houseHost?.isConnected) this.renderHouse();
+  updateHouseIntimacyProgress(progress) {
+    if (!progress || !this.houseHost) return;
+    const level = this.houseHost.querySelector('.html-game-ui__intimacy-level');
+    const track = this.houseHost.querySelector('.html-game-ui__intimacy-track');
+    const fill = this.houseHost.querySelector('.html-game-ui__intimacy-fill');
+    const value = this.houseHost.querySelector('.html-game-ui__intimacy-progress');
+    if (level) level.textContent = 'Nível de intimidade ' + progress.level;
+    if (track) {
+      track.setAttribute('aria-valuemax', String(progress.experienceToNextLevel));
+      track.setAttribute('aria-valuenow', String(progress.experience));
+    }
+    if (fill) fill.style.width = (Math.max(0, Math.min(1, progress.experience / Math.max(1, progress.experienceToNextLevel))) * 100) + '%';
+    if (value) value.textContent = progress.experience + ' / ' + progress.experienceToNextLevel + ' EXP';
   }
 
-  async useHouseGift(instanceId, itemId) {
-    const result = await this.game?.giveGiftToWaifu?.(instanceId, itemId);
-    if (!result?.changed) return false;
-    this.selectedHouseGiftId = itemId;
-    this.owner?.refresh();
-
-    const progress = this.game?.waifuIntimacy?.getProgress(instanceId);
-    if (progress && this.houseHost) {
-      const level = this.houseHost.querySelector('.html-game-ui__intimacy-level');
-      const track = this.houseHost.querySelector('.html-game-ui__intimacy-track');
-      const fill = this.houseHost.querySelector('.html-game-ui__intimacy-fill');
-      const value = this.houseHost.querySelector('.html-game-ui__intimacy-progress');
-      if (level) level.textContent = 'Nível de intimidade ' + progress.level;
-      if (track) {
-        track.setAttribute('aria-valuemax', String(progress.experienceToNextLevel));
-        track.setAttribute('aria-valuenow', String(progress.experience));
-      }
-      if (fill) fill.style.width = (Math.max(0, Math.min(1, progress.experience / Math.max(1, progress.experienceToNextLevel))) * 100) + '%';
-      if (value) value.textContent = progress.experience + ' / ' + progress.experienceToNextLevel + ' EXP';
-    }
-    return true;
+  async useHouseGift(instanceId, itemId, quantity) {
+    const result = await this.game?.giveGiftToWaifu?.(instanceId, itemId, quantity);
+    if (!result?.changed) return result || { changed: false, reason: 'gift-system-unavailable' };
+    this.updateHouseIntimacyProgress(result.progress || this.game?.waifuIntimacy?.getProgress(instanceId));
+    return result;
   }
 
-  async startHouseGiftPress(event, card, item, gift) {
-    if (event.button !== undefined && event.button !== 0) return;
-    event.preventDefault();
-    event.stopPropagation();
-    this.stopHouseGiftPress();
-
-    this.selectedHouseGiftId = item.id;
-    for (const option of this.houseHost?.querySelectorAll('[data-gift-item-id]') || []) {
-      const selected = option === gift;
-      option.classList.toggle('is-selected', selected);
-      option.setAttribute('aria-pressed', String(selected));
-    }
-
-    const press = { button: gift, pointerId: event.pointerId, delayId: null, repeatId: null, busy: false };
-    this.activeHouseGiftPress = press;
-    try { gift.setPointerCapture(event.pointerId); } catch {}
-
-    const first = await this.useHouseGift(card.instanceId, item.id);
-    if (!first || this.activeHouseGiftPress !== press) {
-      this.stopHouseGiftPress();
+  async submitHouseGift(instanceId, item, input, status, submit, maximum) {
+    if (this.houseGiftPending) return;
+    const available = this.game?.itemInventory?.getQuantity(item.id) || 0;
+    const quantity = Number(input.value);
+    if (!Number.isSafeInteger(quantity) || quantity < 1 || quantity > available) {
+      status.textContent = 'Informe uma quantidade entre 1 e ' + available + '.';
       return;
     }
 
-    press.delayId = setTimeout(() => {
-      if (this.activeHouseGiftPress !== press) return;
-      press.repeatId = setInterval(async () => {
-        if (press.busy) return;
-        if (!gift.isConnected || (this.game?.itemInventory?.getQuantity(item.id) || 0) < 1) {
-          this.stopHouseGiftPress({ refresh: true });
-          return;
-        }
-        press.busy = true;
-        const success = await this.useHouseGift(card.instanceId, item.id);
-        press.busy = false;
-        if (!success || (this.game?.itemInventory?.getQuantity(item.id) || 0) < 1) {
-          this.stopHouseGiftPress({ refresh: true });
-        }
-      }, 180);
-    }, 420);
+    this.houseGiftPending = true;
+    input.disabled = true;
+    submit.disabled = true;
+    maximum.disabled = true;
+    submit.textContent = 'ENVIANDO...';
+    status.textContent = 'Confirmando presentes...';
+    let result;
+    try {
+      result = await this.useHouseGift(instanceId, item.id, quantity);
+    } finally {
+      this.houseGiftPending = false;
+    }
+
+    if (!input.isConnected) return;
+    const remaining = this.game?.itemInventory?.getQuantity(item.id) || 0;
+    input.max = String(remaining);
+    if (result?.changed) {
+      const nextQuantity = Math.min(quantity, remaining);
+      input.value = String(Math.max(1, nextQuantity));
+      this.selectedHouseGiftQuantity = Number(input.value);
+      const totalExperience = item.giftExperience * quantity;
+      status.textContent = quantity.toLocaleString('pt-BR') + (quantity === 1 ? ' presente enviado' : ' presentes enviados') +
+        ' · +' + formatCompactExperience(totalExperience) + ' EXP';
+    } else {
+      status.textContent = 'Não foi possível confirmar os presentes. Tente novamente.';
+    }
+    input.disabled = remaining < 1;
+    maximum.disabled = remaining < 1;
+    submit.disabled = remaining < 1;
+    submit.textContent = 'PRESENTEAR';
   }
 
   renderHouseIntimacyInfo() {
@@ -743,27 +735,58 @@ export default class HtmlPanel {
       itemDetails.append(element('span', 'html-game-ui__intimacy-gift-name', item.name), element('span', 'html-game-ui__intimacy-gift-experience', '+' + item.giftExperience + ' EXP'));
       const count = element('span', 'html-game-ui__intimacy-gift-count', String(quantity));
       count.setAttribute('data-gift-count', '');
-      const action = element('span', 'html-game-ui__intimacy-gift-action', 'USAR');
+      const action = element('span', 'html-game-ui__intimacy-gift-action', 'SELECIONADO');
       action.setAttribute('aria-hidden', 'true');
       gift.append(icon, itemDetails, count, action);
-      gift.addEventListener('pointerdown', event => this.startHouseGiftPress(event, card, item, gift));
-      const finishPress = event => {
-        event.stopPropagation();
-        if (this.activeHouseGiftPress?.button === gift) this.stopHouseGiftPress({ refresh: true });
-      };
-      gift.addEventListener('pointerup', finishPress);
-      gift.addEventListener('pointercancel', finishPress);
-      gift.addEventListener('lostpointercapture', finishPress);
       gift.addEventListener('click', event => {
         event.preventDefault();
         event.stopPropagation();
-        if (event.detail !== 0) return;
-        if (this.useHouseGift(card.instanceId, item.id)) this.renderHouse();
+        if (this.houseGiftPending || quantity < 1) return;
+        this.selectedHouseGiftId = item.id;
+        this.selectedHouseGiftQuantity = 1;
+        this.renderHouse();
       });
-      gift.addEventListener('contextmenu', event => event.preventDefault());
       giftOptions.append(gift);
     }
     gifts.append(giftOptions);
+    const selectedGift = giftItems.find(item => item.id === this.selectedHouseGiftId);
+    if (selectedGift) {
+      const available = this.game.itemInventory?.getQuantity(selectedGift.id) || 0;
+      const controls = element('div', 'html-game-ui__intimacy-gift-controls');
+      const field = element('label', 'html-game-ui__intimacy-gift-quantity-field');
+      field.append(element('span', 'html-game-ui__intimacy-gift-quantity-label', 'QUANTIDADE'));
+      const quantityInput = element('input', 'html-game-ui__intimacy-gift-quantity');
+      quantityInput.type = 'number';
+      quantityInput.inputMode = 'numeric';
+      quantityInput.min = '1';
+      quantityInput.max = String(available);
+      quantityInput.step = '1';
+      quantityInput.value = String(Math.max(1, Math.min(available, Number(this.selectedHouseGiftQuantity) || 1)));
+      quantityInput.setAttribute('aria-label', 'Quantidade de ' + selectedGift.name + ' para presentear');
+      quantityInput.setAttribute('data-gift-quantity', '');
+      quantityInput.disabled = available < 1;
+      quantityInput.addEventListener('input', () => {
+        this.selectedHouseGiftQuantity = quantityInput.value === '' ? 0 : Number(quantityInput.value);
+      });
+      field.append(quantityInput);
+      const maximum = element('button', 'html-game-ui__intimacy-gift-maximum', 'MÁX.');
+      maximum.type = 'button';
+      maximum.disabled = available < 1;
+      maximum.addEventListener('click', () => {
+        quantityInput.value = String(available);
+        this.selectedHouseGiftQuantity = available;
+      });
+      const submit = element('button', 'html-game-ui__intimacy-gift-submit', 'PRESENTEAR');
+      submit.type = 'button';
+      submit.disabled = available < 1;
+      const status = element('span', 'html-game-ui__intimacy-gift-status',
+        available > 0 ? 'Disponíveis: ' + available.toLocaleString('pt-BR') : 'Você não possui este presente.');
+      status.setAttribute('role', 'status');
+      status.setAttribute('aria-live', 'polite');
+      submit.addEventListener('click', () => this.submitHouseGift(card.instanceId, selectedGift, quantityInput, status, submit, maximum));
+      controls.append(field, maximum, submit, status);
+      gifts.append(controls);
+    }
     layout.append(gifts);
     this.houseHost.append(layout);
   }
@@ -1696,8 +1719,19 @@ export default class HtmlPanel {
           if (gift.disabled !== (count < 1)) gift.disabled = count < 1;
           const selected = this.selectedHouseGiftId === itemId;
           gift.setAttribute('aria-label', selected
-            ? 'Usar ' + (ITEM_CATALOG[itemId]?.name || 'presente') + ' novamente para presentear, quantidade ' + count
+            ? 'Selecionar ' + (ITEM_CATALOG[itemId]?.name || 'presente') + ' para escolher a quantidade, disponível ' + count
             : 'Selecionar ' + (ITEM_CATALOG[itemId]?.name || 'presente') + ', quantidade ' + count);
+        }
+        const quantityInput = this.houseHost?.querySelector('[data-gift-quantity]');
+        const maximum = this.houseHost?.querySelector('.html-game-ui__intimacy-gift-maximum');
+        const submit = this.houseHost?.querySelector('.html-game-ui__intimacy-gift-submit');
+        if (quantityInput && this.selectedHouseGiftId) {
+          const available = this.game.itemInventory?.getQuantity(this.selectedHouseGiftId) || 0;
+          quantityInput.max = String(available);
+          if (Number(quantityInput.value) > available) quantityInput.value = String(available);
+          quantityInput.disabled = available < 1 || this.houseGiftPending;
+          if (maximum) maximum.disabled = available < 1 || this.houseGiftPending;
+          if (submit) submit.disabled = available < 1 || this.houseGiftPending;
         }
         this.updateBackButton();
       } else {
@@ -1736,7 +1770,6 @@ export default class HtmlPanel {
   }
 
   destroy() {
-    this.stopHouseGiftPress();
     this.wardrobePanel?.destroy();
     this.wardrobePanel = null;
     this.islandSelectionPanel?.destroy();

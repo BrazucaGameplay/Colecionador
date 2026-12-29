@@ -747,9 +747,9 @@ export default class Game extends Phaser.Scene {
     }
   }
 
-  async giveGiftToWaifu(instanceId, itemId) {
+  async giveGiftToWaifu(instanceId, itemId, quantity = 1) {
     if (!this.waifuGifts) return { changed: false, reason: 'gift-system-unavailable' };
-    return this.waifuGifts.giveGift(instanceId, itemId);
+    return this.waifuGifts.giveGift(instanceId, itemId, quantity);
   }
 
   applyProtectedState() {
