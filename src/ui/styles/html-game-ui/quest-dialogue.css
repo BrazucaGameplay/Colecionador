@@ -52,8 +52,8 @@
 .html-game-ui__quest-header {
   display: flex;
   align-items: center;
-  gap: 12px;
-  min-height: 58px;
+  gap: 0;
+  min-height: 48px;
   padding: 0 48px 9px 2px;
   border-bottom: 1px solid rgba(225, 186, 108, .36);
 }
@@ -80,8 +80,8 @@
 }
 .html-game-ui__quest-title {
   color: #fff1d1;
-  font: 700 clamp(10px, 2.9vw, 15px)/1.2 Georgia, 'Times New Roman', serif;
-  letter-spacing: .045em;
+  font: 700 clamp(16px, 4.2vw, 22px)/1.2 Georgia, 'Times New Roman', serif;
+  letter-spacing: .075em;
 }
 .html-game-ui__quest-intro {
   padding: 11px 13px;
