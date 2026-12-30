@@ -274,10 +274,12 @@ export default class HtmlGameUI {
     this.welcomeAnnouncementImage.src = asset('assets/ui/loading/images/anuncio_skin_flamejante_768x1152.webp');
     this.welcomeAnnouncementImage.alt = 'Boas-vindas. Envie dicas, opiniões ou uma saudação pelo botão Falar com desenvolvedor, abaixo do Menu. Recompensa: Skin Flamejante.';
     this.welcomeAnnouncementImage.draggable = false;
+    this.welcomeAnnouncementFrame = element('div', 'html-game-ui__welcome-announcement-frame');
     this.welcomeAnnouncementClose = element('button', 'html-game-ui__welcome-announcement-close', '×');
     this.welcomeAnnouncementClose.type = 'button';
     this.welcomeAnnouncementClose.setAttribute('aria-label', 'Fechar anúncio');
-    this.welcomeAnnouncement.append(this.welcomeAnnouncementBackdrop, this.welcomeAnnouncementImage, this.welcomeAnnouncementClose);
+    this.welcomeAnnouncementFrame.append(this.welcomeAnnouncementImage, this.welcomeAnnouncementClose);
+    this.welcomeAnnouncement.append(this.welcomeAnnouncementBackdrop, this.welcomeAnnouncementFrame);
     this.root.append(this.welcomeAnnouncement);
     this.welcomeAnnouncementBackdrop.addEventListener('click', () => this.closeWelcomeAnnouncement());
     this.welcomeAnnouncementClose.addEventListener('click', () => this.closeWelcomeAnnouncement());
@@ -288,6 +290,7 @@ export default class HtmlGameUI {
     if (!this.welcomeAnnouncement) return;
     this.welcomeAnnouncement.remove();
     this.welcomeAnnouncement = null;
+    this.welcomeAnnouncementFrame = null;
     this.welcomeAnnouncementBackdrop = null;
     this.welcomeAnnouncementImage = null;
     this.welcomeAnnouncementClose = null;

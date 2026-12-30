@@ -1,3 +1,8 @@
+## 2.41.442 — reduzir anúncio e posicionar botão de saída (30/12/2026)
+
+- Reduzido o tamanho do anúncio de boas-vindas em telas móveis.
+- Movido o botão de fechar para o canto superior direito da própria imagem.
+
 ## 2.41.441 — exibir anúncio de boas-vindas ao entrar no jogo (30/12/2026)
 
 - Adicionado anúncio modal com instruções para falar com o desenvolvedor e recompensa Skin Flamejante.
