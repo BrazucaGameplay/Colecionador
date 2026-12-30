@@ -135,12 +135,6 @@ export default class HtmlPanel {
     grid.append(monitor);
 
     grid.append(option('CONFIGURAÇÕES DE HUD', '⚙', () => this.owner.openPanel('hud-settings'), 'html-game-ui__menu-option--hud'));
-    grid.append(option('FALAR COM DESENVOLVEDOR', '✉', () => this.owner.openPanel('support'), 'html-game-ui__menu-option--support'));
-    const account = globalThis.colecionadorCloudSync;
-    if (account?.user && !account.user.isAnonymous &&
-        account.user.email?.toLowerCase() === 'tec.luan.lisboa@gmail.com') {
-      grid.append(option('CAIXA DE SUPORTE', '▤', () => this.owner.openPanel('support'), 'html-game-ui__menu-option--support'));
-    }
     grid.append(option('INFORMAÇÕES LEGAIS', '§', () => this.owner.openPanel('legal'), 'html-game-ui__menu-option--legal'));
     this.content.append(grid);
   }

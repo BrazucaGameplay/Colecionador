@@ -52,6 +52,17 @@ export default class HtmlGameUI {
       this.openProfile();
     });
     this.root.append(this.portraitButton);
+
+    this.developerContactButton = element('button', 'html-game-ui__developer-contact', '✉ FALAR COM DESENVOLVEDOR');
+    this.developerContactButton.type = 'button';
+    this.developerContactButton.setAttribute('aria-label', 'Falar com desenvolvedor');
+    this.developerContactButton.addEventListener('pointerdown', event => event.stopPropagation());
+    this.developerContactButton.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopPropagation();
+      this.openPanel('support');
+    });
+    this.root.append(this.developerContactButton);
     this.packageOffer = element('div', 'html-game-ui__package-offer');
     this.packageOffer.hidden = true;
     this.packageOfferAction = element('button', 'html-game-ui__package-offer-action');

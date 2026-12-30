@@ -1,3 +1,8 @@
+## 2.41.435 — mover contato com desenvolvedor para a tela inicial (30/12/2026)
+
+- Removida a opção administrativa “Caixa de suporte” do menu.
+- Mantido “Falar com desenvolvedor” como acesso direto na tela principal do jogo.
+
 ## 2.41.434 — corrigir vulnerabilidade da dependência minimatch (30/12/2026)
 
 - Atualizado o override e o lockfile de `minimatch` para 11.0.25, versão corrigida para a vulnerabilidade GHSA-p9q2-3w37-w9wr.
