@@ -1,3 +1,9 @@
+## 2.41.451 — redesenhar o painel de jornada de Erza (30/12/2026)
+
+- Aplicado visual de RPG fantasia com painel azul-marinho opaco, detalhes dourados, cartões de missão e barra de progresso.
+- Reorganizadas a apresentação da mentora, a descrição da jornada e a recompensa da primeira etapa, preservando o fluxo funcional existente.
+- As etapas posteriores continuam bloqueadas e aguardam integração com eventos de jogo.
+
 ## 2.41.450 — organizar a jornada de missões de Erza (30/12/2026)
 
 - Reorganizado o diálogo de Erza como painel de jornada, com a etapa atual em destaque e as próximas etapas bloqueadas.

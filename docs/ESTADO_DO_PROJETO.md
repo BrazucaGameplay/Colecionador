@@ -116,3 +116,5 @@ A entrega de presentes na tela de Intimidade agora permite selecionar uma quanti
 ## Missões e NPCs
 
 Erza está posicionada na Base e abre o painel Jornada ao ser tocada. O painel destaca a etapa atual, mostra as etapas seguintes bloqueadas e mantém a missão “Visite a Floresta dos Novatos” como início do tutorial. A primeira missão é aceita com Erza, a visita é registrada ao entrar na floresta e o resgate de 1.000 Gold e 1.000 EXP fica disponível ao retornar à Base e conversar novamente com a NPC. O estado e a recompensa da primeira missão são controlados pelo Worker com comandos autenticados e recibos idempotentes. As etapas seguintes já aparecem na interface, mas ainda aguardam integração com os respectivos eventos de jogo.
+
+O painel Jornada de Erza recebeu acabamento próprio em azul-marinho opaco, contorno dourado, cabeçalho de mentora, cartões de etapas, bloco de recompensa e indicador de progresso. O conteúdo permanece em HTML/CSS, com rolagem interna para telas menores. A primeira missão e seu resgate mantêm o fluxo existente; as etapas posteriores continuam apenas apresentadas e bloqueadas, sem progressão funcional integrada.
