@@ -1,3 +1,8 @@
+## 2.41.434 — corrigir vulnerabilidade da dependência minimatch (30/12/2026)
+
+- Atualizado o override e o lockfile de `minimatch` para 11.0.25, versão corrigida para a vulnerabilidade GHSA-p9q2-3w37-w9wr.
+- Mantida a auditoria de dependências obrigatória no workflow de publicação.
+
 ## 2.41.433 — implementar a Central de Mensagens (30/12/2026)
 
 - Substituído o atalho de e-mail por uma conversa privada entre jogador e desenvolvedor dentro do jogo.
