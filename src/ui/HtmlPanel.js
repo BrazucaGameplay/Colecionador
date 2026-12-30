@@ -19,6 +19,7 @@ import WaifuCardDetailsPanel from './panels/WaifuCardDetailsPanel.js';
 import InventoryPanel from './panels/InventoryPanel.js';
 import ShopPanel from './panels/ShopPanel.js';
 import WardrobePanel from './panels/WardrobePanel.js';
+import SupportPanel from './panels/SupportPanel.js';
 
 const WAIFU_CARD_ASSETS = Object.freeze(Object.fromEntries(WAIFU_CATALOG.map(card => [card.id, card.cardAsset])));
 function formatCompactExperience(value) {
@@ -86,6 +87,7 @@ export default class HtmlPanel {
     else if (key === 'audio-settings') this.buildAudioSettings();
     else if (key === 'wardrobe') this.wardrobePanel = new WardrobePanel(this.game, this.content);
     else if (key === 'menu') this.buildMenu();
+    else if (key === 'support') this.supportPanel = new SupportPanel(this.content);
     else if (key === 'legal') this.buildLegalInformation();
     else if (key === 'ranking') this.buildRanking();
     else if (key === 'hud-settings') this.buildHudSettings();
@@ -133,11 +135,12 @@ export default class HtmlPanel {
     grid.append(monitor);
 
     grid.append(option('CONFIGURAÇÕES DE HUD', '⚙', () => this.owner.openPanel('hud-settings'), 'html-game-ui__menu-option--hud'));
-    grid.append(option('FALAR COM SUPORTE', '✉', () => {
-      const subject = encodeURIComponent('Suporte — Harem Paradise');
-      const body = encodeURIComponent('Olá, equipe de suporte do Harem Paradise,\n\nPreciso de ajuda com:\n\n\nInformações do dispositivo/navegador (opcional):\n');
-      window.location.href = 'mailto:gambiarraworks@gmail.com?subject=' + subject + '&body=' + body;
-    }, 'html-game-ui__menu-option--support'));
+    grid.append(option('FALAR COM DESENVOLVEDOR', '✉', () => this.owner.openPanel('support'), 'html-game-ui__menu-option--support'));
+    const account = globalThis.colecionadorCloudSync;
+    if (account?.user && !account.user.isAnonymous &&
+        account.user.email?.toLowerCase() === 'tec.luan.lisboa@gmail.com') {
+      grid.append(option('CAIXA DE SUPORTE', '▤', () => this.owner.openPanel('support'), 'html-game-ui__menu-option--support'));
+    }
     grid.append(option('INFORMAÇÕES LEGAIS', '§', () => this.owner.openPanel('legal'), 'html-game-ui__menu-option--legal'));
     this.content.append(grid);
   }
@@ -1790,6 +1793,8 @@ export default class HtmlPanel {
   }
 
   destroy() {
+    this.supportPanel?.destroy();
+    this.supportPanel = null;
     this.wardrobePanel?.destroy();
     this.wardrobePanel = null;
     this.islandSelectionPanel?.destroy();

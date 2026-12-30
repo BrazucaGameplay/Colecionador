@@ -10,6 +10,11 @@ const definitions = {
     className: 'html-game-ui__panel--standard html-game-ui__panel--menu',
     closeable: true
   },
+  support: {
+    label: "Central de mensagens",
+    className: "html-game-ui__panel--menu html-game-ui__panel--support",
+    closeable: true
+  },
   legal: {
     label: 'Informações legais',
     className: 'html-game-ui__panel--menu html-game-ui__panel--legal',

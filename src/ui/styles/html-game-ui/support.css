@@ -1,0 +1,28 @@
+.html-game-ui__panel--support {
+  width:min(620px,calc(100vw - 24px));height:min(760px,calc(100dvh - 24px));aspect-ratio:auto;
+  border:1px solid rgba(129,180,220,.52);border-radius:16px;
+  background:linear-gradient(160deg,#10243a,#071421 70%,#050b14);
+  box-shadow:inset 0 0 0 1px rgba(190,220,240,.08),0 14px 34px rgba(0,0,0,.58);
+}
+.html-game-ui__panel--support .html-game-ui__panel-content{padding:24px;}
+.html-game-ui__support{display:flex;flex-direction:column;gap:12px;width:100%;height:100%;padding:26px 0 8px;box-sizing:border-box;}
+.html-game-ui__support-header{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:42px;}
+.html-game-ui__support-title{margin:0;color:#ffe4a6;font:700 clamp(16px,4vw,24px) Georgia,serif;letter-spacing:.06em;}
+.html-game-ui__support-refresh,.html-game-ui__support-back,.html-game-ui__support-send{min-height:44px;padding:8px 12px;border:1px solid rgba(131,193,229,.65);border-radius:8px;background:linear-gradient(155deg,#1b405d,#0a1b2c);color:#f5dfb2;font-weight:700;font-size:12px;}
+.html-game-ui__support-status{margin:0;color:#b8ccdc;font-size:12px;}
+.html-game-ui__support-list,.html-game-ui__support-messages{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:9px;padding:4px;overscroll-behavior:contain;}
+.html-game-ui__support-conversation{display:flex;flex-direction:column;align-items:flex-start;gap:5px;width:100%;min-height:64px;padding:12px;border:1px solid rgba(112,167,205,.45);border-radius:9px;background:rgba(14,35,53,.92);text-align:left;}
+.html-game-ui__support-conversation strong{color:#ffe4a6;}
+.html-game-ui__support-conversation span{color:#e5edf4;overflow-wrap:anywhere;}
+.html-game-ui__support-conversation small{color:#9fb6c8;}
+.html-game-ui__support-message{align-self:flex-start;max-width:88%;padding:10px 12px;border:1px solid rgba(112,167,205,.45);border-radius:12px 12px 12px 3px;background:rgba(18,43,64,.95);overflow-wrap:anywhere;}
+.html-game-ui__support-message--developer{align-self:flex-end;border-color:rgba(215,181,112,.55);border-radius:12px 12px 3px 12px;background:rgba(58,45,29,.72);}
+.html-game-ui__support-message strong{color:#f3d79f;font-size:10px;letter-spacing:.06em;}
+.html-game-ui__support-message p{margin:5px 0;color:#fff1dc;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.4;user-select:text;}
+.html-game-ui__support-message time{color:#9fb6c8;font-size:10px;}
+.html-game-ui__support-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;padding-top:8px;border-top:1px solid rgba(129,180,220,.2);}
+.html-game-ui__support-input{grid-column:1/-1;width:100%;min-height:72px;max-height:130px;resize:vertical;box-sizing:border-box;padding:10px;border:1px solid rgba(131,193,229,.5);border-radius:8px;background:#071421;color:#fff3df;font:14px/1.4 system-ui,sans-serif;user-select:text;}
+.html-game-ui__support-counter{align-self:center;color:#9fb6c8;font-size:11px;}
+.html-game-ui__support-send{justify-self:end;min-width:100px;}
+.html-game-ui__support-send:disabled,.html-game-ui__support-refresh:disabled{opacity:.5;}
+@media(max-width:480px){.html-game-ui__panel--support .html-game-ui__panel-content{padding:16px;}.html-game-ui__support{padding-top:26px;}.html-game-ui__support-title{font-size:15px;}.html-game-ui__support-refresh,.html-game-ui__support-back{padding:7px;font-size:10px;}}

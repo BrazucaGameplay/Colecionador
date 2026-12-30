@@ -96,7 +96,12 @@ async function verifyFirebaseToken(request, env) {
   const valid = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", publicKey, signature, signedData);
   if (!valid) throw Object.assign(new Error("Assinatura do token inválida."), { status: 401, code: "INVALID_TOKEN" });
 
-  return { uid: claims.sub, email: typeof claims.email === "string" ? claims.email : null };
+  return { uid: claims.sub, email: typeof claims.email === "string" ? claims.email : null, emailVerified: claims.email_verified === true };
+}
+
+function isSupportAdmin(user, env) {
+  const configured = String(env.SUPPORT_ADMIN_EMAIL || '').trim().toLowerCase();
+  return Boolean(configured && user.emailVerified && user.email?.toLowerCase() === configured);
 }
 
 async function ensurePublicProfile(env, uid) {
@@ -354,6 +359,43 @@ async function handleRequest(request, env) {
       return json({ ok: false, code: "REVISION_CONFLICT", error: "O progresso mudou em outro dispositivo.", account: await loadAccount(env, user) }, 409);
     }
     return json({ ok: true, account: await loadAccount(env, user) });
+  }
+
+  if (url.pathname === "/v1/support/conversations" && request.method === "GET") {
+    const user = await verifyFirebaseToken(request, env);
+    if (!isSupportAdmin(user, env)) return json({ ok: false, code: "ADMIN_REQUIRED", error: "Acesso restrito ao desenvolvedor." }, 403);
+    const rows = await env.DB.prepare("SELECT m.uid, COALESCE(p.display_name, 'Jogador') AS displayName, MAX(m.created_at) AS lastAt, (SELECT body FROM support_messages latest WHERE latest.uid = m.uid ORDER BY latest.id DESC LIMIT 1) AS lastMessage, SUM(CASE WHEN m.sender = 'player' AND m.read_at IS NULL THEN 1 ELSE 0 END) AS unreadCount FROM support_messages m LEFT JOIN player_profiles p ON p.uid = m.uid GROUP BY m.uid ORDER BY lastAt DESC LIMIT 100").all();
+    return json({ ok: true, conversations: (rows.results || []).map(row => ({ uid: row.uid, displayName: row.displayName, lastAt: row.lastAt, lastMessage: row.lastMessage, unreadCount: Number(row.unreadCount) || 0 })) });
+  }
+
+  if (url.pathname === "/v1/support/messages" && request.method === "GET") {
+    const user = await verifyFirebaseToken(request, env);
+    const requestedUid = url.searchParams.get("uid");
+    const admin = isSupportAdmin(user, env);
+    if (requestedUid && !admin) return json({ ok: false, code: "ADMIN_REQUIRED", error: "Acesso restrito ao desenvolvedor." }, 403);
+    const uid = admin ? requestedUid : user.uid;
+    if (!uid || uid.length > 128) return json({ ok: false, code: "INVALID_CONVERSATION", error: "Conversa inválida." }, 400);
+    await env.DB.prepare("UPDATE support_messages SET read_at = ? WHERE uid = ? AND sender = ? AND read_at IS NULL").bind(Date.now(), uid, admin ? "player" : "developer").run();
+    const rows = await env.DB.prepare("SELECT id, sender, body, created_at AS createdAt FROM support_messages WHERE uid = ? ORDER BY id ASC LIMIT 300").bind(uid).all();
+    return json({ ok: true, messages: rows.results || [], admin });
+  }
+
+  if (url.pathname === "/v1/support/messages" && request.method === "POST") {
+    const user = await verifyFirebaseToken(request, env);
+    const rawBody = await request.text();
+    if (new TextEncoder().encode(rawBody).byteLength > 4096) return json({ ok: false, code: "MESSAGE_TOO_LARGE", error: "A mensagem excede o limite permitido." }, 413);
+    let payload;
+    try { payload = JSON.parse(rawBody); } catch { return json({ ok: false, code: "INVALID_JSON", error: "A mensagem não contém JSON válido." }, 400); }
+    const body = typeof payload?.message === "string" ? payload.message.normalize("NFKC").trim() : "";
+    if (!body || body.length > 1000) return json({ ok: false, code: "INVALID_MESSAGE", error: "A mensagem deve ter entre 1 e 1.000 caracteres." }, 400);
+    const admin = isSupportAdmin(user, env);
+    if (payload?.uid !== undefined && !admin) return json({ ok: false, code: "ADMIN_REQUIRED", error: "Acesso restrito ao desenvolvedor." }, 403);
+    const uid = admin ? payload?.uid : user.uid;
+    if (typeof uid !== "string" || !uid || uid.length > 128) return json({ ok: false, code: "INVALID_CONVERSATION", error: "Conversa inválida." }, 400);
+    const account = await env.DB.prepare("SELECT 1 AS found FROM player_saves WHERE uid = ? LIMIT 1").bind(uid).first();
+    if (!account) return json({ ok: false, code: "ACCOUNT_NOT_FOUND", error: "A conta do jogador não foi encontrada." }, 404);
+    const result = await env.DB.prepare("INSERT INTO support_messages (uid, sender, body, created_at) VALUES (?, ?, ?, ?)").bind(uid, admin ? "developer" : "player", body, Date.now()).run();
+    return json({ ok: true, id: Number(result.meta?.last_row_id) || null });
   }
 
   if (url.pathname === "/v1/commands" && request.method === "POST") {

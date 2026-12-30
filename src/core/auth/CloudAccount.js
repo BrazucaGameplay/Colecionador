@@ -370,6 +370,38 @@ export default class CloudAccount {
     return result;
   }
 
+  async supportRequest(path, method = "GET", body = null) {
+    if (!this.user || !this.account) throw new Error("Entre em uma conta para acessar o suporte.");
+    const token = await this.user.getIdToken();
+    const response = await fetch(API_BASE_URL + path, {
+      method,
+      headers: { authorization: "Bearer " + token, ...(body ? { "content-type": "application/json" } : {}) },
+      ...(body ? { body: JSON.stringify(body) } : {}),
+      cache: "no-store"
+    });
+    const result = await response.json();
+    if (!response.ok || result.ok !== true) {
+      const error = new Error(result.error || "Não foi possível acessar o suporte.");
+      error.code = result.code || "SUPPORT_REQUEST_FAILED";
+      error.status = response.status;
+      throw error;
+    }
+    return result;
+  }
+
+  async requestSupportConversations() {
+    return (await this.supportRequest("/v1/support/conversations")).conversations;
+  }
+
+  async requestSupportMessages(uid = null) {
+    const path = "/v1/support/messages" + (uid ? "?uid=" + encodeURIComponent(uid) : "");
+    return (await this.supportRequest(path)).messages;
+  }
+
+  async sendSupportMessage(message, uid = null) {
+    return this.supportRequest("/v1/support/messages", "POST", { message, ...(uid ? { uid } : {}) });
+  }
+
   async getLeaderboard() {
     const response = await fetch(API_BASE_URL + "/v1/leaderboard", {
       method: "GET",

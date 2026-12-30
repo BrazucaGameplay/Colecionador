@@ -4,6 +4,7 @@ compatibility_date = "2026-12-23"
 
 [vars]
 FIREBASE_PROJECT_ID = "colecionador-1dfdb"
+SUPPORT_ADMIN_EMAIL = "tec.luan.lisboa@gmail.com"
 
 [[d1_databases]]
 binding = "DB"

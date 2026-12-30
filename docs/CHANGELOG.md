@@ -1,3 +1,9 @@
+## 2.41.433 — implementar a Central de Mensagens (30/12/2026)
+
+- Substituído o atalho de e-mail por uma conversa privada entre jogador e desenvolvedor dentro do jogo.
+- Adicionadas mensagens persistidas no D1, histórico por conta, marcação de leitura e limite de 1.000 caracteres.
+- Criada caixa administrativa com lista de conversas e respostas, protegida no Worker por e-mail Google verificado.
+
 ## 2.41.432 — ajustar recompensas de Gold e custo da Orca (30/12/2026)
 
 - Multiplicadas por 5 as recompensas fixas de Gold dos monstros.
