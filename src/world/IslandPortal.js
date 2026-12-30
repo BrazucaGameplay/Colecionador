@@ -54,7 +54,7 @@ export function createIslandPortal(scene, config) {
     ? (Number(definition.discoveryLabelOffsetY) || 0)
     : (Number(definition.discoveryLabelOffsetY) || (hasPortalAsset ? portalImageHeight + 70 : 590));
 
-  const isReturnPortal = config?.id !== 'island-07';
+  const isReturnPortal = config?.id !== 'island-07' && config?.id !== 'island-01';
   const title = isReturnPortal ? 'RETORNO' : 'PORTAL';
   const markerY = -labelOffset;
   // O marcador usa uma escala única em pixels de tela. Sua posição no mundo

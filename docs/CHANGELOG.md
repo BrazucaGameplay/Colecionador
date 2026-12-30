@@ -1,3 +1,9 @@
+## 2.41.429 — facilitar o acesso ao portal da Floresta dos Novatos (29/12/2026)
+
+- Reposicionado o indicador do portal para ficar visível acima da Árvore Ancestral, dentro dos limites do mapa.
+- A área de toque agora cobre a arte principal da árvore, facilitando a interação pelo asset.
+- Corrigido o texto de orientação para identificar a ação como viagem, em vez de retorno.
+
 ## 2.41.428 — simplificar a tela de carregamento (29/12/2026)
 
 - Removido o nome do jogo da tela de carregamento.
