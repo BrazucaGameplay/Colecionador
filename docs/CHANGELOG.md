@@ -1,3 +1,9 @@
+## 2.41.448 — organizar os controles da Central de Mensagens (30/12/2026)
+
+- Separado o título das ações no cabeçalho da Central de Mensagens.
+- Organizados os botões administrativos em duas colunas e reservado espaço para o botão de fechar.
+- Ajustados os controles da versão dos jogadores e os campos de envio para telas móveis.
+
 ## 2.41.447 — corrigir pesquisa e leitura da caixa de correio (30/12/2026)
 
 - Corrigida a consulta administrativa de jogadores por apelido ou UID, removendo a expressão inválida que impedia a compilação do Worker.

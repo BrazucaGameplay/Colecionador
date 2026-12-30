@@ -42,3 +42,104 @@
 .html-game-ui__support-send{justify-self:end;min-width:100px;}
 .html-game-ui__support-send:disabled,.html-game-ui__support-refresh:disabled{opacity:.5;}
 @media(max-width:480px){.html-game-ui__panel--support .html-game-ui__panel-content{padding:16px;}.html-game-ui__support{padding-top:26px;}.html-game-ui__support-title{font-size:15px;}.html-game-ui__support-refresh,.html-game-ui__support-back{padding:7px;font-size:10px;}}
+
+
+/* Central de mensagens: cabeçalho em duas faixas, sem disputar espaço com o X. */
+.html-game-ui__panel--support .html-game-ui__close {
+  top: 14px;
+  right: 14px;
+  width: 44px;
+}
+
+.html-game-ui__support {
+  padding-top: 20px;
+  gap: 12px;
+}
+
+.html-game-ui__support-header {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 8px;
+  min-height: 0;
+}
+
+.html-game-ui__support-title {
+  grid-column: 1 / -1;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding-right: 48px;
+  font-size: clamp(15px, 3.8vw, 22px);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.html-game-ui__support-header > .html-game-ui__support-refresh,
+.html-game-ui__support-header > .html-game-ui__support-back {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 50px;
+  padding: 8px 10px;
+  font-size: clamp(10px, 2.8vw, 12px);
+  line-height: 1.2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.html-game-ui__support-header > .html-game-ui__support-refresh:last-child {
+  grid-column: 2;
+}
+
+.html-game-ui__admin-mail {
+  gap: 10px;
+  padding: 12px;
+}
+
+.html-game-ui__admin-mail > .html-game-ui__support-input {
+  min-height: 44px;
+  max-height: 96px;
+}
+
+.html-game-ui__admin-mail > .html-game-ui__support-refresh,
+.html-game-ui__admin-mail > .html-game-ui__support-send {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 9px 12px;
+  white-space: normal;
+  line-height: 1.2;
+}
+
+@media (max-width: 480px) {
+  .html-game-ui__panel--support .html-game-ui__panel-content {
+    padding: 14px;
+  }
+
+  .html-game-ui__panel--support .html-game-ui__close {
+    top: 12px;
+    right: 12px;
+    width: 42px;
+  }
+
+  .html-game-ui__support {
+    padding-top: 18px;
+    gap: 10px;
+  }
+
+  .html-game-ui__support-title {
+    font-size: 15px;
+    padding-right: 46px;
+  }
+
+  .html-game-ui__support-header > .html-game-ui__support-refresh,
+  .html-game-ui__support-header > .html-game-ui__support-back {
+    min-height: 48px;
+    padding: 8px 6px;
+    font-size: 10px;
+  }
+}
