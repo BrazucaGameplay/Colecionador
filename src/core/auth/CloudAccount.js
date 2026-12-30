@@ -402,6 +402,18 @@ export default class CloudAccount {
     return this.supportRequest("/v1/support/messages", "POST", { message, ...(uid ? { uid } : {}) });
   }
 
+  async mailboxRequest(path, method = "GET", body = null) {
+    if (!this.user || !this.account) throw new Error("Entre em uma conta para acessar o correio.");
+    const token = await this.user.getIdToken();
+    const response = await fetch(API_BASE_URL + path, { method, headers: { authorization: "Bearer " + token, ...(body ? { "content-type": "application/json" } : {}) }, ...(body ? { body: JSON.stringify(body) } : {}), cache: "no-store" });
+    const result = await response.json();
+    if (!response.ok || result.ok !== true) { const error = new Error(result.error || "Falha ao acessar o correio."); error.code = result.code || "MAILBOX_FAILED"; error.status = response.status; throw error; }
+    return result;
+  }
+  async requestMailbox() { return (await this.mailboxRequest("/v1/mailbox")).messages; }
+  async searchMailPlayers(query) { return (await this.mailboxRequest("/v1/mailbox/admin/players?q=" + encodeURIComponent(query))).players; }
+  async sendSkinMail(uid, skinId, subject, body) { return this.mailboxRequest("/v1/mailbox/admin/send", "POST", { uid, skinId, subject, body }); }
+
   async getLeaderboard() {
     const response = await fetch(API_BASE_URL + "/v1/leaderboard", {
       method: "GET",

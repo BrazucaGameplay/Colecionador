@@ -15,6 +15,7 @@ const definitions = {
     className: "html-game-ui__panel--menu html-game-ui__panel--support",
     closeable: true
   },
+  mailbox: { label: 'Caixa de correio', className: 'html-game-ui__panel--menu html-game-ui__panel--mailbox', closeable: true },
   legal: {
     label: 'Informações legais',
     className: 'html-game-ui__panel--menu html-game-ui__panel--legal',

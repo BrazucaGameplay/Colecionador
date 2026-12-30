@@ -205,7 +205,8 @@ export async function executeProgressionCommand(env, uid, envelope, currentAccou
     "waifu.house.remove": ["slot"],
     "reward.claim": ["eventId", "sourceType", "sourceId"],
     "player.revive": ["eventId"],
-    "waifu.exchange": ["exchangeId"]
+    "waifu.exchange": ["exchangeId"],
+    "skin.mail.claim": ["mailId"]
   };
   if (!allowed[type] || Object.keys(payload).some(key => !allowed[type].includes(key))) fail("COMMAND_NOT_ALLOWED", "Tipo ou campos de comando não permitidos.");
   const normalized = { type, payload };
@@ -315,6 +316,16 @@ export async function executeProgressionCommand(env, uid, envelope, currentAccou
       fail("INVALID_REWARD_SOURCE", "Origem de recompensa não permitida.");
     }
     result = { changed: true, eventId, sourceType, sourceId, drops: applyDrops(state, drops, sourceType, sourceId, now) };
+  } else if (type === "skin.mail.claim") {
+    const mailId = payload.mailId;
+    if (!Number.isSafeInteger(mailId) || mailId < 1) fail("INVALID_MAIL", "Mensagem de recompensa inválida.");
+    const mail = await env.DB.prepare("SELECT reward_type, reward_id, claimed_at FROM player_mail WHERE id = ? AND uid = ?").bind(mailId, uid).first();
+    if (!mail || mail.reward_type !== "skin" || mail.claimed_at !== null) fail("MAIL_UNAVAILABLE", "Esta recompensa não está disponível para resgate.", 409);
+    const skin = CHARACTER_SKINS[mail.reward_id];
+    if (!skin?.selectable || skin.status !== "ready") fail("INVALID_SKIN_REWARD", "Skin indisponível.");
+    const alreadyOwned = state.skinCards.includes(mail.reward_id);
+    if (!alreadyOwned) state.skinCards.push(mail.reward_id);
+    result = { changed: true, mailId, skinId: mail.reward_id, added: !alreadyOwned };
   } else if (type === "waifu.exchange") {
     const exchange = getWaifuExchange(payload.exchangeId);
     if (!exchange) fail("INVALID_EXCHANGE", "Troca não permitida.");
@@ -341,6 +352,7 @@ export async function executeProgressionCommand(env, uid, envelope, currentAccou
     env.DB.prepare("INSERT INTO player_command_receipts (uid, command_id, command_type, request_hash, response_json, resulting_revision, created_at) SELECT ?, ?, ?, ?, ?, ?, ? WHERE EXISTS (SELECT 1 FROM player_saves WHERE uid = ? AND revision = ? AND json_extract(state_json, '$.lastProgressionCommandId') = ?) AND NOT EXISTS (SELECT 1 FROM player_command_receipts WHERE uid = ? AND command_id = ?)")
       .bind(uid, commandId, type, requestHash, receiptJson, revision, now, uid, revision, commandId, uid, commandId)
   ];
+  if (type === "skin.mail.claim") statements.push(env.DB.prepare("UPDATE player_mail SET claimed_at = ? WHERE id = ? AND uid = ? AND claimed_at IS NULL AND EXISTS (SELECT 1 FROM player_saves WHERE uid = ? AND revision = ? AND json_extract(state_json, '$.lastProgressionCommandId') = ?)").bind(now, payload.mailId, uid, uid, revision, commandId));
   if (type === "reward.claim" || type === "player.revive") {
     const eventKey = type === "reward.claim" ? "reward:" + payload.eventId : "revive-ad:" + payload.eventId;
     const priorEvent = await env.DB.prepare("SELECT request_hash, response_json FROM player_command_receipts WHERE uid = ? AND command_id = ?").bind(uid, eventKey).first();
@@ -355,7 +367,7 @@ export async function executeProgressionCommand(env, uid, envelope, currentAccou
       .bind(uid, eventKey, type === "reward.claim" ? "reward.event" : "revive.ad", eventHash, receiptJson, revision, now, uid, revision, commandId, uid, eventKey));
   }
   const batch = await env.DB.batch(statements);
-  if (Number(batch[0]?.meta?.changes || 0) !== 1 || Number(batch[1]?.meta?.changes || 0) !== 1) {
+  if (Number(batch[0]?.meta?.changes || 0) !== 1 || Number(batch[1]?.meta?.changes || 0) !== 1 || (type === "skin.mail.claim" && Number(batch[2]?.meta?.changes || 0) !== 1)) {
     const duplicate = await env.DB.prepare(
       "SELECT request_hash, response_json FROM player_command_receipts WHERE uid = ? AND command_id = ?"
     ).bind(uid, commandId).first();

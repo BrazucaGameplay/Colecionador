@@ -5,6 +5,22 @@
   box-shadow:inset 0 0 0 1px rgba(190,220,240,.08),0 14px 34px rgba(0,0,0,.58);
 }
 .html-game-ui__panel--support .html-game-ui__panel-content{padding:24px;}
+ .html-game-ui__panel--mailbox{width:min(620px,calc(100vw - 24px));height:min(760px,calc(100dvh - 24px));aspect-ratio:auto;border:1px solid rgba(129,180,220,.52);border-radius:16px;background:linear-gradient(160deg,#10243a,#071421 70%,#050b14);}
+.html-game-ui__panel--mailbox .html-game-ui__panel-content{padding:20px;}
+.html-game-ui__mailbox{display:flex;flex-direction:column;gap:10px;width:100%;height:100%;padding:25px 0 8px;box-sizing:border-box;}
+.html-game-ui__mailbox-title{margin:0;color:#ffe4a6;font:700 19px Georgia,serif;text-align:center;}
+.html-game-ui__mailbox-status{margin:0;color:#b8ccdc;font-size:12px;}
+.html-game-ui__mailbox-list{display:flex;flex-direction:column;gap:9px;min-height:0;overflow:auto;}
+.html-game-ui__mailbox-message{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid rgba(131,193,229,.45);border-radius:9px;background:rgba(10,28,44,.94);}
+.html-game-ui__mailbox-subject{margin:0;color:#ffe4a6;font-size:15px;}
+.html-game-ui__mailbox-body{margin:0;color:#f3e8d7;font-size:13px;line-height:1.4;white-space:pre-wrap;}
+.html-game-ui__mailbox-reward{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.html-game-ui__mailbox-art{width:68px;height:102px;object-fit:contain;}
+.html-game-ui__mailbox-claim{min-height:44px;padding:8px 14px;border:1px solid #f0d59b;border-radius:7px;background:linear-gradient(155deg,#87551f,#38200e);color:#fff0c8;font-weight:800;}
+.html-game-ui__admin-mail{display:flex;flex-direction:column;gap:7px;padding:9px;border:1px solid rgba(239,199,121,.35);border-radius:8px;}
+.html-game-ui__admin-mail[hidden]{display:none;}
+.html-game-ui__admin-mail-players{display:flex;flex-direction:column;gap:5px;max-height:120px;overflow:auto;}
+.html-game-ui__admin-mail .html-game-ui__support-input{min-height:40px;max-height:85px;}
 .html-game-ui__support{display:flex;flex-direction:column;gap:12px;width:100%;height:100%;padding:26px 0 8px;box-sizing:border-box;}
 .html-game-ui__support-header{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:42px;}
 .html-game-ui__support-title{margin:0;color:#ffe4a6;font:700 clamp(16px,4vw,24px) Georgia,serif;letter-spacing:.06em;}

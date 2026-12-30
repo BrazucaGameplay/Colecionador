@@ -1,6 +1,7 @@
 export { GameSession } from "./game-session.js";
 import { initializeProtectedState, mergeClientState, executeProgressionCommand } from "./progression.js";
 import { createPackageOrder, getPackageStatus, handleMercadoPagoWebhook } from "./mercadopago.js";
+import { CHARACTER_SKINS } from "../../../src/data/characters/CharacterSkinCatalog.js";
 
 const FIREBASE_JWKS_URL = "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com";
 const FIREBASE_ISSUER = projectId => `https://securetoken.google.com/${projectId}`;
@@ -359,6 +360,37 @@ async function handleRequest(request, env) {
       return json({ ok: false, code: "REVISION_CONFLICT", error: "O progresso mudou em outro dispositivo.", account: await loadAccount(env, user) }, 409);
     }
     return json({ ok: true, account: await loadAccount(env, user) });
+  }
+
+  if (url.pathname === "/v1/mailbox" && request.method === "GET") {
+    const user = await verifyFirebaseToken(request, env);
+    const rows = await env.DB.prepare("SELECT id, subject, body, reward_type AS rewardType, reward_id AS rewardId, created_at AS createdAt, read_at AS readAt, claimed_at AS claimedAt FROM player_mail WHERE uid = ? ORDER BY id DESC LIMIT 100").bind(user.uid).all();
+    await env.DB.prepare("UPDATE player_mail SET read_at = COALESCE(read_at, ?) WHERE uid = ?").bind(Date.now(), user.uid).run();
+    return json({ ok: true, messages: rows.results || [] });
+  }
+  if (url.pathname === "/v1/mailbox/admin/players" && request.method === "GET") {
+    const user = await verifyFirebaseToken(request, env);
+    if (!isSupportAdmin(user, env)) return json({ ok: false, code: "ADMIN_REQUIRED", error: "Acesso restrito ao desenvolvedor." }, 403);
+    const query = String(url.searchParams.get("q") || "").normalize("NFKC").trim().slice(0, 80);
+    if (query.length < 2) return json({ ok: true, players: [] });
+    const pattern = "%" + query.replace(/[\\%_]/g, "\\  if (url.pathname === "/v1/support/conversations" && request.method === "GET") {") + "%";
+    const rows = await env.DB.prepare("SELECT s.uid, COALESCE(p.display_name, 'Jogador') AS displayName FROM player_saves s LEFT JOIN player_profiles p ON p.uid = s.uid WHERE p.display_name LIKE ? ESCAPE '\\' OR s.uid LIKE ? ESCAPE '\\' ORDER BY p.display_name COLLATE NOCASE LIMIT 30").bind(pattern, pattern).all();
+    return json({ ok: true, players: rows.results || [] });
+  }
+  if (url.pathname === "/v1/mailbox/admin/send" && request.method === "POST") {
+    const user = await verifyFirebaseToken(request, env);
+    if (!isSupportAdmin(user, env)) return json({ ok: false, code: "ADMIN_REQUIRED", error: "Acesso restrito ao desenvolvedor." }, 403);
+    const payload = await request.json();
+    const uid = typeof payload?.uid === "string" ? payload.uid.trim() : "";
+    const skinId = typeof payload?.skinId === "string" ? payload.skinId : "";
+    const subject = typeof payload?.subject === "string" ? payload.subject.normalize("NFKC").trim() : "";
+    const body = typeof payload?.body === "string" ? payload.body.normalize("NFKC").trim() : "";
+    const skin = CHARACTER_SKINS[skinId];
+    if (!uid || uid.length > 128 || !skin?.selectable || skin.status !== "ready" || subject.length < 1 || subject.length > 100 || body.length > 1000) return json({ ok: false, code: "INVALID_MAIL", error: "Destinatário, skin ou conteúdo inválido." }, 400);
+    const account = await env.DB.prepare("SELECT 1 AS found FROM player_saves WHERE uid = ?").bind(uid).first();
+    if (!account) return json({ ok: false, code: "ACCOUNT_NOT_FOUND", error: "A conta não foi encontrada." }, 404);
+    const result = await env.DB.prepare("INSERT INTO player_mail (uid, subject, body, reward_type, reward_id, created_at) VALUES (?, ?, ?, 'skin', ?, ?)").bind(uid, subject, body, skinId, Date.now()).run();
+    return json({ ok: true, id: Number(result.meta?.last_row_id) || null });
   }
 
   if (url.pathname === "/v1/support/conversations" && request.method === "GET") {

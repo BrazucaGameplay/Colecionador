@@ -20,6 +20,7 @@ import InventoryPanel from './panels/InventoryPanel.js';
 import ShopPanel from './panels/ShopPanel.js';
 import WardrobePanel from './panels/WardrobePanel.js';
 import SupportPanel from './panels/SupportPanel.js';
+import MailboxPanel from './panels/MailboxPanel.js';
 
 const WAIFU_CARD_ASSETS = Object.freeze(Object.fromEntries(WAIFU_CATALOG.map(card => [card.id, card.cardAsset])));
 function formatCompactExperience(value) {
@@ -88,6 +89,7 @@ export default class HtmlPanel {
     else if (key === 'wardrobe') this.wardrobePanel = new WardrobePanel(this.game, this.content);
     else if (key === 'menu') this.buildMenu();
     else if (key === 'support') this.supportPanel = new SupportPanel(this.content);
+    else if (key === 'mailbox') this.mailboxPanel = new MailboxPanel(this.content, this.game);
     else if (key === 'legal') this.buildLegalInformation();
     else if (key === 'ranking') this.buildRanking();
     else if (key === 'hud-settings') this.buildHudSettings();
@@ -122,6 +124,7 @@ export default class HtmlPanel {
 
     grid.append(option('VESTIÁRIO', '♜', () => this.owner.openPanel('wardrobe')));
     grid.append(option('RANKING', '♛', () => this.owner.openPanel('ranking')));
+    grid.append(option('CORREIO', '✉', () => this.owner.openPanel('mailbox')));
 
     grid.append(option('ÁUDIO', '♫', () => this.owner.openPanel('audio-settings')));
     const target = this.owner.scene.scene.get('Game')?.performanceMonitor;
@@ -1524,6 +1527,7 @@ export default class HtmlPanel {
 
   handleBack() {
     if (this.key === 'wardrobe') { this.wardrobePanel?.refresh(); return; }
+    if (this.key === 'mailbox') { this.mailboxPanel?.refresh(); return; }
     if (this.key === 'statue-exchange') {
       if (this.statueExchangePanel && !this.statueExchangePanel.jailView.hidden) {
         this.statueExchangePanel.closeJail();
@@ -1787,6 +1791,7 @@ export default class HtmlPanel {
   }
 
   destroy() {
+    this.mailboxPanel?.destroy(); this.mailboxPanel = null;
     this.supportPanel?.destroy();
     this.supportPanel = null;
     this.wardrobePanel?.destroy();

@@ -20,6 +20,11 @@ export default class SupportPanel {
     this.backButton.hidden = true;
     this.backButton.addEventListener('click', () => this.showInbox());
     this.header.append(this.title, this.backButton, this.refreshButton);
+    if (this.isAdmin) {
+      this.sendSkinButton = element('button', 'html-game-ui__support-refresh', 'ENVIAR SKIN'); this.sendSkinButton.type = 'button';
+      this.sendSkinButton.addEventListener('click', () => { this.adminSend.hidden = !this.adminSend.hidden; });
+      this.header.insertBefore(this.sendSkinButton, this.refreshButton);
+    }
     this.status = element('p', 'html-game-ui__support-status', 'Carregando mensagens...');
     this.list = element('div', 'html-game-ui__support-list');
     this.messages = element('div', 'html-game-ui__support-messages');
@@ -35,13 +40,51 @@ export default class SupportPanel {
     this.sendButton.type = 'submit';
     this.form.append(this.input, this.counter, this.sendButton);
     this.form.addEventListener('submit', event => { event.preventDefault(); this.send(); });
-    this.root.append(this.header, this.status, this.list, this.messages, this.form);
+    this.root.append(this.header);
+    this.adminSend = element('section', 'html-game-ui__admin-mail'); this.adminSend.hidden = true;
+    this.adminSearch = element('input', 'html-game-ui__support-input'); this.adminSearch.type = 'search'; this.adminSearch.placeholder = 'Buscar jogador por apelido ou UID';
+    this.adminSearchButton = element('button', 'html-game-ui__support-refresh', 'BUSCAR CONTA'); this.adminSearchButton.type = 'button'; this.adminSearchButton.addEventListener('click', () => this.searchPlayers());
+    this.adminPlayers = element('div', 'html-game-ui__admin-mail-players');
+    this.adminSelected = element('p', 'html-game-ui__support-status', 'Nenhum jogador selecionado.');
+    this.adminSkin = element('select', 'html-game-ui__support-input'); const skinOption = element('option', '', 'Skin Flamejante'); skinOption.value = 'skin_01'; this.adminSkin.append(skinOption);
+    this.adminSubject = element('input', 'html-game-ui__support-input'); this.adminSubject.maxLength = 100; this.adminSubject.value = 'Uma recompensa para você!';
+    this.adminBody = element('textarea', 'html-game-ui__support-input'); this.adminBody.maxLength = 1000; this.adminBody.rows = 2; this.adminBody.value = 'Você recebeu a Skin Flamejante. Abra esta mensagem e toque em RESGATAR para adicioná-la à sua coleção.';
+    this.adminSubmit = element('button', 'html-game-ui__support-send', 'ENVIAR RECOMPENSA'); this.adminSubmit.type = 'button'; this.adminSubmit.disabled = true; this.adminSubmit.addEventListener('click', () => this.sendSkin());
+    this.adminSend.append(this.adminSearch, this.adminSearchButton, this.adminPlayers, this.adminSelected, this.adminSkin, this.adminSubject, this.adminBody, this.adminSubmit);
+    this.root.append(this.adminSend, this.status, this.list, this.messages, this.form);
     this.host.append(this.root);
-    this.form.hidden = !this.cloud?.user || !this.cloud?.account;
+    this.form.hidden = !this.cloud?.user || !this.cloud?.account || this.isAdmin;
     this.refresh();
   }
 
   setStatus(message) { this.status.textContent = message; }
+
+  async searchPlayers() {
+    const query = this.adminSearch.value.trim();
+    if (query.length < 2) { this.setStatus('Digite pelo menos 2 caracteres para buscar.'); return; }
+    this.adminSearchButton.disabled = true; this.adminPlayers.replaceChildren();
+    try {
+      const players = await this.cloud.searchMailPlayers(query);
+      if (!players.length) this.adminPlayers.append(element('p', 'html-game-ui__support-status', 'Nenhuma conta encontrada.'));
+      for (const player of players) {
+        const button = element('button', 'html-game-ui__support-conversation'); button.type = 'button';
+        button.append(element('strong', '', player.displayName), element('small', '', player.uid));
+        button.addEventListener('click', () => { this.selectedMailUid = player.uid; this.adminSelected.textContent = 'Destinatário: ' + player.displayName; this.adminSubmit.disabled = false; });
+        this.adminPlayers.append(button);
+      }
+      this.setStatus(players.length + ' conta(s) encontrada(s).');
+    } catch (error) { this.setStatus(error.message || 'Falha ao buscar contas.'); }
+    finally { this.adminSearchButton.disabled = false; }
+  }
+  async sendSkin() {
+    if (!this.selectedMailUid || this.adminSubmit.disabled) return;
+    this.adminSubmit.disabled = true;
+    try {
+      await this.cloud.sendSkinMail(this.selectedMailUid, this.adminSkin.value, this.adminSubject.value.trim(), this.adminBody.value.trim());
+      this.setStatus('Recompensa enviada à caixa de correio do jogador.'); this.adminSelected.textContent = 'Mensagem enviada. Selecione outra conta.'; this.selectedMailUid = null;
+    } catch (error) { this.setStatus(error.message || 'Não foi possível enviar a recompensa.'); }
+    finally { this.adminSubmit.disabled = !this.selectedMailUid; }
+  }
 
   async refresh() {
     this.refreshButton.disabled = true;

@@ -74,6 +74,11 @@ export default class HtmlGameUI {
       this.showWelcomeAnnouncement();
     });
     this.root.append(this.freeSkinButton);
+    this.mailboxButton = element('button', 'html-game-ui__mailbox-button', '✉ CORREIO');
+    this.mailboxButton.type = 'button';
+    this.mailboxButton.addEventListener('pointerdown', event => event.stopPropagation());
+    this.mailboxButton.addEventListener('click', event => { event.preventDefault(); event.stopPropagation(); this.openPanel('mailbox'); });
+    this.root.append(this.mailboxButton);
 
     this.packageOffer = element('div', 'html-game-ui__package-offer');
     this.packageOffer.hidden = true;
@@ -133,7 +138,7 @@ export default class HtmlGameUI {
     this.packageDetailsBuy.addEventListener('click', () => this.activatePackageOffer());
     this.packageOfferRequest = null;
     this.packageOfferDismissed = false;
-    this.handlePackageOfferRefresh = () => this.refreshPackageOffer();
+    this.handlePackageOfferRefresh = () => { this.refreshPackageOffer(); this.refreshMailboxBadge(); };
     this.handlePlayerLevelUp = level => {
       if (Number(level) >= 20) this.refreshPackageOffer();
     };
@@ -273,6 +278,19 @@ export default class HtmlGameUI {
     this.scene.scale.on('resize', this.handleViewportResize);
     this.layout();
     this.refresh();
+  }
+
+  async refreshMailboxBadge() {
+    if (!this.mailboxButton) return;
+    const cloud = globalThis.colecionadorCloudSync;
+    if (!cloud?.user || !cloud?.account) { this.mailboxButton.hidden = true; return; }
+    this.mailboxButton.hidden = false;
+    try {
+      const messages = await cloud.requestMailbox();
+      const unread = messages.filter(message => !message.readAt).length;
+      this.mailboxButton.textContent = unread ? '✉ CORREIO (' + unread + ')' : '✉ CORREIO';
+      this.mailboxButton.classList.toggle('has-unread', unread > 0);
+    } catch {}
   }
 
   showWelcomeAnnouncement() {
