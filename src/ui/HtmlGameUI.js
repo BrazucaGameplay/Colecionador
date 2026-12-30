@@ -53,7 +53,7 @@ export default class HtmlGameUI {
     });
     this.root.append(this.portraitButton);
 
-    this.developerContactButton = element('button', 'html-game-ui__developer-contact', '✉ FALAR COM DESENVOLVEDOR');
+    this.developerContactButton = element('button', 'html-game-ui__developer-contact', '✉ FALAR COM\nDESENVOLVEDOR');
     this.developerContactButton.type = 'button';
     this.developerContactButton.setAttribute('aria-label', 'Falar com desenvolvedor');
     this.developerContactButton.addEventListener('pointerdown', event => event.stopPropagation());

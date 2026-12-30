@@ -1,3 +1,7 @@
+## 2.41.437 — corrigir texto do botão de contato (30/12/2026)
+
+- Organizado o rótulo em duas linhas, centralizado e contido dentro do botão com as dimensões do Menu.
+
 ## 2.41.436 — ajustar botão de contato na tela principal (30/12/2026)
 
 - Redimensionado “Falar com desenvolvedor” para as mesmas dimensões do botão Menu e posicionado logo abaixo dele.
