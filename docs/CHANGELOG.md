@@ -1,3 +1,7 @@
+## 2.41.445 — ajustar intervalo das imagens de carregamento (30/12/2026)
+
+- Aumentado de 1,5 para 3 segundos o intervalo de alternância das imagens da tela de carregamento.
+
 ## 2.41.444 — corrigir botão de fechar anúncio (30/12/2026)
 
 - Aplicado posicionamento absoluto ao botão de fechar, no canto superior direito da imagem.
