@@ -1,11 +1,6 @@
 name: Publicar API Cloudflare
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "backend/worker/**"
-      - ".github/workflows/deploy-worker.yml"
   workflow_dispatch:
 
 permissions:

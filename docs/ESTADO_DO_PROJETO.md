@@ -77,6 +77,7 @@ A infraestrutura Durable Object SQLite `GameSession`, tickets e WebSocket da ver
 
 - Há 68 arquivos de teste, incluindo testes unitários, integração e E2E.
 - Em cada push na `main`, o workflow executa instalação, auditoria, build e validações de assets e publica somente no GitHub Pages. A Cloudflare Pages não é atualizada automaticamente.
+- O workflow `deploy-worker.yml` é acionado somente por execução manual em Actions; pushes na `main` não publicam o Worker nem executam migrações remotas. A migração `0005_create_player_mail.sql` já foi aplicada no D1 remoto; os endpoints de correio aguardam a publicação manual do Worker.
 - A publicação Cloudflare é acionada manualmente em Actions → Deploy → Run workflow, selecionando a branch `main`; ela gera um build novo do HEAD atual e publica o projeto `harem-paradise` com `CLOUDFLARE_API_TOKEN`. Assim, acumula as alterações feitas desde a última publicação Cloudflare.
 - A verificação automática da Cloudflare confere a versão na URL exclusiva retornada pelo deploy manual; o domínio personalizado `haremparadise.com.br` está associado ao projeto.
 - As etapas de testes unitários e E2E no workflow estão desativadas; não considerar a suíte automaticamente executada.
@@ -90,6 +91,8 @@ Durante a espera de ressuscitação, o cenário permanece visível e a simulaç�
 ## Central de mensagens
 
 O painel Falar com Desenvolvedor permite enviar e consultar mensagens persistidas no D1. A caixa administrativa é restrita no servidor ao e-mail Google verificado configurado em `SUPPORT_ADMIN_EMAIL`. O administrador lista conversas, abre o histórico e responde; cada jogador só lê e envia mensagens vinculadas ao próprio UID. Mensagens têm limite de 1.000 caracteres e a leitura atualiza os indicadores de não lidas. A atualização é manual pelo botão ATUALIZAR, sem conexão em tempo real.
+
+A Caixa de Correio permite ao administrador pesquisar contas cadastradas por apelido ou UID e enviar recompensas de skin. O jogador consulta suas próprias mensagens e resgata a skin pelo comando autenticado `skin.mail.claim`, com validação de propriedade e prevenção de resgate duplicado no servidor. O indicador de não lidas não altera o estado das mensagens; elas são marcadas como lidas quando a caixa é aberta. A interface e os endpoints estão no repositório, mas a funcionalidade permanece inativa até a publicação manual do Worker na Cloudflare.
 
 ## Organização e manutenção
 

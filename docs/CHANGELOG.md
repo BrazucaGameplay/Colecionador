@@ -1,3 +1,15 @@
+## 2.41.447 — corrigir pesquisa e leitura da caixa de correio (30/12/2026)
+
+- Corrigida a consulta administrativa de jogadores por apelido ou UID, removendo a expressão inválida que impedia a compilação do Worker.
+- O indicador de mensagens não lidas agora consulta a caixa sem marcar mensagens como lidas; a leitura é registrada quando o jogador abre o correio.
+- A publicação do Worker passou a exigir acionamento manual, sem deploy automático ou migração remota em pushes na `main`.
+
+## 2.41.446 — adicionar caixa de correio e envio de skins (30/12/2026)
+
+- Adicionada caixa de correio individual com recompensas de skin e resgate autenticado, protegido contra resgates duplicados.
+- Incluído no suporte administrativo o envio da Skin Flamejante para qualquer conta cadastrada, pesquisada por apelido ou UID.
+- A ativação dos endpoints depende da publicação manual do Worker na Cloudflare.
+
 ## 2.41.445 — ajustar intervalo das imagens de carregamento (30/12/2026)
 
 - Aumentado de 1,5 para 3 segundos o intervalo de alternância das imagens da tela de carregamento.

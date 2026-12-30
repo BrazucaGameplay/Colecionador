@@ -364,8 +364,10 @@ async function handleRequest(request, env) {
 
   if (url.pathname === "/v1/mailbox" && request.method === "GET") {
     const user = await verifyFirebaseToken(request, env);
+    if (url.searchParams.get("markRead") === "1") {
+      await env.DB.prepare("UPDATE player_mail SET read_at = COALESCE(read_at, ?) WHERE uid = ?").bind(Date.now(), user.uid).run();
+    }
     const rows = await env.DB.prepare("SELECT id, subject, body, reward_type AS rewardType, reward_id AS rewardId, created_at AS createdAt, read_at AS readAt, claimed_at AS claimedAt FROM player_mail WHERE uid = ? ORDER BY id DESC LIMIT 100").bind(user.uid).all();
-    await env.DB.prepare("UPDATE player_mail SET read_at = COALESCE(read_at, ?) WHERE uid = ?").bind(Date.now(), user.uid).run();
     return json({ ok: true, messages: rows.results || [] });
   }
   if (url.pathname === "/v1/mailbox/admin/players" && request.method === "GET") {
@@ -373,8 +375,8 @@ async function handleRequest(request, env) {
     if (!isSupportAdmin(user, env)) return json({ ok: false, code: "ADMIN_REQUIRED", error: "Acesso restrito ao desenvolvedor." }, 403);
     const query = String(url.searchParams.get("q") || "").normalize("NFKC").trim().slice(0, 80);
     if (query.length < 2) return json({ ok: true, players: [] });
-    const pattern = "%" + query.replace(/[\\%_]/g, "\\  if (url.pathname === "/v1/support/conversations" && request.method === "GET") {") + "%";
-    const rows = await env.DB.prepare("SELECT s.uid, COALESCE(p.display_name, 'Jogador') AS displayName FROM player_saves s LEFT JOIN player_profiles p ON p.uid = s.uid WHERE p.display_name LIKE ? ESCAPE '\\' OR s.uid LIKE ? ESCAPE '\\' ORDER BY p.display_name COLLATE NOCASE LIMIT 30").bind(pattern, pattern).all();
+    const pattern = query;
+    const rows = await env.DB.prepare("SELECT s.uid, COALESCE(p.display_name, 'Jogador') AS displayName FROM player_saves s LEFT JOIN player_profiles p ON p.uid = s.uid WHERE instr(lower(COALESCE(p.display_name, '')), lower(?)) > 0 OR instr(lower(s.uid), lower(?)) > 0 ORDER BY p.display_name COLLATE NOCASE LIMIT 30").bind(pattern, pattern).all();
     return json({ ok: true, players: rows.results || [] });
   }
   if (url.pathname === "/v1/mailbox/admin/send" && request.method === "POST") {

@@ -410,7 +410,12 @@ export default class CloudAccount {
     if (!response.ok || result.ok !== true) { const error = new Error(result.error || "Falha ao acessar o correio."); error.code = result.code || "MAILBOX_FAILED"; error.status = response.status; throw error; }
     return result;
   }
-  async requestMailbox() { return (await this.mailboxRequest("/v1/mailbox")).messages; }
+  async requestMailbox({ markRead = false } = {}) {
+    const path = "/v1/mailbox" + (markRead ? "?markRead=1" : "");
+    const messages = (await this.mailboxRequest(path)).messages;
+    if (markRead) globalThis.dispatchEvent(new Event("colecionador:mailbox-updated"));
+    return messages;
+  }
   async searchMailPlayers(query) { return (await this.mailboxRequest("/v1/mailbox/admin/players?q=" + encodeURIComponent(query))).players; }
   async sendSkinMail(uid, skinId, subject, body) { return this.mailboxRequest("/v1/mailbox/admin/send", "POST", { uid, skinId, subject, body }); }
 

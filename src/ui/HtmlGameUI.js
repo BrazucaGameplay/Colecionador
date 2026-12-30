@@ -139,6 +139,10 @@ export default class HtmlGameUI {
     this.packageOfferRequest = null;
     this.packageOfferDismissed = false;
     this.handlePackageOfferRefresh = () => { this.refreshPackageOffer(); this.refreshMailboxBadge(); };
+    this.handleCloudAccountChange = () => this.refreshMailboxBadge();
+    this.handleMailboxUpdated = () => this.refreshMailboxBadge();
+    globalThis.addEventListener('colecionador:cloud-account', this.handleCloudAccountChange);
+    globalThis.addEventListener('colecionador:mailbox-updated', this.handleMailboxUpdated);
     this.handlePlayerLevelUp = level => {
       if (Number(level) >= 20) this.refreshPackageOffer();
     };
@@ -146,6 +150,7 @@ export default class HtmlGameUI {
     globalThis.addEventListener('focus', this.handlePackageOfferRefresh);
     document.addEventListener('visibilitychange', this.handlePackageOfferRefresh);
     this.refreshPackageOffer();
+    this.refreshMailboxBadge();
 
     this.combatControls = element('div', 'html-game-ui__combat-controls');
     this.combatControls.setAttribute('aria-label', 'Controles de combate');
@@ -809,6 +814,8 @@ export default class HtmlGameUI {
     if (!this.root) return;
     this.scene?.scale?.off('resize', this.handleViewportResize);
     globalThis.removeEventListener('focus', this.handlePackageOfferRefresh);
+    globalThis.removeEventListener('colecionador:cloud-account', this.handleCloudAccountChange);
+    globalThis.removeEventListener('colecionador:mailbox-updated', this.handleMailboxUpdated);
     this.gameScene?.events?.off('player-level-up', this.handlePlayerLevelUp);
     document.removeEventListener('visibilitychange', this.handlePackageOfferRefresh);
     if (this.hudDragState?.timer) clearTimeout(this.hudDragState.timer);
