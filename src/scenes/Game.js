@@ -838,9 +838,11 @@ export default class Game extends Phaser.Scene {
     try {
       const result = await cloud.executeCommand(type, payload);
       this.applyProtectedState();
+      this.events.emit("progression:updated");
       return result;
     } catch (error) {
       this.applyProtectedState();
+      this.events.emit("progression:updated");
       console.warn("Operação protegida recusada pelo servidor:", type, error);
       return { changed: false, reason: error?.code || "server-error" };
     }

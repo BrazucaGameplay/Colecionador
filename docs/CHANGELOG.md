@@ -1,3 +1,9 @@
+## 2.41.452 — adicionar jornada inicial de dez missões (30/12/2026)
+
+- Adicionada sequência de dez missões de Erza, com metas de combate, coleção, Casa, equipamento, presentes, Loja e consumíveis.
+- Progresso acompanhado por operações reais de progressão e recompensas individuais de Gold e EXP.
+- O resgate é sequencial e permanece disponível com Erza na Base.
+
 ## 2.41.451 — redesenhar o painel de jornada de Erza (30/12/2026)
 
 - Aplicado visual de RPG fantasia com painel azul-marinho opaco, detalhes dourados, cartões de missão e barra de progresso.

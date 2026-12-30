@@ -9,6 +9,7 @@ import { rollMonsterDrops } from "../../../src/systems/monsters/MonsterDropResol
 import { rollBossDrops } from "../../../src/systems/bosses/BossDropResolver.js";
 import { rollHecathriaQuality } from "../../../src/systems/progression/HecathriaQualityRoll.js";
 import { getPlayerExperienceMultiplier } from "../../../src/systems/progression/ExperienceCurve.js";
+import { QUEST_JOURNEY } from "../../../src/data/quests/catalog.js";
 
 const AUTHORITY_VERSION = 1;
 const DEFAULT_PROTECTED_STATE = Object.freeze({
@@ -29,6 +30,10 @@ const CLIENT_FIELDS = new Set([
 ]);
 
 function jsonClone(value) { return JSON.parse(JSON.stringify(value)); }
+function journey(state) { if (!state.questJourney || typeof state.questJourney !== "object") state.questJourney = { counters: {}, completed: [] }; if (!state.questJourney.counters || typeof state.questJourney.counters !== "object") state.questJourney.counters = {}; if (!Array.isArray(state.questJourney.completed)) state.questJourney.completed = []; if (state.quests?.["visit-novice-forest"]?.completed && !state.questJourney.completed.includes("visit-novice-forest")) state.questJourney.completed.unshift("visit-novice-forest"); return state.questJourney; }
+function addQuestProgress(state,key,amount=1) { const progress=journey(state); progress.counters[key]=Math.max(0,Math.floor(Number(progress.counters[key])||0))+amount; }
+function questAmount(state,definition) { if(definition.id==="visit-novice-forest") return state.quests?.[definition.id]?.visited?1:0; return Math.max(0,Math.floor(Number(state.questJourney?.counters?.[definition.counter])||0)); }
+function grantQuestExperience(state,amount) { const player=state.player; if(!player||typeof player!=="object") fail("PLAYER_STATE_UNAVAILABLE","Estado do jogador indisponível."); player.experience=Math.max(0,Math.floor(Number(player.experience)||0))+amount; let levelsGained=0; while(player.experience >= (Math.max(1,Math.floor(Number(player.level)||1))<10?200:10000*getPlayerExperienceMultiplier(player.level))) { const required=Math.max(1,Math.floor(Number(player.level)||1))<10?200:10000*getPlayerExperienceMultiplier(player.level); player.experience-=required; player.level=Math.max(1,Math.floor(Number(player.level)||1))+1; player.statPoints=Math.max(0,Math.floor(Number(player.statPoints)||0))+3; levelsGained+=1; } return {levelsGained,level:player.level}; }
 function canonical(value) {
   if (Array.isArray(value)) return "[" + value.map(canonical).join(",") + "]";
   if (value && typeof value === "object") {
@@ -85,6 +90,7 @@ function addCard(state, card, now) {
   }
   state.waifus.push(result);
   state.waifuIntimacy[result.instanceId] = { ...result.intimacy };
+  addQuestProgress(state,"waifuCards");
   return result;
 }
 function updateIntimacy(state, instanceId, experience) {
@@ -150,6 +156,7 @@ export function initializeProtectedState(source = {}) {
     state.selectedSkinId = legacySkinUnlocked ? "skin_2" : DEFAULT_CHARACTER_SKIN;
   }
   delete state.activeWaifuSkinIds;
+  journey(state);
   return state;
 }
 export function mergeClientState(current, incoming, now = Date.now()) {
@@ -171,6 +178,9 @@ export function mergeClientState(current, incoming, now = Date.now()) {
     species.add(card.waifuId);
   }
   next.equippedWaifuIds = equipped;
+  const qp=journey(next), ids=Array.isArray(qp.counters.equippedCardIds)?qp.counters.equippedCardIds:[];
+  for(const id of equipped) if(!ids.includes(id)) ids.push(id);
+  qp.counters.equippedCardIds=ids; qp.counters.equippedCards=ids.length;
 
   const slots = Array.isArray(next.quickPotionSlots) ? next.quickPotionSlots : [];
   next.quickPotionSlots = Array.from({ length: 3 }, (_, index) => {
@@ -247,6 +257,7 @@ export async function executeProgressionCommand(env, uid, envelope, currentAccou
     if (!Number.isSafeInteger(cost) || state.inventoryGold < cost) fail("INSUFFICIENT_GOLD", "Gold insuficiente.", 409);
     state.inventoryGold -= cost;
     addItem(state, itemId, quantity);
+    addQuestProgress(state,"purchases");
     result = { changed: true, itemId, quantity: state.inventoryItems[itemId], totalCost: cost, gold: state.inventoryGold };
   } else if (type === "skin.purchase") {
     const skin = CHARACTER_SKINS[payload.skinId];
@@ -264,6 +275,7 @@ export async function executeProgressionCommand(env, uid, envelope, currentAccou
   } else if (type === "inventory.consume") {
     const { itemId, quantity = 1 } = payload;
     const item = consumeItem(state, itemId, quantity);
+    addQuestProgress(state,"consumptions");
     for (const effect of getItemEffects(item)) {
       if (effect?.type === "guarantee-next-card-quality" && effect.quality === "S" &&
           Number.isFinite(effect.durationMs) && effect.durationMs > 0) {
@@ -282,6 +294,7 @@ export async function executeProgressionCommand(env, uid, envelope, currentAccou
     if (!Number.isSafeInteger(experience)) fail("INVALID_GIFT_QUANTITY", "Quantidade de experiência excede o limite permitido.");
     consumeItem(state, payload.itemId, quantity);
     const progress = updateIntimacy(state, payload.instanceId, experience);
+    addQuestProgress(state,"gifts");
     result = { changed: true, instanceId: payload.instanceId, itemId: payload.itemId, quantity, experience, progress };
   } else if (type === "waifu.sacrifice") {
     const ids = payload.instanceIds;
@@ -302,6 +315,7 @@ export async function executeProgressionCommand(env, uid, envelope, currentAccou
     if (state.waifuHouseSlots.some((id, index) => index !== slot && id === instanceId)) fail("CARD_ALREADY_HOUSED", "A carta já está alocada na Casa.", 409);
     const replacedInstanceId = state.waifuHouseSlots[slot];
     state.waifuHouseSlots[slot] = instanceId;
+    if (!replacedInstanceId) addQuestProgress(state,"housePlacements");
     result = { changed: true, slot, instanceId, replacedInstanceId };
   } else if (type === "waifu.house.remove") {
     const { slot } = payload;
@@ -320,6 +334,7 @@ export async function executeProgressionCommand(env, uid, envelope, currentAccou
     } else {
       fail("INVALID_REWARD_SOURCE", "Origem de recompensa não permitida.");
     }
+    if(sourceType==="monster") addQuestProgress(state,"monsterKills"); else addQuestProgress(state,"bossKills");
     result = { changed: true, eventId, sourceType, sourceId, drops: applyDrops(state, drops, sourceType, sourceId, now) };
   } else if (type === "skin.mail.claim") {
     const mailId = payload.mailId;
@@ -332,36 +347,28 @@ export async function executeProgressionCommand(env, uid, envelope, currentAccou
     if (!alreadyOwned) state.skinCards.push(mail.reward_id);
     result = { changed: true, mailId, skinId: mail.reward_id, added: !alreadyOwned };
   } else if (type === "quest.accept") {
-    if (payload.questId !== "visit-novice-forest" || state.currentIslandId !== "island-07") fail("QUEST_UNAVAILABLE", "Esta missão só pode ser aceita na Base.", 409);
-    const quest = state.quests[payload.questId];
-    if (quest?.accepted) fail("QUEST_ALREADY_ACCEPTED", "Esta missão já foi aceita.", 409);
-    state.quests[payload.questId] = { accepted: true, visited: false, completed: false };
-    result = { changed: true, questId: payload.questId, status: "accepted" };
+    if(payload.questId!=="visit-novice-forest"||state.currentIslandId!=="island-07") fail("QUEST_UNAVAILABLE","Esta missão só pode ser aceita na Base.",409);
+    const quest=state.quests[payload.questId]; if(quest?.accepted) fail("QUEST_ALREADY_ACCEPTED","Esta missão já foi aceita.",409);
+    state.quests[payload.questId]={accepted:true,visited:false,completed:false}; journey(state);
+    result={changed:true,questId:payload.questId,status:"accepted"};
   } else if (type === "quest.visit") {
-    if (payload.questId !== "visit-novice-forest" || state.currentIslandId !== "island-01") fail("QUEST_VISIT_UNAVAILABLE", "A visita precisa ser registrada na Floresta dos Novatos.", 409);
-    const quest = state.quests[payload.questId];
-    if (!quest?.accepted) fail("QUEST_NOT_ACCEPTED", "Aceite a missão com Erza antes de visitar a floresta.", 409);
-    if (quest.completed) fail("QUEST_ALREADY_COMPLETED", "Esta missão já foi concluída.", 409);
-    state.quests[payload.questId] = { ...quest, visited: true };
-    result = { changed: !quest.visited, questId: payload.questId, status: "visited" };
+    if(payload.questId!=="visit-novice-forest"||state.currentIslandId!=="island-01") fail("QUEST_VISIT_UNAVAILABLE","A visita precisa ser registrada na Floresta dos Novatos.",409);
+    const quest=state.quests[payload.questId]; if(!quest?.accepted) fail("QUEST_NOT_ACCEPTED","Aceite a missão com Erza antes de visitar a floresta.",409);
+    if(quest.completed) fail("QUEST_ALREADY_COMPLETED","Esta missão já foi concluída.",409);
+    state.quests[payload.questId]={...quest,visited:true}; result={changed:!quest.visited,questId:payload.questId,status:"visited"};
   } else if (type === "quest.claim") {
-    if (payload.questId !== "visit-novice-forest" || state.currentIslandId !== "island-07") fail("QUEST_CLAIM_UNAVAILABLE", "Volte à Base para falar com Erza e receber a recompensa.", 409);
-    const quest = state.quests[payload.questId];
-    if (!quest?.accepted || !quest.visited || quest.completed) fail("QUEST_NOT_READY", "A missão ainda não está pronta para resgate.", 409);
-    addGold(state, 1000);
-    const player = state.player;
-    if (!player || typeof player !== "object") fail("PLAYER_STATE_UNAVAILABLE", "Estado do jogador indisponível.");
-    player.experience = Math.max(0, Math.floor(Number(player.experience) || 0)) + 1000;
-    let levelsGained = 0;
-    while (player.experience >= (Math.max(1, Math.floor(Number(player.level) || 1)) < 10 ? 200 : 10000 * getPlayerExperienceMultiplier(player.level))) {
-      const required = Math.max(1, Math.floor(Number(player.level) || 1)) < 10 ? 200 : 10000 * getPlayerExperienceMultiplier(player.level);
-      player.experience -= required;
-      player.level = Math.max(1, Math.floor(Number(player.level) || 1)) + 1;
-      player.statPoints = Math.max(0, Math.floor(Number(player.statPoints) || 0)) + 3;
-      levelsGained += 1;
-    }
-    state.quests[payload.questId] = { ...quest, completed: true };
-    result = { changed: true, questId: payload.questId, gold: 1000, experience: 1000, levelsGained, level: player.level };
+    const definition=QUEST_JOURNEY.find(entry=>entry.id===payload.questId);
+    if(!definition||state.currentIslandId!=="island-07") fail("QUEST_CLAIM_UNAVAILABLE","Volte à Base para falar com Erza e receber a recompensa.",409);
+    const progress=journey(state);
+    if(definition.number!==progress.completed.length+1) fail("QUEST_NOT_ACTIVE","Conclua as etapas anteriores antes de resgatar esta missão.",409);
+    if(definition.id==="visit-novice-forest") {
+      const quest=state.quests[definition.id];
+      if(!quest?.accepted||!quest.visited||quest.completed) fail("QUEST_NOT_READY","A missão ainda não está pronta para resgate.",409);
+      state.quests[definition.id]={...quest,completed:true};
+    } else if(questAmount(state,definition)<definition.target) fail("QUEST_NOT_READY","O objetivo desta missão ainda não foi concluído.",409);
+    addGold(state,definition.gold); const gained=grantQuestExperience(state,definition.experience);
+    progress.completed.push(definition.id);
+    result={changed:true,questId:definition.id,gold:definition.gold,experience:definition.experience,...gained};
   } else if (type === "waifu.exchange") {
     const exchange = getWaifuExchange(payload.exchangeId);
     if (!exchange) fail("INVALID_EXCHANGE", "Troca não permitida.");
