@@ -91,7 +91,7 @@ export default class CharacterSpriteRenderer {
       return this.baseScale * (scaleByAnimation[animationId] ?? 1);
     }
     if (this.skinId === 'skin_01') {
-      return this.baseScale * (animationId === 'combat' ? 1.6 : 1);
+      return this.baseScale * 1.5 * (animationId === 'combat' ? 1.6 : 1);
     }
     if (this.skinId !== 'skin_2') return this.baseScale;
     return this.baseScale * (animationId === 'combat' ? 0.75 : 0.5);

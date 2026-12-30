@@ -1,3 +1,7 @@
+## 2.41.440 — aumentar escala da Skin Flamejante (30/12/2026)
+
+- Aumentada em 50% a escala da Skin Flamejante em todas as animações, preservando a proporção adicional já aplicada à animação de combate.
+
 ## 2.41.439 — corrigir tipografia do botão de contato (30/12/2026)
 
 - Corrigida a especificidade do seletor para que a fonte definida no botão prevaleça sobre a regra global de botões.
