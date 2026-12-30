@@ -819,7 +819,7 @@
 .html-game-ui__legal-text { margin: 0; color: #f8e6cf; font-size: clamp(10px, 2.65vw, 12px); line-height: 1.45; user-select: text; }
 .html-game-ui__legal-updated { margin: 4px 0; color: #e9c99e; font-size: 10px; text-align: center; user-select: text; }
 
-.html-game-ui__developer-contact {
+.html-game-ui button.html-game-ui__developer-contact {
   position: absolute;
   z-index: 3;
   top: 51px;
@@ -837,8 +837,8 @@
   background: linear-gradient(155deg, #1b405d, #091b2c 78%);
   box-shadow: inset 0 1px 3px rgba(226,242,255,.2), 0 3px 9px rgba(0,0,0,.4);
   color: #f5dfb2;
-  font: 700 4.4px/1.1 Georgia, serif;
-  letter-spacing: 0;
+  font: 700 7.5px/1.05 Georgia, serif;
+  letter-spacing: .01em;
   text-align: center;
   white-space: pre-line;
   pointer-events: auto;

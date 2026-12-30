@@ -1,3 +1,8 @@
+## 2.41.439 — corrigir tipografia do botão de contato (30/12/2026)
+
+- Corrigida a especificidade do seletor para que a fonte definida no botão prevaleça sobre a regra global de botões.
+- Restaurado tamanho de fonte legível de 7,5 px, mantendo o rótulo em duas linhas dentro da caixa de 76 × 34 px.
+
 ## 2.41.438 — reduzir texto do botão de contato (30/12/2026)
 
 - Reduzido o tamanho da fonte do botão “Falar com desenvolvedor” para manter o rótulo completo dentro da caixa.
