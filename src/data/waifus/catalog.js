@@ -65,7 +65,7 @@ export const WAIFU_CATALOG = Object.freeze([
       iconAsset: 'assets/ui/abilities/orca_regeneracao_orca_128.png',
       kind: 'heal-over-time',
       cooldownMs: 15000,
-      cost: Object.freeze({ energy: 15 }),
+      cost: Object.freeze({ energy: 5 }),
       targeting: Object.freeze({ type: 'self' }),
       vfx: Object.freeze({ animationKey: 'ogra-healing-vfx', frameKey: 'ogra-healing-vfx-000', size: 96, alpha: 0.86, target: 'self', followTarget: false }),
       effects: Object.freeze([Object.freeze({ type: 'heal-over-time', value: 250, intervalMs: 1000, durationMs: 3000 })])

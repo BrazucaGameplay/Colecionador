@@ -51,6 +51,8 @@ A HUD superior usa uma única composição PNG para perfil, HP e energia. O Phas
 
 ## Sistemas de jogo
 
+As recompensas fixas de Gold são centralizadas em `src/data/economy/gold-rewards.js`: monstros concedem 5 vezes os valores anteriores e Bosses concedem 6 vezes os valores anteriores, incluindo Tharion (`northern-gothic-war-chieftain`). A habilidade ativa Regeneração Orca custa 5 de energia.
+
 A energia máxima base do jogador é 30. Cada ponto de Vitalidade e cada ponto de Poder Interno acrescenta +1 à Energia máxima. Cada 10 pontos de Poder Interno acrescentam +1 ponto de recuperação de energia por segundo. Agilidade não altera a Energia máxima; seus demais efeitos permanecem conforme `PlayerAttributeConfig.js`.
 
 O código contém sistemas de jogador, câmera e entrada touch, movimento por destino, combate, monstros e Bosses, habilidades, equipamentos, consumíveis, progressão, waifus, interface e persistência. A câmera usa um único interpolador com modos FOLLOW, MANUAL e RETURN; o arraste suspende o acompanhamento e o comando de destino retoma a centralização suave no jogador. Zoom, pinça, limites do mundo e câmera HUD permanecem independentes. O mundo e a simulação de combate permanecem no Phaser. O controlador de resolução também recupera o canvas ao retornar de uma aba suspensa ou do segundo plano, recalculando o viewport e sincronizando o buffer e as câmeras sem reiniciar a sessão.

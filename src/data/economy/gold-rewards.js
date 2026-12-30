@@ -1,18 +1,18 @@
 /** Recompensas fixas de Gold por inimigo derrotado. Valores inteiros e centralizados para balanceamento. */
 export const MONSTER_GOLD_REWARDS = Object.freeze({
-  slime: 5,
-  goblin: 10,
-  orc: 15,
-  'lobo-invernal': 25,
-  'ice-golem': 40
+  slime: 25,
+  goblin: 50,
+  orc: 75,
+  'lobo-invernal': 125,
+  'ice-golem': 200
 });
 
 export const BOSS_GOLD_REWARDS = Object.freeze({
-  'sentinela-caido': 250,
-  'guardiao-do-pantano': 400,
-  'guardiao-da-floresta': 500,
-  'gigante-de-gelo-anciao': 1000,
-  'northern-gothic-war-chieftain': 1500
+  'sentinela-caido': 1500,
+  'guardiao-do-pantano': 2400,
+  'guardiao-da-floresta': 3000,
+  'gigante-de-gelo-anciao': 6000,
+  'northern-gothic-war-chieftain': 9000
 });
 
 export function getMonsterGoldReward(speciesId) {

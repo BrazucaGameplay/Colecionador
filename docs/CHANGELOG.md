@@ -1,3 +1,9 @@
+## 2.41.432 — ajustar recompensas de Gold e custo da Orca (30/12/2026)
+
+- Multiplicadas por 5 as recompensas fixas de Gold dos monstros.
+- Multiplicadas por 6 as recompensas fixas de Gold dos Bosses, incluindo Tharion.
+- Reduzido de 15 para 5 o custo de energia da habilidade Regeneração Orca.
+
 ## 2.41.431 — ocultar temporariamente o pacote promocional (30/12/2026)
 
 - Desativada a exibição do pacote promocional de nível 20 no jogo, preservando sua interface, catálogo e integração de pagamento para reativação futura.
