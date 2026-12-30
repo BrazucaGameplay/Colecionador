@@ -368,6 +368,7 @@ export default class GameSystemsBootstrap {
         if (scene.layoutEditor?.enabled) return;
         const point = cameraController.getWorldPoint(screenX, screenY);
         if (scene.tryInteractWithIslandHub?.(point.x, point.y)) return;
+        if (scene.tryInteractWithQuestNpc?.(point.x, point.y)) return;
         if (scene.tryInteractWithStatueExchange?.(point.x, point.y)) return;
         if (scene.tryInteractWithDemonAltar?.(point.x, point.y)) return;
         if (scene.tryInteractWithHouse?.(point.x, point.y)) return;

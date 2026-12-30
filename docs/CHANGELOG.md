@@ -1,3 +1,9 @@
+## 2.41.449 — adicionar a primeira missão de Erza (30/12/2026)
+
+- Adicionada a interação com Erza na Base e o diálogo para aceitar, acompanhar e resgatar a missão “Visite a Floresta dos Novatos”.
+- A visita é registrada ao entrar na floresta depois de aceitar a missão; a recompensa de 1.000 Gold e 1.000 EXP só pode ser resgatada ao voltar à Base e falar novamente com Erza.
+- O Worker mantém o estado da missão e concede a recompensa em uma operação autenticada e idempotente.
+
 ## 2.41.448 — organizar os controles da Central de Mensagens (30/12/2026)
 
 - Separado o título das ações no cabeçalho da Central de Mensagens.

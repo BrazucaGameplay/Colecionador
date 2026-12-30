@@ -21,6 +21,7 @@ import ShopPanel from './panels/ShopPanel.js';
 import WardrobePanel from './panels/WardrobePanel.js';
 import SupportPanel from './panels/SupportPanel.js';
 import MailboxPanel from './panels/MailboxPanel.js';
+import QuestDialoguePanel from './panels/QuestDialoguePanel.js';
 
 const WAIFU_CARD_ASSETS = Object.freeze(Object.fromEntries(WAIFU_CATALOG.map(card => [card.id, card.cardAsset])));
 function formatCompactExperience(value) {
@@ -100,6 +101,7 @@ export default class HtmlPanel {
     else if (key === 'waifu-card-details') this.buildWaifuCardDetails();
     else if (key === 'statue-exchange') this.buildStatueExchange();
     else if (key === 'demon-altar') this.demonAltarPanel = new DemonAltarPanel(this.game?.demonAltarSystem, this.content, () => owner.closePanel());
+    else if (key === 'quest-dialogue') this.questDialoguePanel = new QuestDialoguePanel(this.game, this.content);
     else this.buildInfo();
     this.updateBackButton();
     if (key === 'profile') this.bindProfileSwipe();
@@ -1726,6 +1728,7 @@ export default class HtmlPanel {
       return;
     }
     if (this.key === 'demon-altar') { this.demonAltarPanel?.refresh(); return; }
+    if (this.key === 'quest-dialogue') { this.questDialoguePanel?.refresh(); return; }
     if (this.key === 'house') {
       if (this.houseMode === 'slots') {
         const count = this.houseHost?.querySelector('.html-game-ui__house-count');
@@ -1802,6 +1805,8 @@ export default class HtmlPanel {
     this.statueExchangePanel = null;
     this.demonAltarPanel?.destroy();
     this.demonAltarPanel = null;
+    this.questDialoguePanel?.destroy();
+    this.questDialoguePanel = null;
     this.inventoryPanel?.destroy();
     this.inventoryPanel = null;
     this.shopPanel?.destroy();

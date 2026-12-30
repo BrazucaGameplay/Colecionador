@@ -89,6 +89,7 @@ const definitions = {
     backable: true
   },
   'demon-altar': { label: 'Altar Demoníaco', className: 'html-game-ui__panel--fullscreen html-game-ui__panel--demon-altar', closeable: false },
+  'quest-dialogue': { label: 'Erza', className: 'html-game-ui__panel--standard html-game-ui__panel--quest-dialogue', closeable: true },
   'statue-exchange': {
     label: 'Estátua de Hécathria',
     className: 'html-game-ui__panel--fullscreen html-game-ui__panel--statue-exchange',

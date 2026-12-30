@@ -335,6 +335,12 @@ export default class Game extends Phaser.Scene {
     this.initialized = true;
     this.persistProgress();
     this.flushProgress();
+    if (this.activeIslandId === 'island-01') {
+      const quest = globalThis.colecionadorCloudSync?.account?.state?.quests?.['visit-novice-forest'];
+      if (quest?.accepted && !quest.visited) {
+        void this.executeProgressionCommand('quest.visit', { questId: 'visit-novice-forest' });
+      }
+    }
     if (import.meta.env.DEV && new URLSearchParams(window.location.search).has('e2e')) {
       const scene = this;
       const trackedCombatEntries = new Map();
@@ -530,6 +536,19 @@ export default class Game extends Phaser.Scene {
       return true;
     }
     this.uiScene?.openPanel('bestiary');
+    return true;
+  }
+
+  tryInteractWithQuestNpc(worldX, worldY) {
+    const interaction = this.activeIslandId === 'island-07' ? this.islandConfig?.interactions?.questNpc : null;
+    if (!interaction || !this.player?.alive || !Number.isFinite(worldX) || !Number.isFinite(worldY)) return false;
+    if (!this.isInteractionHit(interaction, worldX, worldY)) return false;
+    if (Math.hypot(this.player.x - interaction.x, this.player.y - interaction.y) > interaction.activationRange) {
+      const approach = this.navigation?.findNearestWalkablePoint(interaction.approach.x, interaction.approach.y, 32);
+      if (approach) this.gameplayCommands?.enqueue({ type: 'move-player', x: approach.x, y: approach.y });
+      return true;
+    }
+    this.uiScene?.openPanel('quest-dialogue');
     return true;
   }
 
@@ -762,6 +781,11 @@ export default class Game extends Phaser.Scene {
   applyProtectedState() {
     const state = globalThis.colecionadorCloudSync?.account?.state;
     if (!state || !this.saveManager) return false;
+    if (this.player && state.player) {
+      this.player.level = Math.max(1, Math.floor(Number(state.player.level) || this.player.level));
+      this.player.experience = Math.max(0, Math.floor(Number(state.player.experience) || 0));
+      this.player.statPoints = Math.max(0, Math.floor(Number(state.player.statPoints) || 0));
+    }
     const cards = Array.isArray(state.waifus) ? state.waifus.map(card => ({
       ...card,
       intimacy: { level: 1, experience: 0, experienceToNextLevel: 100, ...(card.intimacy || state.waifuIntimacy?.[card.instanceId] || {}) }

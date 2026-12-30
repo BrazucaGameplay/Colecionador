@@ -30,6 +30,7 @@ export const ISLAND_07_CONFIG = Object.freeze({
   spawn: Object.freeze({ x: 2048, y: 1536 }),
   interactions: Object.freeze({
     demonAltar: Object.freeze({ id: 'island-07-altar-sacrifice', x: 850, y: 1550, hitArea: Object.freeze({ width: 500, height: 500 }), activationRange: 390, approach: Object.freeze({ x: 850, y: 1800 }) }),
+    questNpc: Object.freeze({ id: 'island-07-quest-npc', x: 2480, y: 1540, hitArea: Object.freeze({ width: 360, height: 360 }), activationRange: 300, approach: Object.freeze({ x: 2480, y: 1780 }) }),
     inventoryChest: Object.freeze({
       id: 'island-07-chest', x: 1489, y: 759,
       hitArea: Object.freeze({ radiusX: 138, radiusY: 128 }),

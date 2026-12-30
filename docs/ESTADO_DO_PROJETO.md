@@ -111,3 +111,8 @@ A Caixa de Correio permite ao administrador pesquisar contas cadastradas por ape
 
 
 A entrega de presentes na tela de Intimidade agora permite selecionar uma quantidade e confirmar o envio em lote. O cliente envia uma única operação `waifu.gift` com a quantidade escolhida; o Worker consome o total de itens e concede a experiência multiplicada em uma única atualização do progresso. O cálculo de níveis usa divisão e resto, evitando repetição por presente. A tela mantém o saldo disponível atualizado e não repete solicitações por pressão contínua. O comando conserva somente as verificações necessárias de carta pertencente à conta, item válido e saldo suficiente, além do recibo idempotente e da revisão do save.
+
+
+## Missões e NPCs
+
+Erza está posicionada na Base e abre um diálogo ao ser tocada. A primeira missão disponível é “Visite a Floresta dos Novatos”: o jogador aceita a missão com Erza, a visita é registrada ao entrar na floresta e o resgate de 1.000 Gold e 1.000 EXP fica disponível quando retorna à Base e conversa novamente com a NPC. O estado da missão e a concessão da recompensa são controlados pelo Worker com comandos autenticados e recibos idempotentes.
