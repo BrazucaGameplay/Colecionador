@@ -5,6 +5,8 @@ import HtmlPanel from './HtmlPanel.js';
 import { createElement as element, getAssetUrl as asset } from './dom.js';
 import { ITEM_CATALOG, getItemEffects, isUsableItem } from '../data/items/catalog.js';
 
+const PACKAGE_OFFER_ENABLED = false;
+
 /**
  * Native HTML layer for screen-space panels and player portraits.
  * Gameplay rendering, the menu trigger and status bars remain in Phaser.
@@ -269,6 +271,11 @@ export default class HtmlGameUI {
   }
 
   async refreshPackageOffer() {
+    if (!PACKAGE_OFFER_ENABLED) {
+      if (this.packageOffer) this.packageOffer.hidden = true;
+      this.closePackageDetails();
+      return null;
+    }
     if (!this.packageOffer || this.packageOfferRequest || this.packageOfferDismissed || document.visibilityState === 'hidden') return this.packageOfferRequest;
     const cloud = globalThis.colecionadorCloudSync;
     if (Math.max(1, Math.floor(Number(this.gameScene?.player?.level) || 1)) < 20 ||

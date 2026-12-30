@@ -1,3 +1,7 @@
+## 2.41.431 — ocultar temporariamente o pacote promocional (30/12/2026)
+
+- Desativada a exibição do pacote promocional de nível 20 no jogo, preservando sua interface, catálogo e integração de pagamento para reativação futura.
+
 ## 2.41.430 — corrigir vulnerabilidade na dependência tar (30/12/2026)
 
 - Atualizado o override de `tar` para a versão 8.2.3, eliminando a versão vulnerável identificada na auditoria de dependências.
