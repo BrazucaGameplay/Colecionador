@@ -1,3 +1,7 @@
+## 2.41.438 — reduzir texto do botão de contato (30/12/2026)
+
+- Reduzido o tamanho da fonte do botão “Falar com desenvolvedor” para manter o rótulo completo dentro da caixa.
+
 ## 2.41.437 — corrigir texto do botão de contato (30/12/2026)
 
 - Organizado o rótulo em duas linhas, centralizado e contido dentro do botão com as dimensões do Menu.
