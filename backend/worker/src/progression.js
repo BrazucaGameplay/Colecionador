@@ -367,8 +367,9 @@ export async function executeProgressionCommand(env, uid, envelope, currentAccou
       state.quests[definition.id]={...quest,completed:true};
     } else if(questAmount(state,definition)<definition.target) fail("QUEST_NOT_READY","O objetivo desta missão ainda não foi concluído.",409);
     addGold(state,definition.gold); const gained=grantQuestExperience(state,definition.experience);
+    if (definition.demonCoins) addItem(state, "demon-coin", definition.demonCoins);
     progress.completed.push(definition.id);
-    result={changed:true,questId:definition.id,gold:definition.gold,experience:definition.experience,...gained};
+    result={changed:true,questId:definition.id,gold:definition.gold,experience:definition.experience,...(definition.demonCoins ? { demonCoins: definition.demonCoins, demonCoinBalance: state.inventoryItems["demon-coin"] || 0 } : {}),...gained};
   } else if (type === "waifu.exchange") {
     const exchange = getWaifuExchange(payload.exchangeId);
     if (!exchange) fail("INVALID_EXCHANGE", "Troca não permitida.");
