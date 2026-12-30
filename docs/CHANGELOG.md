@@ -1,3 +1,7 @@
+## 2.41.436 — ajustar botão de contato na tela principal (30/12/2026)
+
+- Redimensionado “Falar com desenvolvedor” para as mesmas dimensões do botão Menu e posicionado logo abaixo dele.
+
 ## 2.41.435 — mover contato com desenvolvedor para a tela inicial (30/12/2026)
 
 - Removida a opção administrativa “Caixa de suporte” do menu.
