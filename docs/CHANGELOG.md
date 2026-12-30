@@ -1,3 +1,8 @@
+## 2.41.453 — aproximar recompensas das missões (30/12/2026)
+
+- Removido o indicador geral de progresso da jornada no painel de Erza.
+- Cada cartão de missão agora exibe sua própria recompensa de Gold e EXP junto à descrição.
+
 ## 2.41.452 — adicionar jornada inicial de dez missões (30/12/2026)
 
 - Adicionada sequência de dez missões de Erza, com metas de combate, coleção, Casa, equipamento, presentes, Loja e consumíveis.
