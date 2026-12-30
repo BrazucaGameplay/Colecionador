@@ -1,6 +1,11 @@
 import { createElement as element } from '../dom.js';
 
 const QUEST_ID = 'visit-novice-forest';
+const STEPS = Object.freeze([
+  { number: '01', title: 'Primeiros passos', description: 'Visite a Floresta dos Novatos.' },
+  { number: '02', title: 'Aprenda a combater', description: 'Conheça o combate e enfrente os monstros.' },
+  { number: '03', title: 'Prepare seu personagem', description: 'Conheça seus itens e equipamentos.' }
+]);
 
 export default class QuestDialoguePanel {
   constructor(game, host) {
@@ -14,28 +19,50 @@ export default class QuestDialoguePanel {
     return globalThis.colecionadorCloudSync?.account?.state?.quests?.[QUEST_ID] || {};
   }
 
+  buildStep(step, status, description = step.description) {
+    const row = element('div', 'html-game-ui__quest-step html-game-ui__quest-step--' + status);
+    row.append(element('span', 'html-game-ui__quest-step-number', step.number));
+    const body = element('div', 'html-game-ui__quest-step-body');
+    body.append(element('strong', 'html-game-ui__quest-step-title', step.title));
+    body.append(element('span', 'html-game-ui__quest-step-description', description));
+    row.append(body);
+    row.append(element('span', 'html-game-ui__quest-step-status',
+      status === 'done' ? 'CONCLUÍDA' : status === 'active' ? 'ATUAL' : 'BLOQUEADA'));
+    return row;
+  }
+
   refresh() {
     if (!this.host) return;
     this.host.replaceChildren();
     const quest = this.getQuest();
+    const completed = Boolean(quest.completed);
+    const ready = Boolean(quest.accepted && quest.visited && this.game?.activeIslandId === 'island-07');
     this.host.append(element('div', 'html-game-ui__quest-name', 'ERZA'));
-    this.host.append(element('div', 'html-game-ui__quest-title', 'Visite a Floresta dos Novatos'));
-    let message = 'Preciso que você explore a Floresta dos Novatos. Aceite esta missão e volte para me contar quando tiver visitado a região.';
-    let action = null;
-    let label = '';
-    if (quest.completed) message = 'Você concluiu sua primeira missão. Obrigada pela ajuda!';
-    else if (quest.accepted && quest.visited && this.game?.activeIslandId === 'island-07') {
-      message = 'Você visitou a Floresta dos Novatos. Como prometido, aqui está sua recompensa.';
-      action = 'quest.claim'; label = 'RECEBER RECOMPENSA';
-    } else if (quest.accepted) message = 'Missão aceita. Visite a Floresta dos Novatos e depois volte à Base para receber sua recompensa.';
-    else { action = 'quest.accept'; label = 'ACEITAR MISSÃO'; }
-    this.host.append(element('p', 'html-game-ui__quest-message', message));
-    const rewards = element('div', 'html-game-ui__quest-rewards');
-    rewards.append(element('span', '', 'RECOMPENSA'), element('strong', '', '1.000 Gold'), element('strong', '', '1.000 EXP'));
-    this.host.append(rewards);
-    if (action) {
+    this.host.append(element('div', 'html-game-ui__quest-title', 'JORNADA DO AVENTUREIRO'));
+    this.host.append(element('p', 'html-game-ui__quest-message',
+      completed
+        ? 'Muito bem. Sua jornada está apenas começando. Continue comigo para aprender o que existe neste mundo.'
+        : quest.accepted
+          ? 'Siga a primeira tarefa. Quando terminar, volte à Base para falar comigo.'
+          : 'Vou orientar seus primeiros passos. Complete cada etapa para liberar a próxima.'));
+    const list = element('div', 'html-game-ui__quest-list');
+    list.append(this.buildStep(STEPS[0], completed ? 'done' : 'active',
+      completed ? 'Visita concluída. Recompensa recebida.' : quest.accepted
+        ? 'Vá à Floresta dos Novatos e depois retorne à Base.' : STEPS[0].description));
+    list.append(this.buildStep(STEPS[1], 'locked'));
+    list.append(this.buildStep(STEPS[2], 'locked'));
+    this.host.append(list);
+
+    if (!completed) {
+      const rewards = element('div', 'html-game-ui__quest-rewards');
+      rewards.append(element('span', '', 'RECOMPENSA DA ETAPA 01'),
+        element('strong', '', '1.000 Gold'), element('strong', '', '1.000 EXP'));
+      this.host.append(rewards);
+      const action = ready ? 'quest.claim' : 'quest.accept';
+      const label = ready ? 'RECEBER RECOMPENSA' : quest.accepted ? 'MISSÃO EM ANDAMENTO' : 'ACEITAR MISSÃO';
       const button = element('button', 'html-game-ui__button html-game-ui__quest-action', label);
-      button.type = 'button'; button.disabled = this.pending;
+      button.type = 'button';
+      button.disabled = this.pending || (quest.accepted && !ready);
       button.addEventListener('click', () => void this.run(action));
       this.host.append(button);
     }
@@ -43,11 +70,19 @@ export default class QuestDialoguePanel {
 
   async run(type) {
     if (this.pending) return;
-    this.pending = true; this.refresh();
-    const result = await this.game?.executeProgressionCommand?.(type, { questId: QUEST_ID });
-    this.pending = false;
+    this.pending = true;
     this.refresh();
-    if (!result?.changed) this.host?.append(element('p', 'html-game-ui__quest-error', 'Não foi possível atualizar a missão. Tente novamente.'));
+    let errorMessage = '';
+    try {
+      const result = await this.game?.executeProgressionCommand?.(type, { questId: QUEST_ID });
+      if (!result?.changed) errorMessage = 'Não foi possível atualizar a missão. Tente novamente.';
+    } catch {
+      errorMessage = 'Falha ao atualizar a missão. Verifique a conexão e tente novamente.';
+    } finally {
+      this.pending = false;
+      this.refresh();
+      if (errorMessage) this.host?.append(element('p', 'html-game-ui__quest-error', errorMessage));
+    }
   }
 
   destroy() { this.host = null; this.game = null; }

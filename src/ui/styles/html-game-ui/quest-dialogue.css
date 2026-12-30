@@ -1,13 +1,23 @@
 .html-game-ui__panel--quest-dialogue .html-game-ui__panel-content {
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 12px; padding: 16% 12% 14%; text-align: center;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+  gap: 10px; padding: 12% 9% 10%; text-align: center; overflow-y: auto;
 }
 .html-game-ui__quest-name { color: #f6d28b; font-size: clamp(20px, 5vw, 28px); font-weight: 800; letter-spacing: .12em; }
 .html-game-ui__quest-title { color: #fff2d6; font-size: clamp(16px, 4vw, 21px); font-weight: 700; }
-.html-game-ui__quest-message { max-width: 34ch; margin: 0; color: #eadcc6; font-size: clamp(13px, 3.4vw, 16px); line-height: 1.5; }
-.html-game-ui__quest-rewards { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 14px; padding: 10px 16px; border: 1px solid rgba(230,190,116,.55); border-radius: 10px; background: rgba(20,25,39,.72); }
-.html-game-ui__quest-rewards span { grid-column: 1 / -1; color: #f6d28b; font-size: 11px; letter-spacing: .12em; }
-.html-game-ui__quest-rewards strong { color: #fff2d6; font-size: 14px; }
+.html-game-ui__quest-message { max-width: 38ch; margin: 0; color: #eadcc6; font-size: clamp(13px, 3.4vw, 16px); line-height: 1.45; }
+.html-game-ui__quest-list { display: grid; gap: 7px; width: 100%; text-align: left; }
+.html-game-ui__quest-step { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 9px; border: 1px solid rgba(135,159,190,.2); border-radius: 9px; background: rgba(13,22,38,.78); }
+.html-game-ui__quest-step--active { border-color: rgba(230,190,116,.75); background: rgba(73,55,31,.35); }
+.html-game-ui__quest-step--done { border-color: rgba(113,174,135,.55); }
+.html-game-ui__quest-step-number { color: #f6d28b; font-size: 13px; font-weight: 800; text-align: center; }
+.html-game-ui__quest-step-body { display: grid; gap: 3px; min-width: 0; }
+.html-game-ui__quest-step-title { color: #fff2d6; font-size: 12px; }
+.html-game-ui__quest-step-description { color: #b9c4d2; font-size: 10px; line-height: 1.35; }
+.html-game-ui__quest-step-status { color: #d6b879; font-size: 8px; font-weight: 800; letter-spacing: .05em; }
+.html-game-ui__quest-step--locked { opacity: .55; }
+.html-game-ui__quest-rewards { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 14px; padding: 9px 14px; border: 1px solid rgba(230,190,116,.55); border-radius: 10px; background: rgba(20,25,39,.72); }
+.html-game-ui__quest-rewards span { grid-column: 1 / -1; color: #f6d28b; font-size: 10px; letter-spacing: .08em; }
+.html-game-ui__quest-rewards strong { color: #fff2d6; font-size: 13px; }
 .html-game-ui__quest-action { min-width: min(240px, 100%); min-height: 48px; padding: 10px 16px; border: 1px solid #e7c47c; border-radius: 8px; background: linear-gradient(180deg,#79572b,#3e2a17); color: #fff0cc; font-weight: 800; }
 .html-game-ui__quest-action:disabled { opacity: .55; }
 .html-game-ui__quest-error { margin: 0; color: #ffb5a8; font-size: 12px; }

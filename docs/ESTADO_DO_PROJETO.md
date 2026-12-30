@@ -115,4 +115,4 @@ A entrega de presentes na tela de Intimidade agora permite selecionar uma quanti
 
 ## Missões e NPCs
 
-Erza está posicionada na Base e abre um diálogo ao ser tocada. A primeira missão disponível é “Visite a Floresta dos Novatos”: o jogador aceita a missão com Erza, a visita é registrada ao entrar na floresta e o resgate de 1.000 Gold e 1.000 EXP fica disponível quando retorna à Base e conversa novamente com a NPC. O estado da missão e a concessão da recompensa são controlados pelo Worker com comandos autenticados e recibos idempotentes.
+Erza está posicionada na Base e abre o painel Jornada ao ser tocada. O painel destaca a etapa atual, mostra as etapas seguintes bloqueadas e mantém a missão “Visite a Floresta dos Novatos” como início do tutorial. A primeira missão é aceita com Erza, a visita é registrada ao entrar na floresta e o resgate de 1.000 Gold e 1.000 EXP fica disponível ao retornar à Base e conversar novamente com a NPC. O estado e a recompensa da primeira missão são controlados pelo Worker com comandos autenticados e recibos idempotentes. As etapas seguintes já aparecem na interface, mas ainda aguardam integração com os respectivos eventos de jogo.

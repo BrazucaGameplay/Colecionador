@@ -1,3 +1,8 @@
+## 2.41.450 — organizar a jornada de missões de Erza (30/12/2026)
+
+- Reorganizado o diálogo de Erza como painel de jornada, com a etapa atual em destaque e as próximas etapas bloqueadas.
+- Preservada a missão inicial da Floresta dos Novatos e sua recompensa; as etapas seguintes ficam apresentadas como próximas partes do tutorial.
+
 ## 2.41.449 — adicionar a primeira missão de Erza (30/12/2026)
 
 - Adicionada a interação com Erza na Base e o diálogo para aceitar, acompanhar e resgatar a missão “Visite a Floresta dos Novatos”.
