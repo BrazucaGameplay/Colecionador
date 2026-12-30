@@ -1,3 +1,8 @@
+## 2.41.441 — exibir anúncio de boas-vindas ao entrar no jogo (30/12/2026)
+
+- Adicionado anúncio modal com instruções para falar com o desenvolvedor e recompensa Skin Flamejante.
+- O anúncio aparece em cada entrada no jogo, inclusive após atualizar a página, e pode ser fechado para iniciar a partida.
+
 ## 2.41.440 — aumentar escala da Skin Flamejante (30/12/2026)
 
 - Aumentada em 50% a escala da Skin Flamejante em todas as animações, preservando a proporção adicional já aplicada à animação de combate.

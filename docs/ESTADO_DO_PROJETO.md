@@ -49,6 +49,8 @@ O menu principal oferece acesso à Loja e ao Vestiário e inclui a Central de Me
 
 A HUD superior usa uma única composição PNG para perfil, HP e energia. O Phaser desenha os preenchimentos dinâmicos de HP e EN em texturas 4x, usando uma única cor sólida por recurso (vermelho vivo no HP e azul elétrico na EN) e largura proporcional ao valor atual. A área não preenchida permanece transparente para revelar o canal escuro da moldura. Não há gradientes, brilho, sombra ou efeitos adicionais no preenchimento. Os valores usam resolução 4x, tamanho adaptativo e contorno. O retrato da skin é carregado pelo HTML e permanece integrado à abertura da moldura; quando um painel modal é aberto, sua camada fica acima do retrato. Tocar no retrato continua abrindo o Perfil. O layout de ataque, habilidades e poções permanece intocado.
 
+O anúncio de boas-vindas é exibido ao entrar na sessão de jogo, inclusive após atualizar a página. Ele apresenta o acesso “Falar com desenvolvedor” abaixo do Menu e informa a Skin Flamejante como recompensa por dicas, opiniões ou uma saudação. O anúncio usa a arte WebP `assets/ui/loading/images/anuncio_skin_flamejante_768x1152.webp` e pode ser fechado para liberar a interface.
+
 ## Sistemas de jogo
 
 As recompensas fixas de Gold são centralizadas em `src/data/economy/gold-rewards.js`: monstros concedem 5 vezes os valores anteriores e Bosses concedem 6 vezes os valores anteriores, incluindo Tharion (`northern-gothic-war-chieftain`). A habilidade ativa Regeneração Orca custa 5 de energia.

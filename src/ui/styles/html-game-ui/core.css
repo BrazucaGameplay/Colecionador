@@ -846,3 +846,57 @@
 }
 .html-game-ui__developer-contact:active { filter: brightness(1.18); transform: scale(.98); }
 .html-game-ui__developer-contact:focus-visible { outline: 2px solid #fff0bd; outline-offset: 3px; }
+
+/* Anúncio de boas-vindas: reaparece em cada inicialização da sessão de jogo. */
+.html-game-ui__welcome-announcement {
+  position: absolute;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  background: rgba(3, 7, 15, .88);
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+.html-game-ui__welcome-announcement-backdrop {
+  position: absolute;
+  inset: 0;
+}
+.html-game-ui__welcome-announcement-image {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 12px 38px rgba(0,0,0,.62);
+  pointer-events: none;
+}
+.html-game-ui__welcome-announcement-close {
+  position: absolute;
+  z-index: 2;
+  top: max(14px, env(safe-area-inset-top));
+  right: max(14px, env(safe-area-inset-right));
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(245, 218, 164, .92);
+  border-radius: 50%;
+  background: rgba(8, 24, 39, .94);
+  color: #ffe7b2;
+  font: 700 30px/1 Georgia, serif;
+  box-shadow: 0 3px 12px rgba(0,0,0,.55);
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+.html-game-ui__welcome-announcement-close:focus-visible {
+  outline: 2px solid #fff0bd;
+  outline-offset: 3px;
+}

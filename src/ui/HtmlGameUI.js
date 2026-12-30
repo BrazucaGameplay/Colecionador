@@ -261,6 +261,37 @@ export default class HtmlGameUI {
     this.scene.scale.on('resize', this.handleViewportResize);
     this.layout();
     this.refresh();
+    this.showWelcomeAnnouncement();
+  }
+
+  showWelcomeAnnouncement() {
+    this.welcomeAnnouncement = element('div', 'html-game-ui__welcome-announcement');
+    this.welcomeAnnouncement.setAttribute('role', 'dialog');
+    this.welcomeAnnouncement.setAttribute('aria-modal', 'true');
+    this.welcomeAnnouncement.setAttribute('aria-label', 'Boas-vindas e recompensa Skin Flamejante');
+    this.welcomeAnnouncementBackdrop = element('div', 'html-game-ui__welcome-announcement-backdrop');
+    this.welcomeAnnouncementImage = element('img', 'html-game-ui__welcome-announcement-image');
+    this.welcomeAnnouncementImage.src = asset('assets/ui/loading/images/anuncio_skin_flamejante_768x1152.webp');
+    this.welcomeAnnouncementImage.alt = 'Boas-vindas. Envie dicas, opiniões ou uma saudação pelo botão Falar com desenvolvedor, abaixo do Menu. Recompensa: Skin Flamejante.';
+    this.welcomeAnnouncementImage.draggable = false;
+    this.welcomeAnnouncementClose = element('button', 'html-game-ui__welcome-announcement-close', '×');
+    this.welcomeAnnouncementClose.type = 'button';
+    this.welcomeAnnouncementClose.setAttribute('aria-label', 'Fechar anúncio');
+    this.welcomeAnnouncement.append(this.welcomeAnnouncementBackdrop, this.welcomeAnnouncementImage, this.welcomeAnnouncementClose);
+    this.root.append(this.welcomeAnnouncement);
+    this.welcomeAnnouncementBackdrop.addEventListener('click', () => this.closeWelcomeAnnouncement());
+    this.welcomeAnnouncementClose.addEventListener('click', () => this.closeWelcomeAnnouncement());
+    this.onPanelVisibilityChange(true);
+  }
+
+  closeWelcomeAnnouncement() {
+    if (!this.welcomeAnnouncement) return;
+    this.welcomeAnnouncement.remove();
+    this.welcomeAnnouncement = null;
+    this.welcomeAnnouncementBackdrop = null;
+    this.welcomeAnnouncementImage = null;
+    this.welcomeAnnouncementClose = null;
+    this.onPanelVisibilityChange(false);
   }
 
   getSelectedSkin() {
