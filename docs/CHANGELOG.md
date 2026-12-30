@@ -1,3 +1,8 @@
+## 2.41.444 — corrigir botão de fechar anúncio (30/12/2026)
+
+- Aplicado posicionamento absoluto ao botão de fechar, no canto superior direito da imagem.
+- Substituído o estilo nativo branco por botão circular com acabamento azul e dourado.
+
 ## 2.41.443 — abrir anúncio pelo botão Skin Grátis (30/12/2026)
 
 - Removida a abertura automática do anúncio ao iniciar o jogo.
