@@ -63,6 +63,18 @@ export default class HtmlGameUI {
       this.openPanel('support');
     });
     this.root.append(this.developerContactButton);
+
+    this.freeSkinButton = element('button', 'html-game-ui__free-skin', '✦ SKIN GRÁTIS');
+    this.freeSkinButton.type = 'button';
+    this.freeSkinButton.setAttribute('aria-label', 'Ver anúncio da Skin Flamejante');
+    this.freeSkinButton.addEventListener('pointerdown', event => event.stopPropagation());
+    this.freeSkinButton.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopPropagation();
+      this.showWelcomeAnnouncement();
+    });
+    this.root.append(this.freeSkinButton);
+
     this.packageOffer = element('div', 'html-game-ui__package-offer');
     this.packageOffer.hidden = true;
     this.packageOfferAction = element('button', 'html-game-ui__package-offer-action');
@@ -261,10 +273,10 @@ export default class HtmlGameUI {
     this.scene.scale.on('resize', this.handleViewportResize);
     this.layout();
     this.refresh();
-    this.showWelcomeAnnouncement();
   }
 
   showWelcomeAnnouncement() {
+    if (this.welcomeAnnouncement) return;
     this.welcomeAnnouncement = element('div', 'html-game-ui__welcome-announcement');
     this.welcomeAnnouncement.setAttribute('role', 'dialog');
     this.welcomeAnnouncement.setAttribute('aria-modal', 'true');

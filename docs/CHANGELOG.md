@@ -1,3 +1,8 @@
+## 2.41.443 — abrir anúncio pelo botão Skin Grátis (30/12/2026)
+
+- Removida a abertura automática do anúncio ao iniciar o jogo.
+- Adicionado o botão “SKIN GRÁTIS” abaixo de “Falar com desenvolvedor”; ele abre o anúncio da Skin Flamejante.
+
 ## 2.41.442 — reduzir anúncio e posicionar botão de saída (30/12/2026)
 
 - Reduzido o tamanho do anúncio de boas-vindas em telas móveis.
