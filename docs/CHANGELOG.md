@@ -1,3 +1,7 @@
+## 2.41.430 — corrigir vulnerabilidade na dependência tar (30/12/2026)
+
+- Atualizado o override de `tar` para a versão 8.2.3, eliminando a versão vulnerável identificada na auditoria de dependências.
+
 ## 2.41.429 — facilitar o acesso ao portal da Floresta dos Novatos (29/12/2026)
 
 - Reposicionado o indicador do portal para ficar visível acima da Árvore Ancestral, dentro dos limites do mapa.
