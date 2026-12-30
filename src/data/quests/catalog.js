@@ -8,5 +8,5 @@ export const QUEST_JOURNEY = Object.freeze([
   { id: 'gift-waifu', number: 7, icon: '❀', title: 'Um presente especial', description: 'Envie um presente para uma waifu.', target: 1, counter: 'gifts', gold: 1000, experience: 1000 },
   { id: 'purchase-item', number: 8, icon: '◈', title: 'Preparação', description: 'Compre um item na Loja.', target: 1, counter: 'purchases', gold: 1000, experience: 1000 },
   { id: 'consume-item', number: 9, icon: '⚗', title: 'Hora de usar', description: 'Consuma um item do inventário.', target: 1, counter: 'consumptions', gold: 1000, experience: 1000 },
-  { id: 'defeat-boss', number: 10, icon: '♛', title: 'Prova de coragem', description: 'Derrote um Boss.', target: 1, counter: 'bossKills', gold: 1000, experience: 1000 }
+  { id: 'defeat-boss', number: 10, icon: '♛', title: 'Prova de coragem', description: 'Derrote um Boss.', target: 1, counter: 'bossKills', gold: 10000, experience: 10000, demonCoins: 1000 }
 ]);
