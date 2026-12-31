@@ -1,3 +1,9 @@
+## 2.41.455 — corrigir dependências vulneráveis do build (31/12/2026)
+
+- Atualizados rimraf, glob, minimatch, path-scurry, brace-expansion e @isaacs/nonrecursive-glob-match no lockfile para versões corrigidas.
+- Atualizado o override de minimatch para manter a árvore de dependências compatível com glob 15.
+- Mantida a auditoria de dependências do workflow sem exceções.
+
 ## 2.41.454 — exigir aceitação individual das missões de Erza (31/12/2026)
 
 - Todas as dez missões agora precisam ser aceitas com Erza na Base antes de iniciar a contagem do objetivo.
