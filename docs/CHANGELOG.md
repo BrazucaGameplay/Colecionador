@@ -1,3 +1,10 @@
+## 2.41.454 — exigir aceitação individual das missões de Erza (31/12/2026)
+
+- Todas as dez missões agora precisam ser aceitas com Erza na Base antes de iniciar a contagem do objetivo.
+- Cada aceitação registra a linha de base do contador; ações anteriores não completam a nova missão.
+- O Worker valida a ordem de aceitação e exige missão aceita e objetivo concluído antes de liberar a recompensa.
+- O painel diferencia missões não aceitas, em andamento e prontas para resgate.
+
 ## 2.41.453 — aproximar recompensas das missões (30/12/2026)
 
 - Removido o indicador geral de progresso da jornada no painel de Erza.
