@@ -1,3 +1,8 @@
+## 2.41.480 — vincular figurinhas do Álbum às conquistas (01/01/2027)
+
+- O Álbum consulta o AchievementManager como fonte única de desbloqueio. Todas as dez figurinhas são exibidas; as bloqueadas ficam em escala de cinza e não abrem, enquanto as conquistadas aparecem coloridas e podem ser ampliadas.
+- O progresso do capítulo e a atualização do painel acompanham os IDs permanentes das conquistas, incluindo conquistas retroativas já presentes no save.
+
 ## 2.41.479 — identificar as figurinhas desbloqueadas por conquistas (01/01/2027)
 
 - Adicionada a descrição “Figurinhas desbloqueadas pelas conquistas” abaixo do título do Álbum.

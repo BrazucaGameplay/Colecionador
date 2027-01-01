@@ -55,7 +55,7 @@ O botão de fechar do anúncio fica sobre o canto superior direito da imagem, co
 
 ## Sistemas de jogo
 
-O sistema de Conquistas apresenta dez objetivos permanentes, um para cada waifu do Álbum. A primeira aquisição de cada espécie desbloqueia sua conquista; duplicatas não contam novamente e o desbloqueio permanece mesmo se a carta for sacrificada. O Worker deriva as conquistas a partir da coleção protegida da conta, preservando os registros históricos; o painel é acessado pelo botão CONQUISTAS no Menu e mostra estado e progresso geral. O save usa schema 8.
+O sistema de Conquistas apresenta dez objetivos permanentes, um para cada waifu do Álbum. A primeira aquisição de cada espécie desbloqueia sua conquista; duplicatas não contam novamente e o desbloqueio permanece mesmo se a carta for sacrificada. O Worker deriva as conquistas a partir da coleção protegida da conta, preservando os registros históricos; o painel é acessado pelo botão CONQUISTAS no Menu e mostra estado e progresso geral. O save usa schema 8. O Álbum consulta esses mesmos IDs de conquista para liberar as dez figurinhas: as bloqueadas permanecem visíveis em escala de cinza e as liberadas ficam coloridas e podem ser ampliadas.
 
 As recompensas fixas de Gold são centralizadas em `src/data/economy/gold-rewards.js`: monstros concedem 5 vezes os valores anteriores e Bosses concedem 6 vezes os valores anteriores, incluindo Tharion (`northern-gothic-war-chieftain`). A habilidade ativa Regeneração Orca custa 5 de energia.
 

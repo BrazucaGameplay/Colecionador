@@ -25,26 +25,19 @@ export default class AlbumPanel {
     this.build();
   }
 
-  getAcquisitions() {
-    return Array.isArray(this.game?.waifuCollection) ? this.game.waifuCollection : [];
+  isUnlocked(waifuId) {
+    return this.game?.achievementManager?.has?.('capture-' + waifuId) === true;
   }
 
-  getOwnedSignature() {
-    return this.getAcquisitions()
-      .filter(item => item?.instanceId && WAIFU_BY_ID.has(item.waifuId))
-      .map(item => item.waifuId)
-      .sort()
-      .join('|');
+  getUnlockSignature() {
+    return ALBUM_WAIFU_CATALOG.filter(art => this.isUnlocked(art.waifuId)).map(art => art.waifuId).join('|');
   }
 
   getAlbumEntries() {
-    const owned = new Set(this.getAcquisitions()
-      .filter(item => item?.instanceId && WAIFU_BY_ID.has(item.waifuId))
-      .map(item => item.waifuId));
     return ALBUM_WAIFU_CATALOG.map(art => {
       const definition = WAIFU_BY_ID.get(art.waifuId);
       if (!definition) return null;
-      return { ...definition, waifuId: art.waifuId, albumAsset: art.imageAsset, owned: owned.has(art.waifuId) };
+      return { ...definition, waifuId: art.waifuId, albumAsset: art.imageAsset, unlocked: this.isUnlocked(art.waifuId) };
     }).filter(Boolean);
   }
 
@@ -57,7 +50,7 @@ export default class AlbumPanel {
   render() {
     if (!this.root) return;
     const entries = this.getAlbumEntries();
-    this.lastOwnedSignature = this.getOwnedSignature();
+    this.lastUnlockSignature = this.getUnlockSignature();
     this.root.replaceChildren();
 
     const header = element('header', 'html-game-ui__album-header');
@@ -74,7 +67,7 @@ export default class AlbumPanel {
       const chapters = element('div', 'html-game-ui__album-chapters');
       for (const chapter of CHAPTERS) {
         const chapterEntries = entries.filter(entry => chapter.waifuIds.includes(entry.waifuId));
-        const discovered = chapterEntries.filter(entry => entry.owned).length;
+        const discovered = chapterEntries.filter(entry => entry.unlocked).length;
         const tile = button('', 'html-game-ui__album-chapter', () => {
           this.activeChapterId = chapter.id;
           this.render();
@@ -106,13 +99,14 @@ export default class AlbumPanel {
       body.append(chapterBar);
 
       const grid = element('div', 'html-game-ui__album-grid');
-      for (const entry of entries.filter(item => chapter.waifuIds.includes(item.waifuId) && item.owned)) {
-        const card = button('', 'html-game-ui__album-card', event => {
+      for (const entry of entries.filter(item => chapter.waifuIds.includes(item.waifuId))) {
+        const card = button('', 'html-game-ui__album-card' + (entry.unlocked ? '' : ' is-locked'), event => {
           event.stopPropagation();
-          this.openEntry(entry);
+          if (entry.unlocked) this.openEntry(entry);
         });
+        card.disabled = !entry.unlocked;
         card.addEventListener('pointerdown', event => event.stopPropagation());
-        card.setAttribute('aria-label', `Ampliar imagem de ${entry.name}`);
+        card.setAttribute('aria-label', entry.unlocked ? `Ampliar imagem de ${entry.name}` : 'Figurinha bloqueada');
         const art = element('span', 'html-game-ui__album-card-art');
         const image = element('img');
         image.src = BASE + entry.albumAsset;
@@ -122,6 +116,11 @@ export default class AlbumPanel {
         image.draggable = false;
         art.append(image);
         card.append(art);
+        if (!entry.unlocked) {
+          const lockLabel = element('span', 'html-game-ui__album-lock-label', 'BLOQUEADA');
+          lockLabel.setAttribute('aria-hidden', 'true');
+          card.append(lockLabel);
+        }
         grid.append(card);
       }
       body.append(grid);
@@ -130,7 +129,7 @@ export default class AlbumPanel {
   }
 
   openEntry(entry) {
-    if (this.lightbox?.isConnected) return;
+    if (!entry?.unlocked || this.lightbox?.isConnected) return;
     this.selectedEntry = entry;
 
     const dialog = element('dialog', 'html-game-ui__album-lightbox');
@@ -171,7 +170,7 @@ export default class AlbumPanel {
 
   refresh() {
     if (!this.root || this.selectedEntry) return;
-    if (this.getOwnedSignature() !== this.lastOwnedSignature) this.render();
+    if (this.getUnlockSignature() !== this.lastUnlockSignature) this.render();
   }
 
   destroy() {
