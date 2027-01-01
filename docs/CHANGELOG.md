@@ -1,3 +1,7 @@
+## 2.41.477 — corrigir proporção das cartas de waifu (01/01/2027)
+
+- A grade da coleção de waifus mantém cada carta em 2:3, sem esticar a arte. Os estilos e assets exclusivos do Álbum permanecem independentes.
+
 ## 2.41.476 — alinhar a validação do save no Worker (01/01/2027)
 
 - A API agora valida o schema usando a mesma constante do SaveManager; removida a divergência que rejeitava saves schema 8 e bloqueava a sessão após a primeira gravação.
