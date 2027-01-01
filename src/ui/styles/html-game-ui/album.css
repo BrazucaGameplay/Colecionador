@@ -37,7 +37,7 @@
   position: absolute;
   inset: 0;
   display: grid;
-  grid-template-rows: auto auto minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
   width: 100%;
   height: 100%;
   touch-action: pan-x pan-y;
@@ -121,9 +121,9 @@
 .html-game-ui__album-nav-mark { color: #d4a45d; font: 21px/1 Georgia, serif; }
 .html-game-ui__album-body {
   position: relative;
-  grid-row: 3;
+  grid-row: 2;
   width: 100%;
-  height: 100%;
+  height: auto;
   min-width: 0;
   min-height: 0;
   overflow-x: hidden;
@@ -380,4 +380,29 @@
   margin: 0;
   color: #f6d49a;
   font: 700 clamp(20px, 4.5vw, 28px)/1.15 Georgia, serif;
+}
+
+/* A camada modal usa touch-action: manipulation por padrão, o que bloqueia pan vertical.
+   O Álbum é o único painel com conteúdo longo e recebe gesto de rolagem nativo. */
+.html-game-ui__shade--album {
+  touch-action: pan-y;
+}
+.html-game-ui__shade--album .html-game-ui__panel,
+.html-game-ui__shade--album .html-game-ui__panel-content,
+.html-game-ui__shade--album .html-game-ui__album,
+.html-game-ui__shade--album .html-game-ui__album-body {
+  min-height: 0;
+  touch-action: pan-y;
+}
+.html-game-ui__shade--album .html-game-ui__album {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.html-game-ui__shade--album .html-game-ui__album-body {
+  height: auto;
+  max-height: none;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  box-sizing: border-box;
 }

@@ -1,3 +1,9 @@
+## 2.41.468 — corrigir a origem do bloqueio de rolagem do Álbum (01/01/2027)
+
+- Identificada a regra `touch-action: manipulation` no contêiner modal, que impedia o gesto vertical antes de chegar à área rolável.
+- Aplicada exceção `touch-action: pan-y` somente ao modal do Álbum, preservando o comportamento dos demais painéis e os controles do canvas.
+- Corrigida a grade do Álbum para duas linhas explícitas e área de conteúdo com altura limitada e rolagem vertical nativa.
+
 ## 2.41.467 — organizar o Álbum por capítulos (01/01/2027)
 
 - O Álbum abre na seleção de capítulos, sem exibir artes diretamente.
