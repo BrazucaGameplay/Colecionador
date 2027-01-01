@@ -1,3 +1,8 @@
+## 2.41.472 — manter a imagem ampliada aberta (01/01/2027)
+
+- Corrigido o ciclo de atualização do Álbum: a atualização periódica só reconstrói a galeria quando a coleção realmente muda.
+- A visualização ampliada não é removida durante atualizações da interface e permanece aberta até o usuário fechá-la.
+
 ## 2.41.471 — corrigir abertura da arte e padronizar proporção 9:16 (01/01/2027)
 
 - A abertura da visualização ampliada deixa de responder a eventos propagados do toque; somente o botão X fecha a arte.

@@ -29,6 +29,14 @@ export default class AlbumPanel {
     return Array.isArray(this.game?.waifuCollection) ? this.game.waifuCollection : [];
   }
 
+  getOwnedSignature() {
+    return this.getAcquisitions()
+      .filter(item => item?.instanceId && WAIFU_BY_ID.has(item.waifuId))
+      .map(item => item.waifuId)
+      .sort()
+      .join('|');
+  }
+
   getAlbumEntries() {
     const owned = new Set(this.getAcquisitions()
       .filter(item => item?.instanceId && WAIFU_BY_ID.has(item.waifuId))
@@ -49,6 +57,7 @@ export default class AlbumPanel {
   render() {
     if (!this.root) return;
     const entries = this.getAlbumEntries();
+    this.lastOwnedSignature = this.getOwnedSignature();
     this.root.replaceChildren();
 
     const header = element('header', 'html-game-ui__album-header');
@@ -140,7 +149,8 @@ export default class AlbumPanel {
   }
 
   refresh() {
-    if (this.root) this.render();
+    if (!this.root || this.selectedEntry) return;
+    if (this.getOwnedSignature() !== this.lastOwnedSignature) this.render();
   }
 
   destroy() {
