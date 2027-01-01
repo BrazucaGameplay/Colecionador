@@ -149,7 +149,9 @@ export default class AlbumPanel {
     }
 
     const sectionHead = element('div', 'html-game-ui__album-section-head');
-    sectionHead.append(element('div', '', ' <span class="html-game-ui__album-eyebrow">GALERIA</span><h3>Suas personagens</h3>'));
+    const sectionTitle = element('div', 'html-game-ui__album-section-title');
+    sectionTitle.append(element('span', 'html-game-ui__album-eyebrow', 'GALERIA'), element('h3', '', 'Suas personagens'));
+    sectionHead.append(sectionTitle);
     sectionHead.append(element('span', 'html-game-ui__album-section-count', owned.length + ' de ' + entries.length));
     body.append(sectionHead);
 
