@@ -4,6 +4,7 @@
 - O desbloqueio é persistido no agregado da conta pelo Worker, sem aceitar conquistas declaradas pelo cliente.
 - Conquistas já elegíveis são reconhecidas para coleções existentes; o progresso é permanente mesmo após sacrifício da carta.
 - Incluída notificação discreta de desbloqueio e migração do save para o schema 8.
+- O Worker foi atualizado no repositório; a publicação na Cloudflare permanece manual pelo autor.
 
 ## 2.41.473 — manter a carta aberta em camada independente (01/01/2027)
 
