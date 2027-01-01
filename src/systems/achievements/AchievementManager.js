@@ -24,9 +24,10 @@ export default class AchievementManager {
     this.onUnlock = typeof onUnlock === 'function' ? onUnlock : () => {};
     this.onChange = typeof onChange === 'function' ? onChange : () => {};
     this.unsubscribe = collectionStore.subscribe(() => this.reconcile());
-    this.reconcile();
+    // Reconcilia saves antigos sem disparar gravações ou eventos antes do fim do bootstrap do jogo.
+    this.reconcile(this.collectionStore.getAll(), { notify: false });
   }
-  reconcile(collection = this.collectionStore?.getAll?.() || []) {
+  reconcile(collection = this.collectionStore?.getAll?.() || [], { notify = true } = {}) {
     const owned = new Set((Array.isArray(collection) ? collection : []).map(card => card?.waifuId));
     const unlocked = [];
     for (const achievement of CAPTURE_ACHIEVEMENTS) {
@@ -36,8 +37,10 @@ export default class AchievementManager {
       }
     }
     if (!unlocked.length) return false;
-    for (const achievement of unlocked) this.onUnlock(achievement);
-    this.onChange(this.toSaveData());
+    if (notify) {
+      for (const achievement of unlocked) this.onUnlock(achievement);
+      this.onChange(this.toSaveData());
+    }
     return true;
   }
   has(id) { return this.earnedIds.has(id); }
