@@ -1,3 +1,8 @@
+## 2.41.478 — preservar a proporção original das artes do Álbum (01/01/2027)
+
+- Removida a proporção fixa 9:16 das miniaturas e da visualização ampliada do Álbum. Cada arte usa suas dimensões intrínsecas, sem esticar, cortar ou assumir a proporção das cartas do jogo.
+- Restaurado o CSS compartilhado de cartas ao estado anterior à alteração fora do escopo.
+
 ## 2.41.477 — corrigir proporção das cartas de waifu (01/01/2027)
 
 - A grade da coleção de waifus mantém cada carta em 2:3, sem esticar a arte. Os estilos e assets exclusivos do Álbum permanecem independentes.
