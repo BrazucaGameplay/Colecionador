@@ -55,6 +55,8 @@ O botão de fechar do anúncio fica sobre o canto superior direito da imagem, co
 
 ## Sistemas de jogo
 
+O sistema de Conquistas apresenta dez objetivos permanentes, um para cada waifu do Álbum. A primeira aquisição de cada espécie desbloqueia sua conquista; duplicatas não contam novamente e o desbloqueio permanece mesmo se a carta for sacrificada. O Worker deriva as conquistas a partir da coleção protegida da conta, preservando os registros históricos; o painel é acessado pelo botão CONQUISTAS no Menu e mostra estado e progresso geral. O save usa schema 8.
+
 As recompensas fixas de Gold são centralizadas em `src/data/economy/gold-rewards.js`: monstros concedem 5 vezes os valores anteriores e Bosses concedem 6 vezes os valores anteriores, incluindo Tharion (`northern-gothic-war-chieftain`). A habilidade ativa Regeneração Orca custa 5 de energia.
 
 A energia máxima base do jogador é 30. Cada ponto de Vitalidade e cada ponto de Poder Interno acrescenta +1 à Energia máxima. Cada 10 pontos de Poder Interno acrescentam +1 ponto de recuperação de energia por segundo. Agilidade não altera a Energia máxima; seus demais efeitos permanecem conforme `PlayerAttributeConfig.js`.

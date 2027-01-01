@@ -18,6 +18,7 @@ import WaifuEquipmentManager from '../systems/waifus/WaifuEquipmentManager.js';
 import WaifuHouseManager from '../systems/waifus/WaifuHouseManager.js';
 import WaifuIntimacyManager from '../systems/waifus/WaifuIntimacyManager.js';
 import WaifuCollectionStore from '../systems/waifus/WaifuCollectionStore.js';
+import AchievementManager from '../systems/achievements/AchievementManager.js';
 import WaifuGiftManager from '../systems/waifus/WaifuGiftManager.js';
 import ItemInventoryManager from '../systems/items/ItemInventoryManager.js';
 import ConsumableEffectManager from '../systems/items/ConsumableEffectManager.js';
@@ -207,6 +208,12 @@ export default class Game extends Phaser.Scene {
     // Logical player state remains independent of its visual renderer.
     this._initializationStage = 'criação do estado do jogador';
     this.player = new Player({ x: playerSpawn.x, y: playerSpawn.y, speed: 440, saveData: this.savedProgress.player });
+    this.achievementManager = new AchievementManager({
+      collectionStore: this.waifuCollectionStore,
+      earnedIds: this.savedProgress.achievements,
+      onUnlock: achievement => this.events.emit("achievement:unlocked", achievement),
+      onChange: () => this.persistProgress()
+    });
     this._initializationStage = 'inicialização dos efeitos consumíveis';
     this.consumableEffects = new ConsumableEffectManager({ player: this.player, activeEffects: this.savedProgress.activeConsumableEffects, onChange: () => this.persistProgress() });
     this._initializationStage = 'criação do renderer do personagem';
@@ -817,7 +824,8 @@ export default class Game extends Phaser.Scene {
       waifuHouseSlots: this.waifuHouse?.toSaveData?.() || Array(12).fill(null),
       guaranteedCardQualityUntil: this.guaranteedCardQualityUntil,
       skinCards: Array.isArray(state.skinCards) ? [...state.skinCards] : [DEFAULT_CHARACTER_SKIN],
-      selectedSkinId: state.selectedSkinId || DEFAULT_CHARACTER_SKIN
+      selectedSkinId: state.selectedSkinId || DEFAULT_CHARACTER_SKIN,
+      achievements: Array.isArray(state.achievements) ? [...state.achievements] : []
     });
     if (this.waifuEquipment) {
       this.waifuEquipment.collection = this.waifuCollection;
@@ -879,6 +887,7 @@ export default class Game extends Phaser.Scene {
       selectedSkinId: this.skinManager?.getSelectedSkin() || DEFAULT_CHARACTER_SKIN,
       currentIslandId: this.activeIslandId || 'island-01', islandPositions,
       islandCoordinateVersions: this.islandCoordinateVersions || {},
+      achievements: this.achievementManager?.toSaveData() || this.saveManager.data?.achievements || [],
       ...overrides
     });
     if (!saved) return false;
@@ -1044,6 +1053,7 @@ export default class Game extends Phaser.Scene {
     this.waifuHouse?.destroy(); this.waifuHouse = null;
     this.waifuGifts?.destroy(); this.waifuGifts = null;
     this.waifuIntimacy?.destroy(); this.waifuIntimacy = null;
+    this.achievementManager?.destroy(); this.achievementManager = null;
     this.waifuCollectionStore?.destroy(); this.waifuCollectionStore = null;
     this.consumableEffects?.destroy(); this.consumableEffects = null;
     this.itemInventory?.destroy(); this.itemInventory = null;

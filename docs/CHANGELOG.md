@@ -1,3 +1,10 @@
+## 2.41.474 — adicionar sistema de conquistas (01/01/2027)
+
+- Adicionado o painel Conquistas ao menu, com dez objetivos de captura vinculados ao catálogo oficial de waifus.
+- O desbloqueio é persistido no agregado da conta pelo Worker, sem aceitar conquistas declaradas pelo cliente.
+- Conquistas já elegíveis são reconhecidas para coleções existentes; o progresso é permanente mesmo após sacrifício da carta.
+- Incluída notificação discreta de desbloqueio e migração do save para o schema 8.
+
 ## 2.41.473 — manter a carta aberta em camada independente (01/01/2027)
 
 - A visualização ampliada usa um `dialog` nativo no top layer do navegador, fora dos contêineres que recortam o painel.

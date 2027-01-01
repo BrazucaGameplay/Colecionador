@@ -19,6 +19,8 @@ export default class HtmlGameUI {
   } = {}) {
     this.scene = scene;
     this.gameScene = scene.scene.get('Game');
+    this.handleAchievementUnlocked = achievement => this.showAchievementToast(achievement);
+    this.gameScene?.events?.on('achievement:unlocked', this.handleAchievementUnlocked);
     this.openMenu = openMenu;
     this.openProfile = openProfile;
     this.onPanelVisibilityChange = onPanelVisibilityChange;
@@ -341,6 +343,21 @@ export default class HtmlGameUI {
 
   getSelectedSkin() {
     return this.gameScene?.skinManager?.getSelectedDefinition?.() || CHARACTER_SKINS[DEFAULT_CHARACTER_SKIN];
+  }
+
+  showAchievementToast(achievement) {
+    if (!this.root || !achievement) return;
+    if (this.achievementToastTimer) clearTimeout(this.achievementToastTimer);
+    this.achievementToast?.remove();
+    const toast = element('div', 'html-game-ui__achievement-toast');
+    toast.append(element('strong', '', 'CONQUISTA DESBLOQUEADA'), element('span', '', achievement.name || 'Nova conquista'));
+    this.root.append(toast);
+    this.achievementToast = toast;
+    this.achievementToastTimer = setTimeout(() => {
+      toast.remove();
+      if (this.achievementToast === toast) this.achievementToast = null;
+      this.achievementToastTimer = null;
+    }, 3200);
   }
 
   refresh() {
@@ -824,6 +841,9 @@ export default class HtmlGameUI {
     globalThis.removeEventListener('colecionador:cloud-account', this.handleCloudAccountChange);
     globalThis.removeEventListener('colecionador:mailbox-updated', this.handleMailboxUpdated);
     this.gameScene?.events?.off('player-level-up', this.handlePlayerLevelUp);
+    this.gameScene?.events?.off('achievement:unlocked', this.handleAchievementUnlocked);
+    if (this.achievementToastTimer) clearTimeout(this.achievementToastTimer);
+    this.achievementToast?.remove();
     document.removeEventListener('visibilitychange', this.handlePackageOfferRefresh);
     if (this.hudDragState?.timer) clearTimeout(this.hudDragState.timer);
     document.removeEventListener('pointermove', this.handleHudPointerMove);
@@ -834,6 +854,7 @@ export default class HtmlGameUI {
     this.closePanel();
     this.portraitButton?.remove();
     this.albumButton?.remove();
+    this.achievementToast?.remove();
     this.packageOffer?.remove();
     this.packageDetails?.remove();
     this.packageDetails = null;

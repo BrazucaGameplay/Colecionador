@@ -1,7 +1,7 @@
 import { convertLegacyExperience, convertPlayerExperienceForGrowthChange } from '../progression/ExperienceCurve.js';
 import { DEFAULT_CHARACTER_SKIN } from '../../data/characters/CharacterSkinCatalog.js';
 
-export const CURRENT_SAVE_SCHEMA_VERSION = 7;
+export const CURRENT_SAVE_SCHEMA_VERSION = 8;
 
 const migrations = {
   0(data) {
@@ -56,6 +56,11 @@ const migrations = {
     delete data.activeWaifuSkinIds;
     data.selectedSkinId = hadActiveSkin ? 'skin_2' : (data.selectedSkinId || DEFAULT_CHARACTER_SKIN);
     data.schemaVersion = 7;
+    return { data, changed: true };
+  },
+  7(data) {
+    if (!Array.isArray(data.achievements)) data.achievements = [];
+    data.schemaVersion = 8;
     return { data, changed: true };
   }
 };

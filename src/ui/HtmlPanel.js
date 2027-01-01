@@ -23,6 +23,7 @@ import SupportPanel from './panels/SupportPanel.js';
 import MailboxPanel from './panels/MailboxPanel.js';
 import QuestDialoguePanel from './panels/QuestDialoguePanel.js';
 import AlbumPanel from './panels/AlbumPanel.js';
+import AchievementsPanel from './panels/AchievementsPanel.js';
 
 const WAIFU_CARD_ASSETS = Object.freeze(Object.fromEntries(WAIFU_CATALOG.map(card => [card.id, card.cardAsset])));
 function formatCompactExperience(value) {
@@ -93,6 +94,7 @@ export default class HtmlPanel {
     else if (key === 'support') this.supportPanel = new SupportPanel(this.content);
     else if (key === 'mailbox') this.mailboxPanel = new MailboxPanel(this.content, this.game);
     else if (key === 'album') this.albumPanel = new AlbumPanel(this.game, this.content);
+    else if (key === 'achievements') this.achievementsPanel = new AchievementsPanel(this.game, this.content);
     else if (key === 'legal') this.buildLegalInformation();
     else if (key === 'ranking') this.buildRanking();
     else if (key === 'hud-settings') this.buildHudSettings();
@@ -130,6 +132,7 @@ export default class HtmlPanel {
     grid.append(option('RANKING', '♛', () => this.owner.openPanel('ranking')));
     grid.append(option('CORREIO', '✉', () => this.owner.openPanel('mailbox')));
     grid.append(option('ÁLBUM', '▧', () => this.owner.openPanel('album')));
+    grid.append(option('CONQUISTAS', '✦', () => this.owner.openPanel('achievements')));
 
     grid.append(option('ÁUDIO', '♫', () => this.owner.openPanel('audio-settings')));
     const target = this.owner.scene.scene.get('Game')?.performanceMonitor;
@@ -1770,6 +1773,10 @@ export default class HtmlPanel {
       this.albumPanel?.refresh();
       return;
     }
+    if (this.key === 'achievements') {
+      this.achievementsPanel?.refresh();
+      return;
+    }
     if (this.key === 'inventory') {
       this.inventoryPanel?.refresh();
       return;
@@ -1802,6 +1809,7 @@ export default class HtmlPanel {
 
   destroy() {
     this.albumPanel?.destroy(); this.albumPanel = null;
+    this.achievementsPanel?.destroy(); this.achievementsPanel = null;
     this.mailboxPanel?.destroy(); this.mailboxPanel = null;
     this.supportPanel?.destroy();
     this.supportPanel = null;

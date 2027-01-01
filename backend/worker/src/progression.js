@@ -10,12 +10,14 @@ import { rollBossDrops } from "../../../src/systems/bosses/BossDropResolver.js";
 import { rollHecathriaQuality } from "../../../src/systems/progression/HecathriaQualityRoll.js";
 import { getPlayerExperienceMultiplier } from "../../../src/systems/progression/ExperienceCurve.js";
 import { QUEST_JOURNEY } from "../../../src/data/quests/catalog.js";
+import { ALBUM_WAIFU_CATALOG } from "../../../src/data/album/waifu-album-catalog.js";
 
 const AUTHORITY_VERSION = 1;
 const DEFAULT_PROTECTED_STATE = Object.freeze({
   inventoryGold: 1000,
   inventoryItems: {},
   waifus: [],
+  achievements: [],
   waifuIntimacy: {},
   waifuHouseSlots: Array(12).fill(null),
   skinCards: [DEFAULT_CHARACTER_SKIN],
@@ -89,6 +91,13 @@ function consumeItem(state, itemId, quantity = 1) {
   else state.inventoryItems[itemId] = current - quantity;
   return getItemDefinition(itemId);
 }
+function syncCaptureAchievements(state) {
+  const known = new Set(ALBUM_WAIFU_CATALOG.map(entry => `capture-${entry.waifuId}`));
+  const earned = new Set(Array.isArray(state.achievements) ? state.achievements.filter(id => known.has(id)) : []);
+  const owned = new Set((Array.isArray(state.waifus) ? state.waifus : []).map(card => card?.waifuId));
+  for (const entry of ALBUM_WAIFU_CATALOG) if (owned.has(entry.waifuId)) earned.add(`capture-${entry.waifuId}`);
+  state.achievements = [...earned];
+}
 function addCard(state, card, now) {
   const result = { ...card };
   if (state.guaranteedCardQualityUntil > now) {
@@ -96,6 +105,7 @@ function addCard(state, card, now) {
     state.guaranteedCardQualityUntil = 0;
   }
   state.waifus.push(result);
+  syncCaptureAchievements(state);
   state.waifuIntimacy[result.instanceId] = { ...result.intimacy };
   addQuestProgress(state,"waifuCards");
   return result;
@@ -163,6 +173,7 @@ export function initializeProtectedState(source = {}) {
     state.selectedSkinId = legacySkinUnlocked ? "skin_2" : DEFAULT_CHARACTER_SKIN;
   }
   delete state.activeWaifuSkinIds;
+  syncCaptureAchievements(state);
   journey(state);
   return state;
 }
@@ -171,7 +182,7 @@ export function mergeClientState(current, incoming, now = Date.now()) {
   for (const key of CLIENT_FIELDS) {
     if (Object.prototype.hasOwnProperty.call(incoming, key)) next[key] = incoming[key];
   }
-  next.schemaVersion = 7;
+  next.schemaVersion = 8;
   next.at = now;
 
   const owned = new Map((Array.isArray(next.waifus) ? next.waifus : []).map(card => [card.instanceId, card]));

@@ -17,6 +17,7 @@ const definitions = {
   },
   mailbox: { label: 'Caixa de correio', className: 'html-game-ui__panel--menu html-game-ui__panel--mailbox', closeable: true },
   album: { label: 'Álbum', className: 'html-game-ui__panel--fullscreen html-game-ui__panel--album', closeable: true },
+  achievements: { label: 'Conquistas', className: 'html-game-ui__panel--menu html-game-ui__panel--achievements', closeable: true },
   legal: {
     label: 'Informações legais',
     className: 'html-game-ui__panel--menu html-game-ui__panel--legal',
