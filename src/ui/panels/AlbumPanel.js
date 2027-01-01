@@ -61,7 +61,12 @@ export default class AlbumPanel {
     this.root.replaceChildren();
 
     const header = element('header', 'html-game-ui__album-header');
-    header.append(element('h2', 'html-game-ui__album-title', 'Álbum'));
+    const heading = element('div', 'html-game-ui__album-heading');
+    heading.append(
+      element('h2', 'html-game-ui__album-title', 'Álbum'),
+      element('p', 'html-game-ui__album-description', 'Figurinhas desbloqueadas pelas conquistas')
+    );
+    header.append(heading);
     this.root.append(header);
 
     const body = element('div', 'html-game-ui__album-body');

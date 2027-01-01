@@ -1,3 +1,7 @@
+## 2.41.479 — identificar as figurinhas desbloqueadas por conquistas (01/01/2027)
+
+- Adicionada a descrição “Figurinhas desbloqueadas pelas conquistas” abaixo do título do Álbum.
+
 ## 2.41.478 — preservar a proporção original das artes do Álbum (01/01/2027)
 
 - Removida a proporção fixa 9:16 das miniaturas e da visualização ampliada do Álbum. Cada arte usa suas dimensões intrínsecas, sem esticar, cortar ou assumir a proporção das cartas do jogo.
