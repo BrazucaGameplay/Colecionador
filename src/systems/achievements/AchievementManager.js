@@ -15,6 +15,22 @@ export const CAPTURE_ACHIEVEMENTS = Object.freeze(ALBUM_WAIFU_CATALOG.map(entry 
   });
 }));
 
+export const AFFECTION_ACHIEVEMENTS = Object.freeze(ALBUM_WAIFU_CATALOG
+  .filter(entry => entry.affectionImageAsset)
+  .map(entry => {
+    const waifu = WAIFU_BY_ID.get(entry.waifuId);
+    return Object.freeze({
+      id: 'affection-' + entry.waifuId,
+      waifuId: entry.waifuId,
+      name: 'Laço de afeto: ' + waifu.name,
+      description: 'Atingir nível 5 de intimidade com ' + waifu.name + '.',
+      image: entry.affectionImageAsset
+    });
+  }));
+
+export const ALL_ACHIEVEMENTS = Object.freeze([...CAPTURE_ACHIEVEMENTS, ...AFFECTION_ACHIEVEMENTS]);
+
+
 /** Mantém conquistas permanentes a partir da coleção autoritativa da conta. */
 export default class AchievementManager {
   constructor({ collectionStore, earnedIds = [], onUnlock = () => {}, onChange = () => {} } = {}) {
@@ -36,6 +52,14 @@ export default class AchievementManager {
         unlocked.push(achievement);
       }
     }
+    for (const achievement of AFFECTION_ACHIEVEMENTS) {
+      const reachedLevelFive = (Array.isArray(collection) ? collection : [])
+        .some(card => card?.waifuId === achievement.waifuId && Number(card?.intimacy?.level) >= 5);
+      if (reachedLevelFive && !this.earnedIds.has(achievement.id)) {
+        this.earnedIds.add(achievement.id);
+        unlocked.push(achievement);
+      }
+    }
     if (!unlocked.length) return false;
     if (notify) {
       for (const achievement of unlocked) this.onUnlock(achievement);
@@ -44,8 +68,8 @@ export default class AchievementManager {
     return true;
   }
   has(id) { return this.earnedIds.has(id); }
-  toSaveData() { return CAPTURE_ACHIEVEMENTS.filter(item => this.earnedIds.has(item.id)).map(item => item.id); }
-  getAll() { return CAPTURE_ACHIEVEMENTS.map(item => ({ ...item, unlocked: this.has(item.id) })); }
+  toSaveData() { return ALL_ACHIEVEMENTS.filter(item => this.earnedIds.has(item.id)).map(item => item.id); }
+  getAll() { return ALL_ACHIEVEMENTS.map(item => ({ ...item, unlocked: this.has(item.id) })); }
   destroy() {
     this.unsubscribe?.();
     this.unsubscribe = null;

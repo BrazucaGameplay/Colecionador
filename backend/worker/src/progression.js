@@ -93,10 +93,19 @@ function consumeItem(state, itemId, quantity = 1) {
   return getItemDefinition(itemId);
 }
 function syncCaptureAchievements(state) {
-  const known = new Set(ALBUM_WAIFU_CATALOG.map(entry => `capture-${entry.waifuId}`));
+  const known = new Set(ALBUM_WAIFU_CATALOG.flatMap(entry => [
+    `capture-${entry.waifuId}`,
+    ...(entry.affectionImageAsset ? [`affection-${entry.waifuId}`] : [])
+  ]));
   const earned = new Set(Array.isArray(state.achievements) ? state.achievements.filter(id => known.has(id)) : []);
-  const owned = new Set((Array.isArray(state.waifus) ? state.waifus : []).map(card => card?.waifuId));
-  for (const entry of ALBUM_WAIFU_CATALOG) if (owned.has(entry.waifuId)) earned.add(`capture-${entry.waifuId}`);
+  const cards = Array.isArray(state.waifus) ? state.waifus : [];
+  const owned = new Set(cards.map(card => card?.waifuId));
+  for (const entry of ALBUM_WAIFU_CATALOG) {
+    if (owned.has(entry.waifuId)) earned.add(`capture-${entry.waifuId}`);
+    if (entry.affectionImageAsset && cards.some(card =>
+      card?.waifuId === entry.waifuId && Number(card?.intimacy?.level) >= 5
+    )) earned.add(`affection-${entry.waifuId}`);
+  }
   state.achievements = [...earned];
 }
 function addCard(state, card, now) {
@@ -313,6 +322,7 @@ export async function executeProgressionCommand(env, uid, envelope, currentAccou
     if (!Number.isSafeInteger(experience)) fail("INVALID_GIFT_QUANTITY", "Quantidade de experiência excede o limite permitido.");
     consumeItem(state, payload.itemId, quantity);
     const progress = updateIntimacy(state, payload.instanceId, experience);
+    syncCaptureAchievements(state);
     addQuestProgress(state,"gifts");
     result = { changed: true, instanceId: payload.instanceId, itemId: payload.itemId, quantity, experience, progress };
   } else if (type === "waifu.sacrifice") {

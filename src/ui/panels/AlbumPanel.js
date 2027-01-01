@@ -5,7 +5,8 @@ import { createElement as element } from '../dom.js';
 const BASE = import.meta.env?.BASE_URL ?? '/';
 const WAIFU_BY_ID = new Map(WAIFU_CATALOG.map(waifu => [waifu.id, waifu]));
 const CHAPTERS = Object.freeze([
-  Object.freeze({ id: 'chapter-1', title: 'Cap 1: Primeiro encontro', waifuIds: ALBUM_WAIFU_CATALOG.map(art => art.waifuId) })
+  Object.freeze({ id: 'chapter-1', title: 'Cap 1: Primeiro encontro', kind: 'capture' }),
+  Object.freeze({ id: 'chapter-2', title: 'Laços de Afeto', kind: 'affection' })
 ]);
 
 function button(label, className, onClick) {
@@ -25,20 +26,25 @@ export default class AlbumPanel {
     this.build();
   }
 
-  isUnlocked(waifuId) {
-    return this.game?.achievementManager?.has?.('capture-' + waifuId) === true;
+  isUnlocked(achievementId) {
+    return this.game?.achievementManager?.has?.(achievementId) === true;
+  }
+
+  getAlbumEntries(chapter) {
+    return ALBUM_WAIFU_CATALOG.map(art => {
+      const definition = WAIFU_BY_ID.get(art.waifuId);
+      const albumAsset = chapter.kind === 'affection' ? art.affectionImageAsset : art.imageAsset;
+      if (!definition || !albumAsset) return null;
+      const achievementId = (chapter.kind === 'affection' ? 'affection-' : 'capture-') + art.waifuId;
+      return { ...definition, waifuId: art.waifuId, albumAsset, achievementId, unlocked: this.isUnlocked(achievementId) };
+    }).filter(Boolean);
   }
 
   getUnlockSignature() {
-    return ALBUM_WAIFU_CATALOG.filter(art => this.isUnlocked(art.waifuId)).map(art => art.waifuId).join('|');
-  }
-
-  getAlbumEntries() {
-    return ALBUM_WAIFU_CATALOG.map(art => {
-      const definition = WAIFU_BY_ID.get(art.waifuId);
-      if (!definition) return null;
-      return { ...definition, waifuId: art.waifuId, albumAsset: art.imageAsset, unlocked: this.isUnlocked(art.waifuId) };
-    }).filter(Boolean);
+    return CHAPTERS.flatMap(chapter => this.getAlbumEntries(chapter))
+      .filter(entry => entry.unlocked)
+      .map(entry => entry.achievementId)
+      .join('|');
   }
 
   build() {
@@ -49,7 +55,6 @@ export default class AlbumPanel {
 
   render() {
     if (!this.root) return;
-    const entries = this.getAlbumEntries();
     this.lastUnlockSignature = this.getUnlockSignature();
     this.root.replaceChildren();
 
@@ -65,15 +70,15 @@ export default class AlbumPanel {
     const body = element('div', 'html-game-ui__album-body');
     if (!this.activeChapterId) {
       const chapters = element('div', 'html-game-ui__album-chapters');
-      for (const chapter of CHAPTERS) {
-        const chapterEntries = entries.filter(entry => chapter.waifuIds.includes(entry.waifuId));
+      for (const [index, chapter] of CHAPTERS.entries()) {
+        const chapterEntries = this.getAlbumEntries(chapter);
         const discovered = chapterEntries.filter(entry => entry.unlocked).length;
         const tile = button('', 'html-game-ui__album-chapter', () => {
           this.activeChapterId = chapter.id;
           this.render();
         });
         tile.append(
-          element('span', 'html-game-ui__album-chapter-index', 'CAPÍTULO 01'),
+          element('span', 'html-game-ui__album-chapter-index', 'CAPÍTULO ' + String(index + 1).padStart(2, '0')),
           element('strong', 'html-game-ui__album-chapter-title', chapter.title),
           element('span', 'html-game-ui__album-chapter-progress', `${discovered} / ${chapterEntries.length} descobertas`),
           element('span', 'html-game-ui__album-chapter-enter', 'ABRIR CAPÍTULO  →')
@@ -99,7 +104,7 @@ export default class AlbumPanel {
       body.append(chapterBar);
 
       const grid = element('div', 'html-game-ui__album-grid');
-      for (const entry of entries.filter(item => chapter.waifuIds.includes(item.waifuId))) {
+      for (const entry of this.getAlbumEntries(chapter)) {
         const card = button('', 'html-game-ui__album-card' + (entry.unlocked ? '' : ' is-locked'), event => {
           event.stopPropagation();
           if (entry.unlocked) this.openEntry(entry);

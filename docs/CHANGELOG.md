@@ -1,3 +1,9 @@
+## 2.41.481 — adicionar o capítulo Laços de Afeto (01/01/2027)
+
+- Adicionado o capítulo separado “Laços de Afeto”, com as dez artes de intimidade do pack enviado.
+- Cada figurinha é liberada ao atingir nível 5 de intimidade com a waifu correspondente; o desbloqueio é permanente e sincronizado pelo Worker.
+- O capítulo Primeiro encontro e seus desbloqueios permanecem independentes.
+
 ## 2.41.480 — vincular figurinhas do Álbum às conquistas (01/01/2027)
 
 - O Álbum consulta o AchievementManager como fonte única de desbloqueio. Todas as dez figurinhas são exibidas; as bloqueadas ficam em escala de cinza e não abrem, enquanto as conquistadas aparecem coloridas e podem ser ampliadas.
