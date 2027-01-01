@@ -447,3 +447,65 @@
   touch-action: pan-y !important;
   overscroll-behavior: auto;
 }
+
+/* Galeria compacta: três miniaturas por linha em telas estreitas. */
+.html-game-ui__album-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+.html-game-ui__album-card {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 1px solid rgba(198, 147, 89, .66);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #170f20;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.html-game-ui__album-card-art {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+}
+.html-game-ui__album-lightbox {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  background: rgba(4, 3, 9, .96);
+  touch-action: pan-y;
+}
+.html-game-ui__album-lightbox-image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border: 1px solid rgba(218, 174, 111, .55);
+  border-radius: 5px;
+  box-shadow: 0 12px 42px rgba(0,0,0,.65);
+}
+.html-game-ui__album-lightbox-close {
+  position: absolute;
+  z-index: 1;
+  top: max(14px, env(safe-area-inset-top));
+  right: max(14px, env(safe-area-inset-right));
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(235, 188, 111, .85);
+  border-radius: 50%;
+  background: #29162a;
+  color: #f4d39a;
+  font: 30px/1 Georgia, serif;
+  touch-action: manipulation;
+}
+@media (min-width: 700px) {
+  .html-game-ui__album-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+}

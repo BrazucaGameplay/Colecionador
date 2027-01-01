@@ -21,6 +21,7 @@ export default class AlbumPanel {
     this.game = game;
     this.content = content;
     this.activeChapterId = null;
+    this.selectedEntry = null;
     this.build();
   }
 
@@ -92,7 +93,8 @@ export default class AlbumPanel {
 
       const grid = element('div', 'html-game-ui__album-grid');
       for (const entry of entries.filter(item => chapter.waifuIds.includes(item.waifuId) && item.owned)) {
-        const card = element('div', 'html-game-ui__album-card');
+        const card = button('', 'html-game-ui__album-card', () => this.openEntry(entry));
+        card.setAttribute('aria-label', `Ampliar imagem de ${entry.name}`);
         const art = element('span', 'html-game-ui__album-card-art');
         const image = element('img');
         image.src = BASE + entry.albumAsset;
@@ -109,11 +111,36 @@ export default class AlbumPanel {
     this.root.append(body);
   }
 
+  openEntry(entry) {
+    this.selectedEntry = entry;
+    const overlay = element('div', 'html-game-ui__album-lightbox');
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', entry.name);
+    const close = button('×', 'html-game-ui__album-lightbox-close', () => this.closeEntry());
+    close.setAttribute('aria-label', 'Fechar imagem');
+    const image = element('img', 'html-game-ui__album-lightbox-image');
+    image.src = BASE + entry.albumAsset;
+    image.alt = entry.name;
+    image.draggable = false;
+    overlay.addEventListener('click', event => {
+      if (event.target === overlay) this.closeEntry();
+    });
+    overlay.append(close, image);
+    this.root.append(overlay);
+  }
+
+  closeEntry() {
+    this.root?.querySelector('.html-game-ui__album-lightbox')?.remove();
+    this.selectedEntry = null;
+  }
+
   refresh() {
     if (this.root) this.render();
   }
 
   destroy() {
+    this.closeEntry();
     this.root?.remove();
     this.root = null;
     this.game = null;

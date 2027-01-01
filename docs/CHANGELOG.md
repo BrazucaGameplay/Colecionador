@@ -1,3 +1,8 @@
+## 2.41.470 — miniaturas compactas e visualização ampliada (01/01/2027)
+
+- Reduzido o tamanho das artes na grade do Álbum para três colunas em telas estreitas e quatro em telas maiores.
+- Ao tocar numa carta, a arte abre em visualização ampliada sobre o painel; toque fora ou no X fecha a visualização.
+
 ## 2.41.469 — mover a rolagem para o contêiner principal do Álbum (01/01/2027)
 
 - Removida a rolagem aninhada da área interna.
