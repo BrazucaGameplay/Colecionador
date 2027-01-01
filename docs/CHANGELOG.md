@@ -1,3 +1,9 @@
+## 2.41.465 — aplicar a nova estrutura visual do Álbum (01/01/2027)
+
+- Removida do código a navegação antiga por Coleção, Descobertas e Registros, junto com destaque, descrições, contadores e detalhes.
+- O painel agora renderiza somente o título, os filtros de raridade e a grade de imagens sem legendas.
+- A rolagem vertical fica no corpo do Álbum, com altura limitada ao espaço disponível e gesto de toque nativo.
+
 ## 2.41.464 — simplificar o Álbum e corrigir a rolagem (01/01/2027)
 
 - Removidos textos introdutórios, destaques, contadores e legendas das artes; o painel passa a exibir somente o título, categorias de raridade e imagens.
