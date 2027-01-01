@@ -22,7 +22,7 @@ import WardrobePanel from './panels/WardrobePanel.js';
 import SupportPanel from './panels/SupportPanel.js';
 import MailboxPanel from './panels/MailboxPanel.js';
 import QuestDialoguePanel from './panels/QuestDialoguePanel.js';
-import GalleryPanel from './panels/GalleryPanel.js';
+import AlbumPanel from './panels/AlbumPanel.js';
 
 const WAIFU_CARD_ASSETS = Object.freeze(Object.fromEntries(WAIFU_CATALOG.map(card => [card.id, card.cardAsset])));
 function formatCompactExperience(value) {
@@ -92,7 +92,7 @@ export default class HtmlPanel {
     else if (key === 'menu') this.buildMenu();
     else if (key === 'support') this.supportPanel = new SupportPanel(this.content);
     else if (key === 'mailbox') this.mailboxPanel = new MailboxPanel(this.content, this.game);
-    else if (key === 'gallery') this.galleryPanel = new GalleryPanel(this.game, this.content);
+    else if (key === 'album') this.albumPanel = new AlbumPanel(this.game, this.content);
     else if (key === 'legal') this.buildLegalInformation();
     else if (key === 'ranking') this.buildRanking();
     else if (key === 'hud-settings') this.buildHudSettings();
@@ -129,7 +129,7 @@ export default class HtmlPanel {
     grid.append(option('VESTIÁRIO', '♜', () => this.owner.openPanel('wardrobe')));
     grid.append(option('RANKING', '♛', () => this.owner.openPanel('ranking')));
     grid.append(option('CORREIO', '✉', () => this.owner.openPanel('mailbox')));
-    grid.append(option('GALERIA', '▧', () => this.owner.openPanel('gallery')));
+    grid.append(option('ÁLBUM', '▧', () => this.owner.openPanel('album')));
 
     grid.append(option('ÁUDIO', '♫', () => this.owner.openPanel('audio-settings')));
     const target = this.owner.scene.scene.get('Game')?.performanceMonitor;
@@ -1801,7 +1801,7 @@ export default class HtmlPanel {
   }
 
   destroy() {
-    this.galleryPanel?.destroy(); this.galleryPanel = null;
+    this.albumPanel?.destroy(); this.albumPanel = null;
     this.mailboxPanel?.destroy(); this.mailboxPanel = null;
     this.supportPanel?.destroy();
     this.supportPanel = null;

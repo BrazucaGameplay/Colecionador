@@ -80,6 +80,13 @@ export default class HtmlGameUI {
     this.mailboxButton.addEventListener('click', event => { event.preventDefault(); event.stopPropagation(); this.openPanel('mailbox'); });
     this.root.append(this.mailboxButton);
 
+    this.albumButton = element('button', 'html-game-ui__album-button', '▧ ÁLBUM');
+    this.albumButton.type = 'button';
+    this.albumButton.setAttribute('aria-label', 'Abrir álbum de waifus');
+    this.albumButton.addEventListener('pointerdown', event => event.stopPropagation());
+    this.albumButton.addEventListener('click', event => { event.preventDefault(); event.stopPropagation(); this.openPanel('album'); });
+    this.root.append(this.albumButton);
+
     this.packageOffer = element('div', 'html-game-ui__package-offer');
     this.packageOffer.hidden = true;
     this.packageOfferAction = element('button', 'html-game-ui__package-offer-action');
@@ -754,7 +761,7 @@ export default class HtmlGameUI {
       ...this.skillButtons.flatMap(entry => [entry.container, entry.button, entry.autoToggle]),
       ...this.potionSlots.flatMap(entry => [entry.container, entry.button, entry.autoToggle])
     ];
-    if (inside(this.portraitButton) || combatTargets.some(inside)) return true;
+    if (inside(this.portraitButton) || inside(this.albumButton) || combatTargets.some(inside)) return true;
     if (!point && this.portraitButton && !this.portraitButton.hidden) {
       const centerX = 8 + 34;
       if (Math.abs(x - centerX) <= 36 && y >= 8 && y <= 100) return true;
@@ -826,6 +833,7 @@ export default class HtmlGameUI {
     this.combatControls?.removeEventListener('click', this.handleHudClickCapture, true);
     this.closePanel();
     this.portraitButton?.remove();
+    this.albumButton?.remove();
     this.packageOffer?.remove();
     this.packageDetails?.remove();
     this.packageDetails = null;
@@ -835,6 +843,7 @@ export default class HtmlGameUI {
     this.root?.remove();
     this.root = null;
     this.portraitButton = null;
+    this.albumButton = null;
     this.portraitImage = null;
     this.combatControls = null;
     this.skillButtons = null;

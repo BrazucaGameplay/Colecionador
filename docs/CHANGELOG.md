@@ -1,3 +1,9 @@
+## 2.41.458 — adicionar acesso direto ao Álbum e consolidar sua nomenclatura (01/01/2027)
+
+- Adicionado à tela principal um botão permanente para abrir o Álbum sem passar pelo Menu.
+- Renomeado o painel, módulo, registro e seletores de interface de Galeria para Álbum; o acesso pelo Menu também usa o novo nome.
+- Mantidos os filtros por waifu adquirida, as instâncias da coleção e o carregamento sob demanda das imagens.
+
 ## 2.41.455 — corrigir dependências vulneráveis do build (31/12/2026)
 
 - Atualizados rimraf, glob, minimatch, path-scurry, brace-expansion e @isaacs/nonrecursive-glob-match no lockfile para versões corrigidas.

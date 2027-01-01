@@ -4,8 +4,8 @@ import { createElement as element } from '../dom.js';
 
 const WAIFU_BY_ID = new Map(WAIFU_CATALOG.map(waifu => [waifu.id, waifu]));
 
-/** Galeria de artes das waifus já obtidas pelo jogador. */
-export default class GalleryPanel {
+/** Álbum de artes das waifus já obtidas pelo jogador. */
+export default class AlbumPanel {
   constructor(game, content) {
     this.game = game;
     this.content = content;
@@ -55,15 +55,15 @@ export default class GalleryPanel {
   }
 
   build() {
-    this.root = element('div', 'html-game-ui__gallery');
-    this.heading = element('h2', 'html-game-ui__gallery-title', 'GALERIA');
-    this.tabs = element('nav', 'html-game-ui__gallery-tabs');
+    this.root = element('div', 'html-game-ui__album');
+    this.heading = element('h2', 'html-game-ui__album-title', 'ÁLBUM');
+    this.tabs = element('nav', 'html-game-ui__album-tabs');
     this.tabs.setAttribute('aria-label', 'Categorias da galeria');
-    this.galleryHost = element('div', 'html-game-ui__gallery-content');
-    this.root.append(this.heading, this.tabs, this.galleryHost);
+    this.albumHost = element('div', 'html-game-ui__album-content');
+    this.root.append(this.heading, this.tabs, this.albumHost);
     this.content.append(this.root);
     this.renderTabs();
-    this.gallery = new CardGallery(this.galleryHost, {
+    this.album = new CardGallery(this.albumHost, {
       entries: this.getEntries(),
       category: 'waifus',
       layout: { minColumnWidth: 76, maxColumns: 3, gap: 10 },
@@ -87,7 +87,7 @@ export default class GalleryPanel {
       if (definition) categories.push({ id, name: definition.name });
     }
     for (const category of categories) {
-      const tab = element('button', 'html-game-ui__gallery-tab', category.name);
+      const tab = element('button', 'html-game-ui__album-tab', category.name);
       tab.type = 'button';
       tab.dataset.categoryId = category.id;
       tab.setAttribute('aria-pressed', String(this.activeWaifuId === category.id));
@@ -97,21 +97,21 @@ export default class GalleryPanel {
         for (const node of this.tabs.children) {
           node.setAttribute('aria-pressed', String(node.dataset.categoryId === category.id));
         }
-        this.gallery?.setEntries(this.getEntries());
+        this.album?.setEntries(this.getEntries());
       });
       this.tabs.append(tab);
     }
   }
 
   refresh() {
-    if (!this.gallery) return;
+    if (!this.album) return;
     this.renderTabs();
-    this.gallery.setEntries(this.getEntries());
+    this.album.setEntries(this.getEntries());
   }
 
   destroy() {
-    this.gallery?.destroy();
-    this.gallery = null;
+    this.album?.destroy();
+    this.album = null;
     this.root?.remove();
     this.root = null;
     this.game = null;
