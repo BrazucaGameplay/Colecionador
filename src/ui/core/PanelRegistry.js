@@ -16,6 +16,7 @@ const definitions = {
     closeable: true
   },
   mailbox: { label: 'Caixa de correio', className: 'html-game-ui__panel--menu html-game-ui__panel--mailbox', closeable: true },
+  gallery: { label: 'Galeria de imagens', className: 'html-game-ui__panel--fullscreen html-game-ui__panel--gallery', closeable: true },
   legal: {
     label: 'Informações legais',
     className: 'html-game-ui__panel--menu html-game-ui__panel--legal',

@@ -12,3 +12,13 @@
 @import './support.css';
 @import './wardrobe.css';
 @import './quest-dialogue.css';
+
+.html-game-ui__panel--gallery { width:min(760px,calc(100vw - 20px)); height:min(900px,calc(100dvh - 20px)); border:1px solid rgba(129,180,220,.52); border-radius:16px; background:linear-gradient(160deg,#101f35,#050b14); box-shadow:inset 0 0 0 1px rgba(190,220,240,.08),0 14px 34px rgba(0,0,0,.58); }
+.html-game-ui__gallery { position:absolute; inset:8% 5% 5%; display:grid; grid-template-rows:auto auto minmax(0,1fr); gap:10px; min-width:0; min-height:0; }
+.html-game-ui__gallery-title { margin:0; color:#ffe4a6; font:700 clamp(18px,4vw,25px) Georgia,serif; letter-spacing:.12em; text-align:center; }
+.html-game-ui__gallery-tabs { display:flex; gap:7px; overflow-x:auto; padding:4px 2px 8px; scrollbar-width:thin; touch-action:pan-x; }
+.html-game-ui__gallery-tab { flex:0 0 auto; min-height:44px; padding:7px 13px; border:1px solid rgba(131,193,229,.55); border-radius:8px; background:#102a40; color:#f5dfb2; font-size:12px; }
+.html-game-ui__gallery-tab[aria-pressed="true"] { border-color:#ffe4a6; background:#244c65; color:#fff1cf; }
+.html-game-ui__gallery-content { min-width:0; min-height:0; overflow-y:auto; overscroll-behavior:contain; touch-action:pan-y; }
+.html-game-ui__gallery-content .html-game-ui__card-gallery { min-height:100%; }
+@media (max-height:520px) { .html-game-ui__gallery { inset:12% 4% 4%; gap:5px; } .html-game-ui__gallery-tabs { padding-bottom:3px; } }
