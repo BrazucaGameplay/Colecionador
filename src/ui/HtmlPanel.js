@@ -1766,8 +1766,8 @@ export default class HtmlPanel {
       }
       return;
     }
-    if (this.key === 'gallery') {
-      this.galleryPanel?.refresh();
+    if (this.key === 'album') {
+      this.albumPanel?.refresh();
       return;
     }
     if (this.key === 'inventory') {

@@ -58,7 +58,7 @@ export default class AlbumPanel {
     this.root = element('div', 'html-game-ui__album');
     this.heading = element('h2', 'html-game-ui__album-title', 'ÁLBUM');
     this.tabs = element('nav', 'html-game-ui__album-tabs');
-    this.tabs.setAttribute('aria-label', 'Categorias da galeria');
+    this.tabs.setAttribute('aria-label', 'Categorias do álbum');
     this.albumHost = element('div', 'html-game-ui__album-content');
     this.root.append(this.heading, this.tabs, this.albumHost);
     this.content.append(this.root);
