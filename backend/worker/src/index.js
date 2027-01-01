@@ -2,6 +2,7 @@ export { GameSession } from "./game-session.js";
 import { initializeProtectedState, mergeClientState, executeProgressionCommand } from "./progression.js";
 import { createPackageOrder, getPackageStatus, handleMercadoPagoWebhook } from "./mercadopago.js";
 import { CHARACTER_SKINS } from "../../../src/data/characters/CharacterSkinCatalog.js";
+import { CURRENT_SAVE_SCHEMA_VERSION } from "../../../src/systems/persistence/SaveMigrations.js";
 
 const FIREBASE_JWKS_URL = "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com";
 const FIREBASE_ISSUER = projectId => `https://securetoken.google.com/${projectId}`;
@@ -340,7 +341,7 @@ async function handleRequest(request, env) {
     const expectedRevision = payload?.expectedRevision;
     if (!Number.isInteger(expectedRevision) || expectedRevision < 0 ||
         !incoming || typeof incoming !== "object" || Array.isArray(incoming) ||
-        incoming.schemaVersion !== 7 || !Number.isFinite(incoming.at)) {
+        incoming.schemaVersion !== CURRENT_SAVE_SCHEMA_VERSION || !Number.isFinite(incoming.at)) {
       return json({ ok: false, code: "INVALID_SAVE", error: "A estrutura ou a versão do save é inválida." }, 400);
     }
     const current = await loadAccount(env, user);

@@ -11,6 +11,7 @@ import { rollHecathriaQuality } from "../../../src/systems/progression/Hecathria
 import { getPlayerExperienceMultiplier } from "../../../src/systems/progression/ExperienceCurve.js";
 import { QUEST_JOURNEY } from "../../../src/data/quests/catalog.js";
 import { ALBUM_WAIFU_CATALOG } from "../../../src/data/album/waifu-album-catalog.js";
+import { CURRENT_SAVE_SCHEMA_VERSION } from "../../../src/systems/persistence/SaveMigrations.js";
 
 const AUTHORITY_VERSION = 1;
 const DEFAULT_PROTECTED_STATE = Object.freeze({
@@ -182,7 +183,7 @@ export function mergeClientState(current, incoming, now = Date.now()) {
   for (const key of CLIENT_FIELDS) {
     if (Object.prototype.hasOwnProperty.call(incoming, key)) next[key] = incoming[key];
   }
-  next.schemaVersion = 8;
+  next.schemaVersion = CURRENT_SAVE_SCHEMA_VERSION;
   next.at = now;
 
   const owned = new Map((Array.isArray(next.waifus) ? next.waifus : []).map(card => [card.instanceId, card]));

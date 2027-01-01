@@ -1,3 +1,9 @@
+## 2.41.476 — alinhar a validação do save no Worker (01/01/2027)
+
+- A API agora valida o schema usando a mesma constante do SaveManager; removida a divergência que rejeitava saves schema 8 e bloqueava a sessão após a primeira gravação.
+- A normalização do estado no Worker também usa a constante compartilhada, evitando nova divergência entre cliente e servidor.
+- A publicação do Worker na Cloudflare permanece manual.
+
 ## 2.41.475 — evitar gravação durante a inicialização das conquistas (01/01/2027)
 
 - A reconciliação retroativa das conquistas agora ocorre sem callbacks de gravação ou notificações durante a construção do gerenciador. O save inicial do jogo persiste os desbloqueios depois do bootstrap completo, evitando uma gravação concorrente durante a inicialização.
