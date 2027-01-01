@@ -1,3 +1,10 @@
+## 2.41.461 — redesenhar a interface do Álbum (01/01/2027)
+
+- Reorganizado o painel com proporções adaptáveis, cabeçalho e botão de fechar reposicionados para não competir com a navegação.
+- Padronizadas as abas com alvos de toque, rolagem horizontal discreta e estado selecionado mais legível.
+- Refeito o grid de artes em três colunas no retrato e quatro em paisagem, com cartões 2:3, espaçamento consistente e rolagem própria.
+- Mantidos o catálogo independente, os desbloqueios por aquisição e as artes originais.
+
 ## 2.41.460 — adicionar arte de Azrathia ao Álbum (01/01/2027)
 
 - Integrada a arte enviada na raiz em `public/assets/album/waifus/azrathia.webp`, preservando o arquivo original sem conversão.
