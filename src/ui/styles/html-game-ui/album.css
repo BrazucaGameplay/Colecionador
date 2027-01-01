@@ -406,3 +406,44 @@
   -webkit-overflow-scrolling: touch;
   box-sizing: border-box;
 }
+
+/* O painel-content é o único scroll container do Álbum.
+   Evita scroll aninhado dentro de um modal com altura limitada. */
+.html-game-ui__shade.html-game-ui__shade--album {
+  touch-action: pan-y !important;
+}
+.html-game-ui__shade.html-game-ui__shade--album .html-game-ui__panel-content {
+  position: absolute;
+  inset: 0;
+  display: block;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  pointer-events: auto;
+  touch-action: pan-y !important;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.html-game-ui__shade.html-game-ui__shade--album .html-game-ui__album {
+  position: relative;
+  inset: auto;
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 100%;
+  overflow: visible;
+  touch-action: pan-y !important;
+}
+.html-game-ui__shade.html-game-ui__shade--album .html-game-ui__album-header {
+  position: relative;
+}
+.html-game-ui__shade.html-game-ui__shade--album .html-game-ui__album-body {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  min-height: 0;
+  overflow: visible;
+  touch-action: pan-y !important;
+  overscroll-behavior: auto;
+}

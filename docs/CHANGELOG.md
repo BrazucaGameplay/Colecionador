@@ -1,3 +1,9 @@
+## 2.41.469 — mover a rolagem para o contêiner principal do Álbum (01/01/2027)
+
+- Removida a rolagem aninhada da área interna.
+- O contêiner do conteúdo do painel passa a ser o único responsável pela rolagem vertical, cobrindo cabeçalho, capítulos e galeria.
+- Reforçada a permissão de gesto vertical no modal e no contêiner rolável do Álbum.
+
 ## 2.41.468 — corrigir a origem do bloqueio de rolagem do Álbum (01/01/2027)
 
 - Identificada a regra `touch-action: manipulation` no contêiner modal, que impedia o gesto vertical antes de chegar à área rolável.
