@@ -248,3 +248,59 @@
 @media (prefers-reduced-motion: reduce) {
   .html-game-ui__album-card, .html-game-ui__album-main-tab { transition: none; }
 }
+
+/* Ajustes de legibilidade e toque em telas estreitas. */
+.html-game-ui__album-main-tab {
+  flex-direction: column;
+  gap: 2px;
+  padding: 5px 3px 7px;
+  font-size: 10px;
+  line-height: 1.1;
+  letter-spacing: .055em;
+}
+.html-game-ui__album-nav-mark {
+  display: block;
+  font-size: 16px;
+  line-height: 1;
+}
+.html-game-ui__album-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding-inline: 8px;
+  white-space: nowrap;
+  font-size: 9px;
+  letter-spacing: .035em;
+}
+.html-game-ui__album-header { gap: 8px; }
+.html-game-ui__album-kicker { max-width: 150px; letter-spacing: .14em; }
+.html-game-ui__album-progress { gap: 2px 5px; }
+.html-game-ui__album-progress > span:not(.html-game-ui__album-progress-track) { letter-spacing: .07em; }
+.html-game-ui__album-filters {
+  scroll-snap-type: x proximity;
+  padding-inline: 2px 12px;
+  overscroll-behavior-x: contain;
+}
+.html-game-ui__album-filter { scroll-snap-align: start; }
+@media (max-width: 430px) {
+  .html-game-ui__album-header { padding-left: 13px; padding-right: 57px; }
+  .html-game-ui__album-kicker { max-width: 132px; font-size: 8px; line-height: 1.35; letter-spacing: .12em; }
+  .html-game-ui__album-title { font-size: clamp(24px, 7vw, 31px); }
+  .html-game-ui__album-progress strong { font-size: clamp(19px, 5.4vw, 24px); }
+  .html-game-ui__album-progress > span:not(.html-game-ui__album-progress-track) { font-size: 8px; }
+  .html-game-ui__album-main-tab { min-height: 52px; font-size: 9px; }
+  .html-game-ui__album-nav-mark { font-size: 15px; }
+  .html-game-ui__album-feature { grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); }
+  .html-game-ui__album-feature-copy { padding-left: 3px; padding-right: 9px; }
+  .html-game-ui__album-feature-meta { font-size: 10px; }
+  .html-game-ui__album-action { min-height: 44px; font-size: 8px; letter-spacing: .025em; }
+}
+@media (max-width: 360px) {
+  .html-game-ui__album-main-tab { font-size: 8px; letter-spacing: .025em; }
+  .html-game-ui__album-feature-name { font-size: 19px; }
+  .html-game-ui__album-feature-copy { padding-right: 7px; }
+  .html-game-ui__album-action { font-size: 7px; }
+}

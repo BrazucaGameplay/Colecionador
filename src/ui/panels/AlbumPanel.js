@@ -80,7 +80,7 @@ export default class AlbumPanel {
 
     const header = element('header', 'html-game-ui__album-header');
     const titleBlock = element('div', 'html-game-ui__album-brand');
-    titleBlock.append(element('span', 'html-game-ui__album-kicker', 'ARQUIVO DE PERSONAGENS'), element('h2', 'html-game-ui__album-title', 'Álbum'));
+    titleBlock.append(element('span', 'html-game-ui__album-kicker', 'COLEÇÃO DE PERSONAGENS'), element('h2', 'html-game-ui__album-title', 'Álbum'));
     const progress = element('div', 'html-game-ui__album-progress');
     progress.append(element('strong', '', String(owned.length).padStart(2, '0') + ' / ' + String(entries.length).padStart(2, '0')), element('span', '', 'DESCOBERTAS'));
     const progressTrack = element('span', 'html-game-ui__album-progress-track');
@@ -135,7 +135,7 @@ export default class AlbumPanel {
       copy.append(element('h3', 'html-game-ui__album-feature-name', featured.name));
       copy.append(element('span', 'html-game-ui__album-rarity rarity-' + featured.rarity.toLowerCase(), featured.rarity));
       copy.append(element('p', 'html-game-ui__album-feature-meta', featured.quantity + (featured.quantity === 1 ? ' exemplar adquirido' : ' exemplares adquiridos')));
-      copy.append(button('VER PERSONAGEM  →', 'html-game-ui__album-action', () => {
+      copy.append(button('VER PERSONAGEM', 'html-game-ui__album-action', () => {
         this.selectedWaifuId = featured.waifuId;
         this.detailOpen = true;
         this.render();

@@ -1,3 +1,10 @@
+## 2.41.463 — melhorar a navegação e a leitura do Álbum no celular (01/01/2027)
+
+- Reorganizados os três botões principais em ícone e rótulo empilhados, evitando que símbolos e textos se encostem em telas estreitas.
+- Ajustados cabeçalho, indicador de progresso e destaque para reduzir quebras de linha desnecessárias.
+- Impedida a quebra do botão de acesso à personagem e ampliados os alvos de toque da navegação.
+- Melhorada a rolagem horizontal dos filtros de raridade em telas touch.
+
 ## 2.41.462 — reformular o Álbum como grimório de coleção (01/01/2027)
 
 - Substituída a galeria de abas individuais por três áreas funcionais: Coleção, Descobertas e Registros.
