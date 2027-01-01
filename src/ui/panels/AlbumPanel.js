@@ -19,7 +19,7 @@ export default class AlbumPanel {
   constructor(game, content) {
     this.game = game;
     this.content = content;
-    this.rarityFilter = 'Todas';
+    this.rarityFilter = null;
     this.build();
   }
 
@@ -74,8 +74,8 @@ export default class AlbumPanel {
 
     const filters = element('nav', 'html-game-ui__album-filters');
     filters.setAttribute('aria-label', 'Categorias');
-    for (const rarity of ['Todas', ...RARITY_ORDER]) {
-      const count = rarity === 'Todas' ? entries.length : entries.filter(entry => entry.rarity === rarity).length;
+    for (const rarity of RARITY_ORDER) {
+      const count = entries.filter(entry => entry.rarity === rarity).length;
       const filter = button(rarity, 'html-game-ui__album-filter' + (this.rarityFilter === rarity ? ' is-active' : ''), () => {
         this.rarityFilter = rarity;
         this.render();
@@ -88,7 +88,7 @@ export default class AlbumPanel {
 
     const body = element('div', 'html-game-ui__album-body');
     const grid = element('div', 'html-game-ui__album-grid');
-    const visible = entries.filter(entry => this.rarityFilter === 'Todas' || entry.rarity === this.rarityFilter);
+    const visible = entries.filter(entry => !this.rarityFilter || entry.rarity === this.rarityFilter);
     for (const entry of visible) {
       const card = element('div', 'html-game-ui__album-card');
       const art = element('span', 'html-game-ui__album-card-art');

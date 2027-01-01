@@ -32,12 +32,15 @@
   font: 28px/1 Georgia, serif;
   box-shadow: 0 3px 12px #08050c;
 }
-.html-game-ui__panel--album .html-game-ui__panel-content { overflow: hidden; min-height: 0; }
+.html-game-ui__panel--album .html-game-ui__panel-content { overflow: hidden; min-width: 0; min-height: 0; touch-action: pan-x pan-y; }
 .html-game-ui__album {
   position: absolute;
   inset: 0;
   display: grid;
   grid-template-rows: auto auto minmax(0, 1fr);
+  width: 100%;
+  height: 100%;
+  touch-action: pan-x pan-y;
   min-width: 0;
   min-height: 0;
   color: #f8e8d0;
@@ -124,10 +127,11 @@
   min-width: 0;
   min-height: 0;
   overflow-x: hidden;
-  overflow-y: scroll;
-  overscroll-behavior-y: contain;
+  overflow-y: auto;
+  overscroll-behavior-y: auto;
   -webkit-overflow-scrolling: touch;
   touch-action: pan-y;
+  pointer-events: auto;
   padding: 10px 12px 28px;
   scrollbar-width: thin;
   scrollbar-color: rgba(190, 143, 91, .55) transparent;
@@ -310,3 +314,7 @@
   .html-game-ui__album-feature-copy { padding-right: 7px; }
   .html-game-ui__album-action { font-size: 7px; }
 }
+
+/* Gesto vertical pertence à grade; filtros mantêm gesto horizontal. */
+.html-game-ui__album-filters { touch-action: pan-x pan-y; }
+.html-game-ui__album-body { height: auto; max-height: 100%; }

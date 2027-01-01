@@ -1,3 +1,9 @@
+## 2.41.466 — corrigir rolagem touch do Álbum e remover categoria Todas (01/01/2027)
+
+- Permitida a rolagem nativa de toque na camada do jogo, mantendo o canvas Phaser com `touch-action: none`.
+- Ajustado o corpo do Álbum para rolagem vertical dentro da área disponível, sem bloquear o gesto no contêiner pai.
+- Removida a categoria Todas; sem filtro selecionado, a grade exibe todas as imagens e os filtros individuais continuam disponíveis.
+
 ## 2.41.465 — aplicar a nova estrutura visual do Álbum (01/01/2027)
 
 - Removida do código a navegação antiga por Coleção, Descobertas e Registros, junto com destaque, descrições, contadores e detalhes.
