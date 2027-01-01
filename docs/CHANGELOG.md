@@ -1,3 +1,11 @@
+## 2.41.462 — reformular o Álbum como grimório de coleção (01/01/2027)
+
+- Substituída a galeria de abas individuais por três áreas funcionais: Coleção, Descobertas e Registros.
+- Criado destaque de personagem, filtros por raridade, cartões ornamentais 2:3 e apresentação individual com navegação entre personagens adquiridas.
+- Adicionadas silhuetas para personagens ainda não descobertas, sem revelar suas artes antes da aquisição.
+- Incluídos indicadores de progresso, quantidade de exemplares e distribuição de descobertas por raridade, usando somente dados já existentes.
+- Isolados os estilos em `album.css`; catálogo, desbloqueios e artes exclusivas do Álbum permanecem separados dos sistemas de cartas.
+
 ## 2.41.461 — redesenhar a interface do Álbum (01/01/2027)
 
 - Reorganizado o painel com proporções adaptáveis, cabeçalho e botão de fechar reposicionados para não competir com a navegação.
