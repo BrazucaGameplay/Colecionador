@@ -509,3 +509,37 @@
 @media (min-width: 700px) {
   .html-game-ui__album-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 }
+
+/* Proporção editorial única 9:16 para miniaturas e visualização ampliada. */
+.html-game-ui__album-card-art {
+  aspect-ratio: 9 / 16;
+}
+.html-game-ui__album-lightbox {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  padding: max(64px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  overflow: hidden;
+  background: rgba(4, 3, 9, .97);
+  touch-action: none;
+}
+.html-game-ui__album-lightbox-image {
+  display: block;
+  width: min(92vw, calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 76px) * 9 / 16));
+  height: min(calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 76px), 163.56vw);
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+  object-position: center;
+  border: 0;
+  border-radius: 0;
+  box-shadow: 0 12px 42px rgba(0,0,0,.65);
+}
+.html-game-ui__album-lightbox-close {
+  top: max(10px, env(safe-area-inset-top));
+  right: max(10px, env(safe-area-inset-right));
+}

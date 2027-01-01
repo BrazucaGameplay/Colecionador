@@ -1,3 +1,8 @@
+## 2.41.471 — corrigir abertura da arte e padronizar proporção 9:16 (01/01/2027)
+
+- A abertura da visualização ampliada deixa de responder a eventos propagados do toque; somente o botão X fecha a arte.
+- Miniaturas e visualização ampliada usam proporção 9:16, com dimensionamento integral e sem recorte da imagem.
+
 ## 2.41.470 — miniaturas compactas e visualização ampliada (01/01/2027)
 
 - Reduzido o tamanho das artes na grade do Álbum para três colunas em telas estreitas e quatro em telas maiores.

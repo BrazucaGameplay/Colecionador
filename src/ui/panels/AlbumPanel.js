@@ -93,7 +93,11 @@ export default class AlbumPanel {
 
       const grid = element('div', 'html-game-ui__album-grid');
       for (const entry of entries.filter(item => chapter.waifuIds.includes(item.waifuId) && item.owned)) {
-        const card = button('', 'html-game-ui__album-card', () => this.openEntry(entry));
+        const card = button('', 'html-game-ui__album-card', event => {
+          event.preventDefault();
+          event.stopPropagation();
+          this.openEntry(entry);
+        });
         card.setAttribute('aria-label', `Ampliar imagem de ${entry.name}`);
         const art = element('span', 'html-game-ui__album-card-art');
         const image = element('img');
@@ -123,9 +127,9 @@ export default class AlbumPanel {
     image.src = BASE + entry.albumAsset;
     image.alt = entry.name;
     image.draggable = false;
-    overlay.addEventListener('click', event => {
-      if (event.target === overlay) this.closeEntry();
-    });
+    overlay.addEventListener('click', event => event.stopPropagation());
+    overlay.addEventListener('pointerdown', event => event.stopPropagation());
+    close.addEventListener('click', event => { event.preventDefault(); event.stopPropagation(); this.closeEntry(); });
     overlay.append(close, image);
     this.root.append(overlay);
   }
