@@ -231,6 +231,8 @@ export default class CardGallery {
         image.draggable = false;
         card.append(image);
       }
+      image.loading = 'lazy';
+      image.decoding = 'async';
       image.addEventListener('error', () => {
         card.className += ' has-error';
         image.remove();

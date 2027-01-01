@@ -2,12 +2,15 @@ import CardGallery from '../cards/CardGallery.js';
 import { WAIFU_CATALOG } from '../../data/waifus/catalog.js';
 import { createElement as element } from '../dom.js';
 
+const WAIFU_BY_ID = new Map(WAIFU_CATALOG.map(waifu => [waifu.id, waifu]));
+
 /** Galeria de artes das waifus já obtidas pelo jogador. */
 export default class GalleryPanel {
   constructor(game, content) {
     this.game = game;
     this.content = content;
     this.activeWaifuId = 'all';
+    this.tabSignature = '';
     this.build();
   }
 
@@ -15,22 +18,40 @@ export default class GalleryPanel {
     return Array.isArray(this.game?.waifuCollection) ? this.game.waifuCollection : [];
   }
 
+  getOwnedWaifuIds() {
+    const owned = new Set();
+    for (const acquisition of this.getAcquisitions()) {
+      if (acquisition?.instanceId && WAIFU_BY_ID.has(acquisition.waifuId)) owned.add(acquisition.waifuId);
+    }
+    return [...owned];
+  }
+
   getEntries(waifuId = this.activeWaifuId) {
-    const acquired = this.getAcquisitions();
     const counts = new Map();
-    for (const acquisition of acquired) {
-      if (!acquisition?.instanceId || !WAIFU_CATALOG.some(item => item.id === acquisition.waifuId)) continue;
+    for (const acquisition of this.getAcquisitions()) {
+      if (!acquisition?.instanceId || !WAIFU_BY_ID.has(acquisition.waifuId)) continue;
       if (waifuId !== 'all' && acquisition.waifuId !== waifuId) continue;
-      const key = [acquisition.waifuId, acquisition.quality || 'D'].join(':');
-      const stack = counts.get(key) || { waifuId: acquisition.waifuId, quality: acquisition.quality || 'D', instanceIds: [], quantity: 0 };
+      const quality = acquisition.quality || 'D';
+      const key = acquisition.waifuId + ':' + quality;
+      let stack = counts.get(key);
+      if (!stack) {
+        stack = { waifuId: acquisition.waifuId, quality, instanceIds: [], quantity: 0 };
+        counts.set(key, stack);
+      }
       stack.instanceIds.push(acquisition.instanceId);
       stack.quantity += 1;
-      counts.set(key, stack);
     }
-    return [...counts.values()].map(stack => {
-      const definition = WAIFU_CATALOG.find(item => item.id === stack.waifuId);
-      return definition ? { ...definition, ...stack, id: stack.waifuId + ':' + stack.quality, category: 'waifu' } : null;
-    }).filter(Boolean);
+    const entries = [];
+    for (const stack of counts.values()) {
+      const definition = WAIFU_BY_ID.get(stack.waifuId);
+      entries.push({
+        ...definition,
+        ...stack,
+        id: stack.waifuId + ':' + stack.quality,
+        category: 'waifu'
+      });
+    }
+    return entries;
   }
 
   build() {
@@ -52,24 +73,39 @@ export default class GalleryPanel {
   }
 
   renderTabs() {
+    const ownedIds = this.getOwnedWaifuIds();
+    const signature = ownedIds.join('|');
+    if (signature === this.tabSignature) return;
+    this.tabSignature = signature;
+    if (this.activeWaifuId !== 'all' && !ownedIds.includes(this.activeWaifuId)) {
+      this.activeWaifuId = 'all';
+    }
     this.tabs.replaceChildren();
-    const categories = [{ id: 'all', name: 'Todas' }, ...WAIFU_CATALOG.map(item => ({ id: item.id, name: item.name }))];
+    const categories = [{ id: 'all', name: 'Todas' }];
+    for (const id of ownedIds) {
+      const definition = WAIFU_BY_ID.get(id);
+      if (definition) categories.push({ id, name: definition.name });
+    }
     for (const category of categories) {
       const tab = element('button', 'html-game-ui__gallery-tab', category.name);
       tab.type = 'button';
+      tab.dataset.categoryId = category.id;
       tab.setAttribute('aria-pressed', String(this.activeWaifuId === category.id));
       tab.addEventListener('click', () => {
+        if (this.activeWaifuId === category.id) return;
         this.activeWaifuId = category.id;
-        for (const node of this.tabs.children) node.setAttribute('aria-pressed', String(node.dataset.categoryId === category.id));
+        for (const node of this.tabs.children) {
+          node.setAttribute('aria-pressed', String(node.dataset.categoryId === category.id));
+        }
         this.gallery?.setEntries(this.getEntries());
       });
-      tab.dataset.categoryId = category.id;
       this.tabs.append(tab);
     }
   }
 
   refresh() {
     if (!this.gallery) return;
+    this.renderTabs();
     this.gallery.setEntries(this.getEntries());
   }
 
