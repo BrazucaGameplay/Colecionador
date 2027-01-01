@@ -1,3 +1,9 @@
+## 2.41.464 — simplificar o Álbum e corrigir a rolagem (01/01/2027)
+
+- Removidos textos introdutórios, destaques, contadores e legendas das artes; o painel passa a exibir somente o título, categorias de raridade e imagens.
+- Corrigida a área rolável com altura definida, rolagem vertical nativa e suporte de toque no Android.
+- Mantidas as artes 2:3 e os filtros por raridade.
+
 ## 2.41.463 — melhorar a navegação e a leitura do Álbum no celular (01/01/2027)
 
 - Reorganizados os três botões principais em ícone e rótulo empilhados, evitando que símbolos e textos se encostem em telas estreitas.
