@@ -1,3 +1,10 @@
+## 2.41.459 — integrar artes exclusivas ao Álbum (01/01/2027)
+
+- Movidas as nove artes enviadas na raiz para `public/assets/album/waifus/`, preservando os arquivos originais sem conversão.
+- Criado catálogo próprio de artes do Álbum, separado do catálogo de cartas e dos assets usados pelos sistemas de jogo.
+- O Álbum mostra somente artes cadastradas nele e continua liberando cada imagem conforme a waifu correspondente é obtida.
+- Azrathia ainda não tem uma arte enviada para o Álbum e permanece fora do catálogo até o envio do arquivo.
+
 ## 2.41.458 — adicionar acesso direto ao Álbum e consolidar sua nomenclatura (01/01/2027)
 
 - Adicionado à tela principal um botão permanente para abrir o Álbum sem passar pelo Menu.

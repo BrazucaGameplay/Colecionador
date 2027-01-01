@@ -1,10 +1,12 @@
 import CardGallery from '../cards/CardGallery.js';
 import { WAIFU_CATALOG } from '../../data/waifus/catalog.js';
+import { ALBUM_WAIFU_CATALOG } from '../../data/album/waifu-album-catalog.js';
 import { createElement as element } from '../dom.js';
 
 const WAIFU_BY_ID = new Map(WAIFU_CATALOG.map(waifu => [waifu.id, waifu]));
+const ALBUM_ART_BY_WAIFU_ID = new Map(ALBUM_WAIFU_CATALOG.map(entry => [entry.waifuId, entry.imageAsset]));
 
-/** Álbum de artes das waifus já obtidas pelo jogador. */
+/** Álbum independente: usa exclusivamente as artes cadastradas no catálogo do álbum. */
 export default class AlbumPanel {
   constructor(game, content) {
     this.game = game;
@@ -21,7 +23,7 @@ export default class AlbumPanel {
   getOwnedWaifuIds() {
     const owned = new Set();
     for (const acquisition of this.getAcquisitions()) {
-      if (acquisition?.instanceId && WAIFU_BY_ID.has(acquisition.waifuId)) owned.add(acquisition.waifuId);
+      if (acquisition?.instanceId && ALBUM_ART_BY_WAIFU_ID.has(acquisition.waifuId)) owned.add(acquisition.waifuId);
     }
     return [...owned];
   }
@@ -29,7 +31,7 @@ export default class AlbumPanel {
   getEntries(waifuId = this.activeWaifuId) {
     const counts = new Map();
     for (const acquisition of this.getAcquisitions()) {
-      if (!acquisition?.instanceId || !WAIFU_BY_ID.has(acquisition.waifuId)) continue;
+      if (!acquisition?.instanceId || !ALBUM_ART_BY_WAIFU_ID.has(acquisition.waifuId)) continue;
       if (waifuId !== 'all' && acquisition.waifuId !== waifuId) continue;
       const quality = acquisition.quality || 'D';
       const key = acquisition.waifuId + ':' + quality;
@@ -44,8 +46,10 @@ export default class AlbumPanel {
     const entries = [];
     for (const stack of counts.values()) {
       const definition = WAIFU_BY_ID.get(stack.waifuId);
+      if (!definition) continue;
       entries.push({
         ...definition,
+        cardAsset: ALBUM_ART_BY_WAIFU_ID.get(stack.waifuId),
         ...stack,
         id: stack.waifuId + ':' + stack.quality,
         category: 'waifu'
