@@ -8,5 +8,6 @@ export const ALBUM_WAIFU_CATALOG = Object.freeze([
   Object.freeze({ waifuId: 'sylvaria', imageAsset: 'assets/album/waifus/sylvaria.webp' }),
   Object.freeze({ waifuId: 'thea', imageAsset: 'assets/album/waifus/thea.webp' }),
   Object.freeze({ waifuId: 'slime-maiden', imageAsset: 'assets/album/waifus/slime.webp' }),
-  Object.freeze({ waifuId: 'yuki', imageAsset: 'assets/album/waifus/yuki.webp' })
+  Object.freeze({ waifuId: 'yuki', imageAsset: 'assets/album/waifus/yuki.webp' }),
+  Object.freeze({ waifuId: 'azrathia', imageAsset: 'assets/album/waifus/azrathia.webp' })
 ]);

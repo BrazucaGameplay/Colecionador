@@ -1,3 +1,8 @@
+## 2.41.460 — adicionar arte de Azrathia ao Álbum (01/01/2027)
+
+- Integrada a arte enviada na raiz em `public/assets/album/waifus/azrathia.webp`, preservando o arquivo original sem conversão.
+- Adicionada Azrathia ao catálogo independente do Álbum; a imagem é liberada conforme a waifu correspondente é adquirida.
+
 ## 2.41.459 — integrar artes exclusivas ao Álbum (01/01/2027)
 
 - Movidas as nove artes enviadas na raiz para `public/assets/album/waifus/`, preservando os arquivos originais sem conversão.
