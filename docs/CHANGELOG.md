@@ -1,3 +1,9 @@
+## 2.41.473 — manter a carta aberta em camada independente (01/01/2027)
+
+- A visualização ampliada usa um `dialog` nativo no top layer do navegador, fora dos contêineres que recortam o painel.
+- O toque na carta interrompe a propagação do evento; a visualização permanece aberta até o botão X.
+- A imagem mantém proporção 9:16 com largura e altura limitadas ao viewport, sem distorção ou recorte.
+
 ## 2.41.472 — manter a imagem ampliada aberta (01/01/2027)
 
 - Corrigido o ciclo de atualização do Álbum: a atualização periódica só reconstrói a galeria quando a coleção realmente muda.

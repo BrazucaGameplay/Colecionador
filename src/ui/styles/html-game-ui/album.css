@@ -543,3 +543,45 @@
   top: max(10px, env(safe-area-inset-top));
   right: max(10px, env(safe-area-inset-right));
 }
+
+/* Visualização da carta em dialog nativo no top layer do navegador.
+   Evita que o painel modal, seus recortes ou eventos de toque fechem a imagem. */
+.html-game-ui__album-lightbox {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: max(62px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  border: 0;
+  overflow: hidden;
+  background: #080610;
+  color: inherit;
+  touch-action: none;
+}
+.html-game-ui__album-lightbox::backdrop {
+  background: rgba(4, 3, 9, .97);
+}
+.html-game-ui__album-lightbox-image {
+  display: block;
+  width: min(92vw, calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 86px) * 9 / 16));
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 86px);
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+  object-position: center;
+  margin: auto;
+  border: 0;
+  border-radius: 0;
+  box-shadow: 0 12px 42px rgba(0,0,0,.65);
+}
+.html-game-ui__album-lightbox-close {
+  position: absolute;
+  top: max(10px, env(safe-area-inset-top));
+  right: max(10px, env(safe-area-inset-right));
+  z-index: 2;
+}

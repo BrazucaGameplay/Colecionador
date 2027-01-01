@@ -103,10 +103,10 @@ export default class AlbumPanel {
       const grid = element('div', 'html-game-ui__album-grid');
       for (const entry of entries.filter(item => chapter.waifuIds.includes(item.waifuId) && item.owned)) {
         const card = button('', 'html-game-ui__album-card', event => {
-          event.preventDefault();
           event.stopPropagation();
           this.openEntry(entry);
         });
+        card.addEventListener('pointerdown', event => event.stopPropagation());
         card.setAttribute('aria-label', `Ampliar imagem de ${entry.name}`);
         const art = element('span', 'html-game-ui__album-card-art');
         const image = element('img');
@@ -125,26 +125,42 @@ export default class AlbumPanel {
   }
 
   openEntry(entry) {
+    if (this.lightbox?.isConnected) return;
     this.selectedEntry = entry;
-    const overlay = element('div', 'html-game-ui__album-lightbox');
-    overlay.setAttribute('role', 'dialog');
-    overlay.setAttribute('aria-modal', 'true');
-    overlay.setAttribute('aria-label', entry.name);
-    const close = button('×', 'html-game-ui__album-lightbox-close', () => this.closeEntry());
+
+    const dialog = element('dialog', 'html-game-ui__album-lightbox');
+    dialog.setAttribute('aria-label', entry.name);
+    dialog.addEventListener('pointerdown', event => event.stopPropagation());
+    dialog.addEventListener('pointerup', event => event.stopPropagation());
+    dialog.addEventListener('click', event => event.stopPropagation());
+
+    const close = button('×', 'html-game-ui__album-lightbox-close', event => {
+      event.preventDefault();
+      event.stopPropagation();
+      this.closeEntry();
+    });
     close.setAttribute('aria-label', 'Fechar imagem');
+
     const image = element('img', 'html-game-ui__album-lightbox-image');
     image.src = BASE + entry.albumAsset;
     image.alt = entry.name;
     image.draggable = false;
-    overlay.addEventListener('click', event => event.stopPropagation());
-    overlay.addEventListener('pointerdown', event => event.stopPropagation());
-    close.addEventListener('click', event => { event.preventDefault(); event.stopPropagation(); this.closeEntry(); });
-    overlay.append(close, image);
-    this.root.append(overlay);
+    image.decoding = 'async';
+
+    dialog.append(close, image);
+    document.body.append(dialog);
+    this.lightbox = dialog;
+    dialog.showModal();
+    close.focus({ preventScroll: true });
   }
 
   closeEntry() {
-    this.root?.querySelector('.html-game-ui__album-lightbox')?.remove();
+    const dialog = this.lightbox;
+    this.lightbox = null;
+    if (dialog) {
+      if (dialog.open) dialog.close();
+      dialog.remove();
+    }
     this.selectedEntry = null;
   }
 
