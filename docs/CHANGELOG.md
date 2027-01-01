@@ -1,3 +1,9 @@
+## 2.41.467 — organizar o Álbum por capítulos (01/01/2027)
+
+- O Álbum abre na seleção de capítulos, sem exibir artes diretamente.
+- Criado o capítulo “Cap 1: Primeiro encontro”, reunindo todas as artes cadastradas no Álbum.
+- As imagens aparecem somente depois de abrir o capítulo; a navegação permite voltar à lista de capítulos.
+
 ## 2.41.466 — corrigir rolagem touch do Álbum e remover categoria Todas (01/01/2027)
 
 - Permitida a rolagem nativa de toque na camada do jogo, mantendo o canvas Phaser com `touch-action: none`.
