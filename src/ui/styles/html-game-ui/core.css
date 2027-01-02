@@ -150,27 +150,44 @@
 .html-game-ui__button > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; z-index: 0; pointer-events: none; }
 .html-game-ui__button > span { position: relative; z-index: 1; }
 .html-game-ui__button:disabled { opacity: .48; cursor: default; }
-.html-game-ui__panel--menu {
-  width:min(560px,calc(100vw - 28px),calc((100dvh - 40px)*1.34));aspect-ratio:1.34;border:1px solid rgba(129,180,220,.52);border-radius:18px;
-  background:radial-gradient(ellipse at 50% 18%,rgba(42,112,157,.28),transparent 66%),linear-gradient(160deg,#101f35 0%,#091421 58%,#050b14 100%);
-  box-shadow:inset 0 0 0 1px rgba(190,220,240,.08),inset 0 0 34px rgba(43,117,172,.12),0 14px 34px rgba(0,0,0,.58);
+.html-game-ui__panel--main-menu {
+  width: min(560px, calc(100vw - 28px));
+  height: min(520px, calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 48px));
+  min-height: 0;
+  aspect-ratio: auto;
+  overflow: hidden;
 }
-.html-game-ui__panel--menu::before {content:'';position:absolute;z-index:1;inset:11px;border:1px solid rgba(129,180,220,.25);border-radius:11px;box-shadow:inset 0 0 18px rgba(90,160,206,.08);pointer-events:none;}
-/* O painel não usa mais medalhão ornamental raster ou pseudo-elemento vermelho. */
-.html-game-ui__panel--menu .html-game-ui__close {
-  top: 4.5%;
-  right: 4.5%;
+.html-game-ui__panel--main-menu::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 11px;
+  border: 1px solid rgba(129,180,220,.25);
+  border-radius: 11px;
+  box-shadow: inset 0 0 18px rgba(90,160,206,.08);
+  pointer-events: none;
+}
+.html-game-ui__panel--main-menu .html-game-ui__close {
+  top: 4%;
+  right: 4%;
   width: clamp(44px, 10%, 58px);
 }
-.html-game-ui__panel--menu .html-game-ui__menu-title {
+.html-game-ui__menu-layout {
   position: absolute;
   z-index: 2;
-  top: 4.5%;
-  left: 20%;
-  right: 20%;
-  height: 16%;
+  inset: 7% 7% 6%;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  pointer-events: auto;
+}
+.html-game-ui__panel--main-menu .html-game-ui__menu-title {
+  position: relative;
+  flex: 0 0 clamp(48px, 13%, 66px);
   display: grid;
   place-items: center;
+  margin: 0 16% 10px;
   color: #ffe4a6;
   font-family: Georgia, 'Times New Roman', serif;
   font-size: clamp(20px, 6vw, 34px);
@@ -178,7 +195,7 @@
   letter-spacing: .16em;
   text-shadow: 0 2px 3px #390507, 0 0 10px rgba(255, 209, 112, .45);
 }
-.html-game-ui__panel--menu .html-game-ui__menu-title::after {
+.html-game-ui__panel--main-menu .html-game-ui__menu-title::after {
   content: '';
   position: absolute;
   left: 12%;
@@ -187,37 +204,69 @@
   height: 1px;
   background: linear-gradient(90deg, transparent, rgba(255, 218, 142, .85), transparent);
 }
-.html-game-ui__panel--menu .html-game-ui__menu-grid {
-  position: absolute;
-  left: 8%;
-  right: 8%;
-  top: 20%;
-  height: 75%;
+.html-game-ui__panel--main-menu .html-game-ui__menu-grid {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-rows: repeat(5, minmax(44px, 1fr));
-  gap: 1.5% 4%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(52px, auto);
+  align-content: start;
+  gap: 8px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 218, 143, .55) transparent;
+  padding: 2px 5px 10px;
 }
-.html-game-ui__panel--menu .html-game-ui__menu-option {
-  display:flex;align-items:center;justify-content:center;gap:9px;padding:0 8px;border:1px solid rgba(112,167,205,.65);border-radius:10px;
-  background:linear-gradient(155deg,rgba(23,49,72,.96),rgba(7,18,31,.96));box-shadow:0 3px 10px rgba(0,0,0,.35),inset 0 0 12px rgba(89,160,206,.1);
-  color:#e4eff7;font-size:clamp(11px,3.2vw,16px);font-weight:700;letter-spacing:.045em;text-shadow:0 1px 2px #061421;
+.html-game-ui__panel--main-menu .html-game-ui__menu-option {
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 6px 8px;
+  border: 1px solid rgba(112,167,205,.65);
+  border-radius: 10px;
+  background: linear-gradient(155deg,rgba(23,49,72,.96),rgba(7,18,31,.96));
+  box-shadow: 0 3px 10px rgba(0,0,0,.35),inset 0 0 12px rgba(89,160,206,.1);
+  color: #e4eff7;
+  font-size: clamp(11px, 3.2vw, 16px);
+  font-weight: 700;
+  letter-spacing: .045em;
+  text-shadow: 0 1px 2px #061421;
 }
-.html-game-ui__panel--menu .html-game-ui__menu-option::before {content:'';position:absolute;inset:4px;border:1px solid rgba(155,196,224,.22);border-radius:6px;pointer-events:none;}
-.html-game-ui__panel--menu .html-game-ui__menu-option--legal { grid-column: 1 / -1; }
-.html-game-ui__panel--menu .html-game-ui__menu-icon {flex:0 0 auto;color:#f0d59b;font-family:Georgia,'Times New Roman',serif;font-size:clamp(19px,5vw,27px);line-height:1;text-shadow:0 1px 2px #061421,0 0 7px rgba(125,185,223,.35);}
-.html-game-ui__panel--menu .html-game-ui__menu-label {
+.html-game-ui__panel--main-menu .html-game-ui__menu-option::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(155,196,224,.22);
+  border-radius: 6px;
+  pointer-events: none;
+}
+.html-game-ui__panel--main-menu .html-game-ui__menu-option--legal { grid-column: 1 / -1; }
+.html-game-ui__panel--main-menu .html-game-ui__menu-icon {
+  flex: 0 0 auto;
+  color: #f0d59b;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(19px, 5vw, 27px);
+  line-height: 1;
+  text-shadow: 0 1px 2px #061421, 0 0 7px rgba(125,185,223,.35);
+}
+.html-game-ui__panel--main-menu .html-game-ui__menu-label {
   min-width: 0;
   font-size: inherit;
   line-height: 1.1;
   text-align: center;
   overflow-wrap: anywhere;
 }
-.html-game-ui__panel--menu .html-game-ui__menu-option:active {
+.html-game-ui__panel--main-menu .html-game-ui__menu-option:active {
   transform: translateY(1px);
   filter: brightness(1.12);
 }
-.html-game-ui__panel--menu .html-game-ui__menu-option:focus-visible {
+.html-game-ui__panel--main-menu .html-game-ui__menu-option:focus-visible {
   outline: 2px solid #fff0bd;
   outline-offset: 3px;
 }

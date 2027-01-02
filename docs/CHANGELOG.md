@@ -1,3 +1,9 @@
+## 2.41.482 — reorganizar e corrigir a rolagem do Menu (02/01/2027)
+
+- Reformulada a estrutura do Menu em coluna, com cabeçalho separado da grade de navegação.
+- A grade passa a ter rolagem vertical própria, gesto de toque explícito e contenção do overscroll.
+- O painel usa altura limitada pela viewport, sem proporção fixa que empurre opções para fora da moldura; os alvos permanecem com pelo menos 52 px de altura.
+
 ## 2.41.481 — adicionar o capítulo Laços de Afeto (01/01/2027)
 
 - Adicionado o capítulo separado “Laços de Afeto”, com as dez artes de intimidade do pack enviado.

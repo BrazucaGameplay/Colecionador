@@ -118,7 +118,8 @@ export default class HtmlPanel {
   }
 
   buildMenu() {
-    this.content.append(element('div', 'html-game-ui__menu-title', 'MENU'));
+    const layout = element('div', 'html-game-ui__menu-layout');
+    layout.append(element('div', 'html-game-ui__menu-title', 'MENU'));
     const grid = element('div', 'html-game-ui__menu-grid');
     const option = (label, glyph, onClick, className = '') => {
       const button = imageButton(label, null, onClick, 'html-game-ui__menu-option ' + className);
@@ -147,7 +148,8 @@ export default class HtmlPanel {
 
     grid.append(option('CONFIGURAÇÕES DE HUD', '⚙', () => this.owner.openPanel('hud-settings'), 'html-game-ui__menu-option--hud'));
     grid.append(option('INFORMAÇÕES LEGAIS', '§', () => this.owner.openPanel('legal'), 'html-game-ui__menu-option--legal'));
-    this.content.append(grid);
+    layout.append(grid);
+    this.content.append(layout);
   }
 
   buildLegalInformation() {

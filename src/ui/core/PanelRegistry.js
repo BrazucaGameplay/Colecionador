@@ -7,7 +7,7 @@ const definitions = {
   },
   menu: {
     label: 'Menu principal',
-    className: 'html-game-ui__panel--standard html-game-ui__panel--menu',
+    className: 'html-game-ui__panel--standard html-game-ui__panel--menu html-game-ui__panel--main-menu',
     closeable: true
   },
   support: {
